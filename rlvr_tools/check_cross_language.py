@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Contracts 2 and 3 for converted tasks (config has a `language` field).
+
+For each converted task and each language that has a template file:
+  - same seed and index => metadata equal to English, ignoring the key "language"   (contract 2, T1)
+  - the gold answer scores 1.0 with the task's own scorer, in every language        (contract 3, T4/T5)
+  - the question differs from the English one                                       (T9)
+
+Usage: <python> rlvr_tools/check_cross_language.py [--tasks NAME,..] [--n 50] [--seed 42]
+Prints a report and its SHA-256. Exit 1 on any error.
+"""
+from __future__ import annotations
+
+import argparse
+import dataclasses
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TEMPLATES = ROOT / "reasoning_gym" / "i18n" / "templates"
+IGNORE_META = {"language"}
+
+
+def norm(meta) -> str:
+    meta = {k: v for k, v in (meta or {}).items() if k not in IGNORE_META}
+    return json.dumps(meta, sort_keys=True, ensure_ascii=False, default=repr)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tasks", default=None)
+    ap.add_argument("--n", type=int, default=50)
+    ap.add_argument("--seed", type=int, default=42)
+    a = ap.parse_args()
+
+    import reasoning_gym
+    from reasoning_gym.factory import DATASETS
+
+    converted = sorted(t for t, (_, cfg) in DATASETS.items()
+                       if "language" in {f.name for f in dataclasses.fields(cfg)})
+    if a.tasks:
+        converted = [t for t in converted if t in a.tasks.split(",")]
+    errs: list[str] = []
+    checked = 0
+    for t in converted:
+        langs = sorted(p.stem for p in (TEMPLATES / t).glob("*.yaml")) if (TEMPLATES / t).exists() else []
+        if "en" not in langs:
+            errs.append(f"{t}: converted but no en.yaml")
+            continue
+        base = reasoning_gym.create_dataset(t, seed=a.seed, size=a.n, language="en")
+        en_items = [base[i] for i in range(a.n)]
+        for lang in langs:
+            ds = base if lang == "en" else reasoning_gym.create_dataset(t, seed=a.seed, size=a.n, language=lang)
+            bad_meta = bad_score = same_q = 0
+            for i in range(a.n):
+                it = en_items[i] if lang == "en" else ds[i]
+                if lang != "en":
+                    if norm(it.get("metadata")) != norm(en_items[i].get("metadata")):
+                        bad_meta += 1
+                        if bad_meta == 1:
+                            errs.append(f"{t}/{lang} idx={i}: metadata differs from English (T1)")
+                    if it["question"] == en_items[i]["question"]:
+                        same_q += 1
+                s = ds.score_answer(it["answer"], it)
+                if s != 1.0:
+                    bad_score += 1
+                    if bad_score == 1:
+                        errs.append(f"{t}/{lang} idx={i}: gold answer {it['answer']!r} scores {s} (T4/T5)")
+                checked += 1
+            if bad_meta > 1 or bad_score > 1:
+                errs.append(f"{t}/{lang}: {bad_meta} metadata mismatches, {bad_score} gold-score failures of {a.n}")
+            if same_q:
+                errs.append(f"{t}/{lang}: {same_q} of {a.n} questions identical to English (T9)")
+    lines = [f"converted_tasks={len(converted)} items_checked={checked} errors={len(errs)}"]
+    lines += [f"ERROR {e}" for e in errs]
+    text = "\n".join(lines) + "\n"
+    sys.stdout.write(text)
+    print(f"sha256={hashlib.sha256(text.encode('utf-8')).hexdigest()}")
+    print("PASS" if not errs else "FAIL")
+    return 0 if not errs else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,19 @@
+# Fork notes
+
+This repository is a fork of [Reasoning Gym](https://github.com/open-thought/reasoning-gym)
+(Apache-2.0), started from upstream commit `1ac2f636792062624fcaa3a65dcf03772f79ca33`
+(version 0.1.26.dev0). The upstream `LICENSE` and `NOTICE.txt` are kept unchanged.
+
+## Purpose
+
+Make the tasks multilingual: the same seed gives the same problem in every supported
+language, with English output kept identical to upstream.
+
+## Changes from upstream
+
+Listed here as required by section 4(b) of the Apache License 2.0.
+
+| Date | Change |
+|---|---|
+| 2026-12-15 | Added `rlvr_tools/` (survey and paper-fetch scripts) and this file. No upstream file modified. |
+| 2026-12-15 | Added `I18N.md` and multilingual checks in `rlvr_tools/`. No upstream file modified. |

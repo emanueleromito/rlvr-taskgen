@@ -1,0 +1,9 @@
+"""Docstring with many words is fine."""
+from reasoning_gym.i18n import load_templates
+def make(rng, n, noun):
+    templates = load_templates("demo", "it")["question_templates"]
+    t = rng.choice(templates)
+    q = "There are " + str(n) + " " + noun
+    q2 = f"How many {noun} are left over?"
+    raise ValueError("this message has many words but is fine")
+    return t, q, q2
