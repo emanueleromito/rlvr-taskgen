@@ -16,7 +16,10 @@ For one task and a list of languages, each language is handled on its own:
 3. **Back-translation.** A fresh request translates the draft back to English, literally.
 4. **Judge.** A fresh request sees, for each string, the English, the draft and the
    back-translation, plus the string rendered with the sample values from the task file, so
-   grammar around the value (case endings, articles, agreement) can be checked. It answers `ok` or a reason: the instruction changed, something was
+   grammar around the value (case endings, articles, agreement) can be checked. A sample value
+   written `{ref: <key>, args: {...}}` is rendered from that key of the same draft (v2.2), for
+   slots filled by another template string (e.g. `base_conversion` base names); a plain English
+   value there makes the judge flag "English word in the sentence". It answers `ok` or a reason: the instruction changed, something was
    added or lost, or the wording is unnatural.
 5. **Repair.** Flagged strings are re-drafted with the judge's reason. Only those strings go
    back through steps 2-4. At most `--rounds` rounds (default 2).

@@ -52,3 +52,14 @@ def test_near_duplicates_and_history():
     joined = "\n".join(errs)
     assert "noreview" in joined and "orphan" in joined and "unknown" in joined
     assert "ok" not in [e.split(":")[0] for e in errs] and "good" not in joined
+
+
+def test_sample_refs_render_from_the_draft():
+    sys.path.insert(0, str(HERE))
+    from wording_harness import render_examples
+
+    strings = {"q": "convert the {src} number", "src_bin": "binäre", "src_other": "Basis-{base}"}
+    samples = [{"src": {"ref": "src_bin"}}, {"src": {"ref": "src_other", "args": {"base": 7}}}, {"src": "plain"}]
+    assert render_examples(strings["q"], samples, strings) == [
+        "convert the binäre number", "convert the Basis-7 number", "convert the plain number"]
+    assert render_examples(strings["q"], [{"src": {"ref": "missing"}}], strings) == []

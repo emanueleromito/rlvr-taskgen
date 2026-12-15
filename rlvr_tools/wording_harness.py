@@ -52,7 +52,7 @@ from draft_templates import DEFAULT_HF, DEFAULT_MODEL, DEFAULT_PROVIDER, NAMES  
 from draft_templates import PROMPT as DRAFT_PROMPT  # noqa: E402
 from reasoning_gym.i18n.languages import BANNED, RELEASE_LANGUAGES  # noqa: E402
 
-VERSION = "wording_harness v2.1"
+VERSION = "wording_harness v2.2"
 TEMPLATES = ROOT / "reasoning_gym" / "i18n" / "templates"
 STYLE = ROOT / "rlvr_tools" / "wording_style"  # optional <lang>.md style notes, added to prompts
 TASKS = ROOT / "rlvr_tools" / "wording_tasks"  # optional <task>.yaml: notes + sample values
@@ -152,11 +152,24 @@ def load_task_cfg(task: str) -> dict:
     return (yaml.safe_load(f.read_text(encoding="utf-8")) or {}) if f.exists() else {}
 
 
-def render_examples(template: str, samples: list[dict]) -> list[str]:
+def resolve_sample(sample: dict, strings: dict) -> dict:
+    """A sample value {ref: <key>, args: {...}} is rendered from the draft's own key, so a slot
+    filled by another template (e.g. base_conversion source_binary) shows the language's
+    own wording, not the English sample value. Plain values pass through."""
+    out = {}
+    for k, v in sample.items():
+        if isinstance(v, dict) and "ref" in v:
+            out[k] = strings[v["ref"]].format(**(v.get("args") or {}))
+        else:
+            out[k] = v
+    return out
+
+
+def render_examples(template: str, samples: list[dict], strings: dict | None = None) -> list[str]:
     out = []
     for s in samples:
         try:
-            out.append(template.format(**s))
+            out.append(template.format(**resolve_sample(s, strings or {})))
         except (KeyError, IndexError, ValueError):
             pass
     return out
@@ -258,7 +271,7 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict, judge: 
             items = {}
             for p in sem_paths:
                 items[p] = {"english": en_flat[p], name: d_flat[p], "back_translation": back.get(p, "")}
-                ex = render_examples(d_flat[p], samples)
+                ex = render_examples(d_flat[p], samples, d_flat)
                 if ex:
                     items[p]["examples"] = ex
             verdict = call(JUDGE_PROMPT.format(name=name, context=context,
