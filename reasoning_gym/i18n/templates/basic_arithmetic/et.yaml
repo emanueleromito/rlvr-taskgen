@@ -2,13 +2,63 @@ _meta:
   drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
     2026-12-15
   reviewed_by: null
-  model_checked: pass
-  model_flags: null
-  notes: 'Unreviewed. wording_harness v1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
-    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; repaired: question_templates[3].'
+  model_checked: flagged
+  model_flags:
+    question_templates[3]: The Estonian verb 'Hinda' means 'assess' or 'evaluate' in the sense of judging
+      or grading, not 'compute'. It is inappropriate here as it does not convey the intended instruction
+      to calculate a numerical result. The phrase 'Hinda {expression} väärtus' literally means 'assess
+      the value of {expression}', which implies a judgment rather than a computation. The correct verb
+      should be one like 'leia' (find) or 'arvuta' (calculate).
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1], question_templates[2], question_templates[3].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[1]
+    from: Leia {expression}.
+    to: Arvuta {expression}.
+    reason: '''Leia'' means ''find'' rather than ''solve'' or ''compute''; in arithmetic context it may
+      be ambiguous or less natural than ''arvuta''. While sometimes used colloquially, it''s not the standard
+      verb for computation in formal math contexts. Preferred verbs are ''arvuta'' or ''leia väärt''.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[3]
+    from: 'Väärtusta: {expression}.'
+    to: 'Arvuta: {expression}.'
+    reason: '''Väärtusta'' is a direct translation of ''evaluate'', but it is an uncommon and somewhat
+      technical term in Estonian math education. It sounds unnatural and is rarely used in school contexts;
+      ''arvuta'' is preferred for arithmetic expressions.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[2]
+    from: Arvuta {expression}.
+    to: Leia {expression} väärtus.
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[3]
+    from: 'Arvuta: {expression}.'
+    to: Hinda {expression} väärtus.
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
 simple_template: Arvuta {expression}.
 question_templates:
 - Mis on {expression}?
-- Lahenda {expression}.
 - Arvuta {expression}.
-- 'Arvuta: {expression}.'
+- Leia {expression} väärtus.
+- Hinda {expression} väärtus.

@@ -2,13 +2,58 @@ _meta:
   drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
     2026-12-15
   reviewed_by: null
-  model_checked: pass
-  model_flags: null
-  notes: 'Unreviewed. wording_harness v1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
-    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; repaired: none.'
+  model_checked: flagged
+  model_flags:
+    question_templates[3]: '"Ebaluatu" means ''assess'' or ''evaluate'' in a judgmental sense, not ''compute''.
+      In arithmetic contexts, it is not the natural verb to use for calculating a numeric result. The
+      correct and natural Basque verb would be ''kalkulatu'' (calculate). Using ''ebaluatu'' may confuse
+      the solver into thinking they need to judge or analyze rather than perform a computation.'
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[1]
+    from: Ebat da {expression}?
+    to: Ebatzi {expression}.
+    reason: '"Ebat da" is incorrect; it appears to be a malformed version of "Ebatzi" (solve) or a confusion
+      with "Zer da" (what is). The phrase "Ebat da {expression}?" translates to "Is {expression}?" which
+      is nonsensical and does not match the instruction ''Solve {expression}''. The correct imperative
+      form would be ''Ebatzi {expression}''.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[3]
+    from: 'Ebaluatu: {expression}.'
+    to: 'Kalkulatu: {expression}.'
+    reason: '"Ebaluatu" means ''assess'' or ''evaluate'' in the sense of judging or grading, not ''compute''
+      or ''calculate''. While it might be used in some educational contexts, it does not naturally mean
+      ''compute the result of an arithmetic expression'' in Basque. The more appropriate and commonly
+      used verbs are ''kalkulatu'' or ''zenbat da''. Thus, it conveys a slightly different, less precise
+      meaning and is not idiomatic for simple arithmetic computation.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[3]
+    from: 'Kalkulatu: {expression}.'
+    to: 'Ebaluatu: {expression}.'
+    reason: same as item [2] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
 simple_template: Kalkulatu {expression}.
 question_templates:
-- Zer da {expression}?
+- Zenbat da {expression}?
 - Ebatzi {expression}.
 - Kalkulatu {expression}.
 - 'Ebaluatu: {expression}.'

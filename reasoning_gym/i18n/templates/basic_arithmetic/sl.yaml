@@ -2,13 +2,45 @@ _meta:
   drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
     2026-12-15
   reviewed_by: null
-  model_checked: pass
-  model_flags: null
-  notes: 'Unreviewed. wording_harness v1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
-    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; repaired: question_templates[3].'
+  model_checked: flagged
+  model_flags:
+    question_templates[3]: The word 'Oceni' means 'evaluate' in the sense of 'assess' or 'judge', not
+      'compute' or 'calculate'. In mathematical context, it may be misinterpreted as asking for a qualitative
+      judgment rather than a numeric result. The correct verb should be one like 'Izračunaj' (Calculate)
+      to match the intended instruction to compute the value.
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[3]
+    from: 'Oceni: {expression}.'
+    to: 'Izračunaj: {expression}.'
+    reason: '"Oceni" means ''assess'' or ''judge'', not ''compute''; it has the wrong meaning in this
+      context and does not align with the intended instruction to calculate a numeric result.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[3]
+    from: 'Izračunaj: {expression}.'
+    to: 'Oceni: {expression}.'
+    reason: same as item [2] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
 simple_template: Izračunaj {expression}.
 question_templates:
 - Kaj je {expression}?
 - Reši {expression}.
 - Izračunaj {expression}.
-- 'Izračunaj: {expression}.'
+- 'Oceni: {expression}.'

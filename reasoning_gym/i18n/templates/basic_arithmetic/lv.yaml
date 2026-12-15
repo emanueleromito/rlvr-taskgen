@@ -2,13 +2,66 @@ _meta:
   drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
     2026-12-15
   reviewed_by: null
-  model_checked: pass
-  model_flags: null
-  notes: 'Unreviewed. wording_harness v1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
-    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; repaired: question_templates[3].'
+  model_checked: flagged
+  model_flags:
+    question_templates[2]: The verb 'Aprēķina' is in the third person singular indicative form, which
+      means 'he/she calculates', not an imperative or infinitive as required for an instruction. It should
+      be 'Aprēķini' (imperative) or 'Aprēķināt' (infinitive) to match the English 'Compute'. Using 'Aprēķina'
+      makes it a statement, not a command.
+    question_templates[3]: The verb 'Vērtē' means 'Evaluate' in the sense of judging or assessing, not
+      computing a numerical result. In Latvian, 'vērtēt' is inappropriate for arithmetic calculation;
+      it implies a subjective judgment. The correct verb should be 'Aprēķini' or similar meaning 'compute'.
+      Thus, it conveys the wrong meaning.
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1], question_templates[2], question_templates[3].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[1]
+    from: Atbildi {expression}.
+    to: Aprēķini {expression}.
+    reason: '"Atbildi" means "answer", not "solve" or "compute"; it instructs the solver to provide an
+      answer rather than perform a calculation, which changes the meaning. It is not synonymous with "solve"
+      in this context.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[3]
+    from: 'Vērtē: {expression}.'
+    to: 'Aprēķini: {expression}.'
+    reason: '"Vērtē" means "assess" or "judge", not "compute" or "evaluate" in the mathematical sense;
+      it implies a subjective judgment rather than a numerical calculation, which is incorrect for this
+      task.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[2]
+    from: Aprēķini {expression}.
+    to: Aprēķina {expression}.
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[3]
+    from: 'Aprēķini: {expression}.'
+    to: Vērtē {expression}.
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
 simple_template: Aprēķini {expression}.
 question_templates:
 - Cik ir {expression}?
-- Atrisini {expression}.
 - Aprēķini {expression}.
-- 'Aprēķini: {expression}.'
+- Aprēķina {expression}.
+- Vērtē {expression}.

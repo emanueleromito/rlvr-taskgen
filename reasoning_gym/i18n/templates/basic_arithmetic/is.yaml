@@ -2,13 +2,54 @@ _meta:
   drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
     2026-12-15
   reviewed_by: null
-  model_checked: pass
-  model_flags: null
-  notes: 'Unreviewed. wording_harness v1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
-    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; repaired: question_templates[3].'
-simple_template: Reikna {expression}.
+  model_checked: flagged
+  model_flags:
+    question_templates[3]: The verb 'Matu út' is unnatural and not commonly used in Icelandic for arithmetic
+      computation. The word 'matu' comes from 'mat' (food), which makes 'Matu út' misleading and incorrect
+      in this context. A correct and natural phrasing would use 'Reiknaðu út' or similar. The back-translation
+      'Calculate' is correct, but the Icelandic wording is not.
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2], question_templates[3], simple_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: simple_template
+    from: Reikna {expression}.
+    to: Reikna út {expression}.
+    reason: The verb 'Reikna' is an imperative but lacks the particle 'niður' or the adverb 'út' to form
+      a natural collocation in Icelandic for 'calculate'. 'Reikna' alone is incomplete and sounds unnatural
+      in this context.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[2]
+    from: Fáðu út {expression}.
+    to: Reikna {expression}.
+    reason: The phrase 'Fáðu út' means 'get out' or 'obtain', which does not carry the intended meaning
+      of 'compute' and is not a natural or standard way to express calculation in Icelandic.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[3]
+    from: 'Reikna: {expression}.'
+    to: 'Matu út: {expression}.'
+    reason: same as item [2] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+simple_template: Reikna út {expression}.
 question_templates:
 - Hvað er {expression}?
-- Leysa {expression}.
 - Reikna út {expression}.
-- 'Reikna: {expression}.'
+- Reikna {expression}.
+- 'Matu út: {expression}.'

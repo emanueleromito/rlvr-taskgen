@@ -2,13 +2,66 @@ _meta:
   drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
     2026-12-15
   reviewed_by: null
-  model_checked: pass
-  model_flags: null
-  notes: 'Unreviewed. wording_harness v1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
-    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; repaired: question_templates[3].'
+  model_checked: flagged
+  model_flags:
+    question_templates[2]: The Finnish verb 'Määritä' means 'determine' or 'define', which does not precisely
+      match 'Compute'. While 'määritä' can be used in mathematical contexts, it is less direct and slightly
+      more abstract than a verb meaning 'compute'. The back-translation 'Define' is inaccurate—the intended
+      meaning is calculation, not definition. A better verb would be 'Laske' (Calculate).
+    question_templates[3]: The Finnish verb 'Arvioi' means 'assess' or 'estimate', not 'evaluate' in the
+      mathematical sense of computing a value. This verb carries a connotation of judgment or approximation,
+      which is incorrect here. The task requires exact computation, so 'Arvioi' has the wrong meaning.
+      Should be replaced with 'Laske' or similar.
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1], question_templates[2], question_templates[3].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[1]
+    from: Ratkaise {expression}.
+    to: Laske {expression}.
+    reason: The verb 'Ratkaise' typically means 'solve' in the sense of solving an equation or problem,
+      not computing a value of an arithmetic expression. It implies a more complex task than simple calculation,
+      which may confuse the solver. 'Laske' would be more appropriate here.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[3]
+    from: 'Arvioi: {expression}.'
+    to: 'Laske: {expression}.'
+    reason: The word 'Arvioi' means 'assess' or 'estimate', not 'evaluate' in the mathematical sense of
+      computing a value. It has the wrong meaning in this context and could mislead the solver. The correct
+      verb should be 'Laske'.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[2]
+    from: Laske {expression}.
+    to: Määritä {expression}.
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[3]
+    from: 'Laske: {expression}.'
+    to: Arvioi {expression}.
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
 simple_template: Laske {expression}.
 question_templates:
 - Mikä on {expression}?
-- Ratkaise {expression}.
 - Laske {expression}.
-- 'Laske: {expression}.'
+- Määritä {expression}.
+- Arvioi {expression}.

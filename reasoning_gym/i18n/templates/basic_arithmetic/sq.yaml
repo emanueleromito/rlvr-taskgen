@@ -2,13 +2,57 @@ _meta:
   drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
     2026-12-15
   reviewed_by: null
-  model_checked: pass
-  model_flags: null
-  notes: 'Unreviewed. wording_harness v1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
-    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; repaired: question_templates[2].'
-simple_template: Llogarito {expression}.
+  model_checked: flagged
+  model_flags:
+    question_templates[3]: The verb 'Vlerëso' means 'assess' or 'judge' rather than 'compute' or 'calculate'.
+      In this context, it implies a subjective evaluation instead of a mathematical computation. The correct
+      instruction should use a verb like 'Llogarit' or 'Gjej vlerën e'. Therefore, 'Vlerëso' has a wrong
+      meaning for the intended task.
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[2]
+    from: Llogariti vlerën e {expression}.
+    to: Llogariti {expression}.
+    reason: '"Llogariti vlerën e {expression}" adds "the value of" which is not in the original "Compute
+      {expression}" and makes it more wordy than necessary; while not incorrect, it changes the structure
+      and adds words not present in the source, making it less parallel. The simpler "Llogariti {expression}"
+      would be more consistent with the imperative compute instruction.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[3]
+    from: 'Vlerëso: {expression}.'
+    to: 'Llogariti: {expression}.'
+    reason: '"Vlerëso" means ''assess'' or ''evaluate'' in the sense of judging, not strictly ''compute'';
+      it can imply a qualitative judgment rather than a numerical calculation, which deviates from the
+      intended meaning of ''compute the result''. This verb is not ideal for arithmetic computation in
+      Albanian; preferred verbs are ''llogariti'' or ''gjejni vlerën''.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[3]
+    from: 'Llogariti: {expression}.'
+    to: 'Vlerëso: {expression}.'
+    reason: same as item [2] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+simple_template: Llogariti {expression}.
 question_templates:
 - Sa është {expression}?
-- Zgjidh {expression}.
-- Llogarito {expression}.
+- Zgjidhni {expression}.
+- Llogariti {expression}.
 - 'Vlerëso: {expression}.'
