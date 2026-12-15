@@ -7,3 +7,4 @@ def make(rng, n, noun):
     q2 = f"How many {noun} are left over?"
     raise ValueError("this message has many words but is fine")
     return t, q, q2
+    Attr(description="number of terms in the expression")

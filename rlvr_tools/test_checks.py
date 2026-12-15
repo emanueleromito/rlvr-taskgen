@@ -23,6 +23,7 @@ def test_lint_catches_prose_and_concatenation():
     assert "bad_task.py:7 L1" in out          # f"How many {noun} are left over?"
     assert "bad_task.py:5 L3" in out          # rng.choice(templates)
     assert ":1 " not in out and ":8 " not in out  # docstring and raise message are ignored
+    assert ":10 " not in out                       # description= label is ignored
 
 
 def test_templates_catch_length_placeholder_llama_and_banned_language():

@@ -3,7 +3,7 @@
 
 Errors (exit 1):
   L1 (T9)  user-facing prose left in Python: a string literal or f-string with >= 3 words,
-           outside docstrings and outside raise/assert/logging/warnings/print calls
+           outside docstrings, raise/assert/logging/warnings/print calls and description=/help= args
   L2 (T2)  sentence built by concatenation: `+` or `%` between a prose string and a variable
 Warnings:
   L3 (T1)  rng.choice/choices/sample/shuffle on something whose source mentions
@@ -24,7 +24,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PKG = ROOT / "reasoning_gym"
 WORD = re.compile(r"[^\W\d_]{2,}")
 QUIET_CALLS = {"print", "warn", "debug", "info", "warning", "error", "exception", "critical"}
-RNG_METHODS = {"choice", "choices", "sample", "shuffle"}
+QUIET_KWARGS = {"description", "help"}
+RNG_METHODS ={"choice", "choices", "sample", "shuffle"}
 RISKY = re.compile(r"templ|word|name|noun|phrase", re.I)
 
 
@@ -61,6 +62,10 @@ def lint(path: Path, src: str) -> tuple[list[str], list[str]]:
             if name in QUIET_CALLS:
                 for sub in ast.walk(node):
                     skip.add(id(sub))
+            for kw in node.keywords:  # developer-facing labels, e.g. curriculum description=
+                if kw.arg in QUIET_KWARGS:
+                    for sub in ast.walk(kw.value):
+                        skip.add(id(sub))
             if isinstance(fn, ast.Attribute) and name in RNG_METHODS and node.args:
                 arg_src = ast.get_source_segment(src, node.args[0]) or ""
                 if RISKY.search(arg_src):

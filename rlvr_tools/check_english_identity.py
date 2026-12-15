@@ -12,7 +12,8 @@ With --explicit-en the fork side is generated with language="en" passed explicit
 checks that converted tasks treat the explicit option like the default.
 
 Usage: <python> rlvr_tools/check_english_identity.py [--tasks all|a,b] [--n 10] [--seed 42]
-       [--upstream PATH] [--stubs _local/stubs] [--explicit-en]
+       [--upstream PATH] [--stubs _local/stubs] [--explicit-en] [--config JSON]
+--config: extra config fields (JSON object) passed to both sides, e.g. '{"format_style": "natural"}'.
 Writes dumps and the report under _local/out/identity/. Exit 1 on any difference.
 """
 from __future__ import annotations
@@ -32,7 +33,7 @@ def dump(pkg_root: Path, stubs: Path, out: Path, a, language: str | None) -> Non
     env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(pkg_root), str(stubs)]),
                PYTHONHASHSEED="0", PYTHONIOENCODING="utf-8")
     cmd = [sys.executable, str(ROOT / "rlvr_tools" / "dump_items.py"), "--out", str(out),
-           "--tasks", a.tasks, "--n", str(a.n), "--seed", str(a.seed), "--timeout", str(a.timeout)]
+           "--tasks", a.tasks, "--n", str(a.n), "--seed", str(a.seed), "--timeout", str(a.timeout), "--config", a.config]
     if language:
         cmd += ["--language", language]
     # run from a neutral directory so the cwd can't shadow the package under test
@@ -60,6 +61,7 @@ def main() -> int:
     ap.add_argument("--upstream", default=str(ROOT / "_local" / "upstream" / "reasoning-gym"))
     ap.add_argument("--stubs", default=str(ROOT / "_local" / "stubs"))
     ap.add_argument("--explicit-en", action="store_true")
+    ap.add_argument("--config", default="{}")
     a = ap.parse_args()
 
     outdir = ROOT / "_local" / "out" / "identity"

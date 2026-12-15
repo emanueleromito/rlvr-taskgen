@@ -4,6 +4,7 @@ from typing import Any, Literal, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "basic_arithmetic"
 
@@ -23,9 +24,11 @@ class BasicArithmeticDatasetConfig:
     size: int = 500  # Virtual dataset size
     format_style: Literal["simple", "natural"] = "simple"
     whitespace: Literal["no_space", "single", "random"] = "single"  # Whitespace style between terms
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_terms > 0, "min_terms must be positive"
         assert self.max_terms >= self.min_terms, "max_terms must be >= min_terms"
         assert self.min_digits > 0, "min_digits must be positive"
@@ -67,6 +70,7 @@ class BasicArithmeticDataset(ProceduralDataset):
 
     def __init__(self, config: BasicArithmeticDatasetConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict[str, Any]:
         """Generate a single arithmetic task
@@ -240,11 +244,10 @@ class BasicArithmeticDataset(ProceduralDataset):
         """Format the the question with the arithmetic expression"""
 
         if self.config.format_style == "simple":
-            return f"Calculate {expression}."
+            return self.templates["simple_template"].format(expression=expression)
         else:
-            templates = ["What is {0}?", "Solve {0}.", "Compute {0}.", "Evaluate: {0}."]
-            template = rng.choice(templates)
-            return template.format(expression)
+            template = rng.choice(self.templates["question_templates"])
+            return template.format(expression=expression)
 
 
 class BasicArithmeticCurriculum(BaseCurriculum):

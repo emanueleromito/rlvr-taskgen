@@ -9,7 +9,9 @@ line with an "error" field instead of items. Run with PYTHONHASHSEED=0 so set or
 metadata is stable.
 
 Usage: <python> rlvr_tools/dump_items.py --out FILE [--tasks all|a,b] [--n 10] [--seed 42]
-                                         [--language xx] [--timeout 60] [--workers 4]
+                                         [--language xx] [--config JSON]
+                                         [--timeout 60] [--workers 4]
+--config: extra config fields as a JSON object, e.g. '{"format_style": "natural"}'.
 Prints the number of tasks, items, errors and the SHA-256 of the output.
 """
 from __future__ import annotations
@@ -25,10 +27,10 @@ def to_json(obj) -> str:
     return json.dumps(obj, sort_keys=True, ensure_ascii=False, default=repr)
 
 
-def dump_task(name: str, n: int, seed: int, language: str | None) -> list[str]:
+def dump_task(name: str, n: int, seed: int, language: str | None, config: dict) -> list[str]:
     import reasoning_gym
 
-    kwargs = {"seed": seed, "size": n}
+    kwargs = {**config, "seed": seed, "size": n}
     if language is not None:
         kwargs["language"] = language
     ds = reasoning_gym.create_dataset(name, **kwargs)
@@ -57,6 +59,7 @@ def main() -> int:
     ap.add_argument("--n", type=int, default=10)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--language", default=None)
+    ap.add_argument("--config", default="{}")
     ap.add_argument("--timeout", type=int, default=60)
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
@@ -64,7 +67,7 @@ def main() -> int:
     names = task_names(a.tasks)
     out_lines: dict[str, list[str]] = {}
     with mp.Pool(a.workers) as pool:
-        jobs = {t: pool.apply_async(dump_task, (t, a.n, a.seed, a.language)) for t in names}
+        jobs = {t: pool.apply_async(dump_task, (t, a.n, a.seed, a.language, json.loads(a.config))) for t in names}
         for t, job in jobs.items():
             try:
                 out_lines[t] = job.get(timeout=a.timeout)
