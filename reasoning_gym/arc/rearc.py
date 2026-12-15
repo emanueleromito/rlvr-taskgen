@@ -4,7 +4,8 @@ from typing import Any, Callable, Optional
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
-from .board_format import ARC_PROMPT_TEMPLATE, BoardFormattingOptions, format_board, format_board_pair, parse_board
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
+from .board_format import BoardFormattingOptions, format_board, format_board_pair, parse_board
 
 RNG_DIFFICULTY_LEVELS = [0.0, 0.025, 0.05, 0.075, 0.1, 0.125, 0.15, 0.2]
 RNG_DIFFICULTY_RANGES = [
@@ -28,6 +29,7 @@ class ReArcConfig:
     board_format_opts: BoardFormattingOptions = field(default_factory=lambda: BoardFormattingOptions())
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
     rng_difficulty_ranges: list[tuple[float, float]] = field(default_factory=lambda: RNG_DIFFICULTY_RANGES)
     rng_difficulty_weights: list[float] = field(
         default_factory=lambda: [1 / len(RNG_DIFFICULTY_RANGES)] * len(RNG_DIFFICULTY_RANGES)
@@ -38,6 +40,7 @@ class ReArcConfig:
     )
 
     def validate(self):
+        validate_language(DATASET_NAME, self.language)
         assert self.min_examples > 0, "min_examples must be positive"
         assert self.min_examples <= self.max_examples, "min_examples must be <= max_examples"
         assert self.diff_lb <= self.diff_ub, "diff_lb must be <= diff_ub."
@@ -54,7 +57,7 @@ class ReArcDataset(ProceduralDataset):
     def __init__(self, config: ReArcConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
         self.board_format_opts = config.board_format_opts
-        self._prompt_templates = ARC_PROMPT_TEMPLATE
+        self.templates = load_templates(DATASET_NAME, config.language)
         self.diff_lb = config.diff_lb
         self.diff_ub = config.diff_ub
 
@@ -85,14 +88,17 @@ class ReArcDataset(ProceduralDataset):
         num_examples = rng.randint(self.config.min_examples, self.config.max_examples)
         examples = [
             format_board_pair(
-                i + 1, generator(rng, self.diff_lb, self.diff_ub), formatting_options=self.config.board_format_opts
+                i + 1,
+                generator(rng, self.diff_lb, self.diff_ub),
+                formatting_options=self.config.board_format_opts,
+                example_template=self.templates["example_template"],
             )
             for i in range(num_examples)
         ]
         examples = "".join(examples)
         input_grid = format_board(task["input"], self.board_format_opts)
 
-        return self._prompt_templates.format(examples=examples, input_grid=input_grid)
+        return self.templates["prompt_template"].format(examples=examples, input_grid=input_grid)
 
     def __getitem__(self, idx: int) -> dict:
         """

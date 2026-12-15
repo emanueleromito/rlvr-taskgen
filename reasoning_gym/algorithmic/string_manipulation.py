@@ -9,20 +9,8 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
-QUESTION_TEMPLATE = """Your job is to repeatedly transform a string according to a set of rules until no further transformations can be performed, or a state is repeated.
-
-Evaluate the following rules in order, and apply the first applicable rule to the string:
-{rules}
-
-Once you have applied a rule, repeat the process with the new string until no further transformations can be performed (i.e. the string doesn't change), or a state is repeated.
-If a state is repeated, the process is terminated, and the repeated state is discarded (i.e. is not considered as the final answer) and the state before the repeated state is considered as the final answer.
-
-Your output should be the final transformed string after applying all the rules.
-
-Transform the following string according to the above list of rules:
-{string}
-"""
 
 DATASET_NAME = "string_manipulation"
 
@@ -38,9 +26,11 @@ class StringManipulationConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 5 <= self.min_string_length, "Minimum string length should be at least 5"
         assert self.min_string_length <= self.max_string_length, "Minimum string length should be less than maximum"
         assert 3 <= self.min_num_rules, "Minimum number of rules should be at least 3"
@@ -53,86 +43,88 @@ class StringManipulationDataset(ProceduralDataset):
 
     def __init__(self, config: StringManipulationConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
         self.vocabulary = ["a", "b", "c"]
+        rule_texts = self.templates["rules"]
         self.rules = [
             (
-                "If the string prefix is 'ab', replace it with 'ca'.",
+                rule_texts[0],
                 lambda s: ("ca" + s[2:], 1) if s.startswith("ab") else (s, 0),
             ),
             (
-                "If the string suffix is 'ac', replace it with 'cb'.",
+                rule_texts[1],
                 lambda s: (s[:-2] + "cb", 2) if s.endswith("ac") else (s, 0),
             ),
             (
-                "If the string prefix is 'bc', delete the first two characters and append 'aa' to the end.",
+                rule_texts[2],
                 lambda s: (s[2:] + "aa", 3) if s.startswith("bc") else (s, 0),
             ),
             (
-                "If the string suffix is 'bb', delete the last two characters.",
+                rule_texts[3],
                 lambda s: (s[:-2], 4) if s.endswith("bb") else (s, 0),
             ),
             (
-                "If the string prefix is 'cb', replace it with 'aa' and delete the last character.",
+                rule_texts[4],
                 lambda s: ("aa" + s[2:-1], 5) if s.startswith("cb") and len(s) > 1 else (s, 0),
             ),
             (
-                "If the string prefix is 'ca', replace it with 'bb' and append 'c' to the end.",
+                rule_texts[5],
                 lambda s: ("bb" + s[2:] + "c", 6) if s.startswith("ca") else (s, 0),
             ),
             (
-                "If the string suffix is 'cc', replace it with 'b' and prepend 'a' to the start.",
+                rule_texts[6],
                 lambda s: ("a" + s[:-2] + "b", 7) if s.endswith("cc") else (s, 0),
             ),
             (
-                "If the string prefix is 'aa', remove the first character.",
+                rule_texts[7],
                 lambda s: (s[1:], 8) if s.startswith("aa") else (s, 0),
             ),
             (
-                "If the string contains 'abc', replace the first occurrence with 'cab'.",
+                rule_texts[8],
                 lambda s: (s.replace("abc", "cab", 1), 9) if "abc" in s else (s, 0),
             ),
             (
-                "If the string contains 'bca', delete the first occurrence entirely.",
+                rule_texts[9],
                 lambda s: (s.replace("bca", "", 1), 10) if "bca" in s else (s, 0),
             ),
             (
-                "If the string ends with 'ba', replace it with 'ab'.",
+                rule_texts[10],
                 lambda s: (s[:-2] + "ab", 11) if s.endswith("ba") else (s, 0),
             ),
             (
-                "If the string starts with 'cc', remove the first two characters.",
+                rule_texts[11],
                 lambda s: (s[2:], 12) if s.startswith("cc") else (s, 0),
             ),
             (
-                "If the string contains 'acb', replace the first occurrence with its reverse ('bca').",
+                rule_texts[12],
                 lambda s: (s.replace("acb", "bca", 1), 13) if "acb" in s else (s, 0),
             ),
             (
-                "If the string ends with 'ca', remove the last character.",
+                rule_texts[13],
                 lambda s: (s[:-1], 14) if s.endswith("ca") and len(s) > 0 else (s, 0),
             ),
             (
-                "If the string starts with 'bb', remove the second character.",
+                rule_texts[14],
                 lambda s: (s[0] + s[2:], 15) if s.startswith("bb") and len(s) >= 2 else (s, 0),
             ),
             (
-                "If the string ends with 'aa', replace it with 'cc'.",
+                rule_texts[15],
                 lambda s: (s[:-2] + "cc", 16) if s.endswith("aa") else (s, 0),
             ),
             (
-                "If the string contains 'ca' (not at the start), remove the first occurrence found after the first character.",
+                rule_texts[16],
                 lambda s: (s[:idx] + s[idx + 2 :], 17) if (idx := s.find("ca", 1)) != -1 else (s, 0),
             ),
             (
-                "If the string contains an even number of 'b's (and at least one 'b'), append 'ab' at the end.",
+                rule_texts[17],
                 lambda s: (s + "ab", 18) if (s.count("b") > 0 and s.count("b") % 2 == 0) else (s, 0),
             ),
             (
-                "If the string length is greater than 15, remove the middle character.",
+                rule_texts[18],
                 lambda s: (s[: len(s) // 2] + s[len(s) // 2 + 1 :], 19) if len(s) > 15 else (s, 0),
             ),
             (
-                "If the string starts with 'ac', replace the first two characters with 'zz'.",
+                rule_texts[19],
                 lambda s: ("zz" + s[2:], 20) if s.startswith("ac") else (s, 0),
             ),
         ]
@@ -172,13 +164,15 @@ class StringManipulationDataset(ProceduralDataset):
 
         num_rules = rng.randint(self.config.min_num_rules, self.config.max_num_rules)
         selected_rules = rng.sample(self.rules, num_rules)
-        rules_str = "\n".join(f"{i+1}. {rule}" for i, (rule, _) in enumerate(selected_rules))
+        rules_str = "\n".join(
+            self.templates["rule_line_template"].format(number=i + 1, rule=rule) for i, (rule, _) in enumerate(selected_rules)
+        )
 
         states = self._get_all_transforms(string, selected_rules)
         answer = states[-1]
 
         return {
-            "question": QUESTION_TEMPLATE.format(string=string, rules=rules_str),
+            "question": self.templates["question_template"].format(string=string, rules=rules_str),
             "answer": str(answer),
             "metadata": {
                 "source_dataset": DATASET_NAME,

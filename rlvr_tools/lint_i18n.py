@@ -27,13 +27,18 @@ QUIET_CALLS = {"print", "warn", "debug", "info", "warning", "error", "exception"
 QUIET_KWARGS = {"description", "help", "field_name"}
 # file -> functions whose strings never reach the prompt, checked by hand:
 # cryptarithm failure reasons are discarded by the scorer; tower_of_hanoi builds and parses the
-# fixed English answer format ("Move disk X from Peg Y to Peg Z"), kept English by design.
+# fixed English answer format ("Move disk X from Peg Y to Peg Z"), kept English by design;
+# graph_color failure reasons are discarded by the scorer; bf's C-like source is compiled to BF
+# before it reaches the prompt.
 NOT_SHOWN = {
     "cryptarithm.py": {"verify_cryptarithm_solution"},
     "tower_of_hanoi.py": {"_move_disk", "_parse_move"},
+    "graph_color.py": {"verify_graph_coloring_solution"},
+    "bf.py": {"generate_bfit_code"},
 }
 LABEL = re.compile(r"\s*[A-Z]{2,4}\s*")
 IDENT = re.compile(r"[a-z][a-z0-9]*(?:_[a-z0-9]+)+")
+SYMBOLS = re.compile(r"[a-z]{1,3}")  # e.g. "ca" in string_manipulation rules: letters as data, no spaces
 RNG_METHODS ={"choice", "choices", "sample", "shuffle"}
 RISKY = re.compile(r"templ|word|name|noun|phrase", re.I)
 
@@ -47,6 +52,8 @@ def prose_words(node) -> int:
         if IDENT.fullmatch(node.value):  # e.g. 'max_dice_size': a code name, not prose
             return 0
         if LABEL.fullmatch(node.value):  # e.g. ' OUT' in a diagram: a fixed-width symbol label
+            return 0
+        if SYMBOLS.fullmatch(node.value):
             return 0
         return len(WORD.findall(node.value))
     if isinstance(node, ast.JoinedStr):

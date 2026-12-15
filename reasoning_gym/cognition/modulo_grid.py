@@ -5,6 +5,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "modulo_grid"
 
@@ -20,9 +21,11 @@ class ModuloGridConfig:
     max_holes: int = 1
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.size_x > 5, "size_x must be greater than 5"
         assert self.size_y > 5, "size_y must be greater than 5"
         assert self.max_divisor > 0, "max_divisor must be greater than 0"
@@ -99,6 +102,7 @@ class ModuloGridDataset(ProceduralDataset):
 
     def __init__(self, config: ModuloGridConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict:
         """Generate a single NeedleHaystack task
@@ -129,10 +133,7 @@ class ModuloGridDataset(ProceduralDataset):
         for i in range(self.config.max_holes):
             holes_grid[rng.randint(0, len(holes_grid) - 1)][rng.randint(0, len(holes_grid[0]) - 1)] = "❔"
 
-        question = (
-            "Identify the mathematical pattern which defines this grid, then use that pattern to fill in the question marks. Return the entire completed grid as your answer.\n\n"
-            + flatten_grid(holes_grid)
-        )
+        question = self.templates["question_prefix"] + flatten_grid(holes_grid)
 
         return {
             "question": question,

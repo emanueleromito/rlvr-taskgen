@@ -11,14 +11,8 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
-QUESTION_TEMPLATE = """Given two strings representing a ransom note and a magazine, return True if you can construct the ransom note using the letters in the magazine, and False otherwise.
-
-Each letter in the magazine string can only be used once in your ransom note.
-
-Ransom note: {ransom_note}
-Magazine: {magazine}
-"""
 
 DATASET_NAME = "ransom_note"
 
@@ -35,9 +29,11 @@ class RansomNoteConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         # assert 1 <= self.max_note_length <= MAX_NOTE_LENGTH, "max_note_length must be between 1 and MAX_NOTE_LENGTH"
         assert 1 <= self.min_note_length, "min_note_length must be at least 1"
         assert (
@@ -56,6 +52,7 @@ class RansomNoteDataset(ProceduralDataset):
 
     def __init__(self, config: RansomNoteConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
         self.letters = {chr(i) for i in range(ord("a"), ord("z") + 1)}
 
     def _get_inputs(self, rng: Random, note_length: int, magazine_length: int, solvable: bool) -> tuple[str, str]:
@@ -98,7 +95,7 @@ class RansomNoteDataset(ProceduralDataset):
         answer = self._can_construct(ransom_note, magazine)
 
         return {
-            "question": QUESTION_TEMPLATE.format(ransom_note=ransom_note, magazine=magazine),
+            "question": self.templates["question_template"].format(ransom_note=ransom_note, magazine=magazine),
             "answer": str(answer),
             "metadata": {
                 "source_dataset": DATASET_NAME,

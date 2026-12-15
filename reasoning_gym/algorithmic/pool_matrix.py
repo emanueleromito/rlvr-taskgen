@@ -8,17 +8,8 @@ import numpy as np
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
-QUESTION_TEMPLATE = """Your job is to perform max/average pooling on the given matrix.
-The stride is equal to the kernel size, meaning there is no overlap between the pooling regions.
-
-Your output should be a matrix in the same format as the input matrix.
-The output matrix is smaller than the input matrix when the kernel size is greater than 1, and its elements may be floating-point numbers.
-Give elements in the output matrix correct to 2 decimal places.
-
-Perform {pool_type} pooling on the following matrix with a kernel size of {pool_size}:
-{matrix}
-"""
 
 
 DATASET_NAME = "pool_matrix"
@@ -37,9 +28,11 @@ class PoolMatrixConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 2 <= self.min_rows, "min_rows must be at least 2"
         assert self.min_rows <= self.max_rows, "max_rows must be at least min_rows"
         assert 2 <= self.min_cols, "min_cols must be at least 2"
@@ -53,6 +46,7 @@ class PoolMatrixDataset(ProceduralDataset):
 
     def __init__(self, config: PoolMatrixConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _matrix_to_str(self, matrix: np.ndarray) -> str:
         """Get a string representation of the matrix"""
@@ -113,7 +107,9 @@ class PoolMatrixDataset(ProceduralDataset):
         answer_str = self._matrix_to_str(answer)
 
         return {
-            "question": QUESTION_TEMPLATE.format(matrix=matrix_str, pool_type=pool_type, pool_size=pool_size),
+            "question": self.templates["question_template"].format(
+                matrix=matrix_str, pool_type=self.templates[f"pool_type_{pool_type}"], pool_size=pool_size
+            ),
             "answer": answer_str,
             "metadata": {
                 "source_dataset": DATASET_NAME,

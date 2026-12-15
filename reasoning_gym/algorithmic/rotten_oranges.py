@@ -11,20 +11,8 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
-QUESTION_TEMPLATE = """You are given an n x n grid where each cell can have one of three values:
-- 0 representing an empty cell
-- 1 representing a fresh orange
-- 2 representing a rotten orange
-
-Every minute, any fresh orange that is 4-directionally adjacent to a rotten orange becomes rotten.
-
-Your task is determine the minimum number of minutes that must elapse until no cell has a fresh orange.
-If this is impossible, return -1.
-
-Now, determine the minimum number of minutes that must elapse until no cell in the grid below has a fresh orange:
-{matrix}
-"""
 
 DATASET_NAME = "rotten_oranges"
 
@@ -40,9 +28,11 @@ class RottenOrangesConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 2 <= self.min_n, "min_n must be at least 2"
         assert self.min_n <= self.max_n, "min_n must be less than or equal to max_n"
         assert 0 < self.p_oranges <= 1, "p_oranges must be between 0 and 1"
@@ -54,6 +44,7 @@ class RottenOrangesDataset(ProceduralDataset):
 
     def __init__(self, config: RottenOrangesConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _matrix_to_str(self, matrix: list[list[int]]) -> str:
         """Get a string representation of the matrix"""
@@ -119,7 +110,7 @@ class RottenOrangesDataset(ProceduralDataset):
         answer = self._get_answer(matrix)
 
         return {
-            "question": QUESTION_TEMPLATE.format(matrix=matrix_str),
+            "question": self.templates["question_template"].format(matrix=matrix_str),
             "answer": str(answer),
             "metadata": {
                 "source_dataset": DATASET_NAME,

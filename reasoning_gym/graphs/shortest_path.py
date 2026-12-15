@@ -7,26 +7,8 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
-QUESTION_TEMPLATE = """Your task is to find the shortest path from the start to the destination point in a grid.
-
-The grid is represented as a matrix with the following types of cells:
-- *: your starting point
-- #: your destination point
-- O: an open cell
-- X: a blocked cell
-
-Therefore, you need to find the shortest path from * to #, moving only through open cells.
-
-You may only move in four directions: up, down, left, and right.
-
-If there is no path from * to #, simply write "infeasible" (without quotes).
-
-Your output should be a sequence of directions that leads from * to #, e.g. right right down down up left
-
-Now, find the shortest path from * to # in the following grid:
-{grid}
-"""
 
 DATASET_NAME = "shortest_path"
 
@@ -43,9 +25,11 @@ class ShortestPathConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 1 <= self.min_rows, "min_rows must be at least 1"
         assert self.min_rows <= self.max_rows, "min_rows must be less than or equal to max_rows"
         assert 1 <= self.min_cols, "min_cols must be at least 1"
@@ -58,6 +42,7 @@ class ShortestPathDataset(ProceduralDataset):
 
     def __init__(self, config: ShortestPathConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _get_grid(self, rng: Random, rows: int, cols: int) -> list[list[str]]:
         """Generate a random grid with open and blocked cells"""
@@ -158,7 +143,7 @@ class ShortestPathDataset(ProceduralDataset):
         answer_str = " ".join(answer) if answer else "infeasible"
 
         return {
-            "question": QUESTION_TEMPLATE.format(grid=matrix_str),
+            "question": self.templates["question_template"].format(grid=matrix_str),
             "answer": answer_str,
             "metadata": {
                 "source_dataset": DATASET_NAME,

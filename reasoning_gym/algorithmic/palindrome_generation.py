@@ -5,17 +5,8 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
-QUESTION_TEMPALTE = """Your task is, given a list of letters, to form a valid palindrome.
-
-A palindrome is a phrase that reads the same forwards and backwards.
-
-If there are multiple possible answers, only respond with one of them. You must use all the letters provided.
-
-Your output should be a single string, with no spaces or punctuation.
-
-Now, form a valid palindrome using the following letters: {letters}
-"""
 
 
 DATASET_NAME = "palindrome_generation"
@@ -35,10 +26,12 @@ class PalindromeConfig:
     min_length: int = 3
     max_length: int = 10
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
     size: int = 50
 
     def validate(self) -> None:
         """Validate configuration parameters."""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_length >= 1, "min_length must be >= 1"
         assert self.max_length >= self.min_length, "max_length must be >= min_length"
 
@@ -50,6 +43,7 @@ class PalindromeDataset(ProceduralDataset):
 
     def __init__(self, config: PalindromeConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict:
         """
@@ -67,7 +61,7 @@ class PalindromeDataset(ProceduralDataset):
         scrambled_letters = rng.sample(letters, len(letters))  # Scramble the order
         palindrome = self._assemble_palindrome(letters)
         return {
-            "question": QUESTION_TEMPALTE.format(letters=", ".join(scrambled_letters)),
+            "question": self.templates["question_template"].format(letters=", ".join(scrambled_letters)),
             "answer": palindrome,
             "metadata": {
                 "source_dataset": DATASET_NAME,

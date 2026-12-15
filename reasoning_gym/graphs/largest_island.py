@@ -11,17 +11,7 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
-
-QUESTION_TEMPLATE = """You are given the following {rows} x {cols} binary matrix grid:
-{grid}
-
-An island is a group of 1's (representing land) connected 4-directionally (horizontal or vertical).
-You may assume all four edges of the grid are surrounded by water.
-
-The area of an island is the number of cells with a value 1 in the island.
-
-Return the maximum area of an island in grid. If there is no island, return 0.
-"""
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "largest_island"
 
@@ -45,9 +35,11 @@ class LargestIslandConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 1 <= self.min_rows <= self.max_rows, "Invalid rows range"
         assert 1 <= self.min_cols <= self.max_cols, "Invalid cols range"
         assert 0 <= self.min_num_islands <= self.max_num_islands, "Invalid num_islands range"
@@ -59,6 +51,7 @@ class LargestIslandDataset(ProceduralDataset):
 
     def __init__(self, config: LargestIslandConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _is_valid_cell(self, r: int, c: int, rows: int, cols: int) -> bool:
         return 0 <= r < rows and 0 <= c < cols
@@ -138,7 +131,7 @@ class LargestIslandDataset(ProceduralDataset):
         answer = self._get_largest_island(grid)
 
         return {
-            "question": QUESTION_TEMPLATE.format(rows=rows, cols=cols, grid=grid_str),
+            "question": self.templates["question_template"].format(rows=rows, cols=cols, grid=grid_str),
             "answer": str(answer),
             "metadata": {
                 "source_dataset": DATASET_NAME,

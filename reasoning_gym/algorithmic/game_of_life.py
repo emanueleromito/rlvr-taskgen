@@ -7,6 +7,7 @@ import cellpylib as cpl
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "game_of_life"
 
@@ -22,9 +23,11 @@ class GameOfLifeConfig:
     simulation_steps: int = 1
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 3 <= self.grid_size_x <= 999, "grid_size_x must be between 0 and 999"
         assert 3 <= self.grid_size_y <= 999, "grid_size_y must be between 0 and 999"
         assert self.simulation_steps >= 0, "simulation_steps must be gte 0"
@@ -35,11 +38,8 @@ class GameOfLifeDataset(ProceduralDataset):
     """Generates Game of Life games with configurable parameters"""
 
     def __init__(self, config: GameOfLifeConfig):
-        self._prompt_templates = [
-            "What will this Game of Life board look like after {simulation_steps} steps of simulation? Assume a Moore neighborhood and wrapping topology. Reply as array of arrays representing rows in the grid from top to bottom in JSON format. (An empty 3x3 grid would look like this: [[0,0,0],[0,0,0],[0,0,0]])\n\n{board}."
-        ]
-
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self._prompt_templates = load_templates(DATASET_NAME, config.language)["prompt_templates"]
 
     def __getitem__(self, idx: int) -> dict:
         """Generate a single GameOfLife task

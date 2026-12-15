@@ -7,6 +7,7 @@ import bfi
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..data.wordle_words import wordle_words
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 from .contrib.bfit.Compiler import Compiler, Minify
 
 DATASET_NAME = "bf"
@@ -19,9 +20,11 @@ class BFConfig:
     seed: Optional[int] = None
     size: int = 500
     difficulty: int = 1
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.difficulty > 0, "difficulty must be greater than 0"
         assert self.difficulty < 4, "difficulty must be less than 4"
 
@@ -30,11 +33,8 @@ class BFDataset(ProceduralDataset):
     """Generates BF tasks"""
 
     def __init__(self, config: BFConfig):
-        self._prompt_templates = [
-            "This is a BF (Brainf*ck) computer program. What is the output?\n\n{bf_program}\n\nRespond only with the exact output of the program.",
-            "Consider the following BF (Brainf*ck) code. What would it output?\n\n{bf_program}\n\nProvide only the exact output of the code.",
-        ]
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self._prompt_templates = load_templates(DATASET_NAME, config.language)["prompt_templates"]
 
     def __getitem__(self, idx: int) -> dict:
         """Generate a single BF task

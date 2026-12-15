@@ -11,14 +11,8 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
-QUESTION_TEMPLATE = """Given a square matrix, your job is to rotate it clockwise.
-
-Your output should be a matrix in the same format as the input.
-
-Rotate the matrix below by {degrees} degrees clockwise:
-{matrix}
-"""
 
 DATASET_NAME = "rotate_matrix"
 
@@ -34,9 +28,11 @@ class RotateMatrixConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 2 <= self.min_n <= self.max_n, "min_n and max_n must be between 2 and 10"
         assert 0 <= self.min_rotations <= self.max_rotations, "min_rotations must be between 0 and max_rotations"
 
@@ -46,6 +42,7 @@ class RotateMatrixDataset(ProceduralDataset):
 
     def __init__(self, config: RotateMatrixConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _get_matrix(self, rng: Random, n: int) -> list[list[int]]:
         """Generate a random matrix"""
@@ -82,7 +79,7 @@ class RotateMatrixDataset(ProceduralDataset):
         answer_str = self._matrix_to_str(answer)
 
         return {
-            "question": QUESTION_TEMPLATE.format(matrix=matrix_str, degrees=num_rotations * 90),
+            "question": self.templates["question_template"].format(matrix=matrix_str, degrees=num_rotations * 90),
             "answer": answer_str,
             "metadata": {
                 "source_dataset": DATASET_NAME,

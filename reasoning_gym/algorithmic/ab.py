@@ -4,6 +4,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "ab"
 
@@ -58,9 +59,11 @@ class ABConfig:
     seed: Optional[int] = None
     size: int = 500
     length: int = 10
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.length > 0, "length must be greater than 0"
         assert self.size > 0, "size must be greater than 0"
 
@@ -70,6 +73,7 @@ class ABDataset(ProceduralDataset):
 
     def __init__(self, config: ABConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict:
         """Generate a single AB task
@@ -91,28 +95,7 @@ class ABDataset(ProceduralDataset):
         # Via:
         #   https://x.com/VictorTaelin/status/1776248021858111542
         #   https://gist.github.com/VictorTaelin/e514844f4df9e5f182b28e5a07e44b17
-        prompt = f"""A::B is a system with 4 tokens: `A#`, `#A`, `B#` and `#B`.
-
-An A::B program is a sequence of tokens. Example:
-
-    B# A# #B #A B#
-
-To *compute* a program, we must rewrite neighbor tokens, using the rules:
-
-    A# #A ... becomes ... nothing
-    A# #B ... becomes ... #B A#
-    B# #A ... becomes ... #A B#
-    B# #B ... becomes ... nothing
-
-In other words, whenever two neighbor tokens have their '#' facing each-other,
-they must be rewritten according to the corresponding rule.
-
-Now, consider the following program:
-
-{' '.join(initial_program)}
-
-Return the final state of the program.
-"""
+        prompt = self.templates["question_template"].format(program=" ".join(initial_program))
 
         return {
             "question": prompt,

@@ -12,9 +12,9 @@ With --explicit-en the fork side is generated with language="en" passed explicit
 checks that converted tasks treat the explicit option like the default.
 
 Usage: <python> rlvr_tools/check_english_identity.py [--tasks all|a,b] [--n 10] [--seed 42]
-       [--upstream PATH] [--stubs _local/stubs] [--explicit-en] [--config JSON]
+       [--upstream PATH] [--stubs _local/stubs] [--explicit-en] [--config JSON] [--out DIR]
 --config: extra config fields (JSON object) passed to both sides, e.g. '{"format_style": "natural"}'.
-Writes dumps and the report under _local/out/identity/. Exit 1 on any difference.
+Writes dumps and the report under --out (default _local/out/identity/; give each parallel run its own). Exit 1 on any difference.
 """
 from __future__ import annotations
 
@@ -62,9 +62,10 @@ def main() -> int:
     ap.add_argument("--stubs", default=str(ROOT / "_local" / "stubs"))
     ap.add_argument("--explicit-en", action="store_true")
     ap.add_argument("--config", default="{}")
+    ap.add_argument("--out", default=str(ROOT / "_local" / "out" / "identity"))
     a = ap.parse_args()
 
-    outdir = ROOT / "_local" / "out" / "identity"
+    outdir = Path(a.out).resolve()
     outdir.mkdir(parents=True, exist_ok=True)
     up_out, up2_out, fork_out = outdir / "upstream.jsonl", outdir / "upstream_2.jsonl", outdir / "fork.jsonl"
     dump(Path(a.upstream), Path(a.stubs), up_out, a, None)

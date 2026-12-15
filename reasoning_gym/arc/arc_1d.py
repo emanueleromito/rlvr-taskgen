@@ -5,6 +5,7 @@ from typing import Optional
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..dataset import ProceduralDataset
 from ..factory import register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "arc_1d"
 
@@ -18,9 +19,11 @@ class Arc1DConfig:
     num_train: int = 3  # Number of training examples
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_size >= 8, "min_size must be >= 8"
         assert self.max_size >= self.min_size, "max_size must be >= min_size"
         assert self.num_train > 0, "num_train must be positive"
@@ -45,6 +48,7 @@ class Arc1DDataset(ProceduralDataset):
         from .arc_1d_tasks import ARC_1D_TASKS
 
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
         self.ARC_1D_TASKS = ARC_1D_TASKS
         self.task_names = list(ARC_1D_TASKS.keys())
 
@@ -84,20 +88,18 @@ class Arc1DDataset(ProceduralDataset):
             test_example = task_func(rng, size, **task_kwargs)
 
         # Format question
-        question = "Find the common rule that maps an input grid to an output grid, given the examples below.\n\n"
+        question = self.templates["intro"]
 
         # Add training examples
         for i, example in enumerate(train_examples, 1):
-            question += f"Example {i}:\n"
-            question += "Input:  " + " ".join(str(x) for x in example["input"]) + "\n"
-            question += "Output: " + " ".join(str(x) for x in example["output"]) + "\n\n"
+            question += self.templates["example_template"].format(
+                index=i,
+                input=" ".join(str(x) for x in example["input"]),
+                output=" ".join(str(x) for x in example["output"]),
+            )
 
         # Add test input
-        question += "Below is a test input grid. Predict the corresponding output grid by applying the rule you found. "
-        question += "Describe how you derived the rule and your overall reasoning process in detail before you submit your answer. "
-        question += "Your final answer should be just the test output grid itself.\n\n"
-        question += "Input:\n"
-        question += " ".join(str(x) for x in test_example["input"])
+        question += self.templates["test_template"].format(input=" ".join(str(x) for x in test_example["input"]))
 
         return {
             "question": question,

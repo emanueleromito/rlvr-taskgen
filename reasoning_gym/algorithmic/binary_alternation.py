@@ -9,16 +9,7 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
-
-QUESTION_TEMPLATE = """Given a binary string, return the minimum number of character swaps to make it alternating, or -1 if it is impossible.
-
-The string is called alternating if no two adjacent characters are equal. For example, the strings "010" and "1010" are alternating, while the string "0100" is not.
-
-Any two characters may be swapped, even if they are not adjacent.
-
-Now, determine the minimum number of swaps to make the following binary string alternating: {string}
-"""
-
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "binary_alternation"
 
@@ -33,9 +24,11 @@ class BinaryAlternationConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 1 <= self.min_n, "Minimum number of bits must be at least 1"
         assert self.min_n <= self.max_n, "Minimum number of bits must be <= maximum number of bits"
         assert 0 <= self.p_solvable <= 1, "Probability of generating a 1 must be in [0, 1]"
@@ -46,6 +39,7 @@ class BinaryAlternationDataset(ProceduralDataset):
 
     def __init__(self, config: BinaryAlternationConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _get_binary_string(self, rng: Random, n: int, solvable: bool) -> str:
         ones, zeros = n // 2, n // 2
@@ -105,7 +99,7 @@ class BinaryAlternationDataset(ProceduralDataset):
         answer = self._get_answer(string)
 
         return {
-            "question": QUESTION_TEMPLATE.format(string=string),
+            "question": self.templates["question_template"].format(string=string),
             "answer": str(answer),
             "metadata": {
                 "source_dataset": DATASET_NAME,

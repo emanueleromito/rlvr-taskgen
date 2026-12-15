@@ -4,16 +4,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
-
-QUESTION_TEMPLATE = """Your task is to count how many rectangles are present in an ASCII grid.
-
-Single rectangles are outlined with a '#', overlapping rectangles (max 2) are shown with '█'.
-
-Your output should be a single number, representing the total count of rectangles.
-
-Now, it's your turn. How many rectangles do you see in the grid below?
-{puzzle}
-"""
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "rectangle_count"
 CONST_TERM = 0.8
@@ -91,9 +82,11 @@ class RectangleCountConfig:
     height: int = 80
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.width >= 10, "width must be gte 10"
         assert self.height >= 10, "height must be gte 10"
 
@@ -103,6 +96,7 @@ class RectangleCountDataset(ProceduralDataset):
 
     def __init__(self, config: RectangleCountConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict:
         """Generate a single RectangleCount task
@@ -119,7 +113,7 @@ class RectangleCountDataset(ProceduralDataset):
         puzzle, answer = draw_rectangles_with_overlap(target, self.config.width, self.config.height, rng)
 
         return {
-            "question": QUESTION_TEMPLATE.format(puzzle=puzzle),
+            "question": self.templates["question_template"].format(puzzle=puzzle),
             "answer": str(answer),
             "metadata": {
                 "source_dataset": DATASET_NAME,

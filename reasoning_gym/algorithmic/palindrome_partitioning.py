@@ -12,17 +12,8 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
-QUESTION_TEMPLATE = """Given a string, partition it such that every substring is a palindrome.
-
-A palindrome is a word that reads the same backward as forward.
-
-You may return all possible palindrome partitioning in any order.
-
-Your output should be a list of lists, where each list represents a palindrome partition, e.g. [["a","a","b"],["aa","b"]].
-
-Partition the following string into palindromes: {string}
-"""
 
 DATASET_NAME = "palindrome_partitioning"
 
@@ -38,9 +29,11 @@ class PalindromePartitioningConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 1 <= self.min_string_len, "Minimum string length must be at least 1"
         assert self.min_string_len <= self.max_string_len, "Minimum string length must be less than or equal to maximum"
         assert 1 <= self.min_substring_palindrome_len, "Minimum substring palindrome length must be at least 1"
@@ -57,6 +50,7 @@ class PalindromePartitioningDataset(ProceduralDataset):
 
     def __init__(self, config: PalindromePartitioningConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _sort_list(self, lst: list[list[str]]) -> list[list[str]]:
         """Sort the list of palindrome partitions"""
@@ -137,7 +131,7 @@ class PalindromePartitioningDataset(ProceduralDataset):
         answer_str = json.dumps(answer)
 
         return {
-            "question": QUESTION_TEMPLATE.format(string=string),
+            "question": self.templates["question_template"].format(string=string),
             "answer": answer_str,
             "metadata": {
                 "source_dataset": DATASET_NAME,

@@ -27,6 +27,7 @@ def test_lint_catches_prose_and_concatenation():
     assert ":11 " not in out                       # snake_case identifier is not prose
     assert ":12 " not in out                       # ' OUT' diagram label is not a sentence
     assert ":13 " not in out                       # field_name= label is ignored
+    assert ":14 " not in out                       # short letter tokens are data, not prose
 
 
 def test_templates_catch_length_placeholder_llama_and_banned_language():

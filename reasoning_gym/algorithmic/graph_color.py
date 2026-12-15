@@ -5,6 +5,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "graph_color"
 
@@ -163,9 +164,11 @@ class GraphColorConfig:
     edge_probability: float = 0.1
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.edge_probability < 1, "edge_probability must be less than 1"
 
 
@@ -174,6 +177,7 @@ class GraphColorDataset(ProceduralDataset):
 
     def __init__(self, config: GraphColorConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict:
         """Generate a single GraphColor task
@@ -202,14 +206,9 @@ class GraphColorDataset(ProceduralDataset):
                 num_vertices = rng.randint(self.config.min_num_vertices, self.config.max_num_vertices)
 
         edges = str(puzzle["edges"])
-        question = f"""Please provide a coloring for this graph such that every vertex is not connected to a vertex of the same color. The graph has these properties:
-
-Vertices: {puzzle["vertices"]}
-Edges: {edges}
-Possible colors: {puzzle["color_options"]}
-
-Return your solution as a JSON map of vertices to colors. (For example: {{"0": 1, "1": 2, "2": 3}}.)
-"""
+        question = self.templates["question_template"].format(
+            vertices=puzzle["vertices"], edges=edges, colors=puzzle["color_options"]
+        )
 
         return {
             "question": question,

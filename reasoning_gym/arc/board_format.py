@@ -1,16 +1,5 @@
 from dataclasses import dataclass, field
 
-ARC_PROMPT_TEMPLATE = """Find the common rule that maps an input grid to an output grid, given the examples below.
-
-{examples}
-Below is a test input grid. Predict the corresponding output grid by applying the rule you found.
-Your final answer should just be the text output grid itself.
-
-Input:
-{input_grid}
-"""
-
-
 @dataclass
 class BoardFormattingOptions:
     alphabet: list[str] = field(default_factory=lambda: [str(i) for i in range(10)])
@@ -66,9 +55,10 @@ def format_board_pair(
     index: int,
     pair: dict[str, list[list[int]]],
     formatting_options: BoardFormattingOptions,
+    example_template: str,
 ) -> str:
     """
-    Format a board pair as a string
+    Format a board pair as a string; `example_template` has {index}, {input} and {output}
     """
     input_element = format_board(
         pair["input"],
@@ -78,7 +68,7 @@ def format_board_pair(
         pair["output"],
         formatting_options=formatting_options,
     )
-    return f"Example {index}:\n\nInput:\n{input_element}\nOutput:\n{output_element}\n\n"
+    return example_template.format(index=index, input=input_element, output=output_element)
 
 
 def parse_board(formatted_str: str, formatting_options: BoardFormattingOptions) -> tuple[tuple[int, ...], ...]:

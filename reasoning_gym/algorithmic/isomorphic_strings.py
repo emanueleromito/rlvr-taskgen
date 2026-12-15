@@ -12,16 +12,8 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
-QUESTION_TEMPLATE = """Two strings are isomorphic if the characters in one string can be replaced to get the second string.
-
-All occurrences of a character must be replaced with another character while preserving the order of characters.
-
-No two characters may map to the same character, but a character may map to itself.
-
-Return True if the following two strings are isomorphic, or False otherwise:
-{s} {t}
-"""
 
 
 DATASET_NAME = "isomorphic_strings"
@@ -37,9 +29,11 @@ class IsomorphicStringsConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert (
             2 <= self.min_string_length <= self.max_string_length
         ), "min_string_length must be between 2 and max_string_length"
@@ -51,6 +45,7 @@ class IsomorphicStringsDataset(ProceduralDataset):
 
     def __init__(self, config: IsomorphicStringsConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
         self.letters = {chr(i) for i in range(ord("a"), ord("z") + 1)}
 
     def _check_isomorphic(self, s: str, t: str) -> bool:
@@ -107,7 +102,7 @@ class IsomorphicStringsDataset(ProceduralDataset):
         answer = self._check_isomorphic(s, t)
 
         return {
-            "question": QUESTION_TEMPLATE.format(s=s, t=t),
+            "question": self.templates["question_template"].format(s=s, t=t),
             "answer": str(answer),
             "metadata": {
                 "source_dataset": DATASET_NAME,

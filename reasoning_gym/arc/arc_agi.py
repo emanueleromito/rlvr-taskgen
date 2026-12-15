@@ -5,7 +5,6 @@ from typing import Any, Callable, Optional
 import arckit
 
 from reasoning_gym.arc.board_format import (
-    ARC_PROMPT_TEMPLATE,
     BoardFormattingOptions,
     format_board,
     format_board_pair,
@@ -13,6 +12,7 @@ from reasoning_gym.arc.board_format import (
 )
 from reasoning_gym.dataset import ProceduralDataset
 from reasoning_gym.factory import register_dataset
+from reasoning_gym.i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 
@@ -42,8 +42,10 @@ class ArcAgiConfig:
 
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
+        validate_language(DATASET_NAME, self.language)
         assert self.size > 0, "Size of dataset must be positive."
         valid_rotations = ["90", "180", "270"]
         valid_mirrors = ["horizontal", "vertical", "diagonal", "counterdiagonal"]
@@ -107,7 +109,7 @@ class ArcAgiDataset(ProceduralDataset):
     def __init__(self, config: ArcAgiConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
         self.board_format_opts = config.board_format_opts
-        self._prompt_templates = ARC_PROMPT_TEMPLATE
+        self.templates = load_templates(DATASET_NAME, config.language)
 
         self._tasks = {}
         train_set, eval_set = arckit.load_data()
@@ -178,7 +180,12 @@ class ArcAgiDataset(ProceduralDataset):
             rng.shuffle(augmented_train)
 
         examples = [
-            format_board_pair(i + 1, p, formatting_options=self.config.board_format_opts)
+            format_board_pair(
+                i + 1,
+                p,
+                formatting_options=self.config.board_format_opts,
+                example_template=self.templates["example_template"],
+            )
             for i, p in enumerate(augmented_train)
         ]
         examples = "".join(examples)
@@ -190,7 +197,7 @@ class ArcAgiDataset(ProceduralDataset):
         test_input = format_board(augmented_test_input, self.board_format_opts)
         test_output = format_board(augmented_test_output, self.board_format_opts)
 
-        input_prompt = self._prompt_templates.format(examples=examples, input_grid=test_input)
+        input_prompt = self.templates["prompt_template"].format(examples=examples, input_grid=test_input)
 
         def totuple(board: list[list[int]]) -> tuple[tuple[int, ...], ...]:
             return tuple(tuple(r) for r in board)

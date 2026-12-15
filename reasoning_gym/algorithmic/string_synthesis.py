@@ -9,24 +9,8 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
-QUESTION_TEMPLATE = """There are nine different blocks [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C)
-1. One [A], one [B], and one [C] can be combined to form one {{A}}.
-2. One [A] and one [B] can be combined to form one {{C}}.
-3. One [B] and one [C] can be combined to form one {{B}}.
-4. Two [C] can be combined to form one {{C}}.
-5. One {{A}} and one {{C}} can be combined to form one (A) and one (B).
-6. Two {{B}} can be combined to form one (C).
-
-Given a certain number of initial blocks, your job is to cycle through the rules 1-6 above, synthesizing new blocks until no more rules can be applied, or until a state (counts of each block type) is repeated.
-In the case a state is repeated the answer is the state before the repetition!
-
-The output should be the count of each block type after the rules have been applied in the order they are listed above.
-For example 1 0 3 0 2 0 0 0 1 means that you have 1 [A] 0 [B] 3 [C] 0 {{A}} 2 {{B}} 0 {{C}} 0 (A) 0 (B) 1 (C).
-
-Now, you have {A_square} [A], {B_square} [B], and {C_square} [C] blocks. Provide the count of each block type after applying the above rules.
-Note: Apply the rules at most {max_iterations} times. If the rules cannot be applied anymore, or if you have reached the maximum number of iterations, stop and provide the current counts.
-"""
 
 
 DATASET_NAME = "string_synthesis"
@@ -42,9 +26,11 @@ class StringSynthesisConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 0 <= self.min_initial_blocks, "min_initial_blocks must be non-negative"
         assert (
             self.min_initial_blocks <= self.max_initial_blocks
@@ -57,6 +43,7 @@ class StringSynthesisDataset(ProceduralDataset):
 
     def __init__(self, config: StringSynthesisConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _apply_rule(self, counts: list[int]) -> list[int]:
         """
@@ -125,7 +112,7 @@ class StringSynthesisDataset(ProceduralDataset):
         answer_str = " ".join(str(x) for x in answer)
 
         return {
-            "question": QUESTION_TEMPLATE.format(
+            "question": self.templates["question_template"].format(
                 A_square=A_square,
                 B_square=B_square,
                 C_square=C_square,

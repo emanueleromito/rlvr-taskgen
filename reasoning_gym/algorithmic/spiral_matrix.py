@@ -11,23 +11,8 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
-QUESTION_TEMPLATE = """Given a matrix, your job is to generate a list of elements in spiral order, starting from the top-left element.
-
-The spiral order is clockwise, starting from the top-left corner. More precisely:
-- Start from the top-left corner and move right along the top row.
-- Move down along the right column.
-- Move left along the bottom row.
-- Move up along the left column.
-- Repeat the steps for the inner elements of the matrix until every entry is visited.
-
-Hint: Think of peeling the matrix layer by layer from the outside inward. Each layer forms a rectangular frame, and you traverse each frame clockwise starting from its top-left corner.
-
-Your output should be a space-separated list of integers, e.g. 1 2 3 4 5 6
-
-For the matrix below, what is the list of elements in spiral order?
-{matrix}
-"""
 
 
 DATASET_NAME = "spiral_matrix"
@@ -42,9 +27,11 @@ class SpiralMatrixConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 2 <= self.min_n <= self.max_n, "min_n must be between 2 and max_n"
 
 
@@ -53,6 +40,7 @@ class SpiralMatrixDataset(ProceduralDataset):
 
     def __init__(self, config: SpiralMatrixConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _get_matrix(self, rng: Random, n: int) -> list[list[int]]:
         """Generate a random matrix"""
@@ -114,7 +102,7 @@ class SpiralMatrixDataset(ProceduralDataset):
         answer_str = self._list_to_str(answer)
 
         return {
-            "question": QUESTION_TEMPLATE.format(matrix=matrix_str),
+            "question": self.templates["question_template"].format(matrix=matrix_str),
             "answer": answer_str,
             "metadata": {
                 "source_dataset": DATASET_NAME,

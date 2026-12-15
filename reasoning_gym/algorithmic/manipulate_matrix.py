@@ -9,14 +9,8 @@ import numpy as np
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
-QUESTION_TEMPLATE = """For the following matrix:
-{matrix}
-
-Perform the following series of operations in order:
-- Identity transformation, i.e. no change
-{operations}
-"""
 
 DATASET_NAME = "manipulate_matrix"
 
@@ -52,9 +46,11 @@ class ManipulateMatrixConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 2 <= self.min_rows, "min_rows must be at least 2"
         assert 2 <= self.min_cols, "min_cols must be at least 2"
         assert self.min_rows <= self.max_rows, "max_rows must be at least min_rows"
@@ -87,6 +83,7 @@ class ManipulateMatrixDataset(ProceduralDataset):
 
     def __init__(self, config: ManipulateMatrixConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
         self._rotations = {
             "90": self._rot90,
             "180": self._rot180,
@@ -227,40 +224,40 @@ class ManipulateMatrixDataset(ProceduralDataset):
                     {
                         "transform": transform,
                         "degrees": rotation,
-                        "instruction": f"- Rotate the matrix {rotation} degrees",
+                        "instruction": self.templates["op_rotate"].format(degrees=rotation),
                     }
                 )
             # Horizontal mirror
             if transform == "hmirror":
                 answer = self._hmirror(answer)
-                operations.append({"transform": transform, "instruction": "- Horizontally mirror the matrix"})
+                operations.append({"transform": transform, "instruction": self.templates["op_hmirror"]})
             # Vertical mirror
             if transform == "vmirror":
                 answer = self._vmirror(answer)
-                operations.append({"transform": transform, "instruction": "- Vertically mirror the matrix"})
+                operations.append({"transform": transform, "instruction": self.templates["op_vmirror"]})
             # Diagonal mirror
             if transform == "dmirror":
                 answer = self._dmirror(answer)
-                operations.append({"transform": transform, "instruction": "- Mirror the matrix along the diagonal"})
+                operations.append({"transform": transform, "instruction": self.templates["op_dmirror"]})
             # Counterdiagonal mirror
             if transform == "cmirror":
                 answer = self._cmirror(answer)
                 operations.append(
-                    {"transform": transform, "instruction": "- Mirror the matrix along the counterdiagonal"}
+                    {"transform": transform, "instruction": self.templates["op_cmirror"]}
                 )
             # Map a value to another
             if transform == "map":
                 a, b = rng.sample(range(10), 2)
                 answer = self._map(answer, a, b)
                 operations.append(
-                    {"transform": transform, "from": a, "to": b, "instruction": f"- Map each occurrence of {a} to {b}"}
+                    {"transform": transform, "from": a, "to": b, "instruction": self.templates["op_map"].format(a=a, b=b)}
                 )
             # Set elements divisible by k to zero
             if transform == "zero_divisible":
                 k = rng.randint(1, 9)
                 answer = self._zero_divisible(answer, k)
                 operations.append(
-                    {"transform": transform, "k": k, "instruction": f"- Set all elements divisible by {k} to zero"}
+                    {"transform": transform, "k": k, "instruction": self.templates["op_zero_divisible"].format(k=k)}
                 )
             # Crop the matrix
             if transform == "crop":
@@ -276,34 +273,36 @@ class ManipulateMatrixDataset(ProceduralDataset):
                         "row_end": row_end,
                         "col_start": col_start,
                         "col_end": col_end,
-                        "instruction": f"- Crop the matrix to rows {row_start}-{row_end} and columns {col_start}-{col_end} (1-indexed)",
+                        "instruction": self.templates["op_crop"].format(
+                            row_start=row_start, row_end=row_end, col_start=col_start, col_end=col_end
+                        ),
                     }
                 )
             # Remove every nth row
             if transform == "remove_every_nth_row" and num_rows(answer) > 1:
                 n = rng.randint(2, num_rows(answer))
                 answer = self._remove_every_nth_row(answer, n)
-                formatting = "st" if n == 1 else "nd" if n == 2 else "th"
+                suffix = "n2" if n == 2 else "other"
                 operations.append(
-                    {"transform": transform, "n": n, "instruction": f"- Remove every {n}-{formatting} row (1-indexed)"}
+                    {"transform": transform, "n": n, "instruction": self.templates[f"op_remove_row_{suffix}"].format(n=n)}
                 )
             # Remove every nth column
             if transform == "remove_every_nth_col" and num_cols(answer) > 1:
                 n = rng.randint(2, num_cols(answer))
                 answer = self._remove_every_nth_col(answer, n)
-                formatting = "st" if n == 1 else "nd" if n == 2 else "th"
+                suffix = "n2" if n == 2 else "other"
                 operations.append(
                     {
                         "transform": transform,
                         "n": n,
-                        "instruction": f"- Remove every {n}-{formatting} column (1-indexed)",
+                        "instruction": self.templates[f"op_remove_col_{suffix}"].format(n=n),
                     }
                 )
 
         answer_str = self._matrix_to_str(answer)
 
         return {
-            "question": QUESTION_TEMPLATE.format(
+            "question": self.templates["question_template"].format(
                 matrix=matrix_str, operations="\n".join(op["instruction"] for op in operations)
             ),
             "answer": answer_str,

@@ -10,20 +10,8 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
-QUESTION_TEMPLATE = """Given a string consisting of characters A, B, C, D, and E, your job is to insert a character according to the following pattern:
-1. If there is a substring ABCD in the string, insert the character A after the substring.
-2. If there is a substring BCDE in the string, insert the character B after the substring.
-3. If there is a substring CDEA in the string, insert the character C after the substring.
-4. If there is a substring DEAB in the string, insert the character D after the substring.
-5. If there is a substring EABC in the string, insert the character E after the substring.
-
-Once you have inserted a character, you have to skip over the substring and the inserted character and continue the search from the next character.
-
-Your output should be a string that has been modified according to the pattern.
-
-Given the following string, provide the answer after inserting the characters according to the pattern: {string}
-"""
 
 
 DATASET_NAME = "string_insertion"
@@ -38,9 +26,11 @@ class StringInsertionConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 5 <= self.min_string_length, "Minimum string length should be at least 5"
         assert self.min_string_length <= self.max_string_length, "Minimum string length should be less than maximum"
 
@@ -50,6 +40,7 @@ class StringInsertionDataset(ProceduralDataset):
 
     def __init__(self, config: StringInsertionConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
         self.vocabulary = ["A", "B", "C", "D", "E"]
         self.insertion_rules = [
             ("ABCD", "A"),
@@ -103,7 +94,7 @@ class StringInsertionDataset(ProceduralDataset):
         answer = self._get_answer(string)
 
         return {
-            "question": QUESTION_TEMPLATE.format(string=string),
+            "question": self.templates["question_template"].format(string=string),
             "answer": str(answer),
             "metadata": {
                 "source_dataset": DATASET_NAME,

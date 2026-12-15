@@ -9,23 +9,10 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "path_star"
 
-PROMPT_TEMPLATE = """
-Find a path from the start node to the goal node in the following path-star graph.
-Respond with only the sequence of node labels in the path, including the start and goal nodes.
-Separate node labels with a single space.
-
-The graph is represented as a list of edges, where each edge is defined by two node labels.
-The edges are separated by a vertical bar '|'. Then, the start and goal nodes are specified after a slash '/'.
-
-Example:
-|1 2|1 3|2 4|3 5/1 5 = 1 3 5
-
-Solve the following task:
-{task}
-"""
 
 
 @dataclass
@@ -41,9 +28,11 @@ class PathStarConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.degree >= 2, "degree must be at least 2"
         assert self.min_path_length >= 2, "min_path_length must be at least 2"
         assert self.min_path_length <= self.max_path_length, "min_path_length must be <= max_path_length"
@@ -57,6 +46,7 @@ class PathStarDataset(ProceduralDataset):
 
     def __init__(self, config: PathStarConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def score_answer(self, answer: Optional[str], entry: dict[str, Any]) -> float:
         """Score an answer. Path is unique in a star graph, so only exact match counts."""
@@ -103,7 +93,7 @@ class PathStarDataset(ProceduralDataset):
             prefix = f"{edges_str}/{goal} {center} = "
         else:
             prefix = f"{edges_str}/{center} {goal} = "
-        question = PROMPT_TEMPLATE.format(task=prefix)
+        question = self.templates["question_template"].format(task=prefix)
 
         # gold path
         gold = [center] + goal_path

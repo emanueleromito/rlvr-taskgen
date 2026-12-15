@@ -1,0 +1,22 @@
+# Context for the wording harness (WORDING.md). Sent to the model in English; not task wording.
+notes: >
+  Asks to apply a series of operations, in order, to a matrix. {matrix} is the matrix (lines of digits
+  separated by single spaces; keep the placeholder). {operations} is replaced by the operation lines
+  (one per line), each rendered from an op_* key; the fixed first operation "Identity transformation"
+  (no change) is written in question_template and must stay a bullet line starting with "- ". Every op_*
+  key is one bullet line starting with "- ": op_rotate (rotate the matrix {degrees} degrees; degrees is
+  90, 180, 270 or 360, clockwise); op_hmirror (flip top-bottom, horizontal mirror); op_vmirror (flip
+  left-right, vertical mirror); op_dmirror (mirror along the main diagonal, i.e. transpose); op_cmirror
+  (mirror along the counterdiagonal); op_map (replace every digit {a} by digit {b}); op_zero_divisible
+  (set every element divisible by {k} to zero); op_crop (keep rows {row_start} to {row_end} and columns
+  {col_start} to {col_end}, 1-indexed, ends included); op_remove_row_* / op_remove_col_* (remove every
+  {n}-th row or column, counting from 1; "_n2" is used when n is 2 and "_other" for every other n, so
+  both may use the same wording unless the language needs an ordinal ending that depends on n; keep
+  "{n}" and the "(1-indexed)" idea). The answer is the final matrix, digits separated by single spaces,
+  rows separated by newlines, no other text. Keep the final newline.
+samples:
+  - {matrix: "1 2 3\n4 5 6\n7 8 9", operations: {ref: op_rotate, args: {degrees: 90}}}
+  - {matrix: "3 0 7 1\n9 4 4 2\n6 8 5 0", operations: {ref: op_crop, args: {row_start: 1, row_end: 2, col_start: 2, col_end: 4}}}
+  - {matrix: "3 0 7 1\n9 4 4 2\n6 8 5 0", operations: {ref: op_remove_row_n2, args: {n: 2}}}
+  - {matrix: "3 0 7 1\n9 4 4 2\n6 8 5 0", operations: {ref: op_map, args: {a: 4, b: 9}}}
+  - {matrix: "3 0 7 1\n9 4 4 2\n6 8 5 0", operations: {ref: op_zero_divisible, args: {k: 3}}}

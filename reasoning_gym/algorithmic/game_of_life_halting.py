@@ -6,6 +6,7 @@ import cellpylib as cpl
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "game_of_life_halting"
 
@@ -21,9 +22,11 @@ class GameOfLifeHaltingConfig:
     max_simulation_steps: int = 20
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.difficulty in (1, 2, 3), "difficulty must be one of (1, 2, 3)"
         if self.difficulty == 1:
             assert self.grid_size_x >= 7, "grid_size_x must be gte 7 (difficulty 1)"
@@ -268,6 +271,7 @@ class GameOfLifeHaltingDataset(ProceduralDataset):
 
     def __init__(self, config: GameOfLifeHaltingConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict:
         """Generate a single GameOfLife task
@@ -355,10 +359,8 @@ class GameOfLifeHaltingDataset(ProceduralDataset):
         board_str = str(initial_board)
 
         # Create the question string.
-        question = (
-            f"This is a 'Game of Life' grid. We consider a game halted if there are no cells alive.\n"
-            f"Will this game halt at or before {self.config.max_simulation_steps} steps? Assume a Moore neighborhood and wrapping topology. If it will halt, reply 'True'. If it won't halt, reply 'False'.\n\n"
-            f"Initial board:\n{board_str}"
+        question = self.templates["question_template"].format(
+            max_simulation_steps=self.config.max_simulation_steps, board=board_str
         )
 
         return {

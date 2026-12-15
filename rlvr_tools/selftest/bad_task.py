@@ -11,3 +11,4 @@ def make(rng, n, noun):
     k = cfg.get("min_board_size_value")
     s = "-" * n + " OUT"
     Attr(field_name="number of moves in total")
+t = "ca" + s[2:]
