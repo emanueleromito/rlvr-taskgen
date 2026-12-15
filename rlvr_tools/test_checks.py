@@ -29,7 +29,8 @@ def test_lint_catches_prose_and_concatenation():
 def test_templates_catch_length_placeholder_llama_and_banned_language():
     code, out = run(HERE / "check_templates.py", "--root", FIX / "tpl")
     assert code == 1
-    assert "drafted by a Llama model" in out
+    assert "it.yaml: drafted by 'llama'" in out
+    assert "fr.yaml: drafted by 'claude'" in out  # fr.yaml is otherwise valid
     assert "list length 3 != English 4" in out
     assert "placeholders ['expr'] != English ['0']" in out
     assert "language 'ru' not allowed" in out

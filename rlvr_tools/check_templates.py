@@ -8,7 +8,8 @@ Errors (exit 1):
   - a list has a different length than in English                         T1
   - a string has a different set of {placeholders} than in English        T2
   - empty string
-  - _meta missing, or drafted_by missing, or drafted_by mentions llama    T11
+  - _meta missing, or drafted_by missing, or drafted_by names a banned
+    drafter (llama, claude, anthropic)                                    T11
 Warnings (no failure):
   - string identical to English (possibly untranslated)                   T9
   - reviewed_by is null (unreviewed)
@@ -27,6 +28,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+BANNED_DRAFTERS = ("llama", "claude", "anthropic")  # T11
 
 sys.path.insert(0, str(ROOT))
 from reasoning_gym.i18n.languages import BANNED, RELEASE_LANGUAGES as ALLOWED  # noqa: E402  single source
@@ -91,8 +93,10 @@ def check_task(task_dir: Path, errs: list[str], warns: list[str]) -> int:
         if not isinstance(meta, dict) or not meta.get("drafted_by"):
             errs.append(f"{where}: _meta.drafted_by missing (T11)")
         else:
-            if "llama" in str(meta.get("drafted_by")).lower():
-                errs.append(f"{where}: drafted by a Llama model (T11, never allowed)")
+            drafter = str(meta.get("drafted_by")).lower()
+            for banned in BANNED_DRAFTERS:
+                if banned in drafter:
+                    errs.append(f"{where}: drafted by '{banned}' (T11, never allowed)")
             if lang != "en" and not meta.get("reviewed_by"):
                 warns.append(f"{where}: unreviewed")
         if lang == "en":
