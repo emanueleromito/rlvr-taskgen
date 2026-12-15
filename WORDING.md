@@ -7,13 +7,16 @@ How task wording gets into languages nobody on the team reads. Script:
 
 For one task and a list of languages, each language is handled on its own:
 
-1. **Draft.** The model rewrites `en.yaml` in the target language. Same prompt as
-   `rlvr_tools/draft_templates.py`.
+1. **Draft.** The model rewrites `en.yaml` in the target language. The prompt includes the
+   task notes from `rlvr_tools/wording_tasks/<task>.yaml` (what the solver must do, which
+   verbs are wrong), written in English by whoever converts the task.
 2. **Structure check (local, no model).** Same keys, same list lengths, same `{placeholders}`
-   (T1, T2). Items in a list are distinct. Strings are not left in English (T9).
+   (T1, T2). Items in a list are not near-duplicates (same apart from case, punctuation, spacing),
+   unless English has the same pair. Strings are not left in English (T9).
 3. **Back-translation.** A fresh request translates the draft back to English, literally.
 4. **Judge.** A fresh request sees, for each string, the English, the draft and the
-   back-translation. It answers `ok` or a reason: the instruction changed, something was
+   back-translation, plus the string rendered with the sample values from the task file, so
+   grammar around the value (case endings, articles, agreement) can be checked. It answers `ok` or a reason: the instruction changed, something was
    added or lost, or the wording is unnatural.
 5. **Repair.** Flagged strings are re-drafted with the judge's reason. Only those strings go
    back through steps 2-4. At most `--rounds` rounds (default 2).
@@ -26,6 +29,11 @@ For one task and a list of languages, each language is handled on its own:
      model_checked: pass      # or: flagged
      model_flags: null        # or: {path: judge's reason} still open after the last round
      notes: ...               # harness version, settings, which strings repair changed
+     history:                 # grows, never rewritten; checked by check_templates.py
+     - {event: draft, date: ..., by: ..., harness: wording_harness v2}
+     - {event: repair, date: ..., round: 1, path: ..., from: ..., to: ..., reason: ...}
+     - {event: model_check, date: ..., harness: ..., result: pass, open_flags: 0}
+     - {event: human_review, date: ..., by: human:XX, result: accepted, changes: [...], note: ...}
    ```
 
 Files where `reviewed_by` is set (a human read them) are skipped and never overwritten.
@@ -43,7 +51,8 @@ Files where `reviewed_by` is set (a human read them) are skipped and never overw
   diagnosis.
 - Repairs can bring two alternatives in a list close together (Slovenian
   `Izračunaj {expression}.` and `Izračunaj: {expression}.`). The exact-duplicate check
-  catches only identical strings.
+  are now caught by the near-duplicate check (a warning in
+  `check_templates.py`, a flag the harness repairs).
 - Only a native speaker makes a file **reviewed** (`reviewed_by: human:<initials>`). Export
   should filter on `reviewed_by`, or at least record which files had none.
 
@@ -69,6 +78,20 @@ Prints a table (status, strings repaired, open flags) and its SHA-256, and exits
 language errored. Afterwards run `rlvr_tools/run_checks.py` and
 `rlvr_tools/check_cross_language.py` (with `--config` for each format of the task).
 
+## Recording a human review
+
+After a native speaker has read (and, if needed, edited) a file:
+
+```bash
+PYTHONPATH=".;_local/stubs" _local/venv/Scripts/python.exe rlvr_tools/review_templates.py \
+    --task basic_arithmetic --lang sl --by human:XX [--note "..."]
+```
+
+It checks structure against English, diffs the strings against the committed version,
+appends a `human_review` event (`accepted` or `edited`, with each change), sets
+`reviewed_by` and prints the event and the file's SHA-256. No model is called.
+`check_templates.py` fails if `reviewed_by` is a human with no matching `human_review` event.
+
 ## Files (all under `_local/out/`, never committed)
 
 | Path | What |
@@ -87,10 +110,10 @@ again.
 Use it for what a reviewer has settled: register (tu/vous), preferred verbs, punctuation.
 Write it from a native reviewer's notes, not from a model.
 
-## Not in v1
+## Not yet done
 
 - A second, different-family judge. It would break the same-model circle, but only once its
   training-data provenance has been checked (no Llama, terms allow training on the output).
 - Two independent drafts per language, compared. At temperature 0 they can agree for no good
   reason.
-- A near-duplicate check across list alternatives.
+- A majority-vote judge (3 calls, flag if any says no) to damp the unstable judge.

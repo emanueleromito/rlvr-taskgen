@@ -10,8 +10,10 @@ Errors (exit 1):
   - empty string
   - _meta missing, or drafted_by missing, or drafted_by names a banned
     drafter (llama, claude, anthropic)                                    T11
+  - _meta.history (optional) malformed, or disagrees with reviewed_by
 Warnings (no failure):
   - string identical to English (possibly untranslated)                   T9
+  - list items that differ only by case/punctuation/spacing
   - reviewed_by is null (unreviewed)
 
 Usage: <python> rlvr_tools/check_templates.py [--root reasoning_gym/i18n/templates] [--task NAME]
@@ -42,6 +44,48 @@ def placeholders(s: str) -> set[str]:
     return out
 
 
+def normalise(s: str) -> str:
+    """Text with case, punctuation and spacing removed; placeholders kept."""
+    return "".join(c for c in s.casefold() if c.isalnum() or c in "{}_")
+
+
+def near_duplicates(items: list) -> dict[int, int]:
+    """{index: earlier index} for list items that differ only by case/punctuation/spacing."""
+    seen: dict[str, int] = {}
+    out: dict[int, int] = {}
+    for i, v in enumerate(items):
+        if not isinstance(v, str):
+            continue
+        k = normalise(v)
+        if k in seen:
+            out[i] = seen[k]
+        else:
+            seen[k] = i
+    return out
+
+
+HISTORY_EVENTS = {"draft", "repair", "model_check", "human_review"}
+
+
+def check_history(meta: dict, where: str, errs: list[str]) -> None:
+    """_meta.history is optional; if present it must be a list of known events and agree with reviewed_by."""
+    hist = meta.get("history")
+    if hist is None:
+        return
+    if not isinstance(hist, list) or not all(isinstance(h, dict) for h in hist):
+        errs.append(f"{where}: _meta.history must be a list of mappings")
+        return
+    for i, h in enumerate(hist):
+        if h.get("event") not in HISTORY_EVENTS:
+            errs.append(f"{where}: _meta.history[{i}] unknown event {h.get('event')!r}")
+    rev = meta.get("reviewed_by")
+    reviews = [h for h in hist if h.get("event") == "human_review"]
+    if rev and str(rev).startswith("human:") and not any(h.get("by") == rev for h in reviews):
+        errs.append(f"{where}: reviewed_by {rev} but no human_review event by them in _meta.history")
+    if reviews and not rev:
+        errs.append(f"{where}: _meta.history has a human_review but reviewed_by is null")
+
+
 def compare(en, other, path: str, errs: list[str], warns: list[str]) -> None:
     if isinstance(en, dict):
         if not isinstance(other, dict):
@@ -57,6 +101,9 @@ def compare(en, other, path: str, errs: list[str], warns: list[str]) -> None:
             return
         if len(en) != len(other):
             errs.append(f"{path}: list length {len(other)} != English {len(en)} (T1: changes RNG draws)")
+        for i, j in near_duplicates(other).items():
+            if i not in near_duplicates(en):
+                warns.append(f"{path}[{i}]: near-duplicate of [{j}] (alternatives should differ)")
         for i, (e, o) in enumerate(zip(en, other)):
             compare(e, o, f"{path}[{i}]", errs, warns)
     elif isinstance(en, str):
@@ -99,6 +146,7 @@ def check_task(task_dir: Path, errs: list[str], warns: list[str]) -> int:
                     errs.append(f"{where}: drafted by '{banned}' (T11, never allowed)")
             if lang != "en" and not meta.get("reviewed_by"):
                 warns.append(f"{where}: unreviewed")
+            check_history(meta, where, errs)
         if lang == "en":
             continue
         compare({k: v for k, v in en.items() if k != "_meta"},

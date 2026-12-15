@@ -43,14 +43,15 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "rlvr_tools"))
-from check_templates import BANNED_DRAFTERS, compare  # noqa: E402
+from check_templates import BANNED_DRAFTERS, compare, near_duplicates  # noqa: E402
 from draft_templates import DEFAULT_HF, DEFAULT_MODEL, DEFAULT_PROVIDER, NAMES  # noqa: E402
 from draft_templates import PROMPT as DRAFT_PROMPT  # noqa: E402
 from reasoning_gym.i18n.languages import BANNED, RELEASE_LANGUAGES  # noqa: E402
 
-VERSION = "wording_harness v1"
+VERSION = "wording_harness v2"
 TEMPLATES = ROOT / "reasoning_gym" / "i18n" / "templates"
 STYLE = ROOT / "rlvr_tools" / "wording_style"  # optional <lang>.md style notes, added to prompts
+TASKS = ROOT / "rlvr_tools" / "wording_tasks"  # optional <task>.yaml: notes + sample values
 OUT = ROOT / "_local" / "out"
 CACHE = OUT / "llm_cache"
 LEDGER = OUT / "llm_ledger.jsonl"
@@ -64,23 +65,28 @@ same keys, nothing else.
 {strings}
 """
 
-JUDGE_PROMPT = """You are checking {name} wording for math exercise prompts shown to students.
-For each key you get the English source, the {name} draft, and a back-translation of the draft
-into English made independently.
+JUDGE_PROMPT = """You are checking {name} wording for task prompts given to a solver.
+{context}
+For each key you get the English source, the {name} draft, a back-translation of the draft
+into English made independently, and (if present) examples: the draft with real values put in
+place of the placeholders.
 
 For each key decide:
 - ok = true only if the {name} draft gives the student the same instruction as the English
   source (same task, nothing added or lost) AND reads as natural {name} a teacher would write.
 - ok = false otherwise, with a reason in English: quote the problem word or phrase and say
   what is wrong with it (wrong meaning, unnatural, wrong register, ...).
-Strings in the same list are alternative phrasings of one instruction; that is fine.
+Check the examples too: the sentence must be grammatical with the value in place (case
+endings, articles, agreement). Strings in the same list are alternative phrasings of one
+instruction; that is fine.
 
 Return a JSON object: {{"<key>": {{"ok": true|false, "reason": "..."}}, ...}}, nothing else.
 
 {items}
 """
 
-REPAIR_PROMPT = """You are fixing {name} wording for math exercise prompts shown to students.
+REPAIR_PROMPT = """You are fixing {name} wording for task prompts given to a solver.
+{context}
 For each key: the English source, the current {name} draft, and the problem a reviewer found.
 Write a corrected {name} string that gives the same instruction as the English, in natural
 {name}. Keep placeholders in curly braces exactly as they are.
@@ -128,11 +134,28 @@ def structure_issues(en: dict, draft: dict) -> dict[str, str]:
     if errs:
         return issues
     for key, val in draft.items():
-        if isinstance(val, list) and len(set(val)) != len(val):
-            for i, v in enumerate(val):
-                if val.index(v) != i:
-                    issues[f"{key}[{i}]"] = "duplicate of an earlier item in the same list (alternatives must differ)"
+        if isinstance(val, list):
+            en_dups = near_duplicates(en.get(key) or [])
+            for i, j in near_duplicates(val).items():
+                if i not in en_dups:
+                    issues[f"{key}[{i}]"] = (f"same as item [{j}] apart from case/punctuation/spacing "
+                                             "(alternatives must differ in wording)")
     return issues
+
+
+def load_task_cfg(task: str) -> dict:
+    f = TASKS / f"{task}.yaml"
+    return (yaml.safe_load(f.read_text(encoding="utf-8")) or {}) if f.exists() else {}
+
+
+def render_examples(template: str, samples: list[dict]) -> list[str]:
+    out = []
+    for s in samples:
+        try:
+            out.append(template.format(**s))
+        except (KeyError, IndexError, ValueError):
+            pass
+    return out
 
 
 # --- model calls ------------------------------------------------------------------------------
@@ -187,9 +210,18 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict) -> dict
     style_file = STYLE / f"{lang}.md"
     style = style_file.read_text(encoding="utf-8").strip() if style_file.exists() else ""
     style_block = f"\nStyle notes for {name}:\n{style}\n" if style else ""
+    task_cfg = load_task_cfg(task)
+    context = f"About this task: {task_cfg['notes'].strip()}\n" if task_cfg.get("notes") else ""
+    samples = task_cfg.get("samples") or []
+    today = dt.date.today().isoformat()
+    target = TEMPLATES / task / f"{lang}.yaml"
+    old_meta = (yaml.safe_load(target.read_text(encoding="utf-8")) or {}).get("_meta") or {} if target.exists() else {}
+    history = list(old_meta.get("history") or [])  # only grows; see WORDING.md
+    repairs: list[dict] = []
     en_flat = dict(flatten(en_body))
     report = {"task": task, "lang": lang, "harness": VERSION, "model": a.model, "provider": a.provider,
-              "style_notes": str(style_file.relative_to(ROOT)) if style else None, "steps": []}
+              "style_notes": str(style_file.relative_to(ROOT)) if style else None,
+              "task_notes": bool(context), "samples": len(samples), "steps": []}
     cost = 0.0
 
     def call(prompt, step, seed=a.seed):
@@ -200,8 +232,8 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict) -> dict
         return out
 
     draft_prompt = DRAFT_PROMPT.format(name=name, english=json.dumps(en_body, ensure_ascii=False, indent=2))
-    if style:
-        draft_prompt = draft_prompt.replace("\nEnglish:\n", f"{style_block}\nEnglish:\n")
+    if context or style:
+        draft_prompt = draft_prompt.replace("\nEnglish:\n", f"\n{context}{style_block}\nEnglish:\n")
     draft = call(draft_prompt, "draft")
     first_draft = json.loads(json.dumps(draft))
     flags: dict[str, str] = {}
@@ -217,9 +249,14 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict) -> dict
             d_flat = dict(flatten(draft))
             back = call(BACK_PROMPT.format(name=name, strings=json.dumps(
                 {p: d_flat[p] for p in sem_paths}, ensure_ascii=False, indent=2)), f"back{rnd}")
-            items = {p: {"english": en_flat[p], name: d_flat[p], "back_translation": back.get(p, "")}
-                     for p in sem_paths}
-            verdict = call(JUDGE_PROMPT.format(name=name, items=json.dumps(items, ensure_ascii=False, indent=2)),
+            items = {}
+            for p in sem_paths:
+                items[p] = {"english": en_flat[p], name: d_flat[p], "back_translation": back.get(p, "")}
+                ex = render_examples(d_flat[p], samples)
+                if ex:
+                    items[p]["examples"] = ex
+            verdict = call(JUDGE_PROMPT.format(name=name, context=context,
+                                               items=json.dumps(items, ensure_ascii=False, indent=2)),
                            f"judge{rnd}")
             for p in sem_paths:
                 v = verdict.get(p) or {}
@@ -236,7 +273,7 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict) -> dict
             break
         d_flat = dict(flatten(draft))
         items = {p: {"english": en_flat[p], "draft": d_flat[p], "problem": r} for p, r in flags.items()}
-        fixed = call(REPAIR_PROMPT.format(name=name, style=style_block,
+        fixed = call(REPAIR_PROMPT.format(name=name, context=context, style=style_block,
                                           items=json.dumps(items, ensure_ascii=False, indent=2)), f"repair{rnd}")
         report["steps"][-1]["fixed"] = fixed
         report["steps"][-1]["before"] = {p: d_flat[p] for p in flags}
@@ -244,8 +281,10 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict) -> dict
             new = fixed.get(p)
             if isinstance(new, dict):  # models sometimes echo the item with a "corrected" field
                 new = new.get("corrected")
-            if isinstance(new, str):
+            if isinstance(new, str) and new != d_flat[p]:
                 set_path(draft, p, new)
+                repairs.append({"event": "repair", "date": today, "round": rnd + 1, "path": p,
+                                "from": d_flat[p], "to": new, "reason": flags[p]})
         to_check = list(flags)
         report["open_flags"] = {}
 
@@ -257,17 +296,22 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict) -> dict
 
     served = {s["served_model"] for s in report["steps"]}
     providers = {s["provider"] for s in report["steps"]}
+    drafted_by = f"model:{a.hf} via openrouter/{'/'.join(sorted(map(str, providers)))} {today}"
+    history.append({"event": "draft", "date": today, "by": drafted_by, "harness": VERSION})
+    history += repairs
+    history.append({"event": "model_check", "date": today, "harness": VERSION, "result": status,
+                    "open_flags": len(flags)})
     meta = {
-        "drafted_by": f"model:{a.hf} via openrouter/{'/'.join(sorted(map(str, providers)))} {dt.date.today().isoformat()}",
+        "drafted_by": drafted_by,
         "reviewed_by": None,
         "model_checked": status,
         "model_flags": flags or None,
         "notes": (f"Unreviewed. {VERSION} (see WORDING.md): draft, back-translation, judge, "
                   f"up to {a.rounds} repair rounds; temperature 0, seed {a.seed}; served model "
                   f"{', '.join(sorted(map(str, served)))}; repaired: {', '.join(report['changed_by_repair']) or 'none'}."),
+        "history": history,
     }
     out = yaml.safe_dump({"_meta": meta, **draft}, allow_unicode=True, sort_keys=False, width=100)
-    target = TEMPLATES / task / f"{lang}.yaml"
     target.write_text(out, encoding="utf-8", newline="\n")
     report["file_sha256"] = hashlib.sha256(out.encode("utf-8")).hexdigest()
     return report

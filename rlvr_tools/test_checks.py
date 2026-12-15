@@ -34,3 +34,21 @@ def test_templates_catch_length_placeholder_llama_and_banned_language():
     assert "list length 3 != English 4" in out
     assert "placeholders ['expr'] != English ['0']" in out
     assert "language 'ru' not allowed" in out
+
+
+def test_near_duplicates_and_history():
+    sys.path.insert(0, str(HERE))
+    from check_templates import check_history, near_duplicates
+
+    assert near_duplicates(["Calculate {x}.", "Calculate: {x}", "Solve {x}"]) == {1: 0}
+    assert near_duplicates(["A {x}", "B {x}"]) == {}
+
+    errs: list[str] = []
+    check_history({"reviewed_by": None}, "ok", errs)  # history is optional
+    check_history({"reviewed_by": "human:ER", "history": [{"event": "draft"}]}, "noreview", errs)
+    check_history({"reviewed_by": None, "history": [{"event": "human_review", "by": "human:ER"}]}, "orphan", errs)
+    check_history({"reviewed_by": None, "history": [{"event": "guess"}]}, "unknown", errs)
+    check_history({"reviewed_by": "human:ER", "history": [{"event": "human_review", "by": "human:ER"}]}, "good", errs)
+    joined = "\n".join(errs)
+    assert "noreview" in joined and "orphan" in joined and "unknown" in joined
+    assert "ok" not in [e.split(":")[0] for e in errs] and "good" not in joined
