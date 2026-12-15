@@ -1,0 +1,78 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Farað frá ''{start}'' (upphafsstaður) til ''{goal}'' (markmið):
+
+
+      ```
+
+      {maze}
+
+      ```
+
+      Atriðaskrá: ''{wall}'' = Veggur, ''{path}'' = Ganga
+
+
+      Hvað er lágmarksfjöldi skrefa til að ná markmiðinu?
+
+      Svarið skal vera einungis fjöldi skrefa, engin önnur texti eða snið.'
+    to: 'Farðu frá ''{start}'' (upphafstaður) til ''{goal}'' (markmið):
+
+
+      ```
+
+      {maze}
+
+      ```
+
+      Atriðaskrá: ''{wall}'' = Veggur, ''{path}'' = Ganga
+
+
+      Hvað er lágmarksfjöldi skrefa til að ná markmiðinu?
+
+      Svarið skal vera einungis fjöldi skrefa, enginn annar texti eða snið.'
+    reason: 'The verb ''Farað'' is incorrect; it should be ''Farðu'' or ''Fara frá'' for an imperative
+      or infinitive instruction. ''Farað'' is a past participle (''traveled'') and sounds unnatural here.
+      The correct imperative or infinitive form is expected in task instructions. Also, ''upphafsstaður''
+      has a typo: it should be ''upphafstaður''. The back-translation shows ''Traveled'', which reflects
+      the incorrect tense. The examples inherit this error, e.g., ''Farað frá \''S\'' (upphafsstaður)''
+      — both the verb and the typo remain. The phrase ''engin önnur texti eða snið'' should be ''enginn
+      annar texti eða snið'' (subject-verb agreement and case: ''enginn'' masculine nominative singular
+      agreeing with ''texti'').'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Farðu frá ''{start}'' (upphafstaður) til ''{goal}'' (markmið):
+
+
+  ```
+
+  {maze}
+
+  ```
+
+  Atriðaskrá: ''{wall}'' = Veggur, ''{path}'' = Ganga
+
+
+  Hvað er lágmarksfjöldi skrefa til að ná markmiðinu?
+
+  Svarið skal vera einungis fjöldi skrefa, enginn annar texti eða snið.'

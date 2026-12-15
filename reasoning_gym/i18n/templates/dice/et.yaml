@@ -1,0 +1,64 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"visatakse kokku" implies ''is rolled in total'' but the intended meaning is ''the
+      sum is at least''; this phrasing is ambiguous and could be misinterpreted as referring to the act
+      of rolling rather than the numerical outcome. A more precise formulation would be ''et täringute
+      silmade summa on vähemalt''. Also, ''NdS'' is explained as ''N korda S-külgse täringu viskamist'',
+      which means ''N times rolling an S-sided die'', but the original notation ''1d6'' means ''one 6-sided
+      die'', not ''one time rolling a 6-sided die'' — the adverbial ''korda'' introduces a subtle misrepresentation
+      of the dice notation. It should refer to ''N täringut, millel on S tahku'' or similar to match standard
+      dice notation understanding.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Mul on need täpingud: {dice_str}. Mis on tõenäosus, et saan kokku vähemalt {target}? (Eeldame,
+      et kõik täpingud visatakse korraga ja „1d6“ tähistab ühe kuuekülgse täpingu viskamist.) Vasta lühendatud
+      murduna [nt 1/60].'
+    to: 'Mul on need täringud: {dice_str}. Mis on tõenäosus, et saan kokku vähemalt {target}? (Eeldame,
+      et kõik täringud visatakse korraga ja „1d6“ tähistab ühe kuuekülgse täringu viskamist.) Vasta lühendatud
+      murduna [nt 1/60].'
+    reason: The phrase 'täpingud' is incorrect; the correct word for dice in Estonian is 'täringud'. 'Täping'
+      is not a standard or recognized word in Estonian for dice, making the term misleading and unnatural.
+      This error appears in both the draft and examples, affecting comprehensibility. Additionally, 'kuuekülgse
+      täpingu' repeats the same error. The rest of the translation is accurate and natural, but this lexical
+      mistake undermines the correctness of the prompt.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Mul on need täringud: {dice_str}. Mis on tõenäosus, et saan kokku vähemalt {target}? (Eeldame,
+      et kõik täringud visatakse korraga ja „1d6“ tähistab ühe kuuekülgse täringu viskamist.) Vasta lühendatud
+      murduna [nt 1/60].'
+    to: 'Mul on need täringud: {dice_str}. Mis on tõenäosus, et visatakse kokku vähemalt {target}? (Eeldame,
+      et kõik täringud visatakse korraga ja „NdS“ tähistab N korda S-külgse täringu viskamist.) Vasta
+      lühendatud murduna [nt 1/60].'
+    reason: The phrase 'saan kokku vähemalt {target}' implies 'I get at least {target} in total', which
+      slightly shifts the focus to the speaker achieving a result, rather than the probability of the
+      event itself. While understandable, a more natural and impersonal formulation in Estonian would
+      be 'saada kokku vähemalt {target}' or 'visata kokku vähemalt {target}'. Additionally, the example
+      retains '1d6' in the explanation even when the actual dice differ (e.g., 1d2, 1d2), which makes
+      the parenthetical note misleading — it should not present '1d6' as an example if the actual dice
+      are different. This creates inconsistency in the examples.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Mul on need täringud: {dice_str}. Mis on tõenäosus, et visatakse kokku vähemalt {target}?
+  (Eeldame, et kõik täringud visatakse korraga ja „NdS“ tähistab N korda S-külgse täringu viskamist.)
+  Vasta lühendatud murduna [nt 1/60].'

@@ -1,0 +1,118 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Í 4x4 Mini Sudoku:
+
+      - Sú lína sem er í röð skulu innihalda öll tölurnar 1-4 nákvæmlega einu sinni
+
+      - Sú lína sem er í dálki skulu innihalda öll tölurnar 1-4 nákvæmlega einu sinni
+
+      - Sú lína sem er í 2x2 undirgrind skulu innihalda öll tölurnar 1-4 nákvæmlega einu sinni
+
+      Leystu þetta 4x4 Mini Sudoku verkefni:
+
+      {puzzle}
+
+      Settu svarið í sömu snið, með bilum á milli talna í röð og með línum á milli raða.
+
+      '
+    to: 'Í 4x4 Mini Sudoku:
+
+      - Hver röð skulu innihalda öll tölurnar 1-4 nákvæmlega einu sinni
+
+      - Hver dálkur skulu innihalda öll tölurnar 1-4 nákvæmlega einu sinni
+
+      - Hver 2x2 undirgrind skulu innihalda öll tölurnar 1-4 nákvæmlega einu sinni
+
+      Leystu þetta 4x4 Mini Sudoku verkefni:
+
+      {puzzle}
+
+      Settu svarið í sömu snið, með bilum á milli talna í röð og með línum á milli raða.
+
+      '
+    reason: The phrase 'Sú lína sem er í röð' (The line which is in the row) is unnatural and incorrect;
+      'röð' already means 'row', so this is redundant and confusing. Similarly, 'Sú lína sem er í dálki'
+      misrepresents a column as a 'line in a column', when it should simply state 'each column'. The phrase
+      'Sú lína sem er í 2x2 undirgrind' is also incorrect, as a 2x2 subgrid is not a 'line'. These errors
+      distort the meaning and make the rules unclear. The instruction should directly say 'hver röð',
+      'hver dálkur', 'hver 2x2 undirgrind' without referring to 'lína' (line).
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Í 4x4 Mini Sudoku:
+
+      - Hver röð skulu innihalda öll tölurnar 1-4 nákvæmlega einu sinni
+
+      - Hver dálkur skulu innihalda öll tölurnar 1-4 nákvæmlega einu sinni
+
+      - Hver 2x2 undirgrind skulu innihalda öll tölurnar 1-4 nákvæmlega einu sinni
+
+      Leystu þetta 4x4 Mini Sudoku verkefni:
+
+      {puzzle}
+
+      Settu svarið í sömu snið, með bilum á milli talna í röð og með línum á milli raða.
+
+      '
+    to: 'Í 4x4 Mini Sudoku:
+
+      - Hver röð verður að innihalda öll tölurnar 1-4 nákvæmlega einu sinni
+
+      - Hver dálkur verður að innihalda öll tölurnar 1-4 nákvæmlega einu sinni
+
+      - Hver 2x2 undirgrind verður að innihalda öll tölurnar 1-4 nákvæmlega einu sinni
+
+      Leystu þetta 4x4 Mini Sudoku verkefni:
+
+      {puzzle}
+
+      Settu svarið í sama snið og ofar, með bilum á milli talna í röð og með nýjum línum á milli raða.
+
+      '
+    reason: '"skulu innihalda" is grammatically incorrect and unnatural; it should be "verður að innihalda"
+      or "má innihalda" to match the imperative/coercive tone of the original. The use of "skulu" with
+      singular nouns ("röð", "dálkur", "undirgrind") is ungrammatical in Icelandic — "skulu" is plural
+      form, but the subject is singular. This creates a subject-verb agreement error. Additionally, "með
+      línum á milli raða" is unclear and not idiomatic; "línum" likely mistranslates ''newlines'' — the
+      correct term should be "nýjar línu" or "lykilorð" for line breaks. The phrase "Settu svarið í sömu
+      snið" is awkward; "snið" should be "sníði" (dative) or better rephrased as "í sama snið og ofar".
+      The examples confirm the grammatical errors persist with placeholder values.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Í 4x4 Mini Sudoku:
+
+  - Hver röð verður að innihalda öll tölurnar 1-4 nákvæmlega einu sinni
+
+  - Hver dálkur verður að innihalda öll tölurnar 1-4 nákvæmlega einu sinni
+
+  - Hver 2x2 undirgrind verður að innihalda öll tölurnar 1-4 nákvæmlega einu sinni
+
+  Leystu þetta 4x4 Mini Sudoku verkefni:
+
+  {puzzle}
+
+  Settu svarið í sama snið og ofar, með bilum á milli talna í röð og með nýjum línum á milli raða.
+
+  '

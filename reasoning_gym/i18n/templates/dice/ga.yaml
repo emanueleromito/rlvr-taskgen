@@ -1,0 +1,73 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'an suim ar a laghad {target}' means 'the sum at least {target}', which
+      is acceptable, but the Irish draft uses 'Tá na dís seo agam' (I have these dice) while the English
+      says 'I have these dice', making the Irish slightly less natural in phrasing for a task prompt.
+      More importantly, the Irish back-translation shows 'each die is rolled at the same time' whereas
+      the original specifies 'all dice are rolled at once', and the Irish draft retains 'gach dís' (each
+      die), which could imply sequential rolling. The phrase 'go roiltear gach dís ag an am céanna' is
+      grammatically correct but slightly awkward; 'go rolltar gach dís ar an am céanna' or 'go rolltar
+      na dice go léir ag an am céanna' would be more natural. Additionally, the example retains '1d6'
+      in the explanation even when other dice are used, which is inconsistent with the instruction to
+      keep 'NdS' notation but confusing in context. The phrase 'fhrámaíocht shimplí' is a calque of 'simple
+      fraction' but 'codán simplí' is the more standard term in Irish mathematical contexts. Thus, 'fhrámaíocht
+      shimplí' is unnatural and potentially confusing.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Tá na dís seo agam: {dice_str}. Cén dóigh go mbeidh an suim ar a laghad {target}? (Meas go
+      gcuirtear gach dís i gcluiche ag an am céanna, agus go gcineann ‘1d6’ aon rolla de dhís 6-gha.)
+      Tabhair freagra mar fhrámaíocht shimplí, mar shampla 1/60.'
+    to: 'Tá na dís seo agam: {dice_str}. Cén dóchúil go mbeidh an suim ar a laghad {target}? (Meas go
+      roiltear gach dís ag an am céanna, agus go gcineann ‘1d6’ aon rolla de dhís 6-ghaol.) Tabhair do
+      fhreagra mar fhrámaíocht shimplí, mar shampla 1/60.'
+    reason: The phrase 'Cén dóigh go mbeidh an suim ar a laghad {target}?' is incorrect and unnatural.
+      'Cén dóigh' means 'how' or 'in what way', not 'what is the probability'; the correct term for probability
+      in this context should be 'Déanann' or 'Cá y léir'. The correct phrasing should be something like
+      'Cá y léir go mbeidh an suim ar a laghad {target}?'. Additionally, 'dís' is a misspelling of 'dise'
+      (dice), and 'dhís 6-gha' incorrectly lenites 'ga' (sides) where it should be '6-ghualann' or more
+      accurately '6-ghaol' but standardly 'dís 6-ghaol' with correct spelling and grammar. The phrase
+      'gach dís i gcluiche' ('each die in a game') misrepresents 'rolled'—it should be 'roiltear' or 'cuirtear
+      i gcrith'. The back-translation shows a more accurate meaning, but the Irish fails to convey it
+      correctly.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Tá na dís seo agam: {dice_str}. Cén dóchúil go mbeidh an suim ar a laghad {target}? (Meas go
+      roiltear gach dís ag an am céanna, agus go gcineann ‘1d6’ aon rolla de dhís 6-ghaol.) Tabhair do
+      fhreagra mar fhrámaíocht shimplí, mar shampla 1/60.'
+    to: 'Tá na dís seo agam: {dice_str}. Cad é an dóchúlacht go mbeidh an suim ar a laghad {target}? (Meas
+      go roiltear gach dís ag an am céanna, agus go chiallaíonn ‘1d6’ rolla amháin ar dhís 6-ghaol.) Tabhair
+      do fhreagra mar fhrámaíocht shimplí, mar shampla 1/60.'
+    reason: 'The phrase ''Cén dóchúil go mbeidh an suim ar a laghad {target}?'' is unnatural and inaccurate.
+      ''Cén dóchúil'' (What is the likelihood?) is less precise than ''dóchúlacht'' (probability) and
+      does not collocate well with the subordinate clause structure used. The correct and more natural
+      phrasing in Irish mathematical contexts would be ''Díol dóchúlacht rolla suime ar a laghad {target}?''
+      or similar. Additionally, ''go gcineann ‘1d6’ aon rolla de dhís 6-ghaol'' misrepresents the meaning:
+      ''cineann'' (generates) is incorrect here; ''ionann 1d6 agus rolla amháin dís 6-ghaol'' or ''chiallaíonn
+      1d6 rolla amháin ar dhís 6-ghaol'' would be more accurate. The examples confirm the grammatical
+      awkwardness when instantiated.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Tá na dís seo agam: {dice_str}. Cad é an dóchúlacht go mbeidh an suim ar a laghad
+  {target}? (Meas go roiltear gach dís ag an am céanna, agus go chiallaíonn ‘1d6’ rolla amháin ar dhís
+  6-ghaol.) Tabhair do fhreagra mar fhrámaíocht shimplí, mar shampla 1/60.'

@@ -1,0 +1,119 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Serbian draft uses 'јединствену' (unique) which matches 'unique' in English,
+      but the phrase 'списак одговарајућих додела слова цифрама' (list of corresponding letter-digit assignments)
+      is more abstract and less natural than the original instruction. The original asks for a 'comma
+      separated mapping', which is clearer and more direct. The Serbian version sounds slightly bureaucratic
+      and less teacher-like. Also, 'Дај решење као списак...' (Provide the solution as a list...) does
+      not fully preserve the imperative tone and clarity of 'Provide a comma separated mapping...'. Furthermore,
+      the back-translation shows 'corresponding letter-digit assignments', which is not as precise as
+      'mapping from letters to digits'. The phrase should match the expected output format more directly.
+      In examples, the grammar with inserted values is correct, but the phrasing remains slightly unnatural
+      for a classroom instruction.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Реши криптаритм:
+
+
+      {puzzle}
+
+
+      Свако слово представља јединствену цифру (0-9). {leading_rule}
+
+      Унеси решење као списак одговарајућих цифара за свако слово, одвојених запетама. Формат одговора:
+      "A=1,B=2,C=3" (без наводника)
+
+      '
+    to: 'Реши криптаритм:
+
+
+      {puzzle}
+
+
+      Свако слово представља једну цифру (0-9), а свака цифра се може користити само једном. {leading_rule}
+
+      Унеси решење као списак одговарајућих додела слова цифрама, одвојених запетама. Формат одговора:
+      "A=1,B=2,C=3" (без наводника)
+
+      '
+    reason: 'The Serbian draft omits the instruction about uniqueness of digits per letter: the English
+      says ''Each letter stands for a unique digit (0-9)'', but the Serbian says ''Свако слово представља
+      јединствену цифру (0-9)'' which means ''each letter represents a unique digit'', yet fails to explicitly
+      state that different letters must represent different digits — a critical rule in cryptarithms.
+      The phrase ''јединствену цифру'' refers to a single digit per letter, not uniqueness across letters.
+      This could mislead the solver into thinking repetition is allowed. Also, ''Унеси решење као списак
+      одговарајућих цифара за свако слово'' is less precise than ''comma separated mapping from letters
+      to digits'' — it suggests only listing digits, not letter-digit assignments. The required format
+      ''A=1,B=2,C=3'' is mentioned, but the instruction does not clearly ask for the letters to be included
+      in the mapping. Thus, the task instruction is ambiguous and incomplete compared to the English original.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Реши криптаритм:
+
+
+      {puzzle}
+
+
+      Свако слово представља једну цифру (0-9), а свака цифра се може користити само једном. {leading_rule}
+
+      Унеси решење као списак одговарајућих додела слова цифрама, одвојених запетама. Формат одговора:
+      "A=1,B=2,C=3" (без наводника)
+
+      '
+    to: 'Реши криптаритм:
+
+
+      {puzzle}
+
+
+      Свако слово представља једну јединствену цифру (0-9). {leading_rule}
+
+      Дај решење као списак одговарајућих додела слова цифрама, одвојених запетама. Формат одговора: "A=1,B=2,C=3"
+      (без наводника)
+
+      '
+    reason: 'The Serbian draft says ''свака цифра се може користити само једном'' (each digit can be used
+      only once), but the English source says ''each letter stands for a unique digit'', which emphasizes
+      uniqueness per letter, not global digit usage. While the meaning is similar, the focus shift could
+      mislead: the original ensures each letter maps to a unique digit (injective mapping), while the
+      translation might be interpreted as digits cannot repeat anywhere, which is stronger and incorrect
+      if unintended. Also, ''Унеси решење као списак...'' sounds like an instruction to input (e.g., in
+      a form), while the English asks to ''provide'' in the final answer — a minor register mismatch.
+      The example formatting is correct and grammatical, but the core instruction subtly differs in meaning.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Реши криптаритм:
+
+
+  {puzzle}
+
+
+  Свако слово представља једну јединствену цифру (0-9). {leading_rule}
+
+  Дај решење као списак одговарајућих додела слова цифрама, одвојених запетама. Формат одговора: "A=1,B=2,C=3"
+  (без наводника)
+
+  '
+leading_zero_allowed: Почетна слова могу бити нула.
+leading_zero_forbidden: Почетна слова не могу бити нула.

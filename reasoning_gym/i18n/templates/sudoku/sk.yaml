@@ -1,0 +1,84 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''riadkami oddelenými znakom nového riadku'' is unnatural and overly
+      technical. In Slovak, ''znak nového riadku'' is a literal translation of ''newline character'',
+      but in natural Slovak instructions, one would simply say ''riadky oddelené znakom nového riadku''
+      or better yet, use a more natural phrasing like ''s riadkami oddelenými novým riadkom''. However,
+      the bigger issue is redundancy and awkwardness: ''formátovaným ako hádanka, teda 9x9 mriežka...''
+      implies the format is like the puzzle, but then over-explains. Since the example shows actual newlines,
+      saying ''znakom nového riadku'' is unnecessarily pedantic and not how a teacher would phrase it.
+      A natural Slovak would say something like ''vo formáte ako vyššie'' or ''v rovnakom formáte''. Furthermore,
+      ''číslami oddelenými medzerami a riadkami oddelenými...'' creates a parallel structure error — it
+      should be ''čísla oddelené medzerami a riadky oddelené novými riadkami''. The current phrasing mixes
+      nouns and cases unnaturally.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Vyriešte túto Sudoku hádanku:
+
+      {puzzle}
+
+      Odpovedzte len riešením, formátovaným ako hádanka, t. j. 9x9 mriežka s číslami oddelenými medzerami
+      a riadkami oddelenými odriadkovaniami.'
+    to: 'Vyriešte túto Sudoku hádanku:
+
+      {puzzle}
+
+      Odpovedzte len riešením, formátovaným ako hádanka, t. j. 9x9 mriežka s číslami oddelenými medzerami
+      a riadkami oddelenými novým riadkom.'
+    reason: The phrase 'riadkami oddelenými odriadkovaniami' is unnatural and incorrect. 'Odriadkovanie'
+      refers to line breaks, but 'odriadkovaniami' (plural instrumental) is not the correct way to express
+      'separated by newlines'; it should be 'riadky oddelené novým riadkom' or more naturally 'oddelené
+      novým riadkom'. The correct and natural Slovak would use 's riadkami oddelenými novým riadkom' or
+      simply 's novým riadkom ako oddeľovačom riadkov'. The current phrasing is awkward and not how a
+      teacher would write it.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Vyriešte túto Sudoku hádanku:
+
+      {puzzle}
+
+      Odpovedzte len riešením, formátovaným ako hádanka, t. j. 9x9 mriežka s číslami oddelenými medzerami
+      a riadkami oddelenými novým riadkom.'
+    to: 'Vyriešte túto Sudoku hádanku:
+
+      {puzzle}
+
+      Odpovedzte len riešením, formátovaným ako hádanka, teda 9x9 mriežka s číslami oddelenými medzerami
+      a riadkami oddelenými znakom nového riadku.'
+    reason: The phrase "t. j. 9x9 mriežka" is unnatural in this context. In Slovak, "t. j." (totiže) implies
+      an explanation or clarification, but here it is used where a simple description is expected. A more
+      natural phrasing would use "teda" or no connector at all. Additionally, "riadkami oddelenými novým
+      riadkom" is awkward and incorrect—"oddelenými novým riadkom" should be "oddelenými novými riadkami"
+      (plural agreement) or better rephrased as "s riadkami oddelenými znakom nového riadku" or simply
+      "s riadkami oddelenými odsekom". The back-translation shows a minor deviation ("new lines" vs "new
+      line"), but the core issue is grammatical agreement and register. The examples confirm the incorrect
+      plural usage persists.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Vyriešte túto Sudoku hádanku:
+
+  {puzzle}
+
+  Odpovedzte len riešením, formátovaným ako hádanka, teda 9x9 mriežka s číslami oddelenými medzerami a
+  riadkami oddelenými znakom nového riadku.'

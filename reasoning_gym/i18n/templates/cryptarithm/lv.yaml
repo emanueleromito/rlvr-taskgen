@@ -1,0 +1,117 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Latvian draft uses 'unikalu ciparu' which is incorrect; the correct term should
+      be 'unikālu ciparu' (misspelling affects meaning and naturalness). Additionally, 'komatu atdalītu
+      sarakstu ar burtu un ciparu atbilstību' is awkward and less natural; a more natural phrasing would
+      be 'sarakstu ar burtu un ciparu pāri, atdalītus ar komatu' or similar. The phrase 'Dod atbildi kā...'
+      while understandable, is less idiomatic than 'Atbildi norādi kā...' in instructional context. Also,
+      in the example, 'Pirmie burti nevar būt nulles' should use 'vienāds ar nulli' or 'attēlot nulle'
+      rather than 'būt nulles' for better register and precision. The back-translation is accurate, but
+      the Latvian contains spelling and register issues that make it unsuitable for a teacher-written
+      prompt.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Atrisi šo kriptaritmu:
+
+
+      {puzzle}
+
+
+      Katrs burts apzīmē unikālu ciparu (0-9). {leading_rule}
+
+      Snieg atbildi kā komatu atdalītu burtu un ciparu atbilstību, kas apmierina vienādojumu. Atbildes
+      formāts: "A=1,B=2,C=3" (bez pēdiņām)
+
+      '
+    to: 'Atrisi šo kriptaritmu:
+
+
+      {puzzle}
+
+
+      Katrs burts apzīmē dažādu ciparu no 0 līdz 9, un katrs cipars tiek izmantots tikai vienu reizi.
+      {leading_rule}
+
+      Dod atbildi kā komatu atdalītu sarakstu ar burtu un ciparu atbilstību, kas apmierina vienādojumu.
+      Atbildes formāts: "A=1,B=2,C=3" (bez pēdiņām)
+
+      '
+    reason: The Latvian draft uses 'unikālu ciparu' which implies 'unique digit' but the original English
+      'unique digit (0-9)' emphasizes that each letter stands for a different digit in the range 0-9.
+      The Latvian version does not clearly convey that the digits are from 0-9 and that no two letters
+      can represent the same digit. Additionally, 'snieg atbildi' is slightly unnatural in this context;
+      a more natural phrasing would be 'iesniedz atbildi' or 'dod atbilde'. The phrase 'komatu atdalītu
+      burtu un ciparu atbilstību' is awkward and unclear; better would be 'komatu atdalīts saraksts ar
+      burtu un ciparu pāriem'.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Atrisi šo kriptaritmu:
+
+
+      {puzzle}
+
+
+      Katrs burts apzīmē dažādu ciparu no 0 līdz 9, un katrs cipars tiek izmantots tikai vienu reizi.
+      {leading_rule}
+
+      Dod atbildi kā komatu atdalītu sarakstu ar burtu un ciparu atbilstību, kas apmierina vienādojumu.
+      Atbildes formāts: "A=1,B=2,C=3" (bez pēdiņām)
+
+      '
+    to: 'Atrisi šo kriptaritmu:
+
+
+      {puzzle}
+
+
+      Katrs burts apzīmē unikalu ciparu no 0 līdz 9. {leading_rule}
+
+      Dod atbildi kā komatu atdalītu sarakstu ar burtu un ciparu atbilstību, kas apmierina vienādojumu.
+      Atbildes formāts: "A=1,B=2,C=3" (bez pēdiņām)
+
+      '
+    reason: The Latvian draft adds 'un katrs cipars tiek izmantots tikai vienu reizi' (and each digit
+      is used only once), which is not present in the English source. While this is logically correct
+      for cryptarithms, it introduces additional information not in the original, making the instruction
+      not strictly equivalent. The English source only states 'Each letter stands for a unique digit (0-9)',
+      which implies uniqueness of digits per letter but does not explicitly state that each digit is used
+      only once (i.e., that the mapping is injective). The added phrase changes the clarity and precision
+      by introducing a potentially stronger constraint not emphasized in the source. Also, the back-translation
+      confirms this addition. Therefore, the meaning is not perfectly preserved.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Atrisi šo kriptaritmu:
+
+
+  {puzzle}
+
+
+  Katrs burts apzīmē unikalu ciparu no 0 līdz 9. {leading_rule}
+
+  Dod atbildi kā komatu atdalītu sarakstu ar burtu un ciparu atbilstību, kas apmierina vienādojumu. Atbildes
+  formāts: "A=1,B=2,C=3" (bez pēdiņām)
+
+  '
+leading_zero_allowed: Pirmie burti var būt nulles.
+leading_zero_forbidden: Pirmie burti nevar būt nulles.

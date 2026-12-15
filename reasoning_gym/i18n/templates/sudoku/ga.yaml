@@ -1,0 +1,77 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"an bord Sudoku" is incorrect; the Irish draft uses "an bord Sudoku" which implies
+      a specific known board, but the English refers to "the puzzle" or "a Sudoku board" in general. The
+      correct phrasing should be "clár Sudoku" or "bord Sudoku" without the definite article "an" to match
+      the general instruction. Additionally, "formáitithe mar an bord Sudoku" is unnatural Irish; a more
+      natural phrasing would be "formáidithe mar chlár 9x9" or similar. The phrase "cláras 9x9" is also
+      awkward — "clár 9x9" is sufficient. The repetition of "Sudoku" and "cláras" is redundant and unidiomatic.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Réitigh an Sudoku seo:
+
+      {puzzle}
+
+      Freagair le do fhreagra amháin, formáitithe mar an phasáiste, grianghraf 9x9 le huimhreacha idir
+      spásanna, agus líntí idir na líneanna.'
+    to: 'Réitigh an Sudoku seo:
+
+      {puzzle}
+
+      Freagair le do fhreagra amháin, formáitithe mar an Sudoku, grianghraf 9x9 le huimhreacha separáilte
+      ag spásanna, agus na líneanna separáilte ag brú na gcloch.'
+    reason: '"pasáiste" is incorrect for ''puzzle'' (should be ''foclacóir'' or ''Sudoku''); "grianghraf"
+      is a mistranslation of ''grid'' and sounds unnatural in this context; "líntí idir na líneanna" incorrectly
+      translates ''rows separated by newlines'' as ''lines between the rows'', altering the meaning; the
+      phrase "formáitithe mar an phasáiste, grianghraf 9x9..." is awkward and not natural Irish; also,
+      ''idir spásanna'' for ''separated by spaces'' is inaccurate — ''ar leithlínte'' or ''separáilte
+      ag spásanna'' would be better.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Réitigh an Sudoku seo:
+
+      {puzzle}
+
+      Freagair le do fhreagra amháin, formáitithe mar an Sudoku, grianghraf 9x9 le huimhreacha separáilte
+      ag spásanna, agus na líneanna separáilte ag brú na gcloch.'
+    to: 'Réitigh an Sudoku seo:
+
+      {puzzle}
+
+      Freagair le do fhreagra amháin, formáitithe mar an bord Sudoku, cláras 9x9 le huimhreacha separáilte
+      trí spásanna, agus na línte scartha ag nua-línte.'
+    reason: '"grianghraf" is incorrect for ''grid'' in this context; the correct term should be "cláras"
+      or "bord". "Brú na gcloch" is a mistranslation of ''newlines'' — it literally means ''press of the
+      stones'', which is nonsensical. The phrase should be "na línte scartha ag nua-línte" or similar.
+      Also, "separáilte ag spásanna" is awkward and unidiomatic; "separáilte trí spásanna" is better.
+      The back-translation shows that the meaning is mostly clear, but the Irish draft uses unnatural
+      and incorrect terminology.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Réitigh an Sudoku seo:
+
+  {puzzle}
+
+  Freagair le do fhreagra amháin, formáitithe mar an bord Sudoku, cláras 9x9 le huimhreacha separáilte
+  trí spásanna, agus na línte scartha ag nua-línte.'

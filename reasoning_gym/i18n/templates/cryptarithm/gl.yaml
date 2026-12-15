@@ -1,0 +1,103 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Resolve este criptaritmo:
+
+
+      {puzzle}
+
+
+      Cada letra representa un dígito único (0-9). {leading_rule}
+
+      Fornce un mapeo separado por comas das letras aos dígitos que cumpra a ecuación na túa resposta
+      final. Formato de saída: "A=1,B=2,C=3" (sen comiñas)
+
+      '
+    to: 'Resolve este criptaritmo:
+
+
+      {puzzle}
+
+
+      Cada letra representa un dígito único (0-9). {leading_rule}
+
+      Fornece un mapeo separado por comas das letras aos dígitos que cumpra a ecuación na túa resposta
+      final. Formato de saída: "A=1,B=2,C=3" (sen comiñas)
+
+      '
+    reason: '"Fornce" is incorrect; the correct spelling is "Fornece". This is a spelling error making
+      the sentence unnatural.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Resolve este criptaritmo:
+
+
+      {puzzle}
+
+
+      Cada letra representa un dígito único (0-9). {leading_rule}
+
+      Fornece un mapeo separado por comas das letras aos dígitos que cumpra a ecuación na túa resposta
+      final. Formato de saída: "A=1,B=2,C=3" (sen comiñas)
+
+      '
+    to: 'Resolve este criptaritmo:
+
+
+      {puzzle}
+
+
+      Cada letra representa un dígito único (0-9). {leading_rule}
+
+      Fornece unha correspondencia separada por comas entre letras e dígitos que satisfaia a ecuación
+      na túa resposta final. Formato de saída: A=1,B=2,C=3 (sen comiñas)
+
+      '
+    reason: The phrase 'mapeo separado por comas das letras aos dígitos' is unnatural and awkward in Galician.
+      The word 'mapeo' is a direct loanword from Spanish 'mapeo' and not commonly used in Galician; 'correspondencia'
+      or 'asignación' would be more natural. Additionally, 'das letras aos dígitos' is an incorrect prepositional
+      construction; it should be 'entre letras e díxitos' or 'das letras aos díxitos' with correct agreement
+      and natural phrasing. The back-translation shows 'mapping of letters to digits', which is acceptable
+      in English, but the Galician version does not reflect natural academic or instructional language
+      a teacher would use. Furthermore, 'sen comiñas' should be 'sen comiñas' (correct) but the example
+      keeps 'comiñas' which is acceptable, though the instruction should ideally use standard spelling
+      consistently. The phrase 'cumpra a ecuación' is also slightly off — 'satisfaiga a ecuación' would
+      be more precise in a mathematical context.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Resolve este criptaritmo:
+
+
+  {puzzle}
+
+
+  Cada letra representa un dígito único (0-9). {leading_rule}
+
+  Fornece unha correspondencia separada por comas entre letras e dígitos que satisfaia a ecuación na túa
+  resposta final. Formato de saída: A=1,B=2,C=3 (sen comiñas)
+
+  '
+leading_zero_allowed: As letras iniciais poden ser cero.
+leading_zero_forbidden: Ningunha letra inicial pode ser cero.

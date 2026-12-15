@@ -1,0 +1,110 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'en o samecifrno številko (0-9)' is incorrect and unnatural; 'samecifrno'
+      is not a real word in Slovenian. The correct term should be 'enomestno številko' or 'eno števko'.
+      Additionally, 'pri čemer vsaka črka predstavlja drugačo številko' is redundant and awkward; 'različno'
+      would be better than 'drugačo'. The phrase 'v končni odgovor vpiši' uses the wrong case and verb
+      choice; it should be 'v končni odgovor podaj' or similar. The back-translation shows minor differences
+      in meaning, and the examples confirm the unnatural phrasing when instantiated.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Reši ta kriptaritm:
+
+
+      {puzzle}
+
+
+      Vsaka črka predstavlja eno samecifrno število (0-9). {leading_rule}
+
+      V končni odgovor vpiši preslikavo črk v številke, ločene z vejicami, ki zadošča enačbi. Oblika odgovora:
+      "A=1,B=2,C=3" (brez narekovajev)
+
+      '
+    to: 'Reši ta kriptaritm:
+
+
+      {puzzle}
+
+
+      Vsaka črka predstavlja eno številko (0-9). {leading_rule}
+
+      V končni odgovor vpiši preslikavo črk v številke, ločene z vejicami, ki zadošča enačbi. Oblika odgovora:
+      "A=1,B=2,C=3" (brez narekovajev)
+
+      '
+    reason: The phrase 'samacifrno število' is incorrect and unnatural; it appears to be a malformed compound
+      word. The correct term should be 'enoštevilčno število' or 'števka' (digit). 'Samacifrno' is not
+      a valid Slovenian word and distorts the meaning. This error makes the sentence confusing and unprofessional,
+      failing the natural language and correct meaning criteria.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Reši ta kriptaritm:
+
+
+      {puzzle}
+
+
+      Vsaka črka predstavlja eno številko (0-9). {leading_rule}
+
+      V končni odgovor vpiši preslikavo črk v številke, ločene z vejicami, ki zadošča enačbi. Oblika odgovora:
+      "A=1,B=2,C=3" (brez narekovajev)
+
+      '
+    to: 'Reši ta kriptaritm:
+
+
+      {puzzle}
+
+
+      Vsaka črka predstavlja eno samecifrno številko (0-9), pri čemer vsaka črka predstavlja drugačno
+      številko. {leading_rule}
+
+      V končni odgovor vpiši preslikavo od črk na številke, ločene z vejicami, ki zadošča enačbi. Oblika
+      odgovora: A=1,B=2,C=3 (brez narekovajev)
+
+      '
+    reason: The phrase 'eno številko' implies 'one digit' in a way that could be interpreted as 'each
+      letter stands for the same digit', which is incorrect. The original English specifies 'a unique
+      digit (0-9)', emphasizing both uniqueness and the range. The Slovenian draft fails to convey that
+      each letter stands for a *different* digit, which is a critical part of the instruction. This omission
+      changes the meaning and could mislead the solver. Additionally, 'preslikavo črk v številke' is less
+      natural than 'preslikavo od črk na številke' or 'določitev črk k številkam'. The examples are grammatically
+      correct but inherit the same semantic flaw.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Reši ta kriptaritm:
+
+
+  {puzzle}
+
+
+  Vsaka črka predstavlja eno samecifrno številko (0-9), pri čemer vsaka črka predstavlja drugačno številko.
+  {leading_rule}
+
+  V končni odgovor vpiši preslikavo od črk na številke, ločene z vejicami, ki zadošča enačbi. Oblika odgovora:
+  A=1,B=2,C=3 (brez narekovajev)
+
+  '
+leading_zero_allowed: Uvodne črke lahko predstavljajo ničlo.
+leading_zero_forbidden: Uvodne črke ne morejo predstavljati ničle.

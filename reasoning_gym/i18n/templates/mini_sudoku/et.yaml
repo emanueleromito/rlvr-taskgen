@@ -1,0 +1,118 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: '4x4 Mini Sudoku ülesandes:
+
+      - Iga rea peab sisaldama igaid numbreid 1-4 täpselt üks kord
+
+      - Iga veeru peab sisaldama igaid numbreid 1-4 täpselt üks kord
+
+      - Iga 2x2 alavõrgu peab sisaldama igaid numbreid 1-4 täpselt üks kord
+
+      Lahenda see 4x4 Mini Sudoku:
+
+      {puzzle}
+
+      Vasta samas formaadis, kus numbrid reas on eraldatud tühikutega ja read eraldatud reavahetustega.
+
+      '
+    to: '4x4 Mini Sudoku ülesandes:
+
+      - Iga rea peab sisaldama numbreid 1–4 täpselt üks kord
+
+      - Iga veeru peab sisaldama numbreid 1–4 täpselt üks kord
+
+      - Iga 2x2 alavõrgu peab sisaldama numbreid 1–4 täpselt üks kord
+
+      Lahenda see 4x4 Mini Sudoku:
+
+      {puzzle}
+
+      Vasta samas formaadis, kus numbrid reas on eraldatud tühikutega ja read eraldatud reavahetustega.
+
+      '
+    reason: '"igaid numbreid 1-4" is incorrect Estonian; it should be "numbreid 1–4" or "numbritest 1–4",
+      but "igaid" (genitive plural) does not agree with "numbreid" (partitive plural) in case and creates
+      a malformed phrase. The correct phrasing would be "iga number 1–4 täpselt üks kord" or "numbrid
+      1–4 täpselt üks kord igas reas/veerus/alamosas". The current wording "igaid numbreid 1-4" is ungrammatical
+      and unnatural. Also, "peab sisaldama igaid numbreid" literally back-translates to "must contain
+      each of the numbers", but the structure is broken in Estonian. The examples confirm the error is
+      consistent and not resolved in context.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: '4x4 Mini Sudoku ülesandes:
+
+      - Iga rea peab sisaldama numbreid 1–4 täpselt üks kord
+
+      - Iga veeru peab sisaldama numbreid 1–4 täpselt üks kord
+
+      - Iga 2x2 alavõrgu peab sisaldama numbreid 1–4 täpselt üks kord
+
+      Lahenda see 4x4 Mini Sudoku:
+
+      {puzzle}
+
+      Vasta samas formaadis, kus numbrid reas on eraldatud tühikutega ja read eraldatud reavahetustega.
+
+      '
+    to: '4x4 Mini Sudoku ülesandes:
+
+      - Igas reas peab olema numbrid 1–4 täpselt üks kord
+
+      - Igas veerus peab olema numbrid 1–4 täpselt üks kord
+
+      - Igas 2x2 alavõrgus peab olema numbrid 1–4 täpselt üks kord
+
+      Lahenda see 4x4 Mini Sudoku:
+
+      {puzzle}
+
+      Vasta samas formaadis, kus numbrid reas on eraldatud tühikutega ja read eraldatud reavahetustega.
+
+      '
+    reason: '"Iga rea peab sisaldama" uses incorrect grammar: the verb ''peab'' requires the second case
+      (partitive) for the subject, but ''rea'' is in the genitive. The correct form should be ''iga rea
+      peab sisaldama'' → ''iga rida peab sisaldama'' or better ''igas reas peab olema''. This construction
+      is ungrammatical and would not be used by a native Estonian speaker. Similarly, ''iga veeru peab''
+      and ''iga 2x2 alavõrgu peab'' are incorrect; they should be ''igas veerus peab'' and ''igas 2x2
+      alavõrgus peab''. The back-translation is accurate, but the Estonian draft uses unnatural and grammatically
+      incorrect phrasing.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: '4x4 Mini Sudoku ülesandes:
+
+  - Igas reas peab olema numbrid 1–4 täpselt üks kord
+
+  - Igas veerus peab olema numbrid 1–4 täpselt üks kord
+
+  - Igas 2x2 alavõrgus peab olema numbrid 1–4 täpselt üks kord
+
+  Lahenda see 4x4 Mini Sudoku:
+
+  {puzzle}
+
+  Vasta samas formaadis, kus numbrid reas on eraldatud tühikutega ja read eraldatud reavahetustega.
+
+  '

@@ -1,0 +1,44 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Имам тези зарове: {dice_str}. Каква е вероятността да хвърля {target} или повече? (Предполагане:
+      всички зарове се хвърлят едновременно, а „1d6“ означава едно хвърляне на зар с 6 страни). Отговорете
+      с опростена дроб, която представя вероятността [напр. 1/60].'
+    to: 'Имам тези зарове: {dice_str}. Каква е вероятността сборът да е поне {target}? (Предполагане:
+      всички зарове се хвърлят едновременно, а „1d6“ означава едно хвърляне на зар с 6 страни). Отговорете
+      с опростена дроб, която представя вероятността [напр. 1/60].'
+    reason: The phrase 'да хвърля {target} или повече' translates to 'to roll {target} or more', which
+      refers to the action of the speaker, but the original English asks about the probability of the
+      dice showing a total of at least {target}. The Bulgarian should reflect that the total of the dice,
+      not the act of rolling, is what matters. A more accurate and natural phrasing would be 'да се падне
+      сбор от {target} или повече'. Additionally, the example retains the placeholder [напр. 1/60] in
+      Bulgarian formatting, but this is acceptable as it mirrors the instruction. However, the use of
+      'зар' (singular) when multiple dice are involved is misleading — 'зарове' is correct, but the verb
+      'хвърля' (I roll) personalizes the action unnecessarily. The instruction should be impersonal, e.g.,
+      'каква е вероятността сборът да е поне {target}'. Thus, the current phrasing is both slightly unnatural
+      and subtly changes the focus of the task.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Имам тези зарове: {dice_str}. Каква е вероятността сборът да е поне {target}? (Предполагане:
+  всички зарове се хвърлят едновременно, а „1d6“ означава едно хвърляне на зар с 6 страни). Отговорете
+  с опростена дроб, която представя вероятността [напр. 1/60].'

@@ -1,0 +1,62 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '''NdS'' označava N bacanja S-strane kocke - this is incorrect because ''1d6''
+      means one roll of a 6-sided die, not ''N rolls''. The Croatian draft misrepresents the notation:
+      it says ''N bacanja'' (N rolls) instead of ''N kocki'' or ''jedan bacak N-strane kocke'' as intended.
+      The original English specifies ''1d6'' as one roll, so the explanation of ''NdS'' must preserve
+      that ''N'' refers to the number of dice, not the number of rolls. This leads to a wrong interpretation
+      of the dice notation.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Imam ove kocke: {dice_str}. Kako su vjerojatnosti da dobijem {target} ili više? (Pretpostavite
+      da se sve kocke bacaju odjednom, a ''1d6'' označava jedan bacaj 6-strane kocke.) Odgovorite s skraćenim
+      razlomkom koji predstavlja vjerojatnost [npr. 1/60].'
+    to: 'Imam ove kocke: {dice_str}. Kolika je vjerojatnost da dobijem {target} ili više? (Pretpostavite
+      da se sve kocke bacaju odjednom, a ''1d6'' označava jedan bacaj 6-strane kocke.) Odgovorite s skraćenim
+      razlomkom koji predstavlja vjerojatnost [npr. 1/60].'
+    reason: The phrase 'Kako su vjerojatnosti' is incorrect and unnatural Croatian. The correct phrasing
+      should be 'Kolika je vjerojatnost' (What is the probability) to match the singular form of the noun
+      and the natural way of asking for a probability in Croatian. 'Kako su' translates to 'How are' which
+      is both grammatically and semantically wrong in this context.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Imam ove kocke: {dice_str}. Kolika je vjerojatnost da dobijem {target} ili više? (Pretpostavite
+      da se sve kocke bacaju odjednom, a ''1d6'' označava jedan bacaj 6-strane kocke.) Odgovorite s skraćenim
+      razlomkom koji predstavlja vjerojatnost [npr. 1/60].'
+    to: 'Imam ove kocke: {dice_str}. Kolika je vjerojatnost da dobijem {target} ili više? (Pretpostavite
+      da se sve kocke bacaju odjednom, a ''NdS'' označava N bacanja S-strane kocke.) Odgovorite s skraćenim
+      razlomkom koji predstavlja vjerojatnost [npr. 1/60].'
+    reason: The phrase '6-strane kocke' is incorrect because it uses a generic example '1d6' in the explanation
+      while the actual dice in the list might not include a 1d6. This can be misleading when the dice
+      list does not contain a 6-sided die, as seen in the second example where only 1d2 dice are used.
+      The original English uses '1d6' as a general explanation of notation, but the Croatian version incorrectly
+      retains '6-strane kocke' (6-sided die) instead of generalizing it. It should use a phrase like 'S-strane
+      kocke' or rephrase to avoid specifying '6'. Furthermore, 'bacaj' is slightly less standard than
+      'bacanje' in this context, though acceptable; however, the main issue is the misleading specificity
+      of '6-strane kocke'.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Imam ove kocke: {dice_str}. Kolika je vjerojatnost da dobijem {target} ili više? (Pretpostavite
+  da se sve kocke bacaju odjednom, a ''NdS'' označava N bacanja S-strane kocke.) Odgovorite s skraćenim
+  razlomkom koji predstavlja vjerojatnost [npr. 1/60].'
