@@ -1,0 +1,96 @@
+# Wording harness
+
+How task wording gets into languages nobody on the team reads. Script:
+`rlvr_tools/wording_harness.py`. Contract and traps: `I18N.md`.
+
+## What it does
+
+For one task and a list of languages, each language is handled on its own:
+
+1. **Draft.** The model rewrites `en.yaml` in the target language. Same prompt as
+   `rlvr_tools/draft_templates.py`.
+2. **Structure check (local, no model).** Same keys, same list lengths, same `{placeholders}`
+   (T1, T2). Items in a list are distinct. Strings are not left in English (T9).
+3. **Back-translation.** A fresh request translates the draft back to English, literally.
+4. **Judge.** A fresh request sees, for each string, the English, the draft and the
+   back-translation. It answers `ok` or a reason: the instruction changed, something was
+   added or lost, or the wording is unnatural.
+5. **Repair.** Flagged strings are re-drafted with the judge's reason. Only those strings go
+   back through steps 2-4. At most `--rounds` rounds (default 2).
+6. **Write** `reasoning_gym/i18n/templates/<task>/<lang>.yaml` with:
+
+   ```yaml
+   _meta:
+     drafted_by: model:<hf-repo>@<sha> via openrouter/<provider> <date>
+     reviewed_by: null        # a model check is not a review
+     model_checked: pass      # or: flagged
+     model_flags: null        # or: {path: judge's reason} still open after the last round
+     notes: ...               # harness version, settings, which strings repair changed
+   ```
+
+Files where `reviewed_by` is set (a human read them) are skipped and never overwritten.
+
+## What the signals are worth
+
+- `model_checked: pass` means the model found nothing wrong with its own work. The drafter,
+  back-translator and judge are the **same model** (Mistral Medium 3.5), so its blind spots
+  show up in every step. Example: Slovenian `Oceni` ("evaluate", but also "grade") passed on
+  the first run. A later run, with a judge prompt that asked for reasons, flagged the same
+  "evaluate" verb in many languages.
+- The judge is not stable: the same string can pass in one round and fail in the next.
+- On low-resource languages the judge can loop or contradict itself (Maltese in the first
+  `basic_arithmetic` run). Treat `flagged` there as "needs a person", not as a precise
+  diagnosis.
+- Repairs can bring two alternatives in a list close together (Slovenian
+  `Izračunaj {expression}.` and `Izračunaj: {expression}.`). The exact-duplicate check
+  catches only identical strings.
+- Only a native speaker makes a file **reviewed** (`reviewed_by: human:<initials>`). Export
+  should filter on `reviewed_by`, or at least record which files had none.
+
+## Rules
+
+- Drafting models are open and their terms allow training on the output. Never Claude or
+  Anthropic models, never Llama (T11). The script refuses those names.
+- Claude Code does not write or fix wording itself. Fixes come from a human or from a model
+  re-run.
+- Only the template strings are sent to the API (header `X-Title: rlvr-taskgen`). No user or
+  project data.
+
+## Running it
+
+```bash
+# key: env OPENROUTER_API_KEY, or a JSON file plus a dotted path to the key
+PYTHONPATH=".;_local/stubs" _local/venv/Scripts/python.exe rlvr_tools/wording_harness.py \
+    --task basic_arithmetic --langs sl,de        # or --all (every release language but en)
+    [--rounds 2] [--workers 6] [--key-file <auth.json> --key-path openrouter.key]
+```
+
+Prints a table (status, strings repaired, open flags) and its SHA-256, and exits 1 if a
+language errored. Afterwards run `rlvr_tools/run_checks.py` and
+`rlvr_tools/check_cross_language.py` (with `--config` for each format of the task).
+
+## Files (all under `_local/out/`, never committed)
+
+| Path | What |
+|---|---|
+| `llm_cache/<sha256>.json` | Request and response, keyed by the SHA-256 of the request. A re-run with the same inputs makes no calls and costs 0. |
+| `llm_ledger.jsonl` | One line per call: tag, request hash, cache hit, served model, provider, tokens, cost. |
+| `wording/<task>/<lang>.json` | Full trace for one language: every step, back-translations, verdicts, repairs before/after. |
+| `wording/<task>/summary.txt` | The printed table. |
+
+Changing any prompt, the model or the settings changes the request hash, so those calls run
+again.
+
+## Style notes (optional)
+
+`rlvr_tools/wording_style/<lang>.md`, if present, is added to the draft and repair prompts.
+Use it for what a reviewer has settled: register (tu/vous), preferred verbs, punctuation.
+Write it from a native reviewer's notes, not from a model.
+
+## Not in v1
+
+- A second, different-family judge. It would break the same-model circle, but only once its
+  training-data provenance has been checked (no Llama, terms allow training on the output).
+- Two independent drafts per language, compared. At temperature 0 they can agree for no good
+  reason.
+- A near-duplicate check across list alternatives.
