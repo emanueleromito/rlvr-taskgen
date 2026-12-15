@@ -10,11 +10,14 @@ Levels: `·` no file, `1` model draft flagged, `2` model check pass (same-model 
 | Wave | Needs | Tasks | Converted | Lang files | at 1 | at 2 | at 3 | at 4 |
 |---|---|---|---|---|---|---|---|---|
 | W1 | nothing new | 1 | 1 | 35 | 15 | 0 | 19 | 1 |
-| W2 | nothing new | 9 | 9 | 0 | 0 | 0 | 0 | 0 |
-| W3 | nothing new (puzzles and grids) | 12 | 0 | 0 | 0 | 0 | 0 | 0 |
-| W4 | number format policy per language (T4) | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
-| W5 | word lists per language (T6) | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
-| unassigned | | 76 | 0 | | | | | |
+| W2 | nothing new (integer arithmetic) | 10 | 9 | 0 | 0 | 0 | 0 | 0 |
+| W3 | nothing new (games and puzzles) | 21 | 0 | 0 | 0 | 0 | 0 | 0 |
+| W4 | nothing new (grids, graphs, symbol strings) | 29 | 0 | 0 | 0 | 0 | 0 | 0 |
+| W5 | number format policy per language (T4) | 12 | 0 | 0 | 0 | 0 | 0 | 0 |
+| W6 | word lists per language (T6) | 12 | 0 | 0 | 0 | 0 | 0 | 0 |
+| W7 | T4 plus a math notation policy (algebra, calculus) | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| W8 | name lists and grammar-aware templates (prose, stories, logic text) | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
+| W9 | not translated | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | **all** | | 106 | 10 | | | | | |
 
 ## Converted tasks by language
@@ -34,10 +37,22 @@ Levels: `·` no file, `1` model draft flagged, `2` model check pass (same-model 
 
 ## Planned, not converted yet
 
-- **W3**: `sudoku`, `mini_sudoku`, `futoshiki`, `maze`, `rectangle_count`, `modulo_grid`, `binary_matrix`, `graph_color`, `puzzle24`, `cryptarithm`, `dice`, `circuit_logic`
-- **W4**: `power_function` (moved from W2: decimal bases and e notation need the number policy (T4)), `decimal_arithmetic`, `time_intervals`, `calendar_arithmetic`
-- **W5**: `letter_counting`, `spell_backward`, `word_sorting`, `sentence_reordering`
+- **W2** (1): `base_conversion`
+- **W3** (21): `sudoku`, `mini_sudoku`, `futoshiki`, `kakurasu`, `survo`, `n_queens`, `knight_swap`, `tower_of_hanoi`, `sokoban`, `rush_hour`, `jugs`, `tsumego`, `maze`, `puzzle24`, `countdown`, `cryptarithm`, `dice`, `circuit_logic`, `propositional_logic`, `rubiks_cube`, `number_sequence`
+- **W4** (29): `rectangle_count`, `modulo_grid`, `binary_matrix`, `graph_color`, `game_of_life`, `game_of_life_halting`, `largest_island`, `rotten_oranges`, `rotate_matrix`, `spiral_matrix`, `manipulate_matrix`, `pool_matrix`, `shortest_path`, `path_star`, `binary_alternation`, `ab`, `bf`, `list_functions`, `arc_1d`, `arc_agi`, `rearc`, `isomorphic_strings`, `ransom_note`, `palindrome_generation`, `palindrome_partitioning`, `string_insertion`, `string_manipulation`, `string_splitting`, `string_synthesis`
+- **W5** (12): `power_function`, `decimal_arithmetic`, `decimal_chain_sum`, `number_format`, `number_sorting`, `number_filtering`, `time_intervals`, `calendar_arithmetic`, `coin_flip`, `complex_arithmetic`, `simple_geometry`, `advanced_geometry`
+- **W6** (12): `letter_counting`, `spell_backward`, `word_sorting`, `sentence_reordering`, `group_anagrams`, `letter_jumble`, `caesar_cipher`, `word_sequence_reversal`, `figlet_font`, `word_ladder`, `color_cube_rotation`, `acre`
+- **W7** (5): `polynomial_equations`, `polynomial_multiplication`, `simple_equations`, `simple_integration`, `intermediate_integration`
+- **W8** (14): `gsm_symbolic`, `leg_counting`, `family_relationships`, `aiw`, `knights_knaves`, `syllogism`, `self_reference`, `zebra_puzzles`, `needle_haystack`, `emoji_mystery`, `mahjong_puzzle`, `course_schedule`, `quantum_lock`, `boxnet`
+- **W9** (2): `codeio`, `composite`
 
-## Unassigned (76)
+## Notes
 
-`ab`, `acre`, `advanced_geometry`, `aiw`, `arc_1d`, `arc_agi`, `base_conversion`, `bf`, `binary_alternation`, `boxnet`, `caesar_cipher`, `codeio`, `coin_flip`, `color_cube_rotation`, `complex_arithmetic`, `composite`, `countdown`, `course_schedule`, `decimal_chain_sum`, `emoji_mystery`, `family_relationships`, `figlet_font`, `game_of_life`, `game_of_life_halting`, `group_anagrams`, `gsm_symbolic`, `intermediate_integration`, `isomorphic_strings`, `jugs`, `kakurasu`, `knight_swap`, `knights_knaves`, `largest_island`, `leg_counting`, `letter_jumble`, `list_functions`, `mahjong_puzzle`, `manipulate_matrix`, `n_queens`, `needle_haystack`, `number_filtering`, `number_format`, `number_sequence`, `number_sorting`, `palindrome_generation`, `palindrome_partitioning`, `path_star`, `polynomial_equations`, `polynomial_multiplication`, `pool_matrix`, `propositional_logic`, `quantum_lock`, `ransom_note`, `rearc`, `rotate_matrix`, `rotten_oranges`, `rubiks_cube`, `rush_hour`, `self_reference`, `shortest_path`, `simple_equations`, `simple_geometry`, `simple_integration`, `sokoban`, `spiral_matrix`, `string_insertion`, `string_manipulation`, `string_splitting`, `string_synthesis`, `survo`, `syllogism`, `tower_of_hanoi`, `tsumego`, `word_ladder`, `word_sequence_reversal`, `zebra_puzzles`
+- `power_function` (W5): moved from W2: decimal bases and e notation need the number policy (T4)
+- `word_ladder` (W6): answers come from an English dictionary; may need a per-language word graph or stay English
+- `acre` (W6): objects described by English colour, material and shape words
+- `color_cube_rotation` (W6): answer is a colour name
+- `boxnet` (W8): colour names inside the action format move(box_color, ...)
+- `zebra_puzzles` (W8): cannot run on this Windows machine (pycosat)
+- `codeio` (W9): not deterministic upstream (same seed, different output)
+- `composite` (W9): mixes other tasks; follows their languages

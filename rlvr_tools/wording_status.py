@@ -65,11 +65,18 @@ def task_status(task: str) -> dict[str, int | str]:
 
 def build() -> str:
     cfg = yaml.safe_load(WAVES.read_text(encoding="utf-8"))
-    waves, held = cfg["waves"], cfg.get("held") or {}
+    waves, notes = cfg["waves"], cfg.get("notes") or {}
+    listed = [t for v in waves.values() for t in v["tasks"]]
     wave_of = {t: w for w, v in waves.items() for t in v["tasks"]}
-    unknown = sorted(t for t in wave_of if t not in DATASETS)
-    if unknown:
-        sys.exit(f"wording_waves.yaml names unknown tasks: {unknown}")
+    problems = {
+        "unknown": sorted(t for t in wave_of if t not in DATASETS),
+        "listed twice": sorted({t for t in listed if listed.count(t) > 1}),
+        "in no wave": sorted(t for t in DATASETS if t not in wave_of),
+        "notes for unknown task": sorted(t for t in notes if t not in DATASETS),
+    }
+    problems = {k: v for k, v in problems.items() if v}
+    if problems:
+        sys.exit(f"wording_waves.yaml: {problems}")
     status = {t: task_status(t) for t in sorted(DATASETS)}
     converted = [t for t in status if status[t]]
 
@@ -86,8 +93,6 @@ def build() -> str:
         n = {k: sum(1 for x in lv if x == k) for k in (1, 2, 3, 4)}
         L.append(f"| {w} | {v['needs']} | {len(ts)} | {sum(1 for t in ts if status[t])} | "
                  f"{sum(1 for x in lv if x)} | {n[1]} | {n[2]} | {n[3]} | {n[4]} |")
-    rest = [t for t in DATASETS if t not in wave_of]
-    L.append(f"| unassigned | | {len(rest)} | {sum(1 for t in rest if status[t])} | | | | | |")
     L.append(f"| **all** | | {len(DATASETS)} | {len(converted)} | | | | | |")
 
     L += ["", "## Converted tasks by language", "",
@@ -100,8 +105,8 @@ def build() -> str:
     for w, v in waves.items():
         todo = [t for t in v["tasks"] if not status[t]]
         if todo:
-            L.append(f"- **{w}**: " + ", ".join(f"`{t}`" + (f" ({held[t]})" if t in held else "") for t in todo))
-    L += ["", f"## Unassigned ({len(rest)})", "", ", ".join(f"`{t}`" for t in sorted(rest)), ""]
+            L.append(f"- **{w}** ({len(todo)}): " + ", ".join(f"`{t}`" for t in todo))
+    L += ["", "## Notes", ""] + [f"- `{t}` ({wave_of[t]}): {n}" for t, n in notes.items()] + [""]
     return "\n".join(L)
 
 
