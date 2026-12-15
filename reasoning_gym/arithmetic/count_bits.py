@@ -6,8 +6,7 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
-
-QUESTION_TEMPLATE = """How many 1 bits are there in the binary representation of the number {number}?"""
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "count_bits"
 
@@ -20,10 +19,12 @@ class CountBitsConfig:
     max_n: int = 2**31 - 1  # Maximum number to consider
 
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
     seed: Optional[int] = None
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 1 <= self.min_n <= self.max_n, "min_n must be between 1 and max_n"
 
 
@@ -32,6 +33,7 @@ class CountBitsDataset(ProceduralDataset):
 
     def __init__(self, config: CountBitsConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict:
         """Generate a single Count Bits question"""
@@ -42,7 +44,7 @@ class CountBitsDataset(ProceduralDataset):
         answer = binary.count("1")
 
         return {
-            "question": QUESTION_TEMPLATE.format(number=number),
+            "question": self.templates["question_template"].format(number=number),
             "answer": str(answer),
             "metadata": {
                 "source_dataset": DATASET_NAME,

@@ -3,7 +3,7 @@
 
 Errors (exit 1):
   L1 (T9)  user-facing prose left in Python: a string literal or f-string with >= 3 words,
-           outside docstrings, raise/assert/logging/warnings/print calls and description=/help= args
+           outside docstrings (and other bare string statements), raise/assert/logging/warnings/print calls and description=/help= args
   L2 (T2)  sentence built by concatenation: `+` or `%` between a prose string and a variable
 Warnings:
   L3 (T1)  rng.choice/choices/sample/shuffle on something whose source mentions
@@ -47,11 +47,9 @@ def lint(path: Path, src: str) -> tuple[list[str], list[str]]:
     errs, warns = [], []
     skip: set[int] = set()
     for node in ast.walk(tree):
-        # docstrings
-        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.body:
-            first = node.body[0]
-            if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant):
-                skip.add(id(first.value))
+        # docstrings and any other bare string statement (never reaches the output)
+        if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant):
+            skip.add(id(node.value))
         # messages that are not shown to the model
         if isinstance(node, (ast.Raise, ast.Assert)):
             for sub in ast.walk(node):

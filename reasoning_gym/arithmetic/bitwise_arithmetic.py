@@ -4,6 +4,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "bitwise_arithmetic"
 
@@ -15,9 +16,11 @@ class BitwiseArithmeticConfig:
     difficulty: int = 2  # Controls expression complexity: 1=simple expressions, 2=nested expressions, 3+=deeper nesting
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 0 < self.difficulty, "difficulty must be gt 0"
         assert 10 >= self.difficulty, "difficulty must be lte 10"
 
@@ -131,6 +134,7 @@ class BitwiseArithmeticDataset(ProceduralDataset):
 
     def __init__(self, config: BitwiseArithmeticConfig) -> None:
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict[str, Any]:
         """
@@ -149,10 +153,7 @@ class BitwiseArithmeticDataset(ProceduralDataset):
             rng,
             self.config.difficulty,
         )
-        problem_str = (
-            f"Please solve this problem. Assume there is arbitrary bit depth and that there are signed integers. If the answer is negative, reply as a negative value (ex., -0x3), not the two's-compliment form. Reply only with the final hexidecimal value.\n"
-            + problem
-        )
+        problem_str = self.templates["question_template"].format(problem=problem)
 
         return {
             "question": problem_str,

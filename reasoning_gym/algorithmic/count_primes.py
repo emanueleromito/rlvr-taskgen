@@ -11,8 +11,7 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
-
-QUESTION_TEMPLATE = """Count how many prime numbers there are between {start} and {end} (inclusive) ?"""
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "count_primes"
 
@@ -25,10 +24,12 @@ class CountPrimesConfig:
     max_n: int = 10_000  # Upper bound for the interval
 
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
     seed: Optional[int] = None
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 1 <= self.min_n, "min_n must be at least 1"
         assert self.min_n <= self.max_n, "min_n must be less than or equal to max_n"
 
@@ -38,6 +39,7 @@ class CountPrimesDataset(ProceduralDataset):
 
     def __init__(self, config: CountPrimesConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
         self.primes = self._get_primes(config.max_n + 1)
 
     def _get_primes(self, n: int) -> list[bool]:
@@ -59,7 +61,7 @@ class CountPrimesDataset(ProceduralDataset):
         primes = [i for i in range(start, end + 1) if self.primes[i]]
         answer = len(primes)
         return {
-            "question": QUESTION_TEMPLATE.format(start=start, end=end),
+            "question": self.templates["question_template"].format(start=start, end=end),
             "answer": str(answer),
             "metadata": {
                 "source_dataset": DATASET_NAME,

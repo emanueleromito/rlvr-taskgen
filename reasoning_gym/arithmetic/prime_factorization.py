@@ -7,6 +7,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "prime_factorization"
 
@@ -19,9 +20,11 @@ class PrimeFactorizationConfig:
     max_value: int = 1000  # Maximum number to factorize
     seed: Optional[int] = None
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_value >= 2, "min_value must be >= 2"
         assert self.max_value >= self.min_value, "max_value must be >= min_value"
 
@@ -31,6 +34,7 @@ class PrimeFactorizationDataset(ProceduralDataset):
 
     def __init__(self, config: PrimeFactorizationConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _prime_factors(self, n: int) -> list[int]:
         """Compute prime factors of a number"""
@@ -87,10 +91,7 @@ class PrimeFactorizationDataset(ProceduralDataset):
         answer = " × ".join(map(str, factors))
 
         return {
-            "question": (
-                f"Find the prime factorization of {number}. Write the factors separated by × "
-                f"(Example: for 12 the answer would be: 2 × 2 × 3)"
-            ),
+            "question": self.templates["question_template"].format(number=number),
             "answer": answer,
             "metadata": {
                 "source_dataset": DATASET_NAME,

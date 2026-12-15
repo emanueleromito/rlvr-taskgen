@@ -8,6 +8,7 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "lcm"
 
@@ -22,9 +23,11 @@ class LCMConfig:
     max_value: int = 100  # Maximum value for each number (kept smaller than GCD default since LCM grows fast)
     seed: Optional[int] = None
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_numbers >= 2, "min_numbers must be at least 2"
         assert self.max_numbers >= self.min_numbers, "max_numbers must be >= min_numbers"
         assert self.min_value >= 1, "min_value must be positive"
@@ -36,6 +39,7 @@ class LCMDataset(ProceduralDataset):
 
     def __init__(self, config: LCMConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _generate_numbers(self, rng: Random) -> tuple[list[int], int]:
         """Generate a list of random positive integers and their LCM.
@@ -63,7 +67,7 @@ class LCMDataset(ProceduralDataset):
         numbers_str = ", ".join(str(n) for n in numbers)
 
         return {
-            "question": f"Find the Least Common Multiple (LCM) of these numbers: {numbers_str}",
+            "question": self.templates["question_template"].format(numbers=numbers_str),
             "answer": str(result),
             "metadata": {
                 "source_dataset": DATASET_NAME,

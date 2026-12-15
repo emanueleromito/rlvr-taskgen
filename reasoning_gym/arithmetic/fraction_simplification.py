@@ -8,8 +8,7 @@ from typing import Any, Optional, Sequence
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
-
-QUESTION_TEMPLATE = "Simplify the fraction {question_fraction} to its lowest terms. Give only the simplified fraction as your final answer."
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "fraction_simplification"
 
@@ -25,9 +24,11 @@ class FractionSimplificationConfig:
     styles: Sequence[str] = ("plain", "latex_inline", "latex_frac", "latex_dfrac")  # Allowed fraction formatting styles
     seed: Optional[int] = None
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_value > 0, "min_value must be positive"
         assert self.max_value > self.min_value, "max_value must be > min_value"
         assert self.min_factor >= 1, "min_factor must be at least 1"
@@ -44,6 +45,7 @@ class FractionSimplificationDataset(ProceduralDataset):
 
     def __init__(self, config: FractionSimplificationConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _generate_fraction(self, rng: Random) -> tuple[int, int, int, int, int]:
         """Generate a random fraction and its simplified form.
@@ -113,7 +115,7 @@ class FractionSimplificationDataset(ProceduralDataset):
         answer_fraction = self._format_fraction(simple_num, simple_den, style)
 
         return {
-            "question": QUESTION_TEMPLATE.format(question_fraction=question_fraction),
+            "question": self.templates["question_template"].format(question_fraction=question_fraction),
             "answer": answer_fraction,
             "metadata": {
                 "source_dataset": DATASET_NAME,
