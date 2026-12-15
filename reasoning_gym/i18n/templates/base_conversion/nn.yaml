@@ -1,0 +1,133 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    source_other: identical to English (T9?)
+    target_other: identical to English (T9?)
+    question_template: The phrase 'talet i {source_name}' is unnatural and incorrect. The correct phrasing
+      should be something like '{source_name} talet' (e.g. 'det binære talet') to match the grammatical
+      structure of Norwegian Nynorsk. The current wording 'talet i binære 1011' and 'talet i base-7 254'
+      in the examples is ungrammatical and does not reflect how a native speaker or teacher would phrase
+      it. The preposition 'i' with 'binære' or 'base-7' does not agree in case or form, and 'binære' is
+      an adjective used as a noun without proper inflection or article. This leads to confusion and misrepresents
+      the intended meaning.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: source_other
+    from: base-{base}
+    to: grunnlag-{base}
+    reason: identical to English (T9?)
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: target_other
+    from: base-{base}
+    to: grunnlag-{base}
+    reason: identical to English (T9?)
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Oppgåva di er å omgjera eit tal mellom to ulike talsystem.
+
+
+      Om måltalsystemet er > 10, skal du bruka små bokstavar a-z for siffer over 9.
+
+
+      Omgjør no det {source_name} talet {source_repr} til {target_name}
+
+      '
+    to: 'Oppgåva di er å omgjera eit tal mellom to ulike talsystem.
+
+
+      Om målbasen er > 10, skal du bruka små bokstavar a-z for siffer over 9.
+
+
+      Omgjør no det {source_name} talet {source_repr} til {target_name}
+
+      '
+    reason: måltalsystemet er > 10 - 'måltalsystemet' (target number system) is an unnatural and overly
+      technical term; 'målbase' or simply 'basen' would be more appropriate and natural in this context.
+      The phrase 'måltalsystemet' does not fit the register a teacher would use and is not standard in
+      educational contexts in Norwegian Nynorsk.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: source_other
+    from: grunnlag-{base}
+    to: base-{base}
+    reason: '''grunnlag-{base}'' translates to ''foundation-{base}'', not ''base-{base}''. The word ''grunnlag''
+      means ''foundation'' or ''basis'' in a more abstract sense, not the mathematical ''base'' of a numeral
+      system. The correct term in Norwegian Nynorsk for ''base'' in this context is ''talbase'' or simply
+      ''base''. Using ''grunnlag'' is misleading and incorrect in this technical context.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: target_other
+    from: grunnlag-{base}
+    to: base-{base}
+    reason: 'Same issue as ''source_other'': ''grunnlag-{base}'' is incorrect. Should be ''base-{base}''
+      or ''talbase-{base}'' to match the mathematical meaning. The term ''grunnlag'' does not refer to
+      number bases and will confuse students expecting standard terminology.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Oppgåva di er å omgjera eit tal mellom to ulike talsystem.
+
+
+      Om målbasen er > 10, skal du bruka små bokstavar a-z for siffer over 9.
+
+
+      Omgjør no det {source_name} talet {source_repr} til {target_name}
+
+      '
+    to: 'Oppgåva di er å omgjera eit tal mellom to ulike basar.
+
+
+      Om målbasen er > 10, skal du bruka små bokstavar a-z for siffer over 9.
+
+
+      Omgjør no talet i {source_name} {source_repr} til {target_name}
+
+      '
+    reason: The phrase 'det {source_name} talet' assumes that {source_name} is an adjective or adjective-like
+      phrase (like 'binære'), but when {source_name} is 'grunnlag-7', it results in 'det grunnlag-7 talet',
+      which is ungrammatical and unnatural. 'grunnlag-7' is a noun phrase, so using it attributively like
+      an adjective breaks agreement and syntax. The correct structure would require rephrasing, e.g.,
+      'talet i grunnlag-7' or 'talet i base-7'. Additionally, 'talsystem' is acceptable but 'talbasesystem'
+      or simply 'base' would be more precise. The instruction's core meaning is preserved, but the phrasing
+      fails with the given examples due to grammatical mismatch.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 3
+question_template: 'Oppgåva di er å omgjera eit tal mellom to ulike basar.
+
+
+  Om målbasen er > 10, skal du bruka små bokstavar a-z for siffer over 9.
+
+
+  Omgjør no talet i {source_name} {source_repr} til {target_name}
+
+  '
+source_binary: binære
+source_hexadecimal: heksadesimale
+source_other: base-{base}
+target_binary: binært
+target_hexadecimal: heksadesimalt
+target_other: base-{base}

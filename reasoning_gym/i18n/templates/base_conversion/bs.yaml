@@ -1,0 +1,74 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template, source_other.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Vaš zadatak je pretvoriti broj između dvije različite baze.
+
+
+      Ako je ciljna baza > 10, koristite mala slova a-z za cifre iznad 9.
+
+
+      Sada pretvorite {source_name} broj {source_repr} u {target_name}
+
+      '
+    to: 'Vaš zadatak je pretvoriti broj iz jedne baze u drugu.
+
+
+      Ako je ciljna baza > 10, koristite mala slova a-z za cifre iznad 9.
+
+
+      Sada pretvorite {source_name} broj {source_repr} u {target_name}
+
+      '
+    reason: The phrase 'dvije različite baze' (two different bases) is too vague; the English original
+      specifies converting 'a number between two different bases' which implies a single number given
+      in one base to another. The Bosnian draft should reflect that it's one number being converted from
+      one base to another, not just between bases generally. Also, 'baze' is plural, but context requires
+      a directional conversion (from source to target).
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: source_other
+    from: bazu {base}
+    to: broj u bazi {base}
+    reason: The phrase 'bazu {base}' is in the accusative case, which is grammatically incorrect in the
+      context 'pretvorite bazu 7 broj 254'. It should be 'broj u bazi 7' or 'broj u bazi {base}' to match
+      natural Bosnian syntax. The current form implies 'convert the base 7 number', but 'bazu 7' as an
+      attribute before 'broj' is ungrammatical; it should be 'u bazi 7' or 'baze {base}'. 'bazu {base}'
+      is incorrect here.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Vaš zadatak je pretvoriti broj iz jedne baze u drugu.
+
+
+  Ako je ciljna baza > 10, koristite mala slova a-z za cifre iznad 9.
+
+
+  Sada pretvorite {source_name} broj {source_repr} u {target_name}
+
+  '
+source_binary: binarni
+source_hexadecimal: heksadecimalni
+source_other: broj u bazi {base}
+target_binary: binarnu
+target_hexadecimal: heksadecimalnu
+target_other: bazu {base}

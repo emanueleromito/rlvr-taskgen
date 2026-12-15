@@ -1,0 +1,201 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''cielová základňa'' is used but should be ''cílová základňa'' (correct
+      diacritic) or better ''cieľová základňa'' with proper Slovak spelling; also ''previedte {source_name}
+      číslo'' has incorrect word order and case agreement: ''dvojkové číslo'' is correct, but in context
+      like ''v sústave so základom 7 číslo'' the adjective is missing — it should be ''siedmičkovej''
+      or rephrased for natural flow. The example ''v sústave so základom 7 číslo 254'' is awkward and
+      not idiomatic; better would be ''číslo 254 v sústave so základom 7''. Furthermore, ''{target_name}''
+      at the end lacks a preposition like ''do'' — but in the example it is present (''do hexadecimálnej
+      sústavy''), however in the template it is missing: the template ends with ''{target_name}'' without
+      ''do'', which leads to ungrammatical output unless ''do'' is baked into every target_* string, which
+      is not guaranteed. The template assumes ''do'' is part of {target_name}, but this is risky and not
+      evident from the structure. Thus, the template is fragile and may produce ungrammatical sentences.'
+    source_other: The phrase 'v sústave so základom {base}' is grammatically correct but when used in
+      the full sentence as in the example 'previedte v sústave so základom 7 číslo 254' results in incorrect
+      word order and missing adjective agreement. It should be 'previedte číslo 254 z desiatkovej sústavy
+      do siedmičkovej' or similar. The current structure places the base description before 'číslo', creating
+      a noun phrase that lacks proper modification. The current form is not natural Slovak and lacks proper
+      case and syntactic structure.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template, source_hexadecimal, source_other, target_binary,
+    target_hexadecimal, target_other.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Tvojou úlohou je previesť číslo medzi dvoma rôznymi číselnými sústavami.
+
+
+      Ak je cielová sústava > 10, použite malé písmená a-z pre číslice nad 9.
+
+
+      Teraz previed’te číslo {source_name} {source_repr} do {target_name}
+
+      '
+    to: 'Tvojou úlohou je previesť číslo medzi dvoma rôznymi číselnými sústavami.
+
+
+      Ak je cielová základňa > 10, použite malé písmená a-z pre číslice nad 9.
+
+
+      Teraz previedte číslo {source_name} {source_repr} do {target_name}
+
+      '
+    reason: 'The phrase ''cielová sústava'' (target system) is used, but the English original refers to
+      ''target base''; in computing/math contexts, ''base'' and ''system'' are not fully interchangeable
+      here — ''base'' is more precise. Also, ''heximálnu'' in the example is misspelled — should be ''hexadecimálnu''.
+      The word ''previed’te'' has a wrong character (’) instead of an apostrophe or nothing; should be
+      ''previedte''. The example ''sústavu 7 254 do sústavu 12'' produces ''sústavu 7'' as source_name,
+      but in ''číslo sústavu 7 254'' the grammar is broken — should be ''číslo v sústave so základom 7''
+      or similar for correct Slovak syntax. The noun ''sústava'' must agree in case: ''do sústavy'' requires
+      genitive or locative depending on preposition, but ''do sústavu'' is incorrect — should be ''do
+      sústavy''. Multiple grammatical and terminology issues.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: source_binary
+    from: dvojkové
+    to: dvojkové číslo
+    reason: '''dvojkové'' is an adjective, but used as a noun; should be ''v dvojkovej sústave'' or ''dvojková
+      sústava'' in correct form. In context ''číslo dvojkové'' is ungrammatical — should be ''dvojkové
+      číslo'' or ''číslo v dvojkovej sústave''. Incorrect word order and case usage.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: source_hexadecimal
+    from: heximálne
+    to: hexadecimálne číslo
+    reason: '''heximálne'' is misspelled — correct spelling is ''hexadecimálne''. Also same grammatical
+      issue as above: ''heximálne'' used as noun, but should be adjective or part of proper noun phrase.
+      ''číslo heximálne'' is ungrammatical.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: source_other
+    from: sústavu {base}
+    to: číslo v sústave so základom {base}
+    reason: '''sústavu {base}'' is accusative, but after ''číslo'' requires correct preposition and case.
+      ''číslo sústavu 7'' is ungrammatical — should be ''číslo v sústave so základom 7'' or ''číslo v
+      sústave o základe {base}''. ''sústavu'' here is incorrect case and structure.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: target_binary
+    from: dvojkovú
+    to: do dvojkovej sústavy
+    reason: '''dvojkovú'' is accusative feminine, but ''do'' requires locative or genitive; ''do dvojkovú''
+      is grammatically incorrect. Should be ''do dvojkovej sústavy''. Wrong case usage.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: target_hexadecimal
+    from: heximálnu
+    to: do hexadecimálnej sústavy
+    reason: '''heximálnu'' is misspelled — should be ''hexadecimálnu''; also same case error: ''do heximálnu''
+      is incorrect — ''do'' must be followed by locative ''hexadecimálnej'' or genitive, not accusative.
+      Should be ''do hexadecimálnej sústavy''.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: target_other
+    from: sústavu {base}
+    to: do sústavy so základom {base}
+    reason: '''sústavu {base}'' used after ''do'' creates ''do sústavu {base}'', which is incorrect —
+      ''do'' governs genitive, so should be ''do sústavy {base}''. Also, ''sústavu'' is accusative, not
+      genitive. Wrong case and prepositional government.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Tvojou úlohou je previesť číslo medzi dvoma rôznymi číselnými sústavami.
+
+
+      Ak je cielová základňa > 10, použite malé písmená a-z pre číslice nad 9.
+
+
+      Teraz previedte číslo {source_name} {source_repr} do {target_name}
+
+      '
+    to: 'Tvojou úlohou je previesť číslo medzi dvoma rôznymi číselnými sústavami.
+
+
+      Ak je cielová základňa > 10, použite malé písmená a-z pre číslice nad 9.
+
+
+      Teraz previedte {source_name} číslo {source_repr} {target_name}
+
+      '
+    reason: 'The Slovak draft has a grammatical error in the last line: ''previedte číslo {source_name}
+      {source_repr} do {target_name}'' results in a double preposition ''do do'' when {target_name} starts
+      with ''do'' (e.g., ''do hexadecimálnej sústavy''). In the example, this produces ''previedte číslo
+      dvojkové číslo 1011 do do hexadecimálnej sústavy'', which is incorrect. The structure should avoid
+      stacking prepositions. Also, ''{source_name}'' already includes ''číslo'' (e.g., ''dvojkové číslo''),
+      so repeating ''číslo'' after it causes redundancy: ''previedte číslo dvojkové číslo 1011'' → ''convert
+      the number binary number 1011''. This is unnatural and redundant in Slovak.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: source_binary
+    from: dvojkové číslo
+    to: dvojkové
+    reason: 'The phrase ''dvojkové číslo'' means ''binary number'', but in the context of being inserted
+      into ''previedte číslo {source_name}...'', it creates redundancy: ''previedte číslo dvojkové číslo
+      1011'' → ''convert the number binary number 1011''. The word ''číslo'' appears twice. To fit naturally
+      in the sentence, {source_name} should be just ''dvojkové'' (adjective) so that ''previedte číslo
+      dvojkové 1011'' becomes ''convert the binary number 1011''. Thus, ''dvojkové číslo'' is incorrect
+      here due to agreement and sentence structure.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: source_hexadecimal
+    from: hexadecimálne číslo
+    to: hexadecimálne
+    reason: 'Same issue as ''source_binary'': ''hexadecimálne číslo'' inserted into ''previedte číslo
+      {source_name}...'' causes duplication: ''previedte číslo hexadecimálne číslo 254''. Should be just
+      ''hexadecimálne'' to modify ''číslo'' only once. The correct form should be the adjective alone
+      to agree with the noun already present.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: source_other
+    from: číslo v sústave so základom {base}
+    to: v sústave so základom {base}
+    reason: 'The phrase ''číslo v sústave so základom {base}'' includes ''číslo'', which again causes
+      duplication when used in ''previedte číslo {source_name}...'': ''previedte číslo číslo v sústave
+      so základom 7 254''. This results in ''convert the number number in base 7'', which is redundant.
+      The correct form should be just ''v sústave so základom {base}'' so that the full phrase becomes
+      ''previedte číslo v sústave so základom 7 254'' → ''convert the number in base 7, 254''. The current
+      form is ungrammatical due to repetition.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: 'Tvojou úlohou je previesť číslo medzi dvoma rôznymi číselnými sústavami.
+
+
+  Ak je cielová základňa > 10, použite malé písmená a-z pre číslice nad 9.
+
+
+  Teraz previedte {source_name} číslo {source_repr} {target_name}
+
+  '
+source_binary: dvojkové
+source_hexadecimal: hexadecimálne
+source_other: v sústave so základom {base}
+target_binary: do dvojkovej sústavy
+target_hexadecimal: do hexadecimálnej sústavy
+target_other: do sústavy so základom {base}

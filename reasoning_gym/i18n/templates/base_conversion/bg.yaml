@@ -1,0 +1,164 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Bulgarian draft says 'от {source_name} в {target_name}' which means 'from {source_name}
+      to {target_name}', but the English source says 'convert the {source_name} number {source_repr} to
+      {target_name}', where {source_name} is an adjective (e.g. 'binary') modifying 'number'. In Bulgarian,
+      this structure turns {source_name} into a noun phrase ('from binary'), changing the grammatical
+      role and making it ambiguous or incorrect. It should be 'двоичното число' (adjective + definite
+      article) to match the English structure. The current version misrepresents the syntactic and semantic
+      role of {source_name}.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template, target_binary, target_hexadecimal, target_other.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Вашата задача е да преобразувате число от една бройна система в друга.
+
+
+      Ако целта е бройна система с основа > 10, използвайте малки букви a-z за цифри над 9.
+
+
+      Сега преобразувайте {source_name} числото {source_repr} в {target_name}
+
+      '
+    to: 'Вашата задача е да преобразувате число от една бройна система в друга.
+
+
+      Ако целевата основа е > 10, използвайте малки букви a-z за цифри над 9.
+
+
+      Сега преобразувайте {source_name} числото {source_repr} в {target_name}
+
+      '
+    reason: '"целта е бройна система с основа > 10" is unnatural and slightly incorrect; back-translation
+      shows ''the target is a numeral system with base > 10'', but the original says ''if the target base
+      is > 10''. The Bulgarian should refer to ''основа на целевата бройна система'' or simply ''целева
+      основа''. The phrase ''целта е бройна система'' misrepresents ''target base'' as ''the target is
+      a numeral system'', which is awkward and imprecise. Also, in the example, ''преобразувайте двоично
+      числото 1011 в шестнадесетична'' lacks agreement: ''шестнадесетична'' should be ''шестнадесетична
+      бройна система'' or better ''в шестнадесетичен'' to match expected grammatical case and gender agreement
+      with ''число''. The form ''в шестнадесетична'' is feminine singular, but ''число'' is neuter; correct
+      form should be ''в шестнадесетичен'' (neuter) or ''в шестнадесетична бройна система'' (feminine
+      noun phrase).'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: target_binary
+    from: двоична
+    to: двоичен
+    reason: The form 'двоична' is feminine singular, but in the phrase 'преобразувайте ... в двоична'
+      it should agree with 'число' (neuter), so the correct form should be 'двоичен' (neuter). Using 'двоична'
+      implies a feminine noun like 'система' is intended, but it's omitted, leading to gender mismatch.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: target_hexadecimal
+    from: шестнадесетична
+    to: шестнадесетичен
+    reason: 'Same issue as target_binary: ''шестнадесетична'' is feminine, but the expected neuter form
+      to match ''число'' is ''шестнадесетичен''. The correct form in the target should be neuter when
+      used adjectivally after ''в'' to describe the resulting number.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: target_other
+    from: с основа {base}
+    to: в бройна система с основа {base}
+    reason: The phrase 'с основа {base}' is grammatically neutral and acceptable when used attributively,
+      but when used after 'в' as a target (e.g. 'в с основа 12'), it creates an ungrammatical prepositional
+      phrase. The structure 'в с основа 12' is ungrammatical due to the double preposition. It should
+      be rephrased, e.g., 'в бройна система с основа 12' or 'в основа 12'. The current form cannot be
+      used naturally in the sentence.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Вашата задача е да преобразувате число от една бройна система в друга.
+
+
+      Ако целевата основа е > 10, използвайте малки букви a-z за цифри над 9.
+
+
+      Сега преобразувайте {source_name} числото {source_repr} в {target_name}
+
+      '
+    to: 'Вашата задача е да преобразувате число от една бройна система в друга.
+
+
+      Ако целевата основа е > 10, използвайте малки букви a-z за цифри над 9.
+
+
+      Сега преобразувайте числото {source_repr} от {source_name} в {target_name}
+
+      '
+    reason: The phrase 'в {target_name}' in the Bulgarian draft requires a preposition and grammatical
+      case that does not match the expected form. In the example, 'в шестнадесетичен' is incorrect because
+      'шестнадесетичен' is masculine adjective, but it should be in the feminine form 'шестнадесетична'
+      to agree with 'система' (implied in 'бройна система') or use a proper noun form. Also, 'преобразувайте
+      {source_name} числото' leads to incorrect word order and agreement — for example, 'двоично числото'
+      is correct, but 'с основа 7 числото' is unnatural and ungrammatical. The correct form should be
+      'числото с основа 7' or 'в основа 7'. The structure fails to maintain grammatical agreement and
+      natural word order in Bulgarian.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: target_binary
+    from: двоичен
+    to: двоично
+    reason: The Bulgarian word 'двоичен' is masculine singular, but in the context of 'числото' (neuter)
+      it should be 'двоично' to agree in gender. The form 'двоичен' cannot modify 'число' directly without
+      causing gender disagreement. Should be 'двоично' when used attributively before a neuter noun.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: target_hexadecimal
+    from: шестнадесетичен
+    to: шестнадесетично
+    reason: The word 'шестнадесетичен' is masculine; when modifying 'число' (neuter), it must be 'шестнадесетично'
+      to agree in gender. As given, it will produce ungrammatical phrases like 'шестнадесетичен числото'
+      instead of 'шестнадесетичното число'. Incorrect gender agreement.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: target_other
+    from: в бройна система с основа {base}
+    to: основа {base}
+    reason: The phrase 'в бройна система с основа {base}' is grammatically correct but does not fit naturally
+      in the template. When inserted into the main sentence, it creates redundancy and incorrect syntax,
+      e.g., 'преобразувайте с основа 7 числото 254 в в бройна система с основа 12' — double 'в' and awkward
+      repetition of 'основа'. The structure leads to ungrammatical and unnatural constructions. Also,
+      the article 'в' at the beginning causes a double preposition when combined with the main sentence's
+      'в'. Should be rephrased to avoid duplication and ensure case agreement.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Вашата задача е да преобразувате число от една бройна система в друга.
+
+
+  Ако целевата основа е > 10, използвайте малки букви a-z за цифри над 9.
+
+
+  Сега преобразувайте числото {source_repr} от {source_name} в {target_name}
+
+  '
+source_binary: двоично
+source_hexadecimal: шестнадесетично
+source_other: с основа {base}
+target_binary: двоично
+target_hexadecimal: шестнадесетично
+target_other: основа {base}

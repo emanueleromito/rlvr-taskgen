@@ -1,0 +1,157 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''go dtí go dtí'' in the examples shows a duplication of the preposition
+      ''go dtí'', which is ungrammatical and clearly a mistake. This occurs because both {source_name}
+      and {target_name} are being inserted with prepositional phrases that each require ''go dtí'', but
+      the template incorrectly results in repetition. For example: ''aistrigh an uimhir dhénárthach 1011
+      go dtí go dtí an córas heicseadecimálta'' — the double ''go dtí'' is unnatural and confusing. The
+      structure needs to avoid redundant prepositions. Additionally, ''do chuid oibre'' (your task) is
+      somewhat awkward; a more natural phrasing in Irish would be ''Tá do thíocht le...'' or ''Is é an
+      tasc atá romhat...''. The back-translation is accurate, but the Irish itself is not idiomatic and
+      contains grammatical errors when instantiated.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template, source_binary, source_hexadecimal, source_other,
+    target_binary, target_hexadecimal, target_other.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Is é do chuid oibre ná uimhir a aistriú idir dhá bhunachar éagsúla.
+
+
+      Má tá an bunachar sprioc > 10, úsáid litreacha beaga a-z do na dígiteanna os cionn 9.
+
+
+      Anois, aistrigh an uimhir {source_name} {source_repr} go {target_name}
+
+      '
+    to: 'Is é do chuid oibre ná uimhir a aistriú idir dhá bhunachar éagsúla.
+
+
+      Má tá an bunachar sprioc > 10, úsáid litreacha beaga a-z do na dígiteanna os cionn 9.
+
+
+      Anois, aistrigh an uimhir {source_repr} {source_name} go {target_name}
+
+      '
+    reason: The Irish draft uses 'do chuid oibre' which means 'your portion of work'—this is an unnatural
+      and awkward phrasing; a more natural expression would be 'ní mór duit' or 'ba cheart duit'. Also,
+      'an uimhir {source_name} {source_repr}' incorrectly places the number after the base name, leading
+      to ungrammatical word order when combined, as seen in the example 'an uimhir dhénártha 1011'—this
+      should be 'an uimhir dhénártha 1011' → 'an uimhir 1011 dhénártha' for correct Irish syntax. The
+      structure fails to maintain proper noun-adjective order in Irish.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: source_binary
+    from: dhénártha
+    to: dhénárthach
+    reason: '''dhénártha'' is the genitive form of ''dénárthach''; the correct form needed here is the
+      adjective ''dénárthach'' in the nominative to modify ''uimhir''. Using ''dhénártha'' (genitive)
+      is grammatically incorrect in this context.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: source_hexadecimal
+    from: heicsidheach
+    to: heicseadecimálta
+    reason: '''heicsidheach'' appears to be a misspelling or non-standard form; the standard Irish term
+      for hexadecimal is ''seicseadecimálta'' or ''heicseadecimálta''. ''Heicsidheach'' is not a recognized
+      or correct form.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: source_other
+    from: bunachair {base}
+    to: i mbunachar {base}
+    reason: '''bunachair {base}'' uses the genitive form ''bunachair'' (of base), but in the context ''the
+      base-7 number'', the structure should be ''uimhir i mbunachar {base}'' or ''uimhir {base} bunachar''.
+      As written, ''bunachair 7'' is grammatically incorrect when used attributively before a number.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: target_binary
+    from: dhénártha
+    to: go dtí an córas dhénárthach
+    reason: 'Same issue as source_binary: ''dhénártha'' is genitive; should be ''dénárthach'' for adjective
+      use. Also, ''go dhénártha'' is incorrect; the correct prepositional phrase is ''go dtréanach'' or
+      more accurately ''go dtí an chóras dhénárthach'', but ''go dhénárthach'' would be required if using
+      adjective form. ''Go dhénártha'' is ungrammatical.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: target_hexadecimal
+    from: heicsidheach
+    to: go dtí an córas heicseadecimálta
+    reason: '''heicsidheach'' is not a valid Irish word; should be ''heicseadecimálta'' or ''seicseadecimálta''.
+      The form used is incorrect and unrecognized.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: target_other
+    from: bunachair {base}
+    to: go dtí bunachar {base}
+    reason: '''go bunachair {base}'' is ungrammatical; the correct structure would be ''go dtí bunachar
+      {base}'' or ''i mbunachar {base}''. The preposition ''go'' cannot directly govern a genitive noun
+      like ''bunachair'' in this context. ''bunachair 7'' is genitive, but accusative or prepositional
+      case is needed.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Is é do chuid oibre ná uimhir a aistriú idir dhá bhunachar éagsúla.
+
+
+      Má tá an bunachar sprioc > 10, úsáid litreacha beaga a-z do na dígiteanna os cionn 9.
+
+
+      Anois, aistrigh an uimhir {source_repr} {source_name} go {target_name}
+
+      '
+    to: 'Is é do chuid oibre ná uimhir a aistriú idir dhá bhunachar éagsúla.
+
+
+      Má tá an bunachar sprioc > 10, úsáid litreacha beaga a-z do na dígiteanna os cionn 9.
+
+
+      Anois, aistrigh an uimhir {source_name} {source_repr} go dtí {target_name}
+
+      '
+    reason: The phrase 'go {target_name}' in the Irish draft should be 'go dtí {target_name}' to correctly
+      translate 'to {target_name}'. The preposition 'go' alone does not convey direction 'to' in this
+      context; 'go dtí' is required. The example shows 'go go dtí an córas heicseadecimálta' which is
+      clearly an error due to duplication ('go go dtí'), indicating a mismatch in template substitution.
+      This suggests the placeholder {target_name} already includes 'go dtí', making the initial 'go' redundant
+      and ungrammatical.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Is é do chuid oibre ná uimhir a aistriú idir dhá bhunachar éagsúla.
+
+
+  Má tá an bunachar sprioc > 10, úsáid litreacha beaga a-z do na dígiteanna os cionn 9.
+
+
+  Anois, aistrigh an uimhir {source_name} {source_repr} go dtí {target_name}
+
+  '
+source_binary: dhénárthach
+source_hexadecimal: heicseadecimálta
+source_other: i mbunachar {base}
+target_binary: go dtí an córas dhénárthach
+target_hexadecimal: go dtí an córas heicseadecimálta
+target_other: go dtí bunachar {base}
