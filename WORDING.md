@@ -72,6 +72,26 @@ Files where `reviewed_by` is set (a human read them) are skipped and never overw
 PYTHONPATH=".;_local/stubs" _local/venv/Scripts/python.exe rlvr_tools/wording_harness.py \
     --task basic_arithmetic --langs sl,de        # or --all (every release language but en)
     [--rounds 2] [--workers 6] [--key-file <auth.json> --key-path openrouter.key]
+    [--judge-model <id> --judge-hf <repo>@<sha> --judge-provider <provider>]
+```
+
+## Second judge (different model family)
+
+Steps 3 and 4 (back-translation and judge) can run on another model with `--judge-model`;
+draft and repair stay on the drafting model. `_meta.notes` and the `model_check` history
+event record the judge (`by: model:<repo>@<sha> via openrouter/<provider>`).
+
+Checked 2026-12-15: `qwen/qwen3-235b-a22b-2507` = HF `Qwen/Qwen3-235B-A22B-Instruct-2507` @
+`ac9c66cc9b46af7306746a9250f23d47083d689e`, Apache-2.0. The Qwen3 report (arXiv 2505.09388)
+names Llama only as a comparison baseline; its distillation teachers are Qwen models (QwQ-32B,
+Qwen2.5). Provider `deepinfra/fp8` (fp8 weights; DeepInfra terms: no ban on training on
+output). Not Alibaba as provider (its terms limit training competing products, primary text
+not read). Newer Qwen models (3.5, 3.8, 4) have no report we read: Llama use unknown.
+
+```bash
+    --judge-model qwen/qwen3-235b-a22b-2507 \
+    --judge-hf Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e \
+    --judge-provider deepinfra/fp8
 ```
 
 Prints a table (status, strings repaired, open flags) and its SHA-256, and exits 1 if a
@@ -112,8 +132,6 @@ Write it from a native reviewer's notes, not from a model.
 
 ## Not yet done
 
-- A second, different-family judge. It would break the same-model circle, but only once its
-  training-data provenance has been checked (no Llama, terms allow training on the output).
 - Two independent drafts per language, compared. At temperature 0 they can agree for no good
   reason.
 - A majority-vote judge (3 calls, flag if any says no) to damp the unstable judge.

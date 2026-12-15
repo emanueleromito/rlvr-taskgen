@@ -5,11 +5,14 @@ Per task and language (full description in WORDING.md):
   1. draft      the model rewrites en.yaml in the target language (prompt from draft_templates.py)
   2. structure  local checks: same keys, list lengths, {placeholders}; list items distinct;
                 not identical to English (T1, T2, T9)
-  3. back       the model translates the draft back to English, in a fresh context
-  4. judge      the model compares English / draft / back-translation per string, in a fresh
+  3. back       the judge model translates the draft back to English, in a fresh context
+  4. judge      the judge model compares English / draft / back-translation per string, in a fresh
                 context, and flags meaning changes or unnatural wording
   5. repair     flagged strings are re-drafted with the judge's reason; back to 2 (max --rounds)
   6. write      <lang>.yaml with reviewed_by: null and model_checked: pass | flagged
+
+The judge model (steps 3-4) defaults to the drafting model. --judge-model gives a model from
+another family, which breaks the same-model circle (see WORDING.md for the checked one).
 
 A model check is not a review. reviewed_by stays null until a human reads the file.
 Files with reviewed_by set are never touched.
@@ -21,6 +24,7 @@ Per-language reports: _local/out/wording/<task>/<lang>.json.
 Usage:
   <python> rlvr_tools/wording_harness.py --task basic_arithmetic [--langs sl,de | --all]
          [--rounds 2] [--workers 6] [--key-file ~/.local/share/opencode/auth.json]
+         [--judge-model qwen/qwen3-235b-a22b-2507 --judge-hf <repo>@<sha> --judge-provider deepinfra/fp8]
 Prints a summary table and its SHA-256.
 """
 from __future__ import annotations
@@ -48,7 +52,7 @@ from draft_templates import DEFAULT_HF, DEFAULT_MODEL, DEFAULT_PROVIDER, NAMES  
 from draft_templates import PROMPT as DRAFT_PROMPT  # noqa: E402
 from reasoning_gym.i18n.languages import BANNED, RELEASE_LANGUAGES  # noqa: E402
 
-VERSION = "wording_harness v2"
+VERSION = "wording_harness v2.1"
 TEMPLATES = ROOT / "reasoning_gym" / "i18n" / "templates"
 STYLE = ROOT / "rlvr_tools" / "wording_style"  # optional <lang>.md style notes, added to prompts
 TASKS = ROOT / "rlvr_tools" / "wording_tasks"  # optional <task>.yaml: notes + sample values
@@ -205,7 +209,8 @@ class Client:
 
 # --- the loop ---------------------------------------------------------------------------------
 
-def run_language(client: Client, a, task: str, lang: str, en_body: dict) -> dict:
+def run_language(client: Client, a, task: str, lang: str, en_body: dict, judge: Client | None = None) -> dict:
+    judge = judge or client
     name = NAMES[lang]
     style_file = STYLE / f"{lang}.md"
     style = style_file.read_text(encoding="utf-8").strip() if style_file.exists() else ""
@@ -220,13 +225,14 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict) -> dict
     repairs: list[dict] = []
     en_flat = dict(flatten(en_body))
     report = {"task": task, "lang": lang, "harness": VERSION, "model": a.model, "provider": a.provider,
+              "judge_model": judge.model, "judge_provider": judge.provider,
               "style_notes": str(style_file.relative_to(ROOT)) if style else None,
               "task_notes": bool(context), "samples": len(samples), "steps": []}
     cost = 0.0
 
-    def call(prompt, step, seed=a.seed):
+    def call(prompt, step, seed=a.seed, who=None):
         nonlocal cost
-        out, info = client.ask_json(prompt, seed=seed, tag=f"{task}/{lang}/{step}")
+        out, info = (who or client).ask_json(prompt, seed=seed, tag=f"{task}/{lang}/{step}")
         cost += info["cost"]
         report["steps"].append({"step": step, **info})
         return out
@@ -248,7 +254,7 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict) -> dict
         if sem_paths:
             d_flat = dict(flatten(draft))
             back = call(BACK_PROMPT.format(name=name, strings=json.dumps(
-                {p: d_flat[p] for p in sem_paths}, ensure_ascii=False, indent=2)), f"back{rnd}")
+                {p: d_flat[p] for p in sem_paths}, ensure_ascii=False, indent=2)), f"back{rnd}", who=judge)
             items = {}
             for p in sem_paths:
                 items[p] = {"english": en_flat[p], name: d_flat[p], "back_translation": back.get(p, "")}
@@ -257,7 +263,7 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict) -> dict
                     items[p]["examples"] = ex
             verdict = call(JUDGE_PROMPT.format(name=name, context=context,
                                                items=json.dumps(items, ensure_ascii=False, indent=2)),
-                           f"judge{rnd}")
+                           f"judge{rnd}", who=judge)
             for p in sem_paths:
                 v = verdict.get(p) or {}
                 if v.get("ok") is not True:
@@ -294,12 +300,16 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict) -> dict
                   changed_by_repair=sorted(p for p in d_flat if d_flat[p] != f_flat.get(p)))
     report.pop("open_flags", None)
 
-    served = {s["served_model"] for s in report["steps"]}
-    providers = {s["provider"] for s in report["steps"]}
+    writing = [s for s in report["steps"] if s["step"] == "draft" or s["step"].startswith("repair")]
+    checking = [s for s in report["steps"] if s not in writing]
+    served = {s["served_model"] for s in writing}
+    providers = {s["provider"] for s in writing}
+    judged_by = (f"model:{a.judge_hf or a.hf} via openrouter/"
+                 f"{'/'.join(sorted(map(str, {s['provider'] for s in checking}))) or judge.provider}")
     drafted_by = f"model:{a.hf} via openrouter/{'/'.join(sorted(map(str, providers)))} {today}"
     history.append({"event": "draft", "date": today, "by": drafted_by, "harness": VERSION})
     history += repairs
-    history.append({"event": "model_check", "date": today, "harness": VERSION, "result": status,
+    history.append({"event": "model_check", "date": today, "harness": VERSION, "by": judged_by, "result": status,
                     "open_flags": len(flags)})
     meta = {
         "drafted_by": drafted_by,
@@ -308,7 +318,7 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict) -> dict
         "model_flags": flags or None,
         "notes": (f"Unreviewed. {VERSION} (see WORDING.md): draft, back-translation, judge, "
                   f"up to {a.rounds} repair rounds; temperature 0, seed {a.seed}; served model "
-                  f"{', '.join(sorted(map(str, served)))}; repaired: {', '.join(report['changed_by_repair']) or 'none'}."),
+                  f"{', '.join(sorted(map(str, served)))}; judge {judged_by}; repaired: {', '.join(report['changed_by_repair']) or 'none'}."),
         "history": history,
     }
     out = yaml.safe_dump({"_meta": meta, **draft}, allow_unicode=True, sort_keys=False, width=100)
@@ -340,14 +350,19 @@ def main() -> int:
     p.add_argument("--model", default=DEFAULT_MODEL)
     p.add_argument("--hf", default=DEFAULT_HF)
     p.add_argument("--provider", default=DEFAULT_PROVIDER)
+    p.add_argument("--judge-model", help="OpenRouter id for back-translation and judge (default: --model)")
+    p.add_argument("--judge-hf", help="<hf-repo>@<sha> of the judge, recorded in _meta")
+    p.add_argument("--judge-provider", help="provider for the judge, no fallbacks (default: --provider)")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--key-file")
     p.add_argument("--key-path", default="openrouter.key")
     a = p.parse_args()
 
+    if a.judge_model and not (a.judge_hf and a.judge_provider):
+        sys.exit("--judge-model needs --judge-hf <repo>@<sha> and --judge-provider")
     for b in BANNED_DRAFTERS:
-        if b in (a.model + a.hf).lower():
-            sys.exit(f"drafter '{b}' is never allowed (T11)")
+        if b in (a.model + a.hf + (a.judge_model or "") + (a.judge_hf or "")).lower():
+            sys.exit(f"model '{b}' is never allowed (T11)")
     langs = sorted(RELEASE_LANGUAGES - BANNED - {"en"}) if a.all else a.langs.split(",")
     for lang in langs:
         if lang in BANNED or lang not in RELEASE_LANGUAGES or lang == "en":
@@ -364,13 +379,15 @@ def main() -> int:
         else:
             todo.append(lang)
 
-    client = Client(load_key(a), a.model, a.provider)
+    key = load_key(a)
+    client = Client(key, a.model, a.provider)
+    judge = Client(key, a.judge_model, a.judge_provider) if a.judge_model else client
     rep_dir = OUT / "wording" / a.task
     rep_dir.mkdir(parents=True, exist_ok=True)
 
     def one(lang):
         try:
-            r = run_language(client, a, a.task, lang, en_body)
+            r = run_language(client, a, a.task, lang, en_body, judge)
         except (urllib.error.URLError, json.JSONDecodeError, KeyError, ValueError) as e:
             r = {"task": a.task, "lang": lang, "status": "error", "error": f"{type(e).__name__}: {e}", "cost": 0}
         (rep_dir / f"{lang}.json").write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -379,7 +396,8 @@ def main() -> int:
     with ThreadPoolExecutor(max_workers=a.workers) as ex:
         results = list(ex.map(one, todo))
 
-    lines = [f"task={a.task} harness={VERSION} model={a.model} provider={a.provider} rounds={a.rounds}",
+    lines = [f"task={a.task} harness={VERSION} model={a.model} provider={a.provider} "
+             f"judge={judge.model} judge_provider={judge.provider} rounds={a.rounds}",
              f"{'lang':5} {'status':8} {'repaired':>8} {'flags':>5}  first flag"]
     for r in sorted(results, key=lambda r: r["lang"]):
         fl = r.get("flags") or {}
