@@ -6,13 +6,7 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
-
-QUESTION_TEMPLATE = """Your task is to convert a number between two different bases.
-
-If the target base is > 10, use lowercase letters a-z for digits above 9.
-
-Now, convert the {source_name} number {source_repr} to {target_name}
-"""
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "base_conversion"
 
@@ -27,9 +21,11 @@ class BaseConversionConfig:
     max_value: int = 1000  # Maximum decimal value to convert
     seed: Optional[int] = None
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 2 <= self.min_base <= 36, "min_base must be between 2 and 36"
         assert self.min_base <= self.max_base <= 36, "max_base must be between min_base and 36"
         assert self.min_value >= 0, "min_value must be non-negative"
@@ -41,15 +37,12 @@ class BaseConversionDataset(ProceduralDataset):
 
     def __init__(self, config: BaseConversionConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
-    def _format_base_name(self, base: int) -> str:
-        """Get human-readable name for common bases"""
-        if base == 2:
-            return "binary"
-        elif base == 16:
-            return "hexadecimal"
-        else:
-            return f"base-{base}"
+    def _format_base_name(self, base: int, role: str) -> str:
+        """Get human-readable name for common bases (role: source or target)"""
+        kind = {2: "binary", 16: "hexadecimal"}.get(base, "other")
+        return self.templates[f"{role}_{kind}"].format(base=base)
 
     def _generate_conversion(self, rng: Random) -> tuple[int, int, int]:
         """Generate random value and source/target bases"""
@@ -97,11 +90,11 @@ class BaseConversionDataset(ProceduralDataset):
                 n //= target_base
             target_repr = "".join(str(d) if d < 10 else chr(ord("a") + d - 10) for d in reversed(digits) or [0])
 
-        source_name = self._format_base_name(source_base)
-        target_name = self._format_base_name(target_base)
+        source_name = self._format_base_name(source_base, "source")
+        target_name = self._format_base_name(target_base, "target")
 
         return {
-            "question": QUESTION_TEMPLATE.format(
+            "question": self.templates["question_template"].format(
                 source_name=source_name, source_repr=source_repr, target_name=target_name
             ),
             "answer": target_repr,

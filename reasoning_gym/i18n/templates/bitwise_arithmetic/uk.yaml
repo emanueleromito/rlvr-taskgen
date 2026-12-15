@@ -1,0 +1,66 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Будь ласка, розв’яжіть цю задачу. Припустіть, що розрядність довільна, а числа — знакові цілі.
+      Якщо відповідь від’ємна, наведіть її зі знаком мінус (напр., -0x3), а не в додатковому коді. Напишіть
+      лише кінцеве значення у шістнадцятковому вигляді.
+
+      {problem}'
+    to: 'Будь ласка, розв’яжіть цю задачу. Припустіть, що розрядність довільна, а числа — знакові цілі.
+      Якщо відповідь від’ємна, наведіть її зі знаком мінус (напр., -0x3), а не в доповняльному коді. Напишіть
+      лише кінцеве значення у шістнадцятковому форматі.
+
+      {problem}'
+    reason: The term 'додатковому коді' is incorrect; it should be 'доповняльному коді' to properly translate
+      'two's complement'. The phrase 'додатковому коді' means 'additional code', which is not the correct
+      technical term. This changes the meaning and could mislead the student. Additionally, 'шістнадцятковому
+      вигляді' is acceptable but less precise than 'шістнадцятковій системі числення' or 'у форматі hex';
+      however, this is a minor issue. The main error is the mistranslation of 'two's complement'.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Будь ласка, розв’яжіть цю задачу. Припустіть, що розрядність довільна, а числа — знакові цілі.
+      Якщо відповідь від’ємна, наведіть її зі знаком мінус (напр., -0x3), а не в доповняльному коді. Напишіть
+      лише кінцеве значення у шістнадцятковому форматі.
+
+      {problem}'
+    to: 'Будь ласка, розв’яжіть цю задачу. Припустіть, що розрядність довільна, а числа — знакові цілі.
+      Якщо відповідь від’ємна, наведіть її зі знаком мінус (напр., -0x3), а не у формі доповнення до двійки.
+      Напишіть лише кінцеве значення у шістнадцятковій системі.
+
+      {problem}'
+    reason: '''доповняльному коді'' is incorrect terminology; the correct term for ''two''s complement''
+      in Ukrainian is ''доповнення до двійки''. ''доповняльний код'' may be ambiguous or refer to other
+      complement systems, leading to potential misunderstanding. Additionally, ''шістнадцятковому форматі''
+      is less precise; the standard term is ''шістнадцятковій системі числення'' or ''у шістнадцятковій
+      системі'', though ''шістнадцятковому форматі'' is understandable. However, the main issue is the
+      technically inaccurate ''доповняльному коді'', which fails to convey the specific meaning of ''two''s
+      complement''.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Будь ласка, розв’яжіть цю задачу. Припустіть, що розрядність довільна, а числа — знакові
+  цілі. Якщо відповідь від’ємна, наведіть її зі знаком мінус (напр., -0x3), а не у формі доповнення до
+  двійки. Напишіть лише кінцеве значення у шістнадцятковій системі.
+
+  {problem}'

@@ -1,0 +1,48 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Zistite konečný výsledok nasledujúceho aritmetického príkladu: {expression} ='
+    to: 'Uveď odpoveď na nasledujúci aritmetický príklad: {expression} ='
+    reason: '"Zistite konečný výsledok" implies ''determine the final result'', which is slightly more
+      complex and formal than ''State the final answer''. The original English uses ''State'', which is
+      a simpler and more direct instruction. In educational contexts for basic arithmetic, a more natural
+      and commonly used verb in Slovak would be ''uveď'' or ''napíš''. Additionally, ''konečný výsledok''
+      (final result) is redundant since the context makes clear it''s the result of the full expression.
+      A more natural Slovak formulation would be simpler, e.g., ''Vypočítaj'' or ''Uveď odpoveď na nasledujúci
+      aritmetický príklad''. The phrase is grammatically correct and the examples are well-formed, but
+      the register is slightly too formal and the wording less idiomatic than typical classroom instructions.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Uveď odpoveď na nasledujúci aritmetický príklad: {expression} ='
+    to: 'Vypočítaj výsledok nasledujúceho príkladu: {expression} ='
+    reason: The word 'Uveď' is too formal or imperative for a typical classroom instruction; a more natural
+      Slovak equivalent would be 'Napíš' (Write) or 'Vypočítaj' (Calculate). Additionally, 'odpoveď' (answer)
+      is less common in this context than 'výsledok' (result), which is more standard in arithmetic tasks.
+      The phrase 'aritmetický príklad' is acceptable, but 'príklad' alone would suffice. The structure
+      becomes slightly awkward with long expressions in the examples, but the main issue is register and
+      word choice.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Vypočítaj výsledok nasledujúceho príkladu: {expression} ='

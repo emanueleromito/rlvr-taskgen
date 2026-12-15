@@ -1,0 +1,54 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"ionraidh dhéagóidigh" is incorrect for ''binary representation''. ''Ionraidh''
+      means ''representation'' but ''déagóidigh'' means ''decimal'', not ''binary''. This creates a contradiction:
+      ''decimal representation'' instead of ''binary''. The correct term for ''binary'' is ''dóthóg''.
+      The phrase should use ''ionradh dhóthóigh'' or ''ionradh cheil a bhfuil 2 mar bhonn''. Additionally,
+      "Cén uimhir de bití 1" is unnatural; a more natural phrasing would be "Cé mhéad bit 1" or "Cé mhéad
+      digit dhénártha 1". The word "bití" is plural, but Irish does not typically use plural markers on
+      loanwords like this. Also, the structure "Cén uimhir de" is awkward here; "Cé mhéad" is the correct
+      way to ask ''how many'' in Irish.'
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: Cén uimhir de mhíreanna 1 atá sa chóras dháthach den uimhir {number}?
+    to: Cé mhéad díochlaon le luach 1 atá sa léarghnáthú dháthach den uimhir {number}?
+    reason: '"míreanna 1" (items 1) is not the correct technical term for ''1 bits'' in Irish; the correct
+      term should be "díochlaonta 1" or "béimeanna le luach 1", but more critically, "sa chóras dháthach"
+      (in the decimal system) is a mistranslation of ''binary representation'' — it should be "sa léarghnáthú
+      dháthach" or "ionadú dháthach". The back-translation confirms the error: ''decimal system'' instead
+      of ''binary''. Additionally, "Cén uimhir de" is awkward; a more natural phrasing would be "Cé mhéad".
+      The examples inherit these errors.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: Cé mhéad díochlaon le luach 1 atá sa léarghnáthú dháthach den uimhir {number}?
+    to: Cén uimhir de bití 1 atá sa ionraidh dhéagóidigh den uimhir {number}?
+    reason: '"díochlaon" is incorrect for ''bits''; the technical term for binary digits in Irish should
+      be "bit" (plural "bit") or "dhigit dháthach"; "díochlaon" means ''decimal'' and is misleading. The
+      phrase "díochlaon le luach 1" wrongly suggests decimal digits with value 1, not binary digits. The
+      correct and natural phrasing would use "cén uimhir de bití 1" or similar. Also, "léarghnáthú dháthach"
+      is an awkward translation of ''binary representation''; the more standard term is "ionraidh dháthach"
+      or simply "ionraidh dhéagóidigh". The examples inherit these errors.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: Cén uimhir de bití 1 atá sa ionraidh dhéagóidigh den uimhir {number}?

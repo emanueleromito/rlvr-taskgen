@@ -1,0 +1,49 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Rijesite ovaj zadatak. Pretpostavite da je dubina bita proizvoljna i da su brojevi potpisani.
+      Ako je rezultat negativan, odgovorite negativnom vrijednošću (npr. -0x3), a ne u obliku dvoskomplementa.
+      Odgovorite samo konačnom heksadecimalnom vrijednošću.
+
+      {problem}'
+    to: 'Rješite ovaj zadatak. Pretpostavite da je broj bitova proizvoljan i da su brojevi označeni cijeli
+      brojevi. Ako je rezultat negativan, odgovorite negativnom vrijednošću (npr. -0x3), a ne u obliku
+      komplementa dvojke. Odgovorite samo konačnom heksadecimalnom vrijednošću.
+
+      {problem}'
+    reason: The word 'potpisani' is incorrect in this context; the correct term for 'signed integers'
+      in Bosnian is 'označeni cijeli brojevi' or 'označeni brojevi'. 'Potpisani' is a false cognate and
+      not used in technical contexts for 'signed' in Bosnian. Also, 'dvoskomplementa' is a misspelling
+      of 'dvojnog komplementa' (two's complement); it should be 'dvojnog komplementa' or 'komplementa
+      dvojke'. Furthermore, 'dubina bita' is an incorrect translation of 'bit depth'; the correct term
+      is 'dubina bitova' or 'broj bitova'. The phrase 'heksadecimalnom vrijednošću' is acceptable, but
+      'heksadekadnom' would be more standard; however, this is a minor issue. The examples show that the
+      placeholder insertion works grammatically, but the core terminology errors make the instruction
+      potentially confusing.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Rješite ovaj zadatak. Pretpostavite da je broj bitova proizvoljan i da su brojevi
+  označeni cijeli brojevi. Ako je rezultat negativan, odgovorite negativnom vrijednošću (npr. -0x3), a
+  ne u obliku komplementa dvojke. Odgovorite samo konačnom heksadecimalnom vrijednošću.
+
+  {problem}'

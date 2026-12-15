@@ -1,0 +1,45 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: Kui palju põhiarve on vahemikus {start} kuni {end} (kaasa arvatud)?
+    to: Kui palju algarvu on vahemikus {start} kuni {end} (kaasa arvatud)?
+    reason: '''põhiarve'' is incorrect; the correct term for ''prime numbers'' in Estonian is ''algarvud''.
+      ''Põhiarv'' is not a standard mathematical term and would be confusing. The rest of the phrasing
+      is natural and the inclusive meaning is correctly expressed with ''(kaasa arvatud)'', but the key
+      term error changes the task''s meaning.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: Kui palju algarvu on vahemikus {start} kuni {end} (kaasa arvatud)?
+    to: Mitu algarvu on arvude {start} ja {end} vahel, mõlemat kaasa arvates?
+    reason: '''vahemikus {start} kuni {end}'' is unnatural; ''vahemikus'' implies a continuous range and
+      is not idiomatic with ''kuni'' in this context. The more natural and precise phrasing in Estonian
+      would be ''arvude {start} ja {end} vahel'', which is the standard way to express ''between A and
+      B''. Also, ''(kaasa arvatud)'' is redundant if ''inclusive'' is already conveyed by context, but
+      since inclusivity must be explicit, it''s better to integrate it smoothly, e.g. with ''mõlemat kaasa
+      arvates'' or ''kaasa arvatud mõlemad''. However, the current placement and phrasing feel clunky.
+      The examples confirm the awkward construction with real numbers.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: Mitu algarvu on arvude {start} ja {end} vahel, mõlemat kaasa arvates?

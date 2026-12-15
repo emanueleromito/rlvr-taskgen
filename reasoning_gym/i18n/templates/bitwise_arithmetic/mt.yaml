@@ -1,0 +1,79 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The word 'ismien' (meaning 'names') is incorrect and unnatural in this context;
+      it should be 'valur' or 'valur finali' to match 'final value'. The phrase 'bl-ismien finali f\'valur
+      esadecimale' is ungrammatical and confusing. The correct expression should be 'biss il-valur finali
+      f'formatt esadecimale' or similar. Additionally, 'esadecimale' is a misspelling of 'esadeċimale'
+      (hexadecimal), which appears consistently in the draft and examples. The back-translation confirms
+      the intended meaning, but the Maltese draft uses incorrect terminology and spelling.
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Jekk jogħġbok, ħallu dan il-problema. Suppost li hemm għoli bit arbitrarju u numri interi msejħin.
+      Jekk ir-riżultat huwa negattiv, irrispondi b''valur negattiv (eż., -0x3), mhux fl-ismu ta'' two''s
+      complement. Irrispondi biss bl-ismu finali f''hexadecimal.
+
+      {problem}'
+    to: 'Jekk jogħġbok, ħallu dan il-problema. Suppost li hemm widt ta'' bit arbitrari u numri interi
+      sinjati. Jekk ir-riżultat huwa negattiv, irrispondi b''valur negattiv (eż., -0x3), mhux fl-ismien
+      ta'' two''s complement. Irrispondi biss bl-ismien finali f''valur esadeċimali.
+
+      {problem}'
+    reason: '''għoli bit arbitrarju'' is incorrect for ''arbitrary bit depth'' — ''għoli'' means ''height'',
+      which is not the correct term; should be ''widt ta'' bit arbitrari'' or similar. Also, ''numri interi
+      msejħin'' is a mistranslation of ''signed integers'' — ''msejħin'' means ''called'', not ''signed'';
+      correct term is ''interi sinjati''. Furthermore, ''fl-ismu ta'' two''s complement'' incorrectly
+      translates ''in two''s complement form'' — ''ismu'' means ''name'', leading to a literal ''in the
+      name of two''s complement'', which is nonsensical. The phrase ''biss bl-ismu finali f''hexadecimal''
+      uses ''ism'' again, meaning ''name'', but should be ''valur'' (value). The use of ''hexadecimal''
+      as a noun is unnatural in Maltese; should be ''valur esadeċimali''. These errors distort the meaning
+      and are not natural Maltese.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Jekk jogħġbok, ħallu dan il-problema. Suppost li hemm widt ta'' bit arbitrari u numri interi
+      sinjati. Jekk ir-riżultat huwa negattiv, irrispondi b''valur negattiv (eż., -0x3), mhux fl-ismien
+      ta'' two''s complement. Irrispondi biss bl-ismien finali f''valur esadeċimali.
+
+      {problem}'
+    to: 'Jekk jogħġbok, isolve dan il-problema. Suppost li hemm profondità ta'' bit arbitrarija u numri
+      interi sinjati. Jekk ir-riżultat huwa negattiv, irrispondi b''valur negattiv (eż., -0x3), mhux fil-forma
+      tal-komplement tat-tnejn. Irrispondi biss bl-ismien finali f''valur esadecimale.
+
+      {problem}'
+    reason: The word 'esadeċimali' is a misspelling of 'esadecimale' (correct Maltese for 'hexadecimal');
+      the correct term should be used. Additionally, 'fl-ismien ta' two's complement' incorrectly translates
+      'in two's complement form' — 'fl-ismien' means 'in the names' or 'in the terms', which is not the
+      intended meaning; it should be 'fil-forma tal-komplement tat-tnejn' or similar. The phrase 'mhux
+      fl-ismien ta' two's complement' therefore misrepresents the instruction. Also, 'ħallu dan il-problema'
+      is an unnatural phrasing for 'solve this problem'; 'ħallu' typically means 'leave it' rather than
+      'solve it'; the correct verb should be 'isolve' or 'kompli'. Furthermore, 'widt ta' bit arbitrari'
+      is awkward and unnatural Maltese; a more natural phrasing would be 'profondità ta' bit arbitrarija'
+      or 'wisa' ta' bit arbitrarija'. The examples confirm these issues persist with real values inserted,
+      and the instruction remains unnatural and slightly misleading.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Jekk jogħġbok, isolve dan il-problema. Suppost li hemm profondità ta'' bit arbitrarija
+  u numri interi sinjati. Jekk ir-riżultat huwa negattiv, irrispondi b''valur negattiv (eż., -0x3), mhux
+  fil-forma tal-komplement tat-tnejn. Irrispondi biss bl-ismien finali f''valur esadecimale.
+
+  {problem}'

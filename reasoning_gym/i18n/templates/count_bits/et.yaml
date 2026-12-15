@@ -1,0 +1,52 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"üksikut bitti" translates to ''individual bits'' rather than ''1 bits''; this
+      loses the meaning of bits that are equal to 1. The correct technical term for ''1 bits'' in Estonian
+      should be ''üksbitt'' or ''üksed'' (in context of binary digits). The current phrasing incorrectly
+      refers to quantity of bits in general, not those with value 1.'
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: Mitu ühte on binaarkujutuses arvu {number}?
+    to: Mitu üks bitti on arvu {number} binaarkujutises?
+    reason: '"ühte" is ambiguous and less technical; the correct and more precise term in Estonian for
+      ''1 bits'' in a binary context is "üksed" or "bittide arv, mis on 1", but "ühte" (partitive of ''üks'')
+      sounds informal and vague. Also, "binaarkujutuses arvu {number}" is ungrammatical — it should be
+      "arvu {number} binaarkujutises" (proper genitive + inessive case agreement). The examples confirm
+      the grammatical error: ''arvu 13'' should govern ''binaarkujutises'', but the current word order
+      and case make it incorrect.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: Mitu üks bitti on arvu {number} binaarkujutises?
+    to: Mitu üksikut bitti on arvu {number} binaarkujutises?
+    reason: '"üks bitti" is incorrect Estonian; it should be ""üksikut bitti" or better, the correct technical
+      term is ""üksitses bitikeses" but more naturally in this context "mitu üksit" or standardly "mitu
+      üksikut bitti". However, the phrase "üks bitti" literally means "one bit" (singular), not "bits
+      equal to 1". The correct and natural phrasing would use "üksikut bitti" or better restructure to
+      "mitu üksit sisaldub" or "kui palju üksit on". The current draft incorrectly uses the numeral "üks"
+      as an adjective without proper case or partitive case required for countable nouns in partitive
+      context. The examples show that it produces ungrammatical constructions: "Mitu üks bitti" is ungrammatical;
+      it should be "Mitu üksikut bitti" or better rephrased entirely for naturalness and correctness.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: Mitu üksikut bitti on arvu {number} binaarkujutises?

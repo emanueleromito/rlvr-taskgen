@@ -1,0 +1,47 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Troba la factorització en nombres primers de {number}. Escriviu els factors separats per ×
+      (Exemple: per al 12 la resposta seria: 2 × 2 × 3)'
+    to: 'Troba la factorització en nombres primers de {number}. Escriu els factors separats per × (Exemple:
+      per al 12 la resposta seria: 2 × 2 × 3)'
+    reason: The pronoun 'Escriviu' (imperative plural or formal) does not match the second person singular
+      implied by 'Troba' (imperative singular). This creates a register mismatch. The verb should be 'Escriu'
+      to agree with the singular imperative form.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Troba la factorització en nombres primers de {number}. Escriu els factors separats per × (Exemple:
+      per al 12 la resposta seria: 2 × 2 × 3)'
+    to: 'Troba la factorització en nombres primers de {number}. Escriu els factors separats per × (Exemple:
+      per a 12 la resposta seria: 2 × 2 × 3)'
+    reason: The phrase 'per al 12' uses the contracted article 'al' (a + el), but in Catalan, the number
+      12 is feminine (dotze), so it should be 'per a la 12'. However, numbers used with 'per a' in this
+      context typically don't take gendered articles. A more natural and correct phrasing would be 'per
+      a 12'. The current draft uses 'per al 12', which is grammatically incorrect due to improper article
+      agreement. The correct form should be 'per a 12'.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Troba la factorització en nombres primers de {number}. Escriu els factors separats
+  per × (Exemple: per a 12 la resposta seria: 2 × 2 × 3)'

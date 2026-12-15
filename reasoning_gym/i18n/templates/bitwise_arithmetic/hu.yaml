@@ -1,0 +1,85 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The term 'kettes komplement alakban' is incorrect; it should be 'kettes komplemens
+      alak' to match the intended meaning of 'two's complement form'. The current phrasing uses a non-standard
+      and unnatural form of the term in Hungarian, which could confuse students. Additionally, 'hexadecimális'
+      is misspelled as 'hexadecimális' (correct) but the instruction says 'hexidecimal' in English, which
+      is a typo for 'hexadecimal'; however, the Hungarian spelling is correct. However, the phrase 'Csak
+      a végeredmény hexadecimális értékét adja meg (0x... formátumban)' adds extra detail not in the original
+      ('0x... formátumban'), which was not part of the original instruction and slightly changes the tone
+      by being more specific. Also, the original says 'Reply only with the final hexadecimal value', while
+      the Hungarian adds formatting guidance, which is an addition. Thus, there is both an unnatural term
+      and added content.
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Kérjük, oldja meg ezt a feladatot. Tegyük fel, hogy a bitek száma tetszőleges, és a számok
+      előjelesek. Ha a válasz negatív, adjon meg egy negatív értéket (pl. -0x3), ne pedig kettes komplementer
+      formában. Csak a végeredmény hexadecimális alakját (0x...) írja be.
+
+      {problem}'
+    to: 'Kérjük, oldja meg ezt a feladatot. Tegyük fel, hogy a bitek száma tetszőleges, és a számok előjelesek.
+      Ha a válasz negatív, adjon meg egy negatív értéket (pl. -0x3), ne pedig kettes komplemens alakban.
+      A válasz csak a végeredmény hexadecimális értéke (0x...) legyen.
+
+      {problem}'
+    reason: The phrase 'kettes komplementer formában' is incorrect; the correct term should be 'kettes
+      komplemens alakban' (back-translation shows 'two\'s complement form'). The current wording uses
+      'komplementer', which is a misspelling and not standard Hungarian technical terminology. Additionally,
+      'hexadecimális alakját' is acceptable but less precise; the correct technical term is 'hexadecimális
+      érték' or 'hexadecimális szám'. The instruction 'írja be' (type in) is slightly unnatural in this
+      context; 'adja meg' or 'legyen a válasz' would be more natural for a solver prompt. The example
+      sentences are grammatically correct but inherit the terminology issues.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Kérjük, oldja meg ezt a feladatot. Tegyük fel, hogy a bitek száma tetszőleges, és a számok
+      előjelesek. Ha a válasz negatív, adjon meg egy negatív értéket (pl. -0x3), ne pedig kettes komplemens
+      alakban. A válasz csak a végeredmény hexadecimális értéke (0x...) legyen.
+
+      {problem}'
+    to: 'Kérjük, oldja meg ezt a feladatot. Tegyük fel, hogy a bitmélység tetszőleges, és a számok előjelesek.
+      Ha a válasz negatív, adjon meg egy negatív értéket (pl. -0x3), ne pedig kettes komplement alakban.
+      Csak a végeredmény hexadecimális értékét adja meg (0x... formátumban).
+
+      {problem}'
+    reason: 'The Hungarian draft uses ''kettes komplemens alakban'' which is the correct translation of
+      ''two''s complement form'', but the English source has the typo ''two''s-compliment'' (should be
+      ''complement''); however, the instruction correctly interprets the intended term. The bigger issue
+      is ''hexadecimális értéke (0x...)'' in Hungarian: while ''hexadecimális'' is acceptable, the preferred
+      and more common term in technical contexts is ''hexadecimális szám'' or simply ''hexaérték'', but
+      this is minor. More importantly, the phrase ''A válasz csak a végeredmény hexadecimális értéke (0x...)
+      legyen'' is awkward and unnatural. It literally means ''The answer should be only the final result''s
+      hexadecimal value (0x...)'', which is grammatically correct but stilted. A more natural phrasing
+      would be ''Csak a végeredmény hexadecimális értékét adja meg (0x... formátumban).'' Additionally,
+      ''bitek száma tetszőleges'' (''the number of bits is arbitrary'') does not fully capture ''arbitrary
+      bit depth'' — a better match would be ''tetszőleges bitmélység'' or ''korlátlan bitméret'', as ''bit
+      depth'' is a technical term. The examples are grammatically correct with placeholders, but the phrasing
+      remains unnatural. Thus, although the meaning is mostly preserved, the register is overly formal
+      and slightly unnatural for a teacher''s prompt, and key technical phrasing is suboptimal.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Kérjük, oldja meg ezt a feladatot. Tegyük fel, hogy a bitmélység tetszőleges, és a
+  számok előjelesek. Ha a válasz negatív, adjon meg egy negatív értéket (pl. -0x3), ne pedig kettes komplement
+  alakban. Csak a végeredmény hexadecimális értékét adja meg (0x... formátumban).
+
+  {problem}'

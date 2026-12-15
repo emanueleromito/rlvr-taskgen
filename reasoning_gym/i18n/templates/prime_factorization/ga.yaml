@@ -1,0 +1,52 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Faigh an mhaidhm phríomhúil de {number}. Scríobh na fachtóirí scartha ag × (Sampla: do 12,
+      bheadh an freagra: 2 × 2 × 3)'
+    to: 'Faigh na fachtóirí príomha de {number}. Scríobh na fachtóirí scartha le × (Sampla: don uimhir
+      12, bheadh an freagra: 2 × 2 × 3)'
+    reason: The phrase 'an mhaidhm phríomhúil' is incorrect; the correct term for 'prime factorization'
+      in Irish is 'fachtóirí príomha'. 'Maidhm' means 'function' or 'operation', which is not the intended
+      meaning here. Additionally, 'scartha ag ×' (separated at ×) is unnatural; the correct and natural
+      phrasing would be 'scartha le ×' (separated by ×). The preposition 'do' in 'do 12' should be 'do
+      12' or better 'don uimhir 12', but 'do' is acceptable in informal contexts; however, the bigger
+      issues are the wrong terminology and unnatural phrasing.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Faigh na fachtóirí príomha de {number}. Scríobh na fachtóirí scartha le × (Sampla: don uimhir
+      12, bheadh an freagra: 2 × 2 × 3)'
+    to: 'Faigh an fachtóireacht phríomh de {number}. Scríobh na fachtóirí scartha le × (Sampla: do 12,
+      bheadh an freagra: 2 × 2 × 3)'
+    reason: The phrase 'na fachtóirí príomha' is not standard Irish for 'prime factorization'. While 'fachtóirí
+      príomha' can mean 'prime factors', the correct term for the process or result of 'prime factorization'
+      in Irish should be 'fachtóireacht phríomh' or 'fachtóireacht ar uimhir i bhfachtóirí príomh'. The
+      current phrasing could be misinterpreted as just listing prime factors, not necessarily the full
+      factorization with repetition. Additionally, 'don uimhir 12' introduces 'uimhir' (number) which
+      was not in the original and slightly alters the structure, making it less parallel to the English.
+      The examples are grammatically correct but inherit the terminology issue.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Faigh an fachtóireacht phríomh de {number}. Scríobh na fachtóirí scartha le × (Sampla:
+  do 12, bheadh an freagra: 2 × 2 × 3)'

@@ -1,0 +1,49 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: Zähle, wie viele Primzahlen zwischen {start} und {end} (einschließlich) liegen.
+    to: Zähle, wie viele Primzahlen von {start} bis {end} einschließlich liegen.
+    reason: '"(einschließlich)" is awkwardly placed and not the usual phrasing in German. The more natural
+      and standard way to express inclusivity in this context would be "einschließlich {start} und {end}"
+      or "von {start} bis {end} einschließlich". Additionally, the word order and punctuation make the
+      sentence sound unnatural. A more idiomatic version would be: "Zähle, wie viele Primzahlen von {start}
+      bis {end} einschließlich liegen." or "Zähle, wie viele Primzahlen zwischen {start} und {end} liegen,
+      einschließlich beider Grenzen." The current draft may confuse students due to the unnatural placement
+      of "(einschließlich)".'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: Zähle, wie viele Primzahlen von {start} bis {end} einschließlich liegen.
+    to: Bestimme die Anzahl der Primzahlen von {start} bis {end} inklusive.
+    reason: The phrase 'von {start} bis {end} einschließlich' is awkward and unnatural in German. The
+      usual phrasing for 'inclusive' in this context would be 'von {start} bis {end} einschließlich beider
+      Grenzen' or more naturally 'zwischen {start} und {end} einschließlich'. However, 'zwischen' can
+      imply exclusion, so the clearest and most natural formulation would be 'von {start} bis {end} inklusive'
+      or 'von {start} bis {end} beiderseits inklusive'. Additionally, 'Zähle, wie viele ... liegen' is
+      grammatically correct but less idiomatic; a more natural phrasing would be 'Bestimme die Anzahl
+      der Primzahlen zwischen {start} und {end} einschließlich' or similar. The current draft is not how
+      a native German teacher would typically phrase the instruction.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: Bestimme die Anzahl der Primzahlen von {start} bis {end} inklusive.

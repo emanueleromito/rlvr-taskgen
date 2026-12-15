@@ -1,0 +1,49 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Eman {number} zenbakiaren faktore lehenen deskonposizioa. Idatzi faktoreak × ikurrarekin bananduta
+      (Adibidea: 12ren kasuan, erantzuna honakoa izango litzateke: 2 × 2 × 3)'
+    to: 'Eman {number} zenbakiaren faktore lehenetan deskonposaketa. Idatzi faktoreak × bidez bananduta
+      (Adibidea: 12ren kasuan, erantzuna 2 × 2 × 3 da)'
+    reason: '"faktore lehenen deskonposizioa" is unnatural and incorrect terminology; should be "faktore
+      lehenetan deskonposaketa" or "faktorizazioa lehenean"; also "× ikurrarekin bananduta" is awkward
+      and unnatural, better: "× bidez bananduta" or "× erabiliz"; the phrase "erantzuna honakoa izango
+      litzateke" is unnecessarily complex and hypothetical, while the English is direct'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Eman {number} zenbakiaren faktore lehenetan deskonposaketa. Idatzi faktoreak × bidez bananduta
+      (Adibidea: 12ren kasuan, erantzuna 2 × 2 × 3 da)'
+    to: 'Kalkulatu {number} zenbakiaren faktore lehenen deskonposaketa. Idatzi faktoreak × bidez bananduta
+      (Adibidea: 12ren kasuan, erantzuna 2 × 2 × 3 da)'
+    reason: '"faktore lehenetan deskonposaketa" is unnatural and not standard phrasing; the correct and
+      natural term in Basque would be "faktore lehenen deskonposaketa" or "zenbakiaren faktorizazioa".
+      The current phrasing implies ''decomposition in prime factors'' in a way that is awkward and not
+      idiomatic. Additionally, "Eman" is imperative but sounds abrupt; "Bilatu" or "Kalkulatu" would be
+      more appropriate in an instructional context. The example sentences are grammatically correct but
+      inherit the unnatural phrasing.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Kalkulatu {number} zenbakiaren faktore lehenen deskonposaketa. Idatzi faktoreak ×
+  bidez bananduta (Adibidea: 12ren kasuan, erantzuna 2 × 2 × 3 da)'

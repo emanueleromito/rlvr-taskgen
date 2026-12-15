@@ -1,0 +1,46 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: Zenbat zenbaki lehen daude {start} eta {end} artean (barne)? <answer>
+    to: Zenbat zenbaki lehen daude {start}tik {end}era barne?
+    reason: The word '(barne)' is placed in parentheses, which makes it feel like an afterthought or optional
+      clarification. In natural Basque, 'barne' should be integrated more smoothly into the sentence structure.
+      The correct and more natural phrasing would be '{start}tik {end}era arte barne', or 'hasiera eta
+      bukaera barne'. Additionally, the current phrasing 'arte (barne)' is awkward and not idiomatic —
+      'arte' already means 'up to', so combining it with '(barne)' creates redundancy and confusion. The
+      examples confirm the unnatural construction when instantiated with numbers.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: Zenbat zenbaki lehen daude {start}tik {end}era barne?
+    to: Zenbat zenbaki lehen daude {start}etik {end}era arte, biak barne?
+    reason: '"barne" is placed at the end, which is unnatural in Basque; it should be attached to the
+      range expression. In Basque, the usual phrasing for inclusivity is to use "(tik) ... (era) arte
+      barne", but more naturally and clearly, "[hasieran] eta [bukaeran] barne" or "tik atera arte barne"
+      is used. However, the correct and natural way would be to place "barne" closer to the numbers or
+      use a construction like "{start}etik {end}era arte, biak barne" to make it explicitly inclusive.
+      The current phrasing "tik ... era barne" is awkward and not idiomatic.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: Zenbat zenbaki lehen daude {start}etik {end}era arte, biak barne?

@@ -1,0 +1,76 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '''dviejų papildomo kodo forma'' incorrectly translates ''two''s complement form''
+      — the correct term in Lithuanian is ''dviejų papildinių kodas'' or ''dviejų papildinio kodas'';
+      ''dviejų papildomo kodo forma'' is inaccurate and sounds unnatural. Additionally, ''šešioliktainį
+      skaičių'' should be ''šešioliktainį skaičių'' — the spelling ''šešioliktainį'' is correct, but ''hexidecimal''
+      in the source is a misspelling of ''hexadecimal'', which should be rendered as ''šešioliktainis''
+      in Lithuanian; however, the word ''šešioliktainį'' is correctly used here. The phrase ''atsakykite
+      tik galutinį šešioliktainį skaičių'' is slightly unnatural — more natural would be ''atsakykite
+      tik galutinį atsakymą šešioliktainiu skaičiumi'' or similar. The examples are grammatically acceptable
+      but the phrasing remains slightly off-register for a natural teacher prompt.'
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Išspręskite šį uždavinį. Priešdami, kad bitų skaičius yra bet koks, o skaičiai yra su ženklu.
+      Jei atsakymas yra neigiamas, rašykite jį su minuso ženklu (pvz., -0x3), o ne dvejetainio papildomo
+      kodo forma. Atsakykite tik galutine šešioliktainę reikšmę.
+
+      {problem}'
+    to: 'Išspręskite šį uždavinį. Tarkime, kad bitų skaičius yra bet koks, o skaičiai yra su ženklu. Jei
+      atsakymas yra neigiamas, rašykite jį su minuso ženklu (pvz., -0x3), o ne papildomos kodo forma.
+      Atsakykite tik galutinę šešioliktainę reikšmę.
+
+      {problem}'
+    reason: '''Priešdami'' is incorrect; should be ''laikykite'' or ''tarkime'', as ''priešdami'' means
+      ''attacking'' or ''approaching'' which is nonsensical here. Also, ''dvejetainio papildomo kodo forma''
+      is an inaccurate translation of ''two''s complement form'' — it should be ''papildomos kodo forma''
+      or ''dviejų papildinio forma''. The phrase ''galutine šešioliktainę reikšmę'' has incorrect case
+      agreement: should be nominative ''galutinę šešioliktainę reikšmę'' to match ''atsakykite'' (imperative
+      with accusative object), but the current form mixes cases. The back-translation shows correct intent,
+      but the Lithuanian draft has grammatical and lexical errors that distort meaning and sound unnatural.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Išspręskite šį uždavinį. Tarkime, kad bitų skaičius yra bet koks, o skaičiai yra su ženklu.
+      Jei atsakymas yra neigiamas, rašykite jį su minuso ženklu (pvz., -0x3), o ne papildomos kodo forma.
+      Atsakykite tik galutinę šešioliktainę reikšmę.
+
+      {problem}'
+    to: 'Išspręskite šį uždavinį. Tarkime, kad bitų skaičius yra bet koks, o skaičiai yra su ženklu. Jei
+      atsakymas yra neigiamas, rašykite jį su minuso ženklu (pvz., -0x3), o ne dviejų papildomo kodo forma.
+      Atsakykite tik galutinį šešioliktainį skaičių.
+
+      {problem}'
+    reason: '''papildomos kodo forma'' is incorrect for ''two''s complement form''; the correct term should
+      be ''dviejų papildyto kodo forma'' or ''dviejų papildomo kodo forma''. The phrase ''papildomos kodo
+      forma'' alone is ambiguous and technically inaccurate, which could mislead the student. Additionally,
+      ''šešioliktainę reikšmę'' should be ''šešioliktainį skaičių'' or ''šešioliktainį skaitmenį'' for
+      better naturalness and precision in this technical context, though this is a lesser issue. The back-translation
+      correctly captures the meaning, but the Lithuanian draft uses a technically flawed term.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Išspręskite šį uždavinį. Tarkime, kad bitų skaičius yra bet koks, o skaičiai yra su
+  ženklu. Jei atsakymas yra neigiamas, rašykite jį su minuso ženklu (pvz., -0x3), o ne dviejų papildomo
+  kodo forma. Atsakykite tik galutinį šešioliktainį skaičių.
+
+  {problem}'

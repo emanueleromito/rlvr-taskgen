@@ -1,0 +1,70 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.1 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.1
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Vyriešte tento príklad. Predpokladajte neobmedzenú dĺžku bitu a že ide o celé čísla so znamienkom.
+      Ak je výsledok záporný, uviedte ho ako zápornú hodnotu (napr. -0x3), nie v doplnkovom kóde. Odpovedzte
+      len konečnou hexadecimálnou hodnotou.
+
+      {problem}'
+    to: 'Vyriešte tento príklad. Predpokladajte neobmedzenú šírku bitov a že ide o celé čísla so znamienkom.
+      Ak je výsledok záporný, uviedte ho ako zápornú hodnotu (napr. -0x3), nie v doplnkovom kóde. Odpovedzte
+      len konečnou hexadecimálnej hodnotou.
+
+      {problem}'
+    reason: The phrase 'dĺžku bitu' is incorrect; it should be 'šírku bitov' or 'dĺžku v bitoch' to correctly
+      convey 'bit length'. 'Dĺžku bitu' translates to 'length of bit', which is not the intended meaning
+      and is unnatural in Slovak. Additionally, 'hexadecimálnou' contains a spelling error; it should
+      be 'hexadecimálnej' (feminine genitive) to agree with 'hodnotou'. The correct form is 'hexadecimálnej
+      hodnoty' or 'hexadecimálnej hodnotou' depending on case, but here it must be 'hexadecimálnej' to
+      match 'konečnou ... hodnotou' (instrumental case). The current form 'hexadecimálnou' is both misspelled
+      ('hexadecimálnou' instead of 'hexadecimálnej') and incorrectly declined.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Vyriešte tento príklad. Predpokladajte neobmedzenú šírku bitov a že ide o celé čísla so znamienkom.
+      Ak je výsledok záporný, uviedte ho ako zápornú hodnotu (napr. -0x3), nie v doplnkovom kóde. Odpovedzte
+      len konečnou hexadecimálnej hodnotou.
+
+      {problem}'
+    to: 'Vyriešte tento príklad. Predpokladajte neobmedzenú šírku bitov a že ide o celé čísla so znamienkom.
+      Ak je výsledok záporný, uviedte ho ako zápornú hodnotu (napr. -0x3), nie v dvojkovom doplnkovom
+      kóde. Odpovedzte len konečnou hexadecimálnou hodnotou.
+
+      {problem}'
+    reason: 'The phrase ''doplnkovom kóde'' is incorrect for ''two''s complement''; the correct term in
+      Slovak is ''dvojkovom doplnkovom kóde''. The current wording may confuse students as ''doplnkovom
+      kóde'' alone is ambiguous and not the standard term used in Slovak technical contexts. Additionally,
+      ''hexadecimálnej'' should be ''hexadecimálnej hodnote'' or ''hexadecimálne'' to agree grammatically
+      — here it incorrectly uses the feminine singular form without a noun, leading to a grammatical error
+      when read aloud. The examples confirm the issue: ''konečnou hexadecimálnej hodnotou'' has a case-agreement
+      error (should be ''hodnotou'' with correct adjective inflection: ''hexadecimálnej'' → ''hexadecimálnej''
+      only works if feminine noun is present, but structure requires ''konečnou hexadecimálnou hodnotou''
+      — i.e., instrumental case agreement).'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.1
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Vyriešte tento príklad. Predpokladajte neobmedzenú šírku bitov a že ide o celé čísla
+  so znamienkom. Ak je výsledok záporný, uviedte ho ako zápornú hodnotu (napr. -0x3), nie v dvojkovom
+  doplnkovom kóde. Odpovedzte len konečnou hexadecimálnou hodnotou.
+
+  {problem}'
