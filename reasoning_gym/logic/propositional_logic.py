@@ -7,6 +7,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 from ..utils import StrEnum
 
 DATASET_NAME = "propositional_logic"
@@ -65,23 +66,6 @@ class Operator(StrEnum):
     IFF = "↔"
 
 
-QUESTION_FORMAT = """The following question is a propositional logic reasoning question.
-
-In the question we provide a list of premises. The task is to infer a correct conclusion from the premise.
-
-FORMAT INSTRUCTIONS:
-- Return the conclusion logic statement, as your final answer.
-- Use the following notation to denote symbols
-    - OR = \u2228
-    - AND = \u2227
-    - IMPLIES = \u2192
-    - IFF = \u2194
-    - NOT = \u00ac
-
-Here is the question:
-"""
-
-
 @dataclass
 class PropositionalLogicConfig:
     """Configuration for propositional logic task generation"""
@@ -94,9 +78,11 @@ class PropositionalLogicConfig:
     max_complexity: int = 3  # Maximum operator depth
     seed: Optional[int] = None
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_vars > 0, "min_vars must be positive"
         assert self.max_vars >= self.min_vars, "max_vars must be >= min_vars"
         assert self.min_statements > 0, "min_statements must be positive"
@@ -179,6 +165,7 @@ class PropositionalLogicDataset(ProceduralDataset):
 
     def __init__(self, config: PropositionalLogicConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __len__(self) -> int:
         return self.config.size
@@ -208,11 +195,11 @@ class PropositionalLogicDataset(ProceduralDataset):
         conclusion = self._find_valid_conclusion(rng, premises, variables)
 
         # Format question
-        question = QUESTION_FORMAT
-        question += "Given:\n"
+        question = self.templates["question_intro"]
+        question += self.templates["given"]
         for i, premise in enumerate(premises, 1):
             question += f"{i}. {premise}\n."
-        question += "What can we conclude from the above statements?"
+        question += self.templates["conclusion_question"]
 
         return {
             "question": question,

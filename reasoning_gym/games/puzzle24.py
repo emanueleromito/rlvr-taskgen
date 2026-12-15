@@ -9,14 +9,7 @@ from sympy.parsing.sympy_parser import parse_expr
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
-
-QUESTION_TEMPLATE = """Make 24 using {numbers}. You can only use each number once. You can use the operators {operators}.
-Final answer format instructions:
-1. Provide your final answer as a arithmetic expression (no '=' sign).
-2. Do not include the target number in the expression.
-3. Use '*' for multiplication.
-4. Use '/' for division.
-"""
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "puzzle24"
 
@@ -28,8 +21,10 @@ class Puzzle24Config:
     max_value: int = 10
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
+        validate_language(DATASET_NAME, self.language)
         assert len(self.operators) > 0, "At least one operator is required"
         assert self.min_value <= self.max_value, "Minimum value must be less than or equal to maximum value"
         assert self.min_value >= 1, "Minimum value must be at least 1"
@@ -40,6 +35,7 @@ class Puzzle24Config:
 class Puzzle24Dataset(ProceduralDataset):
     def __init__(self, config: Puzzle24Config):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _generate_candidate_expression(self, rng: Random, num_terms: int) -> tuple[sympy.Expr, list[int], list[Symbol]]:
         """Generate a candidate expression with random numbers and operators
@@ -97,7 +93,7 @@ class Puzzle24Dataset(ProceduralDataset):
         for i, sym in enumerate(syms):
             expr_str = expr_str.replace(str(sym), str(numbers[i]))
 
-        question = QUESTION_TEMPLATE.format(
+        question = self.templates["question_template"].format(
             numbers=", ".join(map(str, numbers)), operators=", ".join(self.config.operators)
         )
         return {

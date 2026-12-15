@@ -8,3 +8,6 @@ def make(rng, n, noun):
     raise ValueError("this message has many words but is fine")
     return t, q, q2
     Attr(description="number of terms in the expression")
+    k = cfg.get("min_board_size_value")
+    s = "-" * n + " OUT"
+    Attr(field_name="number of moves in total")

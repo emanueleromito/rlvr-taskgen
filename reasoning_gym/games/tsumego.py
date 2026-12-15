@@ -23,6 +23,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 # Added constant to avoid repetition of adjacent directions
 DIRECTIONS = [(-1, 0), (1, 0), (0, -1), (0, 1)]
@@ -39,9 +40,11 @@ class TsumegoConfig:
     max_stones: int = 15
     size: int = 500
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def __post_init__(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         if self.min_board_size < 5:
             raise ValueError("min_board_size must be at least 5")
         if self.max_board_size > 19:
@@ -56,13 +59,9 @@ class TsumegoDataset(ProceduralDataset):
     """Generates Tsumego problems with configurable parameters"""
 
     def __init__(self, config: TsumegoConfig):
-        self._prompt_templates = [
-            "Tsumego time. Black to play and capture some stones.\nFind the key move.",
-            "I have a Go problem for you. Black moves next - can you capture some of the white stones?",
-            "Here's a Go challenge. Playing as Black, how can you capture as many white stones as possible?",
-        ]
         self._ko_point = None
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     # New helper method for board copying
     def _copy_board(self, board: list[list[str]]) -> list[list[str]]:
@@ -265,11 +264,8 @@ class TsumegoDataset(ProceduralDataset):
         self._ko_point = None
 
         return {
-            "question": (
-                rng.choice(self._prompt_templates) + "\n\n```\n" + board_str + "\n```\n\n"
-                "X - Black\n"
-                "O - White\n\n"
-                "Specify your move in coordinates (e.g. 'C4' for column C, row 4)"
+            "question": self.templates["question_template"].format(
+                prompt=rng.choice(self.templates["prompt_templates"]), board=board_str
             ),
             "answer": solution_str,
             "metadata": {

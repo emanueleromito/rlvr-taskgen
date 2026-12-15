@@ -7,6 +7,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "mini_sudoku"
 
@@ -21,9 +22,11 @@ class MiniSudokuConfig:
     max_empty: int = 12  # Maximum number of empty cells
     seed: Optional[int] = None
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         # More than 12 empty cells is incompatible with a unique solution
         assert 0 <= self.min_empty <= 12, "min_empty must be between 0 and 12"
         assert self.min_empty <= self.max_empty <= 12, "max_empty must be between min_empty and 12"
@@ -34,6 +37,7 @@ class MiniSudokuDataset(ProceduralDataset):
 
     def __init__(self, config: MiniSudokuConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __len__(self) -> int:
         return self.config.size
@@ -182,14 +186,7 @@ class MiniSudokuDataset(ProceduralDataset):
         puzzle_str = self._board_to_string(puzzle)
         solution_str = self._board_to_string(solved_board)
 
-        question = (
-            "In 4x4 Mini Sudoku:\n"
-            "- Each row must contain each number from 1-4 exactly once\n"
-            "- Each column must contain each number 1-4 exactly once\n"
-            "- Each 2x2 subgrid must contain each number 1-4 exactly once\n"
-            f"Solve this 4x4 Mini Sudoku puzzle:\n{puzzle_str}\n"
-            "Format your response as the puzzle above, with spaces separating each number within a row, and newlines separating rows.\n"
-        )
+        question = self.templates["question_template"].format(puzzle=puzzle_str)
 
         return {
             "question": question,

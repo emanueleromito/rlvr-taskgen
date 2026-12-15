@@ -6,6 +6,7 @@ import numpy as np
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "sokoban"
 
@@ -23,9 +24,11 @@ class SokobanConfig:
     max_depth: int = 80  # Maximum search depth
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 0 < self.max_w <= 20
         assert 0 < self.max_h <= 20
         assert self.min_h > 0
@@ -40,11 +43,8 @@ class SokobanDataset(ProceduralDataset):
     """Generates Sokoban games with configurable parameters"""
 
     def __init__(self, config: SokobanConfig):
-        self._prompt_templates = [
-            "What will this Sokoban board look like after {simulation_steps} steps of simulation?\n\n{board}"
-        ]
-
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
         # lazy loading of sokoban imports
         from .contrib.sokoban.src.game import Game
@@ -79,21 +79,7 @@ class SokobanDataset(ProceduralDataset):
         )
 
         return {
-            "question": """You are going to solve a 'sokoban' puzzle.
-
-* - The player
-% - The player on a goal
-@ - A box
-X - A goal
-$ - A box on a goal
-+ - A wall
-- - An empty position
-
-Your solution must be a string of characters, ex: LDURRUDL.
-
-Here is your puzzle:
-"""
-            + gamestr,
+            "question": self.templates["question_template"].format(gamestr=gamestr),
             "answer": solution,
             "metadata": {
                 "source_dataset": DATASET_NAME,

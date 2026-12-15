@@ -46,7 +46,7 @@ def main() -> int:
     if a.tasks:
         converted = [t for t in converted if t in a.tasks.split(",")]
     errs: list[str] = []
-    checked = 0
+    checked = no_gold = 0
     for t in converted:
         langs = sorted(p.stem for p in (TEMPLATES / t).glob("*.yaml")) if (TEMPLATES / t).exists() else []
         if "en" not in langs:
@@ -66,8 +66,12 @@ def main() -> int:
                             errs.append(f"{t}/{lang} idx={i}: metadata differs from English (T1)")
                     if it["question"] == en_items[i]["question"]:
                         same_q += 1
-                s = ds.score_answer(it["answer"], it)
-                if s != 1.0:
+                # answer None: upstream stores no gold (rubiks_cube, rush_hour, propositional_logic
+                # score by simulating the move list); nothing to score, counted as no_gold
+                s = None if it["answer"] is None else ds.score_answer(it["answer"], it)
+                if s is None:
+                    no_gold += 1
+                elif s != 1.0:
                     bad_score += 1
                     if bad_score == 1:
                         errs.append(f"{t}/{lang} idx={i}: gold answer {it['answer']!r} scores {s} (T4/T5)")
@@ -76,7 +80,7 @@ def main() -> int:
                 errs.append(f"{t}/{lang}: {bad_meta} metadata mismatches, {bad_score} gold-score failures of {a.n}")
             if same_q:
                 errs.append(f"{t}/{lang}: {same_q} of {a.n} questions identical to English (T9)")
-    lines = [f"converted_tasks={len(converted)} items_checked={checked} errors={len(errs)}"]
+    lines = [f"converted_tasks={len(converted)} items_checked={checked} no_gold={no_gold} errors={len(errs)}"]
     lines += [f"ERROR {e}" for e in errs]
     text = "\n".join(lines) + "\n"
     sys.stdout.write(text)

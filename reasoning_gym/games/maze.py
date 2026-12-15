@@ -5,6 +5,7 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "maze"
 
@@ -28,9 +29,11 @@ class MazeConfig:
     max_grid_size: int = 10
     seed: Optional[int] = None
     size: int = 50
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate configuration parameters."""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_dist >= 1, "min_dist must be >= 1"
         assert self.max_dist >= self.min_dist, "max_dist must be >= min_dist"
         assert self.min_grid_size >= 2, "min_grid_size must be >= 2"
@@ -50,6 +53,7 @@ class MazeDataset(ProceduralDataset):
         num_retries=1000,
     ):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
         # Probability that a cell is a path instead of a wall
         self.prob_path = prob_path
         # Number of times to resample a grid to find a suitable maze before giving up
@@ -91,15 +95,12 @@ class MazeDataset(ProceduralDataset):
 
             if dist is not None and self.config.min_dist <= dist <= self.config.max_dist:
                 # Maze is good, build the question
-                question_str = (
-                    f"Navigate from '{self.start_char}' (start) to '{self.goal_char}' (goal):\n\n"
-                    + "```\n"
-                    + self._maze_to_str(maze_grid)
-                    + "\n```"
-                    + "\nLegend: "
-                    + f"'{self.wall_char}' = Wall, '{self.path_char}' = Passage\n\n"
-                    + "What is the minimum number of steps to reach the goal?\n"
-                    + "Give only the number of steps as your final answer, no other text or formatting."
+                question_str = self.templates["question_template"].format(
+                    start=self.start_char,
+                    goal=self.goal_char,
+                    maze=self._maze_to_str(maze_grid),
+                    wall=self.wall_char,
+                    path=self.path_char,
                 )
 
                 return {

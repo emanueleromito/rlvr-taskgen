@@ -8,6 +8,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "jugs"
 
@@ -232,9 +233,11 @@ class JugsConfig:
     difficulty: int = 10  # Minimum required moves to solve the puzzle. Also affects max jug capacity (3 + difficulty)
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.num_jugs > 2, "num_jugs must be gt 2"
         assert self.difficulty > 0, "difficulty must be gt 0"
         assert self.difficulty < 200, "difficulty must be lt 200"
@@ -245,6 +248,7 @@ class JugsDataset(ProceduralDataset):
 
     def __init__(self, config: JugsConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict:
         """Generate a single Jugs task
@@ -261,24 +265,7 @@ class JugsDataset(ProceduralDataset):
         solution = generate_jug_solution(puzzle["jug_capacities"], puzzle["target"])
 
         cap_str = ", ".join(f"{chr(ord('A')+i)}:{cap}" for i, cap in enumerate(puzzle["jug_capacities"]))
-        question = f"""You are a police officer. A maniac has planted a bomb next to a public fountain.
-
-To defuse the bomb, you must solve a puzzle. The puzzle is solved when you fill any of the available jugs with the target amount of water.
-
-You have three move types: 'fill', 'empty' and 'pour'.
-
-To fill Jug A, you 'fill A'.
-To empty Jug B, you 'empty B'.
-To pour the contents of Jug A into Jug B, you 'pour A->B'.
-All jugs are empty to begin with.
-
-The empty jugs hold this many litres of water: {cap_str}
-And your target is: {puzzle['target']} litres.
-
-How do you defuse the bomb?
-
-Reply as a JSON-parsable list of moves which result in any of the jugs being filled with the target amount.
-"""
+        question = self.templates["question_template"].format(cap_str=cap_str, target=puzzle["target"])
 
         return {
             "question": question,

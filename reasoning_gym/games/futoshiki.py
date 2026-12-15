@@ -8,6 +8,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "futoshiki"
 
@@ -22,9 +23,11 @@ class FutoshikiConfig:
     max_difficulty: int = 3
     seed: Optional[int] = None
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 4 <= self.min_board_size <= self.max_board_size, "board_size must be between 4 and 9"
         assert 0 <= self.min_difficulty <= self.max_difficulty, "difficulty must be between 0 and 3"
 
@@ -34,6 +37,7 @@ class FutoshikiDataset(ProceduralDataset):
 
     def __init__(self, config: FutoshikiConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __len__(self) -> int:
         return self.config.size
@@ -71,13 +75,7 @@ class FutoshikiDataset(ProceduralDataset):
         puzzle_str = self._puzzle_to_string(puzzle, constraints)
         solution_str = self._puzzle_to_string(solution, constraints)
 
-        question = (
-            f"Solve the following {board_size}x{board_size} Futoshiki puzzle:\n\n"
-            f"{puzzle_str}\n\n"
-            "Ensure your answer follows the same format as the puzzle above, just replace blanks (_) with the correct value for the cell.\n"
-            "Use < and > for horizontal constraints. Use \u2227 and \u2228 for vertical constraints.\n"
-            f"Remember, in Futoshiki each row and column must contain each number from 1 to {board_size} exactly once."
-        )
+        question = self.templates["question_template"].format(board_size=board_size, puzzle=puzzle_str)
 
         constraints_meta = [(r1, c1, r2, c2, sign) for ((r1, c1), (r2, c2)), sign in constraints.items()]
 

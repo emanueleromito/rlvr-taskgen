@@ -12,21 +12,10 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 MIN_BOARD_SIZE = 4
 MAX_BOARD_SIZE = 12
-
-QUESTION_TEMPLATE = """Your job is to complete an n x n chess board with n Queens in total, such that no two attack each other.
-
-No two queens attack each other if they are not in the same row, column, or diagonal.
-
-You can place a queen by replacing an underscore (_) with a Q.
-
-Your output should be also a board in the same format as the input, with queens placed on the board by replacing underscores with the letter Q.
-
-Given the below board of size {n} x {n} your job is to place {num_removed} queen(s) on the board such that no two queens attack each other.
-{puzzle}
-"""
 
 DATASET_NAME = "n_queens"
 
@@ -41,9 +30,11 @@ class NQueensConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert MIN_BOARD_SIZE <= self.n <= MAX_BOARD_SIZE, f"n must be between {MIN_BOARD_SIZE} and {MAX_BOARD_SIZE}"
         assert 1 <= self.min_remove <= self.max_remove, "min_remove must be between 1 and max_remove"
         assert self.min_remove <= self.max_remove <= self.n, "max_remove must be between min_remove and n"
@@ -54,6 +45,7 @@ class NQueensDataset(ProceduralDataset):
 
     def __init__(self, config: NQueensConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
         self._solutions = self._get_all_solutions(config.n)
 
     def _get_all_solutions(self, n: int) -> list[list[list[str]]]:
@@ -131,7 +123,7 @@ class NQueensDataset(ProceduralDataset):
         valid_solutions_str = sorted({self._board_to_string(board) for board in valid_solutions})
 
         return {
-            "question": QUESTION_TEMPLATE.format(puzzle=puzzle_str, n=len(puzzle), num_removed=num_removed),
+            "question": self.templates["question_template"].format(puzzle=puzzle_str, n=len(puzzle), num_removed=num_removed),
             "answer": rng.choice(valid_solutions_str),  # choose arbitary answer (e.g. for SFT)
             "metadata": {
                 "source_dataset": DATASET_NAME,

@@ -10,16 +10,9 @@ import numpy as np
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "survo"
-
-PROMPT_TEMPLATES = [
-    "Given a {n}*{n} matrix where the last element of each row and column equals the sum of the other elements in that row or column. The matrix is:\n{matrix}\nwhere some elements are replaced with 0. You have a set of numbers {numbers} that can be filled into the 0 positions to satisfy the rules. Please fill in the matrix. Each number can only be used once.",
-    "You have a {n}*{n} matrix with some positions already filled with numbers and others marked with 0. The matrix is:\n{matrix}\nThe last number in each row and column represents the sum of all other numbers in that row or column. You need to fill in the 0 positions using the numbers {numbers} to satisfy these conditions. Each number can only be used once.",
-    "Complete the following Survo puzzle. In this {n}*{n} matrix:\n{matrix}\nthe cells marked with 0 need to be filled with numbers. The last number in each row and column equals the sum of all other numbers in that row or column. You can use the following numbers: {numbers}. Each number can only be used once.",
-    "In this {n}*{n} Survo matrix puzzle:\n{matrix}\nthe 0 cells need to be filled with numbers from the set {numbers}. The last element in each row and column is the sum of all other elements in that row or column. Each number can only be used once. Provide the completed matrix.",
-    "Solve this {n}*{n} matrix puzzle:\n{matrix}\nwhere 0 represents empty cells that need to be filled. The last number in each row and column equals the sum of all other numbers in that row or column. You have the numbers {numbers} to place in the empty cells. Each number can only be used once.",
-]
 
 
 @dataclass
@@ -32,9 +25,11 @@ class SurvoConfig:
     max_num: int = 9
     seed: Optional[int] = None
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_board_size > 3, "min_board_size must be greater than 3"
         assert self.max_board_size >= self.min_board_size, "max_board_size must be >= min_board_size"
         assert self.min_empty > 0, "min_empty must be > 0"
@@ -49,6 +44,7 @@ class SurvoConfig:
 class SurvoDataset(ProceduralDataset):
     def __init__(self, config: SurvoConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __len__(self) -> int:
         return self.config.size
@@ -77,7 +73,7 @@ class SurvoDataset(ProceduralDataset):
         puzzle_str = "\n".join(" ".join(str(x) for x in row) for row in puzzle)
         solution_str = "\n".join(" ".join(str(x) for x in row) for row in filled_matrix)
 
-        question = rng.choice(PROMPT_TEMPLATES).format(n=board_size, matrix=puzzle_str, numbers=candidate_numbers)
+        question = rng.choice(self.templates["question_templates"]).format(n=board_size, matrix=puzzle_str, numbers=candidate_numbers)
 
         return {
             "question": question,

@@ -8,20 +8,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
-
-QUESTION_TEMPLATE = """Solve the Tower of Hanoi problem with {num_disks} disks and {num_pegs} pegs.
-Move all disks from {start_peg} to {target_peg} following the rules:
-- Only one disk can be moved at a time.
-- A larger disk cannot be placed on top of a smaller disk.
-- All disks must be on a peg at all times.
-
-Provide the sequence of moves.
-
-Formatting guidelines:
-- Each instruction should be placed on a single line.
-- Each line should be formatted as 'Move disk X from Peg Y to Peg Z'
-- Do not include any other text or formatting.
-"""
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "tower_of_hanoi"
 
@@ -47,9 +34,11 @@ class HanoiConfig:
     size: int = 500
     seed: Optional[int] = None
     visualize: bool = False  # New parameter
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate configuration parameters."""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_disks >= 1, "min_disks must be at least 1"
         assert self.max_disks >= self.min_disks, "max_disks must be >= min_disks"
         assert self.min_pegs >= 3, "min_pegs must be at least 3"
@@ -162,6 +151,7 @@ class HanoiDataset(ProceduralDataset):
 
     def __init__(self, config: HanoiConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
         self.min_pegs = config.min_pegs
         self.max_pegs = config.max_pegs
         self.min_disks = config.min_disks
@@ -260,10 +250,10 @@ class HanoiDataset(ProceduralDataset):
                 states.append(new_state_str)
 
         # Peg labels
-        peg_labels = {peg: f"Peg {peg}" for peg in pegs}
+        peg_labels = {peg: self.templates["peg_label"].format(peg=peg) for peg in pegs}
 
         result = {
-            "question": QUESTION_TEMPLATE.format(
+            "question": self.templates["question_template"].format(
                 num_disks=num_disks,
                 num_pegs=num_pegs,
                 start_peg=peg_labels[start_peg],

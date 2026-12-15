@@ -6,35 +6,7 @@ from typing import FrozenSet, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
-
-QUESTION_TEMPLATE = """Knight Swap Challenge:
-
-```
-{board}
-```
-
-Legend:
-- 'w' = White Knight
-- 'B' = Black Knight
-- Empty squares are marked with '.'
-
-Objective:
-Swap the positions of all white knights with all black knights through valid moves.
-
-Rules:
-1. Knights move in L-shape (2 squares + 1 square perpendicular)
-2. Knights can only move to empty squares
-3. {start_turn} moves first, then players alternate
-4. All knights must reach their target positions (white ↔ black)
-
-Question:
-Is it possible to swap all knights' positions? If yes, list the moves.
-
-Answer Format:
-- For impossible puzzles: "No"
-- For possible puzzles: List moves as ["color,from,to", ...]
-  Example: ["w,A1,B3"] means white knight moves A1→B3
-"""
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "knight_swap"
 
@@ -58,9 +30,11 @@ class KnightSwapConfig:
     seed: Optional[int] = None
     size: int = 5  # Virtual dataset size
     impossible_ratio: float = 0.2  # Ratio of puzzles that should be impossible
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_nodes >= 6, "min_nodes must be >= 6"
         assert self.max_nodes >= self.min_nodes, "max_nodes must be >= min_nodes"
         assert self.min_pieces >= 1, "min_pieces must be >= 1"
@@ -178,6 +152,7 @@ class KnightSwapDataset(ProceduralDataset):
 
     def __init__(self, config: KnightSwapConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
         self.game_logic = KnightSwapLogic()
 
     def _format_board(self, board: dict[str, list[str]], pieces: dict[str, str]) -> str:
@@ -286,7 +261,7 @@ class KnightSwapDataset(ProceduralDataset):
                                     board_states.append(dict(current_pieces))
 
                             return {
-                                "question": QUESTION_TEMPLATE.format(board=board_str, start_turn=start_turn),
+                                "question": self.templates["question_template"].format(board=board_str, start_turn=start_turn),
                                 "answer": solution_str,
                                 "metadata": {
                                     "source_dataset": DATASET_NAME,

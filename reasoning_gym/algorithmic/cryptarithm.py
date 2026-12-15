@@ -17,6 +17,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "cryptarithm"
 
@@ -116,9 +117,11 @@ class CryptarithmConfig:
     allow_leading_zero: bool = False
     seed: Optional[int] = None
     size: int = 500  # Number of puzzle instances to generate
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters."""
+        validate_language(DATASET_NAME, self.language)
         assert 2 <= self.min_words <= self.max_words, "min_words must be <= max_words, both >= 2."
         assert self.size > 0, "Dataset size must be positive."
 
@@ -136,6 +139,7 @@ class CryptarithmDataset(ProceduralDataset):
 
     def __init__(self, config: CryptarithmConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict:
         rng = Random(self.seed + idx)
@@ -246,17 +250,8 @@ class CryptarithmDataset(ProceduralDataset):
 
         puzzle_text = "\n".join(puzzle_lines)
 
-        question_str = (
-            "Solve this cryptarithm:\n\n"
-            f"{puzzle_text}\n\n"
-            "Each letter stands for a unique digit (0-9). "
-            + (
-                "Leading letters may be zero.\n"
-                if self.config.allow_leading_zero
-                else "No leading letter can be zero.\n"
-            )
-            + 'Provide a comma separated mapping from letters to digits that satisfies the equation in your final answer. Output format: "A=1,B=2,C=3" (without quotes)\n'
-        )
+        leading_rule = self.templates["leading_zero_allowed" if self.config.allow_leading_zero else "leading_zero_forbidden"]
+        question_str = self.templates["question_template"].format(puzzle=puzzle_text, leading_rule=leading_rule)
 
         # 8) Create a human-readable answer, e.g. "A=1,B=0,C=9,..."
         # Note: This is ONE valid solution. Other solutions may exist and are equally valid.

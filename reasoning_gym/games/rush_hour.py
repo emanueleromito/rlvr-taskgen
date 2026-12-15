@@ -11,6 +11,7 @@ from typing import Optional
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..data import get_data_file_path
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 
 @dataclass
@@ -21,9 +22,11 @@ class RushHourConfig:
     max_moves: int = 50
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_moves > 0, "min_moves must be positive"
         assert self.max_moves >= self.min_moves, "max_moves must be >= min_moves"
         assert self.size > 0, "size must be positive"
@@ -107,6 +110,7 @@ class RushHourDataset(ProceduralDataset):
 
     def __init__(self, config: RushHourConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
         # Load and filter puzzles from data file
         self.puzzles: list[tuple[str, int]] = []  # (board_config, min_moves)
@@ -150,16 +154,8 @@ class RushHourDataset(ProceduralDataset):
         board = Board(board_config)
         board_display = board.board_str()
 
-        instructions = (
-            "Move the red car (AA) to the exit on the right.\n"
-            "Specify moves in the format: 'F+1 K+1 M-1 C+3 H+2 ...'\n"
-            "where the letter is the vehicle and +/- number is spaces to move right/left or down/up.\n"
-            "Walls are marked with an 'x'. Cars cannot move through walls, and walls cannot be moved.\n"
-            "A car oriented vertically can only move up and down, a car oriented horizontally can only move left and right."
-        )
-
         return {
-            "question": f"{instructions}\n\nBoard:\n{board_display}",
+            "question": self.templates["question_template"].format(board=board_display),
             "answer": None,  # Multiple valid solutions exist
             "metadata": {
                 "source_dataset": DATASET_NAME,

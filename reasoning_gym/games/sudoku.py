@@ -7,6 +7,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "sudoku"
 
@@ -22,9 +23,11 @@ class SudokuConfig:
     max_empty: int = 50  # Maximum number of empty cells
     seed: Optional[int] = None
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         # 81 - 64 = 17, the minimum number of clues required for 9x9 Sudoku to have a unique solution
         assert 0 <= self.min_empty <= 64, "min_empty must be between 0 and 64"
         assert self.min_empty <= self.max_empty <= 64, "max_empty must be between min_empty and 64"
@@ -35,6 +38,7 @@ class SudokuDataset(ProceduralDataset):
 
     def __init__(self, config: SudokuConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __len__(self) -> int:
         return self.config.size
@@ -205,10 +209,7 @@ class SudokuDataset(ProceduralDataset):
         puzzle_str = self._board_to_string(puzzle)
         solution_str = self._board_to_string(solved_board)
 
-        question = (
-            f"Solve this Sudoku puzzle:\n{puzzle_str}\n"
-            "Respond with only your answer, formatted as the puzzle, a 9x9 grid with numbers separated by spaces, and rows separated by newlines."
-        )
+        question = self.templates["question_template"].format(puzzle=puzzle_str)
 
         return {
             "question": question,

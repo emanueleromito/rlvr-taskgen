@@ -8,6 +8,7 @@ from magiccube.solver.basic.basic_solver import BasicSolver
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "rubiks_cube"
 
@@ -22,9 +23,11 @@ class RubiksCubeConfig:
     remove_ansi: bool = True
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.cube_size > 1, "cube_size must be greater than 1"
         assert self.cube_size < 7, "cube_size must be less than 7"
         assert self.min_scramble_steps > 0, "min_scramble_steps must be greater than 0"
@@ -37,11 +40,8 @@ class RubiksCubeDataset(ProceduralDataset):
     """Generates RubiksCube tasks"""
 
     def __init__(self, config: RubiksCubeConfig):
-        self._prompt_templates = [
-            "You are given a {cube_size}x{cube_size}x{cube_size} Rubik's cube. It looks like this:\n\n{cube_render} \n\nPlease provide a solution to solve this cube using Singmaster notation. Do not combine any steps, for instance, do not write 'U2', and instead write 'U U'.",
-            "You see a size {cube_size} Rubik's cube arranged as follows::\n\n{cube_render} \n\nPlease provide a solution to solve this cube using Singmaster notation. Do not combine any steps, for instance, do not write 'U2', and instead write 'U U'.",
-        ]
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _generate_random_moves(self, rng: Random, cube: Cube, num_steps: int = 50, wide=None) -> list[CubeMove]:
         """Generate a list of random moves (but don't apply them).
@@ -103,7 +103,7 @@ class RubiksCubeDataset(ProceduralDataset):
             actions_string = ""
 
         return {
-            "question": rng.choice(self._prompt_templates).format(
+            "question": rng.choice(self.templates["question_templates"]).format(
                 cube_size=self.config.cube_size, cube_render=cube_render
             ),
             "answer": None,

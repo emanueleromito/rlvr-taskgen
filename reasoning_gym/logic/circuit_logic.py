@@ -4,6 +4,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 VERT = "│"
 HORIZ = "─"
@@ -70,9 +71,11 @@ class CircuitLogicConfig:
     neg_prob: float = 0.3
     allow_reuse: bool = True
     size: int = 100
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
     seed: Optional[int] = None
 
     def validate(self):
+        validate_language(DATASET_NAME, self.language)
         assert 1 <= self.min_inputs <= self.max_inputs, "Invalid input range"
         assert 1 <= self.min_terms <= self.max_terms, "Invalid number of terms"
         assert 0.0 <= self.neg_prob <= 1.0, "neg_prob must be between 0 and 1"
@@ -103,6 +106,7 @@ class CircuitLogicDataset(ProceduralDataset):
     def __init__(self, config: CircuitLogicConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
         self.config.validate()
+        self.templates = load_templates(DATASET_NAME, config.language)
 
         self.internal_ops = [
             ("AND", "&", "&"),
@@ -355,26 +359,26 @@ class CircuitLogicDataset(ProceduralDataset):
             raise ValueError(f"Unknown gate type: {final_gate_name}")
 
         lines = []
-        lines.append("Below is a randomly generated logic circuit.\n")
+        lines.append(self.templates["intro"])
         lines.append(ascii_diagram)
         lines.append("\n")
         legend_lines = []
-        legend_lines.append("Legend for gates:")
+        legend_lines.append(self.templates["legend_title"])
         for op_name, _, draw_sym in self.internal_ops:
             legend_lines.append(f"{draw_sym*2}: {op_name}")
         if neg_prob > 0:
-            legend_lines.append(f">o: Negate")
+            legend_lines.append(f">o: {self.templates['legend_negate']}")
         if final_gate_sym not in self.internal_ops:
             legend_lines.append(f"{final_gate_sym*2}: {final_gate_name}")
         legend_str = "\n".join(legend_lines)
 
         lines.append(legend_str)
         lines.append("")
-        lines.append("Given the following input assignments:")
+        lines.append(self.templates["assignments_intro"])
         for inp in inputs_list:
             lines.append(f"  {inp} = {assignments[inp]}")
         lines.append("")
-        lines.append("What is the final output?")
+        lines.append(self.templates["final_question"])
 
         answer_str = str(final_result)
         question_str = "\n".join(lines)

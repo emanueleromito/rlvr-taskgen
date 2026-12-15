@@ -10,17 +10,7 @@ from sympy.parsing.sympy_parser import parse_expr
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
-
-QUESTION_FORMAT_TEMPLATE = """{question}
-
-Final answer format instructions:
-1. Provide your solution as a arithmetic expression (no '=' sign).
-2. Do not include the target number in the expression.
-3. Use '*' for multiplication.
-4. Use '/' for division.
-5. Do not include any other text or formatting.
-"""
-
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "countdown"
 
@@ -49,9 +39,11 @@ class CountdownConfig:
     shuffle: bool = True  # Whether to shuffle the order of source numbers
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_numbers > 1, "min_numbers must be greater than 1"
         assert self.max_numbers >= self.min_numbers, "max_numbers must be >= min_numbers"
         assert self.min_value > 0, "min_value must be positive"
@@ -66,12 +58,8 @@ class CountdownDataset(ProceduralDataset):
     """Generates Countdown Number Game tasks"""
 
     def __init__(self, config: CountdownConfig):
-        self._prompt_templates = [
-            "Using all the numbers {numbers}, create an expression that equals {target}.\nYou can only use each number once.",
-            "Find a way to make {target} using all of these numbers: {numbers}.\nEach number can only be used once.",
-            "Calculate {target} using all of these numbers: {numbers}.\nEach number may be used at most once.",
-        ]
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict:
         """Generate a single Countdown Game task
@@ -93,11 +81,11 @@ class CountdownDataset(ProceduralDataset):
 
         numbers_str = ", ".join(map(str, numbers))
 
-        question = rng.choice(self._prompt_templates)
+        question = rng.choice(self.templates["prompt_templates"])
         question = question.format(numbers=numbers_str, target=target)
 
         return {
-            "question": QUESTION_FORMAT_TEMPLATE.format(question=question),
+            "question": self.templates["question_format_template"].format(question=question),
             "answer": expression,
             "metadata": {
                 "source_dataset": DATASET_NAME,
