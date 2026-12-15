@@ -6,7 +6,8 @@ For each converted task and each language that has a template file:
   - the gold answer scores 1.0 with the task's own scorer, in every language        (contract 3, T4/T5)
   - the question differs from the English one                                       (T9)
 
-Usage: <python> rlvr_tools/check_cross_language.py [--tasks NAME,..] [--n 50] [--seed 42]
+Usage: <python> rlvr_tools/check_cross_language.py [--tasks NAME,..] [--n 50] [--seed 42] [--config JSON]
+--config applies to every task checked; use it with --tasks.
 Prints a report and its SHA-256. Exit 1 on any error.
 """
 from __future__ import annotations
@@ -33,7 +34,9 @@ def main() -> int:
     ap.add_argument("--tasks", default=None)
     ap.add_argument("--n", type=int, default=50)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--config", default="{}", help="JSON of extra config fields, e.g. '{\"format_style\":\"natural\"}'")
     a = ap.parse_args()
+    extra = json.loads(a.config)
 
     import reasoning_gym
     from reasoning_gym.factory import DATASETS
@@ -49,10 +52,10 @@ def main() -> int:
         if "en" not in langs:
             errs.append(f"{t}: converted but no en.yaml")
             continue
-        base = reasoning_gym.create_dataset(t, seed=a.seed, size=a.n, language="en")
+        base = reasoning_gym.create_dataset(t, seed=a.seed, size=a.n, language="en", **extra)
         en_items = [base[i] for i in range(a.n)]
         for lang in langs:
-            ds = base if lang == "en" else reasoning_gym.create_dataset(t, seed=a.seed, size=a.n, language=lang)
+            ds = base if lang == "en" else reasoning_gym.create_dataset(t, seed=a.seed, size=a.n, language=lang, **extra)
             bad_meta = bad_score = same_q = 0
             for i in range(a.n):
                 it = en_items[i] if lang == "en" else ds[i]
