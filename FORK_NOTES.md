@@ -17,3 +17,4 @@ Listed here as required by section 4(b) of the Apache License 2.0.
 |---|---|
 | 2026-12-15 | Added `rlvr_tools/` (survey and paper-fetch scripts) and this file. No upstream file modified. |
 | 2026-12-15 | Added `I18N.md` and multilingual checks in `rlvr_tools/`. No upstream file modified. |
+| 2026-12-15 | Added template loader `reasoning_gym/i18n/` (language list, `load_templates`, `validate_language`) and `tests/test_i18n.py`. Modified upstream `pyproject.toml`: `reasoning_gym/**/*.yaml` added to the hatch build `include` so template files ship with the package. |

@@ -28,13 +28,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# ISO 639-1 codes from post-training-hub configs/target-languages.yaml
-# (source OpenEuroLLM/training-data-collection @ 62b1b63aed85ce6d92cf7a83ff6a5d9266f5704e, count 36).
-ALLOWED = set(
-    "bg cs da de el en et fi fr ga hr hu it lv lt mt nl pl pt ro sk sl es sv "
-    "ca eu gl bs mk sq sr tr uk is nb nn".split()
-)
-BANNED = {"ru", "ka"}
+sys.path.insert(0, str(ROOT))
+from reasoning_gym.i18n.languages import BANNED, RELEASE_LANGUAGES as ALLOWED  # noqa: E402  single source
 
 
 def placeholders(s: str) -> set[str]:
