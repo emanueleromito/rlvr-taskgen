@@ -334,6 +334,13 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict, judge: 
                   f"{', '.join(sorted(map(str, served)))}; judge {judged_by}; repaired: {', '.join(report['changed_by_repair']) or 'none'}."),
         "history": history,
     }
+    hard: list[str] = []
+    compare(en_body, draft, "", hard, [])
+    if hard:  # wrong keys/placeholders crash the task or change it (T1, T2): never write such a file
+        report.update(status="flagged", written=False,
+                      flags={**flags, **{e.partition(": ")[0].lstrip("/").replace("/", "."): e.partition(": ")[2]
+                                         for e in hard}})
+        return report
     out = yaml.safe_dump({"_meta": meta, **draft}, allow_unicode=True, sort_keys=False, width=100)
     target.write_text(out, encoding="utf-8", newline="\n")
     report["file_sha256"] = hashlib.sha256(out.encode("utf-8")).hexdigest()

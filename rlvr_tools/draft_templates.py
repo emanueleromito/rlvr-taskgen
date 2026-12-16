@@ -7,7 +7,8 @@ Reads reasoning_gym/i18n/templates/<task>/en.yaml, asks the model for the same k
 The request and the raw response are saved under _local/out/drafts/ for the record.
 
 The drafting model must pass the provenance rules first (T11; I18N.md). The default is
-the one chosen in the plan: Mistral Medium 3.5, served by Mistral only (no fallbacks).
+the one chosen in the plan: Mistral Large 3 (2512, Apache-2.0), served by Mistral only
+(no fallbacks). Until 2026-12-15 it was Mistral Medium 3.5 (switched for cost).
 
 API key: env OPENROUTER_API_KEY, else --key-file <json> with --key-path (dotted), e.g.
   --key-file ~/.local/share/opencode/auth.json --key-path openrouter.key
@@ -40,8 +41,8 @@ OUT = ROOT / "_local" / "out" / "drafts"
 URL = "https://openrouter.ai/api/v1/chat/completions"
 
 # Pinned identity of the default model (HF repo and commit read 2026-12-15).
-DEFAULT_MODEL = "mistralai/mistral-medium-3-5"
-DEFAULT_HF = "mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4"
+DEFAULT_MODEL = "mistralai/mistral-large-2512"
+DEFAULT_HF = "mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0"
 DEFAULT_PROVIDER = "Mistral"
 
 NAMES = {

@@ -12,3 +12,11 @@ def make(rng, n, noun):
     s = "-" * n + " OUT"
     Attr(field_name="number of moves in total")
 t = "ca" + s[2:]
+class Rel(StrEnum):
+    SON_IN_LAW = "son-in-law"
+class Plain:
+    MSG = "this one is still prose"
+f = "in_the_year_2889.txt"
+k2 = "angle_ABC_degrees"
+b = "box_" + colour
+fmt = "D days, HH:MM:SS"

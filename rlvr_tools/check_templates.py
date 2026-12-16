@@ -7,6 +7,9 @@ Errors (exit 1):
   - keys differ from English (recursive)                                  T1/T2
   - a list has a different length than in English                         T1
   - a string has a different set of {placeholders} than in English        T2
+    (with a plural block {n, plural, one {..} other {..}}: checked per branch,
+    keys must be the language's CLDR categories and include the required ones)
+  - a plural block in an English file (English must stay identical upstream)
   - empty string
   - _meta missing, or drafted_by missing, or drafted_by names a banned
     drafter (llama, claude, anthropic)                                    T11
@@ -34,13 +37,43 @@ BANNED_DRAFTERS = ("llama", "claude", "anthropic")  # T11
 
 sys.path.insert(0, str(ROOT))
 from reasoning_gym.i18n.languages import BANNED, RELEASE_LANGUAGES as ALLOWED  # noqa: E402  single source
+from reasoning_gym.i18n.plural import CATEGORIES, REQUIRED, find_blocks  # noqa: E402
 
 
 def placeholders(s: str) -> set[str]:
+    """Fields with their conversion and format spec: '{n:1|r}' must not pass as '{n}' (T2)."""
     out = set()
-    for _, field, _, _ in string.Formatter().parse(s):
+    for _, field, spec, conv in string.Formatter().parse(s):
         if field is not None:
-            out.add(field)
+            out.add(field + (f"!{conv}" if conv else "") + (f":{spec}" if spec else ""))
+    return out
+
+
+def plural_variants(s: str, lang: str | None, errs: list[str], path: str) -> list[str]:
+    """The string with each plural block replaced by each of its branches (`#` -> `{var}`).
+
+    Without blocks: [s]. Branch keys are checked against `lang`'s CLDR categories.
+    Blocks are varied together by branch index, enough to see every branch once.
+    """
+    blocks = find_blocks(s)
+    if not blocks:
+        return [s]
+    for _, _, var, br in blocks:
+        if lang is not None:
+            allowed, need = set(CATEGORIES.get(lang, ())), set(REQUIRED.get(lang, ()))
+            if extra := sorted(set(br) - allowed):
+                errs.append(f"{path}: plural '{var}' has {extra}, not {lang} categories {sorted(allowed)}")
+            if missing := sorted(need - set(br)):
+                errs.append(f"{path}: plural '{var}' misses {lang} categories {missing}")
+    width = max(len(br) for *_, br in blocks)
+    out = []
+    for k in range(width):
+        parts, last = [], 0
+        for start, end, var, br in blocks:
+            body = list(br.values())[min(k, len(br) - 1)]
+            parts += [s[last:start], body.replace("#", "{" + var + "}"), "{" + var + "}" if "#" not in body else ""]
+            last = end
+        out.append("".join(parts) + s[last:])
     return out
 
 
@@ -86,7 +119,8 @@ def check_history(meta: dict, where: str, errs: list[str]) -> None:
         errs.append(f"{where}: _meta.history has a human_review but reviewed_by is null")
 
 
-def compare(en, other, path: str, errs: list[str], warns: list[str]) -> None:
+def compare(en, other, path: str, errs: list[str], warns: list[str], lang: str | None = None) -> None:
+    """Structure check of `other` against English. `lang` enables the plural category check."""
     if isinstance(en, dict):
         if not isinstance(other, dict):
             errs.append(f"{path}: expected a mapping")
@@ -94,7 +128,7 @@ def compare(en, other, path: str, errs: list[str], warns: list[str]) -> None:
         for k in sorted(set(en) ^ set(other), key=str):
             errs.append(f"{path}/{k}: key {'missing' if k in en else 'not in English'}")
         for k in sorted(set(en) & set(other), key=str):
-            compare(en[k], other[k], f"{path}/{k}", errs, warns)
+            compare(en[k], other[k], f"{path}/{k}", errs, warns, lang)
     elif isinstance(en, list):
         if not isinstance(other, list):
             errs.append(f"{path}: expected a list")
@@ -105,7 +139,7 @@ def compare(en, other, path: str, errs: list[str], warns: list[str]) -> None:
             if i not in near_duplicates(en):
                 warns.append(f"{path}[{i}]: near-duplicate of [{j}] (alternatives should differ)")
         for i, (e, o) in enumerate(zip(en, other)):
-            compare(e, o, f"{path}[{i}]", errs, warns)
+            compare(e, o, f"{path}[{i}]", errs, warns, lang)
     elif isinstance(en, str):
         if not isinstance(other, str):
             errs.append(f"{path}: expected a string")
@@ -113,14 +147,28 @@ def compare(en, other, path: str, errs: list[str], warns: list[str]) -> None:
         if not other.strip():
             errs.append(f"{path}: empty string")
         try:
-            pe, po = placeholders(en), placeholders(other)
+            pe = placeholders(en)
+            variants = plural_variants(other, lang, errs, path)
+            pos = [placeholders(v) for v in variants]
         except ValueError as e:
             errs.append(f"{path}: bad format string: {e}")
             return
-        if pe != po:
-            errs.append(f"{path}: placeholders {sorted(po)} != English {sorted(pe)} (T2)")
+        for po in {frozenset(p) for p in pos}:
+            if pe != po:
+                errs.append(f"{path}: placeholders {sorted(po)} != English {sorted(pe)} (T2)")
         if other == en and sum(c.isalpha() for c in en) >= 8:
             warns.append(f"{path}: identical to English (T9?)")
+
+
+def plural_paths(v, path: str = "") -> list[str]:
+    if isinstance(v, dict):
+        return [p for k, x in v.items() if k != "_meta" for p in plural_paths(x, f"{path}/{k}")]
+    if isinstance(v, list):
+        return [p for i, x in enumerate(v) for p in plural_paths(x, f"{path}[{i}]")]
+    try:
+        return [path] if isinstance(v, str) and find_blocks(v) else []
+    except ValueError:
+        return [path]
 
 
 def check_task(task_dir: Path, errs: list[str], warns: list[str]) -> int:
@@ -148,9 +196,11 @@ def check_task(task_dir: Path, errs: list[str], warns: list[str]) -> int:
                 warns.append(f"{where}: unreviewed")
             check_history(meta, where, errs)
         if lang == "en":
+            for p in plural_paths(data):
+                errs.append(f"{where}{p}: plural block in English (English must equal upstream)")
             continue
         compare({k: v for k, v in en.items() if k != "_meta"},
-                {k: v for k, v in data.items() if k != "_meta"}, where, errs, warns)
+                {k: v for k, v in data.items() if k != "_meta"}, where, errs, warns, lang)
     return len(files)
 
 

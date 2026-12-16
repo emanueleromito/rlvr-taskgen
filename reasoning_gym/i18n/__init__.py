@@ -16,6 +16,7 @@ from typing import Any, Optional
 import yaml
 
 from .languages import BANNED, DEFAULT_LANGUAGE, RELEASE_LANGUAGES
+from .plural import wrap as _wrap_plurals
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 
@@ -71,7 +72,13 @@ def load_templates(task: str, language: str = DEFAULT_LANGUAGE, root: Optional[P
     """Return the wording for `task` in `language`, without `_meta`.
 
     The result is a fresh copy: callers may mutate it without affecting later calls.
+    In non-English files, strings with plural blocks (`{n, plural, one {...} other {...}}`)
+    come back as `plural.PluralStr`, whose `.format()` picks the branch; English is never
+    wrapped, so its output cannot change.
     """
     validate_language(task, language, root)
     data = _read(str(_root(root) / task / f"{language}.yaml"))
-    return {k: copy.deepcopy(v) for k, v in data.items() if k != "_meta"}
+    out = {k: copy.deepcopy(v) for k, v in data.items() if k != "_meta"}
+    if language == DEFAULT_LANGUAGE:
+        return out
+    return _wrap_plurals(out, language)

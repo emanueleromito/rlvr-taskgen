@@ -37,7 +37,10 @@ NOT_SHOWN = {
     "bf.py": {"generate_bfit_code"},
 }
 LABEL = re.compile(r"\s*[A-Z]{2,4}\s*")
-IDENT = re.compile(r"[a-z][a-z0-9]*(?:_[a-z0-9]+)+")
+IDENT = re.compile(r"[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+")  # also e.g. angle_ABC_degrees
+FILENAME = re.compile(r"[\w.-]+\.(?:txt|csv|jsonl?|ya?ml|py)")  # e.g. in_the_year_2889.txt
+TIME_FORMAT = re.compile(r"(?:D days)?(?:, )?(?:HH:MM(?::SS(?:\.mmm)?)?)?")  # time_intervals answer-format names
+IDENT_PART = re.compile(r"[a-z]+_?")  # 'box_' + colour: building a machine-read identifier, not a sentence
 SYMBOLS = re.compile(r"[a-z]{1,3}")  # e.g. "ca" in string_manipulation rules: letters as data, no spaces
 RNG_METHODS ={"choice", "choices", "sample", "shuffle"}
 RISKY = re.compile(r"templ|word|name|noun|phrase", re.I)
@@ -53,7 +56,7 @@ def prose_words(node) -> int:
             return 0
         if LABEL.fullmatch(node.value):  # e.g. ' OUT' in a diagram: a fixed-width symbol label
             return 0
-        if SYMBOLS.fullmatch(node.value):
+        if SYMBOLS.fullmatch(node.value) or FILENAME.fullmatch(node.value) or TIME_FORMAT.fullmatch(node.value):
             return 0
         return len(WORD.findall(node.value))
     if isinstance(node, ast.JoinedStr):
@@ -92,13 +95,23 @@ def lint(path: Path, src: str) -> tuple[list[str], list[str]]:
                 arg_src = ast.get_source_segment(src, node.args[0]) or ""
                 if RISKY.search(arg_src):
                     warns.append(f"{path.name}:{node.lineno} L3 rng.{name}({arg_src[:60]}): length must not depend on language (T1)")
+        # enum member values (e.g. Relationship.SON_IN_LAW = "son-in-law"): machine-read labels or
+        # answer words kept English by design (T5); wording for the prompt lives in the templates
+        if isinstance(node, ast.ClassDef) and any(
+            (b.attr if isinstance(b, ast.Attribute) else getattr(b, "id", "")).endswith("Enum")
+            for b in node.bases
+        ):
+            for stmt in node.body:
+                if isinstance(stmt, ast.Assign) and isinstance(stmt.value, ast.Constant):
+                    skip.add(id(stmt.value))
         if isinstance(node, ast.Subscript):  # dict keys / indices like d["some key here"]
             for sub in ast.walk(node.slice):
                 skip.add(id(sub))
     for node in ast.walk(tree):
         if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Mod)):
             sides = [node.left, node.right]
-            if any(prose_words(s) >= 1 and id(s) not in skip for s in sides) and \
+            if any(prose_words(s) >= 1 and id(s) not in skip
+                   and not (isinstance(s, ast.Constant) and IDENT_PART.fullmatch(s.value)) for s in sides) and \
                any(not isinstance(s, (ast.Constant, ast.JoinedStr, ast.BinOp)) for s in sides):
                 errs.append(f"{path.name}:{node.lineno} L2 sentence built by concatenation (T2)")
                 for s in sides:

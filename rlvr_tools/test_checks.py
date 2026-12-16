@@ -28,6 +28,11 @@ def test_lint_catches_prose_and_concatenation():
     assert ":12 " not in out                       # ' OUT' diagram label is not a sentence
     assert ":13 " not in out                       # field_name= label is ignored
     assert ":14 " not in out                       # short letter tokens are data, not prose
+    assert ":16 " not in out                       # enum member value is a label (T5)
+    assert "bad_task.py:18 L1" in out              # same string in a plain class still fires
+    assert ":19 " not in out and ":20 " not in out  # file name, mixed-case identifier
+    assert ":21 " not in out                       # 'box_' + colour builds an identifier, not a sentence
+    assert ":22 " not in out                       # answer-format name 'D days, HH:MM:SS'
 
 
 def test_templates_catch_length_placeholder_llama_and_banned_language():
@@ -56,6 +61,34 @@ def test_near_duplicates_and_history():
     joined = "\n".join(errs)
     assert "noreview" in joined and "orphan" in joined and "unknown" in joined
     assert "ok" not in [e.split(":")[0] for e in errs] and "good" not in joined
+
+
+def test_placeholder_format_spec_must_match():
+    sys.path.insert(0, str(HERE))
+    from check_templates import compare
+
+    errs: list[str] = []
+    compare({"q": "Place {n} queen(s)."}, {"q": "Placer {n} dame{n:1|r}."}, "", errs, [])
+    assert errs and "n:1|r" in errs[0]
+    errs = []
+    compare({"q": "Value {x:.2f}"}, {"q": "Valore {x:.2f}"}, "", errs, [])
+    assert errs == []
+
+
+def test_plural_blocks_checked_per_branch_and_language():
+    sys.path.insert(0, str(HERE))
+    from check_templates import compare
+
+    def errs_for(en, other, lang):
+        errs: list[str] = []
+        compare({"q": en}, {"q": other}, "", errs, [], lang)
+        return errs
+
+    assert errs_for("Place {n} queen(s).", "Posiziona {n, plural, one {una regina} other {# regine}}.", "it") == []
+    assert "two" in errs_for("Place {n} queen(s).", "Postavi {n, plural, one {# a} other {# b}}.", "sl")[0]
+    assert "few" in errs_for("Place {n} queen(s).", "Posiziona {n, plural, one {# a} few {# b} other {# c}}.", "it")[0]
+    # a placeholder only in one branch is missing from the other rendering (T2)
+    assert errs_for("Put {n} on {b}.", "Metti {n, plural, one {# su {b}} other {# x}}.", "it")
 
 
 def test_sample_refs_render_from_the_draft():

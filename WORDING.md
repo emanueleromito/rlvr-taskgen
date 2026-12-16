@@ -23,7 +23,10 @@ For one task and a list of languages, each language is handled on its own:
    added or lost, or the wording is unnatural.
 5. **Repair.** Flagged strings are re-drafted with the judge's reason. Only those strings go
    back through steps 2-4. At most `--rounds` rounds (default 2).
-6. **Write** `reasoning_gym/i18n/templates/<task>/<lang>.yaml` with:
+6. **Write** `reasoning_gym/i18n/templates/<task>/<lang>.yaml`, unless the final draft still
+   fails the hard structure check (wrong keys, list length or `{placeholders}`, format spec
+   included: `{n:1|r}` is not `{n}`). Such a draft would crash or change the task; it is only
+   reported as flagged and no file is written. Otherwise the file has:
 
    ```yaml
    _meta:
@@ -44,7 +47,8 @@ Files where `reviewed_by` is set (a human read them) are skipped and never overw
 ## What the signals are worth
 
 - `model_checked: pass` means the model found nothing wrong with its own work. The drafter,
-  back-translator and judge are the **same model** (Mistral Medium 3.5), so its blind spots
+  back-translator and judge were the **same model** (Mistral Medium 3.5) in the first runs
+  (since W1 the judge is Qwen3-235B; since 2026-12-15 the drafter is Mistral Large 3), so its blind spots
   show up in every step. Example: Slovenian `Oceni` ("evaluate", but also "grade") passed on
   the first run. A later run, with a judge prompt that asked for reasons, flagged the same
   "evaluate" verb in many languages.
