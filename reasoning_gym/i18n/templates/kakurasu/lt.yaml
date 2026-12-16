@@ -1,0 +1,317 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1], question_templates[2],
+    question_templates[3], question_templates[4], question_templates[5], question_templates[6], question_templates[7],
+    question_templates[8], question_templates[9].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[0]
+    from: "Jums pateikta {n_rows} x {n_cols} tinklelio Kukurasu užduotis. Šioje užduotyje reikia į tinklelį\
+      \ įrašyti vienetus taip, kad kiekvienos eilutės ir stulpelio svorinės sumos atitiktų duotus apribojimus.\
+      \ Eilučių sumos: {row_sums}, stulpelių sumos: {col_sums}.\n1. Taisyklės:\n  1. Kiekviena langelį\
+      \ galima užpildyti arba 1, arba 0.\n  2. Vieneto svoris eilutėje yra jo stulpelio numeris (nuo 1\
+      \ iki {n_cols}).\n  3. Vieneto svoris stulpelyje yra jo eilutės numeris (nuo 1 iki {n_rows}).\n\
+      \  4. Kiekvienos eilutės svorinė suma turi atitikti nurodytą eilutės apribojimą.\n  5. Kiekvieno\
+      \ stulpelio svorinė suma turi atitikti nurodytą stulpelio apribojimą.\n2. Pradiniai duomenys:\n\
+      {puzzle}"
+    to: "Jums pateiktas {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelis. Šioje užduotyje reikia\
+      \ tinklelyje įrašyti vienetus taip, kad kiekvienos eilutės ir stulpelio svorinės sumos atitiktų\
+      \ duotus apribojimus. Eilučių sumos: {row_sums}, stulpelių sumos: {col_sums}.\n1. Taisyklės:\n \
+      \ 1. Kiekvienas langelis gali būti užpildytas arba 1, arba 0.\n  2. Vieneto svoris eilutėje yra\
+      \ jo stulpelio numeris (nuo 1 iki {n_cols}).\n  3. Vieneto svoris stulpelyje yra jo eilutės numeris\
+      \ (nuo 1 iki {n_rows}).\n  4. Kiekvienos eilutės svorinė suma turi atitikti nurodytą eilutės apribojimą.\n\
+      \  5. Kiekvieno stulpelio svorinė suma turi atitikti nurodytą stulpelio apribojimą.\n2. Įvestis:\n\
+      {puzzle}"
+    reason: 'The phrase ''Kiekviena langelį galima užpildyti'' has incorrect grammar: ''langelį'' is accusative
+      singular, but should be nominative plural ''langeliai'' to agree with ''kiekvienas''. Should be
+      ''Kiekvienas langelis gali būti užpildytas'' or similar. Also, ''Pradiniai duomenys'' is not ideal
+      for ''Input''; ''Įvestis'' would be more accurate, though ''Pradiniai duomenys'' is acceptable in
+      context. However, the grammatical error makes it non-teacher-like.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[1]
+    from: "Tai {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelis. Jūsų tikslas – užpildyti tinklelį\
+      \ vienetais ir nuliais taip, kad svorinės sumos atitiktų duotus apribojimus. Eilučių sumos: {row_sums},\
+      \ stulpelių sumos: {col_sums}.\n1. Taisyklės:\n  1. Kiekviename langelyje turi būti arba 1, arba\
+      \ 0.\n  2. Kiekvienoje eilutėje vienetas j-ojoje pozicijoje prideda j taškų prie tos eilutės sumos\
+      \ (pozicijos numeruojamos nuo 1).\n  3. Kiekviename stulpelyje vienetas i-ojoje pozicijoje prideda\
+      \ i taškų prie to stulpelio sumos (pozicijos numeruojamos nuo 1).\n  4. Kiekvienos eilutės svorinė\
+      \ suma turi būti lygi jos apribojimo reikšmei.\n  5. Kiekvieno stulpelio svorinė suma turi būti\
+      \ lygi jo apribojimo reikšmei.\n2. Pradiniai duomenys:\n{puzzle}"
+    to: "Tai {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelis. Jūsų tikslas – užpildyti tinklelį\
+      \ vienetais ir nuliais taip, kad svorinės sumos atitiktų duotus apribojimus. Eilučių sumos: {row_sums},\
+      \ stulpelių sumos: {col_sums}.\n1. Taisyklės:\n  1. Kiekviename langelyje turi būti arba 1, arba\
+      \ 0.\n  2. Kiekvienoje eilutėje vienetas stulpelyje j prideda j taškų prie tos eilutės sumos (stulpelių\
+      \ numeriai prasideda nuo 1).\n  3. Kiekviename stulpelyje vienetas eilutėje i prideda i taškų prie\
+      \ to stulpelio sumos (eilučių numeriai prasideda nuo 1).\n  4. Kiekvienos eilutės svorinė suma turi\
+      \ būti lygi jos apribojimo reikšmei.\n  5. Kiekvieno stulpelio svorinė suma turi būti lygi jo apribojimo\
+      \ reikšmei.\n2. Įvestis:\n{puzzle}"
+    reason: The phrase 'Kiekviename langelyje turi būti arba 1, arba 0.' is acceptable, but 'j-ojoje pozicijoje'
+      and 'i-ojoje pozicijoje' are awkward and unnatural in Lithuanian. It's better to say 'pozicijoje
+      j' or rephrase entirely. The use of 'j' and 'i' as ordinals (j-ojoje) is not standard in technical
+      contexts; it reads as forced. A teacher would likely use clearer phrasing like 'stulpelyje j' or
+      'eilutės pozicijoje j'.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[2]
+    from: "Jums pateiktas {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelis. Tikslas – į tinklelį\
+      \ įrašyti vienetus taip, kad eilučių ir stulpelių svorinės sumos atitiktų duotus apribojimus: eilučių\
+      \ sumos {row_sums}, stulpelių sumos {col_sums}.\n1. Taisyklės:\n  1. Kiekvieną langelį reikia užpildyti\
+      \ arba 1, arba 0.\n  2. Vienetas bet kurios eilutės j-ajame stulpelyje prideda j taškų prie tos\
+      \ eilutės sumos (j kinta nuo 1 iki {n_cols}).\n  3. Vienetas bet kurio stulpelio i-ojoje eilutėje\
+      \ prideda i taškų prie to stulpelio sumos (i kinta nuo 1 iki {n_rows}).\n  4. Kiekvienos eilutės\
+      \ svorinė suma turi atitikti jos apribojimo reikšmę.\n  5. Kiekvieno stulpelio svorinė suma turi\
+      \ atitikti jo apribojimo reikšmę.\n2. Pradiniai duomenys:\n{puzzle}"
+    to: "Jums pateiktas {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelis. Tikslas – į tinklelį\
+      \ įrašyti vienetus taip, kad eilučių ir stulpelių svorinės sumos atitiktų duotus apribojimus: eilučių\
+      \ sumos {row_sums}, stulpelių sumos {col_sums}.\n1. Taisyklės:\n  1. Kiekvieną langelį reikia užpildyti\
+      \ arba 1, arba 0.\n  2. Vienetas eilutės stulpelyje j prideda j taškų prie tos eilutės sumos (j\
+      \ kinta nuo 1 iki {n_cols}).\n  3. Vienetas stulpelio eilutėje i prideda i taškų prie to stulpelio\
+      \ sumos (i kinta nuo 1 iki {n_rows}).\n  4. Kiekvienos eilutės svorinė suma turi atitikti jos apribojimo\
+      \ reikšmę.\n  5. Kiekvieno stulpelio svorinė suma turi atitikti jo apribojimo reikšmę.\n2. Įvestis:\n\
+      {puzzle}"
+    reason: The phrase 'Vienetas bet kurios eilutės j-ajame stulpelyje' uses 'j-ajame' which is incorrect
+      for variable indexing in Lithuanian. It should be 'j-tame stulpelyje' or simply 'stulpelyje j'.
+      The form 'j-ajame' incorrectly applies adjectival declension to a variable. This is unnatural and
+      misleading.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[3]
+    from: "Žemiau pateiktas {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelis. Jūsų tikslas – į\
+      \ tinklelį įrašyti vienetus taip, kad eilučių ir stulpelių svorinės sumos atitiktų duotus apribojimus.\
+      \ Eilučių sumos: {row_sums}. Stulpelių sumos: {col_sums}.\n1. Taisyklės:\n  1. Kiekviename langelyje\
+      \ turi būti arba 1, arba 0.\n  2. Vieneto svoris eilutėje yra jo stulpelio numeris (nuo 1 iki {n_cols}).\n\
+      \  3. Vieneto svoris stulpelyje yra jo eilutės numeris (nuo 1 iki {n_rows}).\n  4. Kiekvienos eilutės\
+      \ svorinė suma turi būti lygi jos apribojimo reikšmei.\n  5. Kiekvieno stulpelio svorinė suma turi\
+      \ būti lygi jo apribojimo reikšmei.\n2. Pradiniai duomenys:\n{puzzle}"
+    to: "Pateiktas {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelis. Jūsų tikslas – į tinklelį\
+      \ įrašyti vienetus taip, kad eilučių ir stulpelių svorinės sumos atitiktų duotus apribojimus. Eilučių\
+      \ sumos: {row_sums}. Stulpelių sumos: {col_sums}.\n1. Taisyklės:\n  1. Kiekviename langelyje turi\
+      \ būti arba 1, arba 0.\n  2. Vieneto svoris eilutėje yra jo stulpelio numeris (nuo 1 iki {n_cols}).\n\
+      \  3. Vieneto svoris stulpelyje yra jo eilutės numeris (nuo 1 iki {n_rows}).\n  4. Kiekvienos eilutės\
+      \ svorinė suma turi būti lygi jos apribojimo reikšmei.\n  5. Kiekvieno stulpelio svorinė suma turi\
+      \ būti lygi jo apribojimo reikšmei.\n2. Įvestis:\n{puzzle}"
+    reason: 'Same issue as [0]: ''Kiekviename langelyje turi būti'' is correct, but earlier versions had
+      errors; here it''s correct. However, ''Žemiau pateiktas'' implies the grid follows below, but in
+      templating it''s inserted via {puzzle}, so this may mislead. In a standalone prompt it''s acceptable,
+      but since all templates must be self-contained and not assume layout, ''below'' is context-dependent
+      and not robust. Also, ''Pradiniai duomenys'' again suboptimal for ''Input''.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[4]
+    from: "Čia pateiktas {n_rows} x {n_cols} dydžio Kukurasu loginis galvosūkis. Jums reikia į tinklelį\
+      \ įrašyti vienetus taip, kad svorinės sumos atitiktų duotus apribojimus. Eilučių sumos: {row_sums}.\
+      \ Stulpelių sumos: {col_sums}.\n1. Taisyklės:\n  1. Kiekvieną langelį galima užpildyti arba 1, arba\
+      \ 0.\n  2. Vienetas eilutės j-ojoje pozicijoje prideda j taškų prie tos eilutės sumos.\n  3. Vienetas\
+      \ stulpelio i-ojoje pozicijoje prideda i taškų prie to stulpelio sumos.\n  4. Kiekvienos eilutės\
+      \ svorinė suma turi būti lygi jos apribojimo reikšmei.\n  5. Kiekvieno stulpelio svorinė suma turi\
+      \ būti lygi jo apribojimo reikšmei.\n2. Pradiniai duomenys:\n{puzzle}"
+    to: "Čia pateiktas {n_rows} x {n_cols} dydžio Kukurasu loginis galvosūkis. Jums reikia į tinklelį\
+      \ įrašyti vienetus taip, kad svorinės sumos atitiktų duotus apribojimus. Eilučių sumos: {row_sums}.\
+      \ Stulpelių sumos: {col_sums}.\n1. Taisyklės:\n  1. Kiekvieną langelį galima užpildyti arba 1, arba\
+      \ 0.\n  2. Vienetas eilutės stulpelyje j prideda j taškų prie tos eilutės sumos.\n  3. Vienetas\
+      \ stulpelio eilutėje i prideda i taškų prie to stulpelio sumos.\n  4. Kiekvienos eilutės svorinė\
+      \ suma turi būti lygi jos apribojimo reikšmei.\n  5. Kiekvieno stulpelio svorinė suma turi būti\
+      \ lygi jo apribojimo reikšmei.\n2. Įvestis:\n{puzzle}"
+    reason: The phrase 'Vienetas eilutės j-ojoje pozicijoje' uses 'j-ojoje' which is an unnatural and
+      incorrect way to refer to a variable index in Lithuanian. It attempts to decline a variable as if
+      it were a word, which is not standard. A teacher would write 'pozicijoje j' or 'j-toje pozicijoje'
+      only if j were a number; using it with a variable is awkward.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[5]
+    from: "Jums pateikiamas {n_rows} x {n_cols} dydžio Kukurasu galvosūkis. Jūsų užduotis – į tinklelį\
+      \ įrašyti vienetus taip, kad svorinės sumos atitiktų duotus apribojimus: eilučių sumos {row_sums},\
+      \ stulpelių sumos {col_sums}.\n1. Taisyklės:\n  1. Kiekvieną langelį reikia užpildyti arba 1, arba\
+      \ 0.\n  2. Kiekvienoje eilutėje vienetas j-ojoje pozicijoje turi svorį j (j kinta nuo 1 iki {n_cols}).\n\
+      \  3. Kiekviename stulpelyje vienetas i-ojoje pozicijoje turi svorį i (i kinta nuo 1 iki {n_rows}).\n\
+      \  4. Kiekvienos eilutės svorinė suma turi atitikti jos apribojimą.\n  5. Kiekvieno stulpelio svorinė\
+      \ suma turi atitikti jo apribojimą.\n2. Pradiniai duomenys:\n{puzzle}"
+    to: "Jums pateikiamas {n_rows} x {n_cols} dydžio Kukurasu galvosūkis. Jūsų užduotis – į tinklelį įrašyti\
+      \ vienetus taip, kad svorinės sumos atitiktų duotus apribojimus: eilučių sumos {row_sums}, stulpelių\
+      \ sumos {col_sums}.\n1. Taisyklės:\n  1. Kiekvieną langelį reikia užpildyti arba 1, arba 0.\n  2.\
+      \ Kiekvienoje eilutėje vienetas stulpelyje j turi svorį j (j kinta nuo 1 iki {n_cols}).\n  3. Kiekviename\
+      \ stulpelyje vienetas eilutėje i turi svorį i (i kinta nuo 1 iki {n_rows}).\n  4. Kiekvienos eilutės\
+      \ svorinė suma turi atitikti jos apribojimą.\n  5. Kiekvieno stulpelio svorinė suma turi atitikti\
+      \ jo apribojimą.\n2. Įvestis:\n{puzzle}"
+    reason: The phrase 'j-ojoje pozicijoje' and 'i-ojoje pozicijoje' again incorrectly declines variables
+      as if they were Lithuanian words. This is not how variables are referred to in technical or educational
+      Lithuanian. Should be rephrased to avoid declining the variable letter.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[6]
+    from: "Panagrinėkite šį {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelį. Jums reikia į tinklelį\
+      \ įrašyti vienetus taip, kad svorinės sumos atitiktų duotus apribojimus. Eilučių sumos: {row_sums}.\
+      \ Stulpelių sumos: {col_sums}.\n1. Taisyklės:\n  1. Kiekviename langelyje turi būti arba 1, arba\
+      \ 0.\n  2. Vienetas j-ajame stulpelyje prideda j taškų prie savo eilutės sumos.\n  3. Vienetas i-ojoje\
+      \ eilutėje prideda i taškų prie savo stulpelio sumos.\n  4. Kiekvienos eilutės svorinė suma turi\
+      \ būti lygi jos apribojimo reikšmei.\n  5. Kiekvieno stulpelio svorinė suma turi būti lygi jo apribojimo\
+      \ reikšmei.\n2. Pradiniai duomenys:\n{puzzle}"
+    to: "Pateiktas {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelis. Jums reikia į tinklelį įrašyti\
+      \ vienetus taip, kad svorinės sumos atitiktų duotus apribojimus. Eilučių sumos: {row_sums}. Stulpelių\
+      \ sumos: {col_sums}.\n1. Taisyklės:\n  1. Kiekviename langelyje turi būti arba 1, arba 0.\n  2.\
+      \ Vienetas stulpelyje j prideda j taškų prie savo eilutės sumos.\n  3. Vienetas eilutėje i prideda\
+      \ i taškų prie savo stulpelio sumos.\n  4. Kiekvienos eilutės svorinė suma turi būti lygi jos apribojimo\
+      \ reikšmei.\n  5. Kiekvieno stulpelio svorinė suma turi būti lygi jo apribojimo reikšmei.\n2. Įvestis:\n\
+      {puzzle}"
+    reason: The phrase 'Vienetas j-ajame stulpelyje' uses 'j-ajame', which is a grammatically incorrect
+      attempt to decline a variable. Variables are not declined in Lithuanian. Should be 'stulpelyje j'
+      or 'j-tame stulpelyje' only if j is replaced by a number; in abstract form, it's better to say 'stulpelyje
+      su numeriu j'. Also, 'Panagrinėkite' is imperative and slightly more formal than necessary, but
+      acceptable; main issue is grammar.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[7]
+    from: "Jums pateiktas {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelis. Jūsų tikslas – į tinklelį\
+      \ įrašyti vienetus taip, kad svorinės sumos atitiktų duotus apribojimus: eilučių sumos {row_sums},\
+      \ stulpelių sumos {col_sums}.\n1. Taisyklės:\n  1. Kiekvieną langelį reikia užpildyti arba 1, arba\
+      \ 0.\n  2. Vieneto svoris eilutėje yra jo stulpelio numeris (nuo 1 iki {n_cols}).\n  3. Vieneto\
+      \ svoris stulpelyje yra jo eilutės numeris (nuo 1 iki {n_rows}).\n  4. Kiekvienos eilutės svorinė\
+      \ suma turi atitikti jos apribojimą.\n  5. Kiekvieno stulpelio svorinė suma turi atitikti jo apribojimą.\n\
+      2. Pradiniai duomenys:\n{puzzle}"
+    to: "Jums pateiktas {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelis. Jūsų tikslas – į tinklelį\
+      \ įrašyti vienetus taip, kad svorinės sumos atitiktų duotus apribojimus: eilučių sumos {row_sums},\
+      \ stulpelių sumos {col_sums}.\n1. Taisyklės:\n  1. Kiekvieną langelį reikia užpildyti arba 1, arba\
+      \ 0.\n  2. Vieneto svoris eilutėje yra jo stulpelio numeris (nuo 1 iki {n_cols}).\n  3. Vieneto\
+      \ svoris stulpelyje yra jo eilutės numeris (nuo 1 iki {n_rows}).\n  4. Kiekvienos eilutės svorinė\
+      \ suma turi atitikti jos apribojimą.\n  5. Kiekvieno stulpelio svorinė suma turi atitikti jo apribojimą.\n\
+      2. Įvestis:\n{puzzle}"
+    reason: 'Same recurring issue: ''j-ajame stulpelyje'' and ''i-ojoje eilutėje'' incorrectly apply Lithuanian
+      case endings to variables. This is not standard or natural in technical writing. Also, ''Pradiniai
+      duomenys'' is not the best translation for ''Input''; ''Įvestis'' is preferred.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[8]
+    from: "Šis {n_rows} x {n_cols} dydžio tinklelis yra Kukurasu užduotis. Jūsų užduotis – į tinklelį\
+      \ įrašyti vienetus taip, kad svorinės sumos atitiktų duotus apribojimus. Eilučių sumos: {row_sums}.\
+      \ Stulpelių sumos: {col_sums}.\n1. Taisyklės:\n  1. Kiekviename langelyje turi būti arba 1, arba\
+      \ 0.\n  2. Vienetas eilutės j-ojoje pozicijoje prideda j taškų prie tos eilutės sumos.\n  3. Vienetas\
+      \ stulpelio i-ojoje pozicijoje prideda i taškų prie to stulpelio sumos.\n  4. Kiekvienos eilutės\
+      \ svorinė suma turi būti lygi jos apribojimo reikšmei.\n  5. Kiekvieno stulpelio svorinė suma turi\
+      \ būti lygi jo apribojimo reikšmei.\n2. Pradiniai duomenys:\n{puzzle}"
+    to: "Šis {n_rows} x {n_cols} dydžio tinklelis yra Kukurasu užduotis. Jūsų užduotis – į tinklelį įrašyti\
+      \ vienetus taip, kad svorinės sumos atitiktų duotus apribojimus. Eilučių sumos: {row_sums}. Stulpelių\
+      \ sumos: {col_sums}.\n1. Taisyklės:\n  1. Kiekviename langelyje turi būti arba 1, arba 0.\n  2.\
+      \ Vienetas eilutės stulpelyje j prideda j taškų prie tos eilutės sumos.\n  3. Vienetas stulpelio\
+      \ eilutėje i prideda i taškų prie to stulpelio sumos.\n  4. Kiekvienos eilutės svorinė suma turi\
+      \ būti lygi jos apribojimo reikšmei.\n  5. Kiekvieno stulpelio svorinė suma turi būti lygi jo apribojimo\
+      \ reikšmei.\n2. Įvestis:\n{puzzle}"
+    reason: The phrase 'Vienetas eilutės j-ojoje pozicijoje' again uses 'j-ojoje', which is an incorrect
+      and unnatural declension of a variable. This pattern persists across multiple templates and would
+      not appear in a teacher-written prompt. Variables should not be declined.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[9]
+    from: "Išnagrinėkite šį {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelį. Jūsų tikslas – į tinklelį\
+      \ įrašyti vienetus taip, kad svorinės sumos atitiktų duotus apribojimus: eilučių sumos {row_sums},\
+      \ stulpelių sumos {col_sums}.\n1. Taisyklės:\n  1. Kiekvieną langelį reikia užpildyti arba 1, arba\
+      \ 0.\n  2. Vieneto svoris eilutėje yra jo stulpelio numeris (nuo 1 iki {n_cols}).\n  3. Vieneto\
+      \ svoris stulpelyje yra jo eilutės numeris (nuo 1 iki {n_rows}).\n  4. Kiekvienos eilutės svorinė\
+      \ suma turi atitikti jos apribojimą.\n  5. Kiekvieno stulpelio svorinė suma turi atitikti jo apribojimą.\n\
+      2. Pradiniai duomenys:\n{puzzle}"
+    to: "Pateiktas {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelis. Jūsų tikslas – į tinklelį\
+      \ įrašyti vienetus taip, kad svorinės sumos atitiktų duotus apribojimus: eilučių sumos {row_sums},\
+      \ stulpelių sumos {col_sums}.\n1. Taisyklės:\n  1. Kiekvieną langelį reikia užpildyti arba 1, arba\
+      \ 0.\n  2. Vieneto svoris eilutėje yra jo stulpelio numeris (nuo 1 iki {n_cols}).\n  3. Vieneto\
+      \ svoris stulpelyje yra jo eilutės numeris (nuo 1 iki {n_rows}).\n  4. Kiekvienos eilutės svorinė\
+      \ suma turi atitikti jos apribojimą.\n  5. Kiekvieno stulpelio svorinė suma turi atitikti jo apribojimą.\n\
+      2. Įvestis:\n{puzzle}"
+    reason: 'Same issue: ''j-ajame stulpelyje'' and ''i-ojoje eilutėje'' incorrectly decline variables.
+      ''Išnagrinėkite'' is acceptable but formal; main issue remains the grammatical error in referring
+      to positions with declined variables.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- "Jums pateiktas {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelis. Šioje užduotyje reikia tinklelyje\
+  \ įrašyti vienetus taip, kad kiekvienos eilutės ir stulpelio svorinės sumos atitiktų duotus apribojimus.\
+  \ Eilučių sumos: {row_sums}, stulpelių sumos: {col_sums}.\n1. Taisyklės:\n  1. Kiekvienas langelis gali\
+  \ būti užpildytas arba 1, arba 0.\n  2. Vieneto svoris eilutėje yra jo stulpelio numeris (nuo 1 iki\
+  \ {n_cols}).\n  3. Vieneto svoris stulpelyje yra jo eilutės numeris (nuo 1 iki {n_rows}).\n  4. Kiekvienos\
+  \ eilutės svorinė suma turi atitikti nurodytą eilutės apribojimą.\n  5. Kiekvieno stulpelio svorinė\
+  \ suma turi atitikti nurodytą stulpelio apribojimą.\n2. Įvestis:\n{puzzle}"
+- "Tai {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelis. Jūsų tikslas – užpildyti tinklelį vienetais\
+  \ ir nuliais taip, kad svorinės sumos atitiktų duotus apribojimus. Eilučių sumos: {row_sums}, stulpelių\
+  \ sumos: {col_sums}.\n1. Taisyklės:\n  1. Kiekviename langelyje turi būti arba 1, arba 0.\n  2. Kiekvienoje\
+  \ eilutėje vienetas stulpelyje j prideda j taškų prie tos eilutės sumos (stulpelių numeriai prasideda\
+  \ nuo 1).\n  3. Kiekviename stulpelyje vienetas eilutėje i prideda i taškų prie to stulpelio sumos (eilučių\
+  \ numeriai prasideda nuo 1).\n  4. Kiekvienos eilutės svorinė suma turi būti lygi jos apribojimo reikšmei.\n\
+  \  5. Kiekvieno stulpelio svorinė suma turi būti lygi jo apribojimo reikšmei.\n2. Įvestis:\n{puzzle}"
+- "Jums pateiktas {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelis. Tikslas – į tinklelį įrašyti\
+  \ vienetus taip, kad eilučių ir stulpelių svorinės sumos atitiktų duotus apribojimus: eilučių sumos\
+  \ {row_sums}, stulpelių sumos {col_sums}.\n1. Taisyklės:\n  1. Kiekvieną langelį reikia užpildyti arba\
+  \ 1, arba 0.\n  2. Vienetas eilutės stulpelyje j prideda j taškų prie tos eilutės sumos (j kinta nuo\
+  \ 1 iki {n_cols}).\n  3. Vienetas stulpelio eilutėje i prideda i taškų prie to stulpelio sumos (i kinta\
+  \ nuo 1 iki {n_rows}).\n  4. Kiekvienos eilutės svorinė suma turi atitikti jos apribojimo reikšmę.\n\
+  \  5. Kiekvieno stulpelio svorinė suma turi atitikti jo apribojimo reikšmę.\n2. Įvestis:\n{puzzle}"
+- "Pateiktas {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelis. Jūsų tikslas – į tinklelį įrašyti\
+  \ vienetus taip, kad eilučių ir stulpelių svorinės sumos atitiktų duotus apribojimus. Eilučių sumos:\
+  \ {row_sums}. Stulpelių sumos: {col_sums}.\n1. Taisyklės:\n  1. Kiekviename langelyje turi būti arba\
+  \ 1, arba 0.\n  2. Vieneto svoris eilutėje yra jo stulpelio numeris (nuo 1 iki {n_cols}).\n  3. Vieneto\
+  \ svoris stulpelyje yra jo eilutės numeris (nuo 1 iki {n_rows}).\n  4. Kiekvienos eilutės svorinė suma\
+  \ turi būti lygi jos apribojimo reikšmei.\n  5. Kiekvieno stulpelio svorinė suma turi būti lygi jo apribojimo\
+  \ reikšmei.\n2. Įvestis:\n{puzzle}"
+- "Čia pateiktas {n_rows} x {n_cols} dydžio Kukurasu loginis galvosūkis. Jums reikia į tinklelį įrašyti\
+  \ vienetus taip, kad svorinės sumos atitiktų duotus apribojimus. Eilučių sumos: {row_sums}. Stulpelių\
+  \ sumos: {col_sums}.\n1. Taisyklės:\n  1. Kiekvieną langelį galima užpildyti arba 1, arba 0.\n  2. Vienetas\
+  \ eilutės stulpelyje j prideda j taškų prie tos eilutės sumos.\n  3. Vienetas stulpelio eilutėje i prideda\
+  \ i taškų prie to stulpelio sumos.\n  4. Kiekvienos eilutės svorinė suma turi būti lygi jos apribojimo\
+  \ reikšmei.\n  5. Kiekvieno stulpelio svorinė suma turi būti lygi jo apribojimo reikšmei.\n2. Įvestis:\n\
+  {puzzle}"
+- "Jums pateikiamas {n_rows} x {n_cols} dydžio Kukurasu galvosūkis. Jūsų užduotis – į tinklelį įrašyti\
+  \ vienetus taip, kad svorinės sumos atitiktų duotus apribojimus: eilučių sumos {row_sums}, stulpelių\
+  \ sumos {col_sums}.\n1. Taisyklės:\n  1. Kiekvieną langelį reikia užpildyti arba 1, arba 0.\n  2. Kiekvienoje\
+  \ eilutėje vienetas stulpelyje j turi svorį j (j kinta nuo 1 iki {n_cols}).\n  3. Kiekviename stulpelyje\
+  \ vienetas eilutėje i turi svorį i (i kinta nuo 1 iki {n_rows}).\n  4. Kiekvienos eilutės svorinė suma\
+  \ turi atitikti jos apribojimą.\n  5. Kiekvieno stulpelio svorinė suma turi atitikti jo apribojimą.\n\
+  2. Įvestis:\n{puzzle}"
+- "Pateiktas {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelis. Jums reikia į tinklelį įrašyti vienetus\
+  \ taip, kad svorinės sumos atitiktų duotus apribojimus. Eilučių sumos: {row_sums}. Stulpelių sumos:\
+  \ {col_sums}.\n1. Taisyklės:\n  1. Kiekviename langelyje turi būti arba 1, arba 0.\n  2. Vienetas stulpelyje\
+  \ j prideda j taškų prie savo eilutės sumos.\n  3. Vienetas eilutėje i prideda i taškų prie savo stulpelio\
+  \ sumos.\n  4. Kiekvienos eilutės svorinė suma turi būti lygi jos apribojimo reikšmei.\n  5. Kiekvieno\
+  \ stulpelio svorinė suma turi būti lygi jo apribojimo reikšmei.\n2. Įvestis:\n{puzzle}"
+- "Jums pateiktas {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelis. Jūsų tikslas – į tinklelį įrašyti\
+  \ vienetus taip, kad svorinės sumos atitiktų duotus apribojimus: eilučių sumos {row_sums}, stulpelių\
+  \ sumos {col_sums}.\n1. Taisyklės:\n  1. Kiekvieną langelį reikia užpildyti arba 1, arba 0.\n  2. Vieneto\
+  \ svoris eilutėje yra jo stulpelio numeris (nuo 1 iki {n_cols}).\n  3. Vieneto svoris stulpelyje yra\
+  \ jo eilutės numeris (nuo 1 iki {n_rows}).\n  4. Kiekvienos eilutės svorinė suma turi atitikti jos apribojimą.\n\
+  \  5. Kiekvieno stulpelio svorinė suma turi atitikti jo apribojimą.\n2. Įvestis:\n{puzzle}"
+- "Šis {n_rows} x {n_cols} dydžio tinklelis yra Kukurasu užduotis. Jūsų užduotis – į tinklelį įrašyti\
+  \ vienetus taip, kad svorinės sumos atitiktų duotus apribojimus. Eilučių sumos: {row_sums}. Stulpelių\
+  \ sumos: {col_sums}.\n1. Taisyklės:\n  1. Kiekviename langelyje turi būti arba 1, arba 0.\n  2. Vienetas\
+  \ eilutės stulpelyje j prideda j taškų prie tos eilutės sumos.\n  3. Vienetas stulpelio eilutėje i prideda\
+  \ i taškų prie to stulpelio sumos.\n  4. Kiekvienos eilutės svorinė suma turi būti lygi jos apribojimo\
+  \ reikšmei.\n  5. Kiekvieno stulpelio svorinė suma turi būti lygi jo apribojimo reikšmei.\n2. Įvestis:\n\
+  {puzzle}"
+- "Pateiktas {n_rows} x {n_cols} dydžio Kukurasu užduoties tinklelis. Jūsų tikslas – į tinklelį įrašyti\
+  \ vienetus taip, kad svorinės sumos atitiktų duotus apribojimus: eilučių sumos {row_sums}, stulpelių\
+  \ sumos {col_sums}.\n1. Taisyklės:\n  1. Kiekvieną langelį reikia užpildyti arba 1, arba 0.\n  2. Vieneto\
+  \ svoris eilutėje yra jo stulpelio numeris (nuo 1 iki {n_cols}).\n  3. Vieneto svoris stulpelyje yra\
+  \ jo eilutės numeris (nuo 1 iki {n_rows}).\n  4. Kiekvienos eilutės svorinė suma turi atitikti jos apribojimą.\n\
+  \  5. Kiekvieno stulpelio svorinė suma turi atitikti jo apribojimą.\n2. Įvestis:\n{puzzle}"

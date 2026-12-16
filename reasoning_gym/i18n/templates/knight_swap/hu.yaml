@@ -1,0 +1,55 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: "Lócsere-kihívás:\n\n```\n{board}\n```\n\nJelmagyarázat:\n- 'w' = Fehér ló\n- 'B' = Fekete ló\n\
+      - Az üres mezők '.'-tal vannak jelölve\n\nCél:\nCserélje fel a fehér lovak és a fekete lovak helyzeteit\
+      \ érvényes lépésekkel.\n\nSzabályok:\n1. A lovak L-alakban mozognak (2 mező + 1 merőleges mező)\n\
+      2. A lovak csak üres mezőre léphetnek\n3. {start_turn} kezd, majd a játékosok váltakozva lépnek\n\
+      4. Minden lónak el kell érnie a célpozícióját (fehér ↔ fekete)\n\nKérdés:\nLehetséges-e felcserélni\
+      \ a lovak pozícióit? Ha igen, sorolja fel a lépéseket.\n\nVálasz formátuma:\n- Ha nem lehetséges:\
+      \ \"No\"\n- Ha lehetséges: A lépések listája [\"szín,honnan,hova\", ...] formátumban\n  Példa: [\"\
+      w,A1,B3\"] azt jelenti, hogy a fehér ló A1→B3-ra lép"
+    to: "Lócsere-kihívás:\n\n```\n{board}\n```\n\nJelmagyarázat:\n- 'w' = Fehér ló\n- 'B' = Fekete ló\n\
+      - Az üres mezők '.'-tal vannak jelölve\n\nCél:\nA fehér lovak és a fekete lovak pozícióinak felcserélése\
+      \ érvényes lépésekkel.\n\nSzabályok:\n1. A lovak L-alakban mozognak (2 mező + 1 merőleges mező)\n\
+      2. A lovak csak üres mezőre léphetnek\n3. {start_turn} kezd, majd a játékosok váltakozva lépnek\n\
+      4. A fehér és fekete lovaknak fel kell cserélniük a helyüket (fehér ↔ fekete)\n\nKérdés:\nLehetséges-e\
+      \ felcserélni a lovak pozícióit? Ha igen, sorolja fel a lépéseket.\n\nVálasz formátuma:\n- Ha nem\
+      \ lehetséges: \"No\"\n- Ha lehetséges: A lépések listája [\"szín,honnan,hova\", ...] formátumban\n\
+      \  Példa: [\"w,A1,B3\"] azt jelenti, hogy a fehér ló A1→B3-ra lép"
+    reason: The Hungarian draft uses 'Cserélje fel' (imperative, second person singular) which is an inappropriate
+      register for a puzzle instruction; it should be neutral or infinitive form like 'A cél...' to match
+      the English 'Objective'. This creates a mismatch in tone and address. Also, 'minden lónak el kell
+      érnie a célpozícióját' incorrectly implies each knight has a specific target position, while the
+      English means overall color positions are swapped (white ↔ black), not per-knight targets. The phrase
+      'célpozíciója' (its target position) suggests individual destinations, which is misleading.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: "Lócsere-kihívás:\n\n```\n{board}\n```\n\nJelmagyarázat:\n- 'w' = Fehér ló\n- 'B' =\
+  \ Fekete ló\n- Az üres mezők '.'-tal vannak jelölve\n\nCél:\nA fehér lovak és a fekete lovak pozícióinak\
+  \ felcserélése érvényes lépésekkel.\n\nSzabályok:\n1. A lovak L-alakban mozognak (2 mező + 1 merőleges\
+  \ mező)\n2. A lovak csak üres mezőre léphetnek\n3. {start_turn} kezd, majd a játékosok váltakozva lépnek\n\
+  4. A fehér és fekete lovaknak fel kell cserélniük a helyüket (fehér ↔ fekete)\n\nKérdés:\nLehetséges-e\
+  \ felcserélni a lovak pozícióit? Ha igen, sorolja fel a lépéseket.\n\nVálasz formátuma:\n- Ha nem lehetséges:\
+  \ \"No\"\n- Ha lehetséges: A lépések listája [\"szín,honnan,hova\", ...] formátumban\n  Példa: [\"w,A1,B3\"\
+  ] azt jelenti, hogy a fehér ló A1→B3-ra lép"

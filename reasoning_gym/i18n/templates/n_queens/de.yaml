@@ -1,0 +1,99 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'Dame(n)' in '1 Dame(n)' is problematic because it uses an artificial
+      pluralization that is not natural in German. In the example with {num_removed}=1, it results in
+      '1 Dame(n)', which is ungrammatical and awkward. In natural German, one would write '1 Dame' (without
+      parentheses) for singular, and '2 Damen' etc. for plural. The construction 'Dame(n)' attempts to
+      handle both cases but fails in context because numbers require correct noun inflection. This leads
+      to incorrect grammar in the instantiated example, violating naturalness and correctness. The English
+      original uses 'queen(s)' as a typographical convention, but in German, this carry-over does not
+      work syntactically or stylistically.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Deine Aufgabe ist es, ein {n} x {n} Schachbrett mit insgesamt {n} Damen zu vervollständigen,
+      sodass sich keine zwei Damen gegenseitig angreifen.
+
+
+      Zwei Damen greifen sich nicht an, wenn sie nicht in derselben Zeile, Spalte oder Diagonale stehen.
+
+
+      Du kannst eine Dame platzieren, indem du ein Unterstrich (_) durch ein Q ersetzt.
+
+
+      Deine Ausgabe sollte ebenfalls ein Brett im gleichen Format wie die Eingabe sein, wobei Damen durch
+      Ersetzen von Unterstrichen mit dem Buchstaben Q platziert werden.
+
+
+      Gegeben ist das folgende Brett der Größe {n} x {n}. Deine Aufgabe ist es, {num_removed} Dame(n)
+      so auf dem Brett zu platzieren, dass sich keine zwei Damen angreifen.
+
+      {puzzle}
+
+      '
+    to: 'Deine Aufgabe ist es, ein {n} x {n} Schachbrett mit insgesamt {n} Damen zu vervollständigen,
+      sodass sich keine zwei Damen gegenseitig angreifen.
+
+
+      Zwei Damen greifen sich nicht an, wenn sie nicht in derselben Zeile, Spalte oder Diagonale stehen.
+
+
+      Du kannst eine Dame platzieren, indem du einen Unterstrich (_) durch ein Q ersetzt.
+
+
+      Deine Ausgabe sollte ebenfalls ein Brett im gleichen Format wie die Eingabe sein, wobei Damen durch
+      Ersetzen von Unterstrichen mit dem Buchstaben Q platziert werden.
+
+
+      Gegeben ist das folgende Brett der Größe {n} x {n}. Deine Aufgabe ist es, {num_removed} Dame(n)
+      so auf dem Brett zu platzieren, dass sich keine zwei Damen angreifen.
+
+      {puzzle}
+
+      '
+    reason: '"ein Unterstrich (_)" should be "einen Unterstrich (_)", because it is the accusative object
+      of "ersetzen". The correct form is required for natural and grammatically correct German. The example
+      sentences repeat this error, making them ungrammatical. Additionally, "Dame(n)" is not standard
+      in this context; while it may be intended as a singular/plural hedge like "queen(s)", in natural
+      German one would write either "Dame" or "Damen" depending on number. Using "Dame(n)" appears mechanical
+      and is not typical in teacher-written instructions.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Deine Aufgabe ist es, ein {n} x {n} Schachbrett mit insgesamt {n} Damen zu vervollständigen,
+  sodass sich keine zwei Damen gegenseitig angreifen.
+
+
+  Zwei Damen greifen sich nicht an, wenn sie nicht in derselben Zeile, Spalte oder Diagonale stehen.
+
+
+  Du kannst eine Dame platzieren, indem du einen Unterstrich (_) durch ein Q ersetzt.
+
+
+  Deine Ausgabe sollte ebenfalls ein Brett im gleichen Format wie die Eingabe sein, wobei Damen durch
+  Ersetzen von Unterstrichen mit dem Buchstaben Q platziert werden.
+
+
+  Gegeben ist das folgende Brett der Größe {n} x {n}. Deine Aufgabe ist es, {num_removed} Dame(n) so auf
+  dem Brett zu platzieren, dass sich keine zwei Damen angreifen.
+
+  {puzzle}
+
+  '

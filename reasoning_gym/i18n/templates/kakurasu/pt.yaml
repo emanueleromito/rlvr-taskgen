@@ -1,0 +1,118 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[6].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[6]
+    from: "Considera esta grelha de {n_rows} x {n_cols} do quebra-cabeças Kukurasu. Precisas de colocar\
+      \ 1s na grelha de modo a que as somas ponderadas correspondam às restrições. Somas das linhas: {row_sums}.\
+      \ Somas das colunas: {col_sums}.\n1. Regras:\n  1. Cada célula deve conter um 1 ou um 0.\n  2. Um\
+      \ 1 na posição j de uma coluna contribui com j pontos para a soma da sua linha.\n  3. Um 1 na posição\
+      \ i de uma linha contribui com i pontos para a soma da sua coluna.\n  4. A soma ponderada de cada\
+      \ linha deve ser igual ao valor da sua restrição.\n  5. A soma ponderada de cada coluna deve ser\
+      \ igual ao valor da sua restrição.\n2. Entrada:\n{puzzle}"
+    to: "Considera esta grelha de {n_rows} x {n_cols} do quebra-cabeças Kukurasu. Precisas de colocar\
+      \ 1s na grelha de modo a que as somas ponderadas correspondam às restrições. Somas das linhas: {row_sums}.\
+      \ Somas das colunas: {col_sums}.\n1. Regras:\n  1. Cada célula deve conter um 1 ou um 0.\n  2. Um\
+      \ 1 na coluna j contribui com j pontos para a soma da sua linha.\n  3. Um 1 na linha i contribui\
+      \ com i pontos para a soma da sua coluna.\n  4. A soma ponderada de cada linha deve ser igual ao\
+      \ valor da sua restrição.\n  5. A soma ponderada de cada coluna deve ser igual ao valor da sua restrição.\n\
+      2. Entrada:\n{puzzle}"
+    reason: '"Um 1 na posição j de uma coluna contribui com j pontos para a soma da sua linha" incorrectly
+      states that j is the column position but refers to it as "posição j de uma coluna", which implies
+      j is an index within the column, not the column index itself. This misrepresents the rule: j should
+      refer to the column number (i.e., horizontal position), not a position in the column. The English
+      original says "a 1 in column position j", meaning j is the column index. The Portuguese phrasing
+      confuses row and column roles and could lead to misunderstanding.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- "Tens um quebra-cabeças Kukurasu representado por uma grelha de {n_rows} x {n_cols}. Neste puzzle, deves\
+  \ colocar 1s na grelha de modo a que a soma ponderada de cada linha e coluna corresponda às restrições\
+  \ dadas. As somas das linhas são {row_sums} e as somas das colunas são {col_sums}.\n1. Regras:\n  1.\
+  \ Cada célula pode conter um 1 ou um 0.\n  2. O peso de um 1 numa linha é a sua posição na coluna (1\
+  \ a {n_cols}).\n  3. O peso de um 1 numa coluna é a sua posição na linha (1 a {n_rows}).\n  4. A soma\
+  \ ponderada de cada linha deve corresponder ao valor da restrição da linha.\n  5. A soma ponderada de\
+  \ cada coluna deve corresponder ao valor da restrição da coluna.\n2. Entrada:\n{puzzle}"
+- "Esta é uma grelha de {n_rows} x {n_cols} do quebra-cabeças Kukurasu. A tua tarefa é preencher a grelha\
+  \ com 1s e 0s de modo a que as somas ponderadas correspondam às restrições dadas. As somas das linhas\
+  \ são {row_sums} e as somas das colunas são {col_sums}.\n1. Regras:\n  1. Cada célula deve conter um\
+  \ 1 ou um 0.\n  2. Em cada linha, um 1 na posição j contribui com j pontos para a soma dessa linha (as\
+  \ posições começam em 1).\n  3. Em cada coluna, um 1 na posição i contribui com i pontos para a soma\
+  \ dessa coluna (as posições começam em 1).\n  4. A soma ponderada de cada linha deve ser igual ao valor\
+  \ da sua restrição.\n  5. A soma ponderada de cada coluna deve ser igual ao valor da sua restrição.\n\
+  2. Entrada:\n{puzzle}"
+- "Tens uma grelha de {n_rows} x {n_cols} do quebra-cabeças Kukurasu. O objetivo é colocar 1s na grelha\
+  \ de modo a que as somas ponderadas das linhas e colunas correspondam às restrições dadas: somas das\
+  \ linhas {row_sums} e somas das colunas {col_sums}.\n1. Regras:\n  1. Cada célula deve ser preenchida\
+  \ com um 1 ou um 0.\n  2. Um 1 na coluna j de qualquer linha contribui com j pontos para a soma dessa\
+  \ linha (j varia de 1 a {n_cols}).\n  3. Um 1 na linha i de qualquer coluna contribui com i pontos para\
+  \ a soma dessa coluna (i varia de 1 a {n_rows}).\n  4. A soma ponderada de cada linha deve corresponder\
+  \ ao valor da sua restrição.\n  5. A soma ponderada de cada coluna deve corresponder ao valor da sua\
+  \ restrição.\n2. Entrada:\n{puzzle}"
+- "Abaixo tens uma grelha de {n_rows} x {n_cols} do quebra-cabeças Kukurasu. O teu objetivo é colocar\
+  \ 1s na grelha de modo a que as somas ponderadas das linhas e colunas correspondam às restrições dadas.\
+  \ Somas das linhas: {row_sums}. Somas das colunas: {col_sums}.\n1. Regras:\n  1. Cada célula deve conter\
+  \ um 1 ou um 0.\n  2. O peso de um 1 numa linha é igual ao número da sua coluna (1 a {n_cols}).\n  3.\
+  \ O peso de um 1 numa coluna é igual ao número da sua linha (1 a {n_rows}).\n  4. A soma dos 1s ponderados\
+  \ em cada linha deve ser igual à restrição da linha.\n  5. A soma dos 1s ponderados em cada coluna deve\
+  \ ser igual à restrição da coluna.\n2. Entrada:\n{puzzle}"
+- "Aqui tens um quebra-cabeças lógico Kukurasu de {n_rows} x {n_cols}. Precisas de colocar 1s na grelha\
+  \ de modo a que as somas ponderadas correspondam às restrições. Somas das linhas: {row_sums}. Somas\
+  \ das colunas: {col_sums}.\n1. Regras:\n  1. Cada célula pode ser preenchida com um 1 ou um 0.\n  2.\
+  \ Um 1 na posição j de uma linha contribui com j pontos para a soma dessa linha.\n  3. Um 1 na posição\
+  \ i de uma coluna contribui com i pontos para a soma dessa coluna.\n  4. A soma ponderada de cada linha\
+  \ deve ser igual ao valor da sua restrição.\n  5. A soma ponderada de cada coluna deve ser igual ao\
+  \ valor da sua restrição.\n2. Entrada:\n{puzzle}"
+- "Estou a apresentar-te um quebra-cabeças Kukurasu de {n_rows} x {n_cols}. A tua tarefa é colocar 1s\
+  \ na grelha de modo a que as somas ponderadas correspondam às restrições dadas: somas das linhas {row_sums}\
+  \ e somas das colunas {col_sums}.\n1. Regras:\n  1. Cada célula deve ser preenchida com um 1 ou um 0.\n\
+  \  2. Em cada linha, um 1 na posição j tem um peso de j (onde j varia de 1 a {n_cols}).\n  3. Em cada\
+  \ coluna, um 1 na posição i tem um peso de i (onde i varia de 1 a {n_rows}).\n  4. A soma ponderada\
+  \ de cada linha deve corresponder à sua restrição.\n  5. A soma ponderada de cada coluna deve corresponder\
+  \ à sua restrição.\n2. Entrada:\n{puzzle}"
+- "Considera esta grelha de {n_rows} x {n_cols} do quebra-cabeças Kukurasu. Precisas de colocar 1s na\
+  \ grelha de modo a que as somas ponderadas correspondam às restrições. Somas das linhas: {row_sums}.\
+  \ Somas das colunas: {col_sums}.\n1. Regras:\n  1. Cada célula deve conter um 1 ou um 0.\n  2. Um 1\
+  \ na coluna j contribui com j pontos para a soma da sua linha.\n  3. Um 1 na linha i contribui com i\
+  \ pontos para a soma da sua coluna.\n  4. A soma ponderada de cada linha deve ser igual ao valor da\
+  \ sua restrição.\n  5. A soma ponderada de cada coluna deve ser igual ao valor da sua restrição.\n2.\
+  \ Entrada:\n{puzzle}"
+- "Tens uma grelha de {n_rows} x {n_cols} do quebra-cabeças Kukurasu. O teu objetivo é colocar 1s na grelha\
+  \ de modo a que as somas ponderadas correspondam às restrições dadas: somas das linhas {row_sums} e\
+  \ somas das colunas {col_sums}.\n1. Regras:\n  1. Cada célula deve ser preenchida com um 1 ou um 0.\n\
+  \  2. O peso de um 1 numa linha é a sua posição na coluna (1 a {n_cols}).\n  3. O peso de um 1 numa\
+  \ coluna é a sua posição na linha (1 a {n_rows}).\n  4. A soma ponderada de cada linha deve corresponder\
+  \ à sua restrição.\n  5. A soma ponderada de cada coluna deve corresponder à sua restrição.\n2. Entrada:\n\
+  {puzzle}"
+- "Esta grelha de {n_rows} x {n_cols} representa um quebra-cabeças Kukurasu. A tua tarefa é colocar 1s\
+  \ na grelha de modo a que as somas ponderadas correspondam às restrições. Somas das linhas: {row_sums}.\
+  \ Somas das colunas: {col_sums}.\n1. Regras:\n  1. Cada célula deve conter um 1 ou um 0.\n  2. Um 1\
+  \ na posição j de uma linha contribui com j pontos para a soma dessa linha.\n  3. Um 1 na posição i\
+  \ de uma coluna contribui com i pontos para a soma dessa coluna.\n  4. A soma ponderada de cada linha\
+  \ deve ser igual ao valor da sua restrição.\n  5. A soma ponderada de cada coluna deve ser igual ao\
+  \ valor da sua restrição.\n2. Entrada:\n{puzzle}"
+- "Analisa esta grelha de {n_rows} x {n_cols} do quebra-cabeças Kukurasu. O teu objetivo é colocar 1s\
+  \ na grelha de modo a que as somas ponderadas correspondam às restrições dadas: somas das linhas {row_sums}\
+  \ e somas das colunas {col_sums}.\n1. Regras:\n  1. Cada célula deve ser preenchida com um 1 ou um 0.\n\
+  \  2. O peso de um 1 numa linha é igual ao número da sua coluna (1 a {n_cols}).\n  3. O peso de um 1\
+  \ numa coluna é igual ao número da sua linha (1 a {n_rows}).\n  4. A soma ponderada de cada linha deve\
+  \ corresponder à sua restrição.\n  5. A soma ponderada de cada coluna deve corresponder à sua restrição.\n\
+  2. Entrada:\n{puzzle}"

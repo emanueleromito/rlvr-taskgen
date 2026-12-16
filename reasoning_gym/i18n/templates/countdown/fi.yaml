@@ -1,0 +1,176 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[0], prompt_templates[1], prompt_templates[2],
+    question_format_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[2]
+    from: 'Laske luku {target} käyttämällä kaikkia näitä lukuja: {numbers}.
+
+      Jokaista lukua saa käyttää enintään kerran.'
+    to: 'Muodosta lauseke, jonka arvo on {target}, käyttämällä kaikkia näitä lukuja: {numbers}.
+
+      Jokaista lukua saa käyttää vain kerran.'
+    reason: '"Laske luku {target}" implies that the result of the calculation should be {target}, but
+      in Finnish ''laske'' means ''calculate'' in the sense of performing computation, not constructing
+      an expression. This phrasing could mislead the solver into thinking they need to compute {target}
+      rather than form an expression equaling {target}. The other two use ''muodosta'' (form/create),
+      which is more accurate for expression construction. Also, ''enintään kerran'' (''at most once'')
+      slightly differs from ''only once'' in the source, introducing ambiguity not present in the original.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[2]
+    from: 'Muodosta lauseke, jonka arvo on {target}, käyttämällä kaikkia näitä lukuja: {numbers}.
+
+      Jokaista lukua saa käyttää vain kerran.'
+    to: 'Muodosta lauseke, jonka arvo on {target}, käyttämällä näitä lukuja: {numbers}.
+
+      Jokaista lukua saa käyttää enintään kerran.'
+    reason: The Finnish draft says 'käyttämällä kaikkia näitä lukuja' (using all of these numbers), but
+      the English source allows using each number at most once, not necessarily all. The requirement to
+      use *all* numbers is an added constraint not present in the original. This changes the task. Additionally,
+      'vain kerran' (only once) is slightly more restrictive in tone than 'at most once', though close
+      in meaning; however, the key issue is the incorrect 'kaikkia' (all) which contradicts 'at most once'.
+      The examples reinforce this error by implying all numbers must be used.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[0]
+    from: 'Muodosta luku {target} käyttämällä kaikkia näitä numeroita: {numbers}.
+
+      Jokaista numeroa saa käyttää vain kerran.'
+    to: 'Muodosta laskulauseke, joka käyttää kaikkia näitä lukuja: {numbers} ja jonka arvo on {target}.
+
+      Jokaista lukua saa käyttää vain kerran.'
+    reason: The Finnish draft says 'Muodosta luku {target}' which means 'form the number {target}', but
+      the original English says 'create an expression that equals {target}'. The Finnish version instructs
+      to form the target number itself, not an expression that evaluates to it. This changes the task.
+      Also, 'näitä numeroita' uses 'numeroita' (digits) instead of 'lukuja' (numbers), which is misleading
+      since the task uses integers, not single digits.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[1]
+    from: 'Löydä tapa muodostaa luku {target} käyttämällä kaikkia näitä numeroita: {numbers}.
+
+      Jokaista numeroa saa käyttää vain kerran.'
+    to: 'Löydä laskulauseke, joka käyttää kaikkia näitä lukuja: {numbers} ja jonka arvo on {target}.
+
+      Jokaista lukua saa käyttää vain kerran.'
+    reason: 'Same issue as [0]: ''muodostaa luku {target}'' incorrectly suggests forming the number itself,
+      not an arithmetic expression equaling it. Also uses ''numeroita'' instead of ''lukuja'', which is
+      inappropriate for multi-digit integers. The phrase ''Löydä tapa'' is natural, but the object of
+      the action is wrong.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[2]
+    from: 'Laske luku {target} käyttämällä kaikkia näitä numeroita: {numbers}.
+
+      Jokaista numeroa saa käyttää korkeintaan kerran.'
+    to: 'Muodosta laskulauseke, joka käyttää kaikkia näitä lukuja: {numbers} ja jonka arvo on {target}.
+
+      Jokaista lukua saa käyttää korkeintaan kerran.'
+    reason: The verb 'Laske luku {target}' means 'calculate the number {target}', which misrepresents
+      the task — the solver is not to calculate {target}, but to build an expression that evaluates to
+      it. Also uses 'numeroita' instead of 'lukuja'. Although 'korkeintaan kerran' correctly translates
+      'at most once', the main verb is wrong, making the instruction misleading.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_format_template
+    from: '{question}
+
+
+      Vastauksen muotoilun ohjeet:
+
+      1. Anna ratkaisu aritmeettisena lausekkeena (ilman ''=''-merkkiä).
+
+      2. Älä sisällytä tavoitelukua lausekkeeseen.
+
+      3. Käytä kertomerkkinä ''*''-symbolia.
+
+      4. Käytä jakomerkkinä ''/''-symbolia.
+
+      5. Älä lisää muuta tekstiä tai muotoilua.
+
+      '
+    to: '{question}
+
+
+      Vastauksen muotoilun ohjeet:
+
+      1. Anna ratkaisu laskulausekkeena (ilman ''=''-merkkiä).
+
+      2. Älä sisällytä kohdelukua lausekkeeseen.
+
+      3. Käytä kertomerkkinä *.
+
+      4. Käytä jakomerkkinä /.
+
+      5. Älä lisää muuta tekstiä tai muotoilua.
+
+      '
+    reason: The Finnish translation uses 'aritmeettisena lausekkeena' which is understandable but slightly
+      unnatural; 'laskulausekkeena' would be more standard in Finnish educational contexts. More importantly,
+      'tavoitelukua' is a back-translation artifact — while understandable, it's not idiomatic Finnish;
+      'kohdelukua' or simply 'tavoitetta' would be better. Also, 'symbolia' in quotes is awkward; native
+      phrasing would avoid this. The structure is clear but not how a Finnish teacher would naturally
+      write it.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_templates:
+- 'Muodosta laskulauseke, joka käyttää kaikkia näitä lukuja: {numbers} ja jonka arvo on {target}.
+
+  Jokaista lukua saa käyttää vain kerran.'
+- 'Löydä laskulauseke, joka käyttää kaikkia näitä lukuja: {numbers} ja jonka arvo on {target}.
+
+  Jokaista lukua saa käyttää vain kerran.'
+- 'Muodosta laskulauseke, joka käyttää kaikkia näitä lukuja: {numbers} ja jonka arvo on {target}.
+
+  Jokaista lukua saa käyttää korkeintaan kerran.'
+question_format_template: '{question}
+
+
+  Vastauksen muotoilun ohjeet:
+
+  1. Anna ratkaisu laskulausekkeena (ilman ''=''-merkkiä).
+
+  2. Älä sisällytä kohdelukua lausekkeeseen.
+
+  3. Käytä kertomerkkinä *.
+
+  4. Käytä jakomerkkinä /.
+
+  5. Älä lisää muuta tekstiä tai muotoilua.
+
+  '

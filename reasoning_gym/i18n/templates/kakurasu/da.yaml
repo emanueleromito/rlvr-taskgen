@@ -1,0 +1,89 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- "Du får et {n_rows} x {n_cols} gitter, der repræsenterer et Kukurasu-puslespil. I dette puslespil skal\
+  \ du placere 1-taller i gitteret, så den vægtede sum af hver række og søjle passer til de givne betingelser.\
+  \ Rækkesummerne er {row_sums}, og søjlesummerne er {col_sums}.\n1. Regler:\n  1. Hver celle kan indeholde\
+  \ enten et 1-tal eller et 0.\n  2. Vægten af et 1-tal i en række er dens søjleposition (1 til {n_cols}).\n\
+  \  3. Vægten af et 1-tal i en søjle er dens rækkeposition (1 til {n_rows}).\n  4. Den vægtede sum af\
+  \ hver række skal svare til den tilsvarende rækkebetingelse.\n  5. Den vægtede sum af hver søjle skal\
+  \ svare til den tilsvarende søjlebetingelse.\n2. Input:\n{puzzle}"
+- "Dette er et {n_rows} x {n_cols} Kukurasu-puslespil i gitterform. Din opgave er at udfylde gitteret\
+  \ med 1-taller og 0-er, så de vægtede summer passer til de givne betingelser. Rækkesummerne er {row_sums},\
+  \ og søjlesummerne er {col_sums}.\n1. Regler:\n  1. Hver celle skal indeholde enten et 1-tal eller et\
+  \ 0.\n  2. I hver række bidrager et 1-tal i position j med j point til rækkens sum (positioner er 1-indekseret).\n\
+  \  3. I hver søjle bidrager et 1-tal i position i med i point til søjlens sum (positioner er 1-indekseret).\n\
+  \  4. Den vægtede sum af hver række skal svare til dens betingelsesværdi.\n  5. Den vægtede sum af hver\
+  \ søjle skal svare til dens betingelsesværdi.\n2. Input:\n{puzzle}"
+- "Du præsenteres for et {n_rows} x {n_cols} Kukurasu-puslespil i gitterform. Målet er at placere 1-taller\
+  \ i gitteret, så de vægtede summer af rækker og søjler passer til de givne betingelser: rækkesummer\
+  \ {row_sums} og søjlesummer {col_sums}.\n1. Regler:\n  1. Hver celle skal udfyldes med enten et 1-tal\
+  \ eller et 0.\n  2. Et 1-tal i søjle j i en hvilken som helst række bidrager med j point til rækkens\
+  \ sum (j går fra 1 til {n_cols}).\n  3. Et 1-tal i række i i en hvilken som helst søjle bidrager med\
+  \ i point til søjlens sum (i går fra 1 til {n_rows}).\n  4. Hver rækkes vægtede sum skal svare til dens\
+  \ betingelsesværdi.\n  5. Hver søjles vægtede sum skal svare til dens betingelsesværdi.\n2. Input:\n\
+  {puzzle}"
+- "Nedenfor ses et {n_rows} x {n_cols} Kukurasu-puslespil i gitterform. Dit mål er at placere 1-taller\
+  \ i gitteret, så de vægtede summer af rækker og søjler passer til de givne betingelser. Rækkesummer:\
+  \ {row_sums}. Søjlesummer: {col_sums}.\n1. Regler:\n  1. Hver celle skal indeholde enten et 1-tal eller\
+  \ et 0.\n  2. Vægten af et 1-tal i en række svarer til dens søjlenummer (1 til {n_cols}).\n  3. Vægten\
+  \ af et 1-tal i en søjle svarer til dens rækkenummer (1 til {n_rows}).\n  4. Summen af vægtede 1-taller\
+  \ i hver række skal svare til rækkebetingelsen.\n  5. Summen af vægtede 1-taller i hver søjle skal svare\
+  \ til søjlebetingelsen.\n2. Input:\n{puzzle}"
+- "Her er et {n_rows} x {n_cols} logikpuslespil af typen Kukurasu. Du skal placere 1-taller i gitteret,\
+  \ så de vægtede summer passer til betingelserne. Rækkesummer: {row_sums}. Søjlesummer: {col_sums}.\n\
+  1. Regler:\n  1. Hver celle kan udfyldes med enten et 1-tal eller et 0.\n  2. Et 1-tal i den j'te position\
+  \ i en række bidrager med j point til rækkens sum.\n  3. Et 1-tal i den i'te position i en søjle bidrager\
+  \ med i point til søjlens sum.\n  4. Den vægtede sum af hver række skal svare til dens betingelsesværdi.\n\
+  \  5. Den vægtede sum af hver søjle skal svare til dens betingelsesværdi.\n2. Input:\n{puzzle}"
+- "Jeg præsenterer dig for et {n_rows} x {n_cols} Kukurasu-puslespil. Din opgave er at placere 1-taller\
+  \ i gitteret, så de vægtede summer passer til de givne betingelser: rækkesummer {row_sums} og søjlesummer\
+  \ {col_sums}.\n1. Regler:\n  1. Hver celle skal udfyldes med enten et 1-tal eller et 0.\n  2. I hver\
+  \ række har et 1-tal i position j en vægt på j (hvor j går fra 1 til {n_cols}).\n  3. I hver søjle har\
+  \ et 1-tal i position i en vægt på i (hvor i går fra 1 til {n_rows}).\n  4. Den vægtede sum af hver\
+  \ række skal svare til dens betingelse.\n  5. Den vægtede sum af hver søjle skal svare til dens betingelse.\n\
+  2. Input:\n{puzzle}"
+- "Betragt dette {n_rows} x {n_cols} Kukurasu-puslespil i gitterform. Du skal placere 1-taller i gitteret,\
+  \ så de vægtede summer passer til betingelserne. Rækkesummer: {row_sums}. Søjlesummer: {col_sums}.\n\
+  1. Regler:\n  1. Hver celle skal indeholde enten et 1-tal eller et 0.\n  2. Et 1-tal i søjleposition\
+  \ j bidrager med j point til dens rækkes sum.\n  3. Et 1-tal i rækkeposition i bidrager med i point\
+  \ til dens søjles sum.\n  4. Hver rækkes vægtede sum skal svare til dens betingelsesværdi.\n  5. Hver\
+  \ søjles vægtede sum skal svare til dens betingelsesværdi.\n2. Input:\n{puzzle}"
+- "Du har et {n_rows} x {n_cols} Kukurasu-puslespil i gitterform. Dit mål er at placere 1-taller i gitteret,\
+  \ så de vægtede summer passer til de givne betingelser: rækkesummer {row_sums} og søjlesummer {col_sums}.\n\
+  1. Regler:\n  1. Hver celle skal udfyldes med enten et 1-tal eller et 0.\n  2. Vægten af et 1-tal i\
+  \ en række er dens søjleposition (1 til {n_cols}).\n  3. Vægten af et 1-tal i en søjle er dens rækkeposition\
+  \ (1 til {n_rows}).\n  4. Den vægtede sum af hver række skal svare til dens betingelse.\n  5. Den vægtede\
+  \ sum af hver søjle skal svare til dens betingelse.\n2. Input:\n{puzzle}"
+- "Dette {n_rows} x {n_cols} gitter repræsenterer et Kukurasu-puslespil. Din opgave er at placere 1-taller\
+  \ i gitteret, så de vægtede summer passer til betingelserne. Rækkesummer: {row_sums}. Søjlesummer: {col_sums}.\n\
+  1. Regler:\n  1. Hver celle skal indeholde enten et 1-tal eller et 0.\n  2. Et 1-tal i den j'te position\
+  \ i en række bidrager med j point til rækkens sum.\n  3. Et 1-tal i den i'te position i en søjle bidrager\
+  \ med i point til søjlens sum.\n  4. Den vægtede sum af hver række skal svare til dens betingelsesværdi.\n\
+  \  5. Den vægtede sum af hver søjle skal svare til dens betingelsesværdi.\n2. Input:\n{puzzle}"
+- "Undersøg dette {n_rows} x {n_cols} Kukurasu-puslespil i gitterform. Dit mål er at placere 1-taller\
+  \ i gitteret, så de vægtede summer passer til de givne betingelser: rækkesummer {row_sums} og søjlesummer\
+  \ {col_sums}.\n1. Regler:\n  1. Hver celle skal udfyldes med enten et 1-tal eller et 0.\n  2. Vægten\
+  \ af et 1-tal i en række svarer til dens søjlenummer (1 til {n_cols}).\n  3. Vægten af et 1-tal i en\
+  \ søjle svarer til dens rækkenummer (1 til {n_rows}).\n  4. Den vægtede sum af hver række skal svare\
+  \ til dens betingelse.\n  5. Den vægtede sum af hver søjle skal svare til dens betingelse.\n2. Input:\n\
+  {puzzle}"

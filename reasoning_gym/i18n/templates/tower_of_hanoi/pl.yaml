@@ -1,0 +1,165 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: peg_label, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Rozwiąż problem Wieży Hanoi z {num_disks} krążkami i {num_pegs} kołkami.
+
+      Przenieś wszystkie krążki z {start_peg} na {target_peg}, przestrzegając zasad:
+
+      - W jednym ruchu można przenieść tylko jeden krążek.
+
+      - Większego krążka nie można położyć na mniejszym.
+
+      - Wszystkie krążki muszą zawsze znajdować się na którymś kołku.
+
+
+      Podaj kolejność ruchów.
+
+
+      Wytyczne formatowania:
+
+      - Każda instrukcja powinna znajdować się w osobnej linii.
+
+      - Każda linia musi mieć format: ''Move disk X from Peg Y to Peg Z''
+
+      - Nie dodawaj żadnego innego tekstu ani formatowania.'
+    to: 'Rozwiąż problem Wieży Hanoi z {num_disks} krążkami i {num_pegs} kołkami.
+
+      Przenieś wszystkie krążki z Peg {start_peg} na Peg {target_peg}, przestrzegając zasad:
+
+      - W jednym ruchu można przenieść tylko jeden krążek.
+
+      - Większego krążka nie można położyć na mniejszym.
+
+      - Wszystkie krążki muszą zawsze znajdować się na którymś kołku.
+
+
+      Podaj kolejność ruchów.
+
+
+      Wytyczne formatowania:
+
+      - Każda instrukcja powinna znajdować się w osobnej linii.
+
+      - Każda linia musi mieć dokładnie format: ''Move disk X from Peg Y to Peg Z''
+
+      - Nie dodawaj żadnego innego tekstu ani formatowania.'
+    reason: The Polish draft uses 'Kołek' in the examples (e.g., 'Kołek 1', 'Kołek 3'), but the placeholder
+      {start_peg} and {target_peg} are expected to be filled with 'Peg 1', 'Peg 3', etc., which contradicts
+      the instruction's own peg_label definition in Polish. The instruction says 'Przenieś wszystkie krążki
+      z {start_peg} na {target_peg}' but {start_peg} is defined as 'Kołek {peg}', leading to 'z Kołek
+      1 na Kołek 3'. However, the required English format line 'Move disk X from Peg Y to Peg Z' refers
+      to 'Peg Y' and 'Peg Z', creating inconsistency. The Polish text should refer to the labels as 'Peg'
+      in the explanation to match the required output format, or use the Polish term consistently in both
+      places. Since the scorer expects 'Peg' in English in the output, but the Polish instruction uses
+      'Kołek', it may confuse the solver about whether to output 'Kołek' or 'Peg'. The instruction must
+      clarify that the label in the output must be 'Peg' in English, even if the Polish text uses 'Kołek'.
+      Thus, the draft fails to align the natural language instruction with the required machine-readable
+      output format.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: peg_label
+    from: Kołek {peg}
+    to: Peg {peg}
+    reason: The term 'Kołek {peg}' is used in the Polish draft, but in the context of the required output
+      format 'Move disk X from Peg Y to Peg Z', the word 'Peg' must remain in English. The placeholder
+      {start_peg} and {target_peg} are filled with labels like 'Peg 1', not 'Kołek 1', so using 'Kołek'
+      in the Polish instruction creates a mismatch. The peg_label should be 'Peg {peg}' in the Polish
+      version as well, even though it's not translated, because the output must contain 'Peg'. Using 'Kołek'
+      misleads the solver into thinking the Polish label should be used in the output. Therefore, the
+      correct label in the instruction should be 'Peg {peg}' to reflect the required output format exactly.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Rozwiąż problem Wieży Hanoi z {num_disks} krążkami i {num_pegs} kołkami.
+
+      Przenieś wszystkie krążki z Peg {start_peg} na Peg {target_peg}, przestrzegając zasad:
+
+      - W jednym ruchu można przenieść tylko jeden krążek.
+
+      - Większego krążka nie można położyć na mniejszym.
+
+      - Wszystkie krążki muszą zawsze znajdować się na którymś kołku.
+
+
+      Podaj kolejność ruchów.
+
+
+      Wytyczne formatowania:
+
+      - Każda instrukcja powinna znajdować się w osobnej linii.
+
+      - Każda linia musi mieć dokładnie format: ''Move disk X from Peg Y to Peg Z''
+
+      - Nie dodawaj żadnego innego tekstu ani formatowania.'
+    to: 'Rozwiąż problem Wieży Hanoi z {num_disks} krążkami i {num_pegs} kołkami.
+
+      Przenieś wszystkie krążki z {start_peg} na {target_peg}, przestrzegając zasad:
+
+      - W jednym ruchu można przenieść tylko jeden krążek.
+
+      - Większego krążka nie można położyć na mniejszym.
+
+      - Wszystkie krążki muszą zawsze znajdować się na którymś kołku.
+
+
+      Podaj kolejność ruchów.
+
+
+      Wytyczne formatowania:
+
+      - Każda instrukcja powinna znajdować się w osobnej linii.
+
+      - Każda linia musi mieć dokładnie format: ''Move disk X from Peg Y to Peg Z''
+
+      - Nie dodawaj żadnego innego tekstu ani formatowania.'
+    reason: The Polish draft incorrectly includes 'Peg' in the source text before {start_peg} and {target_peg},
+      resulting in duplication like 'z Peg Peg 1 na Peg Peg 3' in the examples, which is grammatically
+      incorrect and confusing. The placeholder {start_peg} and {target_peg} are already formatted as 'Peg
+      X', so the surrounding text must not add another 'Peg'. The phrase 'z Peg {start_peg} na Peg {target_peg}'
+      should be 'z {start_peg} na {target_peg}' to avoid repetition.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Rozwiąż problem Wieży Hanoi z {num_disks} krążkami i {num_pegs} kołkami.
+
+  Przenieś wszystkie krążki z {start_peg} na {target_peg}, przestrzegając zasad:
+
+  - W jednym ruchu można przenieść tylko jeden krążek.
+
+  - Większego krążka nie można położyć na mniejszym.
+
+  - Wszystkie krążki muszą zawsze znajdować się na którymś kołku.
+
+
+  Podaj kolejność ruchów.
+
+
+  Wytyczne formatowania:
+
+  - Każda instrukcja powinna znajdować się w osobnej linii.
+
+  - Każda linia musi mieć dokładnie format: ''Move disk X from Peg Y to Peg Z''
+
+  - Nie dodawaj żadnego innego tekstu ani formatowania.'
+peg_label: Peg {peg}

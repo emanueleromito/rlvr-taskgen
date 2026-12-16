@@ -1,0 +1,128 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_format_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[2]
+    from: 'Berechne {target} mit allen Zahlen {numbers}.
+
+      Jede Zahl darf höchstens einmal verwendet werden.'
+    to: 'Berechne {target} mit den Zahlen {numbers}.
+
+      Jede Zahl darf höchstens einmal verwendet werden.'
+    reason: '''mit allen Zahlen {numbers}'' implies using all the numbers, but the English source says
+      ''at most once'', which allows for the possibility of not using all numbers. The German version
+      contradicts the English instruction by requiring all numbers to be used ("allen Zahlen") while the
+      original allows non-use. Thus, the meaning is not preserved.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[2]
+    from: 'Berechne {target} mit den Zahlen {numbers}.
+
+      Jede Zahl darf höchstens einmal verwendet werden.'
+    to: 'Berechne {target} mit allen folgenden Zahlen: {numbers}.
+
+      Jede Zahl muss genau einmal verwendet werden.'
+    reason: 'The German draft uses ''mit den Zahlen {numbers}'', which implies using the numbers as a
+      set but does not clearly convey that *all* of them must be used. The English source requires using
+      *all* the numbers, but ''mit den Zahlen'' is ambiguous and could allow omission. This loses a key
+      constraint of the task. Additionally, in the examples, the comma-separated list {numbers} is appended
+      without proper integration into the German sentence structure (should be ''folgenden Zahlen: 25,
+      7, 3, 50'' or similar for natural flow), making it slightly unnatural. The phrase ''darf höchstens
+      einmal verwendet werden'' is correct for ''at most once'', but since the instruction should require
+      *using all numbers exactly once*, allowing ''at most once'' weakens the requirement. Thus, both
+      meaning and task fidelity are compromised.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_format_template
+    from: '{question}
+
+
+      Anleitung für das Antwortformat:
+
+      1. Gib deine Lösung als arithmetischen Ausdruck an (ohne ''=''-Zeichen).
+
+      2. Der Zielwert {target} darf nicht im Ausdruck vorkommen.
+
+      3. Verwende ''*'' für die Multiplikation.
+
+      4. Verwende ''/'' für die Division.
+
+      5. Füge keine weiteren Texte oder Formatierungen hinzu.
+
+      '
+    to: '{question}
+
+
+      Anleitung für das Antwortformat:
+
+      1. Gib deine Lösung als arithmetischen Ausdruck an (ohne „=“-Zeichen).
+
+      2. Der Zielwert darf nicht im Ausdruck vorkommen.
+
+      3. Verwende „*“ für die Multiplikation.
+
+      4. Verwende „/“ für die Division.
+
+      5. Füge keine weiteren Texte oder Formatierungen hinzu.
+
+      '
+    reason: placeholders ['question', 'target'] != English ['question'] (T2)
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_templates:
+- 'Verwende alle Zahlen {numbers}, um einen Ausdruck zu bilden, der {target} ergibt.
+
+  Jede Zahl darf nur einmal verwendet werden.'
+- 'Finde eine Möglichkeit, {target} mit allen diesen Zahlen zu bilden: {numbers}.
+
+  Jede Zahl darf nur einmal verwendet werden.'
+- 'Berechne {target} mit allen diesen Zahlen: {numbers}.
+
+  Jede Zahl darf höchstens einmal verwendet werden.'
+question_format_template: '{question}
+
+
+  Anleitung für das Antwortformat:
+
+  1. Gib deine Lösung als arithmetischen Ausdruck an (ohne „=“-Zeichen).
+
+  2. Der Zielwert darf nicht im Ausdruck vorkommen.
+
+  3. Verwende „*“ für die Multiplikation.
+
+  4. Verwende „/“ für die Division.
+
+  5. Füge keine weiteren Texte oder Formatierungen hinzu.
+
+  '

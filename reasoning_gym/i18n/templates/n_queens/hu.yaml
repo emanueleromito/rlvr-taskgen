@@ -1,0 +1,98 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'A feladatod egy {n} x {n} méretű sakktábla kiegészítése, hogy összesen {n} királynő kerüljön
+      rá úgy, hogy egyik sem támadja a másikat.
+
+
+      Két királynő nem támadja egymást, ha nem vannak ugyanabban a sorban, oszlopban vagy átlóban.
+
+
+      A királynő elhelyezhető egy aláhúzás (_) cseréjével Q-re.
+
+
+      A válaszod is egy ugyanolyan formátumú tábla legyen, ahol a királynőket az aláhúzások Q-re cserélésével
+      helyezed el.
+
+
+      A következő {n} x {n} méretű táblán {num_removed} királynő(t) kell elhelyezned úgy, hogy egyik sem
+      támadja a másikat.
+
+      {puzzle}
+
+      '
+    to: 'A feladatod egy {n} x {n} méretű sakktábla kiegészítése, hogy összesen {n} királynőt helyezz
+      el úgy, hogy egyik sem támadja a másikat.
+
+
+      Két királynő nem támadja egymást, ha nem vannak ugyanabban a sorban, oszlopban vagy átlóban.
+
+
+      A királynőt az aláhúzásjel (_) Q-ra cserélve helyezheted el.
+
+
+      A válaszod is egy ugyanolyan formátumú tábla legyen, ahol a királynőket az aláhúzásjeleket (_) Q-ra
+      cserélve helyezed el.
+
+
+      A következő {n} x {n} méretű táblán {num_removed} királynőt kell elhelyezned úgy, hogy egyik sem
+      támadja a másikat.
+
+      {puzzle}
+
+      '
+    reason: '"királynő" is the correct Hungarian word for ''queen'' in chess, but the plural form "királynők"
+      is needed when referring to multiple queens. The draft uses "királynő" in contexts where the plural
+      is required (e.g., "{n} királynő" when {n} > 1), which is grammatically incorrect. For example,
+      in the first example sentence, "4 királynő" should be "4 királynőt" (accusative plural) or more
+      naturally "4 királynőt kell elhelyezned", but the current form lacks proper case marking and number
+      agreement. Similarly, "{num_removed} királynő(t)" attempts to handle singular/plural with parentheses,
+      but this is not standard in Hungarian; instead, the correct inflected form should be used based
+      on context. The use of "királynő(t)" with parentheses is unnatural in Hungarian and disrupts fluency.
+      Additionally, "aláhúzás" for ''_'' is not standard; the common term in Hungarian technical or puzzle
+      contexts is "aláhúzásjel" or better, "aláhúzás karakter", but simply "aláhúzás" is ambiguous and
+      could be misunderstood as ''underline'' rather than the symbol ''_''. The phrase "aláhúzás (_) cseréjével
+      Q-re" is awkward; a more natural phrasing would be "az aláhúzás karaktert (_) Q-ra cseréled". These
+      issues affect both grammar and naturalness, making the instruction less clear to a native speaker.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'A feladatod egy {n} x {n} méretű sakktábla kiegészítése, hogy összesen {n} királynőt
+  helyezz el úgy, hogy egyik sem támadja a másikat.
+
+
+  Két királynő nem támadja egymást, ha nem vannak ugyanabban a sorban, oszlopban vagy átlóban.
+
+
+  A királynőt az aláhúzásjel (_) Q-ra cserélve helyezheted el.
+
+
+  A válaszod is egy ugyanolyan formátumú tábla legyen, ahol a királynőket az aláhúzásjeleket (_) Q-ra
+  cserélve helyezed el.
+
+
+  A következő {n} x {n} méretű táblán {num_removed} királynőt kell elhelyezned úgy, hogy egyik sem támadja
+  a másikat.
+
+  {puzzle}
+
+  '

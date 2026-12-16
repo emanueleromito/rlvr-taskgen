@@ -1,0 +1,98 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[2]
+    from: 'Vypočítejte {target} pomocí všech těchto čísel: {numbers}.
+
+      Každé číslo lze použít nejvýše jednou.'
+    to: 'Vytvořte výraz, který se rovná {target}, pomocí všech těchto čísel: {numbers}.
+
+      Každé číslo lze použít nejvýše jednou.'
+    reason: '"Vypočítejte {target}" implies that the target number should be computed directly, which
+      misrepresents the task. The original English ''Calculate {target} using...'' is ambiguous and could
+      imply evaluating {target} as a computation, rather than constructing an expression equal to {target}.
+      This phrasing may mislead the solver into thinking they need to perform a calculation yielding {target}
+      from the numbers, rather than forming an expression. The verb ''vypočítejte'' is too strong and
+      suggests a direct computation, unlike ''create'' or ''find''. The instruction should focus on constructing
+      an expression, not calculating the target. The other two options avoid this by using ''vytvořte''
+      or ''najděte''.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[2]
+    from: 'Vytvořte výraz, který se rovná {target}, pomocí všech těchto čísel: {numbers}.
+
+      Každé číslo lze použít nejvýše jednou.'
+    to: 'Vytvořte aritmetický výraz, který se vyhodnotí na {target}, a použijte při tom všechna tato čísla:
+      {numbers}.
+
+      Každé číslo lze použít nejvýše jednou.'
+    reason: 'The Czech draft says ''pomocí všech těchto čísel'' (''using all of these numbers'') but the
+      English source says ''using all of these numbers: {numbers}'' with the condition ''at most once''.
+      However, the instruction is contradictory: requiring to use *all* numbers while allowing them to
+      be used *at most once* implies each must be used exactly once, which is consistent with the game
+      rules. The real issue is in the first sentence: ''Vytvořte výraz, který se rovná {target}'' — this
+      means ''create an expression that equals {target}'', which includes the target in the expression,
+      but according to the task description, the final expression should *not* include the target number
+      or an ''='' sign. The instruction should guide the solver to build an expression *evaluating to*
+      the target, not one that ''equals'' it in written form. This misphrasing could lead the solver to
+      include ''='' {target} in their answer, violating the required format. Thus, the Czech wording inaccurately
+      reflects the intended output format.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_templates:
+- 'Pomocí všech čísel {numbers} vytvořte výraz, který se rovná {target}.
+
+  Každé číslo můžete použít pouze jednou.'
+- 'Najděte způsob, jak získat {target} pomocí všech těchto čísel: {numbers}.
+
+  Každé číslo smíte použít pouze jednou.'
+- 'Vypočítejte {target} pomocí všech těchto čísel: {numbers}.
+
+  Každé číslo můžete použít nejvýše jednou.'
+question_format_template: '{question}
+
+
+  Pokyny pro formát konečné odpovědi:
+
+  1. Řešení zapište jako aritmetický výraz (bez znaménka ''='').
+
+  2. Do výrazu nezahrnujte cílové číslo.
+
+  3. Pro násobení použijte ''*''.
+
+  4. Pro dělení použijte ''/''.
+
+  5. Nezapisujte žádný další text ani formátování.
+
+  '

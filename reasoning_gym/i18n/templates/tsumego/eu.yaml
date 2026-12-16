@@ -1,0 +1,271 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    prompt_templates[1]: The Basque sentence 'zurien zenbait harri harrapatu behar ditu' implies an obligation
+      ('must capture'), while the English source is a question ('can you capture...?'), making the task
+      directive rather than interrogative. This changes the nature of the prompt from a challenge to a
+      command, altering the intended nuance.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[1], question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[2]
+    from: Hona hemen Go erronka bat. Beltzen rolan, zenbat zuri harri ahalik eta gehien harrapatu ahal
+      izango dituzu?
+    to: Hona hemen Go erronka bat. Beltzen rolan, nola harrapa ahal izango dituzu zuri harri ahalik eta
+      gehien?
+    reason: '''zenbat zuri harri ahalik eta gehien harrapatu ahal izango dituzu?'' implies a question
+      about the number of stones that can be captured, not how to capture them. The original asks ''how
+      can you capture'', which is about the method or move, not the quantity. This changes the task focus
+      from finding the correct move to estimating the maximum number captured, which is not equivalent.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Beltzak
+
+      O - Zuriak
+
+
+      Eman zure mugimendua koordenatuetan (adibidez, ''C4'' C zutabea, 4. lerroa)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Beltzak
+
+      O - Zuriak
+
+
+      Eman zure mugimendua koordenatuetan (adibidez, ''C3'' C zutabea, 3. lerroa)'
+    reason: The phrase 'C zutabea, 4. lerroa' in the example is incorrect because row 4 does not exist
+      in a standard 19x19 or smaller Go board shown in the examples (which only go up to row 3). While
+      this might be a placeholder, using '4. lerroa' when boards in examples have only 3 rows risks confusion.
+      Moreover, in context, saying 'C4' with row 4 is misleading if diagrams only show rows 1-3. The example
+      should use a valid coordinate within typical diagram bounds, e.g., 'C3', to avoid teaching incorrect
+      indexing.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[2]
+    from: Hona hemen Go erronka bat. Beltzen rolan, nola harrapa ahal izango dituzu zuri harri ahalik
+      eta gehien?
+    to: Hona hemen Go erronka bat. Beltzen rolan, nola harrapa ahal dituzu harri zuri ahalik eta gehien?
+    reason: '''harrapa ahal izango dituzu'' uses future conditional ''could you capture'', but the English
+      source asks ''how can you capture'' (present ability). The Basque draft changes the modality and
+      sounds less direct, which alters the task''s immediacy. Also, ''zuri harri'' should be ''harri zuriak''
+      for natural Basque word order.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Beltzak
+
+      O - Zuriak
+
+
+      Eman zure mugimendua koordenatuetan (adibidez, ''C3'' C zutabea, 3. lerroa)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Beltzak
+
+      O - Zuriak
+
+
+      Eman zure jokaldia koordenatuak erabiliz (adibidez, ''C4'')'
+    reason: '''Eman zure mugimendua koordenatuetan'' is understandable but ''zure mugimendua'' is an unnatural
+      translation of ''your move''; in Go context, ''mugimendua'' should be ''jokoa'' or ''jokaldi''.
+      Also, ''koordenatuetan'' is not standard; ''koordenatuak'' or ''koordenatuak erabiliz'' would be
+      better. The example uses ''C3'' but the instruction says ''C zutabea, 3. lerroa'' which is redundant
+      and awkward.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[1]
+    from: Go ariketa bat daukazue. Beltzek hurrengo mugimendua egiten dute - zurien harriak harrapa ditzakezu?
+    to: Go ariketa bat duzu. Beltzak hurrengo mugimendua egiten du - zurien zenbait harri harrapa ditzakezu?
+    reason: '''daukazue'' implies ''you have'' (plural or formal) but the context is instructional and
+      impersonal; ''daukazu'' or a restructuring would be more natural. The use of ''daukazue'' introduces
+      an unnecessary personal address, which is not in the English source and sounds unnatural in this
+      context.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Beltza
+
+      O - Zuria
+
+
+      Zure mugimendua koordenatuetan adierazi (adibidez, ''C4'' zutabea C, 4. lerroa)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Beltza
+
+      O - Zuria
+
+
+      Zure mugimendua koordenatuetan adierazi (adibidez, ''C4'' zutabea C, 4 lerroa)'
+    reason: In the Basque version, 'zutabea C, 4. lerroa' incorrectly places a period after the number
+      in '4. lerroa' — it should be '4 lerroa' without a period to match the format and avoid confusion
+      with decimal notation. The example 'C4' does not include a period, so the explanation should not
+      either.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[1]
+    from: Go ariketa bat duzu. Beltzak hurrengo mugimendua egiten du - zurien zenbait harri harrapa ditzakezu?
+    to: Go arazo bat daukazu. Beltzak hurrengo mugimendua du - zurien zenbait harri harrapatu behar ditu.
+    reason: The phrase 'zurien zenbait harri harrapa ditzakezu?' translates to 'can you capture some of
+      the white stones?' which slightly changes the original intent. The original English 'can you capture'
+      is rhetorical or suggestive, while the Basque version turns it into a direct question about ability
+      ('can you'), which may imply doubt about capability rather than posing a challenge. A more natural
+      and task-equivalent phrasing would use an imperative or infinitive form like '...harrapatzeko' or
+      '...harrapatu behar ditu' to match the instructional tone. Also, 'Go ariketa bat duzu' back-translates
+      to 'You have an exercise', which is less idiomatic than 'I have a Go problem for you' in a teaching
+      context; it should be more like 'Go arazo bat da' or 'Honako Go arazo hau:' to sound like a natural
+      prompt.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Beltza
+
+      O - Zuria
+
+
+      Zure mugimendua koordenatuetan adierazi (adibidez, ''C4'' zutabea C, 4 lerroa)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Beltza
+
+      O - Zuria
+
+
+      Adierazi zure mugimendua koordenatuetan (adibidez, ''C4'' C zutabea, 4. lerroa)'
+    reason: The phrase 'zutabea C, 4 lerroa' is unnatural Basque word order. The correct and natural way
+      would be 'C zutabea, 4. lerroa' (with the article and proper case marking). Also, '4 lerroa' lacks
+      the ordinal marker (should be '4.'). Furthermore, in the examples, the structure 'Zure mugimendua
+      koordenatuetan adierazi' is grammatically correct but slightly stilted; a more natural phrasing
+      would be 'Adierazi zure mugimendua koordenatuetan'. While the meaning is understandable, the unnatural
+      phrasing and incorrect word order reduce clarity and fluency in Basque.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+prompt_templates:
+- 'Tsumego garaia. Beltzek jokatzen du eta harriak harrapatu behar ditu.
+
+  Aurkitu mugimendu giltzarria.'
+- Go arazo bat daukazu. Beltzak hurrengo mugimendua du - zurien zenbait harri harrapatu behar ditu.
+- Hona hemen Go erronka bat. Beltz gisa jokatuz, nola harrapa ditzakezu zurien harri gehienak?
+question_template: '{prompt}
+
+
+  ```
+
+  {board}
+
+  ```
+
+
+  X - Beltza
+
+  O - Zuria
+
+
+  Adierazi zure mugimendua koordenatuetan (adibidez, ''C4'' C zutabea, 4. lerroa)'

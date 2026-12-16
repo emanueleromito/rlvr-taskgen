@@ -1,0 +1,249 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[3]: The phrase 'żżid 1s fil-grilja' (add 1s to the grid) is misleading — the task
+      is to fill the grid with 0s and 1s, not just add 1s. The Maltese draft omits any mention of 0s being
+      part of the filling process, which contradicts rule 1 that cells must contain either 1 or 0. Although
+      rule 1 is correctly stated later, the initial instruction suggests only placing 1s, which could
+      mislead the solver into thinking 0s are pre-filled or not to be modified. This changes the task's
+      meaning.
+    question_templates[6]: The phrase 'żżid 1s fil-grilja' (add 1s to the grid) again incorrectly implies
+      that only 1s are to be placed, ignoring that the grid must be filled with both 0s and 1s. While
+      rule 1 correctly states that cells must be filled with 1 or 0, the introductory sentence misrepresents
+      the task by suggesting action is only needed for 1s. This could lead a solver to believe the 0s
+      are fixed and only 1s are to be added, which is not accurate.
+    question_templates[9]: 'Same issue: ''żżid 1s fil-grilja'' (add 1s to the grid) fails to convey that
+      the task involves assigning both 0s and 1s to cells. The instruction focuses only on placing 1s,
+      which distorts the actual task of filling each cell with either a 0 or a 1. Even though rule 1 correctly
+      specifies filling with 1 or 0, the initial directive misleads by omission. This pattern across all
+      three examples shows a consistent flaw in the Maltese drafts.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[3], question_templates[6], question_templates[9].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[3]
+    from: "Hawn taħt grid ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. L-għan tiegħek hu li iżżomm\
+      \ 1s fil-grid biex is-sommi pponderati tar-ringieli u l-kolonni jikkonformaw mal-konstrajnts mogħtija.\
+      \ Sommi tar-ringieli: {row_sums}. Sommi tal-kolonni: {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha\
+      \ tkun tkompli b'1 jew 0.\n  2. Il-piż ta' 1 f'ringiela huwa l-ismijja tal-kolonna tagħha (1 sa\
+      \ {n_cols}).\n  3. Il-piż ta' 1 f'kolonna huwa l-ismijja tar-ringiela tagħha (1 sa {n_rows}).\n\
+      \  4. Is-somma tal-1s pponderati f'kull ringiela trid tkun ugwali mal-konstrajnt tar-ringiela.\n\
+      \  5. Is-somma tal-1s pponderati f'kull kolonna trid tkun ugwali mal-konstrajnt tal-kolonna.\n2.\
+      \ Input:\n{puzzle}"
+    to: "Hawn taħt grid ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. L-għan tiegħek hu li iżżomm\
+      \ 1s fil-grid biex is-sommi pponderati tar-ringieli u l-kolonni jikkonformaw mal-konstrajnts mogħtija.\
+      \ Sommi tar-ringieli: {row_sums}. Sommi tal-kolonni: {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha\
+      \ tkun tkompli b'1 jew 0.\n  2. Il-piż ta' 1 f'ringiela huwa n-numru tal-kolonna tagħha (1 sa {n_cols}).\n\
+      \  3. Il-piż ta' 1 f'kolonna huwa n-numru tar-ringiela tagħha (1 sa {n_rows}).\n  4. Is-somma tal-1s\
+      \ pponderati f'kull ringiela trid tkun ugwali mal-konstrajnt tar-ringiela.\n  5. Is-somma tal-1s\
+      \ pponderati f'kull kolonna trid tkun ugwali mal-konstrajnt tal-kolonna.\n2. Input:\n{puzzle}"
+    reason: '''l-ismijja tal-kolonna'' and ''l-ismijja tar-ringiela'' are incorrect; ''ismijja'' means
+      ''names'', but the intended meaning is ''number'' or ''index''. The correct term should be ''numru''
+      or ''pożizzjoni''. This leads to a wrong meaning in rules 2 and 3.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[6]
+    from: "Ara dan il-grid ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. Trid iżżomm 1s fil-grid biex\
+      \ is-sommi pponderati jikkonformaw mal-konstrajnts. Sommi tar-ringieli: {row_sums}. Sommi tal-kolonni:\
+      \ {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha tkun tkompli b'1 jew 0.\n  2. 1 fil-pożizzjoni\
+      \ j tal-kolonna jagħti j punti għas-somma tar-ringiela tagħha.\n  3. 1 fil-pożizzjoni i tar-ringiela\
+      \ jagħti i punti għas-somma tal-kolonna tagħha.\n  4. Is-somma pponderata ta' kull ringiela trid\
+      \ tkun ugwali mal-valur tal-konstrajnt tagħha.\n  5. Is-somma pponderata ta' kull kolonna trid tkun\
+      \ ugwali mal-valur tal-konstrajnt tagħha.\n2. Input:\n{puzzle}"
+    to: "Ara dan il-grid ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. Trid iżżomm 1s fil-grid biex\
+      \ is-sommi pponderati jikkonformaw mal-konstrajnts. Sommi tar-ringieli: {row_sums}. Sommi tal-kolonni:\
+      \ {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha tkun tkompli b'1 jew 0.\n  2. 1 f'kolonna numru\
+      \ j (pożizzjoni j) jagħti j punti għas-somma tar-ringiela.\n  3. 1 f'ringiela numru i (pożizzjoni\
+      \ i) jagħti i punti għas-somma tal-kolonna.\n  4. Is-somma pponderata ta' kull ringiela trid tkun\
+      \ ugwali mal-valur tal-konstrajnt tagħha.\n  5. Is-somma pponderata ta' kull kolonna trid tkun ugwali\
+      \ mal-valur tal-konstrajnt tagħha.\n2. Input:\n{puzzle}"
+    reason: The phrase '1 fil-pożizzjoni j tal-kolonna jagħti j punti għas-somma tar-ringiela tagħha'
+      is ambiguous and misleading. It incorrectly suggests that the column position j contributes to the
+      row sum without clearly specifying that it's the column index of the cell. The phrasing should link
+      the weight to the column index in the row context, as in earlier correct versions. This could confuse
+      the solver about how weights are computed.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[9]
+    from: "Ara dan il-grid ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. L-għan tiegħek hu li iżżomm\
+      \ 1s fil-grid biex is-sommi pponderati jikkonformaw mal-konstrajnts mogħtija: sommi tar-ringieli\
+      \ {row_sums} u sommi tal-kolonni {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha tkun mimlija b'1\
+      \ jew 0.\n  2. Il-piż ta' 1 f'ringiela huwa l-ismijja tal-kolonna tagħha (1 sa {n_cols}).\n  3.\
+      \ Il-piż ta' 1 f'kolonna huwa l-ismijja tar-ringiela tagħha (1 sa {n_rows}).\n  4. Is-somma pponderata\
+      \ ta' kull ringiela trid tkun ugwali mal-konstrajnt tagħha.\n  5. Is-somma pponderata ta' kull kolonna\
+      \ trid tkun ugwali mal-konstrajnt tagħha.\n2. Input:\n{puzzle}"
+    to: "Ara dan il-grid ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. L-għan tiegħek hu li iżżomm\
+      \ 1s fil-grid biex is-sommi pponderati jikkonformaw mal-konstrajnts mogħtija: sommi tar-ringieli\
+      \ {row_sums} u sommi tal-kolonni {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha tkun mimlija b'1\
+      \ jew 0.\n  2. Il-piż ta' 1 f'ringiela huwa n-numru tal-kolonna tagħha (1 sa {n_cols}).\n  3. Il-piż\
+      \ ta' 1 f'kolonna huwa n-numru tar-ringiela tagħha (1 sa {n_rows}).\n  4. Is-somma pponderata ta'\
+      \ kull ringiela trid tkun ugwali mal-konstrajnt tagħha.\n  5. Is-somma pponderata ta' kull kolonna\
+      \ trid tkun ugwali mal-konstrajnt tagħha.\n2. Input:\n{puzzle}"
+    reason: '''l-ismijja tal-kolonna'' and ''l-ismijja tar-ringiela'' are wrong; ''ismijja'' means ''names'',
+      but the context requires ''numru'' or ''pożizzjoni''. This results in a nonsensical instruction,
+      as weights are based on numerical position, not names. The error appears in rules 2 and 3, making
+      the task unclear.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[3]
+    from: "Hawn taħt grid ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. L-għan tiegħek hu li iżżomm\
+      \ 1s fil-grid biex is-sommi pponderati tar-ringieli u l-kolonni jikkonformaw mal-konstrajnts mogħtija.\
+      \ Sommi tar-ringieli: {row_sums}. Sommi tal-kolonni: {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha\
+      \ tkun tkompli b'1 jew 0.\n  2. Il-piż ta' 1 f'ringiela huwa n-numru tal-kolonna tagħha (1 sa {n_cols}).\n\
+      \  3. Il-piż ta' 1 f'kolonna huwa n-numru tar-ringiela tagħha (1 sa {n_rows}).\n  4. Is-somma tal-1s\
+      \ pponderati f'kull ringiela trid tkun ugwali mal-konstrajnt tar-ringiela.\n  5. Is-somma tal-1s\
+      \ pponderati f'kull kolonna trid tkun ugwali mal-konstrajnt tal-kolonna.\n2. Input:\n{puzzle}"
+    to: "Hawn taħt grilja ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. L-għan tiegħek hu li żżid\
+      \ 1s fil-grilja biex is-sommi pponderati tar-ringieli u l-kolonni jikkonformaw ma' dak li jkun meħtieġ.\
+      \ Sommi tar-ringieli: {row_sums}. Sommi tal-kolonni: {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha\
+      \ tkun tkompli b'1 jew 0.\n  2. Il-piż ta' 1 f'ringiela huwa n-numru tal-kolonna tagħha (1 sa {n_cols}).\n\
+      \  3. Il-piż ta' 1 f'kolonna huwa n-numru tar-ringiela tagħha (1 sa {n_rows}).\n  4. Is-somma tal-1s\
+      \ pponderati f'kull ringiela trid tkun ugwali mal-konstrazzjoni tar-ringiela.\n  5. Is-somma tal-1s\
+      \ pponderati f'kull kolonna trid tkun ugwali mal-konstrazzjoni tal-kolonna.\n2. Input:\n{puzzle}"
+    reason: The word 'konstrajnts' is an unassimilated English loanword and is unnatural in Maltese; the
+      correct and natural term would be 'konstrazzi' or 'dak li jkun meħtieġ'. Its repeated use (3 times)
+      makes the text read unnaturally. Additionally, 'iżżomm 1s' is incorrect; 'żżomm' means 'keep', but
+      the intended meaning is 'to place' or 'to insert', so 'żid' or 'daħħal' should be used instead.
+      The phrase 'jikkonformaw mal-konstrajnts mogħtija' is both unnatural and semantically awkward.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[6]
+    from: "Ara dan il-grid ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. Trid iżżomm 1s fil-grid biex\
+      \ is-sommi pponderati jikkonformaw mal-konstrajnts. Sommi tar-ringieli: {row_sums}. Sommi tal-kolonni:\
+      \ {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha tkun tkompli b'1 jew 0.\n  2. 1 f'kolonna numru\
+      \ j (pożizzjoni j) jagħti j punti għas-somma tar-ringiela.\n  3. 1 f'ringiela numru i (pożizzjoni\
+      \ i) jagħti i punti għas-somma tal-kolonna.\n  4. Is-somma pponderata ta' kull ringiela trid tkun\
+      \ ugwali mal-valur tal-konstrajnt tagħha.\n  5. Is-somma pponderata ta' kull kolonna trid tkun ugwali\
+      \ mal-valur tal-konstrajnt tagħha.\n2. Input:\n{puzzle}"
+    to: "Ara din il-grilja ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. Trid iżżid 1s fil-grilja\
+      \ biex is-sommi pponderati jitwieldu skont il-konstrazzjonijiet. Sommi tar-ringieli: {row_sums}.\
+      \ Sommi tal-kolonni: {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha tkun tkompli b'1 jew 0.\n\
+      \  2. 1 fil-kolonna j (pożizzjoni j) jagħti j punti għas-somma tar-ringiela.\n  3. 1 fir-ringiela\
+      \ i (pożizzjoni i) jagħti i punti għas-somma tal-kolonna.\n  4. Is-somma pponderata ta' kull ringiela\
+      \ trid tkun ugwali mal-valur tal-konstrazzjoni tagħha.\n  5. Is-somma pponderata ta' kull kolonna\
+      \ trid tkun ugwali mal-valur tal-konstrazzjoni tagħha.\n2. Input:\n{puzzle}"
+    reason: The phrase 'Ara dan il-grid' uses the English word 'grid' instead of the Maltese 'grilja',
+      which is the standard term. This is unnatural in Maltese. Also, 'kolonna numru j (pożizzjoni j)'
+      and 'ringiela numru i (pożizzjoni i)' are awkward and redundant; 'numru' and 'pożizzjoni' should
+      not both be used. The phrasing 'jagħti j punti għas-somma tar-ringiela' is acceptable but slightly
+      informal; however, the bigger issue is the unnatural mixing of English 'grid' and the overly literal
+      translation of 'position'. The back-translation shows 'Here is', but the Maltese starts with imperatives,
+      creating a mismatch in tone.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[9]
+    from: "Ara dan il-grid ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. L-għan tiegħek hu li iżżomm\
+      \ 1s fil-grid biex is-sommi pponderati jikkonformaw mal-konstrajnts mogħtija: sommi tar-ringieli\
+      \ {row_sums} u sommi tal-kolonni {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha tkun mimlija b'1\
+      \ jew 0.\n  2. Il-piż ta' 1 f'ringiela huwa n-numru tal-kolonna tagħha (1 sa {n_cols}).\n  3. Il-piż\
+      \ ta' 1 f'kolonna huwa n-numru tar-ringiela tagħha (1 sa {n_rows}).\n  4. Is-somma pponderata ta'\
+      \ kull ringiela trid tkun ugwali mal-konstrajnt tagħha.\n  5. Is-somma pponderata ta' kull kolonna\
+      \ trid tkun ugwali mal-konstrajnt tagħha.\n2. Input:\n{puzzle}"
+    to: "Ara din il-grilja ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. L-għan tiegħek hu li żżid\
+      \ 1s fil-grilja biex is-sommi pponderati jitwieldu skont il-konstrazzjonijiet mogħtija: sommi tar-ringieli\
+      \ {row_sums} u sommi tal-kolonni {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha tkun mimlija b'1\
+      \ jew 0.\n  2. Il-piż ta' 1 f'ringiela huwa n-numru tal-kolonna tagħha (1 sa {n_cols}).\n  3. Il-piż\
+      \ ta' 1 f'kolonna huwa n-numru tar-ringiela tagħha (1 sa {n_rows}).\n  4. Is-somma pponderata ta'\
+      \ kull ringiela trid tkun ugwali mal-konstrazzjoni tagħha.\n  5. Is-somma pponderata ta' kull kolonna\
+      \ trid tkun ugwali mal-konstrazzjoni tagħha.\n2. Input:\n{puzzle}"
+    reason: 'Same issues as the others: ''Ara dan il-grid'' uses the English ''grid'' instead of ''grilja''.
+      Also, ''konstrajnts'' is again used instead of a proper Maltese term like ''konstrazzi'' or ''dak
+      li jkun meħtieġ''. The verb ''iżżomm'' is again incorrect for ''place''; it should be ''żid'' or
+      ''daħħal''. While the structure is clear, these lexical choices make the text sound like a direct,
+      unnatural translation rather than natural Maltese as a teacher would write it.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 3
+question_templates:
+- "Għandek grid ta' {n_rows} x {n_cols} li jirrappreżenta puzzlu Kukurasu. F'dan il-puzzlu, trid iżżomm\
+  \ 1s fil-grid biex is-somma pponderata ta' kull ringiela u kolonna tikkonforma mal-konstrajnts mogħtija.\
+  \ Is-sommi tar-ringieli huma {row_sums} u dawk tal-kolonni huma {col_sums}.\n1. Regoli:\n  1. Kull ċella\
+  \ tista' tkun tkompli b'1 jew 0.\n  2. Il-piż ta' 1 f'ringiela huwa l-pożizzjoni tal-kolonna tagħha\
+  \ (1 sa {n_cols}).\n  3. Il-piż ta' 1 f'kolonna huwa l-pożizzjoni tar-ringiela tagħha (1 sa {n_rows}).\n\
+  \  4. Is-somma pponderata ta' kull ringiela trid tkun ugwali għall-konstrajnt tar-ringiela respektiva.\n\
+  \  5. Is-somma pponderata ta' kull kolonna trid tkun ugwali għall-konstrajnt tal-kolonna respektiva.\n\
+  2. Input:\n{puzzle}"
+- "Dan huwa grid ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. Il-ħolm tiegħek hu li timla l-grid\
+  \ b'1s u 0s biex is-sommi pponderati jikkonformaw mal-konstrajnts mogħtija. Is-sommi tar-ringieli huma\
+  \ {row_sums} u dawk tal-kolonni huma {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha tkun tkompli b'1\
+  \ jew 0.\n  2. F'kull ringiela, 1 fil-pożizzjoni j jagħti j punti għas-somma tar-ringiela (il-pożizzjonijiet\
+  \ huma minn 1 sa {n_cols}).\n  3. F'kull kolonna, 1 fil-pożizzjoni i jagħti i punti għas-somma tal-kolonna\
+  \ (il-pożizzjonijiet huma minn 1 sa {n_rows}).\n  4. Is-somma pponderata ta' kull ringiela trid tkun\
+  \ ugwali mal-valur tal-konstrajnt tagħha.\n  5. Is-somma pponderata ta' kull kolonna trid tkun ugwali\
+  \ mal-valur tal-konstrajnt tagħha.\n2. Input:\n{puzzle}"
+- "Qed tippreżentak grid ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. L-għan hu li iżżomm 1s fil-grid\
+  \ biex is-sommi pponderati tar-ringieli u l-kolonni jikkonformaw mal-konstrajnts mogħtija: sommi tar-ringieli\
+  \ {row_sums} u sommi tal-kolonni {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha tkun mimlija b'1 jew\
+  \ 0.\n  2. 1 fil-kolonna j ta' kull ringiela jagħti j punti għas-somma tar-ringiela (j huwa minn 1 sa\
+  \ {n_cols}).\n  3. 1 fir-ringiela i ta' kull kolonna jagħti i punti għas-somma tal-kolonna (i huwa minn\
+  \ 1 sa {n_rows}).\n  4. Is-somma pponderata ta' kull ringiela trid tkun ugwali mal-valur tal-konstrajnt\
+  \ tagħha.\n  5. Is-somma pponderata ta' kull kolonna trid tkun ugwali mal-valur tal-konstrajnt tagħha.\n\
+  2. Input:\n{puzzle}"
+- "Hawn taħt grilja ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. L-għan tiegħek hu li żżid 1s fil-grilja\
+  \ biex is-sommi pponderati tar-ringieli u l-kolonni jikkonformaw ma' dak li jkun meħtieġ. Sommi tar-ringieli:\
+  \ {row_sums}. Sommi tal-kolonni: {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha tkun tkompli b'1 jew\
+  \ 0.\n  2. Il-piż ta' 1 f'ringiela huwa n-numru tal-kolonna tagħha (1 sa {n_cols}).\n  3. Il-piż ta'\
+  \ 1 f'kolonna huwa n-numru tar-ringiela tagħha (1 sa {n_rows}).\n  4. Is-somma tal-1s pponderati f'kull\
+  \ ringiela trid tkun ugwali mal-konstrazzjoni tar-ringiela.\n  5. Is-somma tal-1s pponderati f'kull\
+  \ kolonna trid tkun ugwali mal-konstrazzjoni tal-kolonna.\n2. Input:\n{puzzle}"
+- "Dan huwa puzzlu loġiku Kukurasu b'misura {n_rows} x {n_cols}. Trid iżżomm 1s fil-grid biex is-sommi\
+  \ pponderati jikkonformaw mal-konstrajnts. Sommi tar-ringieli: {row_sums}. Sommi tal-kolonni: {col_sums}.\n\
+  1. Regoli:\n  1. Kull ċella tista' tkun mimlija b'1 jew 0.\n  2. 1 fil-pożizzjoni j ta' ringiela jagħti\
+  \ j punti għas-somma tar-ringiela.\n  3. 1 fil-pożizzjoni i ta' kolonna jagħti i punti għas-somma tal-kolonna.\n\
+  \  4. Is-somma pponderata ta' kull ringiela trid tkun ugwali mal-valur tal-konstrajnt tagħha.\n  5.\
+  \ Is-somma pponderata ta' kull kolonna trid tkun ugwali mal-valur tal-konstrajnt tagħha.\n2. Input:\n\
+  {puzzle}"
+- "Qed nippreżentak grid ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. Il-ħolm tiegħek hu li iżżomm\
+  \ 1s fil-grid biex is-sommi pponderati jikkonformaw mal-konstrajnts mogħtija: sommi tar-ringieli {row_sums}\
+  \ u sommi tal-kolonni {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha tkun mimlija b'1 jew 0.\n  2.\
+  \ F'kull ringiela, 1 fil-pożizzjoni j għandu piż ta' j (fejn j huwa minn 1 sa {n_cols}).\n  3. F'kull\
+  \ kolonna, 1 fil-pożizzjoni i għandu piż ta' i (fejn i huwa minn 1 sa {n_rows}).\n  4. Is-somma pponderata\
+  \ ta' kull ringiela trid tkun ugwali mal-konstrajnt tagħha.\n  5. Is-somma pponderata ta' kull kolonna\
+  \ trid tkun ugwali mal-konstrajnt tagħha.\n2. Input:\n{puzzle}"
+- "Ara din il-grilja ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. Trid iżżid 1s fil-grilja biex is-sommi\
+  \ pponderati jitwieldu skont il-konstrazzjonijiet. Sommi tar-ringieli: {row_sums}. Sommi tal-kolonni:\
+  \ {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha tkun tkompli b'1 jew 0.\n  2. 1 fil-kolonna j (pożizzjoni\
+  \ j) jagħti j punti għas-somma tar-ringiela.\n  3. 1 fir-ringiela i (pożizzjoni i) jagħti i punti għas-somma\
+  \ tal-kolonna.\n  4. Is-somma pponderata ta' kull ringiela trid tkun ugwali mal-valur tal-konstrazzjoni\
+  \ tagħha.\n  5. Is-somma pponderata ta' kull kolonna trid tkun ugwali mal-valur tal-konstrazzjoni tagħha.\n\
+  2. Input:\n{puzzle}"
+- "Għandek grid ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. L-għan tiegħek hu li iżżomm 1s fil-grid\
+  \ biex is-sommi pponderati jikkonformaw mal-konstrajnts mogħtija: sommi tar-ringieli {row_sums} u sommi\
+  \ tal-kolonni {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha tkun mimlija b'1 jew 0.\n  2. Il-piż\
+  \ ta' 1 f'ringiela huwa l-pożizzjoni tal-kolonna tagħha (1 sa {n_cols}).\n  3. Il-piż ta' 1 f'kolonna\
+  \ huwa l-pożizzjoni tar-ringiela tagħha (1 sa {n_rows}).\n  4. Is-somma pponderata ta' kull ringiela\
+  \ trid tkun ugwali mal-konstrajnt tagħha.\n  5. Is-somma pponderata ta' kull kolonna trid tkun ugwali\
+  \ mal-konstrajnt tagħha.\n2. Input:\n{puzzle}"
+- "Dan il-grid b'misura {n_rows} x {n_cols} jirrappreżenta puzzlu Kukurasu. Il-ħolm tiegħek hu li iżżomm\
+  \ 1s fil-grid biex is-sommi pponderati jikkonformaw mal-konstrajnts. Sommi tar-ringieli: {row_sums}.\
+  \ Sommi tal-kolonni: {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha tkun tkompli b'1 jew 0.\n  2.\
+  \ 1 fil-pożizzjoni j ta' ringiela jagħti j punti għas-somma tar-ringiela.\n  3. 1 fil-pożizzjoni i ta'\
+  \ kolonna jagħti i punti għas-somma tal-kolonna.\n  4. Is-somma pponderata ta' kull ringiela trid tkun\
+  \ ugwali mal-valur tal-konstrajnt tagħha.\n  5. Is-somma pponderata ta' kull kolonna trid tkun ugwali\
+  \ mal-valur tal-konstrajnt tagħha.\n2. Input:\n{puzzle}"
+- "Ara din il-grilja ta' puzzlu Kukurasu b'misura {n_rows} x {n_cols}. L-għan tiegħek hu li żżid 1s fil-grilja\
+  \ biex is-sommi pponderati jitwieldu skont il-konstrazzjonijiet mogħtija: sommi tar-ringieli {row_sums}\
+  \ u sommi tal-kolonni {col_sums}.\n1. Regoli:\n  1. Kull ċella għandha tkun mimlija b'1 jew 0.\n  2.\
+  \ Il-piż ta' 1 f'ringiela huwa n-numru tal-kolonna tagħha (1 sa {n_cols}).\n  3. Il-piż ta' 1 f'kolonna\
+  \ huwa n-numru tar-ringiela tagħha (1 sa {n_rows}).\n  4. Is-somma pponderata ta' kull ringiela trid\
+  \ tkun ugwali mal-konstrazzjoni tagħha.\n  5. Is-somma pponderata ta' kull kolonna trid tkun ugwali\
+  \ mal-konstrazzjoni tagħha.\n2. Input:\n{puzzle}"

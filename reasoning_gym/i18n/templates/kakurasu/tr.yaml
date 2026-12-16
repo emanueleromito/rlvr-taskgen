@@ -1,0 +1,88 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- "{n_rows} x {n_cols} boyutlarında bir Kukurasu bulmacası veriliyor. Bu bulmacada, her satır ve sütunun\
+  \ ağırlıklı toplamının verilen kısıtlara uyacak şekilde ızgaraya 1'ler yerleştirmeniz gerekiyor. Satır\
+  \ toplamları {row_sums}, sütun toplamları ise {col_sums}.\n1. Kurallar:\n  1. Her hücrede ya 1 ya da\
+  \ 0 olabilir.\n  2. Bir satırdaki 1'in ağırlığı, bulunduğu sütun numarasıdır (1'den {n_cols}'a kadar).\n\
+  \  3. Bir sütundaki 1'in ağırlığı, bulunduğu satır numarasıdır (1'den {n_rows}'a kadar).\n  4. Her satırın\
+  \ ağırlıklı toplamı, karşılık gelen satır kısıtına eşit olmalıdır.\n  5. Her sütunun ağırlıklı toplamı,\
+  \ karşılık gelen sütun kısıtına eşit olmalıdır.\n2. Girdi:\n{puzzle}"
+- "{n_rows} x {n_cols} boyutlarında bir Kukurasu bulmacası ızgarası veriliyor. Göreviniz, ağırlıklı toplamların\
+  \ verilen kısıtlara uyacak şekilde ızgarayı 1 ve 0'larla doldurmaktır. Satır toplamları {row_sums},\
+  \ sütun toplamları ise {col_sums}.\n1. Kurallar:\n  1. Her hücrede ya 1 ya da 0 olmalıdır.\n  2. Her\
+  \ satırda, j konumundaki bir 1, o satırın toplamına j puan ekler (konumlar 1'den başlar).\n  3. Her\
+  \ sütunda, i konumundaki bir 1, o sütunun toplamına i puan ekler (konumlar 1'den başlar).\n  4. Her\
+  \ satırın ağırlıklı toplamı, kısıt değerine eşit olmalıdır.\n  5. Her sütunun ağırlıklı toplamı, kısıt\
+  \ değerine eşit olmalıdır.\n2. Girdi:\n{puzzle}"
+- "{n_rows} x {n_cols} boyutlarında bir Kukurasu bulmacası ızgarasıyla karşı karşıyasınız. Amacınız, satır\
+  \ ve sütunların ağırlıklı toplamlarının verilen kısıtlara uyacak şekilde ızgaraya 1'ler yerleştirmektir:\
+  \ satır toplamları {row_sums}, sütun toplamları {col_sums}.\n1. Kurallar:\n  1. Her hücrede ya 1 ya\
+  \ da 0 olmalıdır.\n  2. Herhangi bir satırda, j sütunundaki bir 1, o satırın toplamına j puan ekler\
+  \ (j, 1'den {n_cols}'a kadar değişir).\n  3. Herhangi bir sütunda, i satırındaki bir 1, o sütunun toplamına\
+  \ i puan ekler (i, 1'den {n_rows}'a kadar değişir).\n  4. Her satırın ağırlıklı toplamı, kısıt değerine\
+  \ eşit olmalıdır.\n  5. Her sütunun ağırlıklı toplamı, kısıt değerine eşit olmalıdır.\n2. Girdi:\n{puzzle}"
+- "Aşağıda {n_rows} x {n_cols} boyutlarında bir Kukurasu bulmacası ızgarası bulunmaktadır. Amacınız, satır\
+  \ ve sütunların ağırlıklı toplamlarının verilen kısıtlara uyacak şekilde ızgaraya 1'ler yerleştirmektir.\
+  \ Satır toplamları: {row_sums}. Sütun toplamları: {col_sums}.\n1. Kurallar:\n  1. Her hücrede ya 1 ya\
+  \ da 0 olmalıdır.\n  2. Bir satırdaki 1'in ağırlığı, bulunduğu sütun numarasına eşittir (1'den {n_cols}'a\
+  \ kadar).\n  3. Bir sütundaki 1'in ağırlığı, bulunduğu satır numarasına eşittir (1'den {n_rows}'a kadar).\n\
+  \  4. Her satırdaki ağırlıklı 1'lerin toplamı, satır kısıtına eşit olmalıdır.\n  5. Her sütundaki ağırlıklı\
+  \ 1'lerin toplamı, sütun kısıtına eşit olmalıdır.\n2. Girdi:\n{puzzle}"
+- "İşte {n_rows} x {n_cols} boyutlarında bir Kukurasu mantık bulmacası. Ağırlıklı toplamların kısıtlara\
+  \ uyacak şekilde ızgaraya 1'ler yerleştirmeniz gerekiyor. Satır toplamları: {row_sums}. Sütun toplamları:\
+  \ {col_sums}.\n1. Kurallar:\n  1. Her hücrede ya 1 ya da 0 olabilir.\n  2. Bir satırın j. konumundaki\
+  \ bir 1, o satırın toplamına j puan ekler.\n  3. Bir sütunun i. konumundaki bir 1, o sütunun toplamına\
+  \ i puan ekler.\n  4. Her satırın ağırlıklı toplamı, kısıt değerine eşit olmalıdır.\n  5. Her sütunun\
+  \ ağırlıklı toplamı, kısıt değerine eşit olmalıdır.\n2. Girdi:\n{puzzle}"
+- "Size {n_rows} x {n_cols} boyutlarında bir Kukurasu bulmacası sunuyorum. Göreviniz, ağırlıklı toplamların\
+  \ verilen kısıtlara uyacak şekilde ızgaraya 1'ler yerleştirmektir: satır toplamları {row_sums}, sütun\
+  \ toplamları {col_sums}.\n1. Kurallar:\n  1. Her hücrede ya 1 ya da 0 olmalıdır.\n  2. Her satırda,\
+  \ j konumundaki bir 1'in ağırlığı j'dir (j, 1'den {n_cols}'a kadar değişir).\n  3. Her sütunda, i konumundaki\
+  \ bir 1'in ağırlığı i'dir (i, 1'den {n_rows}'a kadar değişir).\n  4. Her satırın ağırlıklı toplamı,\
+  \ kısıtına eşit olmalıdır.\n  5. Her sütunun ağırlıklı toplamı, kısıtına eşit olmalıdır.\n2. Girdi:\n\
+  {puzzle}"
+- "{n_rows} x {n_cols} boyutlarında bu Kukurasu bulmacası ızgarasını inceleyin. Ağırlıklı toplamların\
+  \ kısıtlara uyacak şekilde ızgaraya 1'ler yerleştirmeniz gerekiyor. Satır toplamları: {row_sums}. Sütun\
+  \ toplamları: {col_sums}.\n1. Kurallar:\n  1. Her hücrede ya 1 ya da 0 olmalıdır.\n  2. j sütun konumundaki\
+  \ bir 1, bulunduğu satırın toplamına j puan ekler.\n  3. i satır konumundaki bir 1, bulunduğu sütunun\
+  \ toplamına i puan ekler.\n  4. Her satırın ağırlıklı toplamı, kısıt değerine eşit olmalıdır.\n  5.\
+  \ Her sütunun ağırlıklı toplamı, kısıt değerine eşit olmalıdır.\n2. Girdi:\n{puzzle}"
+- "{n_rows} x {n_cols} boyutlarında bir Kukurasu bulmacası ızgaranız var. Amacınız, ağırlıklı toplamların\
+  \ verilen kısıtlara uyacak şekilde ızgaraya 1'ler yerleştirmektir: satır toplamları {row_sums}, sütun\
+  \ toplamları {col_sums}.\n1. Kurallar:\n  1. Her hücrede ya 1 ya da 0 olmalıdır.\n  2. Bir satırdaki\
+  \ 1'in ağırlığı, bulunduğu sütun numarasıdır (1'den {n_cols}'a kadar).\n  3. Bir sütundaki 1'in ağırlığı,\
+  \ bulunduğu satır numarasıdır (1'den {n_rows}'a kadar).\n  4. Her satırın ağırlıklı toplamı, kısıtına\
+  \ eşit olmalıdır.\n  5. Her sütunun ağırlıklı toplamı, kısıtına eşit olmalıdır.\n2. Girdi:\n{puzzle}"
+- "Bu {n_rows} x {n_cols} boyutlarındaki ızgara bir Kukurasu bulmacasını temsil ediyor. Göreviniz, ağırlıklı\
+  \ toplamların kısıtlara uyacak şekilde ızgaraya 1'ler yerleştirmektir. Satır toplamları: {row_sums}.\
+  \ Sütun toplamları: {col_sums}.\n1. Kurallar:\n  1. Her hücrede ya 1 ya da 0 olmalıdır.\n  2. Bir satırın\
+  \ j. konumundaki bir 1, o satırın toplamına j puan ekler.\n  3. Bir sütunun i. konumundaki bir 1, o\
+  \ sütunun toplamına i puan ekler.\n  4. Her satırın ağırlıklı toplamı, kısıt değerine eşit olmalıdır.\n\
+  \  5. Her sütunun ağırlıklı toplamı, kısıt değerine eşit olmalıdır.\n2. Girdi:\n{puzzle}"
+- "{n_rows} x {n_cols} boyutlarındaki bu Kukurasu bulmacası ızgarasını inceleyin. Amacınız, ağırlıklı\
+  \ toplamların verilen kısıtlara uyacak şekilde ızgaraya 1'ler yerleştirmektir: satır toplamları {row_sums},\
+  \ sütun toplamları {col_sums}.\n1. Kurallar:\n  1. Her hücrede ya 1 ya da 0 olmalıdır.\n  2. Bir satırdaki\
+  \ 1'in ağırlığı, bulunduğu sütun numarasına eşittir (1'den {n_cols}'a kadar).\n  3. Bir sütundaki 1'in\
+  \ ağırlığı, bulunduğu satır numarasına eşittir (1'den {n_rows}'a kadar).\n  4. Her satırın ağırlıklı\
+  \ toplamı, kısıtına eşit olmalıdır.\n  5. Her sütunun ağırlıklı toplamı, kısıtına eşit olmalıdır.\n\
+  2. Girdi:\n{puzzle}"

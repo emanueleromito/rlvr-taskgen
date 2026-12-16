@@ -1,0 +1,222 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    prompt_templates[2]: 'The phrase ''alle disse tal'' implies ''all of these numbers'', which conflicts
+      with ''højst én gang'' (at most once). The original English allows using the numbers at most once,
+      not necessarily all. This creates a contradiction: ''alle'' (all) requires using every number, while
+      ''at most once'' permits omitting some. Thus, the meaning differs from the source.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[2], question_format_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_format_template
+    from: '{question}
+
+
+      Endelige svarformat-instruktioner:
+
+      1. Angiv din løsning som et regnestykke (uden ''=''-tegn).
+
+      2. Inkluder ikke måltallet i regnestykket.
+
+      3. Brug ''*'' til multiplikation.
+
+      4. Brug ''/'' til division.
+
+      5. Inkluder ingen anden tekst eller formatering.
+
+      '
+    to: '{question}
+
+
+      Endelige svarformat-instruktioner:
+
+      1. Angiv din løsning som et regnestykke (uden ''=''-tegn).
+
+      2. Inkluder ikke målværdien i regnestykket.
+
+      3. Brug ''*'' til multiplikation.
+
+      4. Brug ''/'' til division.
+
+      5. Inkluder ingen anden tekst eller formatering.
+
+      '
+    reason: The term "måltallet" in point 2 is incorrect; it should be "målsifferet" or "målværdien".
+      "Måltal" is not a standard Danish word in this context and sounds unnatural or confusing. The correct
+      and natural term would be "målværdien" (the target value) or simply "tallet {target}". This affects
+      clarity and register, making it less suitable for a student instruction.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_format_template
+    from: '{question}
+
+
+      Endelige svarformat-instruktioner:
+
+      1. Angiv din løsning som et regnestykke (uden ''=''-tegn).
+
+      2. Inkluder ikke målværdien i regnestykket.
+
+      3. Brug ''*'' til multiplikation.
+
+      4. Brug ''/'' til division.
+
+      5. Inkluder ingen anden tekst eller formatering.
+
+      '
+    to: '{question}
+
+
+      Svarformatering:
+
+      1. Angiv din løsning som et aritmetisk udtryk (uden ''=''-tegn).
+
+      2. Inkluder ikke det ønskede tal i udtrykket.
+
+      3. Brug ''*'' til multiplikation.
+
+      4. Brug ''/'' til division.
+
+      5. Inkluder ingen anden tekst eller formatering.
+
+      '
+    reason: '''Endelige svarformat-instruktioner'' is unnatural and overly literal; a more natural Danish
+      phrasing would be ''Formatering af slutresultat'' or ''Svarformatering''. The term ''regnestykke''
+      is colloquial and informal—while common in primary education, it is less appropriate for a general
+      or formal problem-solving context where ''aritmetisk udtryk'' or ''matematisk udtryk'' would be
+      more precise and natural. Additionally, ''målværdien'' is understandable but less idiomatic than
+      ''målnummeret'' or ''det ønskede tal''; ''målværdi'' sounds like a direct translation of ''target
+      value'' and is not commonly used in this context in Danish. The examples also show inconsistency:
+      one says ''én gang'', the other ''højst én gang'', which reflect different constraints, but since
+      these come from different prompt_templates, this is acceptable. However, the variation highlights
+      that the phrasing must be precise and consistent with the intended rule. Overall, the meaning is
+      mostly preserved but the register is slightly off and some word choices are unnatural in standard
+      Danish academic/problem-solving contexts.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[2]
+    from: 'Beregn {target} ved at bruge alle disse tal: {numbers}.
+
+      Hvert tal må højst bruges én gang.'
+    to: 'Dan et regneudtryk, der giver {target}, ved at bruge alle disse tal: {numbers}.
+
+      Hvert tal skal bruges præcis én gang.'
+    reason: '''Beregn {target}'' implies the result should be computed directly, which could mislead the
+      solver into thinking they are to perform the calculation rather than construct an expression. The
+      original English ''Calculate {target} using...'' is ambiguous in Danish when translated literally
+      this way. In context, the task is to form an expression, not to calculate the value per se. ''Må
+      højst bruges én gang'' is correct but slightly more permissive than ''must use all'' — it allows
+      not using a number, conflicting with ''using all''. This creates a contradiction: ''alle disse tal''
+      requires using all, but ''højst én gang'' permits omitting some. Thus, the instruction is logically
+      inconsistent.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_format_template
+    from: '{question}
+
+
+      Svarformat:
+
+      1. Giv dit svar som et regneudtryk (uden ''='' tegn).
+
+      2. Inkludér ikke måltallet i udtrykket.
+
+      3. Brug ''*'' for gange.
+
+      4. Brug ''/'' for division.
+
+      5. Inkludér ikke andet tekst eller formatering.
+
+      '
+    to: '{question}
+
+
+      Svarformat:
+
+      1. Giv dit svar som et regneudtryk (uden ''='' tegn).
+
+      2. Inkludér ikke målværdien i udtrykket.
+
+      3. Brug ''*'' for gange.
+
+      4. Brug ''/'' for division.
+
+      5. Inkludér ikke andet tekst eller formatering.
+
+      '
+    reason: '''måltallet'' in point 2 is incorrect; it means ''unit of measurement'' or ''measured value'',
+      not ''target number''. The correct and natural term in this context would be ''måletallet'' or ''målværdien''.
+      The word ''måltallet'' introduces confusion, as it does not refer to the target number in standard
+      Danish mathematical tasks. This impairs clarity and precision.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[2]
+    from: 'Dan et regneudtryk, der giver {target}, ved at bruge alle disse tal: {numbers}.
+
+      Hvert tal skal bruges præcis én gang.'
+    to: 'Dan et regneudtryk, der giver {target}, ved at bruge alle disse tal: {numbers}.
+
+      Hvert tal må bruges højst én gang.'
+    reason: '''skal bruges præcis én gang'' incorrectly changes ''at most once'' to ''exactly once'',
+      altering the task constraint. The English source allows using each number at most once (i.e., possibly
+      not at all), but the Danish draft requires using each number exactly once, which is a stricter requirement
+      and changes the problem. This discrepancy affects task interpretation and correctness.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+prompt_templates:
+- 'Brug alle tallene {numbers} til at lave et regnestykke, der giver {target}.
+
+  Hvert tal må kun bruges én gang.'
+- 'Find en måde at nå frem til {target} ved at bruge alle disse tal: {numbers}.
+
+  Hvert tal må kun bruges én gang.'
+- 'Dan et regneudtryk, der giver {target}, ved at bruge alle disse tal: {numbers}.
+
+  Hvert tal må bruges højst én gang.'
+question_format_template: '{question}
+
+
+  Svarformat:
+
+  1. Giv dit svar som et regneudtryk (uden ''='' tegn).
+
+  2. Inkludér ikke målværdien i udtrykket.
+
+  3. Brug ''*'' for gange.
+
+  4. Brug ''/'' for division.
+
+  5. Inkludér ikke andet tekst eller formatering.
+
+  '

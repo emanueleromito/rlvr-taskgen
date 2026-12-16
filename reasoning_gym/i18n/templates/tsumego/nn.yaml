@@ -1,0 +1,233 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[1]
+    from: Eg har ein Go-oppgåve til deg. Svart skal spela – klarer du å ta noko av kvit sine steinar?
+    to: Eg har ein Go-oppgåve til deg. Svart skal spela – klarer du å ta nokre av kvite steinar?
+    reason: The phrase 'noko av kvit sine steinar' is ungrammatical and unnatural in Norwegian Nynorsk.
+      It should be 'nokre av kvite steinar' or similar. The construction 'kvit sine steinar' incorrectly
+      uses the adjective 'kvit' as a possessive determiner without proper inflection or agreement. The
+      correct form would require 'kvite' as a plural attributive adjective or a possessive like 'kvite
+      steinar'.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Svart
+
+      O - Kvit
+
+
+      Oppgi trekkjet med koordinatar (t.d. ''C4'' for kolonne C, rad 4)<answer>'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Svart
+
+      O - Kvitt
+
+
+      Oppgi trekkjet med koordinatar (t.d. ''C4'' for kolonne C, rad 4)'
+    reason: The label 'O - Kvit' is incorrect; it should be 'O - Kvitt' to agree with the neuter gender
+      of 'stein' in Norwegian Nynorsk. The word 'Kvit' is masculine/feminine, but the stone ('stein')
+      is neuter, so the correct form is 'Kvitt'. Also, 'Oppgi trekkjet med koordinatar' uses 'trekkjet'
+      (neuter definite) which assumes a specific move, but in an imperative context asking for a move,
+      the indefinite form 'ditt trekk' or 'eit trekk' would be more natural. However, since the instruction
+      is imperative and refers to the move to be made, 'trekkjet' can be accepted if interpreted as 'the
+      move', but 'koordinatar' should be 'koordinat' (indefinite) or 'koordinatane' (definite plural)
+      — 'koordinatar' is dialectal and non-standard. The standard form is 'koordinatar' in Nynorsk, but
+      't.d.' should be 't.d.' with a period, which it has. The bigger issue is 'Kvit' vs 'Kvitt'.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Svart
+
+      O - Kvitt
+
+
+      Oppgi trekkjet med koordinatar (t.d. ''C4'' for kolonne C, rad 4)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Svart
+
+      O - Kvit
+
+
+      Oppgi trekkjet med koordinatar (t.d. ''C4'' for kolonne C, rad 4)'
+    reason: The phrase 'O - Kvitt' uses 'Kvitt' which is an incorrect form; it should be 'Kvit' (masculine
+      form agreeing with 'steinar' in Norwegian Nynorsk). The correct label should be 'O - Kvit' to match
+      standard Nynorsk grammar and maintain consistency with the gendered noun agreement. The back-translation
+      shows 'White' correctly, but the original draft uses the wrong inflection.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Svart
+
+      O - Kvit
+
+
+      Gje trekket ditt i koordinatar (t.d. ''C4'' for kolonne C, rad 4)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Svart
+
+      O - Kvit
+
+
+      Oppgje trekket ditt i koordinatar (til dømes ''C4'' for kolonne C, rad 4)'
+    reason: 'Mismatch in color labels: ''Svart'' and ''Kvit'' in the diagram legend do not match the original
+      ''X - Black'' and ''O - White''. The instruction says to keep the letters X and O with ''Black''
+      and ''White'', but the translation uses ''Svart'' and ''Kvit'', altering the required format. This
+      could confuse the solver about symbol meaning.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Svart
+
+      O - Kvit
+
+
+      Oppgje trekket ditt i koordinatar (til dømes ''C4'' for kolonne C, rad 4)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Black
+
+      O - White
+
+
+      Oppgje trekket ditt i koordinatar (til dømes ''C4'' for kolonne C, rad 4)'
+    reason: 'The Norwegian Nynorsk uses ''Svart'' and ''Kvit'' in the legend, but the instruction says
+      to keep ''X - Black'' and ''O - White'' with the letters X and O unchanged. The translation changed
+      ''Black'' and ''White'' to ''Svart'' and ''Kvit'', which violates the requirement to keep the original
+      English labels ''Black'' and ''White'' after the X and O symbols. The correct form should be ''X
+      - Black
+
+      O - White'' as specified.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_templates:
+- 'Tsumegotid. Svart er i trekket og skal fange nokre steinar.
+
+  Finn det avgjerande trekket.'
+- Eg har eit go-problem til deg. Svart er i trekket – kan du fange nokre av dei kvite steinane?
+- Her er ei go-utfordring. Som svartspelar, korleis kan du fange flest mogleg kvite steinar?
+question_template: '{prompt}
+
+
+  ```
+
+  {board}
+
+  ```
+
+
+  X - Black
+
+  O - White
+
+
+  Oppgje trekket ditt i koordinatar (til dømes ''C4'' for kolonne C, rad 4)'

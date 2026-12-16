@@ -1,0 +1,112 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: given, question_intro.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_intro
+    from: "A seguinte questão é um exercício de raciocínio em lógica proposicional.\n\nNa questão, fornecemos\
+      \ uma lista de premissas. A tarefa é deduzir uma conclusão correta a partir delas.\n\nINSTRUÇÕES\
+      \ DE FORMATO:\n- Apresente a conclusão na forma de uma expressão lógica, como resposta final.\n\
+      - Utilize a seguinte notação para representar os símbolos:\n    - OU = ∨\n    - E = ∧\n    - IMPLICA\
+      \ = →\n    - SE E SOMENTE SE = ↔\n    - NÃO = ¬\n\nEis a questão:\n"
+    to: "A seguinte questão é uma pergunta de raciocínio em lógica proposicional.\n\nNa questão, fornecemos\
+      \ uma lista de premissas. A tarefa é inferir uma conclusão correta a partir das premissas.\n\nINSTRUÇÕES\
+      \ DE FORMATO:\n- Apresente a conclusão na forma de uma expressão lógica, como resposta final.\n\
+      - Utilize a seguinte notação para representar os símbolos:\n    - OR (OU) = ∨\n    - AND (E) = ∧\n\
+      \    - IMPLIES (IMPLICA) = →\n    - IFF (SE E SOMENTE SE) = ↔\n    - NOT (NÃO) = ¬\n\nEis a questão:\n"
+    reason: 'The Portuguese draft uses ''exercício de raciocínio em lógica proposicional'' which back-translates
+      to ''exercise in propositional logic reasoning'' — this is slightly more informal than the original
+      ''a propositional logic reasoning question''. More importantly, in the symbol list, ''OU = ∨'' is
+      used, but the instruction says ''OR = ∨'' in English. The draft correctly translates ''OR'' to ''OU'',
+      but the instruction says to keep the logic symbols (the words OR, AND, etc.) as they are unless
+      translation is needed by language. Since Portuguese typically uses ''OU'', ''E'', etc., this is
+      acceptable — however, the instruction explicitly says to translate only if the language needs it,
+      and keep the original words otherwise. But in this case, the original instruction says to translate
+      the words next to the symbols if needed. So translating OR→OU, AND→E, etc. is correct. However,
+      ''IMPLICA = →'' is problematic: in logic contexts, ''IMPLICA'' can work, but the standard symbol
+      ''→'' is usually read as ''implica'' in Portuguese, so this is acceptable. Still, ''SE E SOMENTE
+      SE = ↔'' is wordy but correct. The phrase ''Apresente a conclusão na forma de uma expressão lógica''
+      is accurate and natural. However, the back-translation shows ''IF AND ONLY IF'' vs. the Portuguese
+      ''SE E SOMENTE SE'', which is correct, but the original English uses ''IFF'', not ''IF AND ONLY
+      IF''. This is a problem: the English says ''IFF = ↔'', but the Portuguese uses ''SE E SOMENTE SE
+      = ↔'', effectively replacing ''IFF'' with a full phrase, which violates the instruction to keep
+      the logic symbol labels (OR, AND, IMPLIES, IFF, NOT) as they are and only translate the words next
+      to them. The label ''IFF'' should remain as ''IFF'', not replaced by ''SE E SOMENTE SE''. Similarly,
+      ''IMPLIES'' should remain as ''IMPLIES'', not replaced by ''IMPLICA''. The instruction says: ''translate
+      only the words OR, AND, IMPLIES, IFF, NOT next to them if the language needs it'' — meaning the
+      labels on the left (OR, AND...) should stay in English, and only their translations are added if
+      needed. But here, the Portuguese draft replaces ''OR'' with ''OU'', ''AND'' with ''E'', etc., removing
+      the English keywords. This violates the instruction. Therefore, the format instruction section is
+      incorrect because it substitutes the English keywords instead of keeping them. Example: it should
+      be ''- OR = OU = ∨'' or keep ''OR = ∨'' and just translate in text, but the current format replaces
+      the keyword. Hence, the draft fails to follow the formatting rule.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: given
+    from: 'Dadas as premissas:
+
+      '
+    to: 'Dado:
+
+      '
+    reason: The English says 'Given:' which is neutral and standard. The Portuguese uses 'Dadas as premissas:'
+      which is grammatically correct but changes 'Given' to 'Given the premises'. While this seems harmless,
+      it adds content not in the original ('the premises'). The original 'Given:' is followed by the list
+      of premises in bullet form, so the word 'premissas' is redundant and alters the structure. Also,
+      'Dadas' is plural feminine, assuming 'premissas' is feminine plural — which it is — but the original
+      'Given' is neutral. However, the bigger issue is that the instruction says to keep the structure
+      and indentation, and 'Given:' is a heading. 'Dadas as premissas:' is a full phrase, making it more
+      verbose and changing the tone. It should be just 'Dado:' or 'Dados:' to match the brevity. But 'Dadas
+      as premissas:' is not a direct translation and adds words. Therefore, it does not preserve the original
+      structure and adds information, violating the instruction to keep the same structure and indentation.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_intro
+    from: "A seguinte questão é uma pergunta de raciocínio em lógica proposicional.\n\nNa questão, fornecemos\
+      \ uma lista de premissas. A tarefa é inferir uma conclusão correta a partir das premissas.\n\nINSTRUÇÕES\
+      \ DE FORMATO:\n- Apresente a conclusão na forma de uma expressão lógica, como resposta final.\n\
+      - Utilize a seguinte notação para representar os símbolos:\n    - OR (OU) = ∨\n    - AND (E) = ∧\n\
+      \    - IMPLIES (IMPLICA) = →\n    - IFF (SE E SOMENTE SE) = ↔\n    - NOT (NÃO) = ¬\n\nEis a questão:\n"
+    to: "A seguinte questão é uma pergunta de raciocínio em lógica proposicional.\n\nNa questão, fornecemos\
+      \ uma lista de premissas. A tarefa é inferir uma conclusão correta a partir das premissas.\n\nINSTRUÇÕES\
+      \ DE FORMATO:\n- Apresente a conclusão na forma de uma expressão lógica, como resposta final.\n\
+      - Utilize a seguinte notação para representar os símbolos:\n    - OR = ∨\n    - AND = ∧\n    - IMPLIES\
+      \ = →\n    - IFF = ↔\n    - NOT = ¬\n\nEis a questão:\n"
+    reason: The Portuguese draft adds parentheses with translations (e.g., 'OR (OU)', 'IMPLIES (IMPLICA)')
+      that are not in the English source. This changes the instruction by introducing bilingual labels,
+      which could confuse the solver about required notation. The format instructions should only list
+      the symbols as 'OR = ∨', etc., without adding translated words in parentheses, because the task
+      specifies to keep the logic symbols exactly as they are and only translate the words next to them
+      *if the language needs it* — but in this case, adding both English and Portuguese terms (like 'OR
+      (OU)') introduces redundancy and potential ambiguity not present in the original. The back-translation
+      confirms this addition ('OR (OR)'), showing deviation from the source.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_intro: "A seguinte questão é uma pergunta de raciocínio em lógica proposicional.\n\nNa questão,\
+  \ fornecemos uma lista de premissas. A tarefa é inferir uma conclusão correta a partir das premissas.\n\
+  \nINSTRUÇÕES DE FORMATO:\n- Apresente a conclusão na forma de uma expressão lógica, como resposta final.\n\
+  - Utilize a seguinte notação para representar os símbolos:\n    - OR = ∨\n    - AND = ∧\n    - IMPLIES\
+  \ = →\n    - IFF = ↔\n    - NOT = ¬\n\nEis a questão:\n"
+given: 'Dado:
+
+  '
+conclusion_question: O que podemos concluir a partir das afirmações acima?

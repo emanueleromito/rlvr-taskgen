@@ -1,0 +1,61 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[1]
+    from: "Imate Rubikovu kocku veličine {cube_size} složena na sljedeći način:\n\n{cube_render} \n\n\
+      Navedite rješenje za ovu kocku koristeći Singmasterovu notaciju. Ne spajajte korake, na primjer,\
+      \ ne pišite 'U2', već 'U U'."
+    to: "Imate Rubikovu kocku veličine {cube_size}x{cube_size}x{cube_size} složenu na sljedeći način:\n\
+      \n{cube_render} \n\nNavedite rješenje za ovu kocku koristeći Singmasterovu notaciju. Ne spajajte\
+      \ korake – na primjer, umjesto 'U2' napišite 'U U'."
+    reason: '''veličine {cube_size} složena'' – the phrase ''složena na sljedeći način'' incorrectly agrees
+      in gender; ''složena'' is feminine past participle, but ''kocka'' is feminine, so it should be ''složena'',
+      however the bigger issue is that ''veličine {cube_size}'' is unnatural when {cube_size} is an integer
+      (e.g., ''veličine 3'') — it should be ''veličine 3x3x3'' for clarity and naturalness. The first
+      template correctly uses ''veličine {cube_size}x{cube_size}x{cube_size}''. In the example, ''veličine
+      3 složena'' is ungrammatical and confusing; it lacks proper structure. The phrase ''Imate ... veličine
+      3 složena'' is malformed and not natural Bosnian.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[1]
+    from: "Imate Rubikovu kocku veličine {cube_size}x{cube_size}x{cube_size} složenu na sljedeći način:\n\
+      \n{cube_render} \n\nNavedite rješenje za ovu kocku koristeći Singmasterovu notaciju. Ne spajajte\
+      \ korake – na primjer, umjesto 'U2' napišite 'U U'."
+    to: "Vidite Rubikovu kocku veličine {cube_size} složenu na sljedeći način:\n\n{cube_render} \n\nNavedite\
+      \ rješenje za ovu kocku koristeći Singmasterovu notaciju. Ne spajajte korake – na primjer, umjesto\
+      \ 'U2' napišite 'U U'."
+    reason: The phrase 'veličine {cube_size}x{cube_size}x{cube_size}' incorrectly adds dimensions that
+      were not in the original English. The original says 'size {cube_size}', meaning a single number
+      (e.g., 'size 3'), not '3x3x3'. This changes the meaning and introduces redundancy. Additionally,
+      in Bosnian, 'Rubikovu kocku veličine 3x3x3' sounds unnatural and overly technical; the standard
+      way to refer to a Rubik's cube of size N is 'Rubikova kocka veličine {cube_size}'. The rest of the
+      translation is accurate and natural, but this error affects task fidelity.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- "Dobijate Rubikovu kocku veličine {cube_size}x{cube_size}x{cube_size}. Izgleda ovako:\n\n{cube_render}\
+  \ \n\nNavedite rješenje za ovu kocku koristeći Singmasterovu notaciju. Ne spajajte korake, na primjer,\
+  \ ne pišite 'U2', već 'U U'."
+- "Vidite Rubikovu kocku veličine {cube_size} složenu na sljedeći način:\n\n{cube_render} \n\nNavedite\
+  \ rješenje za ovu kocku koristeći Singmasterovu notaciju. Ne spajajte korake – na primjer, umjesto 'U2'\
+  \ napišite 'U U'."

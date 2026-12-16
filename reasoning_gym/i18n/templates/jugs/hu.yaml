@@ -1,0 +1,212 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''pontosan a célmennyiségű vízzel töltöd meg'' is problematic because
+      ''célmennyiségű'' is an artificial, unnatural adjective form in Hungarian. The correct and natural
+      way would be ''pontosan a célmennyiségnyi víz'' or ''pontosan {target} liter víz''. Additionally,
+      ''megtöltöd meg'' is ungrammatical due to the redundant ''meg'' (from the verb ''megtölt'' already
+      containing the perfective aspect). It should be ''megtöltöd''. In the example, ''4 liter'' and ''8
+      liter'' lack proper case marking; it should be ''4 liter víz'' or ''4 literes mennyiség'', but even
+      then the structure is awkward. The phrase ''elérhető lesz a célmennyiség'' is vague and does not
+      clearly convey that a jug must contain exactly the target amount. The back-translation shows fidelity
+      in meaning, but the Hungarian draft fails to express it naturally and correctly. The instruction
+      about the JSON format is also slightly unclear: ''olyan lépések JSON-listájában'' is awkward; better
+      would be ''egy JSON-lista formájában, amely a lépéseket tartalmazza''. Thus, while the overall task
+      is understandable, the wording is unnatural and contains grammatical errors.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Te vagy a rendőr. Egy őrült elhelyezett egy bombát egy közkút mellett.
+
+
+      A bomba hatástalanítása érdekében meg kell oldanod egy rejtvényt. A rejtvény megoldódik, ha bármelyik
+      edényt a célmennyiségű vízzel töltöd meg.
+
+
+      Háromféle mozgásod van: ''fill'', ''empty'' és ''pour''.
+
+
+      Ahhoz, hogy az A edényt megtöltsd, írd, hogy ''fill A''.
+
+      Ahhoz, hogy a B edényt kiürítsd, írd, hogy ''empty B''.
+
+      Ahhoz, hogy az A edény tartalmát a B edénybe öntsd, írd, hogy ''pour A->B''.
+
+      Mindhárom edény kezdetben üres.
+
+
+      Az üres edények a következő mennyiséget tudják tartani: {cap_str}
+
+      És a célod: {target} liter.
+
+
+      Hogyan hatástalanítod a bombát?
+
+
+      Válaszolj egy JSON-formátumú, a megoldás lépéseit tartalmazó listával, amely bármelyik edényben
+      elérheti a célmennyiséget.
+
+      '
+    to: 'Te vagy a rendőr. Egy őrült elhelyezett egy bombát egy közkút mellett.
+
+
+      A bomba hatástalanítása érdekében meg kell oldanod egy rejtvényt. A rejtvény megoldódik, ha bármelyik
+      edényt a célmennyiségű vízzel töltöd meg.
+
+
+      Háromféle mozgásod van: ''fill'', ''empty'' és ''pour''.
+
+
+      Az A edény megtöltéséhez: ''fill A''.
+
+      A B edény kiürítéséhez: ''empty B''.
+
+      Az A edény tartalmának a B edénybe öntéséhez: ''pour A->B''.
+
+      Mindhárom edény kezdetben üres.
+
+
+      Az üres edények a következő mennyiséget tudják tartani: {cap_str}
+
+      És a célod: {target} liter.
+
+
+      Hogyan hatástalanítod a bombát?
+
+
+      Add meg a választ JSON-formátumú lépéslistában, amely bármelyik edényben elérheti a célmennyiséget.'
+    reason: 'The phrase ''írd, hogy'' (meaning ''write that'') is unnatural and incorrect in this context.
+      The original English uses imperative instructions (e.g., ''you fill A''), but the Hungarian draft
+      turns them into meta-instructions about what to write, which changes the tone and could confuse
+      the solver. It should describe the action to perform, not what to write. For example, ''Ahhoz, hogy
+      az A edényt megtöltsd, írd, hogy \"fill A\"'' incorrectly suggests that the user should type the
+      words, rather than describing the move as a command the system will interpret. The correct approach
+      would be to say something like ''az A edény megtöltéséhez: \"fill A\"'', keeping the action-oriented
+      style. Additionally, ''Válaszolj egy JSON-formátumú... listával'' is awkward and unnatural; ''válaszolj''
+      (respond) is not typically used with ''listával'' (with a list); a better phrasing would be ''Válaszolj
+      egy... listában'' or ''Add meg a választ JSON... formátumban''. Furthermore, ''a megoldás lépéseit
+      tartalmazó listával, amely bármelyik edényben elérheti a célmennyiséget'' has a grammatical mismatch:
+      the relative clause ''amely... elérheti'' refers to ''listával'' (a list), which cannot ''achieve''
+      anything — it should refer to the moves or the final state. This creates a logical and syntactic
+      error, especially noticeable in the examples where numbers like ''4 liter'' require the plural ''liter''
+      to be ''liter'' (correct as is), but the surrounding construction remains ungrammatical due to case
+      and agreement issues.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Te vagy a rendőr. Egy őrült elhelyezett egy bombát egy közkút mellett.
+
+
+      A bomba hatástalanítása érdekében meg kell oldanod egy rejtvényt. A rejtvény megoldódik, ha bármelyik
+      edényt a célmennyiségű vízzel töltöd meg.
+
+
+      Háromféle mozgásod van: ''fill'', ''empty'' és ''pour''.
+
+
+      Az A edény megtöltéséhez: ''fill A''.
+
+      A B edény kiürítéséhez: ''empty B''.
+
+      Az A edény tartalmának a B edénybe öntéséhez: ''pour A->B''.
+
+      Mindhárom edény kezdetben üres.
+
+
+      Az üres edények a következő mennyiséget tudják tartani: {cap_str}
+
+      És a célod: {target} liter.
+
+
+      Hogyan hatástalanítod a bombát?
+
+
+      Add meg a választ JSON-formátumú lépéslistában, amely bármelyik edényben elérheti a célmennyiséget.'
+    to: 'Te vagy a rendőr. Egy őrült elhelyezett egy bombát egy közkút mellett.
+
+
+      A bomba hatástalanítása érdekében meg kell oldanod egy rejtvényt. A rejtvény megoldódik, ha bármelyik
+      edényt pontosan a célmennyiségű vízzel töltöd meg.
+
+
+      Háromféle mozgásod van: ''fill'', ''empty'' és ''pour''.
+
+
+      Az A edény megtöltéséhez: ''fill A''.
+
+      A B edény kiürítéséhez: ''empty B''.
+
+      Az A edény tartalmának a B edénybe öntéséhez: ''pour A->B''.
+
+      Mindhárom edény kezdetben üres.
+
+
+      Az üres edények a következő mennyiséget tudják tartani: {cap_str}
+
+      És a célod: {target} liter.
+
+
+      Hogyan hatástalanítod a bombát?
+
+
+      Add meg a választ olyan lépések JSON-listájában, amelyek eredményeként bármelyik edényben elérhető
+      lesz a célmennyiség.'
+    reason: The phrase 'Add meg a választ JSON-formátumú lépéslistában, amely bármelyik edényben elérheti
+      a célmennyiséget.' is problematic. The relative clause 'amely bármelyik edényben elérheti a célmennyiséget'
+      incorrectly modifies 'lépéslistában' (list), implying that the list achieves the target in a jug,
+      rather than the moves in the list. This distorts the meaning. The correct idea is that the sequence
+      of moves should result in a jug holding the target amount, not the list itself. A proper formulation
+      would be something like 'olyan lépések JSON-listájában, amelyek eredményeként bármelyik edényben
+      elérhető lesz a célmennyiség'. Additionally, 'célmennyiségű vízzel töltöd meg' is awkward and unnatural;
+      'a célmennyiségű vízzel' should be rephrased to 'pontosan a célmennyiséget' or similar for clarity
+      and natural flow. The back-translation shows a more accurate rendering, highlighting the Hungarian
+      version's imprecision.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Te vagy a rendőr. Egy őrült elhelyezett egy bombát egy közkút mellett.
+
+
+  A bomba hatástalanítása érdekében meg kell oldanod egy rejtvényt. A rejtvény megoldódik, ha bármelyik
+  edényt pontosan a célmennyiségű vízzel töltöd meg.
+
+
+  Háromféle mozgásod van: ''fill'', ''empty'' és ''pour''.
+
+
+  Az A edény megtöltéséhez: ''fill A''.
+
+  A B edény kiürítéséhez: ''empty B''.
+
+  Az A edény tartalmának a B edénybe öntéséhez: ''pour A->B''.
+
+  Mindhárom edény kezdetben üres.
+
+
+  Az üres edények a következő mennyiséget tudják tartani: {cap_str}
+
+  És a célod: {target} liter.
+
+
+  Hogyan hatástalanítod a bombát?
+
+
+  Add meg a választ olyan lépések JSON-listájában, amelyek eredményeként bármelyik edényben elérhető lesz
+  a célmennyiség.'

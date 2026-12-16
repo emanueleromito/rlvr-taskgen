@@ -1,0 +1,59 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: "Ratsaristi vahetusülesanne:\n\n```\n{board}\n```\n\nLegend:\n- 'w' = Valge ratsaristi\n- 'B'\
+      \ = Must ratsaristi\n- Tühjad ruudud on märgistatud '.'-ga\n\nEesmärk:\nVaheta kõikide valgete ratsaristide\
+      \ asukohad kõikide mustade ratsaristide asukohtadega kehtivate käikudega.\n\nReeglid:\n1. Ratsaristi\
+      \ liigub L-kujuliselt (2 ruutu + 1 ruut risti)\n2. Ratsaristi võib liiguda ainult tühjadele ruutudele\n\
+      3. {start_turn} teeb esimese käigu, seejärel vahetuvad mängijad\n4. Kõik ratsaristid peavad jõudma\
+      \ oma sihtkohtadele (valge ↔ must)\n\nKüsimus:\nKas on võimalik vahetada kõikide ratsaristide asukohad?\
+      \ Kui jah, loetle käigud.\n\nVastuse vorming:\n- Võimatu ülesande puhul: \"No\"\n- Võimaliku ülesande\
+      \ puhul: Loetle käigud kujul [\"color,from,to\", ...]\n  Näide: [\"w,A1,B3\"] tähendab, et valge\
+      \ ratsaristi liigub A1→B3\n"
+    to: "Ratsu vahetusülesanne:\n\n```\n{board}\n```\n\nLegend:\n- 'w' = Valge ratsu\n- 'B' = Must ratsu\n\
+      - Tühjad ruudud on märgistatud '.'-ga\n\nEesmärk:\nVaheta kõikide valgete ratsude asukohad kõikide\
+      \ mustade ratsude asukohtadega kehtivate käikudega.\n\nReeglid:\n1. Ratsu liigub L-kujuliselt (2\
+      \ ruutu + 1 ruut risti)\n2. Ratsu võib liiguda ainult tühjadele ruutudele\n3. {start_turn} teeb\
+      \ esimese käigu, seejärel vahetuvad mängijad\n4. Kõik ratsud peavad jõudma oma sihtkohtadele (valge\
+      \ ↔ must)\n\nKüsimus:\nKas on võimalik vahetada kõikide ratsude asukohad? Kui jah, loetle käigud.\n\
+      \nVastuse vorming:\n- Võimatu ülesande puhul: \"No\"\n- Võimaliku ülesande puhul: Loetle käigud\
+      \ kujul [\"color,from,to\", ...]\n  Näide: [\"w,A1,B3\"] tähendab, et valge ratsu liigub A1→B3\n"
+    reason: The term "ratsaristi" is incorrect and unnatural in Estonian. The correct word for 'knight'
+      in chess is "räntsimies" or more commonly "tamm" in the context of chess pieces. "Ratsaristi" appears
+      to be a literal calque of 'knight' as in 'horse rider', which is not used in Estonian chess terminology.
+      This leads to confusion and reads as non-native. Furthermore, "Valge ratsaristi" and "Must ratsaristi"
+      should be in the partitive case after '=' in the legend ("valget ratsaristit" / "musta ratsaristit"),
+      but even that would not fix the core issue of the wrong noun. The back-translation shows 'knight'
+      correctly, but the Estonian uses a made-up word. The examples repeat this error, making the entire
+      instruction misleading. The rest of the structure and phrasing is otherwise acceptable, but the
+      key term is fundamentally wrong.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: "Ratsu vahetusülesanne:\n\n```\n{board}\n```\n\nLegend:\n- 'w' = Valge ratsu\n- 'B'\
+  \ = Must ratsu\n- Tühjad ruudud on märgistatud '.'-ga\n\nEesmärk:\nVaheta kõikide valgete ratsude asukohad\
+  \ kõikide mustade ratsude asukohtadega kehtivate käikudega.\n\nReeglid:\n1. Ratsu liigub L-kujuliselt\
+  \ (2 ruutu + 1 ruut risti)\n2. Ratsu võib liiguda ainult tühjadele ruutudele\n3. {start_turn} teeb esimese\
+  \ käigu, seejärel vahetuvad mängijad\n4. Kõik ratsud peavad jõudma oma sihtkohtadele (valge ↔ must)\n\
+  \nKüsimus:\nKas on võimalik vahetada kõikide ratsude asukohad? Kui jah, loetle käigud.\n\nVastuse vorming:\n\
+  - Võimatu ülesande puhul: \"No\"\n- Võimaliku ülesande puhul: Loetle käigud kujul [\"color,from,to\"\
+  , ...]\n  Näide: [\"w,A1,B3\"] tähendab, et valge ratsu liigub A1→B3\n"

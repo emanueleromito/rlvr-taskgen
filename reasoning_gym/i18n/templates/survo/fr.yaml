@@ -1,0 +1,109 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[3].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[3]
+    from: 'Dans ce puzzle Survo de matrice {n}*{n} :
+
+      {matrix}
+
+      les cases marquées par 0 doivent être remplies avec des nombres de l’ensemble {numbers}. Le dernier
+      élément de chaque ligne et de chaque colonne est la somme de tous les autres éléments de cette ligne
+      ou colonne. Chaque nombre ne peut être utilisé qu’une seule fois. Donnez la matrice complétée.'
+    to: 'Dans ce puzzle Survo de taille {n}*{n} :
+
+      {matrix}
+
+      les cases marquées par 0 doivent être remplies avec les nombres de l’ensemble {numbers}, chacun
+      utilisé une seule fois. Le dernier élément de chaque ligne et de chaque colonne est la somme des
+      autres éléments de cette ligne ou colonne. Donnez la matrice complétée.'
+    reason: '''puzzle Survo de matrice {n}*{n}'' is awkward and unnatural French word order; the correct
+      phrasing would be ''puzzle Survo de matrice {n}*{n}'' or better ''puzzle Survo d''une matrice {n}*{n}'',
+      but as written it reads as if ''Survo'' modifies ''matrice'', which is incorrect. The standard phrasing
+      is ''puzzle Survo'' followed by the description, not inserting ''de matrice'' between them.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[3]
+    from: 'Dans ce puzzle Survo de taille {n}*{n} :
+
+      {matrix}
+
+      les cases marquées par 0 doivent être remplies avec les nombres de l’ensemble {numbers}, chacun
+      utilisé une seule fois. Le dernier élément de chaque ligne et de chaque colonne est la somme des
+      autres éléments de cette ligne ou colonne. Donnez la matrice complétée.'
+    to: 'Dans ce puzzle Survo de taille {n}*{n} :
+
+      {matrix}
+
+      les cases marquées par 0 doivent être remplies avec les nombres de la liste {numbers}, en utilisant
+      chaque nombre exactement une fois. Le dernier élément de chaque ligne et de chaque colonne est la
+      somme des autres éléments de cette ligne ou colonne. Donnez la matrice complétée.'
+    reason: The French draft says 'chacun utilisé une seule fois' which refers back to 'les nombres de
+      l’ensemble {numbers}', implying that each number in the set is used once, but the set {numbers}
+      might contain duplicates (as seen in the second example where [8, 1, 2, 8] includes 8 twice). The
+      original English allows for the multiset interpretation (each number in the list used once, regardless
+      of repetition), but the French phrasing with 'chacun' suggests distinct elements, which could mislead
+      the solver when duplicates are present. This creates a discrepancy in meaning. Additionally, in
+      the second example, the set {numbers} = [8, 1, 2, 8] leads to 'les nombres de l’ensemble [8, 1,
+      2, 8]' — but 'ensemble' in French implies a mathematical set (no duplicates), which contradicts
+      the presence of repeated numbers. Thus, 'ensemble' is inappropriate here; 'liste' or 'collection'
+      would be better. Therefore, the term 'ensemble' and the use of 'chacun' with it create both a semantic
+      and a conceptual mismatch.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'On vous donne une matrice de taille {n}*{n} où le dernier élément de chaque ligne et de chaque colonne
+  est égal à la somme des autres éléments de cette ligne ou colonne. Voici la matrice :
+
+  {matrix}
+
+  Certains éléments sont remplacés par 0. Vous disposez d’un ensemble de nombres {numbers} à placer dans
+  les cases marquées 0 pour respecter les règles. Chaque nombre ne peut être utilisé qu’une seule fois.'
+- 'Vous avez une matrice de taille {n}*{n} dont certaines cases sont déjà remplies avec des nombres et
+  d’autres marquées par 0. Voici la matrice :
+
+  {matrix}
+
+  Le dernier nombre de chaque ligne et de chaque colonne représente la somme de tous les autres nombres
+  de cette ligne ou colonne. Vous devez compléter les cases marquées 0 en utilisant les nombres {numbers}
+  pour satisfaire ces conditions. Chaque nombre ne peut être utilisé qu’une seule fois.'
+- 'Complétez ce puzzle Survo. Dans cette matrice de taille {n}*{n} :
+
+  {matrix}
+
+  les cases marquées par 0 doivent être remplies avec des nombres. Le dernier nombre de chaque ligne et
+  de chaque colonne est égal à la somme de tous les autres nombres de cette ligne ou colonne. Vous pouvez
+  utiliser les nombres suivants : {numbers}. Chaque nombre ne peut être utilisé qu’une seule fois.'
+- 'Dans ce puzzle Survo de taille {n}*{n} :
+
+  {matrix}
+
+  les cases marquées par 0 doivent être remplies avec les nombres de la liste {numbers}, en utilisant
+  chaque nombre exactement une fois. Le dernier élément de chaque ligne et de chaque colonne est la somme
+  des autres éléments de cette ligne ou colonne. Donnez la matrice complétée.'
+- 'Résolvez ce puzzle de matrice {n}*{n} :
+
+  {matrix}
+
+  où 0 représente les cases vides à remplir. Le dernier nombre de chaque ligne et de chaque colonne est
+  égal à la somme de tous les autres nombres de cette ligne ou colonne. Vous avez les nombres {numbers}
+  à placer dans les cases vides. Chaque nombre ne peut être utilisé qu’une seule fois.'

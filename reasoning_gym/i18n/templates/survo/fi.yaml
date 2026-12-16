@@ -1,0 +1,312 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1], question_templates[2],
+    question_templates[3], question_templates[4].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[0]
+    from: 'Annettu {n}*{n}-matriisi, jossa jokaisen rivin ja sarakkeen viimeinen alkio on muiden rivillä
+      tai sarakkeella olevien alkioiden summa. Matriisi on:
+
+      {matrix}
+
+      missä jotkin alkiot on korvattu nollalla. Sinulla on joukko lukuja {numbers}, joilla voit täyttää
+      nollien kohdat niin, että säännöt täyttyvät. Jokainen luku saa esiintyä vain kerran.'
+    to: 'Annettu {n}*{n}-matriisi, jossa jokaisen rivin ja sarakkeen viimeinen alkio on kyseisen rivin
+      ja sarakkeen muiden alkioiden summa. Matriisi on:
+
+      {matrix}
+
+      missä jotkin alkiot ovat nollia. Sinulla on käytettävissä luvut {numbers}, joilla täytät nollien
+      kohdat niin, että säännöt täyttyvät. Jokaista lukua saa käyttää vain kerran.'
+    reason: '"jotkin alkiot on korvattu nollalla" implies that zeros have replaced original elements,
+      which may suggest the original matrix had non-zero values that were replaced, potentially misleading
+      the solver about the nature of blanks. The English original does not imply replacement, only that
+      some are 0. Also, "rivillä tai sarakkeella olevien" uses ''or'' (tai) where ''and'' (ja) is needed
+      for accuracy: it''s the other elements in that row and column, not one or the other. This affects
+      task understanding.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[1]
+    from: 'Sinulla on {n}*{n}-matriisi, jossa jotkin paikat on jo täytetty luvuilla ja toiset merkitty
+      nollalla. Matriisi on:
+
+      {matrix}
+
+      Jokaisen rivin ja sarakkeen viimeinen luku on kaikkien muiden rivillä tai sarakkeella olevien lukujen
+      summa. Täytä nollien kohdat luvuilla {numbers} niin, että ehdot täyttyvät. Jokaista lukua saa käyttää
+      vain kerran.'
+    to: 'Sinulla on {n}*{n}-matriisi, jossa jotkin paikat on jo täytetty luvuilla ja toiset on merkitty
+      nollilla. Matriisi on:
+
+      {matrix}
+
+      Jokaisen rivin ja sarakkeen viimeinen luku on kyseisen rivin ja sarakkeen muiden lukujen summa.
+      Täytä nollien kohdat luvuilla {numbers} niin, että ehdot täyttyvät. Jokaista lukua saa käyttää vain
+      kerran.'
+    reason: 'Same issue: "rivillä tai sarakkeella olevien lukujen summa" incorrectly uses ''tai'' (or)
+      instead of ''ja'' (and), implying the last element is the sum of either the row or the column, rather
+      than both. This changes the meaning significantly. The English specifies ''each row or column''
+      meaning each row and each column, not a disjunction per cell. Also unnatural phrasing: ''jotkin
+      paikat on jo täytetty'' is acceptable, but the logic error with ''tai'' invalidates correctness.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[2]
+    from: 'Täydennä seuraava Survo-tehtävä. Tässä {n}*{n}-matriisissa:
+
+      {matrix}
+
+      nollalla merkityt ruudut tulee täyttää luvuilla. Jokaisen rivin ja sarakkeen viimeinen luku on muiden
+      rivillä tai sarakkeella olevien lukujen summa. Käytettävissäsi ovat seuraavat luvut: {numbers}.
+      Jokaista lukua saa käyttää vain kerran.'
+    to: 'Täydennä seuraava Survo-tehtävä. Tässä {n}*{n}-matriisissa:
+
+      {matrix}
+
+      nollalla merkityt ruudut tulee täyttää luvuilla. Jokaisen rivin ja sarakkeen viimeinen luku on kyseisen
+      rivin ja sarakkeen muiden lukujen summa. Käytettävissäsi ovat seuraavat luvut: {numbers}. Jokaista
+      lukua saa käyttää vain kerran.'
+    reason: The phrase "nollalla merkityt ruudut tulee täyttää luvuilla" is acceptable, but again, "jokaisen
+      rivin ja sarakkeen viimeinen luku on muiden rivillä tai sarakkeella olevien lukujen summa" uses
+      'tai' instead of 'ja', creating ambiguity. It should be clear that for each row, the last number
+      is the sum of the other elements in that row, and for each column, the last number is the sum of
+      the other elements in that column. The use of 'tai' here incorrectly suggests a choice. This is
+      a critical logical error.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[3]
+    from: 'Tässä {n}*{n}-kokoisessa Survo-matriisitehtävässä:
+
+      {matrix}
+
+      nollalla merkityt ruudut tulee täyttää luvuilla joukosta {numbers}. Jokaisen rivin ja sarakkeen
+      viimeinen alkio on muiden rivillä tai sarakkeella olevien alkioiden summa. Jokaista lukua saa käyttää
+      vain kerran. Esitä täytetty matriisi.'
+    to: 'Tässä {n}*{n}-kokoisessa Survo-matriisitehtävässä:
+
+      {matrix}
+
+      nollalla merkityt ruudut tulee täyttää luvuilla joukosta {numbers}. Jokaisen rivin ja sarakkeen
+      viimeinen alkio on kyseisen rivin ja sarakkeen muiden alkioiden summa. Jokaista lukua saa käyttää
+      vain kerran. Esitä täytetty matriisi.'
+    reason: 'Same recurring issue: "jokaisen rivin ja sarakkeen viimeinen alkio on muiden rivillä tai
+      sarakkeella olevien alkioiden summa" uses ''tai'' where ''ja'' is needed. This undermines the correct
+      interpretation of the puzzle rules. Additionally, "täytetty matriisi" is acceptable, but the logical
+      flaw in ''tai'' vs ''ja'' makes the instruction ambiguous and incorrect. The phrase ''joukosta {numbers}''
+      is correct and natural.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[4]
+    from: 'Ratkaise tämä {n}*{n}-matriisitehtävä:
+
+      {matrix}
+
+      missä nolla tarkoittaa tyhjää ruutua, joka tulee täyttää. Jokaisen rivin ja sarakkeen viimeinen
+      luku on muiden rivillä tai sarakkeella olevien lukujen summa. Sinulla on käytettävissäsi luvut {numbers},
+      jotka tulee sijoittaa tyhjiin ruutuihin. Jokaista lukua saa käyttää vain kerran.'
+    to: 'Ratkaise tämä {n}*{n}-matriisitehtävä:
+
+      {matrix}
+
+      missä nolla tarkoittaa tyhjää ruutua, joka tulee täyttää. Jokaisen rivin ja sarakkeen viimeinen
+      luku on kyseisen rivin ja sarakkeen muiden lukujen summa. Sinulla on käytettävissäsi luvut {numbers},
+      jotka tulee sijoittaa tyhjiin ruutuihin. Jokaista lukua saa käyttää vain kerran.'
+    reason: 'The phrase "missä nolla tarkoittaa tyhjää ruutua" is clear, but again, "jokaisen rivin ja
+      sarakkeen viimeinen luku on muiden rivillä tai sarakkeella olevien lukujen summa" incorrectly uses
+      ''tai'' instead of ''ja''. This persistent error across all templates misrepresents the logic: it
+      must be that each row''s last element is the sum of the other elements in that row, and each column''s
+      last element is the sum of the other elements in that column. Using ''tai'' introduces a logical
+      disjunction that is not present in the original.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[0]
+    from: 'Annettu {n}*{n}-matriisi, jossa jokaisen rivin ja sarakkeen viimeinen alkio on kyseisen rivin
+      ja sarakkeen muiden alkioiden summa. Matriisi on:
+
+      {matrix}
+
+      missä jotkin alkiot ovat nollia. Sinulla on käytettävissä luvut {numbers}, joilla täytät nollien
+      kohdat niin, että säännöt täyttyvät. Jokaista lukua saa käyttää vain kerran.'
+    to: 'Annettu {n}*{n}-matriisi, jossa jokaisen rivin viimeinen alkio on kyseisen rivin muiden alkioiden
+      summa ja jokaisen sarakkeen viimeinen alkio on kyseisen sarakkeen muiden alkioiden summa. Matriisi
+      on:
+
+      {matrix}
+
+      missä nollat ovat täytettäviä paikkoja. Käytä lukuja {numbers} täyttääksesi nollien kohdat niin,
+      että säännöt täyttyvät. Jokaista lukua saa käyttää vain kerran.'
+    reason: The phrase 'jokaisen rivin ja sarakkeen viimeinen alkio on kyseisen rivin ja sarakkeen muiden
+      alkioiden summa' incorrectly implies that the same element is both the row sum and the column sum,
+      which is misleading. In reality, the last element in each row is the sum of the other elements in
+      that row, and the last element in each column is the sum of the other elements in that column —
+      not that one element serves both roles. This misrepresents the logic of the Survo puzzle. The English
+      original correctly separates the row and column conditions implicitly by context, but the Finnish
+      version merges them confusingly with 'ja sarakkeen' attached to both subject and object. Also, 'missä
+      jotkin alkiot ovat nollia' is less precise than saying these are placeholders to be filled; 'nollat'
+      might be interpreted as actual values rather than blanks.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[1]
+    from: 'Sinulla on {n}*{n}-matriisi, jossa jotkin paikat on jo täytetty luvuilla ja toiset on merkitty
+      nollilla. Matriisi on:
+
+      {matrix}
+
+      Jokaisen rivin ja sarakkeen viimeinen luku on kyseisen rivin ja sarakkeen muiden lukujen summa.
+      Täytä nollien kohdat luvuilla {numbers} niin, että ehdot täyttyvät. Jokaista lukua saa käyttää vain
+      kerran.'
+    to: 'Sinulla on {n}*{n}-matriisi, jossa jotkin paikat on jo täytetty luvuilla ja toiset on merkitty
+      nollilla. Matriisi on:
+
+      {matrix}
+
+      Jokaisen rivin viimeinen luku on kyseisen rivin muiden lukujen summa, ja jokaisen sarakkeen viimeinen
+      luku on kyseisen sarakkeen muiden lukujen summa. Täytä nollien kohdat luvuilla {numbers} niin, että
+      ehdot täyttyvät. Jokaista lukua saa käyttää vain kerran.'
+    reason: 'Same critical flaw as in [0]: ''Jokaisen rivin ja sarakkeen viimeinen luku on kyseisen rivin
+      ja sarakkeen muiden lukujen summa'' incorrectly combines row and column sums as if the same element
+      were both row sum and column sum. This is mathematically incorrect in the context of Survo puzzles
+      — the last element of each row is the sum of the preceding elements in that row, and the bottom-most
+      element of each column is the sum of the above elements in that column. The Finnish phrasing suggests
+      a single cell serves dual purposes, which is not accurate. Also, ''täytä nollien kohdat'' treats
+      zeros as positions to fill but doesn''t clearly distinguish that the zero is a placeholder, not
+      a meaningful value.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[2]
+    from: 'Täydennä seuraava Survo-tehtävä. Tässä {n}*{n}-matriisissa:
+
+      {matrix}
+
+      nollalla merkityt ruudut tulee täyttää luvuilla. Jokaisen rivin ja sarakkeen viimeinen luku on kyseisen
+      rivin ja sarakkeen muiden lukujen summa. Käytettävissäsi ovat seuraavat luvut: {numbers}. Jokaista
+      lukua saa käyttää vain kerran.'
+    to: 'Täydennä seuraava Survo-tehtävä. Tässä {n}*{n}-matriisissa:
+
+      {matrix}
+
+      nollalla merkityt ruudut tulee täyttää luvuilla. Jokaisen rivin viimeinen luku on kyseisen rivin
+      muiden lukujen summa, ja jokaisen sarakkeen viimeinen luku on kyseisen sarakkeen muiden lukujen
+      summa. Käytettävissäsi ovat seuraavat luvut: {numbers}. Jokaista lukua saa käyttää vain kerran.'
+    reason: 'The phrase ''nollalla merkityt ruudut tulee täyttää luvuilla'' is acceptable, but again,
+      the core error persists: ''Jokaisen rivin ja sarakkeen viimeinen luku on kyseisen rivin ja sarakkeen
+      muiden lukujen summa'' wrongly implies a single cell is both row sum and column sum. This is a structural
+      misunderstanding. In a Survo puzzle, the last element *in the row* (rightmost) is the row sum, and
+      the last element *in the column* (bottommost) is the column sum — they are different cells. The
+      Finnish formulation incorrectly merges these. Also, ''Täydennä seuraava Survo-tehtävä'' is natural
+      and good, but the technical flaw invalidates correctness.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[3]
+    from: 'Tässä {n}*{n}-kokoisessa Survo-matriisitehtävässä:
+
+      {matrix}
+
+      nollalla merkityt ruudut tulee täyttää luvuilla joukosta {numbers}. Jokaisen rivin ja sarakkeen
+      viimeinen alkio on kyseisen rivin ja sarakkeen muiden alkioiden summa. Jokaista lukua saa käyttää
+      vain kerran. Esitä täytetty matriisi.'
+    to: 'Tässä {n}*{n}-kokoisessa Survo-matriisitehtävässä:
+
+      {matrix}
+
+      nollalla merkityt ruudut tulee täyttää annetuista luvuista {numbers}. Jokaisen rivin viimeinen alkio
+      on kyseisen rivin muiden alkioiden summa, ja jokaisen sarakkeen viimeinen alkio on kyseisen sarakkeen
+      muiden alkioiden summa. Jokaista lukua saa käyttää vain kerran. Esitä täytetty matriisi.'
+    reason: 'Same recurring error: ''Jokaisen rivin ja sarakkeen viimeinen alkio on kyseisen rivin ja
+      sarakkeen muiden alkioiden summa'' falsely implies that one cell serves as both row and column sum.
+      This is incorrect. Additionally, ''joukosta {numbers}'' is slightly off — while ''joukosta'' means
+      ''from the set'', in Finnish mathematical contexts, listing numbers in brackets [5,4,7] is not typically
+      referred to as a ''joukko'' in school-level tasks; better would be ''luvuista {numbers}'' or ''annetuista
+      luvuista''. Also, ''Esitä täytetty matriisi'' is correct but slightly formal; however, acceptably
+      clear.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[4]
+    from: 'Ratkaise tämä {n}*{n}-matriisitehtävä:
+
+      {matrix}
+
+      missä nolla tarkoittaa tyhjää ruutua, joka tulee täyttää. Jokaisen rivin ja sarakkeen viimeinen
+      luku on kyseisen rivin ja sarakkeen muiden lukujen summa. Sinulla on käytettävissäsi luvut {numbers},
+      jotka tulee sijoittaa tyhjiin ruutuihin. Jokaista lukua saa käyttää vain kerran.'
+    to: 'Ratkaise tämä {n}*{n}-matriisitehtävä:
+
+      {matrix}
+
+      missä nolla tarkoittaa tyhjää ruutua, joka tulee täyttää. Jokaisen rivin viimeinen luku on kyseisen
+      rivin muiden lukujen summa, ja jokaisen sarakkeen viimeinen luku on kyseisen sarakkeen muiden lukujen
+      summa. Sinulla on käytettävissäsi luvut {numbers}, jotka tulee sijoittaa tyhjiin ruutuihin. Jokaista
+      lukua saa käyttää vain kerran.'
+    reason: 'Again, the fatal flaw: ''Jokaisen rivin ja sarakkeen viimeinen luku on kyseisen rivin ja
+      sarakkeen muiden lukujen summa'' repeats the incorrect conflation of row and column sums. Despite
+      otherwise natural phrasing like ''nolla tarkoittaa tyhjää ruutua'' and ''sijoittaa tyhjiin ruutuihin'',
+      the core logical error remains. The instruction misleads the solver into thinking that each row''s
+      last element and each column''s last element refer to the same cell, which is not true in a Survo
+      puzzle. The structure requires that the bottom-right corner is the total sum, but other row and
+      column sums are in different positions.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Annettu {n}*{n}-matriisi, jossa jokaisen rivin viimeinen alkio on kyseisen rivin muiden alkioiden summa
+  ja jokaisen sarakkeen viimeinen alkio on kyseisen sarakkeen muiden alkioiden summa. Matriisi on:
+
+  {matrix}
+
+  missä nollat ovat täytettäviä paikkoja. Käytä lukuja {numbers} täyttääksesi nollien kohdat niin, että
+  säännöt täyttyvät. Jokaista lukua saa käyttää vain kerran.'
+- 'Sinulla on {n}*{n}-matriisi, jossa jotkin paikat on jo täytetty luvuilla ja toiset on merkitty nollilla.
+  Matriisi on:
+
+  {matrix}
+
+  Jokaisen rivin viimeinen luku on kyseisen rivin muiden lukujen summa, ja jokaisen sarakkeen viimeinen
+  luku on kyseisen sarakkeen muiden lukujen summa. Täytä nollien kohdat luvuilla {numbers} niin, että
+  ehdot täyttyvät. Jokaista lukua saa käyttää vain kerran.'
+- 'Täydennä seuraava Survo-tehtävä. Tässä {n}*{n}-matriisissa:
+
+  {matrix}
+
+  nollalla merkityt ruudut tulee täyttää luvuilla. Jokaisen rivin viimeinen luku on kyseisen rivin muiden
+  lukujen summa, ja jokaisen sarakkeen viimeinen luku on kyseisen sarakkeen muiden lukujen summa. Käytettävissäsi
+  ovat seuraavat luvut: {numbers}. Jokaista lukua saa käyttää vain kerran.'
+- 'Tässä {n}*{n}-kokoisessa Survo-matriisitehtävässä:
+
+  {matrix}
+
+  nollalla merkityt ruudut tulee täyttää annetuista luvuista {numbers}. Jokaisen rivin viimeinen alkio
+  on kyseisen rivin muiden alkioiden summa, ja jokaisen sarakkeen viimeinen alkio on kyseisen sarakkeen
+  muiden alkioiden summa. Jokaista lukua saa käyttää vain kerran. Esitä täytetty matriisi.'
+- 'Ratkaise tämä {n}*{n}-matriisitehtävä:
+
+  {matrix}
+
+  missä nolla tarkoittaa tyhjää ruutua, joka tulee täyttää. Jokaisen rivin viimeinen luku on kyseisen
+  rivin muiden lukujen summa, ja jokaisen sarakkeen viimeinen luku on kyseisen sarakkeen muiden lukujen
+  summa. Sinulla on käytettävissäsi luvut {numbers}, jotka tulee sijoittaa tyhjiin ruutuihin. Jokaista
+  lukua saa käyttää vain kerran.'

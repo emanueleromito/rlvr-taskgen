@@ -1,0 +1,228 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'Επίλεξε την κίνησή σου' means 'Choose your move', which is more permissive
+      and less imperative than the original 'Specify your move'. The verb 'επίλεξε' (choose) introduces
+      an element of personal selection rather than a direct instruction to state or input the move, altering
+      the tone and expectation. The original English uses a neutral, directive 'Specify', which is more
+      appropriate for a puzzle prompt. A better translation would use 'Υποδείξτε' or 'Αναφέρετε'. Additionally,
+      'με συντεταγμένες' is slightly unnatural; 'σε συντεταγμένες' or simply 'με συντεταγμένες' could
+      be acceptable, but the phrasing feels off in this context. The back-translation confirms a shift
+      in register and intent.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Μαύρη
+
+      O - Λευκή
+
+
+      Δώσε την κίνησή σου σε συντεταγμένες (π.χ. ''C4'' για στήλη C, σειρά 4)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}\n```
+
+
+      X - Μαύρα
+
+      O - Άσπρα
+
+
+      Δώσε την κίνησή σου σε συντεταγμένες (π.χ. ''C4'' για στήλη C, σειρά 4)'
+    reason: '''Μαύρη'' and ''Λευκή'' are feminine forms, but ''X - Black'' and ''O - White'' refer to
+      the player or side, not gender. In Greek Go terminology, it is more natural and standard to use
+      ''Μαύρα'' and ''Άσπρα'' (neuter plural) for ''Black'' and ''White'' as colors/sides. Using feminine
+      ''Μαύρη'' and ''Λευκή'' is misleading and unnatural in this context.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}\n```
+
+
+      X - Μαύρα
+
+      O - Άσπρα
+
+
+      Δώσε την κίνησή σου σε συντεταγμένες (π.χ. ''C4'' για στήλη C, σειρά 4)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Μαύρο
+
+      O - Άσπρο
+
+
+      Δώσε την κίνησή σου σε συντεταγμένες (π.χ. ''C4'' για στήλη C, σειρά 4)'
+    reason: 'The Greek draft contains a typo: ''\n'' instead of ''
+
+      '' in the board section, which breaks the formatting and would prevent the diagram from rendering
+      correctly. Additionally, the back-translation reveals that ''Μαύρα'' and ''Άσπρα'' are used, which
+      are plural nouns, but in context, the labels ''X - Black'' and ''O - White'' are symbolic identifiers,
+      not descriptions. While this is acceptable, the use of plural forms is slightly unnatural in this
+      technical context—''Μαύρο'' and ''Άσπρο'' (singular) would be more standard in Go notation. However,
+      the main issue is the incorrect escaping of the newline (`\n`), making the template fail to display
+      the board properly.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Μαύρος
+
+      O - Λευκός
+
+
+      Δήλωσε την κίνησή σου με συντεταγμένες (π.χ. ''C4'' για στήλη C, γραμμή 4)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Μαύρος
+
+      O - Λευκός
+
+
+      Δήλωσε την κίνησή σου με συντεταγμένες (π.χ. ''C4'' για στήλη C, σειρά 4)'
+    reason: The phrase 'γραμμή 4' incorrectly translates 'row 4'. In Greek, 'row' in the context of a
+      Go board should be translated as 'σειρά', not 'γραμμή'. 'Γραμμή' refers to a line in general, not
+      a row in a grid or table. The correct and natural term in this context is 'σειρά'. Thus, 'γραμμή
+      4' should be 'σειρά 4' to match the intended meaning and to sound natural to a native Greek speaker.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Μαύρος
+
+      O - Λευκός
+
+
+      Δήλωσε την κίνησή σου με συντεταγμένες (π.χ. ''C4'' για στήλη C, σειρά 4)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Μαύρος
+
+      O - Λευκός
+
+
+      Επίλεξε την κίνησή σου με συντεταγμένες (π.χ. ''C4'' για στήλη C, γραμμή 4)'
+    reason: 'The Greek translation uses ''Δήλωσε την κίνησή σου'' which means ''Declare your move'' –
+      this is unnatural in the context of a Go puzzle; a more natural phrasing would be ''Παίξε την κίνησή
+      σου'' or ''Επίλεξε την κίνησή σου''. The back-translation is accurate, but the register is slightly
+      off: ''Δήλωσε'' sounds overly formal or administrative, not typical for instructional prompts in
+      game puzzles. Additionally, ''σειρά 4'' for ''row 4'' is correct, but in board game contexts, ''γραμμή
+      4'' (line 4) is more commonly used than ''σειρά'' (which implies a queue or sequence). This affects
+      naturalness and register.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+prompt_templates:
+- 'Ώρα για τσουμέγκο. Παίζει ο Μαύρος και πρέπει να αιχμαλωτίσει κάποιους λίθους.
+
+  Βρες την κρίσιμη κίνηση.'
+- Έχω ένα πρόβλημα Γκο για σένα. Παίζει ο Μαύρος – μπορείς να αιχμαλωτίσεις κάποιους από τους λευκούς
+  λίθους;
+- Αυτή είναι μια πρόκληση στο Γκο. Παίζοντας ως Μαύρος, πώς μπορείς να αιχμαλωτίσεις όσο το δυνατόν περισσότερους
+  λευκούς λίθους;
+question_template: '{prompt}
+
+
+  ```
+
+  {board}
+
+  ```
+
+
+  X - Μαύρος
+
+  O - Λευκός
+
+
+  Επίλεξε την κίνησή σου με συντεταγμένες (π.χ. ''C4'' για στήλη C, γραμμή 4)'

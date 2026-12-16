@@ -1,0 +1,280 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    prompt_templates[1]: The Hungarian draft says 'fogd el a fehér köveket!' which means 'capture the
+      white stones', but the English source asks if you can capture *some* of the white stones, implying
+      a possibility, not a command to capture all. The imperative 'fogd el' makes it sound like all white
+      stones must be captured, which changes the task. Also, 'Van egy go-feladványom neked' is slightly
+      informal ('I have a puzzle for you') but acceptable; however, the mismatch in task precision makes
+      it incorrect.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[0], prompt_templates[1], prompt_templates[2],
+    question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Fekete
+
+      O - Fehér
+
+
+      Add meg a lépésed koordinátákkal (pl. ''C4'' az C oszlop, 4. sor)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Fekete
+
+      O - Fehér
+
+
+      Add meg a lépésed koordinátákkal (pl. ''C4'' a C oszlop, 4. sor)'
+    reason: 'The phrase ''az C oszlop'' is ungrammatical in Hungarian: the preposition ''az'' should be
+      ''a'' when followed by a consonant-initial word like ''C''. The correct form is ''a C oszlop''.
+      This appears in the examples, making the sentence incorrect when rendered.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Fekete
+
+      O - Fehér
+
+
+      Add meg a lépésed koordinátákkal (pl. ''C4'' a C oszlop, 4. sor)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Fekete
+
+      O - Fehér
+
+
+      Adja meg a lépését koordinátákkal (pl. C4, azaz a C oszlop 4. sora)'
+    reason: 'The Hungarian translation uses ''Add meg a lépésed koordinátákkal'' which back-translates
+      to ''Give your move with coordinates'', but the original English asks to ''Specify your move in
+      coordinates''. While similar, ''specify'' is more precise in this context. More importantly, the
+      example clarification ''pl. ''C4'' a C oszlop, 4. sor'' is unnatural Hungarian word order and grammar:
+      it should be ''pl. C4, azaz a C oszlop 4. sora'' or similar. The current phrasing ''a C oszlop,
+      4. sor'' lacks proper case marking and coordination, sounding fragmented. Also, ''4. sor'' should
+      be in the correct grammatical case (inessive or nominative depending on structure), which is missing.
+      This makes the sentence unidiomatic and slightly confusing for a native speaker.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[0]
+    from: Cselprobléma következik. Fekete lép, és köveket kell ejtenie. Találd meg a kulcsmozdulatot!
+    to: Tsumego következik. Fekete lép, és fehér köveket kell levennie. Találd meg a döntő lépést!
+    reason: '''Cselprobléma'' is not a standard or natural term for ''tsumego'' in Hungarian; it literally
+      means ''trick problem'' and sounds unnatural or misleading in a Go context. The correct and commonly
+      used term is ''tsumego''. The phrase ''köveket kell ejtenie'' is acceptable but ''ejtenie'' is less
+      precise than ''leütni'' or ''levenni'' in Go terminology. ''Kulcsmozdulat'' is understandable but
+      not idiomatic; ''kulcslepés'' or ''döntő lépés'' would be better. The overall tone is slightly awkward
+      and not how a native Hungarian Go player or teacher would phrase it.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[1]
+    from: Van egy go-feladványom számodra. Fekete következik – el tudod ejteni a fehér köveket?
+    to: Van egy tsumego feladványom neked. Fekete következik – le tudod ütni a fehér köveket?
+    reason: '''el tudod ejteni a fehér köveket?'' uses ''ejteni'', which is suboptimal for ''capture''
+      in Go; the more accurate verb is ''leütni'' or ''levenni''. Also, ''feladványom számodra'' is grammatically
+      correct but slightly unnatural; ''neked szánt feladvány'' or simply ''egy feladvány'' would be more
+      natural. The phrasing ''el tudod ejteni'' implies a general ability rather than a specific move,
+      which weakens the task instruction.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[2]
+    from: Itt egy go-kihívás. Feketeként hogyan ejtheted el a lehető legtöbb fehér követ?
+    to: Itt egy go-tsumego. Feketeként hogyan tudod levenni a fehér köveket?
+    reason: '''ejtheted el'' again uses the suboptimal verb ''ejteni'' instead of ''leütni'' or ''levenni''
+      for capturing stones. Also, ''a lehető legtöbb fehér követ'' implies maximizing captures, which
+      may not always be the goal in tsumego — the original English says ''as many as possible'', but tsumego
+      usually focuses on whether capture is possible, not necessarily maximizing. This could mislead the
+      solver. The phrasing is slightly off-register for a standard Go problem prompt.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X – Fekete
+
+      O – Fehér
+
+
+      Add meg a lépésed koordinátáit (pl. ''C4'' a C oszlop 4. sorára)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X – Fekete
+
+      O – Fehér
+
+
+      Add meg a lépésed koordinátáját (pl. ''C4'' a C4 mezőre)'
+    reason: 'The example shows ''C oszlop 4. sorára'', but row 4 does not exist in the diagram (which
+      only has rows 1–3). While this is a data example issue, the template itself uses ''pl. \u0027C4\u0027
+      a C oszlop 4. sorára'' — this is problematic because in real boards rows go up to 19, but the example
+      suggests row 4 might be out of bounds. More importantly, the phrase ''a C oszlop 4. sorára'' uses
+      the definite article ''a'' correctly, but ''4. sorára'' implies possession ("its 4th row") which
+      is awkward. Better: ''a C oszlop 4. sorába'' or ''a C4 mezőre''. Also, ''koordinátáit'' is plural,
+      but only one move is expected — should be singular: ''koordinátáját''. This grammatical mismatch
+      makes the sentence incorrect when filled in.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[1]
+    from: Van egy tsumego feladványom neked. Fekete következik – le tudod ütni a fehér köveket?
+    to: Van egy go-feladványom neked. Fekete következik – fogd el a fehér köveket!
+    reason: '''le tudod ütni a fehér köveket?'' implies ''can you capture the white stones?'' as a yes/no
+      question, but the original prompts are imperative or declarative challenges to find the move, not
+      to answer whether capture is possible. The Hungarian version shifts the task from finding a move
+      to potentially answering a yes/no question, changing the nature of the task.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[2]
+    from: Itt egy go-tsumego. Feketeként hogyan tudod levenni a fehér köveket?
+    to: Itt egy go-kihívás. Feketeként hogyan tudod a lehető legtöbb fehér követ foglyul ejteni?
+    reason: The Hungarian 'levenni a fehér köveket' means 'to remove the white stones', but the original
+      English asks to 'capture as many white stones as possible', which implies maximizing capture. The
+      Hungarian version omits the quantitative aspect ('as many as possible'), thus losing part of the
+      original instruction.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X – Fekete
+
+      O – Fehér
+
+
+      Add meg a lépésed koordinátáját (pl. ''C4'' a C4 mezőre)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X – Fekete
+
+      O – Fehér
+
+
+      Add meg a lépésed koordinátáját (pl. C4)'
+    reason: 'The example phrase ''pl. ''C4'' a C4 mezőre'' is awkward and redundant: ''C4 mezőre'' means
+      ''onto the C4 field'', but using ''C4'' twice with one as example and one as location is confusing.
+      It should be ''pl. C4'' or ''pl. a C4 mezőre'', not both. This makes the instruction unnatural and
+      potentially confusing in Hungarian.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+prompt_templates:
+- Tsumego következik. Fekete lép, és fehér köveket kell levennie. Találd meg a döntő lépést!
+- Van egy go-feladványom neked. Fekete következik – fogd el a fehér köveket!
+- Itt egy go-kihívás. Feketeként hogyan tudod a lehető legtöbb fehér követ foglyul ejteni?
+question_template: '{prompt}
+
+
+  ```
+
+  {board}
+
+  ```
+
+
+  X – Fekete
+
+  O – Fehér
+
+
+  Add meg a lépésed koordinátáját (pl. C4)'

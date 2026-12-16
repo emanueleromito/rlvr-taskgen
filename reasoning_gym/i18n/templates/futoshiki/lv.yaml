@@ -1,0 +1,74 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Atrisi šo {board_size}x{board_size} Futoshiki uzdevumu:
+
+
+      {puzzle}
+
+
+      Pārliecinies, ka atbildei ir tāds pats formāts kā uzdevumam, tikai aizstāj tukšās vietas (_) ar
+      pareizo skaitli.
+
+      Izmanto < un > horizontālajām atkarībām. Izmanto ∧ un ∨ vertikālajām atkarībām.
+
+      Atceries, ka Futoshiki katrā rindā un kolonnā jābūt katram skaitlim no 1 līdz {board_size} tieši
+      vienu reizi.'
+    to: 'Atrisi šo {board_size}x{board_size} Futoshiki uzdevumu:
+
+
+      {puzzle}
+
+
+      Pārliecinies, ka atbildei ir tāds pats formāts kā uzdevumam, tikai aizstāj tukšās vietas (_) ar
+      pareizajiem vērtījumiem.
+
+      Izmanto < un > horizontālajiem ierobežojumiem. Izmanto ∧ un ∨ vertikālajiem ierobežojumiem.
+
+      Atceries, ka Futoshiki katrā rindā un kolonnā ir jāieraksta skaitļi no 1 līdz {board_size} tieši
+      vienu reizi.'
+    reason: The phrase 'tikai aizstāj tukšās vietas (_) ar pareizo skaitli' is too narrow in meaning compared
+      to the English 'replace blanks (_) with the correct value for the cell'. The word 'skaitli' (number)
+      may imply only digits, but in context, the solver must preserve the entire format including constraint
+      symbols. The Latvian version risks being interpreted as replacing only the underscores without preserving
+      spacing and layout, which contradicts the requirement to 'follow the same format'. Additionally,
+      'atkarībām' is an unnatural translation of 'constraints' in this context; the more standard term
+      in logic puzzles would be 'ierobežojumi' or 'salīdzinājumu zīmes'. The phrase 'jābūt katram skaitlim'
+      is awkward and unidiomatic; better would be 'katram skaitlim jāparādās' or 'ir jāieraksta skaitļi
+      no 1 līdz...'. The example sentences confirm the grammatical issues when placeholders are replaced,
+      especially with number agreement and case usage around 'no 1 līdz 4'.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Atrisi šo {board_size}x{board_size} Futoshiki uzdevumu:
+
+
+  {puzzle}
+
+
+  Pārliecinies, ka atbildei ir tāds pats formāts kā uzdevumam, tikai aizstāj tukšās vietas (_) ar pareizajiem
+  vērtījumiem.
+
+  Izmanto < un > horizontālajiem ierobežojumiem. Izmanto ∧ un ∨ vertikālajiem ierobežojumiem.
+
+  Atceries, ka Futoshiki katrā rindā un kolonnā ir jāieraksta skaitļi no 1 līdz {board_size} tieši vienu
+  reizi.'

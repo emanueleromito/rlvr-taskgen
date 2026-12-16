@@ -1,0 +1,97 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- "Vous disposez d'une grille de {n_rows} x {n_cols} représentant un puzzle Kukurasu. Dans ce puzzle,\
+  \ vous devez placer des 1 dans la grille de sorte que la somme pondérée de chaque ligne et de chaque\
+  \ colonne corresponde aux contraintes données. Les sommes des lignes sont {row_sums} et les sommes des\
+  \ colonnes sont {col_sums}.\n1. Règles :\n  1. Chaque case peut contenir soit un 1, soit un 0.\n  2.\
+  \ Le poids d'un 1 dans une ligne correspond à sa position en colonne (de 1 à {n_cols}).\n  3. Le poids\
+  \ d'un 1 dans une colonne correspond à sa position en ligne (de 1 à {n_rows}).\n  4. La somme pondérée\
+  \ de chaque ligne doit correspondre à la contrainte de ligne associée.\n  5. La somme pondérée de chaque\
+  \ colonne doit correspondre à la contrainte de colonne associée.\n2. Entrée :\n{puzzle}"
+- "Voici une grille de {n_rows} x {n_cols} pour un puzzle Kukurasu. Votre tâche consiste à remplir la\
+  \ grille avec des 1 et des 0 de manière à ce que les sommes pondérées correspondent aux contraintes\
+  \ données. Les sommes des lignes sont {row_sums} et les sommes des colonnes sont {col_sums}.\n1. Règles\
+  \ :\n  1. Chaque case doit contenir soit un 1, soit un 0.\n  2. Dans chaque ligne, un 1 en position\
+  \ j contribue pour j points à la somme de cette ligne (les positions commencent à 1).\n  3. Dans chaque\
+  \ colonne, un 1 en position i contribue pour i points à la somme de cette colonne (les positions commencent\
+  \ à 1).\n  4. La somme pondérée de chaque ligne doit être égale à sa valeur de contrainte.\n  5. La\
+  \ somme pondérée de chaque colonne doit être égale à sa valeur de contrainte.\n2. Entrée :\n{puzzle}"
+- "Vous avez devant vous une grille de {n_rows} x {n_cols} pour un puzzle Kukurasu. L'objectif est de\
+  \ placer des 1 dans la grille de sorte que les sommes pondérées des lignes et des colonnes correspondent\
+  \ aux contraintes données : sommes des lignes {row_sums} et sommes des colonnes {col_sums}.\n1. Règles\
+  \ :\n  1. Chaque case doit être remplie soit avec un 1, soit avec un 0.\n  2. Un 1 en colonne j de n'importe\
+  \ quelle ligne contribue pour j points à la somme de cette ligne (j varie de 1 à {n_cols}).\n  3. Un\
+  \ 1 en ligne i de n'importe quelle colonne contribue pour i points à la somme de cette colonne (i varie\
+  \ de 1 à {n_rows}).\n  4. La somme pondérée de chaque ligne doit correspondre à sa valeur de contrainte.\n\
+  \  5. La somme pondérée de chaque colonne doit correspondre à sa valeur de contrainte.\n2. Entrée :\n\
+  {puzzle}"
+- "Voici une grille de {n_rows} x {n_cols} pour un puzzle Kukurasu. Votre objectif est de placer des 1\
+  \ dans la grille de sorte que les sommes pondérées des lignes et des colonnes correspondent aux contraintes\
+  \ données. Sommes des lignes : {row_sums}. Sommes des colonnes : {col_sums}.\n1. Règles :\n  1. Chaque\
+  \ case doit contenir soit un 1, soit un 0.\n  2. Le poids d'un 1 dans une ligne est égal à son numéro\
+  \ de colonne (de 1 à {n_cols}).\n  3. Le poids d'un 1 dans une colonne est égal à son numéro de ligne\
+  \ (de 1 à {n_rows}).\n  4. La somme des 1 pondérés dans chaque ligne doit être égale à la contrainte\
+  \ de ligne.\n  5. La somme des 1 pondérés dans chaque colonne doit être égale à la contrainte de colonne.\n\
+  2. Entrée :\n{puzzle}"
+- "Voici un puzzle logique Kukurasu de {n_rows} x {n_cols}. Vous devez placer des 1 dans la grille de\
+  \ sorte que les sommes pondérées correspondent aux contraintes. Sommes des lignes : {row_sums}. Sommes\
+  \ des colonnes : {col_sums}.\n1. Règles :\n  1. Chaque case peut être remplie soit avec un 1, soit avec\
+  \ un 0.\n  2. Un 1 en j-ième position d'une ligne contribue pour j points à la somme de cette ligne.\n\
+  \  3. Un 1 en i-ième position d'une colonne contribue pour i points à la somme de cette colonne.\n \
+  \ 4. La somme pondérée de chaque ligne doit être égale à sa valeur de contrainte.\n  5. La somme pondérée\
+  \ de chaque colonne doit être égale à sa valeur de contrainte.\n2. Entrée :\n{puzzle}"
+- "Je vous présente une grille de {n_rows} x {n_cols} pour un puzzle Kukurasu. Votre tâche consiste à\
+  \ placer des 1 dans la grille de sorte que les sommes pondérées correspondent aux contraintes données\
+  \ : sommes des lignes {row_sums} et sommes des colonnes {col_sums}.\n1. Règles :\n  1. Chaque case doit\
+  \ être remplie soit avec un 1, soit avec un 0.\n  2. Dans chaque ligne, un 1 en position j a un poids\
+  \ de j (où j varie de 1 à {n_cols}).\n  3. Dans chaque colonne, un 1 en position i a un poids de i (où\
+  \ i varie de 1 à {n_rows}).\n  4. La somme pondérée de chaque ligne doit correspondre à sa contrainte.\n\
+  \  5. La somme pondérée de chaque colonne doit correspondre à sa contrainte.\n2. Entrée :\n{puzzle}"
+- "Observez cette grille de {n_rows} x {n_cols} pour un puzzle Kukurasu. Vous devez placer des 1 dans\
+  \ la grille de sorte que les sommes pondérées correspondent aux contraintes. Sommes des lignes : {row_sums}.\
+  \ Sommes des colonnes : {col_sums}.\n1. Règles :\n  1. Chaque case doit contenir soit un 1, soit un\
+  \ 0.\n  2. Un 1 en position de colonne j contribue pour j points à la somme de sa ligne.\n  3. Un 1\
+  \ en position de ligne i contribue pour i points à la somme de sa colonne.\n  4. La somme pondérée de\
+  \ chaque ligne doit être égale à sa valeur de contrainte.\n  5. La somme pondérée de chaque colonne\
+  \ doit être égale à sa valeur de contrainte.\n2. Entrée :\n{puzzle}"
+- "Vous avez une grille de {n_rows} x {n_cols} pour un puzzle Kukurasu. Votre objectif est de placer des\
+  \ 1 dans la grille de sorte que les sommes pondérées correspondent aux contraintes données : sommes\
+  \ des lignes {row_sums} et sommes des colonnes {col_sums}.\n1. Règles :\n  1. Chaque case doit être\
+  \ remplie soit avec un 1, soit avec un 0.\n  2. Le poids d'un 1 dans une ligne correspond à sa position\
+  \ en colonne (de 1 à {n_cols}).\n  3. Le poids d'un 1 dans une colonne correspond à sa position en ligne\
+  \ (de 1 à {n_rows}).\n  4. La somme pondérée de chaque ligne doit correspondre à sa contrainte.\n  5.\
+  \ La somme pondérée de chaque colonne doit correspondre à sa contrainte.\n2. Entrée :\n{puzzle}"
+- "Cette grille de {n_rows} x {n_cols} représente un puzzle Kukurasu. Votre tâche consiste à placer des\
+  \ 1 dans la grille de sorte que les sommes pondérées correspondent aux contraintes. Sommes des lignes\
+  \ : {row_sums}. Sommes des colonnes : {col_sums}.\n1. Règles :\n  1. Chaque case doit contenir soit\
+  \ un 1, soit un 0.\n  2. Un 1 en j-ième position d'une ligne contribue pour j points à la somme de cette\
+  \ ligne.\n  3. Un 1 en i-ième position d'une colonne contribue pour i points à la somme de cette colonne.\n\
+  \  4. La somme pondérée de chaque ligne doit être égale à sa valeur de contrainte.\n  5. La somme pondérée\
+  \ de chaque colonne doit être égale à sa valeur de contrainte.\n2. Entrée :\n{puzzle}"
+- "Examinez cette grille de {n_rows} x {n_cols} pour un puzzle Kukurasu. Votre objectif est de placer\
+  \ des 1 dans la grille de sorte que les sommes pondérées correspondent aux contraintes données : sommes\
+  \ des lignes {row_sums} et sommes des colonnes {col_sums}.\n1. Règles :\n  1. Chaque case doit être\
+  \ remplie soit avec un 1, soit avec un 0.\n  2. Le poids d'un 1 dans une ligne est égal à son numéro\
+  \ de colonne (de 1 à {n_cols}).\n  3. Le poids d'un 1 dans une colonne est égal à son numéro de ligne\
+  \ (de 1 à {n_rows}).\n  4. La somme pondérée de chaque ligne doit correspondre à sa contrainte.\n  5.\
+  \ La somme pondérée de chaque colonne doit correspondre à sa contrainte.\n2. Entrée :\n{puzzle}"

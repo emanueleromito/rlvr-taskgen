@@ -1,0 +1,124 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    prompt_templates[2]: The French draft uses 'peut être utilisé' (can be used) which implies permission
+      rather than instruction, whereas the English 'may be used' in this context is permissive but the
+      intended meaning is that each number should be used at most once as a constraint. The phrasing should
+      be more directive or neutral like 'doit être utilisé au plus une fois' or 'est utilisé au plus une
+      fois' to match the instructional tone. Additionally, 'ces nombres' is less precise than 'tous ces
+      nombres' or 'les nombres suivants', since the original specifies 'all of these numbers'. The examples
+      also show that the placeholder substitution works grammatically, but the instruction remains slightly
+      weaker than the source due to the word 'peut'.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[2]
+    from: 'Calculez {target} en utilisant tous ces nombres : {numbers}.
+
+      Chaque nombre ne peut être utilisé qu''une fois au maximum.'
+    to: 'Calculez {target} en utilisant tous ces nombres : {numbers}.
+
+      Chaque nombre doit être utilisé exactement une fois.'
+    reason: '''ne peut être utilisé qu''une fois au maximum'' is redundant and unnatural; ''au maximum''
+      contradicts ''tous ces nombres'' which requires using all numbers, making ''at most once'' incorrect
+      as the task requires using each number exactly once'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[2]
+    from: 'Calculez {target} en utilisant tous ces nombres : {numbers}.
+
+      Chaque nombre doit être utilisé exactement une fois.'
+    to: 'Calculez {target} en utilisant ces nombres : {numbers}.
+
+      Chaque nombre peut être utilisé au plus une fois.'
+    reason: 'The French draft says ''exactement une fois'' (exactly once) but the English source says
+      ''at most once'', which allows for the possibility of not using a number. This changes the meaning
+      of the constraint. Additionally, the French draft uses ''tous ces nombres'' (all these numbers)
+      which implies every number must be used, conflicting with ''at most once''. The back-translation
+      confirms this discrepancy: ''must be used exactly once'' vs. ''may be used at most once''. Therefore,
+      the instruction is not equivalent.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[2]
+    from: 'Calcule {target} en utilisant tous ces nombres : {numbers}.
+
+      Chaque nombre peut être utilisé au plus une fois.'
+    to: 'Construis une expression arithmétique égale à {target} en utilisant tous ces nombres : {numbers}.
+
+      Chaque nombre peut être utilisé au plus une fois.'
+    reason: '''Calcule {target}'' implies the expression should evaluate to {target}, but ''Calculate
+      {target}'' in English is imperate on the solver to produce the value, which mismatches the intended
+      instruction to build an expression. The verb ''calcule'' here suggests performing the calculation
+      to get the result, rather than forming an expression, which alters the task. The other two use ''construis''
+      and ''trouve un moyen'', which correctly frame it as constructing or finding an expression.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[2]
+    from: 'Construis une expression arithmétique égale à {target} en utilisant tous ces nombres : {numbers}.
+
+      Chaque nombre peut être utilisé au plus une fois.'
+    to: 'Calcule {target} en utilisant ces nombres : {numbers}.
+
+      Chaque nombre peut être utilisé au plus une fois.'
+    reason: 'The French draft says "tous ces nombres" (all these numbers) but the English source and back-translation
+      say "at most once", which allows for not using all numbers. This is a contradiction: the French
+      version requires using all numbers, while the English allows using up to once but not necessarily
+      all. Thus, the meaning differs.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+prompt_templates:
+- 'En utilisant tous les nombres {numbers}, construis une expression qui donne {target}.
+
+  Chaque nombre ne peut être utilisé qu''une seule fois.'
+- 'Trouve un moyen d''obtenir {target} en utilisant tous ces nombres : {numbers}.
+
+  Chaque nombre ne peut être utilisé qu''une seule fois.'
+- 'Calcule {target} en utilisant ces nombres : {numbers}.
+
+  Chaque nombre peut être utilisé au plus une fois.'
+question_format_template: '{question}
+
+
+  Consignes pour le format de la réponse finale :
+
+  1. Donne ta solution sous forme d''expression arithmétique (sans le signe ''='').
+
+  2. Ne fais pas figurer le nombre cible dans l''expression.
+
+  3. Utilise ''*'' pour la multiplication.
+
+  4. Utilise ''/'' pour la division.
+
+  5. N''ajoute aucun autre texte ni mise en forme.
+
+  '

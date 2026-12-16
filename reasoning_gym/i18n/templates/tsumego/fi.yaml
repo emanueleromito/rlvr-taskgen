@@ -1,0 +1,163 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Musta
+
+      O - Valkoinen
+
+
+      Anna siirtosi koordinaateissa (esim. ''C4'' sarakkeelle C, riville 4)<answer>'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Musta
+
+      O - Valkoinen
+
+
+      Anna siirtosi koordinaateissa (esim. ''C4'' sarakkeelle C, riville 4)'
+    reason: The phrase '<answer>' at the end is not part of the instruction and appears to be a placeholder
+      or artifact; it should not be present in the final text as it confuses the prompt. The rest is correct,
+      but this addition makes the template incorrect.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Musta
+
+      O - Valkoinen
+
+
+      Anna siirtosi koordinaateissa (esim. ''C4'' sarakkeelle C, riville 4)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Musta
+
+      O - Valkoinen
+
+
+      Anna siirtosi koordinaattimuodossa (esim. ''C4'')'
+    reason: 'The Finnish word ''Musta'' and ''Valkoinen'' are correct translations for ''Black'' and ''White'',
+      but the instruction uses ''sarakkeelle C, riville 4'' which is slightly unnatural in this context.
+      The phrase ''sarakkeelle C, riville 4'' implies direction (''to column C, to row 4'') rather than
+      specifying a coordinate intersection. In natural Finnish Go terminology, one would say ''koordinaattimuodossa
+      C4'', or ''esimerkiksi C4'', without repeating ''sarakkeelle'' and ''riville'' in the example explanation.
+      This makes the phrasing unnecessarily wordy and slightly off-register. Furthermore, the back-translation
+      matches the intent, but the Finnish formulation is not as concise or idiomatic as it should be for
+      a standard puzzle prompt. The examples confirm the awkwardness: ''sarakkeelle C, riville 4'' does
+      not sound natural when read aloud in Finnish, especially in instructional contexts where brevity
+      is expected.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[2]
+    from: Tässä go-haaste. Mustana pelaavana, kuinka saisit otettua mahdollisimman monta valkoista kiveä
+      kiinni?
+    to: Tässä go-tehtävä. Pelaat mustalla – miten voit ottaa mahdollisimman monta valkoista kiveä?
+    reason: '''Mustana pelaavana'' is an unnatural and overly literal construction; the participle does
+      not fit naturally in Finnish style. More idiomatic would be ''Pelaat mustalla'' or ''Sinun tehtäväsi
+      on pelata mustalla''. Also, ''kuinka saisit otettua'' is awkward and less natural than ''kuinka
+      voit ottaa'' or ''miten voit''. The conditional ''saisit'' implies uncertainty or ability, which
+      weakens the imperative tone of a puzzle prompt.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[2]
+    from: Tässä go-tehtävä. Pelaat mustalla – miten voit ottaa mahdollisimman monta valkoista kiveä?
+    to: Tässä on go-pulma. Pelaat mustalla – miten voit vangita mahdollisimman monta valkoista kiveä?
+    reason: The phrase 'Tässä go-tehtävä' is missing the article 'on' or the plural form, making it ungrammatical
+      in Finnish. It should be 'Tässä on go-tehtävä' or 'Tässä on go-tehtäviä' to sound natural. The current
+      form is incomplete and reads as broken Finnish. Additionally, 'go-tehtävä' is a loan-heavy construction;
+      more natural Finnish would prefer 'go-pulma' or 'go-ongelma', which are used in the context of tsumego.
+      The back-translation is accurate, but the original Finnish draft fails to meet naturalness and grammaticality
+      standards expected from a teacher's instruction.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_templates:
+- 'Tsumego-aika. Mustan vuoro pelata ja ottaa kiviä kiinni.
+
+  Etsi ratkaiseva siirto.'
+- Sinulle on go-tehtävä. Musta pelaa seuraavaksi – voitko ottaa kiinni joitakin valkoisia kiviä?
+- Tässä on go-pulma. Pelaat mustalla – miten voit vangita mahdollisimman monta valkoista kiveä?
+question_template: '{prompt}
+
+
+  ```
+
+  {board}
+
+  ```
+
+
+  X – Musta
+
+  O – Valkoinen
+
+
+  Ilmoita siirtosi koordinaateilla (esim. ''C4'' sarakkeelle C, riville 4)'

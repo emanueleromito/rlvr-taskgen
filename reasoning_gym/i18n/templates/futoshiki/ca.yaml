@@ -1,0 +1,71 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+    2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-medium-3-5; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Resoleu el següent trencaclosques Futoshiki de {board_size}x{board_size}:
+
+
+      {puzzle}
+
+
+      Assegureu-vos que la vostra resposta segueixi el mateix format que el trencaclosques anterior, només
+      cal reemplaçar els espais en blanc (_) pel valor correcte de la casella.
+
+      Utilitzeu < i > per als vincles horitzontals. Utilitzeu ∧ i ∨ per als vincles verticals.
+
+      Recorda que, en el Futoshiki, cada fila i cada columna ha de contenir cada nombre de l''1 al {board_size}
+      exactament una vegada.'
+    to: 'Resoleu el següent trencaclosques Futoshiki de {board_size}x{board_size}:
+
+
+      {puzzle}
+
+
+      Assegureu-vos que la vostra resposta segueixi el mateix format que el trencaclosques anterior, només
+      cal reemplaçar els espais en blanc (_) pel valor correcte de la casella.
+
+      Utilitzeu < i > per a les restriccions horitzontals. Utilitzeu ∧ i ∨ per a les restriccions verticals.
+
+      Recordau que, en el Futoshiki, cada fila i cada columna ha de contenir cada nombre de l''1 al {board_size}
+      exactament una vegada.'
+    reason: 'Inconsistent imperative form: the second person plural imperative ''Resoleu'' and ''Assegureu-vos''
+      is used, but then switches to the singular informal imperative ''Recorda'', which is inconsistent
+      in register and person. The entire instruction should use the same form of address. Additionally,
+      ''vincles'' is not the best translation for ''constraints'' in this context; ''restriccions'' or
+      ''indicacions'' would be more accurate and natural in Catalan for puzzle clues. The back-translation
+      shows ''links'', which confirms the mistranslation. Thus, the meaning is slightly off and the register
+      is mixed.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Resoleu el següent trencaclosques Futoshiki de {board_size}x{board_size}:
+
+
+  {puzzle}
+
+
+  Assegureu-vos que la vostra resposta segueixi el mateix format que el trencaclosques anterior, només
+  cal reemplaçar els espais en blanc (_) pel valor correcte de la casella.
+
+  Utilitzeu < i > per a les restriccions horitzontals. Utilitzeu ∧ i ∨ per a les restriccions verticals.
+
+  Recordau que, en el Futoshiki, cada fila i cada columna ha de contenir cada nombre de l''1 al {board_size}
+  exactament una vegada.'

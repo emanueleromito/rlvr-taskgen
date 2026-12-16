@@ -1,0 +1,95 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- "Gegeben ist ein {n_rows} x {n_cols}-Gitter eines Kukurasu-Rätsels. In diesem Rätsel musst du Einsen\
+  \ in das Gitter eintragen, sodass die gewichteten Summen jeder Zeile und Spalte den vorgegebenen Bedingungen\
+  \ entsprechen. Die Zeilensummen betragen {row_sums} und die Spaltensummen {col_sums}.\n1. Regeln:\n\
+  \  1. Jede Zelle kann entweder eine 1 oder eine 0 enthalten.\n  2. Das Gewicht einer 1 in einer Zeile\
+  \ entspricht ihrer Spaltenposition (1 bis {n_cols}).\n  3. Das Gewicht einer 1 in einer Spalte entspricht\
+  \ ihrer Zeilenposition (1 bis {n_rows}).\n  4. Die gewichtete Summe jeder Zeile muss der entsprechenden\
+  \ Zeilenbedingung entsprechen.\n  5. Die gewichtete Summe jeder Spalte muss der entsprechenden Spaltenbedingung\
+  \ entsprechen.\n2. Eingabe:\n{puzzle}"
+- "Dies ist ein {n_rows} x {n_cols}-Gitter eines Kukurasu-Rätsels. Deine Aufgabe ist es, das Gitter mit\
+  \ Einsen und Nullen so zu füllen, dass die gewichteten Summen den vorgegebenen Bedingungen entsprechen.\
+  \ Die Zeilensummen betragen {row_sums} und die Spaltensummen {col_sums}.\n1. Regeln:\n  1. Jede Zelle\
+  \ muss entweder eine 1 oder eine 0 enthalten.\n  2. In jeder Zeile trägt eine 1 an Position j genau\
+  \ j Punkte zur Zeilensumme bei (Positionen sind 1-basiert).\n  3. In jeder Spalte trägt eine 1 an Position\
+  \ i genau i Punkte zur Spaltensumme bei (Positionen sind 1-basiert).\n  4. Die gewichtete Summe jeder\
+  \ Zeile muss ihrem vorgegebenen Wert entsprechen.\n  5. Die gewichtete Summe jeder Spalte muss ihrem\
+  \ vorgegebenen Wert entsprechen.\n2. Eingabe:\n{puzzle}"
+- "Dir wird ein {n_rows} x {n_cols}-Gitter eines Kukurasu-Rätsels vorgelegt. Ziel ist es, Einsen so in\
+  \ das Gitter einzutragen, dass die gewichteten Summen der Zeilen und Spalten den vorgegebenen Bedingungen\
+  \ entsprechen: Zeilensummen {row_sums} und Spaltensummen {col_sums}.\n1. Regeln:\n  1. Jede Zelle muss\
+  \ entweder mit einer 1 oder einer 0 gefüllt werden.\n  2. Eine 1 in Spalte j einer beliebigen Zeile\
+  \ trägt j Punkte zur Zeilensumme bei (j reicht von 1 bis {n_cols}).\n  3. Eine 1 in Zeile i einer beliebigen\
+  \ Spalte trägt i Punkte zur Spaltensumme bei (i reicht von 1 bis {n_rows}).\n  4. Die gewichtete Summe\
+  \ jeder Zeile muss ihrem vorgegebenen Wert entsprechen.\n  5. Die gewichtete Summe jeder Spalte muss\
+  \ ihrem vorgegebenen Wert entsprechen.\n2. Eingabe:\n{puzzle}"
+- "Unten siehst du ein {n_rows} x {n_cols}-Gitter eines Kukurasu-Rätsels. Dein Ziel ist es, Einsen so\
+  \ in das Gitter einzutragen, dass die gewichteten Summen der Zeilen und Spalten den vorgegebenen Bedingungen\
+  \ entsprechen. Zeilensummen: {row_sums}. Spaltensummen: {col_sums}.\n1. Regeln:\n  1. Jede Zelle muss\
+  \ entweder eine 1 oder eine 0 enthalten.\n  2. Das Gewicht einer 1 in einer Zeile entspricht ihrer Spaltennummer\
+  \ (1 bis {n_cols}).\n  3. Das Gewicht einer 1 in einer Spalte entspricht ihrer Zeilennummer (1 bis {n_rows}).\n\
+  \  4. Die Summe der gewichteten Einsen in jeder Zeile muss der Zeilenbedingung entsprechen.\n  5. Die\
+  \ Summe der gewichteten Einsen in jeder Spalte muss der Spaltenbedingung entsprechen.\n2. Eingabe:\n\
+  {puzzle}"
+- "Hier ist ein {n_rows} x {n_cols}-Gitter eines Kukurasu-Logikrätsels. Du musst Einsen so in das Gitter\
+  \ eintragen, dass die gewichteten Summen den Bedingungen entsprechen. Zeilensummen: {row_sums}. Spaltensummen:\
+  \ {col_sums}.\n1. Regeln:\n  1. Jede Zelle kann entweder mit einer 1 oder einer 0 gefüllt werden.\n\
+  \  2. Eine 1 an der j-ten Position einer Zeile trägt j Punkte zur Zeilensumme bei.\n  3. Eine 1 an der\
+  \ i-ten Position einer Spalte trägt i Punkte zur Spaltensumme bei.\n  4. Die gewichtete Summe jeder\
+  \ Zeile muss ihrem vorgegebenen Wert entsprechen.\n  5. Die gewichtete Summe jeder Spalte muss ihrem\
+  \ vorgegebenen Wert entsprechen.\n2. Eingabe:\n{puzzle}"
+- "Ich lege dir ein {n_rows} x {n_cols}-Gitter eines Kukurasu-Rätsels vor. Deine Aufgabe ist es, Einsen\
+  \ so in das Gitter einzutragen, dass die gewichteten Summen den vorgegebenen Bedingungen entsprechen:\
+  \ Zeilensummen {row_sums} und Spaltensummen {col_sums}.\n1. Regeln:\n  1. Jede Zelle muss entweder mit\
+  \ einer 1 oder einer 0 gefüllt werden.\n  2. In jeder Zeile hat eine 1 an Position j das Gewicht j (wobei\
+  \ j von 1 bis {n_cols} reicht).\n  3. In jeder Spalte hat eine 1 an Position i das Gewicht i (wobei\
+  \ i von 1 bis {n_rows} reicht).\n  4. Die gewichtete Summe jeder Zeile muss ihrer Bedingung entsprechen.\n\
+  \  5. Die gewichtete Summe jeder Spalte muss ihrer Bedingung entsprechen.\n2. Eingabe:\n{puzzle}"
+- "Betrachte dieses {n_rows} x {n_cols}-Gitter eines Kukurasu-Rätsels. Du musst Einsen so in das Gitter\
+  \ eintragen, dass die gewichteten Summen den Bedingungen entsprechen. Zeilensummen: {row_sums}. Spaltensummen:\
+  \ {col_sums}.\n1. Regeln:\n  1. Jede Zelle muss entweder eine 1 oder eine 0 enthalten.\n  2. Eine 1\
+  \ an Spaltenposition j trägt j Punkte zur Zeilensumme bei.\n  3. Eine 1 an Zeilenposition i trägt i\
+  \ Punkte zur Spaltensumme bei.\n  4. Die gewichtete Summe jeder Zeile muss ihrem vorgegebenen Wert entsprechen.\n\
+  \  5. Die gewichtete Summe jeder Spalte muss ihrem vorgegebenen Wert entsprechen.\n2. Eingabe:\n{puzzle}"
+- "Du hast ein {n_rows} x {n_cols}-Gitter eines Kukurasu-Rätsels. Dein Ziel ist es, Einsen so in das Gitter\
+  \ einzutragen, dass die gewichteten Summen den vorgegebenen Bedingungen entsprechen: Zeilensummen {row_sums}\
+  \ und Spaltensummen {col_sums}.\n1. Regeln:\n  1. Jede Zelle muss entweder mit einer 1 oder einer 0\
+  \ gefüllt werden.\n  2. Das Gewicht einer 1 in einer Zeile entspricht ihrer Spaltenposition (1 bis {n_cols}).\n\
+  \  3. Das Gewicht einer 1 in einer Spalte entspricht ihrer Zeilenposition (1 bis {n_rows}).\n  4. Die\
+  \ gewichtete Summe jeder Zeile muss ihrer Bedingung entsprechen.\n  5. Die gewichtete Summe jeder Spalte\
+  \ muss ihrer Bedingung entsprechen.\n2. Eingabe:\n{puzzle}"
+- "Dieses {n_rows} x {n_cols}-Gitter stellt ein Kukurasu-Rätsel dar. Deine Aufgabe ist es, Einsen so in\
+  \ das Gitter einzutragen, dass die gewichteten Summen den Bedingungen entsprechen. Zeilensummen: {row_sums}.\
+  \ Spaltensummen: {col_sums}.\n1. Regeln:\n  1. Jede Zelle muss entweder eine 1 oder eine 0 enthalten.\n\
+  \  2. Eine 1 an der j-ten Position einer Zeile trägt j Punkte zur Zeilensumme bei.\n  3. Eine 1 an der\
+  \ i-ten Position einer Spalte trägt i Punkte zur Spaltensumme bei.\n  4. Die gewichtete Summe jeder\
+  \ Zeile muss ihrem vorgegebenen Wert entsprechen.\n  5. Die gewichtete Summe jeder Spalte muss ihrem\
+  \ vorgegebenen Wert entsprechen.\n2. Eingabe:\n{puzzle}"
+- "Untersuche dieses {n_rows} x {n_cols}-Gitter eines Kukurasu-Rätsels. Dein Ziel ist es, Einsen so in\
+  \ das Gitter einzutragen, dass die gewichteten Summen den vorgegebenen Bedingungen entsprechen: Zeilensummen\
+  \ {row_sums} und Spaltensummen {col_sums}.\n1. Regeln:\n  1. Jede Zelle muss entweder mit einer 1 oder\
+  \ einer 0 gefüllt werden.\n  2. Das Gewicht einer 1 in einer Zeile entspricht ihrer Spaltennummer (1\
+  \ bis {n_cols}).\n  3. Das Gewicht einer 1 in einer Spalte entspricht ihrer Zeilennummer (1 bis {n_rows}).\n\
+  \  4. Die gewichtete Summe jeder Zeile muss ihrer Bedingung entsprechen.\n  5. Die gewichtete Summe\
+  \ jeder Spalte muss ihrer Bedingung entsprechen.\n2. Eingabe:\n{puzzle}"

@@ -1,0 +1,195 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    prompt_templates[1]: The Irish draft uses 'clocha bán' (white stones) without a possessive or article
+      that agrees with the context, and the back-translation suggests 'the white stones' while the original
+      asks about 'some of the white stones'. The Irish lacks a qualifier like 'roinnt' (some) which changes
+      the meaning. Also, 'Tá Black le himirt anois' is awkward; a more natural phrasing would use 'Tá
+      Black ar imirt' or 'Imríonn Black anois'. The phrase does not fully preserve the original intent
+      or naturalness.
+    prompt_templates[2]: The phrase 'clocha bán a ghabháil ar mhóramh' is incorrect. 'ar mhóramh' is not
+      a valid Irish expression for 'as many as possible'. The correct phrase should be 'ar mhóide' or
+      'chomh mó agus is féidir'. The back-translation incorrectly renders it as 'on the board' instead
+      of 'as many as possible', indicating a serious error in meaning. Thus, the Irish fails to convey
+      the intended instruction.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[0], prompt_templates[1], prompt_templates[2],
+    question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[2]
+    from: Seo duit dúshlán Go. Ag imirt mar Dubh, conas is féidir leat chomh mór sin de na clocha bána
+      a ghabháil?
+    to: Seo duit dúshlán Go. Ag imirt mar Dubh, conas is féidir leat na clocha bána a ghabháil chomh mór
+      is féidir?
+    reason: '''chomh mór sin de na clocha bána a ghabháil'' translates back as ''how many of the white
+      stones can you capture'' rather than ''how can you capture as many...'', which changes the meaning
+      from a directive to capture maximally to a question about quantity. The Irish phrasing does not
+      convey the same imperative to find the method for capturing as many as possible; instead, it asks
+      how many can be captured, altering the task.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[2]
+    from: Seo duit dúshlán Go. Ag imirt mar Dubh, conas is féidir leat na clocha bána a ghabháil chomh
+      mór is féidir?
+    to: Seo duit dúshlán Go. Ag imirt mar Dubh, conas is féidir leat chomh iolracha clocha bána is féidir
+      a ghabháil?
+    reason: The phrase 'na clocha bána a ghabháil chomh mór is féidir' inaccurately translates 'capture
+      as many white stones as possible'. The expression 'chomh mór is féidir' means 'as big as possible'
+      rather than 'as many as possible'; the correct phrasing for 'as many as possible' should be 'chomh
+      iolracha is féidir'. This leads to a semantic error, as it refers to size instead of quantity, which
+      changes the task's meaning.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[0]
+    from: 'Am tsumego anois. Tá sé ar do thoil ag Dubh imirt agus clocha geala a ghabháil.
+
+      Aimsigh an beart eochrach.'
+    to: Am tsumego anois. Tá sé ar an nDhubh imirt agus clocha geala a ghabháil. Aimsigh an beart eochrach.
+    reason: The phrase 'Tá sé ar do thoil ag Dubh imirt' is unnatural and incorrect. 'ar do thoil' means
+      'at your pleasure', which is not the intended meaning; it should indicate that it is Black's turn
+      to play. The correct phrasing would be something like 'Tá sé ar an nDhubh imirt' or 'Tá imirt ag
+      an nDhubh'. The back-translation shows a misrepresentation of agency. This makes the instruction
+      confusing and inaccurate.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[1]
+    from: Tá fadhb Gho agam duit. Tá sé ar do thoil ag Dubh imirt anois – an féidir leat clocha geala
+      a ghabháil?
+    to: Tá fadhb Gho agam duit. Tá sé ar an nDhubh imirt anois – an féidir leat clocha geala a ghabháil?
+    reason: Again, 'Tá sé ar do thoil ag Dubh imirt anois' is used, which incorrectly implies 'it is Black's
+      pleasure' rather than 'it is Black to play'. The correct turn indication is missing. The phrase
+      should be 'Tá sé ar an nDhubh imirt' or similar. This error persists from the first item and misleads
+      the solver about whose turn it is in a technical sense.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[2]
+    from: Seo dúshlán Gho duit. Ag imirt mar Dhubh, conas is féidir leat chomh mó clocha geala agus is
+      féidir a ghabháil?
+    to: Seo dúshlán Gho duit. Ag imirt mar an nDhubh, conas is féidir clocha geala a ghabháil chomh líonmhar
+      agus is féidir?
+    reason: 'The phrase ''Ag imirt mar Dhubh'' is acceptable for ''Playing as Black'', but ''conas is
+      féidir leat chomh mó clocha geala agus is féidir a ghabháil?'' has a grammatical issue: the use
+      of ''chomh mó... agus is féidir'' with ''leat'' creates a mismatch in person (you vs. the player
+      as Black). More critically, ''Dhubh'' should be ''an Dhubh'' (with definite article and lenition)
+      when referring to the player. Also, the earlier error in turn indication is avoided here, but the
+      grammar and article usage are still off.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Dubh
+
+      O - Bán
+
+
+      Sonraigh do bheart i gcomhordanáidí (m.sh. ''C4'' don cholún C, líne 4)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Black
+
+      O - White
+
+
+      Sonraigh do bheart i gcomhordanáidí (m.sh. ''C4'' don cholún C, líne 4)'
+    reason: 'While the translation looks mostly accurate, ''X - Dubh
+
+      O - Bán'' should remain as ''X - Black
+
+      O - White'' per instruction — the symbols X and O must be associated with the English words Black
+      and White, not their Irish translations. The instruction explicitly says: ''Keep "X - Black" and
+      "O - White" with the letters X and O unchanged''. This was not followed, making the output non-compliant.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[1]
+    from: Tá fadhb Gho agam duit. Tá sé ar an nDhubh imirt anois – an féidir leat clocha geala a ghabháil?
+    to: Tá fadhb Gho agam duit. Tá Black le himirt anois – an féidir leat clocha bán a ghabháil?
+    reason: '''Tá sé ar an nDhubh imirt'' is unnatural and awkward; the impersonal construction does not
+      match the active ''Black to play''. More natural would be ''Tá Black ag imirt'' or ''Tá sé ag Black
+      imirt''. Also, ''clocha geala'' (white stones) is correct but ''clocha bán'' would be more typical
+      in Irish Go terminology. However, the main issue is the unidiomatic ''Tá sé ar an nDhubh imirt''
+      which misrepresents the agentive turn to play.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[2]
+    from: Seo dúshlán Gho duit. Ag imirt mar an nDhubh, conas is féidir clocha geala a ghabháil chomh
+      líonmhar agus is féidir?
+    to: Seo dúshlán Gho duit. Ag imirt mar Black, conas is féidir leat clocha bán a ghabháil ar mhóramh?
+    reason: The phrase 'conas is féidir clocha geala a ghabháil chomh líonmhar agus is féidir?' lacks
+      a subject reference to Black and is syntactically awkward. It should be something like 'conas is
+      féidir leat clocha geala a ghabháil...' or 'conas is féidir le Dubh...'. As written, it's ambiguous
+      who is acting. Also, 'chomh líonmhar agus is féidir' is an incorrect construction; it should be
+      'go bhfearr a féadfaí' or 'ar mhóramh' to express 'as many as possible'. The back-translation shows
+      distortion in meaning.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+prompt_templates:
+- Am tsumego anois. Tá sé ar an nDhubh imirt agus clocha geala a ghabháil. Aimsigh an beart eochrach.
+- Tá fadhb Gho agam duit. Tá Black le himirt anois – an féidir leat clocha bán a ghabháil?
+- Seo dúshlán Gho duit. Ag imirt mar Black, conas is féidir leat clocha bán a ghabháil ar mhóramh?
+question_template: '{prompt}
+
+
+  ```
+
+  {board}
+
+  ```
+
+
+  X - Black
+
+  O - White
+
+
+  Sonraigh do bheart i gcomhordanáidí (m.sh. ''C4'' don cholún C, líne 4)'

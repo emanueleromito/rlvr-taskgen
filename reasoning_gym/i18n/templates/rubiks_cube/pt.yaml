@@ -1,0 +1,94 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[0]
+    from: "É-te dado um cubo mágico de {cube_size}x{cube_size}x{cube_size}. Ele está assim:\n\n{cube_render}\
+      \ \n\nFornece uma solução para resolver este cubo usando a notação de Singmaster. Não combines passos,\
+      \ por exemplo, não escrevas 'U2', mas sim 'U U'."
+    to: "Você recebe um cubo de Rubik de {cube_size}x{cube_size}x{cube_size}. Ele está assim:\n\n{cube_render}\
+      \ \n\nForneça uma solução para resolver este cubo usando a notação de Singmaster. Não combine passos;\
+      \ por exemplo, não escreva 'U2', mas sim 'U U'."
+    reason: '''cubo mágico'' is commonly used but ''cubo de Rubik'' is the more accurate and widely accepted
+      term for ''Rubik''s cube'' in Portuguese, especially in technical or instructional contexts. While
+      ''cubo mágico'' is understandable, it''s less precise and may sound slightly childish or informal.
+      Additionally, ''É-te dado'' uses an archaic or overly formal register with the clitic ''te'' in
+      that position; ''É-te dado'' feels stilted in modern Portuguese. A more natural phrasing would be
+      ''Você recebe'' or ''É dado a você''. The rest of the translation is accurate and clear, but the
+      register and terminology reduce naturalness and precision.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[1]
+    from: "Tens à tua frente um cubo mágico de tamanho {cube_size}, disposto da seguinte forma:\n\n{cube_render}\
+      \ \n\nApresenta uma solução para resolver este cubo utilizando a notação de Singmaster. Não agrupes\
+      \ movimentos, ou seja, não escrevas 'U2', mas sim 'U U'."
+    to: "Você vê um cubo de Rubik de tamanho {cube_size}x{cube_size}x{cube_size}, disposto da seguinte\
+      \ forma:\n\n{cube_render} \n\nApresente uma solução para resolver este cubo utilizando a notação\
+      \ de Singmaster. Não agrupe movimentos; por exemplo, não escreva 'U2', mas sim 'U U'."
+    reason: Again, 'cubo mágico' should be 'cubo de Rubik' for accuracy and register. 'Tens à tua frente'
+      is acceptable and natural in European Portuguese, though slightly informal; however, the use of
+      'tamanho {cube_size}' is awkward — 'tamanho' refers to size generally, but in context, '{cube_size}x{cube_size}x{cube_size}'
+      is expected. Saying 'cubo mágico de tamanho 3' instead of '3x3x3' loses precision. The example shows
+      'tamanho 3' with a 3x3x3 cube, but the prompt should preserve the dimension format. The English
+      original specifies 'size {cube_size}' knowing that {cube_size} is an integer, but in Portuguese,
+      'tamanho {cube_size}' without the repetition of dimensions is ambiguous. This leads to a loss of
+      clarity. Also, 'cubo mágico' again is less accurate than 'cubo de Rubik'.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[0]
+    from: "Você recebe um cubo de Rubik de {cube_size}x{cube_size}x{cube_size}. Ele está assim:\n\n{cube_render}\
+      \ \n\nForneça uma solução para resolver este cubo usando a notação de Singmaster. Não combine passos;\
+      \ por exemplo, não escreva 'U2', mas sim 'U U'."
+    to: "Você tem um cubo mágico de {cube_size}x{cube_size}x{cube_size}. Ele está assim:\n\n{cube_render}\
+      \ \n\nForneça uma solução para resolver este cubo usando a notação de Singmaster. Não combine passos;\
+      \ por exemplo, não escreva 'U2', mas sim 'U U'."
+    reason: The phrase 'cubo de Rubik' is acceptable, but the more common and natural term in Portuguese
+      is 'cubo mágico'. While 'cubo de Rubik' is understood, it's less standard in everyday usage. Additionally,
+      'recebe' (receive) sounds slightly unnatural in this context; 'tem' (you have) or 'é apresentado
+      com' (you are presented with) would be more typical. The rest of the translation is accurate and
+      clear, but the terminology choice reduces naturalness.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[1]
+    from: "Você vê um cubo de Rubik de tamanho {cube_size}x{cube_size}x{cube_size}, disposto da seguinte\
+      \ forma:\n\n{cube_render} \n\nApresente uma solução para resolver este cubo utilizando a notação\
+      \ de Singmaster. Não agrupe movimentos; por exemplo, não escreva 'U2', mas sim 'U U'."
+    to: "Você vê um cubo mágico de tamanho {cube_size}, disposto da seguinte forma:\n\n{cube_render} \n\
+      \nApresente uma solução para resolver este cubo utilizando a notação de Singmaster. Não agrupe movimentos;\
+      \ por exemplo, não escreva 'U2', mas sim 'U U'."
+    reason: Again, 'cubo de Rubik' should be 'cubo mágico' for standard usage. The phrase 'tamanho {cube_size}x{cube_size}x{cube_size}'
+      is redundant since the size was already introduced as {cube_size}; saying 'tamanho 3x3x3' instead
+      of just 'tamanho 3' mismatches the source, which says 'size {cube_size}', not 'size {cube_size}x{cube_size}x{cube_size}'.
+      This introduces incorrect information. Also, 'disposto da seguinte forma' is correct but slightly
+      formal; however, the main issue is the incorrect expansion of the size, making the instruction different
+      from the source.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- "Você tem um cubo mágico de {cube_size}x{cube_size}x{cube_size}. Ele está assim:\n\n{cube_render} \n\
+  \nForneça uma solução para resolver este cubo usando a notação de Singmaster. Não combine passos; por\
+  \ exemplo, não escreva 'U2', mas sim 'U U'."
+- "Você vê um cubo mágico de tamanho {cube_size}, disposto da seguinte forma:\n\n{cube_render} \n\nApresente\
+  \ uma solução para resolver este cubo utilizando a notação de Singmaster. Não agrupe movimentos; por\
+  \ exemplo, não escreva 'U2', mas sim 'U U'."

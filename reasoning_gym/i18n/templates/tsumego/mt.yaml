@@ -1,0 +1,305 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    prompt_templates[2]: '''Hawn sfida ta’ Go'' is missing the verb ''here is'' or ''here''s'', making
+      it ungrammatical and unnatural in Maltese. The correct form should be ''Hawn hekk sfida ta'' Go''
+      or ''Din hija sfida ta'' Go''. The phrase ''ħafna mill-ħaġar abjad'' (many of the white stones)
+      slightly alters the intended meaning of ''as many white stones as possible'', which should be expressed
+      more precisely with a superlative construction like ''il-iktar ħaġar abjad possibbli''. The current
+      phrasing is vague and less accurate in conveying the challenge''s goal.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[0], prompt_templates[2], question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[0]
+    from: 'Ħin tal-tsumego. Il-Ħelu jilgħab u jkattar xi ħaġar.
+
+      Sib il-mossa ċentrali.'
+    to: 'Problema ta'' Go. Il-Ħelu jilgħab u għandu jkattar ħaġar tal-Bajd.
+
+      Sib il-mossa deċiżiva.'
+    reason: The term 'Ħin tal-tsumego' is a direct translation of 'Tsumego time' but 'tsumego' is a Japanese
+      loanword not commonly used in Maltese; it should be translated or explained. 'Ħaġar' without specification
+      could mean any stones, but the context requires capturing white stones specifically; the back-translation
+      shows 'White stones' were intended, but the Maltese says only 'xi ħaġar' (some stones), losing precision.
+      Also 'mossa ċentrali' (central move) is not standard Go terminology; 'mossa kritika' or 'mossa deċiżiva'
+      would be better for 'key move'.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[1]
+    from: Għandi problema ta' Go għalik. Il-Ħelu jilgħab il-ġejjieni - tista' tkattar xi ħaġar tal-Bajda?
+    to: Għandi problema ta' Go għalik. Il-Ħelu jilgħab li jmiss - tista' tikkattar ħaġar tal-Bajd?
+    reason: The phrase 'jilgħab il-ġejjieni' (plays the next ones) is awkward and unclear; it should be
+      'jilgħab li jmiss' or 'jilgħab li jmiss'. Also 'ħaġar tal-Bajda' is unnatural; it should be 'ħaġar
+      tal-Bajd' (stones of White) with proper noun agreement. 'Bajda' is treated as a feminine noun but
+      'Bajd' is the standard term used as a proper name. Also 'tista' tkattar' is grammatically incorrect;
+      should be 'tista' tikkattar' (you capture) — missing gemination affects meaning and correctness.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[2]
+    from: Hawnhekk sfida ta' Go. Bħala Ħelu, kif tista' tkattar il-ktar ħaġar tal-Bajda possibbli?
+    to: Din hija sfida ta' Go. Bħala l-Ħelu, kif tista' tikkattar il-ktar ħaġar tal-Bajd possibbli?
+    reason: '''Hawnhekk sfida ta'' Go'' lacks the article or demonstrative, should be ''Hawnhekk ikkupla
+      sfida ta'' Go'' or ''Din hija sfida ta'' Go''. Also ''il-ktar ħaġar tal-Bajda possibbli'' is missing
+      subject agreement and proper noun form; ''tal-Bajda'' again should be ''tal-Bajd''. Furthermore,
+      ''Bħala Ħelu'' is acceptable but ''Bħala il-Ħelu'' with article is more natural. The phrase ''ħaġar
+      tal-Bajd'' should be consistently capitalized as a proper name.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Ħelu
+
+      O - Bajda
+
+
+      Indika l-mossa tiegħek bl-koordinati (għal eżempju ''C4'' għal kolonna C, sena 4)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Ħelu
+
+      O - Bajda
+
+
+      Indika l-mossa tiegħek b''koordinati (għal eżempju ''C4'' għal kolonna C, ringiela 4)'
+    reason: The phrase 'Indika l-mossa tiegħek bl-koordinati' is acceptable but 'bl-koordinati' should
+      be 'b'koordinati' (without article) as it's a general method. Also, 'sena 4' is incorrect for 'row
+      4'; 'sena' means 'age', while 'ringiela' or 'linja' should be used for 'row'. The correct term is
+      'ringiela'. Using 'sena' is a serious error as it changes the meaning entirely.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[0]
+    from: 'Problema ta'' Go. Il-Ħelu jilgħab u għandu jkattar ħaġar tal-Bajd.
+
+      Sib il-mossa deċiżiva.'
+    to: 'Problema ta'' Go. L-Iswed jilgħab u għandu jkattar ħaġar tal-Bajd.
+
+      Sib il-mossa deċiżiva.'
+    reason: 'The Maltese draft says ''Il-Ħelu jilgħab u għandu jkattar ħaġar tal-Bajd'' which back-translates
+      to ''White to play and must capture White''s stones''. This is incorrect: ''Il-Ħelu'' should be
+      ''Il-Iswed'' for Black. ''Ħelu'' means White, so it''s a wrong color assignment, reversing the player.
+      This changes the task fundamentally.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[1]
+    from: Għandi problema ta' Go għalik. Il-Ħelu jilgħab li jmiss - tista' tikkattar ħaġar tal-Bajd?
+    to: Għandi problema ta' Go għalik. L-Iswed jilgħab li jmiss - tista' tikkattar ħaġar tal-Bajd?
+    reason: The Maltese draft uses 'Il-Ħelu jilgħab li jmiss' meaning 'White to play next', but the English
+      source says 'Black moves next'. Again, 'Ħelu' is White, not Black. This is a critical error in player
+      identity, making the instruction wrong.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[2]
+    from: Din hija sfida ta' Go. Bħala l-Ħelu, kif tista' tikkattar il-ktar ħaġar tal-Bajd possibbli?
+    to: Din hija sfida ta' Go. Bħala l-Iswed, kif tista' tikkattar il-ktar ħaġar tal-Bajd possibbli?
+    reason: The Maltese says 'Bħala l-Ħelu' meaning 'As White', but the English source says 'Playing as
+      Black'. The term 'Ħelu' (White) is incorrectly used instead of 'Iswed' (Black), reversing the role.
+      This misleads the solver about who is to play.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Ħelu
+
+      O - Bajda
+
+
+      Indika l-mossa tiegħek b''koordinati (għal eżempju ''C4'' għal kolonna C, ringiela 4)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Iswed
+
+      O - Bajda
+
+
+      Indika l-mossa tiegħek b''koordinati (għal eżempju ''C4'' għal kolonna C, ringiela 4)'
+    reason: 'The labels ''X - Ħelu'' and ''O - Bajda'' are swapped: since X represents Black, it should
+      be ''X - Iswed'', but ''Ħelu'' means White. Similarly, ''O - Bajda'' assigns O to White, but in
+      the English, O is White, so ''Bajda'' is correct for White. However, because X is Black and labeled
+      as ''Ħelu'' (White), this creates a contradiction. The mapping of X and O to colors is reversed
+      in Maltese, leading to confusion. Also, ''Bajda'' is feminine singular but should agree in gender
+      with ''ħaġar'' (stones, masculine plural); however, the main issue is the incorrect assignment of
+      colors to X and O.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[0]
+    from: 'Ħin għat-tsumego. It-tiġrib għandek bħala Iswed: agħmel il-mossa ewlenija biex taqbad xi ħaġar.'
+    to: Issa għandek problema ta’ tsumego. Bħal Iswed, agħmel mossa li taqbad xi ħaġar abjad.
+    reason: The Maltese draft says 'agħmel il-mossa ewlenija biex taqbad xi ħaġar' which implies 'make
+      the key move to capture some stones', but the original English does not specify that the move is
+      'key' or 'essential'. This adds an interpretive layer not present in the source. Also, 'Ħin għat-tsumego'
+      is a literal translation of 'Tsumego time' which is unnatural in Maltese. The phrase 'It-tiġrib
+      għandek bħala Iswed' is awkward and not idiomatic Maltese; a more natural phrasing would be expected
+      in a teacher's instruction.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[2]
+    from: Hawn sfida ta’ Go. Bħala Iswed, kif tista’ taqbad kemm-il ħaġar abjad jista’ jkun?
+    to: Ara din is-sfida ta’ Go. Bħala Iswed, kif tista’ taqbad l-iktar ħaġar abjad possibbli?
+    reason: The Maltese draft 'Hawn sfida ta’ Go' is missing the article or determiner, making it ungrammatical;
+      it should be 'Hawn hekk ikollha sfida ta' Go' or 'Hawn il-ġejja sfida ta' Go' to sound natural.
+      Additionally, 'kif tista’ taqbad kemm-il ħaġar abjad jista’ jkun?' translates more to 'how many
+      white stones can be captured?' rather than the imperative challenge 'how can you capture as many
+      white stones as possible?', thus changing the nuance of the instruction.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Iswed
+
+      O - Abjad
+
+
+      Stabbilixxi l-mossa tiegħek f’koordinati (eż. ''C4'' għall-kolonna C, ringiela 4)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Black
+
+      O - White
+
+
+      Speċifika l-mossa tiegħek b’koordinati (eż. ''C4'')'
+    reason: The Maltese uses 'Stabbilixxi' which is an overly formal or technical term (like 'establish'
+      or 'determine') and not natural in this context. A more appropriate verb would be 'Speċifika' or
+      'Ikklikkja'. Also, 'f’koordinati' should be 'b’koordinati' (using the correct preposition). Furthermore,
+      in the examples, the phrase 'għall-kolonna C, ringiela 4' is correct, but the overall sentence structure
+      is slightly stiff. The translation also changes 'X - Black' and 'O - White' to 'X - Iswed' and 'O
+      - Abjad', which is acceptable only if consistent with instructions, but the instruction said to
+      keep 'X - Black' and 'O - White' with letters unchanged — here the labels are translated, violating
+      that rule.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[0]
+    from: Issa għandek problema ta’ tsumego. Bħal Iswed, agħmel mossa li taqbad xi ħaġar abjad.
+    to: Ġie żmien għat-tsumego. Iswed jilgħab u għandu jqabad il-ħaġar abjad. Sib il-mossa ewlenija.
+    reason: The Maltese draft 'problema ta’ tsumego' translates back as 'capture problem' rather than
+      the intended 'Tsumego problem', which is a specific Go term. While 'tsumego' is used in the original,
+      the phrasing 'problema ta’ tsumego' is not idiomatic in Maltese; it should be 'problema tsumego'
+      or 'tsumego'. Additionally, 'agħmel mossa li taqbad xi ħaġar abjad' adds 'some' (xi), which is not
+      in the original instruction 'capture some stones' but rather 'capture the white stones' implied
+      by context; however, the main issue is the unnatural rendering of 'tsumego' as a noun phrase. The
+      back-translation shows a shift in meaning, indicating loss of technical term integrity.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[2]
+    from: Ara din is-sfida ta’ Go. Bħala Iswed, kif tista’ taqbad l-iktar ħaġar abjad possibbli?
+    to: Hawn sfida ta’ Go. Bħala Iswed, kif tista’ taqbad ħafna mill-ħaġar abjad?
+    reason: The Maltese draft uses 'Ara din is-sfida ta’ Go' which means 'See this Go challenge', but
+      the original is 'Here's a Go challenge'. While close, 'Ara' (see/look) is more imperative and visually
+      oriented, whereas the original is neutral and declarative. This shifts the register slightly to
+      a more informal, directive tone not present in the source. Also, 'l-iktar ħaġar abjad possibbli'
+      translates to 'the most white stones possible', which matches the source, but the phrasing in Maltese
+      feels slightly awkward due to the superlative construction. While understandable, it's not the most
+      natural phrasing a teacher would use; 'kif tista’ taqbad il-kbir numru ta’ ħaġar abjad?' might be
+      more natural. The back-translation is accurate, but the register is slightly off.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+prompt_templates:
+- Ġie żmien għat-tsumego. Iswed jilgħab u għandu jqabad il-ħaġar abjad. Sib il-mossa ewlenija.
+- Għandi problema ta’ Go għalik. Iswed jilgħab issa – tista’ taqbad xi minn dawn il-ħaġar l-abjad?
+- Hawn sfida ta’ Go. Bħala Iswed, kif tista’ taqbad ħafna mill-ħaġar abjad?
+question_template: '{prompt}
+
+
+  ```
+
+  {board}
+
+  ```
+
+
+  X - Black
+
+  O - White
+
+
+  Speċifika l-mossa tiegħek b’koordinati (eż. ''C4'')'

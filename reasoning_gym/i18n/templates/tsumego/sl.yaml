@@ -1,0 +1,143 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[0]
+    from: 'Čas za tsumego. Na vrsti je Črni in mora ujeti nekaj kamnov.
+
+      Poišči ključni potez.'
+    to: 'Čas za tsumego. Na vrsti je Črni in mora ujeti nekaj kamnov.
+
+      Poišči ključno potezo.'
+    reason: The word 'potez' in 'ključni potez' is incorrect; the proper Slovenian term for 'move' in
+      Go is 'poteza' (feminine). It should be 'ključna poteza'. This is a grammatical error (wrong gender
+      agreement).
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[2]
+    from: Ena Go izziv. Igraš kot Črni – kako lahko ujameš čim več belih kamnov?
+    to: En go izziv. Igraš kot Črni – kako lahko ujameš čim več belih kamnov?
+    reason: 'The phrase ''Ena Go izziv'' has a grammatical error: ''Ena'' is feminine, but ''izziv'' is
+      masculine. It should be ''En go izziv''. Also, ''Go'' is typically left untranslated, but ''Ena''
+      makes the sentence ungrammatical. The correct form is ''En go izziv''.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Črni
+
+      O - Beli
+
+
+      Navedi svoj potez v koordinatah (npr. ''C4'' za stolpec C, vrstico 4)<answer>'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Črni
+
+      O - Beli
+
+
+      Navedi potezo s koordinatami (npr. C4 za stolpec C, vrstico 4)'
+    reason: 'The Slovenian uses ''potez'' again in ''Navedi svoj potez'' — should be ''potezo'' (accusative
+      of ''poteza''). Also, ''koordinatah'' is incorrect; the correct plural locative of ''koordinata''
+      is ''koordinatah'', but ''v koordinatah'' is acceptable only if ''koordinate'' were used correctly
+      earlier. However, the phrase ''v koordinatah'' is awkward; ''s koordinatami'' or better ''v obliki
+      koordinat'' is preferred. More naturally: ''Navedi potezo s koordinatami (npr. C4)...''. Additionally,
+      ''stolpec'' and ''vrstica'' are correct, but the whole phrase would be more natural as ''npr. C4
+      (stolpec C, vrstica 4)''. Also, the tag <answer> appears in the output — it should not be included
+      in the visible text. The instruction says ''No final newline'', but the example includes <answer>
+      which is likely a template artifact, but if rendered, it would be an error.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[2]
+    from: En go izziv. Igraš kot Črni – kako lahko ujameš čim več belih kamnov?
+    to: Go-izziv. Igra Črni – kako lahko ujame čim več belih kamnov?
+    reason: '''En go izziv'' is unnatural; should be ''En go-izziv'' or ''Go-izziv'' to match natural
+      Slovenian compound word formation. The current form lacks the hyphen and feels like a typo or anglicism.
+      Also, ''Igraš kot Črni'' uses informal second-person singular ''ti'' (''igraš'', ''lahko ujameš''),
+      which is inconsistent with the neutral/teacher register used in the other prompts and examples.
+      Should use third person or formal second person for consistency and appropriate register.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[1]
+    from: Imam zate eno go problemsko nalogo. Na potezi je črni – ali znaš ujeti nekaj belih kamnov?
+    to: Imam zate en go problem. Na potezi je črni – ali znaš ujeti nekaj belih kamnov?
+    reason: The word 'problemsko' in 'go problemsko nalogo' is incorrect and unnatural. 'Problemsko' is
+      a malformed adjective; it should be 'problematsko' or, more naturally, 'problem' used attributively
+      as 'go problem' or rephrased entirely. The correct and natural phrasing would be 'Imam zate eno
+      nalogo iz go-ja' or 'Imam zate go problem'. The current form sounds like a direct, unidiomatic translation
+      and is not how a Slovenian teacher would write it.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_templates:
+- 'Čas za tsumego. Na potezi je črni – ujame nekaj belih kamnov.
+
+  Poišči ključno potezo.'
+- Imam zate en go problem. Na potezi je črni – ali znaš ujeti nekaj belih kamnov?
+- Tukaj je go izziv. Če igraš kot črni, kako lahko ujameš čim več belih kamnov?
+question_template: '{prompt}
+
+
+  ```
+
+  {board}
+
+  ```
+
+
+  X – Črni
+
+  O – Beli
+
+
+  Navedi potezo s koordinatami (npr. ''C4'' za stolpec C, vrstico 4)'

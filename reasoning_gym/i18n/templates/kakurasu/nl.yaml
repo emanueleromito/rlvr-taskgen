@@ -1,0 +1,94 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- "Je krijgt een rooster van {n_rows} x {n_cols} voor een Kukurasu-puzzel. In deze puzzel moet je 1-en\
+  \ in het rooster plaatsen zodat de gewogen som van elke rij en kolom overeenkomt met de gegeven beperkingen.\
+  \ De rijsommen zijn {row_sums} en de kolomsommen zijn {col_sums}.\n1. Regels:\n  1. Elke cel kan een\
+  \ 1 of een 0 bevatten.\n  2. Het gewicht van een 1 in een rij is gelijk aan de positie van de kolom\
+  \ (1 tot {n_cols}).\n  3. Het gewicht van een 1 in een kolom is gelijk aan de positie van de rij (1\
+  \ tot {n_rows}).\n  4. De gewogen som van elke rij moet overeenkomen met de bijbehorende rijbeperking.\n\
+  \  5. De gewogen som van elke kolom moet overeenkomen met de bijbehorende kolombeperking.\n2. Invoer:\n\
+  {puzzle}"
+- "Dit is een rooster van {n_rows} x {n_cols} voor een Kukurasu-puzzel. Jouw taak is om het rooster in\
+  \ te vullen met 1-en en 0-en, zodat de gewogen sommen overeenkomen met de gegeven beperkingen. De rijsommen\
+  \ zijn {row_sums} en de kolomsommen zijn {col_sums}.\n1. Regels:\n  1. Elke cel moet een 1 of een 0\
+  \ bevatten.\n  2. In elke rij draagt een 1 op positie j bij met j punten aan de som van die rij (posities\
+  \ beginnen bij 1).\n  3. In elke kolom draagt een 1 op positie i bij met i punten aan de som van die\
+  \ kolom (posities beginnen bij 1).\n  4. De gewogen som van elke rij moet gelijk zijn aan de bijbehorende\
+  \ beperking.\n  5. De gewogen som van elke kolom moet gelijk zijn aan de bijbehorende beperking.\n2.\
+  \ Invoer:\n{puzzle}"
+- "Je hebt een rooster van {n_rows} x {n_cols} voor een Kukurasu-puzzel. Het doel is om 1-en in het rooster\
+  \ te plaatsen, zodat de gewogen sommen van de rijen en kolommen overeenkomen met de gegeven beperkingen:\
+  \ rijsommen {row_sums} en kolomsommen {col_sums}.\n1. Regels:\n  1. Elke cel moet worden ingevuld met\
+  \ een 1 of een 0.\n  2. Een 1 in kolom j van een rij draagt j punten bij aan de som van die rij (j loopt\
+  \ van 1 tot {n_cols}).\n  3. Een 1 in rij i van een kolom draagt i punten bij aan de som van die kolom\
+  \ (i loopt van 1 tot {n_rows}).\n  4. De gewogen som van elke rij moet overeenkomen met de bijbehorende\
+  \ beperking.\n  5. De gewogen som van elke kolom moet overeenkomen met de bijbehorende beperking.\n\
+  2. Invoer:\n{puzzle}"
+- "Hieronder zie je een rooster van {n_rows} x {n_cols} voor een Kukurasu-puzzel. Jouw doel is om 1-en\
+  \ in het rooster te plaatsen, zodat de gewogen sommen van de rijen en kolommen overeenkomen met de gegeven\
+  \ beperkingen. Rijsommen: {row_sums}. Kolomsommen: {col_sums}.\n1. Regels:\n  1. Elke cel moet een 1\
+  \ of een 0 bevatten.\n  2. Het gewicht van een 1 in een rij is gelijk aan het kolomnummer (1 tot {n_cols}).\n\
+  \  3. Het gewicht van een 1 in een kolom is gelijk aan het rijnummer (1 tot {n_rows}).\n  4. De som\
+  \ van de gewogen 1-en in elke rij moet gelijk zijn aan de rijbeperking.\n  5. De som van de gewogen\
+  \ 1-en in elke kolom moet gelijk zijn aan de kolombeperking.\n2. Invoer:\n{puzzle}"
+- "Dit is een logische puzzel van {n_rows} x {n_cols} van het type Kukurasu. Je moet 1-en in het rooster\
+  \ plaatsen, zodat de gewogen sommen overeenkomen met de beperkingen. Rijsommen: {row_sums}. Kolomsommen:\
+  \ {col_sums}.\n1. Regels:\n  1. Elke cel kan worden ingevuld met een 1 of een 0.\n  2. Een 1 op de j-de\
+  \ positie van een rij draagt j punten bij aan de som van die rij.\n  3. Een 1 op de i-de positie van\
+  \ een kolom draagt i punten bij aan de som van die kolom.\n  4. De gewogen som van elke rij moet gelijk\
+  \ zijn aan de bijbehorende beperking.\n  5. De gewogen som van elke kolom moet gelijk zijn aan de bijbehorende\
+  \ beperking.\n2. Invoer:\n{puzzle}"
+- "Ik presenteer je een rooster van {n_rows} x {n_cols} voor een Kukurasu-puzzel. Jouw taak is om 1-en\
+  \ in het rooster te plaatsen, zodat de gewogen sommen overeenkomen met de gegeven beperkingen: rijsommen\
+  \ {row_sums} en kolomsommen {col_sums}.\n1. Regels:\n  1. Elke cel moet worden ingevuld met een 1 of\
+  \ een 0.\n  2. In elke rij heeft een 1 op positie j een gewicht van j (waarbij j loopt van 1 tot {n_cols}).\n\
+  \  3. In elke kolom heeft een 1 op positie i een gewicht van i (waarbij i loopt van 1 tot {n_rows}).\n\
+  \  4. De gewogen som van elke rij moet overeenkomen met de bijbehorende beperking.\n  5. De gewogen\
+  \ som van elke kolom moet overeenkomen met de bijbehorende beperking.\n2. Invoer:\n{puzzle}"
+- "Bekijk dit rooster van {n_rows} x {n_cols} voor een Kukurasu-puzzel. Je moet 1-en in het rooster plaatsen,\
+  \ zodat de gewogen sommen overeenkomen met de beperkingen. Rijsommen: {row_sums}. Kolomsommen: {col_sums}.\n\
+  1. Regels:\n  1. Elke cel moet een 1 of een 0 bevatten.\n  2. Een 1 op kolompositie j draagt j punten\
+  \ bij aan de som van die rij.\n  3. Een 1 op rijpositie i draagt i punten bij aan de som van die kolom.\n\
+  \  4. De gewogen som van elke rij moet gelijk zijn aan de bijbehorende beperking.\n  5. De gewogen som\
+  \ van elke kolom moet gelijk zijn aan de bijbehorende beperking.\n2. Invoer:\n{puzzle}"
+- "Je hebt een rooster van {n_rows} x {n_cols} voor een Kukurasu-puzzel. Jouw doel is om 1-en in het rooster\
+  \ te plaatsen, zodat de gewogen sommen overeenkomen met de gegeven beperkingen: rijsommen {row_sums}\
+  \ en kolomsommen {col_sums}.\n1. Regels:\n  1. Elke cel moet worden ingevuld met een 1 of een 0.\n \
+  \ 2. Het gewicht van een 1 in een rij is gelijk aan de positie van de kolom (1 tot {n_cols}).\n  3.\
+  \ Het gewicht van een 1 in een kolom is gelijk aan de positie van de rij (1 tot {n_rows}).\n  4. De\
+  \ gewogen som van elke rij moet overeenkomen met de bijbehorende beperking.\n  5. De gewogen som van\
+  \ elke kolom moet overeenkomen met de bijbehorende beperking.\n2. Invoer:\n{puzzle}"
+- "Dit rooster van {n_rows} x {n_cols} stelt een Kukurasu-puzzel voor. Jouw taak is om 1-en in het rooster\
+  \ te plaatsen, zodat de gewogen sommen overeenkomen met de beperkingen. Rijsommen: {row_sums}. Kolomsommen:\
+  \ {col_sums}.\n1. Regels:\n  1. Elke cel moet een 1 of een 0 bevatten.\n  2. Een 1 op de j-de positie\
+  \ van een rij draagt j punten bij aan de som van die rij.\n  3. Een 1 op de i-de positie van een kolom\
+  \ draagt i punten bij aan de som van die kolom.\n  4. De gewogen som van elke rij moet gelijk zijn aan\
+  \ de bijbehorende beperking.\n  5. De gewogen som van elke kolom moet gelijk zijn aan de bijbehorende\
+  \ beperking.\n2. Invoer:\n{puzzle}"
+- "Bestudeer dit rooster van {n_rows} x {n_cols} voor een Kukurasu-puzzel. Jouw doel is om 1-en in het\
+  \ rooster te plaatsen, zodat de gewogen sommen overeenkomen met de gegeven beperkingen: rijsommen {row_sums}\
+  \ en kolomsommen {col_sums}.\n1. Regels:\n  1. Elke cel moet worden ingevuld met een 1 of een 0.\n \
+  \ 2. Het gewicht van een 1 in een rij is gelijk aan het kolomnummer (1 tot {n_cols}).\n  3. Het gewicht\
+  \ van een 1 in een kolom is gelijk aan het rijnummer (1 tot {n_rows}).\n  4. De gewogen som van elke\
+  \ rij moet overeenkomen met de bijbehorende beperking.\n  5. De gewogen som van elke kolom moet overeenkomen\
+  \ met de bijbehorende beperking.\n2. Invoer:\n{puzzle}"

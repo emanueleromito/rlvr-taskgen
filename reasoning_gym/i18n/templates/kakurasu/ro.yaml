@@ -1,0 +1,152 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[6].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[6]
+    from: "Analizează această grilă de {n_rows} x {n_cols} pentru puzzle-ul Kukurasu. Trebuie să plasezi\
+      \ cifrele 1 în grilă astfel încât sumele ponderate să corespundă constrângerilor. Sumele pe linii:\
+      \ {row_sums}. Sumele pe coloane: {col_sums}.\n1. Reguli:\n  1. Fiecare celulă trebuie să conțină\
+      \ fie 1, fie 0.\n  2. Un 1 aflat pe poziția j a unei coloane contribuie cu j puncte la suma liniei\
+      \ sale.\n  3. Un 1 aflat pe poziția i a unei linii contribuie cu i puncte la suma coloanei sale.\n\
+      \  4. Suma ponderată a fiecărei linii trebuie să fie egală cu valoarea constrângerii.\n  5. Suma\
+      \ ponderată a fiecărei coloane trebuie să fie egală cu valoarea constrângerii.\n2. Date de intrare:\n\
+      {puzzle}"
+    to: "Analizează această grilă de {n_rows} x {n_cols} pentru puzzle-ul Kukurasu. Trebuie să plasezi\
+      \ cifrele 1 în grilă astfel încât sumele ponderate să corespundă constrângerilor. Sumele pe rânduri:\
+      \ {row_sums}. Sumele pe coloane: {col_sums}.\n1. Reguli:\n  1. Fiecare celulă trebuie să conțină\
+      \ fie 1, fie 0.\n  2. Un 1 aflat în coloana j contribuie cu j puncte la suma rândului său.\n  3.\
+      \ Un 1 aflat în rândul i contribuie cu i puncte la suma coloanei sale.\n  4. Suma ponderată a fiecărui\
+      \ rând trebuie să fie egală cu valoarea constrângerii.\n  5. Suma ponderată a fiecărei coloane trebuie\
+      \ să fie egală cu valoarea constrângerii.\n2. Date de intrare:\n{puzzle}"
+    reason: '"Un 1 aflat pe poziția j a unei coloane contribuie cu j puncte la suma liniei sale." This
+      is incorrect because it says a 1 in column position j contributes to its row sum — but the weight
+      should be based on the column index j for the row sum, not the position within the column. The phrasing
+      confuses the axis: it should be ''a 1 in column j'' not ''in position j of a column''. The original
+      English specifies ''in position j of a row'' for row contribution, which is correct. The Romanian
+      misattributes the position, leading to a misunderstanding of the rule.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_templates[6]
+    from: "Analizează această grilă de {n_rows} x {n_cols} pentru puzzle-ul Kukurasu. Trebuie să plasezi\
+      \ cifrele 1 în grilă astfel încât sumele ponderate să corespundă constrângerilor. Sumele pe rânduri:\
+      \ {row_sums}. Sumele pe coloane: {col_sums}.\n1. Reguli:\n  1. Fiecare celulă trebuie să conțină\
+      \ fie 1, fie 0.\n  2. Un 1 aflat în coloana j contribuie cu j puncte la suma rândului său.\n  3.\
+      \ Un 1 aflat în rândul i contribuie cu i puncte la suma coloanei sale.\n  4. Suma ponderată a fiecărui\
+      \ rând trebuie să fie egală cu valoarea constrângerii.\n  5. Suma ponderată a fiecărei coloane trebuie\
+      \ să fie egală cu valoarea constrângerii.\n2. Date de intrare:\n{puzzle}"
+    to: "Completează această grilă Kukurasu de {n_rows} x {n_cols}. Trebuie să plasezi 1-uri în grilă\
+      \ astfel încât sumele ponderate să corespundă constrângerilor. Sumele rândurilor: {row_sums}. Sumele\
+      \ coloanelor: {col_sums}.\n1. Reguli:\n  1. Fiecare celulă trebuie să conțină fie 1, fie 0.\n  2.\
+      \ Un 1 plasat în poziția j a unei coloane adaugă j la suma rândului respectiv.\n  3. Un 1 plasat\
+      \ în poziția i a unui rând adaugă i la suma coloanei respective.\n  4. Suma ponderată a fiecărui\
+      \ rând trebuie să fie egală cu valoarea corespunzătoare din {row_sums}.\n  5. Suma ponderată a fiecărei\
+      \ coloane trebuie să fie egală cu valoarea corespunzătoare din {col_sums}.\n2. Input:\n{puzzle}"
+    reason: '''Analizează această grilă de {n_rows} x {n_cols} pentru puzzle-ul Kukurasu'' incorrectly
+      adds ''pentru puzzle-ul'' (for the puzzle), which is not in the original; the original says ''this
+      {n_rows} x {n_cols} Kukurasu puzzle grid'', meaning the grid itself is named Kukurasu, not that
+      one is analyzing it for the puzzle. This changes the meaning. Also, ''cifrele 1'' (the digits 1)
+      is unnatural — it should be ''valori de 1'' or simply ''1-uri'', but not ''cifrele'', which implies
+      a focus on the digit as a symbol. The phrase ''plasezi cifrele 1'' sounds like placing multiple
+      instances of the digit ''1'' as a character, rather than placing 1s as binary values in cells. Furthermore,
+      ''Date de intrare'' is a literal translation of ''Input data'' but the original uses ''Input'',
+      and while understandable, it''s inconsistent with the required placeholder ''2. Input:\n{puzzle}''.
+      The Romanian version should preserve ''Input'' to match the expected format. Finally, ''valoarea
+      constrângerii'' (the constraint value) is vague and repeated awkwardly in rules 4 and 5; the original
+      specifies ''its constraint value'', meaning the corresponding value in the list, which is lost in
+      translation.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- "Ai în față o grilă de {n_rows} x {n_cols} reprezentând un puzzle Kukurasu. În acest puzzle, trebuie\
+  \ să plasezi cifrele 1 în grilă astfel încât suma ponderată a fiecărei linii și coloane să corespundă\
+  \ constrângerilor date. Sumele pe linii sunt {row_sums}, iar sumele pe coloane sunt {col_sums}.\n1.\
+  \ Reguli:\n  1. Fiecare celulă poate conține fie 1, fie 0.\n  2. Ponderea unui 1 pe o linie este dată\
+  \ de poziția coloanei sale (de la 1 la {n_cols}).\n  3. Ponderea unui 1 pe o coloană este dată de poziția\
+  \ liniei sale (de la 1 la {n_rows}).\n  4. Suma ponderată a fiecărei linii trebuie să corespundă constrângerii\
+  \ respective.\n  5. Suma ponderată a fiecărei coloane trebuie să corespundă constrângerii respective.\n\
+  2. Date de intrare:\n{puzzle}"
+- "Aceasta este o grilă de {n_rows} x {n_cols} pentru puzzle-ul Kukurasu. Sarcina ta este să completezi\
+  \ grila cu 1 și 0 astfel încât sumele ponderate să corespundă constrângerilor date. Sumele pe linii\
+  \ sunt {row_sums}, iar sumele pe coloane sunt {col_sums}.\n1. Reguli:\n  1. Fiecare celulă trebuie să\
+  \ conțină fie 1, fie 0.\n  2. Pe fiecare linie, un 1 aflat pe poziția j contribuie cu j puncte la suma\
+  \ liniei (pozițiile sunt numerotate de la 1).\n  3. Pe fiecare coloană, un 1 aflat pe poziția i contribuie\
+  \ cu i puncte la suma coloanei (pozițiile sunt numerotate de la 1).\n  4. Suma ponderată a fiecărei\
+  \ linii trebuie să fie egală cu valoarea constrângerii.\n  5. Suma ponderată a fiecărei coloane trebuie\
+  \ să fie egală cu valoarea constrângerii.\n2. Date de intrare:\n{puzzle}"
+- "Ai în față o grilă de {n_rows} x {n_cols} pentru puzzle-ul Kukurasu. Scopul este să plasezi cifrele\
+  \ 1 în grilă astfel încât sumele ponderate ale liniilor și coloanelor să corespundă constrângerilor\
+  \ date: sumele pe linii {row_sums} și sumele pe coloane {col_sums}.\n1. Reguli:\n  1. Fiecare celulă\
+  \ trebuie completată cu fie 1, fie 0.\n  2. Un 1 aflat pe coloana j a oricărei linii contribuie cu j\
+  \ puncte la suma acelei linii (j variază de la 1 la {n_cols}).\n  3. Un 1 aflat pe linia i a oricărei\
+  \ coloane contribuie cu i puncte la suma acelei coloane (i variază de la 1 la {n_rows}).\n  4. Suma\
+  \ ponderată a fiecărei linii trebuie să corespundă valorii constrângerii.\n  5. Suma ponderată a fiecărei\
+  \ coloane trebuie să corespundă valorii constrângerii.\n2. Date de intrare:\n{puzzle}"
+- "Mai jos este o grilă de {n_rows} x {n_cols} pentru puzzle-ul Kukurasu. Obiectivul tău este să plasezi\
+  \ cifrele 1 în grilă astfel încât sumele ponderate ale liniilor și coloanelor să corespundă constrângerilor\
+  \ date. Sumele pe linii: {row_sums}. Sumele pe coloane: {col_sums}.\n1. Reguli:\n  1. Fiecare celulă\
+  \ trebuie să conțină fie 1, fie 0.\n  2. Ponderea unui 1 pe o linie este egală cu numărul coloanei sale\
+  \ (de la 1 la {n_cols}).\n  3. Ponderea unui 1 pe o coloană este egală cu numărul liniei sale (de la\
+  \ 1 la {n_rows}).\n  4. Suma ponderată a cifrelor 1 de pe fiecare linie trebuie să fie egală cu constrângerea\
+  \ liniei.\n  5. Suma ponderată a cifrelor 1 de pe fiecare coloană trebuie să fie egală cu constrângerea\
+  \ coloanei.\n2. Date de intrare:\n{puzzle}"
+- "Iată un puzzle logic Kukurasu de dimensiune {n_rows} x {n_cols}. Trebuie să plasezi cifrele 1 în grilă\
+  \ astfel încât sumele ponderate să corespundă constrângerilor. Sumele pe linii: {row_sums}. Sumele pe\
+  \ coloane: {col_sums}.\n1. Reguli:\n  1. Fiecare celulă poate fi completată cu fie 1, fie 0.\n  2. Un\
+  \ 1 aflat pe poziția j a unei linii contribuie cu j puncte la suma acelei linii.\n  3. Un 1 aflat pe\
+  \ poziția i a unei coloane contribuie cu i puncte la suma acelei coloane.\n  4. Suma ponderată a fiecărei\
+  \ linii trebuie să fie egală cu valoarea constrângerii.\n  5. Suma ponderată a fiecărei coloane trebuie\
+  \ să fie egală cu valoarea constrângerii.\n2. Date de intrare:\n{puzzle}"
+- "Ți se prezintă o grilă de {n_rows} x {n_cols} pentru puzzle-ul Kukurasu. Sarcina ta este să plasezi\
+  \ cifrele 1 în grilă astfel încât sumele ponderate să corespundă constrângerilor date: sumele pe linii\
+  \ {row_sums} și sumele pe coloane {col_sums}.\n1. Reguli:\n  1. Fiecare celulă trebuie completată cu\
+  \ fie 1, fie 0.\n  2. Pe fiecare linie, un 1 aflat pe poziția j are ponderea j (unde j variază de la\
+  \ 1 la {n_cols}).\n  3. Pe fiecare coloană, un 1 aflat pe poziția i are ponderea i (unde i variază de\
+  \ la 1 la {n_rows}).\n  4. Suma ponderată a fiecărei linii trebuie să corespundă constrângerii.\n  5.\
+  \ Suma ponderată a fiecărei coloane trebuie să corespundă constrângerii.\n2. Date de intrare:\n{puzzle}"
+- "Completează această grilă Kukurasu de {n_rows} x {n_cols}. Trebuie să plasezi 1-uri în grilă astfel\
+  \ încât sumele ponderate să corespundă constrângerilor. Sumele rândurilor: {row_sums}. Sumele coloanelor:\
+  \ {col_sums}.\n1. Reguli:\n  1. Fiecare celulă trebuie să conțină fie 1, fie 0.\n  2. Un 1 plasat în\
+  \ poziția j a unei coloane adaugă j la suma rândului respectiv.\n  3. Un 1 plasat în poziția i a unui\
+  \ rând adaugă i la suma coloanei respective.\n  4. Suma ponderată a fiecărui rând trebuie să fie egală\
+  \ cu valoarea corespunzătoare din {row_sums}.\n  5. Suma ponderată a fiecărei coloane trebuie să fie\
+  \ egală cu valoarea corespunzătoare din {col_sums}.\n2. Input:\n{puzzle}"
+- "Ai o grilă de {n_rows} x {n_cols} pentru puzzle-ul Kukurasu. Scopul tău este să plasezi cifrele 1 în\
+  \ grilă astfel încât sumele ponderate să corespundă constrângerilor date: sumele pe linii {row_sums}\
+  \ și sumele pe coloane {col_sums}.\n1. Reguli:\n  1. Fiecare celulă trebuie completată cu fie 1, fie\
+  \ 0.\n  2. Ponderea unui 1 pe o linie este dată de poziția coloanei sale (de la 1 la {n_cols}).\n  3.\
+  \ Ponderea unui 1 pe o coloană este dată de poziția liniei sale (de la 1 la {n_rows}).\n  4. Suma ponderată\
+  \ a fiecărei linii trebuie să corespundă constrângerii.\n  5. Suma ponderată a fiecărei coloane trebuie\
+  \ să corespundă constrângerii.\n2. Date de intrare:\n{puzzle}"
+- "Această grilă de {n_rows} x {n_cols} reprezintă un puzzle Kukurasu. Sarcina ta este să plasezi cifrele\
+  \ 1 în grilă astfel încât sumele ponderate să corespundă constrângerilor. Sumele pe linii: {row_sums}.\
+  \ Sumele pe coloane: {col_sums}.\n1. Reguli:\n  1. Fiecare celulă trebuie să conțină fie 1, fie 0.\n\
+  \  2. Un 1 aflat pe poziția j a unei linii contribuie cu j puncte la suma acelei linii.\n  3. Un 1 aflat\
+  \ pe poziția i a unei coloane contribuie cu i puncte la suma acelei coloane.\n  4. Suma ponderată a\
+  \ fiecărei linii trebuie să fie egală cu valoarea constrângerii.\n  5. Suma ponderată a fiecărei coloane\
+  \ trebuie să fie egală cu valoarea constrângerii.\n2. Date de intrare:\n{puzzle}"
+- "Examinează această grilă de {n_rows} x {n_cols} pentru puzzle-ul Kukurasu. Obiectivul tău este să plasezi\
+  \ cifrele 1 în grilă astfel încât sumele ponderate să corespundă constrângerilor date: sumele pe linii\
+  \ {row_sums} și sumele pe coloane {col_sums}.\n1. Reguli:\n  1. Fiecare celulă trebuie completată cu\
+  \ fie 1, fie 0.\n  2. Ponderea unui 1 pe o linie este egală cu numărul coloanei sale (de la 1 la {n_cols}).\n\
+  \  3. Ponderea unui 1 pe o coloană este egală cu numărul liniei sale (de la 1 la {n_rows}).\n  4. Suma\
+  \ ponderată a fiecărei linii trebuie să corespundă constrângerii.\n  5. Suma ponderată a fiecărei coloane\
+  \ trebuie să corespundă constrângerii.\n2. Date de intrare:\n{puzzle}"

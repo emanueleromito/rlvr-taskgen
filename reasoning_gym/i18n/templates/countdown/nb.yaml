@@ -1,0 +1,178 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_format_template: 'The Norwegian phrase "måltallet" in point 2 is incorrect; it means ''the
+      unit of measurement'' or ''measured value'' in context of physical quantities, not ''target number''.
+      The back-translation confirms this error: ''unit'' instead of ''target number''. The correct term
+      should be "målnummeret" or "målet" to match the intended meaning of {target}. This leads to a misunderstanding
+      of the instruction, as ''måltallet'' does not refer to the target number in this context. The examples
+      also inherit this error, making them misleading. Therefore, the instruction does not convey the
+      same task as the English original.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_format_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Medium-3.5-128B@ff62230e1c990bdf05bbf6efa1c73fefe094ebf4 via openrouter/Mistral
+      2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[2]
+    from: 'Regn ut {target} ved å bruke alle disse tallene: {numbers}.
+
+      Hvert tall kan brukes høyest én gang.'
+    to: 'Regn ut {target} ved å bruke alle disse tallene: {numbers}.
+
+      Hvert tall kan bare brukes én gang.'
+    reason: '''høyest én gang'' is incorrect and unnatural; the correct adverbial form is ''høyst'', not
+      ''høyest''. The phrase ''kan brukes høyest én gang'' is also slightly less natural than ''kan bare
+      brukes én gang'' in this context, but the main issue is the spelling error. ''Høyest'' is a common
+      misspelling of ''høyst'' (meaning ''at most''). This error would not be typical of natural, correct
+      Norwegian Bokmål as written by a teacher.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[2]
+    from: 'Regn ut {target} ved å bruke alle disse tallene: {numbers}.
+
+      Hvert tall kan bare brukes én gang.'
+    to: 'Regn ut {target} ved å bruke alle disse tallene: {numbers}.
+
+      Hvert tall kan brukes høyest én gang.'
+    reason: The Norwegian draft says 'bare brukes én gang' (can only be used once), which is stronger
+      than 'at most once' in the English source. This changes the meaning because 'at most once' allows
+      for the possibility of not using a number at all, whereas 'bare brukes én gang' implies each number
+      must be used exactly once. The examples reinforce this stricter interpretation, making it inconsistent
+      with the source instruction.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_format_template
+    from: '{question}
+
+
+      Instruksjoner for sluttssvar:
+
+      1. Oppgi svaret ditt som et regnestykke (uten ''=''-tegn).
+
+      2. Ikke ta med måltallet i uttrykket.
+
+      3. Bruk ''*'' for multiplikasjon.
+
+      4. Bruk ''/'' for divisjon.
+
+      5. Ikke ta med annen tekst eller formatering.
+
+      '
+    to: '{question}
+
+
+      Instruksjoner for sluttssvar:
+
+      1. Oppgi svaret ditt som et regnestykke (uten ''=''-tegn).
+
+      2. Ikke ta med målnummeret i uttrykket.
+
+      3. Bruk ''*'' for multiplikasjon.
+
+      4. Bruk ''/'' for divisjon.
+
+      5. Ikke ta med annen tekst eller formatering.
+
+      '
+    reason: '"måltallet" is problematic because it is not a standard Norwegian term in this context; the
+      correct and natural word would be "målnummeret" or simply "tallet {target}" — "måltallet" appears
+      to be a back-translation artifact and is not idiomatic Bokmål. It may confuse students as it does
+      not clearly refer to the target number.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_format_template
+    from: '{question}
+
+
+      Instruksjoner for sluttssvar:
+
+      1. Oppgi svaret ditt som et regnestykke (uten ''=''-tegn).
+
+      2. Ikke ta med målnummeret i uttrykket.
+
+      3. Bruk ''*'' for multiplikasjon.
+
+      4. Bruk ''/'' for divisjon.
+
+      5. Ikke ta med annen tekst eller formatering.
+
+      '
+    to: '{question}
+
+
+      Instruksjoner for svarformat:
+
+      1. Oppgi svaret ditt som et regneuttrykk (uten «=»-tegn).
+
+      2. Ikke ta med måltallet i uttrykket.
+
+      3. Bruk «*» for multiplikasjon.
+
+      4. Bruk «/» for divisjon.
+
+      5. Ikke ta med annen tekst eller formatering.
+
+      '
+    reason: 'The phrase "sluttssvar" is unnatural and not standard Norwegian Bokmål; it appears to be
+      a calque of ''final answer'' but is not used in this context. The correct and natural term would
+      be "sluttresultat" or simply "svar". Additionally, "målnummeret" is awkward and not idiomatic; "målnummer"
+      (without definite article) or "tallet {target}" would be clearer and more natural. The back-translation
+      shows that the intended meaning is clear, but the Norwegian phrasing fails to match natural teacher-like
+      register. Example sentences confirm the awkwardness: "målnummeret" and "sluttssvar" do not fit naturally
+      in context.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+prompt_templates:
+- 'Bruk alle tallene {numbers} til å lage et regnestykke som gir {target}.
+
+  Hvert tall kan bare brukes én gang.'
+- 'Finn en måte å få {target} ved å bruke alle disse tallene: {numbers}.
+
+  Hvert tall kan bare brukes én gang.'
+- 'Regn ut {target} ved å bruke alle disse tallene: {numbers}.
+
+  Hvert tall kan brukes høyst én gang.'
+question_format_template: '{question}
+
+
+  Instruksjoner for svarformat:
+
+  1. Oppgi svaret ditt som et regneuttrykk (uten «=»-tegn).
+
+  2. Ikke ta med måltallet i uttrykket.
+
+  3. Bruk «*» for multiplikasjon.
+
+  4. Bruk «/» for divisjon.
+
+  5. Ikke ta med annen tekst eller formatering.
+
+  '

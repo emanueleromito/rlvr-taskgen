@@ -1,0 +1,76 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[0]
+    from: "Дат вам је Рубикова коцка величине {cube_size}x{cube_size}x{cube_size}. Она изгледа овако:\n\
+      \n{cube_render} \n\nМолимо вас да пружите решење за ову коцку користећи Сингмастерову нотацију.\
+      \ Не комбинујте потезе, на пример, немојте писати 'U2', већ напишите 'U U'."
+    to: "Добили сте Рубикову коцку димензија {cube_size}x{cube_size}x{cube_size}. Она изгледа овако:\n\
+      \n{cube_render} \n\nМолимо вас да пружите решење за ову коцку користећи Сингмастерову нотацију.\
+      \ Не комбинујте потезе, на пример, немојте писати 'U2', већ напишите 'U U'."
+    reason: 'The phrase ''Рубикова коцка величине {cube_size}x{cube_size}x{cube_size}'' is incorrect because
+      in Serbian, the word ''коцка'' (cube) is feminine, so the correct possessive form should be ''Рубикова''
+      only if used attributively; however, ''Рубикова коцка'' is acceptable as a fixed term. More importantly,
+      ''Дат вам је Рубикова коцка'' uses ''Рубикова коцка'' which is a direct calque of ''Rubik''s cube''
+      — while understandable, the standard term in Serbian is ''Рубикова кockа'' (with k) or simply ''Рубикова'',
+      but more critically, the syntax ''Рубикова коцка величине...'' sounds unnatural. It should be ''Рубикову
+      коцку величине {cube_size}x{cube_size}x{cube_size}'' to match the expected case (accusative after
+      ''дат вам је''). ''Дат вам је'' requires the dative/accusative object, so ''Рубикову коцку'' (accusative
+      singular feminine) is required, not ''Рубикова коцка'' (nominative). This is a grammatical error
+      affecting clarity. Also, ''величине'' is acceptable but ''димензије'' or ''формата'' might be more
+      precise, though not strictly wrong. However, the case error makes it unnatural and potentially confusing.
+      Example: ''Дат вам је Рубикова коцка величине 3x3x3'' — here ''коцка'' is in nominative, but should
+      be accusative ''коцку''. Hence, incorrect agreement.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_templates[1]
+    from: "Пред вама је Рубикова коцка величине {cube_size} у следећем распореду:\n\n{cube_render} \n\n\
+      Молимо вас да пружите решење за ову коцку користећи Сингмастерову нотацију. Не комбинујте потезе,\
+      \ на пример, немојте писати 'U2', већ напишите 'U U'."
+    to: "Пред вама је Рубикова коцка димензија {cube_size}x{cube_size}x{cube_size} у следећем распореду:\n\
+      \n{cube_render} \n\nМолимо вас да пружите решење за ову коцку користећи Сингмастерову нотацију.\
+      \ Не комбинујте потезе, на пример, немојте писати 'U2', већ напишите 'U U'."
+    reason: 'The phrase ''Рубикова коцка величине {cube_size}'' has the same case problem: ''Рубикова
+      коцка'' is in nominative, but the prepositional phrase ''Пред вама је'' does not govern case directly,
+      yet the subject must be in nominative. However, ''величине {cube_size}'' is problematic: size is
+      expressed as ''{cube_size}x{cube_size}x{cube_size}'' in the first template, but here it''s reduced
+      to just ''{cube_size}'', which changes the meaning — a size 3 cube could mean 3x3x3, but it''s ambiguous
+      and not consistent with the placeholder definition that {cube_size} is an integer from 2 to 6, implying
+      the full dimension should be {cube_size}x{cube_size}x{cube_size}. Thus, omitting ''x{cube_size}x{cube_size}''
+      alters the task specification and loses precision. The English says ''size {cube_size}'', but in
+      context, it''s understood as shorthand for {cube_size}x{cube_size}x{cube_size}; however, in Serbian,
+      ''величине {cube_size}'' without clarification is vague. More importantly, the term ''Рубикова коцка''
+      again appears in nominative, which is correct syntactically here because it''s the subject of ''је'',
+      but the real issue is the lack of dimension detail. Also, ''распореду'' is correct for ''arrangement'',
+      but the bigger issue is the missing dimensional clarity. The examples show ''величине 3'' and ''величине
+      2'', which under-represents the cube size format required. This could mislead solvers about the
+      actual cube structure. Therefore, the instruction is not equivalent in specificity.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- "Добили сте Рубикову коцку димензија {cube_size}x{cube_size}x{cube_size}. Она изгледа овако:\n\n{cube_render}\
+  \ \n\nМолимо вас да пружите решење за ову коцку користећи Сингмастерову нотацију. Не комбинујте потезе,\
+  \ на пример, немојте писати 'U2', већ напишите 'U U'."
+- "Пред вама је Рубикова коцка димензија {cube_size}x{cube_size}x{cube_size} у следећем распореду:\n\n\
+  {cube_render} \n\nМолимо вас да пружите решење за ову коцку користећи Сингмастерову нотацију. Не комбинујте\
+  \ потезе, на пример, немојте писати 'U2', већ напишите 'U U'."

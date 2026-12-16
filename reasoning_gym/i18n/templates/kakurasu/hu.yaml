@@ -1,0 +1,94 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- "Egy {n_rows} x {n_cols} méretű Kukurasu rejtvényt kaptál. A feladatod, hogy a rácsban elhelyezz 1-eseket\
+  \ úgy, hogy a súlyozott sor- és oszlopösszegek megegyezzenek a megadott feltételekkel. A sorösszegek:\
+  \ {row_sums}, az oszlopösszegek: {col_sums}.\n1. Szabályok:\n  1. Minden cella tartalmazhat 1-est vagy\
+  \ 0-t.\n  2. Egy sorban a j. oszlopban lévő 1-es j súllyal járul hozzá a sor összegéhez (1-től {n_cols}-ig).\n\
+  \  3. Egy oszlopban az i. sorban lévő 1-es i súllyal járul hozzá az oszlop összegéhez (1-től {n_rows}-ig).\n\
+  \  4. Minden sor súlyozott összege meg kell egyezzen a megfelelő sorfeltétellel.\n  5. Minden oszlop\
+  \ súlyozott összege meg kell egyezzen a megfelelő oszlopfeltétellel.\n2. Bemenet:\n{puzzle}"
+- "Ez egy {n_rows} x {n_cols} méretű Kukurasu rejtvény rács. A feladatod, hogy 1-esekkel és 0-kkal töltsd\
+  \ ki a rácsot úgy, hogy a súlyozott összegek megegyezzenek a megadott feltételekkel. A sorösszegek:\
+  \ {row_sums}, az oszlopösszegek: {col_sums}.\n1. Szabályok:\n  1. Minden cella tartalmazhat 1-est vagy\
+  \ 0-t.\n  2. Minden sorban a j. pozíción lévő 1-es j ponttal járul hozzá a sor összegéhez (a pozíciók\
+  \ 1-től kezdődnek).\n  3. Minden oszlopban az i. pozíción lévő 1-es i ponttal járul hozzá az oszlop\
+  \ összegéhez (a pozíciók 1-től kezdődnek).\n  4. Minden sor súlyozott összege meg kell egyezzen a feltétel\
+  \ értékével.\n  5. Minden oszlop súlyozott összege meg kell egyezzen a feltétel értékével.\n2. Bemenet:\n\
+  {puzzle}"
+- "Egy {n_rows} x {n_cols} méretű Kukurasu rejtvény rácsot kaptál. A cél, hogy 1-eseket helyezz el a rácsban\
+  \ úgy, hogy a sorok és oszlopok súlyozott összegei megegyezzenek a megadott feltételekkel: sorösszegek\
+  \ {row_sums}, oszlopösszegek {col_sums}.\n1. Szabályok:\n  1. Minden cellát 1-essel vagy 0-val kell\
+  \ kitölteni.\n  2. Bármely sorban a j. oszlopban lévő 1-es j ponttal járul hozzá a sor összegéhez (j\
+  \ 1-től {n_cols}-ig terjed).\n  3. Bármely oszlopban az i. sorban lévő 1-es i ponttal járul hozzá az\
+  \ oszlop összegéhez (i 1-től {n_rows}-ig terjed).\n  4. Minden sor súlyozott összege meg kell egyezzen\
+  \ a feltétel értékével.\n  5. Minden oszlop súlyozott összege meg kell egyezzen a feltétel értékével.\n\
+  2. Bemenet:\n{puzzle}"
+- "Alább egy {n_rows} x {n_cols} méretű Kukurasu rejtvény rács látható. A feladatod, hogy 1-eseket helyezz\
+  \ el a rácsban úgy, hogy a sorok és oszlopok súlyozott összegei megegyezzenek a megadott feltételekkel.\
+  \ Sorösszegek: {row_sums}. Oszlopösszegek: {col_sums}.\n1. Szabályok:\n  1. Minden cella tartalmazhat\
+  \ 1-est vagy 0-t.\n  2. Egy sorban lévő 1-es súlya megegyezik az oszlop számával (1-től {n_cols}-ig).\n\
+  \  3. Egy oszlopban lévő 1-es súlya megegyezik a sor számával (1-től {n_rows}-ig).\n  4. Minden sor\
+  \ súlyozott összege meg kell egyezzen a sorfeltétellel.\n  5. Minden oszlop súlyozott összege meg kell\
+  \ egyezzen az oszlopfeltétellel.\n2. Bemenet:\n{puzzle}"
+- "Itt egy {n_rows} x {n_cols} méretű Kukurasu logikai rejtvény. A feladatod, hogy 1-eseket helyezz el\
+  \ a rácsban úgy, hogy a súlyozott összegek megegyezzenek a feltételekkel. Sorösszegek: {row_sums}. Oszlopösszegek:\
+  \ {col_sums}.\n1. Szabályok:\n  1. Minden cella tartalmazhat 1-est vagy 0-t.\n  2. Egy sorban a j. pozíción\
+  \ lévő 1-es j ponttal járul hozzá a sor összegéhez.\n  3. Egy oszlopban az i. pozíción lévő 1-es i ponttal\
+  \ járul hozzá az oszlop összegéhez.\n  4. Minden sor súlyozott összege meg kell egyezzen a feltétel\
+  \ értékével.\n  5. Minden oszlop súlyozott összege meg kell egyezzen a feltétel értékével.\n2. Bemenet:\n\
+  {puzzle}"
+- "Egy {n_rows} x {n_cols} méretű Kukurasu rejtvényt mutatok be. A feladatod, hogy 1-eseket helyezz el\
+  \ a rácsban úgy, hogy a súlyozott összegek megegyezzenek a megadott feltételekkel: sorösszegek {row_sums},\
+  \ oszlopösszegek {col_sums}.\n1. Szabályok:\n  1. Minden cellát 1-essel vagy 0-val kell kitölteni.\n\
+  \  2. Minden sorban a j. pozíción lévő 1-es súlya j (ahol j 1-től {n_cols}-ig terjed).\n  3. Minden\
+  \ oszlopban az i. pozíción lévő 1-es súlya i (ahol i 1-től {n_rows}-ig terjed).\n  4. Minden sor súlyozott\
+  \ összege meg kell egyezzen a feltétellel.\n  5. Minden oszlop súlyozott összege meg kell egyezzen a\
+  \ feltétellel.\n2. Bemenet:\n{puzzle}"
+- "Vizsgálj meg egy {n_rows} x {n_cols} méretű Kukurasu rejtvény rácsot. A feladatod, hogy 1-eseket helyezz\
+  \ el a rácsban úgy, hogy a súlyozott összegek megegyezzenek a feltételekkel. Sorösszegek: {row_sums}.\
+  \ Oszlopösszegek: {col_sums}.\n1. Szabályok:\n  1. Minden cella tartalmazhat 1-est vagy 0-t.\n  2. Egy\
+  \ sorban a j. oszloppozíción lévő 1-es j ponttal járul hozzá a sor összegéhez.\n  3. Egy oszlopban az\
+  \ i. sorpozíción lévő 1-es i ponttal járul hozzá az oszlop összegéhez.\n  4. Minden sor súlyozott összege\
+  \ meg kell egyezzen a feltétel értékével.\n  5. Minden oszlop súlyozott összege meg kell egyezzen a\
+  \ feltétel értékével.\n2. Bemenet:\n{puzzle}"
+- "Egy {n_rows} x {n_cols} méretű Kukurasu rejtvény rácsod van. A célod, hogy 1-eseket helyezz el a rácsban\
+  \ úgy, hogy a súlyozott összegek megegyezzenek a megadott feltételekkel: sorösszegek {row_sums}, oszlopösszegek\
+  \ {col_sums}.\n1. Szabályok:\n  1. Minden cellát 1-essel vagy 0-val kell kitölteni.\n  2. Egy sorban\
+  \ lévő 1-es súlya megegyezik az oszlop pozíciójával (1-től {n_cols}-ig).\n  3. Egy oszlopban lévő 1-es\
+  \ súlya megegyezik a sor pozíciójával (1-től {n_rows}-ig).\n  4. Minden sor súlyozott összege meg kell\
+  \ egyezzen a feltétellel.\n  5. Minden oszlop súlyozott összege meg kell egyezzen a feltétellel.\n2.\
+  \ Bemenet:\n{puzzle}"
+- "Ez a {n_rows} x {n_cols} méretű rács egy Kukurasu rejtvényt ábrázol. A feladatod, hogy 1-eseket helyezz\
+  \ el a rácsban úgy, hogy a súlyozott összegek megegyezzenek a feltételekkel. Sorösszegek: {row_sums}.\
+  \ Oszlopösszegek: {col_sums}.\n1. Szabályok:\n  1. Minden cella tartalmazhat 1-est vagy 0-t.\n  2. Egy\
+  \ sorban a j. pozíción lévő 1-es j ponttal járul hozzá a sor összegéhez.\n  3. Egy oszlopban az i. pozíción\
+  \ lévő 1-es i ponttal járul hozzá az oszlop összegéhez.\n  4. Minden sor súlyozott összege meg kell\
+  \ egyezzen a feltétel értékével.\n  5. Minden oszlop súlyozott összege meg kell egyezzen a feltétel\
+  \ értékével.\n2. Bemenet:\n{puzzle}"
+- "Vizsgálj meg egy {n_rows} x {n_cols} méretű Kukurasu rejtvény rácsot. A feladatod, hogy 1-eseket helyezz\
+  \ el a rácsban úgy, hogy a súlyozott összegek megegyezzenek a megadott feltételekkel: sorösszegek {row_sums},\
+  \ oszlopösszegek {col_sums}.\n1. Szabályok:\n  1. Minden cellát 1-essel vagy 0-val kell kitölteni.\n\
+  \  2. Egy sorban lévő 1-es súlya megegyezik az oszlop számával (1-től {n_cols}-ig).\n  3. Egy oszlopban\
+  \ lévő 1-es súlya megegyezik a sor számával (1-től {n_rows}-ig).\n  4. Minden sor súlyozott összege\
+  \ meg kell egyezzen a feltétellel.\n  5. Minden oszlop súlyozott összege meg kell egyezzen a feltétellel.\n\
+  2. Bemenet:\n{puzzle}"
