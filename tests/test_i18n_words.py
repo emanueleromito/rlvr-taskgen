@@ -157,3 +157,135 @@ def test_caesar_cipher_refuses_other_scripts(tmp_path, monkeypatch):
     monkeypatch.setattr(i18n, "TEMPLATES_DIR", root)
     with pytest.raises(ValueError):
         reasoning_gym.create_dataset("caesar_cipher", size=5, seed=42, language="uk")
+
+
+def test_sentence_files_shape():
+    from reasoning_gym.data import get_data_file_path
+    from reasoning_gym.i18n.languages import RELEASE_LANGUAGES
+    from reasoning_gym.i18n.sentences import has_sentences, load_sentences
+
+    assert not has_sentences("en")
+    for lang in sorted(RELEASE_LANGUAGES - {"en"}):
+        lines = get_data_file_path(f"sentences/{lang}.tsv").read_text(encoding="utf-8").splitlines()
+        assert lines, lang
+        for line in lines:
+            sid, user, text = line.split("\t")
+            assert sid.isdigit() and user and text == unicodedata.normalize("NFC", text), (lang, line)
+        assert len(set(load_sentences(lang))) == len(lines), lang
+
+
+def test_sentence_reordering_non_english(tmp_path, monkeypatch):
+    from reasoning_gym.i18n.sentences import load_sentences
+
+    def edit(d):
+        d["question_template"] = "REORDER-MARKER {sentence} END"
+
+    _fake_lang(tmp_path, monkeypatch, "sentence_reordering", edit)
+    en = reasoning_gym.create_dataset("sentence_reordering", size=30, seed=42)
+    it = reasoning_gym.create_dataset("sentence_reordering", size=30, seed=42, language="it")
+    pool = set(load_sentences("it"))
+    for a, b in zip(en, it):
+        assert set(b["metadata"]) == set(a["metadata"])
+        assert b["answer"] in pool
+        shuffled = b["question"][len("REORDER-MARKER ") : -len(" END")]
+        assert sorted(shuffled.split()) == sorted(b["answer"].split())
+        assert it.score_answer(b["answer"], b) == 1.0
+        assert it.score_answer(unicodedata.normalize("NFD", b["answer"]), b) == 1.0
+
+
+def test_syllogism_term_forms(tmp_path, monkeypatch):
+    def edit(d):
+        d["answers"] = {"yes": "ANS-Y", "no": "ANS-N"}
+        d["terms"] = {t: {k: f"{k.upper()}-{t}" for k in forms} for t, forms in d["terms"].items()}
+        for q in ("all", "no", "some", "some_not"):
+            d[f"statement_{q}"] = "{subject} STMT-" + q + " {predicate}"
+
+    _fake_lang(tmp_path, monkeypatch, "syllogism", edit)
+    en = reasoning_gym.create_dataset("syllogism", size=40, seed=42)
+    it = reasoning_gym.create_dataset("syllogism", size=40, seed=42, language="it")
+    for a, b in zip(en, it):
+        assert b["answer"] == {"Yes": "ANS-Y", "No": "ANS-N"}[a["answer"]]
+        assert it.score_answer(b["answer"], b) == 1.0
+        assert b["metadata"]["is_valid"] == a["metadata"]["is_valid"]
+        # premise "All humans are mortals" -> "ALL_SUBJECT-human STMT-all ALL_PREDICATE-mortal"
+        for key in ("premise1", "premise2", "conclusion"):
+            words = a["metadata"][key].split()
+            q = {"All": "all", "No": "no"}.get(words[0], "some_not" if " are not " in a["metadata"][key] else "some")
+            subj, pred = b["metadata"][key].split(f" STMT-{q} ")
+            assert subj.startswith(f"{q.upper()}_SUBJECT-") and pred.startswith(f"{q.upper()}_PREDICATE-")
+
+
+def test_knights_knaves_roles(tmp_path, monkeypatch):
+    def edit(d):
+        for i, r in enumerate(d["roles"]):
+            for role, c in (("knight", "K"), ("knave", "V")):
+                w = f"ROLE{i}{c}"
+                r.update({role: w, role.capitalize(): w, f"{role}s": w + "S", f"{role.capitalize()}s": w + "S"})
+                r[f"a_{role}"] = f"ART {w}"
+                r[f"match_{role}"] = f"{w}|ALT{c}{i}"
+        d["answer_person_is"] = "{name} MARK {role}"
+        d["answer_list"] = "{head} LAST {last}."
+
+    _fake_lang(tmp_path, monkeypatch, "knights_knaves", edit)
+    en = reasoning_gym.create_dataset("knights_knaves", size=20, seed=42)
+    it = reasoning_gym.create_dataset("knights_knaves", size=20, seed=42, language="it")
+    for a, b in zip(en, it):
+        assert b["metadata"]["names"] == a["metadata"]["names"]
+        assert b["metadata"]["solution"] == a["metadata"]["solution"]
+        assert it.score_answer(b["answer"], b) == 1.0
+        i = b["metadata"]["knight_knave_terms"]["knight"][len("ROLE") : -1]
+        names, sol = b["metadata"]["names"], b["metadata"]["solution"]
+        alt = ", ".join(f"{n} is ALT{'K' if s else 'V'}{i}" for n, s in zip(names, sol))
+        assert it.score_answer(alt, b) == 1.0
+        wrong = ", ".join(f"{n} is ALT{'V' if s else 'K'}{i}" for n, s in zip(names, sol))
+        assert it.score_answer(wrong, b) < 1.0
+        assert it.score_answer(b["answer"].replace("ROLE", "XROLE"), b) == 0.0
+
+
+def test_family_relationships_answer_words(tmp_path, monkeypatch):
+    def edit(d):
+        d["relationships"] = {k: f"REL-{k.upper()}" for k in d["relationships"]}
+
+    _fake_lang(tmp_path, monkeypatch, "family_relationships", edit)
+    en = reasoning_gym.create_dataset("family_relationships", size=20, seed=42)
+    it = reasoning_gym.create_dataset("family_relationships", size=20, seed=42, language="it")
+    for a, b in zip(en, it):
+        assert b["metadata"] == a["metadata"]
+        assert b["answer"] == f"REL-{a['answer'].upper()}"
+        assert it.score_answer(b["answer"].lower(), b) == 1.0
+        assert it.score_answer(a["answer"], b) == 0.0
+
+
+def test_needle_haystack_lists(tmp_path, monkeypatch):
+    def edit(d):
+        d["verbs"] = [f"VERB-{v}" for v in d["verbs"]]
+        d["subjects"] = [f"SUBJ{i}" for i, _ in enumerate(d["subjects"])]
+
+    _fake_lang(tmp_path, monkeypatch, "needle_haystack", edit)
+    en = reasoning_gym.create_dataset("needle_haystack", size=10, seed=42)
+    it = reasoning_gym.create_dataset("needle_haystack", size=10, seed=42, language="it")
+    for a, b in zip(en, it):
+        assert b["answer"] == a["answer"]
+        assert "VERB-" in b["question"] and "SUBJ" in b["question"]
+        assert it.score_answer(b["answer"], b) == 1.0
+
+
+def test_needle_haystack_refuses_merged_translations(tmp_path, monkeypatch):
+    def edit(d):
+        d["verbs"] = ["SAME"] * len(d["verbs"])
+
+    _fake_lang(tmp_path, monkeypatch, "needle_haystack", edit)
+    with pytest.raises(ValueError, match="share the translation"):
+        reasoning_gym.create_dataset("needle_haystack", size=2, seed=42, language="it")
+
+
+def test_emoji_mystery_non_english(tmp_path, monkeypatch):
+    _fake_lang(tmp_path, monkeypatch, "emoji_mystery", lambda d: None)
+    from reasoning_gym.i18n.sentences import load_sentences
+
+    it = reasoning_gym.create_dataset("emoji_mystery", size=10, seed=42, language="it")
+    pool = set(load_sentences("it"))
+    for b in it:
+        assert b["answer"] in pool
+        assert it.decode(b["question"].split("emoji: ", 1)[1].split("\n", 1)[0]) == b["answer"]
+        assert it.score_answer(b["answer"], b) == 1.0

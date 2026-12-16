@@ -10,7 +10,7 @@ Errors (exit 1):
     (with a plural block {n, plural, one {..} other {..}}: checked per branch,
     keys must be the language's CLDR categories and include the required ones)
   - a plural block in an English file (English must stay identical upstream)
-  - empty string
+  - empty string (except MAY_BE_EMPTY keys, e.g. mahjong_puzzle articles)
   - _meta missing, or drafted_by missing, or drafted_by names a banned
     drafter (llama, claude, anthropic)                                    T11
   - _meta.history (optional) malformed, or disagrees with reviewed_by
@@ -98,6 +98,10 @@ def near_duplicates(items: list) -> dict[int, int]:
     return out
 
 
+# keys a language may leave empty: English articles ("a"/"an") that have no equivalent
+# in article-less languages (mahjong_puzzle); the sentence then leaves the slot out
+MAY_BE_EMPTY = {"article_a", "article_an"}
+
 HISTORY_EVENTS = {"draft", "repair", "model_check", "human_review"}
 
 
@@ -145,7 +149,7 @@ def compare(en, other, path: str, errs: list[str], warns: list[str], lang: str |
         if not isinstance(other, str):
             errs.append(f"{path}: expected a string")
             return
-        if not other.strip():
+        if not other.strip() and path.rsplit("/", 1)[-1] not in MAY_BE_EMPTY:
             errs.append(f"{path}: empty string")
         try:
             pe = placeholders(en)

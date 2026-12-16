@@ -1,4 +1,5 @@
 import random
+import unicodedata
 from dataclasses import dataclass, field
 from itertools import count
 from typing import Any, Optional
@@ -202,7 +203,7 @@ class FamilyRelationshipsDataset(ProceduralDataset):
 
         return {
             "question": f"{story}\n\n{question}",
-            "answer": relationship.value,
+            "answer": self.templates["relationships"][relationship.value],
             "metadata": {
                 "source_dataset": DATASET_NAME,
                 "source_index": idx,
@@ -370,8 +371,8 @@ class FamilyRelationshipsDataset(ProceduralDataset):
         reward = 0.0
         if isinstance(answer, str):
             try:
-                answer_formatted = answer.strip().lower()
-                oracle_answer = entry["answer"].strip().lower()
+                answer_formatted = unicodedata.normalize("NFC", answer).strip().lower()
+                oracle_answer = unicodedata.normalize("NFC", entry["answer"]).strip().lower()
                 if answer_formatted == oracle_answer:
                     reward = 1.0
             except:

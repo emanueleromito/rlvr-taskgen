@@ -377,8 +377,30 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict, judge: 
         return report
     out = yaml.safe_dump({"_meta": meta, **draft}, allow_unicode=True, sort_keys=False, width=100)
     target.write_text(out, encoding="utf-8", newline="\n")
+    smoke = smoke_test(task, lang)
+    if smoke:  # e.g. a plural block on a word slot: structure is fine, rendering crashes
+        target.unlink()
+        report.update(status="flagged", written=False, flags={**flags, "smoke": smoke})
+        return report
     report["file_sha256"] = hashlib.sha256(out.encode("utf-8")).hexdigest()
     return report
+
+
+def smoke_test(task: str, lang: str, n: int = 20) -> str | None:
+    """Generate n items with the new file and score each gold answer; the error text, or None."""
+    import reasoning_gym
+    from reasoning_gym.i18n import _read
+
+    _read.cache_clear()  # the file was just (re)written
+    try:
+        ds = reasoning_gym.create_dataset(task, language=lang, size=n, seed=42)
+        for i in range(n):
+            item = ds[i]
+            if item["answer"] is not None and ds.score_answer(item["answer"], item) != 1.0:
+                return f"item {i}: gold answer does not score 1.0"
+    except Exception as e:  # any crash means the file must not be used
+        return f"{type(e).__name__}: {e}"
+    return None
 
 
 def load_key(a) -> str:

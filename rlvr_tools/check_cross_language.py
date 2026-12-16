@@ -27,9 +27,12 @@ TEMPLATES = ROOT / "reasoning_gym" / "i18n" / "templates"
 IGNORE_META = {"language"}
 # Metadata keys (at any depth) that upstream fills with prompt wording, so they are translated.
 # They must still be present in both; only their text is not compared.
-WORDING_META = {"manipulate_matrix": {"instruction"}, "string_manipulation": {"selected_rules"}}
+WORDING_META = {"manipulate_matrix": {"instruction"}, "string_manipulation": {"selected_rules"},
+                "syllogism": {"premise1", "premise2", "conclusion"}, "knights_knaves": {"knight_knave_terms"},
+                "needle_haystack": {"question"}}
 # T6 tasks: non-English items draw words from reasoning_gym/data/words/<lang>.txt.
-WORD_TASKS = {"caesar_cipher", "spell_backward", "letter_counting", "word_sequence_reversal", "word_sorting", "letter_jumble", "group_anagrams", "word_ladder"}
+WORD_TASKS = {
+    "sentence_reordering", "emoji_mystery", "caesar_cipher", "spell_backward", "letter_counting", "word_sequence_reversal", "word_sorting", "letter_jumble", "group_anagrams", "word_ladder"}
 
 
 def _shape(v):

@@ -52,7 +52,8 @@ Per task, non-English path:
    files, not for every language); attribution = the author's username (detailed export has a
    Username column, no licence column); no rule found on machine-translated or AI-written
    sentences (FAQ and guidelines not read). Counts on the stats page (no date shown) range from
-   699 (mt), 1,760 (bs), 2,636 (sq), 3,103 (ga), 3,618 (sl) to 997,623 (it). Not adopted.
+   699 (mt), 1,760 (bs), 2,636 (sq), 3,103 (ga), 3,618 (sl) to 997,623 (it).
+   **Adopted 2026-12-16 (user)** for sentence_reordering; usernames kept for attribution.
 2. Upstream English files (`words3to10.txt`, `words.csv`, `anagrams.jsonl`) still have no
    recorded source or licence.
 
@@ -65,7 +66,8 @@ and its README has no separate licence for code or data. Its `src/dataset/blicke
 the same constant names and values, and its `src/render/data/all.json` the same 8 colours x
 2 materials x 3 shapes = 48 objects. So the acre code is GPL-3.0-derived code inside an
 Apache-2.0 repo. Not settled: whether the generated prompts carry any GPL obligation (not
-legal advice; not read in the GPL FAQ). The task stays converted; drafting waits for the user.
+legal advice; not read in the GPL FAQ). The task stays converted (English only in use).
+**Decided 2026-12-16 (user): acre is left out of drafting**; no non-English templates.
 
 ## What upstream uses (`reasoning_gym/data/`)
 

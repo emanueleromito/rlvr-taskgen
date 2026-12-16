@@ -33,7 +33,10 @@ For one task and a list of languages, each language is handled on its own:
 6. **Write** `reasoning_gym/i18n/templates/<task>/<lang>.yaml`, unless the final draft still
    fails the hard structure check (wrong keys, list length or `{placeholders}`, format spec
    included: `{n:1|r}` is not `{n}`). Such a draft would crash or change the task; it is only
-   reported as flagged and no file is written. Otherwise the file has:
+   reported as flagged and no file is written. After writing, a smoke test generates 20 items
+   with the file and scores each gold answer; if that crashes (e.g. a plural block on a word
+   slot) or a gold answer scores below 1.0, the file is deleted and reported as flagged
+   (`flags.smoke`). Otherwise the file has:
 
    ```yaml
    _meta:

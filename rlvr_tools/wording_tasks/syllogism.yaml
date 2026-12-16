@@ -1,15 +1,20 @@
 # Context for the wording harness (WORDING.md). Sent to the model in English; not task wording.
 notes: >
-  Classical syllogism: two premises and a conclusion, each a quantified statement between two plural
-  nouns; the question asks whether the conclusion follows. {subject} and {predicate} are plural
-  common nouns (e.g. "students", "humans", "children", "fish", "butterflies"), already in plural
-  form. Statements: "All S are P", "No S are P", "Some S are P", "Some S are not P"; keep the
-  logical meaning exactly (the particular "Some" means at least one, "No" is universal negative).
-  Because the nouns come from a fixed English list in Python, write the statements so they do not
-  depend on the gender of the noun (no agreeing adjectives). In question_template {premise1},
-  {premise2} and {conclusion} are already rendered statements without final punctuation; the template
-  adds the "?" after the conclusion. The answer is the English word Yes or No; the scorer compares it,
-  so the final instruction must say to answer with the English words Yes or No.
+  Classical syllogism: two premises and a conclusion, each a quantified statement between two
+  classes; the question asks whether the conclusion follows. A statement is statement_<q> with
+  {subject} and {predicate} filled from terms.<term>.<q>_subject and terms.<q>_predicate, where <q> is
+  all, no, some or some_not. The subject form holds the quantifier word together with the noun
+  ("All mortals", "No mortals", "Some mortals"), so you can make the quantifier agree with the noun
+  in gender, number and case, or use the singular where your language says "No X is Y". The
+  predicate form is the noun as it must appear after the verb in that statement (case and number
+  your language needs there). statement_<q> holds the verb and, for some_not, the negation. Keep the
+  logical meaning exactly: all = every member, no = universal negative, some = at least one,
+  some_not = at least one is not. Any term may be the subject or the predicate of any statement, so
+  every form must read correctly with every statement of the same <q>. Statements start the
+  sentence (capitalise the first word of the subject form) and have no final punctuation;
+  question_template adds the "?" after the conclusion. answers.yes and answers.no are the exact words
+  the model must answer with; the final instruction of question_template must name those same two
+  words.
 samples:
-  - {subject: "students", predicate: "humans", premise1: "No students are humans", premise2: "All humans are chefs", conclusion: "Some chefs are humans"}
-  - {subject: "butterflies", predicate: "tigers", premise1: "Some butterflies are not tigers", premise2: "No tigers are whales", conclusion: "Some butterflies are whales"}
+  - {subject: "All students", predicate: "humans", premise1: "No students are humans", premise2: "All humans are chefs", conclusion: "Some chefs are humans"}
+  - {subject: "Some butterflies", predicate: "tigers", premise1: "Some butterflies are not tigers", premise2: "No tigers are whales", conclusion: "Some butterflies are whales"}

@@ -7,6 +7,7 @@ from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..data import read_data_file
 from ..factory import ProceduralDataset, register_dataset
 from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
+from ..i18n.sentences import load_sentences
 
 _EMOJIS = [
     "😀",
@@ -131,7 +132,7 @@ class EmojiMysteryConfig:
     seed: Optional[int] = None
     min_words_in_sentence: int = 3
     max_words_in_sentence: int = 35
-    language: str = DEFAULT_LANGUAGE
+    language: str = DEFAULT_LANGUAGE  # non-English: Tatoeba sentences from data/sentences/<language>.tsv
 
     def validate(self):
         validate_language(DATASET_NAME, self.language)
@@ -146,8 +147,17 @@ class EmojiMysteryDataset(ProceduralDataset):
     def __init__(self, config: EmojiMysteryConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
         self.templates = load_templates(DATASET_NAME, config.language)
-        text = read_data_file("in_the_year_2889.txt")
         self.emojis = _EMOJIS
+        if config.language != DEFAULT_LANGUAGE:  # T6: secret sentences in the language itself (Tatoeba)
+            self.sentences = [
+                s
+                for s in load_sentences(config.language)
+                if config.min_words_in_sentence <= len(re.findall(r"\b\w+\b", s)) <= config.max_words_in_sentence
+            ]
+            if not self.sentences:
+                raise ValueError(f"emoji_mystery: no '{config.language}' sentences in the configured word range")
+            return
+        text = read_data_file("in_the_year_2889.txt")
         self.sentences = [
             sentence.strip()
             for sentence in re.findall(r"[^.!?]+[.!?]", text)

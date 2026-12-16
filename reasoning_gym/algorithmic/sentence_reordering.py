@@ -8,6 +8,9 @@ from typing import Any, Optional
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..data import read_data_file
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
+from ..i18n.sentences import load_sentences
+from ..i18n.words import nfc
 
 DATASET_NAME = "sentence_reordering"
 
@@ -20,9 +23,11 @@ class SentenceReorderingConfig:
     max_words_in_sentence: int = 20
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE  # non-English: Tatoeba sentences from data/sentences/<language>.tsv
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_words_in_sentence > 0, "min_words_in_sentence must be positive"
         assert (
             self.max_words_in_sentence >= self.min_words_in_sentence
@@ -38,6 +43,16 @@ class SentenceReorderingDataset(ProceduralDataset):
     def __init__(self, config: SentenceReorderingConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
 
+        self.templates = load_templates(DATASET_NAME, config.language)
+        if config.language != DEFAULT_LANGUAGE:  # T6: sentences of the language itself (Tatoeba)
+            self.sentences = [
+                s
+                for s in load_sentences(config.language)
+                if config.min_words_in_sentence <= len(re.findall(r"\b\w+\b", s)) <= config.max_words_in_sentence
+            ]
+            if not self.sentences:
+                raise ValueError(f"sentence_reordering: no '{config.language}' sentences in the configured word range")
+            return
         # Load and preprocess text
         text = read_data_file("in_the_year_2889.txt")
         # Extract sentences make sure they are greater than or equal to the number of words in a sentence
@@ -90,7 +105,7 @@ class SentenceReorderingDataset(ProceduralDataset):
         word_count = len(re.findall(r"\b\w+\b", solved_sentence))
 
         return {
-            "question": f"Restore the correct order of words in the following sentence: {question}",
+            "question": self.templates["question_template"].format(sentence=question),
             "answer": solved_sentence,
             "metadata": {
                 "source_dataset": DATASET_NAME,
@@ -106,6 +121,8 @@ class SentenceReorderingDataset(ProceduralDataset):
         reward = 0.0
         expected_answer = entry["answer"]
         if answer is not None:
+            if self.config.language != DEFAULT_LANGUAGE:  # T8
+                answer, expected_answer = nfc(answer), nfc(expected_answer)
             try:
                 if expected_answer == answer:
                     return 1.0

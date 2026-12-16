@@ -2,14 +2,24 @@
 notes: >
   Needle in a haystack. The question text is a long run of short statements, each built from
   statement_template, followed by a line break and question_template. {name} is a first name, {verb}
-  is an English third-person verb (for example "accepts", "bears", "values") and {subject} is the
-  object phrase (for example "the color red", "playing rugby", "pandas"). The verb and subject
-  lists are English word lists drawn by the generator; they are not translated here, so the
-  statement template must only put the three slots in a natural order with the final full stop and
-  one trailing space (statements are concatenated; keep the trailing space). question_template asks
-  who does the thing in one statement ({verb} and {subject} are the same pair as in that statement)
+  comes from the "verbs" list (123 entries: loves, adores, puts up with, is fond of, ...) and {subject}
+  from the "subjects" list (500 entries: the color red, cats, playing soccer, ...). Both lists are
+  translated here and must keep their length and order. The name is an English first name and is not
+  translated. Any verb is combined with any subject, so phrase every verb (it may be a short phrase,
+  with a preposition if needed) so that ALL subjects fit after it in the SAME grammatical form: write
+  each subject in that one form (for example the form a direct object takes, or the form after a
+  preposition every verb phrase ends with). Do not pick a verb whose object needs a different case
+  or preposition from the others. Keep the meaning roughly (liking, disliking, tolerating,
+  ignoring); exact nuance matters less than this rule. Two different English verbs (or subjects) must
+  never get the same translation: the generator rejects such a list, because two statements would
+  then match one question. Where the English list repeats a word (adores appears more than once),
+  repeat the same translation. statement_template puts {name}, {verb} and {subject} in a natural
+  order, ends with a full stop and one trailing space (statements are concatenated; keep the
+  trailing space). question_template asks who does the thing in one statement ({verb} and
+  {subject} are the same pair as in that statement), uses {verb} in the same form as the statement,
   and must say the reply is only a name. The answer is the bare name, compared case-insensitively
   with spaces removed.
 samples:
-  - {name: "Tayo", verb: "accepts", subject: "the color red"}
-  - {name: "Hubert", verb: "values", subject: "pandas"}
+  - {name: "Tayo", verb: {ref: "verbs[57]"}, subject: {ref: "subjects[0]"}}
+  - {name: "Hubert", verb: {ref: "verbs[40]"}, subject: {ref: "subjects[71]"}}
+  - {name: "Aaron", verb: {ref: "verbs[61]"}, subject: {ref: "subjects[100]"}}

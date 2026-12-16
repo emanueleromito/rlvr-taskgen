@@ -254,7 +254,12 @@ class SyllogismDataset(ProceduralDataset):
             Quantifier.SOME: "statement_some",
             Quantifier.SOME_NOT: "statement_some_not",
         }[quantifier]
-        return self.templates[key].format(subject=subject.plural, predicate=predicate.plural)
+        # Each term carries one subject and one predicate form per quantifier (the subject form
+        # holds the quantifier word), so languages can make the quantifier agree with the noun.
+        q = key[len("statement_"):]
+        forms = self.templates["terms"][subject.name]
+        pred_forms = self.templates["terms"][predicate.name]
+        return self.templates[key].format(subject=forms[f"{q}_subject"], predicate=pred_forms[f"{q}_predicate"])
 
     def _check_logical_equivalence(
         self, premise: tuple[Quantifier, Term, Term], conclusion: tuple[Quantifier, Term, Term]
@@ -377,7 +382,7 @@ class SyllogismDataset(ProceduralDataset):
 
             return {
                 "question": question,
-                "answer": "Yes" if is_valid else "No",
+                "answer": self.templates["answers"]["yes" if is_valid else "no"],
                 "metadata": {
                     "source_dataset": DATASET_NAME,
                     "source_index": idx,
@@ -426,7 +431,7 @@ class SyllogismDataset(ProceduralDataset):
 
         return {
             "question": question,
-            "answer": "Yes" if is_valid else "No",
+            "answer": self.templates["answers"]["yes" if is_valid else "no"],
             "metadata": {
                 "source_dataset": DATASET_NAME,
                 "source_index": idx,

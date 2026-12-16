@@ -1,22 +1,24 @@
 # Context for the wording harness (WORDING.md). Sent to the model in English; not task wording.
 notes: >
-  Knights and knaves puzzle. Role words are drawn from 7 English pairs (knight/knave, pioneer/laggard,
-  saint/sinner, hero/villain, angel/devil, altruist/egoist, sage/fool) and stay English because the
-  scorer parses them from the answer. Placeholders: {knight} and {knave} are the singular role words
-  (e.g. "sage", "fool"); {Knight} and {Knave} are capitalised; {knights}, {knaves}, {Knights}, {Knaves}
-  are English plurals; {a_knight} and {a_knave} include the English article ("a sage", "an angel").
-  Because the role words are English in every language, the sentences may need to keep them as quoted
-  English terms. {name} is a given name; {n_people} is an integer (1 to 5). In "meet", {head} is the
-  names but the last joined by ", " (can be empty when n_people is 1) and {last} the final name. The
-  statement_templates list has 18 ways of quoting a person's statement ({name} said {content}); some
-  put the statement in quotation marks, some do not: keep the list length and order; {content} is
-  built from the stmt_* pieces. stmt_connector_and and stmt_connector_or are the joiners placed
-  between substatements (including the surrounding spaces). stmt_implies is "if A then B" and stmt_iff
-  "A if and only if B"; A and B may be in parentheses; keep the parentheses outside the templates.
-  KEEP IDENTICAL TO ENGLISH (do not translate): answer_no_solution, answer_person_is, answer_list,
-  format_item, format_multi. These produce or show the gold answer, which the scorer parses (it
-  looks for the English role words and ignores "is", "a", "an", "and"). format_hint wraps the answer
-  example and may be translated, but the example inside {format} stays English.
+  Knights and knaves puzzle. The roles list has 7 entries, one per role pair (knight/knave,
+  pioneer/laggard, saint/sinner, hero/villain, angel/devil, altruist/egoist, sage/fool): keep the
+  order and translate each word. {knight} and {knave} are the singular role nouns, {Knight} and
+  {Knave} the same capitalised, {knights}/{knaves}/{Knights}/{Knaves} the plurals, {a_knight} and
+  {a_knave} the singular with the indefinite article if your language uses one (just the noun
+  otherwise). The answer is built from answer_person_is ("{name} is {role}", role = a_knight or
+  a_knave) and answer_list. The scorer finds each person's name in the answer and takes the first
+  role word after it: match_knight and match_knave list the accepted single-word forms of the two
+  nouns, separated by "|" (e.g. masculine and feminine, or other case forms a model might use after
+  "is"). Each form must be one word, must appear in the gold answer as written by answer_person_is,
+  and the knight and knave lists must not share a form. {name} is an English given name (it stays as
+  is); {n_people} is an integer (1 to 5). In "meet", {head} is the names but the last joined by ", "
+  (can be empty when n_people is 1) and {last} the final name. The statement_templates list has 18
+  ways of quoting a person's statement ({name} said {content}); some put the statement in quotation
+  marks, some do not: keep the list length and order; {content} is built from the stmt_* pieces.
+  stmt_connector_and and stmt_connector_or are the joiners placed between substatements (including
+  the surrounding spaces). stmt_implies is "if A then B" and stmt_iff "A if and only if B"; A and B
+  may be in parentheses; keep the parentheses outside the templates. format_item and format_multi
+  show the answer format in format_hint: they must match the gold answer's shape.
 samples:
   - {name: "Zoey", content: "Riley is a fool", n_people: 2, head: "Zoey", last: "Riley", knight: "sage", knave: "fool", Knight: "Sage", Knave: "Fool", knights: "sages", knaves: "fools", Knights: "Sages", Knaves: "Fools", a_knight: "a sage", a_knave: "a fool", format: "Zoey is a sage/fool, and Riley is a sage/fool"}
   - {name: "Riley", content: "Olivia is a laggard", n_people: 3, head: "Riley, Olivia", last: "Jacob", knight: "pioneer", knave: "laggard", Knight: "Pioneer", Knave: "Laggard", knights: "pioneers", knaves: "laggards", Knights: "Pioneers", Knaves: "Laggards", a_knight: "a pioneer", a_knave: "a laggard", inner: "Olivia is a pioneer", left: "Olivia is a pioneer", right: "Riley is a laggard", antecedent: "Riley is a pioneer", consequent: "Olivia is a laggard", role: "a pioneer"}

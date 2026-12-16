@@ -76,12 +76,31 @@ def generate_unique_triplets(names: list[str], verbs: list[str], subjects: list[
     return {"triplets": triplets, "needle": needle}
 
 
+def _check_no_merged_entries(task: str, language: str, key: str, values: list[str]) -> None:
+    """Two different English entries must not share one translation (fork addition).
+
+    Two different English verbs (or subjects) that share one translation would make two statements
+    match the same question, so the gold name would no longer be the only right answer.
+    """
+    from .needle_data import SUBJECTS, VERBS
+
+    english = {"verbs": VERBS, "subjects": SUBJECTS}[key]
+    seen: dict[str, str] = {}
+    for en, tr in zip(english, values):
+        norm = tr.strip().casefold()
+        if seen.setdefault(norm, en) != en:
+            raise ValueError(f"{task}/{language}: {key} {seen[norm]!r} and {en!r} share the translation {tr!r}")
+
+
 class NeedleHaystackDataset(ProceduralDataset):
     """Generates "Needle in a Haystack tasks"""
 
     def __init__(self, config: NeedleHaystackConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
         self.templates = load_templates(DATASET_NAME, config.language)
+        if config.language != DEFAULT_LANGUAGE:
+            _check_no_merged_entries(DATASET_NAME, config.language, "verbs", self.templates["verbs"])
+            _check_no_merged_entries(DATASET_NAME, config.language, "subjects", self.templates["subjects"])
 
     def __getitem__(self, idx: int) -> dict:
         """Generate a single NeedleHaystack task
@@ -92,12 +111,14 @@ class NeedleHaystackDataset(ProceduralDataset):
                 - answer: None, indicating to use the dynamic evaluator
                 - metadata: dict with generation parameters and example solution
         """
-        from .needle_data import NAMES, SUBJECTS, VERBS
+        from .needle_data import NAMES
 
         rng = Random(self.seed + idx)
 
         num_statements = rng.randint(self.config.min_num_statements, self.config.max_num_statements)
-        stack = generate_unique_triplets(NAMES, VERBS, SUBJECTS, num_statements, rng)
+        stack = generate_unique_triplets(
+            NAMES, self.templates["verbs"], self.templates["subjects"], num_statements, rng
+        )
 
         stack_text = ""
         for triplet in stack["triplets"]:

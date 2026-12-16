@@ -1,5 +1,7 @@
 import copy
 import itertools
+import re
+import unicodedata
 from dataclasses import dataclass
 from random import Random
 from typing import Any, Optional
@@ -199,22 +201,11 @@ class KKProblemFormatter:
         statements = copy.deepcopy(self.problem["statements"])
         n_people = len(statements)
         names = list(self.rng.choice(COMMON_NAMES, size=n_people, replace=False))
-        knight_knave = self.rng.choice(KNIGHT_KNAVE_PAIRS)
-        knight_knave = {
-            "knight": knight_knave[0].split()[1],
-            "knave": knight_knave[1].split()[1],
-            "a_knight": knight_knave[0],
-            "a_knave": knight_knave[1],
-        }
-        knight_knave["Knight"] = knight_knave["knight"].capitalize()
-        knight_knave["Knave"] = knight_knave["knave"].capitalize()
-
-        plural_forms = {
-            "knights": knight_knave["knight"] + "s",
-            "knaves": knight_knave["knave"] + "s",
-            "Knights": knight_knave["Knight"] + "s",
-            "Knaves": knight_knave["Knave"] + "s",
-        }
+        # Same draw as upstream's rng.choice(KNIGHT_KNAVE_PAIRS) (checked: identical index and state);
+        # the words come from the template's roles list, which has one entry per pair.
+        forms = self.templates["roles"][int(self.rng.choice(len(KNIGHT_KNAVE_PAIRS)))]
+        knight_knave = {k: forms[k] for k in ("knight", "knave", "a_knight", "a_knave", "Knight", "Knave")}
+        plural_forms = {k: forms[k] for k in ("knights", "knaves", "Knights", "Knaves")}
         text = self.templates["intro"].format(**knight_knave, **plural_forms)
         text += self.templates["meet"].format(n_people=n_people, head=", ".join(names[:-1]), last=names[-1])
 
@@ -484,14 +475,50 @@ class KnightsKnavesDataset(ProceduralDataset):
 
         return assignments
 
+    def _match_forms(self, knight: str) -> dict[str, list[str]]:
+        """Accepted answer forms of the item's role pair, found by its knight word."""
+        forms = next(r for r in self.templates["roles"] if r["knight"] == knight)
+        return {
+            role: [w.strip().lower() for w in forms[f"match_{role}"].split("|") if w.strip()]
+            for role in ("knight", "knave")
+        }
+
+    @staticmethod
+    def _normalize_localized(answer: str, names: list[str], match_forms: dict) -> set[tuple[str, str]]:
+        """Non-English answers: (name, role) pairs, where a role is any accepted form of the item's
+        knight or knave word (role_match_forms) after a known name; other words are ignored."""
+        tokens = re.findall(r"\w+", unicodedata.normalize("NFC", answer).lower())
+        name_set = {unicodedata.normalize("NFC", n).lower() for n in names}
+        role_of = {}
+        for role in ("knight", "knave"):
+            for w in match_forms[role]:
+                role_of[unicodedata.normalize("NFC", w)] = role
+        assignments = set()
+        current_name = None
+        for tok in tokens:
+            if tok in name_set:
+                current_name = tok
+            elif tok in role_of and current_name:
+                assignments.add((current_name, role_of[tok]))
+                current_name = None
+        return assignments
+
     def score_answer(self, answer: Optional[str], entry: dict[str, Any]) -> float:
         """Score an answer against the oracle answer."""
         if not isinstance(answer, str) or len(answer) == 0:
             return 0.0
 
         try:
-            oracle_assignments = self._normalize_answer(entry["answer"])
-            answer_assignments = self._normalize_answer(answer)
+            if self.config.language == DEFAULT_LANGUAGE:
+                oracle_assignments = self._normalize_answer(entry["answer"])
+                answer_assignments = self._normalize_answer(answer)
+            else:
+                names = entry["metadata"]["names"]
+                match_forms = self._match_forms(entry["metadata"]["knight_knave_terms"]["knight"])
+                oracle_assignments = self._normalize_localized(entry["answer"], names, match_forms)
+                answer_assignments = self._normalize_localized(answer, names, match_forms)
+                if len(oracle_assignments) != len(names):  # gold not parseable: template error
+                    return 0.0
 
             # Each expected person must have exactly one role before receiving credit.
             expected_names = {name for name, _ in oracle_assignments}
