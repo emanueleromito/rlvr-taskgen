@@ -1,0 +1,116 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"magazin" is misleading and incorrect in this context; the Romanian word "magazin"
+      means a retail store, not a source of letters or text. The correct term should be something like
+      "revistă" or "text" to match the English "magazine" in the sense of a publication. Using "magazin"
+      creates confusion and changes the meaning. Additionally, "nota de răscumpărare" and "magazin" do
+      not align naturally with the placeholders {ransom_note} and {magazine}, especially since the latter
+      is now incorrectly translated. The examples preserve the wrong term, making the task description
+      inaccurate. The back-translation reflects the original meaning, but the Romanian draft fails to
+      convey the intended meaning accurately.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Fiind date două șiruri de caractere care reprezintă o notă de răscumpărare și un articol dintr-o
+      revistă, returnează True dacă poți construi nota de răscumpărare folosind literele din revistă,
+      și False în caz contrar.
+
+
+      Fiecare literă din șirul revistei poate fi folosită o singură dată în nota de răscumpărare.
+
+
+      Notă de răscumpărare: {ransom_note}
+
+      Revista: {magazine}
+
+      '
+    to: 'Fiind date două șiruri de caractere reprezentând o notă de răscumpărare și un text dintr-o sursă
+      de litere, returnează True dacă poți construi nota de răscumpărare folosind literele din sursă,
+      și False în caz contrar.
+
+
+      Fiecare literă din sursă poate fi folosită o singură dată în nota de răscumpărare.
+
+
+      Notă de răscumpărare: {ransom_note}
+
+      Sursă: {magazine}
+
+      '
+    reason: The Romanian draft uses 'un articol dintr-o revistă' (a magazine article) which changes the
+      meaning from the original 'magazine' (referring to the source of letters, not an article). This
+      could confuse the student about what the second string represents. Additionally, 'revistă' (magazine)
+      in Romanian typically means a periodical publication, not a source of reusable letters, making the
+      metaphor less clear. The correct interpretation should preserve 'magazine' as a container of letters,
+      not an article. Also, 'șirul revistei' (the magazine's string) is awkward and not natural in this
+      context; it should refer to the string simply as 'șirul' or 'textul revistei' without implying possession.
+      The examples are grammatically correct but inherit the same conceptual issue.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Fiind date două șiruri de caractere reprezentând o notă de răscumpărare și un text dintr-o
+      sursă de litere, returnează True dacă poți construi nota de răscumpărare folosind literele din sursă,
+      și False în caz contrar.
+
+
+      Fiecare literă din sursă poate fi folosită o singură dată în nota de răscumpărare.
+
+
+      Notă de răscumpărare: {ransom_note}
+
+      Sursă: {magazine}
+
+      '
+    to: 'Fiind date două șiruri de caractere reprezentând o notă de răscumpărare și un magazin, returnează
+      True dacă poți construi nota de răscumpărare folosind literele din magazin, și False în caz contrar.
+
+
+      Fiecare literă din magazin poate fi folosită o singură dată în nota de răscumpărare.
+
+
+      Ransom note: {ransom_note}
+
+      Magazine: {magazine}
+
+      '
+    reason: 'The Romanian draft uses ''sursă'' and ''text dintr-o sursă de litere'' instead of ''magazin''
+      (magazine), which changes the meaning and context of the original prompt. The term ''sursă'' (source)
+      is too vague and does not match the intended metaphor of a ''magazine'' as a collection of letters.
+      Although the meaning is technically preserved in a functional sense, the shift in terminology could
+      confuse students familiar with the standard phrasing of this problem. Additionally, in the examples,
+      ''Sursă: {magazine}'' fails to preserve the original label ''Magazine:'', which should remain unchanged
+      as per instructions.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Fiind date două șiruri de caractere reprezentând o notă de răscumpărare și un magazin,
+  returnează True dacă poți construi nota de răscumpărare folosind literele din magazin, și False în caz
+  contrar.
+
+
+  Fiecare literă din magazin poate fi folosită o singură dată în nota de răscumpărare.
+
+
+  Ransom note: {ransom_note}
+
+  Magazine: {magazine}
+
+  '

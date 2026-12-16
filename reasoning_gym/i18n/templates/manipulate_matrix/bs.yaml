@@ -1,0 +1,93 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    op_remove_col_n2: The ordinal indicator '{n}-tu' uses the feminine form, but 'kolona' is feminine,
+      so the form should be '{n}-tu' only if n ends in 1 (like 1, 21, etc.). However, the pattern '{n}-tu'
+      is used regardless of the actual value of {n}, which is incorrect for n=2 (should be 'drugu' not
+      '2-tu'). In Bosnian, ordinals must agree in gender and number with the noun. For n=2, 'drugu' (feminine)
+      is correct, but '{n}-tu' with placeholder {n}=2 becomes '2-tu', which is unnatural and ungrammatical.
+      The correct form for n=2 should be 'svaku drugu kolonu'. The current phrasing fails for the specific
+      case when n=2.
+    op_remove_row_n2: Similarly, '{n}-ti red' uses the masculine ordinal form, but for n=2, it should
+      be 'svaki drugi red', not 'svaki 2-ti red'. The placeholder {n} is replaced by a number, and '2-ti'
+      is not natural in Bosnian. The form '2-ti' is a direct calque from English and not used in natural
+      Bosnian. The correct expression for n=2 is 'svaki drugi red'. Therefore, the phrasing is unnatural
+      and grammatically incorrect when {n}=2.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: op_remove_col_n2, op_remove_row_n2.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: op_remove_row_n2
+    from: '- Uklonite svaki {n}-i red (1-indeksirano)'
+    to: '- Uklonite svaki drugi red (1-indeksirano)'
+    reason: '"svaki {n}-i red" uses the masculine form "i", but "red" (row) is masculine, so ordinal agreement
+      should be correct; however, for n=2, Bosnian requires "drugi" (2nd) to be expressed as "drugi",
+      not "2-i" — the placeholder {n} inserted as "2" would make "2-i red", which is unnatural and ungrammatical;
+      should use a form like "svaki drugi red" for n=2, but since the template uses {n}-i uniformly, it
+      fails for n2 case'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: op_remove_col_n2
+    from: '- Uklonite svaku {n}-u kolonu (1-indeksirano)'
+    to: '- Uklonite svaku drugu kolonu (1-indeksirano)'
+    reason: '"svaku {n}-u kolonu" — "kolona" is feminine, so for n=2, "{n}-u" becomes "2-u", yielding
+      "2-u kolonu", which is ungrammatical; should be "svaku drugu kolonu" for n=2; the current form does
+      not handle ordinal correctly for feminine nouns in the case of second (n2), making it unnatural
+      and incorrect'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: op_remove_col_n2
+    from: '- Uklonite svaku drugu kolonu (1-indeksirano)'
+    to: '- Uklonite svaku {n}-tu kolonu (1-indeksirano)'
+    reason: placeholders [] != English ['n'] (T2)
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: op_remove_row_n2
+    from: '- Uklonite svaki drugi red (1-indeksirano)'
+    to: '- Uklonite svaki {n}-ti red (1-indeksirano)'
+    reason: placeholders [] != English ['n'] (T2)
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: 'Za sljedeću matricu:
+
+  {matrix}
+
+
+  Izvršite sljedeći niz operacija redom:
+
+  - Identitetska transformacija, tj. bez promjene
+
+  {operations}
+
+  '
+op_rotate: '- Rotirajte matricu za {degrees} stepeni'
+op_hmirror: '- Zrcalno preslikajte matricu po horizontalnoj osi'
+op_vmirror: '- Zrcalno preslikajte matricu po vertikalnoj osi'
+op_dmirror: '- Preslikajte matricu duž glavne dijagonale (transponujte)'
+op_cmirror: '- Preslikajte matricu duž sporedne dijagonale'
+op_map: '- Zamijenite svaku pojavu broja {a} brojem {b}'
+op_zero_divisible: '- Postavite sve elemente djeljive sa {k} na nulu'
+op_crop: '- Izrežite matricu zadržavajući redove {row_start}-{row_end} i kolone {col_start}-{col_end}
+  (1-indeksirano)'
+op_remove_row_n2: '- Uklonite svaki {n}-ti red (1-indeksirano)'
+op_remove_row_other: '- Uklonite svaki {n}-i red (1-indeksirano)'
+op_remove_col_n2: '- Uklonite svaku {n}-tu kolonu (1-indeksirano)'
+op_remove_col_other: '- Uklonite svaku {n}-u kolonu (1-indeksirano)'

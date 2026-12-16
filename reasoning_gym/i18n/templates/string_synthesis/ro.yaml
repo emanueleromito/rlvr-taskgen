@@ -1,0 +1,55 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Există nouă tipuri diferite de blocuri: [A], [B], [C], {{A}}, {{B}}, {{C}}, (A), (B),
+  (C).
+
+  1. Un bloc [A], unul [B] și unul [C] pot fi combinați pentru a forma un bloc {{A}}.
+
+  2. Un bloc [A] și unul [B] pot fi combinați pentru a forma un bloc {{C}}.
+
+  3. Un bloc [B] și unul [C] pot fi combinați pentru a forma un bloc {{B}}.
+
+  4. Două blocuri [C] pot fi combinate pentru a forma un bloc {{C}}.
+
+  5. Un bloc {{A}} și unul {{C}} pot fi combinați pentru a forma un bloc (A) și unul (B).
+
+  6. Două blocuri {{B}} pot fi combinate pentru a forma un bloc (C).
+
+
+  Având un anumit număr de blocuri inițiale, sarcina ta este să aplici regulile 1-6 de mai sus, în această
+  ordine, sintetizând noi blocuri până când nu mai pot fi aplicate reguli sau până când se repetă o stare
+  (numărul fiecărui tip de bloc).
+
+  În cazul în care o stare se repetă, răspunsul este starea de dinaintea repetării!
+
+
+  Rezultatul trebuie să fie numărul fiecărui tip de bloc după aplicarea regulilor în ordinea dată.
+
+  De exemplu, 1 0 3 0 2 0 0 0 1 înseamnă că ai 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}}, 0 (A),
+  0 (B) și 1 (C).
+
+
+  Acum, ai {A_square} blocuri [A], {B_square} blocuri [B] și {C_square} blocuri [C]. Furnizează numărul
+  fiecărui tip de bloc după aplicarea regulilor de mai sus.
+
+  Atenție: Aplică regulile de cel mult {max_iterations} ori. Dacă regulile nu mai pot fi aplicate sau
+  ai atins numărul maxim de iterații, oprește-te și furnizează numerele curente.'

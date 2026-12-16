@@ -1,0 +1,225 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase "up, down, left e right" mixes English direction words with Portuguese
+      conjunction "e" (and), which is inconsistent and unnatural. The instruction requires the directions
+      to be in English, but the surrounding text should be in Portuguese. The correct phrasing should
+      use "para cima, para baixo, para a esquerda e para a direita" if translating, but the task explicitly
+      requires the English words "up", "down", "left", "right" to be used in the answer. However, listing
+      them in English within a Portuguese sentence without clarification (e.g., "nas direções: up, down,
+      left, right") is awkward. A better formulation would be "nas direções: up, down, left e right" to
+      make the code-switching intentional and natural. Additionally, "célula livre" is acceptable for
+      "open cell", but "célula aberta" might be more standard; however, this is minor. The main issue
+      is the unnatural integration of English terms in a Portuguese list without proper framing.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'A sua tarefa é encontrar o caminho mais curto desde o ponto de partida até ao ponto de destino
+      numa grelha.
+
+
+      A grelha é representada por uma matriz com os seguintes tipos de células:
+
+      - *: ponto de partida
+
+      - #: ponto de destino
+
+      - O: célula livre
+
+      - X: célula bloqueada
+
+
+      Assim, deve encontrar o caminho mais curto de * até #, movendo-se apenas por células livres.
+
+
+      Só pode mover-se em quatro direções: up, down, left e right.
+
+
+      Se não existir nenhum caminho de * até #, escreva simplesmente "infeasible" (sem aspas).
+
+
+      A sua resposta deve ser uma sequência de direções que conduza de * a #, por exemplo: right right
+      down down up left
+
+
+      Agora, encontre o caminho mais curto de * a # na seguinte grelha:
+
+      {grid}
+
+      '
+    to: 'A sua tarefa é encontrar o caminho mais curto desde o ponto de partida até ao ponto de destino
+      numa grelha.
+
+
+      A grelha é representada por uma matriz com os seguintes tipos de células:
+
+      - *: ponto de partida
+
+      - #: ponto de destino
+
+      - O: célula livre
+
+      - X: célula bloqueada
+
+
+      Assim, deve encontrar o caminho mais curto de * até #, movendo-se apenas por células livres.
+
+
+      Pode mover-se apenas em quatro direções: cima (up), baixo (down), esquerda (left) e direita (right).
+      No entanto, a resposta deve utilizar obrigatoriamente as palavras em inglês: up, down, left e right.
+
+
+      Se não existir nenhum caminho de * até #, escreva obrigatoriamente a palavra em inglês "infeasible"
+      (sem aspas).
+
+
+      A sua resposta deve ser uma sequência de direções em inglês que conduza de * a #, por exemplo: right
+      right down down up left
+
+
+      Agora, encontre o caminho mais curto de * a # na seguinte grelha:
+
+      {grid}
+
+      '
+    reason: 'The phrase "up, down, left e right" uses English words for directions in a Portuguese sentence
+      without explanation. While the instructions correctly require the answer to use these English words,
+      the surrounding text should clarify that these specific English words must be used in the answer.
+      Instead, it just lists them in the middle of a Portuguese sentence, which is confusing and unnatural.
+      It should explicitly state that the directions must be written in English, e.g., ''use as palavras
+      em inglês: up, down, left, right''. Furthermore, ''escreva simplesmente "infeasible"'' fails to
+      specify that this English word must be used exactly as-is, which could lead to a Portuguese speaker
+      writing ''inviável'' instead. The instruction should explicitly say that the words ''infeasible''
+      and the direction words must be used in English as given.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'A sua tarefa é encontrar o caminho mais curto desde o ponto de partida até ao ponto de destino
+      numa grelha.
+
+
+      A grelha é representada por uma matriz com os seguintes tipos de células:
+
+      - *: ponto de partida
+
+      - #: ponto de destino
+
+      - O: célula livre
+
+      - X: célula bloqueada
+
+
+      Assim, deve encontrar o caminho mais curto de * até #, movendo-se apenas por células livres.
+
+
+      Pode mover-se apenas em quatro direções: cima (up), baixo (down), esquerda (left) e direita (right).
+      No entanto, a resposta deve utilizar obrigatoriamente as palavras em inglês: up, down, left e right.
+
+
+      Se não existir nenhum caminho de * até #, escreva obrigatoriamente a palavra em inglês "infeasible"
+      (sem aspas).
+
+
+      A sua resposta deve ser uma sequência de direções em inglês que conduza de * a #, por exemplo: right
+      right down down up left
+
+
+      Agora, encontre o caminho mais curto de * a # na seguinte grelha:
+
+      {grid}
+
+      '
+    to: 'A sua tarefa é encontrar o caminho mais curto do ponto de partida até ao ponto de destino numa
+      grelha.
+
+
+      A grelha é representada por uma matriz com os seguintes tipos de células:
+
+      - *: ponto de partida
+
+      - #: ponto de destino
+
+      - O: célula livre
+
+      - X: célula bloqueada
+
+
+      Deve encontrar o caminho mais curto de * até #, movendo-se apenas por células livres.
+
+
+      Pode mover-se apenas em quatro direções: up, down, left e right.
+
+
+      Se não existir nenhum caminho de * até #, escreva "infeasible" (sem aspas).
+
+
+      A sua resposta deve ser uma sequência de direções em inglês que conduza de * a #, por exemplo: right
+      right down down up left
+
+
+      Agora, encontre o caminho mais curto de * a # na seguinte grelha:
+
+      {grid}
+
+      '
+    reason: The Portuguese draft adds explanatory text in parentheses after each direction (e.g., 'cima
+      (up)'), which is not in the original English and may confuse the solver about whether to use Portuguese
+      or English. Although it later clarifies that English words must be used, the initial presentation
+      introduces ambiguity. Additionally, the phrase 'a palavra em inglês "infeasible"' unnecessarily
+      emphasizes the language of the word, potentially leading to confusion since the instruction should
+      consistently require English direction words without mixing Portuguese equivalents. The example
+      output format is correct, but the added redundancy affects clarity and register, making it less
+      natural than a teacher's instruction would be.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'A sua tarefa é encontrar o caminho mais curto do ponto de partida até ao ponto de
+  destino numa grelha.
+
+
+  A grelha é representada por uma matriz com os seguintes tipos de células:
+
+  - *: ponto de partida
+
+  - #: ponto de destino
+
+  - O: célula livre
+
+  - X: célula bloqueada
+
+
+  Deve encontrar o caminho mais curto de * até #, movendo-se apenas por células livres.
+
+
+  Pode mover-se apenas em quatro direções: up, down, left e right.
+
+
+  Se não existir nenhum caminho de * até #, escreva "infeasible" (sem aspas).
+
+
+  A sua resposta deve ser uma sequência de direções em inglês que conduza de * a #, por exemplo: right
+  right down down up left
+
+
+  Agora, encontre o caminho mais curto de * a # na seguinte grelha:
+
+  {grid}
+
+  '

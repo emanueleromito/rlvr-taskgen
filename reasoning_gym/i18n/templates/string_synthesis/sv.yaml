@@ -1,0 +1,53 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Det finns nio olika blocktyper: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+  1. En [A], en [B] och en [C] kan kombineras till en {{A}}.
+
+  2. En [A] och en [B] kan kombineras till en {{C}}.
+
+  3. En [B] och en [C] kan kombineras till en {{B}}.
+
+  4. Två [C] kan kombineras till en {{C}}.
+
+  5. En {{A}} och en {{C}} kan kombineras till en (A) och en (B).
+
+  6. Två {{B}} kan kombineras till en (C).
+
+
+  Givet ett visst antal startblock ska du gå igenom reglerna 1–6 ovan, i tur och ordning, och skapa nya
+  block tills inga fler regler kan tillämpas eller tills ett tillstånd (antalet av varje blocktyp) upprepas.
+
+  Om ett tillstånd upprepas är svaret tillståndet före upprepningen!
+
+
+  Resultatet ska vara antalet av varje blocktyp efter att reglerna har tillämpats i den angivna ordningen.
+
+  Exempelvis betyder 1 0 3 0 2 0 0 0 1 att du har 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}}, 0 (A),
+  0 (B) och 1 (C).
+
+
+  Nu har du {A_square} [A], {B_square} [B] och {C_square} [C]. Ange antalet av varje blocktyp efter att
+  ovanstående regler har tillämpats.
+
+  Obs: Tillämpa reglerna högst {max_iterations} gånger. Om reglerna inte längre kan tillämpas eller om
+  du har nått det maximala antalet iterationer, avsluta och ange de aktuella antalen.'

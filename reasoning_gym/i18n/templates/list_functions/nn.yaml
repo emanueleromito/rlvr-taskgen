@@ -1,0 +1,85 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_template
+    from: 'Du er flink til å tenkja induktivt. Lag ein utdata som passar til den gjevne inndataen.
+
+      Utdataverdien blir laga ved å bruka same regel som knyter inndata til utdata i døma som er gjevne.
+      Svaret ditt skal vera ei liste med eitt eller fleire element.
+
+      Døme:
+
+      {examples}
+
+
+      Inndata: {input}
+
+      Utdata:
+
+      '
+    to: 'Du er ein ekspert på induktiv resonnering. Generer ein utdata som svarer til den gjevne inndataen.
+
+      Utdataverdien blir laga ved å bruke same regel som knyter inndata til utdata i dei gjevne døma.
+      Svaret ditt skal vere ei liste med eitt eller fleire element.
+
+      Døme:
+
+      {examples}
+
+
+      Inndata: {input}
+
+      Utdata:
+
+      '
+    reason: The phrase "Du er flink til å tenkja induktivt" is too informal and slightly inaccurate for
+      the intended meaning of 'You are an expert at inductive reasoning'. 'Flink til å tenkja' translates
+      more to 'good at thinking' rather than 'expert at inductive reasoning', which understates the expertise
+      implied in the original. Additionally, 'tenkja' is a non-standard inflection (should be 'å tenke'
+      or 'å tenke induktivt'); the correct infinitive form in Norwegian Nynorsk is 'å tenke'. The phrase
+      'Svaret ditt skal vera ei liste med eitt eller fleire element' uses 'vera', which is less standard
+      in formal writing; 'være' is preferred in written Nynorsk. Also, 'element' should be pluralized
+      as 'element' (same form), but 'eitt eller fleire element' is acceptable; however, 'element/elements'
+      in the source suggests flexibility, but the translation does not fully preserve the technical tone.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_template: 'Du er ein ekspert på induktiv resonnering. Generer ein utdata som svarer til den gjevne
+  inndataen.
+
+  Utdataverdien blir laga ved å bruke same regel som knyter inndata til utdata i dei gjevne døma. Svaret
+  ditt skal vere ei liste med eitt eller fleire element.
+
+  Døme:
+
+  {examples}
+
+
+  Inndata: {input}
+
+  Utdata:
+
+  '
+example_template: 'Inndata {index}: {input}
+
+  Utdata {index}: {output}
+
+  '

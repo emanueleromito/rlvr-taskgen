@@ -1,0 +1,242 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'neprestano kružiti kroz pravila 1-5, primjenjujući po jedno pravilo
+      u svakom koraku' implies applying one rule per step, but the original requires cycling through rules
+      1 to 5 in order, attempting each in sequence and restarting from rule 1 after any rule is applied.
+      The Croatian version does not clearly convey the required priority order and cyclic checking of
+      rules from 1 to 5 after each update. Instead, 'kružiti kroz pravila 1-5' and 'primjenjujući po jedno
+      pravilo u svakom koraku' suggests a round-robin execution without emphasizing that after each rule
+      application, the process must restart from rule 1. This could lead to misinterpretation of the rule
+      application order. Additionally, 'sve dok se više nijedno pravilo ne može primijeniti ili se ne
+      ponovi neko prethodno stanje' adds a condition (repeating state) not present in the English source,
+      which only mentions stopping when no rules apply or max iterations are reached. The addition of
+      state repetition as a stopping condition changes the task logic and is incorrect.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Inženjer za demontažu ima stare strojeve A, B i C.
+
+      Otkrio je da može dobiti seriju novih dijelova X, Y i Z primjenom sljedećih pravila:
+
+      1. Jedna jedinica stroja A može se rastaviti na dvije jedinice dijela X i jednu jedinicu dijela
+      Y.
+
+      2. Dvije jedinice stroja B mogu se rastaviti na jednu jedinicu dijela X.
+
+      3. Dvije jedinice stroja C mogu se rastaviti na jednu jedinicu dijela Y.
+
+      4. Jedna jedinica stroja B i jedna jedinica stroja C mogu se spojiti u jednu jedinicu stroja A.
+
+      5. Jedna jedinica dijela X i jedna jedinica dijela Y mogu se spojiti u jednu jedinicu dijela Z.
+
+
+      Za zadani početni broj strojeva, tvoj je zadatak neprestano prolaziti kroz pravila 1-5 navedena
+      gore, primjenjujući po jedno pravilo odjednom, sve dok se više nijedno pravilo ne može primijeniti
+      ili dok se ne ponovi neko stanje (broj svakog stroja i dijela).
+
+      Nakon što primijeniš neko pravilo, ažuriraj broj svakog stroja i dijela te ponovno započni postupak
+      od pravila 1.
+
+
+      Rezultat treba biti broj svakog stroja i dijela nakon što su sva pravila iscrpljena, poredani ovim
+      redom: A B C X Y Z.
+
+      Na primjer, 1 0 1 5 4 3 znači da imaš 1 stroj A, 0 strojeva B, 1 stroj C, 5 dijelova X, 4 dijela
+      Y i 3 dijela Z.
+
+
+      Sada imaš {A_machine} strojeva A, {B_machine} strojeva B i {C_machine} strojeva C. Navedi broj svakog
+      stroja i dijela nakon primjene navedenih pravila.
+
+      Napomena: Pravila primijeni najviše {max_iterations} puta. Ako se pravila više ne mogu primijeniti
+      ili ako si dosegnuo maksimalan broj iteracija, zaustavi se i navedi trenutni broj svakog stroja
+      i dijela.'
+    to: 'Inženjer za demontažu ima stare strojeve A, B i C.
+
+      Otkrio je da može dobiti nove dijelove X, Y i Z primjenom sljedećih pravila:
+
+      1. Jedna jedinica stroja A može se rastaviti na dvije jedinice dijela X i jednu jedinicu dijela
+      Y.
+
+      2. Dvije jedinice stroja B mogu se rastaviti na jednu jedinicu dijela X.
+
+      3. Dvije jedinice stroja C mogu se rastaviti na jednu jedinicu dijela Y.
+
+      4. Jedna jedinica stroja B i jedna jedinica stroja C mogu se spojiti u jednu jedinicu stroja A.
+
+      5. Jedna jedinica dijela X i jedna jedinica dijela Y mogu se spojiti u jednu jedinicu dijela Z.
+
+
+      Za zadani početni broj strojeva, tvoj je zadatak prolaziti kroz pravila 1-5 redom, primjenjujući
+      jedno pravilo u svakom koraku, sve dok se neka od sljedećih situacija ne dogodi: više se nijedno
+      pravilo ne može primijeniti ili se ponovi neko prethodno stanje (broj svakog stroja i dijela).
+
+      Nakon što primijeniš pravilo, ažuriraj broj svakog stroja i dijela te ponovno započni postupak od
+      pravila 1.
+
+
+      Rezultat treba biti broj svakog stroja i dijela nakon što se pravila više ne mogu primijeniti, poredani
+      ovim redom: A B C X Y Z.
+
+      Na primjer, 1 0 1 5 4 3 znači da imaš 1 stroj A, 0 strojeva B, 1 stroj C, 5 dijelova X, 4 dijela
+      Y i 3 dijela Z.
+
+
+      Sada imaš {A_machine} strojeva A, {B_machine} strojeva B i {C_machine} strojeva C. Navedi broj svakog
+      stroja i dijela nakon primjene navedenih pravila.
+
+      Napomena: Pravila primijeni najviše {max_iterations} puta. Ako se pravila više ne mogu primijeniti
+      ili ako si dosegnuo maksimalan broj iteracija, zaustavi se i navedi trenutni broj svakog stroja
+      i dijela.'
+    reason: '"iscrpljena" in ''nakon što su sva pravila iscrpljena'' is misleading because it suggests
+      all rules have been used, whereas the original means applying rules exhaustively (as long as applicable),
+      not that every rule must be used. The correct concept is cycling through rules and applying them
+      whenever possible until no further application is possible, not ''exhausting'' the rules as a set.
+      This could confuse the solver about the termination condition. Also, ''primjenjujući po jedno pravilo
+      odjednom'' is slightly awkward; more natural would be ''primjenjujući jedno pravilo u svakom trenutku''
+      or similar. Furthermore, ''neprestano prolaziti kroz pravila'' may imply infinite cycling even when
+      rules can''t be applied, which contradicts the stopping condition. The original English clearly
+      conditions the cycling on applicability or repetition. The Croatian phrasing risks implying an endless
+      loop regardless of state. Finally, in the example, ''2 strojeva A, 0 strojeva B i 3 strojeva C''
+      is grammatically correct (nominative plural after number >1), so agreement is fine. But the core
+      issue is semantic: ''iscrpljena'' and ''neprestano'' distort the intended algorithmic behavior.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Inženjer za demontažu ima stare strojeve A, B i C.
+
+      Otkrio je da može dobiti nove dijelove X, Y i Z primjenom sljedećih pravila:
+
+      1. Jedna jedinica stroja A može se rastaviti na dvije jedinice dijela X i jednu jedinicu dijela
+      Y.
+
+      2. Dvije jedinice stroja B mogu se rastaviti na jednu jedinicu dijela X.
+
+      3. Dvije jedinice stroja C mogu se rastaviti na jednu jedinicu dijela Y.
+
+      4. Jedna jedinica stroja B i jedna jedinica stroja C mogu se spojiti u jednu jedinicu stroja A.
+
+      5. Jedna jedinica dijela X i jedna jedinica dijela Y mogu se spojiti u jednu jedinicu dijela Z.
+
+
+      Za zadani početni broj strojeva, tvoj je zadatak prolaziti kroz pravila 1-5 redom, primjenjujući
+      jedno pravilo u svakom koraku, sve dok se neka od sljedećih situacija ne dogodi: više se nijedno
+      pravilo ne može primijeniti ili se ponovi neko prethodno stanje (broj svakog stroja i dijela).
+
+      Nakon što primijeniš pravilo, ažuriraj broj svakog stroja i dijela te ponovno započni postupak od
+      pravila 1.
+
+
+      Rezultat treba biti broj svakog stroja i dijela nakon što se pravila više ne mogu primijeniti, poredani
+      ovim redom: A B C X Y Z.
+
+      Na primjer, 1 0 1 5 4 3 znači da imaš 1 stroj A, 0 strojeva B, 1 stroj C, 5 dijelova X, 4 dijela
+      Y i 3 dijela Z.
+
+
+      Sada imaš {A_machine} strojeva A, {B_machine} strojeva B i {C_machine} strojeva C. Navedi broj svakog
+      stroja i dijela nakon primjene navedenih pravila.
+
+      Napomena: Pravila primijeni najviše {max_iterations} puta. Ako se pravila više ne mogu primijeniti
+      ili ako si dosegnuo maksimalan broj iteracija, zaustavi se i navedi trenutni broj svakog stroja
+      i dijela.'
+    to: 'Inženjer za demontažu ima stare strojeve A, B i C.
+
+      Otkrio je da može dobiti nove dijelove X, Y i Z primjenom sljedećih pravila:
+
+      1. Jedna jedinica stroja A može se rastaviti na dvije jedinice dijela X i jednu jedinicu dijela
+      Y.
+
+      2. Dvije jedinice stroja B mogu se rastaviti na jednu jedinicu dijela X.
+
+      3. Dvije jedinice stroja C mogu se rastaviti na jednu jedinicu dijela Y.
+
+      4. Jedna jedinica stroja B i jedna jedinica stroja C mogu se spojiti u jednu jedinicu stroja A.
+
+      5. Jedna jedinica dijela X i jedna jedinica dijela Y mogu se spojiti u jednu jedinicu dijela Z.
+
+
+      Za zadani početni broj strojeva, tvoj je zadatak neprestano kružiti kroz pravila 1-5, primjenjujući
+      po jedno pravilo u svakom koraku, sve dok se više nijedno pravilo ne može primijeniti ili se ne
+      ponovi neko prethodno stanje (broj svakog stroja i dijela). Nakon svake primjene pravila, ažuriraj
+      broj svakog stroja i dijela, a zatim ponovno započni postupak od pravila 1.
+
+
+      Rezultat treba biti broj svakog stroja i dijela nakon što se pravila više ne mogu primijeniti, poredani
+      ovim redom: A B C X Y Z.
+
+      Na primjer, 1 0 1 5 4 3 znači da imaš 1 stroj A, 0 strojeva B, 1 stroj C, 5 dijelova X, 4 dijela
+      Y i 3 dijela Z.
+
+
+      Sada imaš {A_machine} strojeva A, {B_machine} strojeva B i {C_machine} strojeva C. Navedi broj svakog
+      stroja i dijela nakon primjene navedenih pravila.
+
+      Napomena: Pravila primijeni najviše {max_iterations} puta. Ako se pravila više ne mogu primijeniti
+      ili ako si dosegnuo maksimalan broj iteracija, zaustavi se i navedi trenutni broj svakog stroja
+      i dijela.'
+    reason: The phrase 'prolaziti kroz pravila 1-5 redom, primjenjujući jedno pravilo u svakom koraku'
+      suggests going through the rules in order and applying one rule per step, but does not clearly convey
+      the required behavior of cycling through rules 1 to 5 repeatedly, restarting from rule 1 after each
+      rule application, as specified in the English source. The original English says 'continuously cycle
+      through the rules 1-5... exhausting one rule at a time... and then restart the process from rule
+      1', which implies a loop that always returns to rule 1 after any rule is applied. The Croatian version
+      fails to clearly express this reset-to-rule-1 mechanism after each rule application, making the
+      rule priority and iteration logic ambiguous. Additionally, 'sve dok se neka od sljedećih situacija
+      ne dogodi' introduces a disjunction ('or a state is repeated') not emphasized in the same way in
+      the original, potentially altering the stopping condition's intent. The example sentence with '2
+      strojeva A, 0 strojeva B i 3 strojeva C' is grammatically correct with proper case agreement.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Inženjer za demontažu ima stare strojeve A, B i C.
+
+  Otkrio je da može dobiti nove dijelove X, Y i Z primjenom sljedećih pravila:
+
+  1. Jedna jedinica stroja A može se rastaviti na dvije jedinice dijela X i jednu jedinicu dijela Y.
+
+  2. Dvije jedinice stroja B mogu se rastaviti na jednu jedinicu dijela X.
+
+  3. Dvije jedinice stroja C mogu se rastaviti na jednu jedinicu dijela Y.
+
+  4. Jedna jedinica stroja B i jedna jedinica stroja C mogu se spojiti u jednu jedinicu stroja A.
+
+  5. Jedna jedinica dijela X i jedna jedinica dijela Y mogu se spojiti u jednu jedinicu dijela Z.
+
+
+  Za zadani početni broj strojeva, tvoj je zadatak neprestano kružiti kroz pravila 1-5, primjenjujući
+  po jedno pravilo u svakom koraku, sve dok se više nijedno pravilo ne može primijeniti ili se ne ponovi
+  neko prethodno stanje (broj svakog stroja i dijela). Nakon svake primjene pravila, ažuriraj broj svakog
+  stroja i dijela, a zatim ponovno započni postupak od pravila 1.
+
+
+  Rezultat treba biti broj svakog stroja i dijela nakon što se pravila više ne mogu primijeniti, poredani
+  ovim redom: A B C X Y Z.
+
+  Na primjer, 1 0 1 5 4 3 znači da imaš 1 stroj A, 0 strojeva B, 1 stroj C, 5 dijelova X, 4 dijela Y i
+  3 dijela Z.
+
+
+  Sada imaš {A_machine} strojeva A, {B_machine} strojeva B i {C_machine} strojeva C. Navedi broj svakog
+  stroja i dijela nakon primjene navedenih pravila.
+
+  Napomena: Pravila primijeni najviše {max_iterations} puta. Ako se pravila više ne mogu primijeniti ili
+  ako si dosegnuo maksimalan broj iteracija, zaustavi se i navedi trenutni broj svakog stroja i dijela.'

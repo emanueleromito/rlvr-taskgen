@@ -1,0 +1,80 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: "A::B je sistem s 4 simboli: `A#`, `#A`, `B#` in `#B`.\n\nProgram A::B je zaporedje simbolov.\
+      \ Primer:\n\n    B# A# #B #A B#\n\nDa *izračunamo* program, moramo sosednje simbole preoblikovati\
+      \ po pravilih:\n\n    A# #A ... se spremeni v ... ničesar\n    A# #B ... se spremeni v ... #B A#\n\
+      \    B# #A ... se spremeni v ... #A B#\n    B# #B ... se spremeni v ... ničesar\n\nZ drugimi besedami:\
+      \ kadar imata dva sosednja simbola svoji '#' obrnjeni drug proti drugemu, ju moramo preoblikovati\
+      \ po ustreznem pravilu.\n\nOglejmo si naslednji program:\n\n{program}\n\nVrni končno stanje programa.\n"
+    to: "A::B je sistem s 4 znaki: `A#`, `#A`, `B#` in `#B`.\n\nProgram A::B je zaporedje znakov. Primer:\n\
+      \n    B# A# #B #A B#\n\nDa *izračunamo* program, moramo sosednje znake prepisati po pravilih:\n\n\
+      \    A# #A ... se zamenja v ... prazno\n    A# #B ... se zamenja v ... #B A#\n    B# #A ... se zamenja\
+      \ v ... #A B#\n    B# #B ... se zamenja v ... prazno\n\nZ drugimi besedami: kadar imata dva sosednja\
+      \ znaka svoje '#' medsebojno obrnjeni, ju moramo prepisati po ustreznem pravilu.\n\nObravnavajmo\
+      \ naslednji program:\n\n{program}\n\nVrni končno stanje programa."
+    reason: The word 'simboli' is incorrect in this context; the correct and more natural term in Slovenian
+      for 'tokens' in a formal system like this would be 'znaki' or 'simboli' could be acceptable if established,
+      but 'simboli' is less precise and potentially misleading. However, the main issue is 'ničesar' which
+      translates to 'nothing' but in the context of a formal rewriting system, 'prazno' (empty) or simply
+      stating no output is more appropriate. 'ničesar' has a philosophical or absolute meaning of 'nothingness'
+      rather than 'empty string' or 'no token', which may confuse students. Additionally, 'preoblikovati'
+      is acceptable but 'prepisati' or 'zamenjati po pravilih' would be more standard in formal systems;
+      'preoblikovati' is somewhat vague. The phrase 'svoji '#' obrnjeni drug proti drugemu' is awkward;
+      'sprehodno obrnjeni' or 'medsebojno obrnjeni' would be better. Also, 'Oglejmo si' is slightly informal
+      for a task prompt; 'Obravnavajmo' or simply 'Imejmo' would be more neutral. Finally, 'Vrni' is imperative
+      and acceptable, but may sound too direct; however, this is minor. The examples are grammatically
+      correct but inherit the same terminology issues.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: "A::B je sistem s 4 znaki: `A#`, `#A`, `B#` in `#B`.\n\nProgram A::B je zaporedje znakov. Primer:\n\
+      \n    B# A# #B #A B#\n\nDa *izračunamo* program, moramo sosednje znake prepisati po pravilih:\n\n\
+      \    A# #A ... se zamenja v ... prazno\n    A# #B ... se zamenja v ... #B A#\n    B# #A ... se zamenja\
+      \ v ... #A B#\n    B# #B ... se zamenja v ... prazno\n\nZ drugimi besedami: kadar imata dva sosednja\
+      \ znaka svoje '#' medsebojno obrnjeni, ju moramo prepisati po ustreznem pravilu.\n\nObravnavajmo\
+      \ naslednji program:\n\n{program}\n\nVrni končno stanje programa."
+    to: "A::B je sistem s 4 simboli: `A#`, `#A`, `B#` in `#B`.\n\nProgram A::B je zaporedje simbolov.\
+      \ Primer:\n\n    B# A# #B #A B#\n\nDa *izračunamo* program, moramo sosednje simbole prepisati po\
+      \ pravilih:\n\n    A# #A ... postane ... nič\n    A# #B ... postane ... #B A#\n    B# #A ... postane\
+      \ ... #A B#\n    B# #B ... postane ... nič\n\nZ drugimi besedami: kadar imata dva sosednja simbola\
+      \ svoje '#' obrnjena eden proti drugemu, ju moramo prepisati po ustreznem pravilu.\n\nObravnavajmo\
+      \ naslednji program:\n\n{program}\n\nVrni končno stanje programa."
+    reason: '''prazno'' is used to translate ''nothing'', but in this context ''prazno'' (meaning ''empty'')
+      is less precise and potentially confusing; the expected output is an empty string, and ''nič'' or
+      ''prazni niz'' would be clearer. However, the main issue is that ''se zamenja v'' (''is replaced
+      by'') is not the most natural phrasing in Slovenian for rewrite rules; ''postane'' or ''se spremeni
+      v'' would be more typical. Additionally, ''znaki'' (characters) is acceptable but ''simboli'' (symbols)
+      or ''žetoni'' (tokens) would be more accurate for ''tokens''; ''znaki'' can be ambiguous in programming
+      contexts. The phrase ''medsebojno obrnjeni'' is correct but slightly awkward; ''obračeni eden proti
+      drugemu'' would be more natural. The example sentences are grammatically correct but the terminology
+      choices reduce clarity.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: "A::B je sistem s 4 simboli: `A#`, `#A`, `B#` in `#B`.\n\nProgram A::B je zaporedje\
+  \ simbolov. Primer:\n\n    B# A# #B #A B#\n\nDa *izračunamo* program, moramo sosednje simbole prepisati\
+  \ po pravilih:\n\n    A# #A ... postane ... nič\n    A# #B ... postane ... #B A#\n    B# #A ... postane\
+  \ ... #A B#\n    B# #B ... postane ... nič\n\nZ drugimi besedami: kadar imata dva sosednja simbola svoje\
+  \ '#' obrnjena eden proti drugemu, ju moramo prepisati po ustreznem pravilu.\n\nObravnavajmo naslednji\
+  \ program:\n\n{program}\n\nVrni končno stanje programa."

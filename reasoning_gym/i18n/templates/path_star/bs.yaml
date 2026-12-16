@@ -1,0 +1,181 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Bosnian draft uses 'grafu u obliku zvijezde (s centralnim čvorom i putevima
+      koji se iz njega šire)', which translates to 'star-shaped graph', but the original English specifies
+      a 'path-star' graph — a specific structure where multiple paths radiate from a central node. The
+      term 'zvijezde' (star) may inaccurately suggest a simple star topology (one center connected directly
+      to leaves), whereas 'path-star' implies extended paths. This could mislead the solver about the
+      graph structure. Additionally, the phrase 's centralnim čvorom i putevima koji se iz njega šire'
+      is correct in meaning but slightly redundant and less natural in Bosnian technical writing; a more
+      precise and natural phrasing would be expected in a teacher-written prompt. The rest of the translation
+      is accurate and well-formed, but this key conceptual inaccuracy affects task understanding.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: '
+
+      Pronađite put od početnog čvora do ciljnog čvora u sljedećem grafu u obliku zvijezde.
+
+      Odgovorite samo nizom oznaka čvorova na putu, uključujući početni i ciljni čvor.
+
+      Oznake čvorova odvojite jednim razmakom.
+
+
+      Graf je predstavljen kao lista grana, gdje je svaka grana definirana sa dvije oznake čvorova.
+
+      Grane su odvojene uspravnom crtom ''|''. Zatim su početni i ciljni čvor navedeni iza kose crte ''/''.
+
+
+      Primjer:
+
+      |1 2|1 3|2 4|3 5/1 5 = 1 3 5
+
+
+      Riješite sljedeći zadatak:
+
+      {task}
+
+      '
+    to: '
+
+      Pronađite put od početnog čvora do ciljnog čvora u sljedećem *path-star* grafu (centralni čvor s
+      nekoliko puteva koji zrače iz njega).
+
+      Odgovorite isključivo nizom oznaka čvorova na putu, uključujući početni i ciljni čvor.
+
+      Oznake čvorova odvojite jednim razmakom.
+
+
+      Graf je predstavljen kao lista grana, gdje je svaka grana definirana dvjema oznakama čvorova.
+
+      Grane su odvojene uspravnom crtom ''|'', a početni i ciljni čvor navedeni su iza kose crte ''/''.
+
+
+      Primjer:
+
+      |1 2|1 3|2 4|3 5/1 5 = 1 3 5
+
+
+      Riješite sljedeći zadatak:
+
+      {task}
+
+      '
+    reason: 'The Bosnian draft uses ''grafu u obliku zvijezde'' (star-shaped graph), while the original
+      English specifies a ''path-star'' graph — a central node with several paths radiating from it. The
+      term ''path-star'' has a specific technical meaning in graph theory distinct from a general ''star-shaped''
+      graph, and the Bosnian version loses this precision. Additionally, ''sa dvije oznake čvorova'' uses
+      the preposition ''sa'' (with) which is less precise than ''dvije oznake čvora'' (two node labels)
+      — the correct phrasing should reflect that each edge is defined *by* two node labels, not ''with''.
+      The back-translation confirms this slight shift in meaning. Furthermore, ''početni i ciljni čvor''
+      should agree in case: ''početni i ciljni čvor'' is nominative, but in context, ''početnog i ciljnog
+      čvora'' (genitive after ''uključujući'') would be required for grammatical correctness when examples
+      are filled in. Thus, the draft is unnatural and slightly inaccurate in technical register.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: '
+
+      Pronađite put od početnog čvora do ciljnog čvora u sljedećem *path-star* grafu (centralni čvor s
+      nekoliko puteva koji zrače iz njega).
+
+      Odgovorite isključivo nizom oznaka čvorova na putu, uključujući početni i ciljni čvor.
+
+      Oznake čvorova odvojite jednim razmakom.
+
+
+      Graf je predstavljen kao lista grana, gdje je svaka grana definirana dvjema oznakama čvorova.
+
+      Grane su odvojene uspravnom crtom ''|'', a početni i ciljni čvor navedeni su iza kose crte ''/''.
+
+
+      Primjer:
+
+      |1 2|1 3|2 4|3 5/1 5 = 1 3 5
+
+
+      Riješite sljedeći zadatak:
+
+      {task}
+
+      '
+    to: '
+
+      Pronađite put od početnog čvora do ciljnog čvora u grafu u obliku zvijezde (s centralnim čvorom
+      i putevima koji se iz njega šire).
+
+      Odgovorite isključivo nizom oznaka čvorova na putu, uključujući početni i ciljni čvor.
+
+      Oznake čvorova odvojite jednim razmakom.
+
+
+      Graf je predstavljen kao lista grana, gdje je svaka grana definirana dvjema oznakama čvorova.
+
+      Grane su odvojene uspravnom crtom ''|'', a početni i ciljni čvor navedeni su iza kose crte ''/''.
+
+
+      Primjer:
+
+      |1 2|1 3|2 4|3 5/1 5 = 1 3 5
+
+
+      Riješite sljedeći zadatak:
+
+      {task}
+
+      '
+    reason: 'The term "*path-star* graf" is unnatural and incorrect in Bosnian; it should be translated
+      descriptively as "graf u obliku zvijezde" or similar, rather than using the unadapted English compound
+      "path-star". Additionally, the parenthetical explanation "(centralni čvor s nekoliko puteva koji
+      zrače iz njega)" is accurate but awkwardly placed and slightly redundant. More critically, in the
+      examples, the phrase "Riješite sljedeći zadatak:" introduces a mismatch: the original English template
+      says "Solve the following task:" but the instruction above already defines what to do — however,
+      this is acceptable. The main issue is the unnatural use of ''*path-star* graf'', which mixes English
+      terminology into Bosnian without justification and may confuse students. A natural Bosnian formulation
+      would avoid italicized English compounds.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Pronađite put od početnog čvora do ciljnog čvora u grafu u obliku zvijezde (s centralnim čvorom i putevima
+  koji se iz njega šire).
+
+  Odgovorite isključivo nizom oznaka čvorova na putu, uključujući početni i ciljni čvor.
+
+  Oznake čvorova odvojite jednim razmakom.
+
+
+  Graf je predstavljen kao lista grana, gdje je svaka grana definirana dvjema oznakama čvorova.
+
+  Grane su odvojene uspravnom crtom ''|'', a početni i ciljni čvor navedeni su iza kose crte ''/''.
+
+
+  Primjer:
+
+  |1 2|1 3|2 4|3 5/1 5 = 1 3 5
+
+
+  Riješite sljedeći zadatak:
+
+  {task}
+
+  '

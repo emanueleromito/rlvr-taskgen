@@ -1,0 +1,215 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The directions ''up, down, left, right'' are left in English, which is correct
+      per instructions, but the surrounding Czech text uses ''směrů'' (directions) and ''například: right
+      right down down up left'' without clarifying that these English words must be used in the answer.
+      The phrase ''napište jednoduše "infeasible"'' correctly preserves ''infeasible'' in English, but
+      the instruction should explicitly state that the answer must consist of the English words ''up'',
+      ''down'', ''left'', ''right'', and ''infeasible'' — this crucial requirement is missing in the Czech
+      draft. Without this explicit instruction, students might attempt to use Czech direction words. This
+      omission changes the task specification and could lead to machine-scoring errors.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Vaším úkolem je najít nejkratší cestu ze startovního do cílového bodu v mřížce.
+
+
+      Mřížka je znázorněna jako matice s následujícími typy políček:
+
+      - *: startovní bod
+
+      - #: cílový bod
+
+      - O: průchozí políčko
+
+      - X: zablokované políčko
+
+
+      Vaším cílem je tedy najít nejkratší cestu z * do # pohybem pouze přes průchozí políčka.
+
+
+      Můžete se pohybovat pouze ve čtyřech směrech: up, down, left a right.
+
+
+      Pokud neexistuje cesta z * do #, napište jednoduše "infeasible" (bez uvozovek).
+
+
+      Výstupem by měla být posloupnost směrů vedoucí z * do #, například: right right down down up left
+
+
+      Nyní najděte nejkratší cestu z * do # v následující mřížce:
+
+      {grid}
+
+      '
+    to: 'Vaším úkolem je najít nejkratší cestu ze startovního do cílového bodu v mřížce.
+
+
+      Mřížka je znázorněna jako matice s následujícími typy políček:
+
+      - *: startovní bod
+
+      - #: cílový bod
+
+      - O: průchozí políčko
+
+      - X: zablokované políčko
+
+
+      Vaším cílem je tedy najít nejkratší cestu z * do # pohybem pouze přes průchozí políčka.
+
+
+      Můžete se pohybovat pouze ve čtyřech směrech: up, down, left and right.
+
+
+      Pokud neexistuje cesta z * do #, napište jednoduše "infeasible" (bez uvozovek).
+
+
+      Výstupem by měla být posloupnost směrů vedoucí z * do #, například: right right down down up left
+
+
+      Nyní najděte nejkratší cestu z * do # v následující mřížce:
+
+      {grid}
+
+      '
+    reason: 'The phrase "up, down, left a right" uses the Czech word "a" (meaning ''and'') instead of
+      the required English word "and". While the directions themselves are kept in English as instructed,
+      the conjunction should be "and" to match the requirement that the answer words (up, down, left,
+      right, infeasible) must appear in English and be machine-readable. Using ''a'' instead of ''and''
+      may confuse the parser expecting English keywords. Additionally, in the example sentences, the phrase
+      "například: right right down down up left" is correct, but the surrounding Czech text must not interfere
+      with the machine-read English directions. The instruction says explicitly that the answer must use
+      the English words, so the connecting words should not mix Czech. This could lead to parsing errors.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Vaším úkolem je najít nejkratší cestu ze startovního do cílového bodu v mřížce.
+
+
+      Mřížka je znázorněna jako matice s následujícími typy políček:
+
+      - *: startovní bod
+
+      - #: cílový bod
+
+      - O: průchozí políčko
+
+      - X: zablokované políčko
+
+
+      Vaším cílem je tedy najít nejkratší cestu z * do # pohybem pouze přes průchozí políčka.
+
+
+      Můžete se pohybovat pouze ve čtyřech směrech: up, down, left and right.
+
+
+      Pokud neexistuje cesta z * do #, napište jednoduše "infeasible" (bez uvozovek).
+
+
+      Výstupem by měla být posloupnost směrů vedoucí z * do #, například: right right down down up left
+
+
+      Nyní najděte nejkratší cestu z * do # v následující mřížce:
+
+      {grid}
+
+      '
+    to: 'Vaším úkolem je najít nejkratší cestu ze startovního do cílového bodu v mřížce.
+
+
+      Mřížka je znázorněna jako matice s následujícími typy políček:
+
+      - *: startovní bod
+
+      - #: cílový bod
+
+      - O: průchozí políčko
+
+      - X: zablokované políčko
+
+
+      Vaším cílem je tedy najít nejkratší cestu z * do # pohybem pouze přes průchozí políčka.
+
+
+      Můžete se pohybovat pouze ve čtyřech směrech: up, down, left, right.
+
+
+      Pokud neexistuje cesta z * do #, napište jednoduše "infeasible" (bez uvozovek).
+
+
+      Výstupem by měla být posloupnost směrů oddělených mezerami vedoucí z * do #, například: right right
+      down down up left
+
+
+      Nyní najděte nejkratší cestu z * do # v následující mřížce:
+
+      {grid}
+
+      '
+    reason: 'The phrase "up, down, left and right" in the Czech draft is written in English, which is
+      acceptable per the instructions, but the conjunction "and" should be replaced with commas to match
+      the required format of space-separated words as stated in the English source ("up, down, left, and
+      right" becomes "up down left right" in output). However, more importantly, the Czech sentence reads:
+      "Můžete se pohybovat pouze ve čtyřech směrech: up, down, left and right." — here, "left and right"
+      uses the English word ''and'', which is incorrect; it should be either all in English with proper
+      formatting or properly translated. Since the instruction requires that the direction words appear
+      in English in the output, but the surrounding text should be in Czech, listing them with English
+      ''and'' is unnatural and inconsistent. It should be either "up, down, left, right" (with commas)
+      or listed without conjunctions. Furthermore, the example output format says "například: right right
+      down down up left", which correctly uses space separation, so the instruction should list the directions
+      without ''and''. The use of ''and'' introduces a grammatical inconsistency and could confuse parsing.
+      Thus, the instruction is not fully aligned with the required output format.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Vaším úkolem je najít nejkratší cestu ze startovního do cílového bodu v mřížce.
+
+
+  Mřížka je znázorněna jako matice s následujícími typy políček:
+
+  - *: startovní bod
+
+  - #: cílový bod
+
+  - O: průchozí políčko
+
+  - X: zablokované políčko
+
+
+  Vaším cílem je tedy najít nejkratší cestu z * do # pohybem pouze přes průchozí políčka.
+
+
+  Můžete se pohybovat pouze ve čtyřech směrech: up, down, left, right.
+
+
+  Pokud neexistuje cesta z * do #, napište jednoduše "infeasible" (bez uvozovek).
+
+
+  Výstupem by měla být posloupnost směrů oddělených mezerami vedoucí z * do #, například: right right
+  down down up left
+
+
+  Nyní najděte nejkratší cestu z * do # v následující mřížce:
+
+  {grid}
+
+  '

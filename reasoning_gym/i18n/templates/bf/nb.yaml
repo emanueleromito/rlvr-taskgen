@@ -1,0 +1,59 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_templates[0]
+    from: 'Dette er et BF (Brainf*ck)-program. Hva blir utdataene?
+
+
+      {bf_program}
+
+
+      Svar kun med det nøyaktige resultatet av programmet.'
+    to: 'Dette er et BF (Brainf*ck)-program. Hva er utdataene?
+
+
+      {bf_program}
+
+
+      Svar kun med den eksakte utdata fra programmet.'
+    reason: The Norwegian word 'utdataene' implies 'the outputs' (plural) and includes a definite article
+      ('the'), which is not present in the original and may imply specific known output rather than general
+      output. The more natural and accurate term would be 'utdata' or 'resultat'. Additionally, 'det nøyaktige
+      resultatet av programmet' slightly shifts from 'output' to 'resultat', which may not be as technically
+      precise in this context. While understandable, it's not perfectly aligned in register and precision.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_templates:
+- 'Dette er et BF (Brainf*ck)-program. Hva er utdataene?
+
+
+  {bf_program}
+
+
+  Svar kun med den eksakte utdata fra programmet.'
+- 'Se på følgende BF (Brainf*ck)-kode. Hva vil den skrive ut?
+
+
+  {bf_program}
+
+
+  Oppgi kun det nøyaktige resultatet av koden.'

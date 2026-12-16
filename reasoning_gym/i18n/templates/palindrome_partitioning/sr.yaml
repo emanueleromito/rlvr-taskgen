@@ -1,0 +1,78 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Dato je string, podeli ga tako da svaki podstring bude palindrom.
+
+
+      Palindrom je reč koja se isto čita i unazad i unapred.
+
+
+      Možeš vratiti sve moguće podele palindroma u proizvoljnom redosledu.
+
+
+      Tvoj izlaz treba da bude lista listi, gde svaka lista predstavlja jednu podelu na palindrome, na
+      primer [["a","a","b"],["aa","b"]].
+
+
+      Podeli sledeći string na palindrome: {string}
+
+      '
+    to: 'Data je niska, podeli je na sve moguće načine tako da svaki podstring u podeli bude palindrom.
+
+
+      Palindrom je reč koja se isto čita unazad i unapred.
+
+
+      Rezultat možeš vratiti u proizvoljnom redosledu, ali mora biti u obliku liste listi, gde svaka lista
+      predstavlja jednu podelu na palindromne podstringove, na primer: [["a","a","b"],["aa","b"]].
+
+
+      Podeli sledeću nisku na sve moguće palindromne podstringove: {string}'
+    reason: The phrase 'Dato je string' is unnatural and ungrammatical in Serbian; it should be 'Data
+      je niska' or 'Dat je string' to match the gender and number agreement. The word 'string' is used
+      as a masculine noun, but 'je string' lacks proper determiner or article form in a way that sounds
+      like a direct, awkward loan translation. Additionally, 'podeli ga tako da svaki podstring bude palindrom'
+      incorrectly implies that each substring individually becomes a palindrome through the action, rather
+      than recognizing that the partitioning must result in palindromic substrings. The phrase 'podele
+      palindroma' (partitions of palindromes) is incorrect — it should be 'podelu na palindrome' (partition
+      into palindromes), but even then, 'Možeš vratiti sve moguće podele palindroma' back-translates to
+      'partitions of palindromes', which distorts the meaning. The correct expression should be 'sve moguće
+      podele na palindrome'. Furthermore, 'Podeli sledeći string na palindrome' uses 'na palindrome',
+      which is grammatically incorrect — it should be 'na palindromne podniskе' or 'na palindromne delove';
+      'palindrome' is a mistranslation of the adjective 'palindromic'. The example format uses correct
+      JSON syntax, but the instruction fails to clearly convey that the output must be in exactly the
+      specified JSON format with double quotes and brackets as shown.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Data je niska, podeli je na sve moguće načine tako da svaki podstring u podeli bude
+  palindrom.
+
+
+  Palindrom je reč koja se isto čita unazad i unapred.
+
+
+  Rezultat možeš vratiti u proizvoljnom redosledu, ali mora biti u obliku liste listi, gde svaka lista
+  predstavlja jednu podelu na palindromne podstringove, na primer: [["a","a","b"],["aa","b"]].
+
+
+  Podeli sledeću nisku na sve moguće palindromne podstringove: {string}'

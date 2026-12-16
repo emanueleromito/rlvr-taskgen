@@ -1,0 +1,234 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''bir önceki duruma (makine ve parça sayılarının herhangi bir kombinasyonuna)
+      tekrar dönüldüğünde'' is problematic. The back-translation shows that the intended meaning is ''a
+      state is repeated'', but the Turkish draft says ''returning to a previous state (any combination
+      of machine and part counts)'', which implies only one prior state is checked, not any previously
+      seen state. This misrepresents the cycle-detection mechanism: the original English says ''until
+      a state [...] is repeated'', meaning any previously encountered state, not just the immediately
+      prior one. Additionally, ''bir önceki duruma'' literally means ''the previous state'', which incorrectly
+      suggests only the immediately preceding state is considered. This changes the algorithmic behavior
+      and could mislead the solver. Also, ''tekrar dönüldüğünde'' (''when returned again'') is ambiguous
+      and not standard in technical contexts. The correct concept should be ''tekrar eden bir durum oluştuğunda''
+      or ''daha önceki bir duruma geri dönüldüğünde''. Thus, the meaning is altered, making the instruction
+      incorrect.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Bir söküm mühendisi eski A, B ve C makinelerine sahiptir.
+
+      Bu makineleri aşağıdaki kurallara göre parçalayarak yeni X, Y, Z parçaları elde edebileceğini keşfetmiştir:
+
+      1. Bir adet A makinesi, iki adet X parçası ve bir adet Y parçasına sökülebilir.
+
+      2. İki adet B makinesi, bir adet X parçasına sökülebilir.
+
+      3. İki adet C makinesi, bir adet Y parçasına sökülebilir.
+
+      4. Bir adet B makinesi ve bir adet C makinesi birleştirilerek bir adet A makinesi elde edilebilir.
+
+      5. Bir adet X parçası ve bir adet Y parçası birleştirilerek bir adet Z parçası elde edilebilir.
+
+
+      Elindeki belirli sayıda makineyle başlayarak, yukarıdaki 1-5 numaralı kuralları sırasıyla tek tek
+      uygulaman ve hiçbir kural uygulanamaz hale gelinceye ya da bir durum (her makine ve parçanın sayısı)
+      tekrarlanıncaya kadar devam etmen gerekiyor.
+
+      Bir kuralı uyguladıktan sonra makine ve parça sayılarını güncelle, ardından işlemi 1. kuraldan başlayarak
+      tekrarla.
+
+
+      Sonuç olarak, kuralların tümü uygulandıktan sonra makine ve parça sayılarını şu sırayla vermelisin:
+      A B C X Y Z.
+
+      Örneğin 1 0 1 5 4 3, 1 adet A makinesi, 0 adet B makinesi, 1 adet C makinesi, 5 adet X parçası,
+      4 adet Y parçası ve 3 adet Z parçası olduğunu gösterir.
+
+
+      Şimdi elinde {A_machine} adet A makinesi, {B_machine} adet B makinesi ve {C_machine} adet C makinesi
+      var. Yukarıdaki kuralları uyguladıktan sonra her makine ve parçanın sayısını ver.
+
+      Not: Kuralları en fazla {max_iterations} kez uygula. Eğer kurallar artık uygulanamıyorsa ya da maksimum
+      tekrar sayısına ulaştıysan dur ve mevcut makine ve parça sayılarını ver.'
+    to: 'Bir söküm mühendisi eski A, B ve C makinelerine sahiptir.
+
+      Bu makineleri aşağıdaki kurallara göre parçalayarak yeni X, Y, Z parçaları elde edebileceğini keşfetmiştir:
+
+      1. Bir adet A makinesi, iki adet X parçası ve bir adet Y parçasına sökülebilir.
+
+      2. İki adet B makinesi, bir adet X parçasına sökülebilir.
+
+      3. İki adet C makinesi, bir adet Y parçasına sökülebilir.
+
+      4. Bir adet B makinesi ve bir adet C makinesi birleştirilerek bir adet A makinesi elde edilebilir.
+
+      5. Bir adet X parçası ve bir adet Y parçası birleştirilerek bir adet Z parçası elde edilebilir.
+
+
+      Elindeki belirli sayıda makineyle başlayarak, yukarıdaki 1-5 numaralı kuralları sırasıyla tek tek
+      uygulamalısın. Hiçbir kural uygulanamaz hale gelinceye ya da {max_iterations} kez kural uygulama
+      sınırına ulaşılıncaya kadar bu işlemi sürdür.
+
+      Bir kuralı uyguladıktan sonra makine ve parça sayılarını güncelle ve ardından işlemi 1. kuraldan
+      başlayarak tekrarla.
+
+
+      Sonuç olarak, kuralların tümü uygulandıktan sonra makine ve parça sayılarını şu sırayla vermelisin:
+      A B C X Y Z.
+
+      Örneğin 1 0 1 5 4 3, 1 adet A makinesi, 0 adet B makinesi, 1 adet C makinesi, 5 adet X parçası,
+      4 adet Y parçası ve 3 adet Z parçası olduğunu gösterir.
+
+
+      Şimdi elinde {A_machine} adet A makinesi, {B_machine} adet B makinesi ve {C_machine} adet C makinesi
+      var. Yukarıdaki kuralları uyguladıktan sonra her makine ve parçanın sayısını ver.
+
+      Not: Kuralları en fazla {max_iterations} kez uygula. Eğer kurallar artık uygulanamıyorsa ya da maksimum
+      tekrar sayısına ulaştıysan dur ve mevcut makine ve parça sayılarını ver.'
+    reason: The phrase 'bir durum (her makine ve parçanın sayısı) tekrarlanıncaya kadar' incorrectly adds
+      a stopping condition not present in the English source. The English specifies stopping only when
+      no more rules can be applied or the iteration limit is reached, but the Turkish version adds 'or
+      when a state repeats', which changes the task logic. This is a critical deviation because it alters
+      the termination condition of the rule application cycle. Additionally, the back-translation confirms
+      this extra condition, indicating a meaning error. The instruction should not include state repetition
+      as a stopping condition unless the original does, which it does not.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Bir söküm mühendisi eski A, B ve C makinelerine sahiptir.
+
+      Bu makineleri aşağıdaki kurallara göre parçalayarak yeni X, Y, Z parçaları elde edebileceğini keşfetmiştir:
+
+      1. Bir adet A makinesi, iki adet X parçası ve bir adet Y parçasına sökülebilir.
+
+      2. İki adet B makinesi, bir adet X parçasına sökülebilir.
+
+      3. İki adet C makinesi, bir adet Y parçasına sökülebilir.
+
+      4. Bir adet B makinesi ve bir adet C makinesi birleştirilerek bir adet A makinesi elde edilebilir.
+
+      5. Bir adet X parçası ve bir adet Y parçası birleştirilerek bir adet Z parçası elde edilebilir.
+
+
+      Elindeki belirli sayıda makineyle başlayarak, yukarıdaki 1-5 numaralı kuralları sırasıyla tek tek
+      uygulamalısın. Hiçbir kural uygulanamaz hale gelinceye ya da {max_iterations} kez kural uygulama
+      sınırına ulaşılıncaya kadar bu işlemi sürdür.
+
+      Bir kuralı uyguladıktan sonra makine ve parça sayılarını güncelle ve ardından işlemi 1. kuraldan
+      başlayarak tekrarla.
+
+
+      Sonuç olarak, kuralların tümü uygulandıktan sonra makine ve parça sayılarını şu sırayla vermelisin:
+      A B C X Y Z.
+
+      Örneğin 1 0 1 5 4 3, 1 adet A makinesi, 0 adet B makinesi, 1 adet C makinesi, 5 adet X parçası,
+      4 adet Y parçası ve 3 adet Z parçası olduğunu gösterir.
+
+
+      Şimdi elinde {A_machine} adet A makinesi, {B_machine} adet B makinesi ve {C_machine} adet C makinesi
+      var. Yukarıdaki kuralları uyguladıktan sonra her makine ve parçanın sayısını ver.
+
+      Not: Kuralları en fazla {max_iterations} kez uygula. Eğer kurallar artık uygulanamıyorsa ya da maksimum
+      tekrar sayısına ulaştıysan dur ve mevcut makine ve parça sayılarını ver.'
+    to: 'Bir söküm mühendisi eski A, B ve C makinelerine sahiptir.
+
+      Bu makineleri aşağıdaki kurallara göre parçalayarak yeni X, Y, Z parçaları elde edebileceğini keşfetmiştir:
+
+      1. Bir adet A makinesi, iki adet X parçası ve bir adet Y parçasına sökülebilir.
+
+      2. İki adet B makinesi, bir adet X parçasına sökülebilir.
+
+      3. İki adet C makinesi, bir adet Y parçasına sökülebilir.
+
+      4. Bir adet B makinesi ve bir adet C makinesi birleştirilerek bir adet A makinesi elde edilebilir.
+
+      5. Bir adet X parçası ve bir adet Y parçası birleştirilerek bir adet Z parçası elde edilebilir.
+
+
+      Elindeki belirli sayıda makineyle başlayarak, yukarıdaki 1-5 numaralı kuralları sırayla ve tek tek
+      uygulayacaksın. Her kuralı uyguladıktan sonra makine ve parça sayılarını güncelle ve ardından 1.
+      kuraldan başlayarak işlemi tekrarla. Hiçbir kural uygulanamaz hale gelinceye, bir önceki duruma
+      (makine ve parça sayılarının herhangi bir kombinasyonuna) tekrar dönüldüğünde ya da {max_iterations}
+      kez kural uygulama sınırına ulaşıldığında dur.
+
+
+      Sonuç olarak, kuralların tümü uygulandıktan sonra makine ve parça sayılarını şu sırayla vermelisin:
+      A B C X Y Z.
+
+      Örneğin 1 0 1 5 4 3, 1 adet A makinesi, 0 adet B makinesi, 1 adet C makinesi, 5 adet X parçası,
+      4 adet Y parçası ve 3 adet Z parçası olduğunu gösterir.
+
+
+      Şimdi elinde {A_machine} adet A makinesi, {B_machine} adet B makinesi ve {C_machine} adet C makinesi
+      var. Yukarıdaki kuralları uyguladıktan sonra her makine ve parçanın sayısını ver.
+
+      Not: Kuralları en fazla {max_iterations} kez uygula. Eğer kurallar artık uygulanamıyorsa, bir önceki
+      duruma tekrar dönüldüyse ya da maksimum tekrar sayısına ulaştıysan dur ve mevcut makine ve parça
+      sayılarını ver.'
+    reason: 'The Turkish draft incorrectly states ''Hiçbir kural uygulanamaz hale gelinceye ya da {max_iterations}
+      kez kural uygulama sınırına ulaşılıncaya kadar bu işlemi sürdür'' which implies stopping when either
+      no rule can be applied OR the iteration limit is reached. However, the original English says ''until
+      no more rules can be applied, or until a state (counts of each machine and part type) is repeated'',
+      meaning that repetition of a previous state is a stopping condition, not merely reaching {max_iterations}
+      times. The draft replaces ''a state is repeated'' with ''maximum number of iterations reached'',
+      which changes the logic of the task. Additionally, the phrase ''kuralları sırasıyla tek tek uygulamalısın''
+      does not clearly convey the required cycling behavior (apply rule 1, then 2, etc., restart from
+      1 after each application), making the rule priority mechanism ambiguous. The back-translation confirms
+      this deviation: it mentions the iteration limit but omits the state repetition as a stopping condition
+      entirely. Thus, the instruction is not equivalent.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Bir söküm mühendisi eski A, B ve C makinelerine sahiptir.
+
+  Bu makineleri aşağıdaki kurallara göre parçalayarak yeni X, Y, Z parçaları elde edebileceğini keşfetmiştir:
+
+  1. Bir adet A makinesi, iki adet X parçası ve bir adet Y parçasına sökülebilir.
+
+  2. İki adet B makinesi, bir adet X parçasına sökülebilir.
+
+  3. İki adet C makinesi, bir adet Y parçasına sökülebilir.
+
+  4. Bir adet B makinesi ve bir adet C makinesi birleştirilerek bir adet A makinesi elde edilebilir.
+
+  5. Bir adet X parçası ve bir adet Y parçası birleştirilerek bir adet Z parçası elde edilebilir.
+
+
+  Elindeki belirli sayıda makineyle başlayarak, yukarıdaki 1-5 numaralı kuralları sırayla ve tek tek uygulayacaksın.
+  Her kuralı uyguladıktan sonra makine ve parça sayılarını güncelle ve ardından 1. kuraldan başlayarak
+  işlemi tekrarla. Hiçbir kural uygulanamaz hale gelinceye, bir önceki duruma (makine ve parça sayılarının
+  herhangi bir kombinasyonuna) tekrar dönüldüğünde ya da {max_iterations} kez kural uygulama sınırına
+  ulaşıldığında dur.
+
+
+  Sonuç olarak, kuralların tümü uygulandıktan sonra makine ve parça sayılarını şu sırayla vermelisin:
+  A B C X Y Z.
+
+  Örneğin 1 0 1 5 4 3, 1 adet A makinesi, 0 adet B makinesi, 1 adet C makinesi, 5 adet X parçası, 4 adet
+  Y parçası ve 3 adet Z parçası olduğunu gösterir.
+
+
+  Şimdi elinde {A_machine} adet A makinesi, {B_machine} adet B makinesi ve {C_machine} adet C makinesi
+  var. Yukarıdaki kuralları uyguladıktan sonra her makine ve parçanın sayısını ver.
+
+  Not: Kuralları en fazla {max_iterations} kez uygula. Eğer kurallar artık uygulanamıyorsa, bir önceki
+  duruma tekrar dönüldüyse ya da maksimum tekrar sayısına ulaştıysan dur ve mevcut makine ve parça sayılarını
+  ver.'

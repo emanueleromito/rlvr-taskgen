@@ -1,0 +1,55 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Existem nove tipos diferentes de blocos: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+  1. Um [A], um [B] e um [C] podem ser combinados para formar um {{A}}.
+
+  2. Um [A] e um [B] podem ser combinados para formar um {{C}}.
+
+  3. Um [B] e um [C] podem ser combinados para formar um {{B}}.
+
+  4. Dois [C] podem ser combinados para formar um {{C}}.
+
+  5. Um {{A}} e um {{C}} podem ser combinados para formar um (A) e um (B).
+
+  6. Dois {{B}} podem ser combinados para formar um (C).
+
+
+  Dada uma certa quantidade inicial de blocos, sua tarefa é percorrer as regras 1 a 6 acima, sintetizando
+  novos blocos até que nenhuma regra possa mais ser aplicada ou até que um estado (contagem de cada tipo
+  de bloco) se repita.
+
+  Caso um estado se repita, a resposta é o estado anterior à repetição!
+
+
+  A resposta deve ser a contagem de cada tipo de bloco após a aplicação das regras na ordem em que estão
+  listadas.
+
+  Por exemplo, 1 0 3 0 2 0 0 0 1 significa que você tem 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}},
+  0 (A), 0 (B) e 1 (C).
+
+
+  Agora, você tem {A_square} [A], {B_square} [B] e {C_square} [C]. Forneça a contagem de cada tipo de
+  bloco após aplicar as regras acima.
+
+  Observação: Aplique as regras no máximo {max_iterations} vezes. Se as regras não puderem mais ser aplicadas
+  ou se você tiver atingido o número máximo de iterações, pare e forneça as contagens atuais.'

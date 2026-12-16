@@ -1,0 +1,145 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'agrupamento máximo ou por media' does not correctly translate 'max/average
+      pooling' in a way that is consistent with the placeholders {pool_type} later in the text. The placeholder
+      {pool_type} is filled with 'máximo' or 'médio', but the initial phrase uses 'por media' (by average)
+      instead of 'media' or 'media aritmética', which creates inconsistency. Additionally, 'realiza o
+      {pool_type}' requires a noun phrase (e.g. 'agrupamento máximo'), but the placeholder inserts only
+      'máximo' or 'médio', resulting in ungrammatical constructions like 'Realiza o médio'. The correct
+      form should use a noun such as 'agrupamento por media' or 'agrupamento máximo' in both places for
+      consistency and grammaticality.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'A túa tarefa é realizar agrupamento máximo/médio sobre a matriz dada.
+
+      O paso é igual ao tamaño do núcleo, o que significa que non hai solapamento entre as rexións de
+      agrupamento.
+
+
+      O resultado debe ser unha matriz co mesmo formato que a matriz de entrada.
+
+      A matriz de saída é máis pequena que a de entrada cando o tamaño do núcleo é maior que 1, e os seus
+      elementos poden ser números en punto flotante.
+
+      Indica os elementos da matriz de saída con 2 decimais.
+
+
+      Realiza o agrupamento {pool_type} sobre a seguinte matriz cun tamaño de núcleo de {pool_size}:
+
+      {matrix}
+
+      '
+    to: 'A túa tarefa é realizar agrupamento máximo ou medio sobre a matriz dada.
+
+      O paso é igual ao tamaño do núcleo, o que significa que non hai solapamento entre as rexións de
+      agrupamento.
+
+
+      O resultado debe ser unha matriz co mesmo formato que a matriz de entrada.
+
+      A matriz de saída é máis pequena que a de entrada cando o tamaño do núcleo é maior que 1, e os seus
+      elementos poden ser números en punto flotante.
+
+      Os elementos da matriz de saída deben darse con 2 decimais.
+
+
+      Realiza o agrupamento {pool_type} sobre a seguinte matriz cun tamaño de núcleo de {pool_size}:
+
+      {matrix}
+
+      '
+    reason: The phrase 'agrupamento máximo/médio' in the first sentence uses a slash to combine two forms,
+      but in Galician, when listing alternatives in formal writing, it is more natural to use 'ou' (or).
+      The current construction 'máximo/médio' is unnatural and reads as if copied from English. Additionally,
+      in the instruction 'Indica os elementos da matriz de saída con 2 decimales', the verb 'Indica' (imperative)
+      does not match the earlier declarative tone ('A túa tarefa é realizar...'). This creates a register
+      inconsistency. The final newline is present, which is correct.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'A túa tarefa é realizar agrupamento máximo ou medio sobre a matriz dada.
+
+      O paso é igual ao tamaño do núcleo, o que significa que non hai solapamento entre as rexións de
+      agrupamento.
+
+
+      O resultado debe ser unha matriz co mesmo formato que a matriz de entrada.
+
+      A matriz de saída é máis pequena que a de entrada cando o tamaño do núcleo é maior que 1, e os seus
+      elementos poden ser números en punto flotante.
+
+      Os elementos da matriz de saída deben darse con 2 decimais.
+
+
+      Realiza o agrupamento {pool_type} sobre a seguinte matriz cun tamaño de núcleo de {pool_size}:
+
+      {matrix}
+
+      '
+    to: 'A túa tarefa é realizar agrupamento máximo ou por media sobre a matriz dada.
+
+      O paso é igual ao tamaño do núcleo, o que significa que non hai solapamento entre as rexións de
+      agrupamento.
+
+
+      O resultado debe ser unha matriz co mesmo formato que a matriz de entrada.
+
+      A matriz de saída é máis pequena que a de entrada cando o tamaño do núcleo é maior que 1, e os seus
+      elementos poden ser números en punto flotante.
+
+      Os elementos da matriz de saída deben darse con 2 decimais.
+
+
+      Realiza o {pool_type} sobre a seguinte matriz cun tamaño de núcleo de {pool_size}:
+
+      {matrix}
+
+      '
+    reason: The phrase 'agrupamento máximo ou medio' incorrectly uses 'medio' instead of 'media' to mean
+      'average pooling'. In Galician, 'average pooling' should be 'agrupamento por media' or 'agrupamento
+      media', not 'medio', which is an adjective meaning 'middle' or 'medium'. This leads to a misunderstanding
+      of the task. Additionally, in the instruction 'Realiza o agrupamento {pool_type}', when {pool_type}
+      is filled with 'medio', it results in 'agrupamento medio', which is grammatically incorrect and
+      misleading. The correct form should use 'media' for 'average' to match the intended technical meaning.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'A túa tarefa é realizar agrupamento máximo ou por media sobre a matriz dada.
+
+  O paso é igual ao tamaño do núcleo, o que significa que non hai solapamento entre as rexións de agrupamento.
+
+
+  O resultado debe ser unha matriz co mesmo formato que a matriz de entrada.
+
+  A matriz de saída é máis pequena que a de entrada cando o tamaño do núcleo é maior que 1, e os seus
+  elementos poden ser números en punto flotante.
+
+  Os elementos da matriz de saída deben darse con 2 decimais.
+
+
+  Realiza o {pool_type} sobre a seguinte matriz cun tamaño de núcleo de {pool_size}:
+
+  {matrix}
+
+  '
+pool_type_average: médio
+pool_type_max: máximo

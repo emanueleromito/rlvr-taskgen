@@ -1,0 +1,179 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"clár A::B" is used where the English says "an A::B program", but the Irish draft
+      translates this as "clár A::B", which reverses the intended modifier and could confuse the meaning
+      (suggesting the program is named ''A::B'' rather than being a program *in* the A::B system). Also,
+      "athshcríobh an chláir" uses "an chláir" (genitive), but the construction "Le *athshcríobh* an chláir"
+      implies ''to rewrite the program'', while the English uses ''compute'' in an abstract sense; ''athshcríobh''
+      (rewrite) is acceptable, but the back-translation shows a mismatch in technical nuance. Furthermore,
+      "péire comharthaí comharsanacha" (a pair of adjacent symbols) is not quite accurate — the rules
+      apply iteratively to *any* adjacent pair, not just one pair. The phrase "gach uair a bhíonn ''#''
+      dhá chomhartha chomharsanacha ag díriú ar a chéile" is awkward and unidiomatic — "dhá chomhartha
+      chomharsanacha" lacks proper case agreement and the structure misrepresents the condition. The phrase
+      should reflect that the ''#'' signs face each other, not that the tokens themselves are directing.
+      Finally, "Tabhair an staid dheireanach den chlár tar éis an athshcríobhaithe" is wordy and unnatural;
+      "den chlár" and "tar éis an athshcríobhaithe" involve awkward genitive constructions. A more natural
+      phrasing would be needed. Overall, while the core idea is present, the phrasing is imprecise, slightly
+      misleading, and not fully natural in Irish.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: "Is córas é A::B a úsáideann 4 thacar: `A#`, `#A`, `B#` agus `#B`.\n\nClár A::B is ea seicheamh\
+      \ tacar. Sampla:\n\n    B# A# #B #A B#\n\nLe *ríomh* an chláir, caithfear tacair chomharsanacha\
+      \ a athscríobh, ag baint úsáide as na rialacha seo a leanas:\n\n    A# #A ... ní thagann ... tada\n\
+      \    A# #B ... ní thagann ... ach #B A#\n    B# #A ... ní thagann ... ach #A B#\n    B# #B ... ní\
+      \ thagann ... tada\n\nI gceannfhocal, gach uair a bhíonn '#' dhá thacar chomharsanacha ag breathnú\
+      \ i dtreo a chéile,\ncaithfear iad a athscríobh de réir an riail chomhfhreagraigh.\n\nAnois, féach\
+      \ ar an gclár seo a leanas:\n\n{program}\n\nTabhair an staid dheireanach den chlár."
+    to: "Is córas é A::B a úsáideann 4 thacar comharthaí: `A#`, `#A`, `B#` agus `#B`.\n\nClár A::B is\
+      \ ea seicheamh comharthaí. Sampla:\n\n    B# A# #B #A B#\n\nLe *ríomh* an chláir, caithfear comharthaí\
+      \ comharsanacha a athscríobh de réir na rialacha seo a leanas:\n\n    A# #A ... athraíonn go ...\
+      \ tada\n    A# #B ... athraíonn go ... #B A#\n    B# #A ... athraíonn go ... #A B#\n    B# #B ...\
+      \ athraíonn go ... tada\n\nI gceannfhocal, gach uair a bhíonn '#' dhá chomhartha chomharsanacha\
+      \ ag breathnú i dtreo a chéile,\ncaithfear iad a athscríobh de réir an riail chomhfhreagraigh.\n\
+      \nAnois, féach ar an gclár seo a leanas:\n\n{program}\n\nTabhair an staid dheireanach den chlár."
+    reason: 'The Irish draft uses ''thacar'' (sets) instead of ''tacóir'' or ''comharthaí'' (tokens),
+      which is a mistranslation of ''tokens''. The term ''thacar'' is not standard in this context and
+      could confuse a student; ''tokens'' should be translated as ''comharthaí'' or left as ''tokens''
+      if no clear equivalent exists. Additionally, ''ní thagann ... tada'' and ''ní thagann ... ach''
+      for ''becomes ... nothing'' and ''becomes ... #B A#'' is unnatural and inaccurate; ''becomes'' should
+      be rendered as ''athraíonn go'' or ''tugann'', not ''ní thagann''. The phrase ''ní thagann ... tada''
+      literally means ''does not yield anything'', which misrepresents the deterministic rewriting rule.
+      The back-translation confirms this misinterpretation. Also, ''seicheamh tacar'' for ''sequence of
+      tokens'' is incorrect; it should be ''seicheamh comharthaí''. The syntax in examples is grammatical
+      but based on wrong terminology, so the instruction is not equivalent.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: "Is córas é A::B a úsáideann 4 thacar comharthaí: `A#`, `#A`, `B#` agus `#B`.\n\nClár A::B is\
+      \ ea seicheamh comharthaí. Sampla:\n\n    B# A# #B #A B#\n\nLe *ríomh* an chláir, caithfear comharthaí\
+      \ comharsanacha a athscríobh de réir na rialacha seo a leanas:\n\n    A# #A ... athraíonn go ...\
+      \ tada\n    A# #B ... athraíonn go ... #B A#\n    B# #A ... athraíonn go ... #A B#\n    B# #B ...\
+      \ athraíonn go ... tada\n\nI gceannfhocal, gach uair a bhíonn '#' dhá chomhartha chomharsanacha\
+      \ ag breathnú i dtreo a chéile,\ncaithfear iad a athscríobh de réir an riail chomhfhreagraigh.\n\
+      \nAnois, féach ar an gclár seo a leanas:\n\n{program}\n\nTabhair an staid dheireanach den chlár."
+    to: "Is córas é A::B a úsáideann ceithre chomhartha: `A#`, `#A`, `B#` agus `#B`.\n\nIs seicheamh comharthaí\
+      \ é clár A::B. Sampla:\n\n    B# A# #B #A B#\n\nLe *athshcríobh* an chláir, caithfear péire comharthaí\
+      \ comharsanacha a athshcríobh de réir na rialacha seo a leanas:\n\n    A# #A ... athshcríobhtar\
+      \ mar ... tada\n    A# #B ... athshcríobhtar mar ... #B A#\n    B# #A ... athshcríobhtar mar ...\
+      \ #A B#\n    B# #B ... athshcríobhtar mar ... tada\n\nI gceannfhocal, gach uair a bhíonn '#' dhá\
+      \ chomhartha chomharsanacha ag díriú ar a chéile, caithfear iad a athshcríobh de réir an riail chomhfhreagraigh.\n\
+      \nAnois, féach ar an gclár seo a leanas:\n\n{program}\n\nTabhair an staid dheireanach den chlár\
+      \ tar éis an athshcríobhaithe."
+    reason: The phrase 'Le *ríomh* an chláir' translates back as 'To *execute* the program', but the original
+      English uses 'To *compute* a program'. While 'ríomh' can mean 'compute', in Irish it is far more
+      commonly associated with 'execute' or 'run' in a general sense, and does not clearly convey the
+      specific computational rewriting process described. The more precise and natural term in this context
+      would be 'athraithe' or 'athshcríobh' to reflect step-by-step transformation. Additionally, 'athraíonn
+      go' is used for 'becomes', but 'athraíonn' implies a spontaneous change rather than a rule-based
+      rewrite; 'athshcríobh' (rewrite) would be more accurate. The phrase 'tacar comharthaí' for 'tokens'
+      is also awkward; 'comharthaí' alone or 'nóid' (nodes) would be better, but 'tacar' (set) suggests
+      a mathematical set, which is misleading. Furthermore, 'gach uair a bhíonn '#' dhá chomhartha chomharsanacha
+      ag breathnú i dtreo a chéile' is back-translated as 'whenever '#' two adjacent symbols facing each
+      other', which is ungrammatical in English and reflects a poorly structured Irish sentence. The Irish
+      version should clearly express that the '#' signs are oriented toward each other, but the current
+      phrasing is awkward and unclear. Finally, 'Tabhair an staid dheireanach den chlár' is acceptable
+      but slightly informal; however, the bigger issue is consistency with the technical tone. Overall,
+      the draft misrepresents key terminology and lacks precision and natural flow in a technical context.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: "Is córas é A::B a úsáideann 4 thacar: `A#`, `#A`, `B#` agus `#B`.\n\nClár A::B is ea seicheamh\
+      \ tacar. Sampla:\n\n    B# A# #B #A B#\n\nLe *ríomh* an chláir, caithfear tacair chomharsanacha\
+      \ a athscríobh, ag baint úsáide as na rialacha seo a leanas:\n\n    A# #A ... ní thagann ... tada\n\
+      \    A# #B ... ní thagann ... ach #B A#\n    B# #A ... ní thagann ... ach #A B#\n    B# #B ... ní\
+      \ thagann ... tada\n\nI gceannfhocal, gach uair a bhíonn '#' dhá thacar chomharsanacha ag breathnú\
+      \ i dtreo a chéile,\ncaithfear iad a athscríobh de réir an riail chomhfhreagraigh.\n\nAnois, féach\
+      \ ar an gclár seo a leanas:\n\n{program}\n\nTabhair an staid dheireanach den chlár."
+    to: "Is córas é A::B a úsáideann 4 thacar comharthaí: `A#`, `#A`, `B#` agus `#B`.\n\nClár A::B is\
+      \ ea seicheamh comharthaí. Sampla:\n\n    B# A# #B #A B#\n\nLe *ríomh* an chláir, caithfear comharthaí\
+      \ comharsanacha a athscríobh de réir na rialacha seo a leanas:\n\n    A# #A ... athraíonn go ...\
+      \ tada\n    A# #B ... athraíonn go ... #B A#\n    B# #A ... athraíonn go ... #A B#\n    B# #B ...\
+      \ athraíonn go ... tada\n\nI gceannfhocal, gach uair a bhíonn '#' dhá chomhartha chomharsanacha\
+      \ ag breathnú i dtreo a chéile,\ncaithfear iad a athscríobh de réir an riail chomhfhreagraigh.\n\
+      \nAnois, féach ar an gclár seo a leanas:\n\n{program}\n\nTabhair an staid dheireanach den chlár."
+    reason: 'The Irish draft uses ''thacar'' (sets) instead of ''tacóir'' or ''comharthaí'' (tokens),
+      which is a mistranslation of ''tokens''. The term ''thacar'' is not standard in this context and
+      could confuse a student; ''tokens'' should be translated as ''comharthaí'' or left as ''tokens''
+      if no clear equivalent exists. Additionally, ''ní thagann ... tada'' and ''ní thagann ... ach''
+      for ''becomes ... nothing'' and ''becomes ... #B A#'' is unnatural and inaccurate; ''becomes'' should
+      be rendered as ''athraíonn go'' or ''tugann'', not ''ní thagann''. The phrase ''ní thagann ... tada''
+      literally means ''does not yield anything'', which misrepresents the deterministic rewriting rule.
+      The back-translation confirms this misinterpretation. Also, ''seicheamh tacar'' for ''sequence of
+      tokens'' is incorrect; it should be ''seicheamh comharthaí''. The syntax in examples is grammatical
+      but based on wrong terminology, so the instruction is not equivalent.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: "Is córas é A::B a úsáideann 4 thacar comharthaí: `A#`, `#A`, `B#` agus `#B`.\n\nClár A::B is\
+      \ ea seicheamh comharthaí. Sampla:\n\n    B# A# #B #A B#\n\nLe *ríomh* an chláir, caithfear comharthaí\
+      \ comharsanacha a athscríobh de réir na rialacha seo a leanas:\n\n    A# #A ... athraíonn go ...\
+      \ tada\n    A# #B ... athraíonn go ... #B A#\n    B# #A ... athraíonn go ... #A B#\n    B# #B ...\
+      \ athraíonn go ... tada\n\nI gceannfhocal, gach uair a bhíonn '#' dhá chomhartha chomharsanacha\
+      \ ag breathnú i dtreo a chéile,\ncaithfear iad a athscríobh de réir an riail chomhfhreagraigh.\n\
+      \nAnois, féach ar an gclár seo a leanas:\n\n{program}\n\nTabhair an staid dheireanach den chlár."
+    to: "Is córas é A::B a úsáideann ceithre chomhartha: `A#`, `#A`, `B#` agus `#B`.\n\nIs seicheamh comharthaí\
+      \ é clár A::B. Sampla:\n\n    B# A# #B #A B#\n\nLe *athshcríobh* an chláir, caithfear péire comharthaí\
+      \ comharsanacha a athshcríobh de réir na rialacha seo a leanas:\n\n    A# #A ... athshcríobhtar\
+      \ mar ... tada\n    A# #B ... athshcríobhtar mar ... #B A#\n    B# #A ... athshcríobhtar mar ...\
+      \ #A B#\n    B# #B ... athshcríobhtar mar ... tada\n\nI gceannfhocal, gach uair a bhíonn '#' dhá\
+      \ chomhartha chomharsanacha ag díriú ar a chéile, caithfear iad a athshcríobh de réir an riail chomhfhreagraigh.\n\
+      \nAnois, féach ar an gclár seo a leanas:\n\n{program}\n\nTabhair an staid dheireanach den chlár\
+      \ tar éis an athshcríobhaithe."
+    reason: The phrase 'Le *ríomh* an chláir' translates back as 'To *execute* the program', but the original
+      English uses 'To *compute* a program'. While 'ríomh' can mean 'compute', in Irish it is far more
+      commonly associated with 'execute' or 'run' in a general sense, and does not clearly convey the
+      specific computational rewriting process described. The more precise and natural term in this context
+      would be 'athraithe' or 'athshcríobh' to reflect step-by-step transformation. Additionally, 'athraíonn
+      go' is used for 'becomes', but 'athraíonn' implies a spontaneous change rather than a rule-based
+      rewrite; 'athshcríobh' (rewrite) would be more accurate. The phrase 'tacar comharthaí' for 'tokens'
+      is also awkward; 'comharthaí' alone or 'nóid' (nodes) would be better, but 'tacar' (set) suggests
+      a mathematical set, which is misleading. Furthermore, 'gach uair a bhíonn '#' dhá chomhartha chomharsanacha
+      ag breathnú i dtreo a chéile' is back-translated as 'whenever '#' two adjacent symbols facing each
+      other', which is ungrammatical in English and reflects a poorly structured Irish sentence. The Irish
+      version should clearly express that the '#' signs are oriented toward each other, but the current
+      phrasing is awkward and unclear. Finally, 'Tabhair an staid dheireanach den chlár' is acceptable
+      but slightly informal; however, the bigger issue is consistency with the technical tone. Overall,
+      the draft misrepresents key terminology and lacks precision and natural flow in a technical context.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: "Is córas é A::B a úsáideann ceithre chomhartha: `A#`, `#A`, `B#` agus `#B`.\n\nIs\
+  \ seicheamh comharthaí é clár A::B. Sampla:\n\n    B# A# #B #A B#\n\nLe *athshcríobh* an chláir, caithfear\
+  \ péire comharthaí comharsanacha a athshcríobh de réir na rialacha seo a leanas:\n\n    A# #A ... athshcríobhtar\
+  \ mar ... tada\n    A# #B ... athshcríobhtar mar ... #B A#\n    B# #A ... athshcríobhtar mar ... #A\
+  \ B#\n    B# #B ... athshcríobhtar mar ... tada\n\nI gceannfhocal, gach uair a bhíonn '#' dhá chomhartha\
+  \ chomharsanacha ag díriú ar a chéile, caithfear iad a athshcríobh de réir an riail chomhfhreagraigh.\n\
+  \nAnois, féach ar an gclár seo a leanas:\n\n{program}\n\nTabhair an staid dheireanach den chlár tar\
+  \ éis an athshcríobhaithe."

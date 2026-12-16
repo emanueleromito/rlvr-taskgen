@@ -1,0 +1,118 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rule_line_template: identical to English (T9?)
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: rules[12], rules[17], rules[8].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rule_line_template
+    from: '{number}. {rule}'
+    to: '{broj}. {rule}'
+    reason: identical to English (T9?)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[8]
+    from: Ako niz sadrži 'abc', zamijeni prvi pojavu s 'cab'.
+    to: Ako niz sadrži 'abc', zamijeni prvu pojavu s 'cab'.
+    reason: '''prvi pojavu'' is ungrammatical; should be ''prvu pojavu'' (accusative feminine singular
+      agreement with ''pojavu'')'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[12]
+    from: Ako niz sadrži 'acb', zamijeni prvu pojavu njezinim obratom ('bca').
+    to: Ako niz sadrži 'acb', zamijeni prvu pojavu njegovim obratom ('bca').
+    reason: '''njezinim obratom'' is incorrect; ''njezin'' refers to ''its'' but ''niza'' (string) is
+      masculine, so should be ''njegov obrat''; also ''obrat'' is not the standard term for ''reverse''
+      in this context, ''preokret'' or ''obrnuto'' would be better, but ''obrat'' might be acceptable
+      if intended as technical; however ''njezinim'' is definitively wrong due to gender mismatch'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[17]
+    from: Ako niz sadrži paran broj 'b' (i barem jedno 'b'), na kraj dodaj 'ab'.
+    to: Ako niz sadrži paran broj znakova b (i barem jedno 'b'), na kraj dodaj 'ab'.
+    reason: '''''b'''' should be pluralized as ''b-ova'' or phrased as ''znakova b'' for clarity; ''broj
+      ''b'''' is awkward and unnatural — better: ''paran broj znakova b'' or ''paran broj slova b'''
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rule_line_template
+    from: '{broj}. {rule}'
+    to: '{number}. {rule}'
+    reason: placeholders ['broj', 'rule'] != English ['number', 'rule'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rules[17]
+    from: Ako niz sadrži paran broj znakova b (i barem jedno 'b'), na kraj dodaj 'ab'.
+    to: Ako niz sadrži paran broj b-ova (i barem jedno 'b'), na kraj dodaj 'ab'.
+    reason: '''znakova b'' is unnatural and less precise; in context of string manipulation with letters
+      ''a'', ''b'', ''c'', the more natural and commonly used term in Croatian would be ''slova b'' or
+      simply ''b-ova''. The phrase ''znakova b'' feels technical and awkward in this context. Correct
+      and natural phrasing would be ''paran broj slova b'' or ''paran broj b-ova''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Tvoj je zadatak više puta transformirati niz prema skupu pravila sve dok se ne mogu
+  izvršiti daljnje transformacije ili se stanje ne ponovi.
+
+
+  Pravila ocjenjuj po redu i primijeni prvo primjenjivo pravilo na niz:
+
+  {rules}
+
+
+  Nakon što primijeniš pravilo, ponovi postupak s novim nizom sve dok se ne mogu izvršiti daljnje transformacije
+  (tj. niz se ne mijenja) ili se stanje ne ponovi.
+
+  Ako se stanje ponovi, postupak se prekida, a ponovljeno stanje se odbacuje (tj. ne smatra se konačnim
+  rješenjem), dok se stanje prije ponovljenog smatra konačnim odgovorom.
+
+
+  Tvoj izlaz treba biti konačni transformirani niz nakon primjene svih pravila.
+
+
+  Transformiraj sljedeći niz prema gornjem popisu pravila:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Ako je prefiks niza 'ab', zamijeni ga s 'ca'.
+- Ako je sufiks niza 'ac', zamijeni ga s 'cb'.
+- Ako je prefiks niza 'bc', izbriši prva dva znaka i na kraj dodaj 'aa'.
+- Ako je sufiks niza 'bb', izbriši zadnja dva znaka.
+- Ako je prefiks niza 'cb', zamijeni ga s 'aa' i izbriši posljednji znak.
+- Ako je prefiks niza 'ca', zamijeni ga s 'bb' i na kraj dodaj 'c'.
+- Ako je sufiks niza 'cc', zamijeni ga s 'b' i na početak dodaj 'a'.
+- Ako je prefiks niza 'aa', izbriši prvi znak.
+- Ako niz sadrži 'abc', zamijeni prvu pojavu s 'cab'.
+- Ako niz sadrži 'bca', potpuno izbriši prvu pojavu.
+- Ako niz završava s 'ba', zamijeni to s 'ab'.
+- Ako niz počinje s 'cc', izbriši prva dva znaka.
+- Ako niz sadrži 'acb', zamijeni prvu pojavu njegovim obratom ('bca').
+- Ako niz završava s 'ca', izbriši posljednji znak.
+- Ako niz počinje s 'bb', izbriši drugi znak.
+- Ako niz završava s 'aa', zamijeni to s 'cc'.
+- Ako niz sadrži 'ca' (ne na početku), izbriši prvu pojavu koja se nalazi nakon prvog znaka.
+- Ako niz sadrži paran broj b-ova (i barem jedno 'b'), na kraj dodaj 'ab'.
+- Ako je duljina niza veća od 15, izbriši srednji znak.
+- Ako niz počinje s 'ac', zamijeni prva dva znaka s 'zz'.

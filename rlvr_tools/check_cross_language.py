@@ -3,6 +3,7 @@
 
 For each converted task and each language that has a template file:
   - same seed and index => metadata equal to English, ignoring the key "language"   (contract 2, T1)
+    and the text (not the presence) of keys listed in WORDING_META for that task
   - the gold answer scores 1.0 with the task's own scorer, in every language        (contract 3, T4/T5)
   - the question differs from the English one                                       (T9)
 
@@ -22,10 +23,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "reasoning_gym" / "i18n" / "templates"
 IGNORE_META = {"language"}
+# Metadata keys (at any depth) that upstream fills with prompt wording, so they are translated.
+# They must still be present in both; only their text is not compared.
+WORDING_META = {"manipulate_matrix": {"instruction"}, "string_manipulation": {"selected_rules"}}
 
 
-def norm(meta) -> str:
+def _strip(v, keys):
+    if isinstance(v, dict):
+        return {k: ("<wording>" if k in keys else _strip(x, keys)) for k, x in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [_strip(x, keys) for x in v]
+    return v
+
+
+def norm(meta, task: str = "") -> str:
     meta = {k: v for k, v in (meta or {}).items() if k not in IGNORE_META}
+    meta = _strip(meta, WORDING_META.get(task, set()))
     return json.dumps(meta, sort_keys=True, ensure_ascii=False, default=repr)
 
 
@@ -60,7 +73,7 @@ def main() -> int:
             for i in range(a.n):
                 it = en_items[i] if lang == "en" else ds[i]
                 if lang != "en":
-                    if norm(it.get("metadata")) != norm(en_items[i].get("metadata")):
+                    if norm(it.get("metadata"), t) != norm(en_items[i].get("metadata"), t):
                         bad_meta += 1
                         if bad_meta == 1:
                             errs.append(f"{t}/{lang} idx={i}: metadata differs from English (T1)")

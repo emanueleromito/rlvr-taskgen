@@ -1,0 +1,131 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    op_crop: 'The Hungarian phrase ''Tartsd meg a mátrix {row_start}. és {row_end}. sora közötti, valamint
+      {col_start}. és {col_end}. oszlopa közötti részt'' is unnatural and ambiguous. The structure ''A
+      és B közötti'' implies ''between A and B'', but when used with ordinals like ''{row_start}. és {row_end}.
+      sora'', it incorrectly suggests the rows *between* them, excluding the endpoints. However, the original
+      English specifies inclusive range: ''{row_start}-{row_end}'', meaning both ends are kept. Also,
+      ''oszlopa közötti'' incorrectly uses possessive suffix and creates a malformed noun phrase. Correct
+      and natural phrasing should clearly express inclusive retention of rows and columns from start to
+      end. Example with values (e.g. {row_start}=1, {row_end}=3) would yield ungrammatical case agreement:
+      ''{1}. és {3}. sora közötti'' — the ordinals require proper case marking and coordination.'
+    op_remove_row_n2: The Hungarian translation says 'minden {n}. sorát', which means 'every {n}-th row',
+      but the English source is 'every {n}-nd row', which for n=2 is 'every 2nd row'. While this seems
+      correct at first, the template uses '_n2' specifically for n=2, so the Hungarian must reflect the
+      ordinal 'második' (second), not a general 'n-edik'. However, the current wording uses '{n}' literally,
+      so if {n} is replaced by 2, it becomes 'minden 2. sorát' — which is grammatical but reads as 'every
+      2. row' rather than 'every second row'. In Hungarian, 'every second row' should be 'fölös sor' or
+      'minden második sor', not 'minden 2. sor'. The current phrasing incorrectly uses cardinal number
+      with ordinal dot, leading to unnatural expression. The correct form should be 'Távolítsd el a mátrix
+      minden második sorát' for n=2. Since the key is op_remove_row_n2 (only for n=2), the placeholder
+      {n} should not appear; it should be hardcoded as 'második'.
+    op_remove_col_n2: 'Same issue as op_remove_row_n2: ''minden {n}. oszlopát'' with {n}=2 becomes ''minden
+      2. oszlopát'', which is ''every 2. column'', not ''every second column''. In natural Hungarian,
+      ''every second column'' is ''minden második oszlop'', not ''2.''. The current phrasing is unnatural
+      and misleading. For the specific case n=2, the placeholder {n} should be replaced with the word
+      ''második'' to match the intended meaning and register.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: op_crop, op_remove_col_n2, op_remove_row_n2.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: op_crop
+    from: '- Vágd ki a mátrixot a(z) {row_start}.–{row_end}. sorok és {col_start}.–{col_end}. oszlopok
+      között (1-től indexelve)'
+    to: '- Vágd ki a mátrix {row_start}. sortól a {row_end}. sorig és {col_start}. oszloptól a {col_end}.
+      oszlopig terjedő részét (1-től számozva)'
+    reason: The phrase 'a(z) {row_start}.–{row_end}. sorok és {col_start}.–{col_end}. oszlopok között'
+      is awkward and unnatural. The dash between ordinals with dots (like '1.–2.') is not standard Hungarian
+      punctuation; it should be '1–2.' without dots on the numbers. Also, 'között' (between) is incorrect
+      — 'crop to' means selecting a submatrix defined by inclusive bounds, not cutting between lines.
+      Correct phrasing should be something like 'vágd ki a mátrixot a {row_start}. sortól a {row_end}.
+      sorig és a {col_start}. oszloptól a {col_end}. oszlopig (1-től számozva)' or similar.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: op_crop
+    from: '- Vágd ki a mátrix {row_start}. sortól a {row_end}. sorig és {col_start}. oszloptól a {col_end}.
+      oszlopig terjedő részét (1-től számozva)'
+    to: '- Tartsd meg a mátrix {row_start}. és {row_end}. sora közötti, valamint {col_start}. és {col_end}.
+      oszlopa közötti részt (1-es indexeléssel)'
+    reason: The Hungarian draft uses 'Vágd ki a mátrix ... részét', which implies extracting or keeping
+      a subpart, but the imperative 'Vágd ki' ("cut out") may be misinterpreted as physically cutting,
+      and the structure is awkward with the range description. The phrase '{row_start}. sortól a {row_end}.
+      sorig' incorrectly uses the elative case ('tól') and 'a' before {row_end}, which is ungrammatical
+      when placeholders are replaced (e.g., '3. sortól a 5. sorig' is incorrect Hungarian syntax). Proper
+      phrasing would require case agreement with ordinals and correct prepositions. Also, '(1-től számozva)'
+      is less precise than '1-es indextől kezdve' or similar. The example would produce ungrammatical
+      case forms (e.g., '3. sortól' should be '3. sortól a(z) ... sorig', but even then it's unnatural).
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: op_remove_row_n2
+    from: '- Távolítsd el a mátrix minden {n}. sorát (1-től indexelve)'
+    to: '- Távolítsd el a mátrix minden {n}. sorát (1-től számozva)'
+    reason: 'The Hungarian uses ''{n}. sorát'', which assumes that the ordinal suffix is attached directly
+      to {n}, but in Hungarian, ordinals require correct suffixes depending on the number (e.g., 2. is
+      ''második'', not ''2.''); using ''{n}.'' in this way is only acceptable if {n} is replaced by a
+      digit followed by a period, but the instruction implies a variable {n} that could be any number,
+      and the phrasing does not handle Hungarian ordinal grammar properly. The phrase ''minden {n}. sorát''
+      with a numeric placeholder breaks grammar when instantiated (e.g., ''minden 2. sorát'' is acceptable
+      in informal writing, but ''2.'' as a standalone ordinal marker is borderline; however, for consistency
+      and correctness across all n, it''s borderline acceptable in technical contexts, but ''1-től indexelve''
+      is unnatural — better: ''1-es indextől kezdve'' or ''1-gyel kezdődő indexeléssel''. Still, the main
+      issue is register: ''indexelve'' is borrowed and awkward; native phrasing would be ''sorszámozás
+      1-től''. Thus, the expression is unnatural and slightly incorrect in register and grammar.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: op_remove_col_n2
+    from: '- Távolítsd el a mátrix minden {n}. oszlopát (1-től indexelve)'
+    to: '- Távolítsd el a mátrix minden {n}. oszlopát (1-től számozva)'
+    reason: 'Same issue as op_remove_row_n2: ''minden {n}. oszlopát'' fails to handle Hungarian ordinal
+      grammar correctly when {n} is substituted, and ''1-től indexelve'' is an unnatural calque. The correct
+      and natural phrasing would require either writing out ordinals (impossible for variables) or rephrasing
+      to avoid attaching suffixes to placeholders. Additionally, ''indexelve'' is not standard Hungarian
+      in this context; better: ''1-től számozott'' or ''1-es indextől kezdve''. The example would yield
+      ungrammatical or awkward constructions like ''minden 3. oszlopát (1-től indexelve)'' — the number
+      with a dot is acceptable in technical writing, but the overall phrasing is unnatural for a native
+      speaker.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 3
+question_template: 'Adott a következő mátrix:
+
+  {matrix}
+
+
+  Végezd el az alábbi műveletsort sorrendben:
+
+  - Identitás-transzformáció, azaz nincs változás
+
+  {operations}
+
+  '
+op_rotate: '- Forgasd el a mátrixot {degrees} fokkal'
+op_hmirror: '- Tükrözd a mátrixot vízszintesen'
+op_vmirror: '- Tükrözd a mátrixot függőlegesen'
+op_dmirror: '- Tükrözd a mátrixot a főátlóra'
+op_cmirror: '- Tükrözd a mátrixot a mellékátlóra'
+op_map: '- Cseréld ki az összes {a} számjegyet {b}-re'
+op_zero_divisible: '- Nullázd ki az összes {k}-val osztható elemet'
+op_crop: '- Tartsd meg a mátrix {row_start}. és {row_end}. sora közötti, valamint {col_start}. és {col_end}.
+  oszlopa közötti részt (1-es indexeléssel)'
+op_remove_row_n2: '- Távolítsd el a mátrix minden {n}. sorát (1-től számozva)'
+op_remove_row_other: '- Távolítsd el a mátrix minden {n}. sorát (1-től indexelve)'
+op_remove_col_n2: '- Távolítsd el a mátrix minden {n}. oszlopát (1-től számozva)'
+op_remove_col_other: '- Távolítsd el a mátrix minden {n}. oszlopát (1-től indexelve)'

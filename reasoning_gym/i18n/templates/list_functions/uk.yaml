@@ -1,0 +1,127 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_template
+    from: 'Ви — експерт у сфері індуктивного мислення. Визначте вихідні дані, що відповідають заданому
+      вхідному значенню.
+
+      Вихідні дані формуються за тим самим правилом, яке пов’язує вхідні та вихідні дані в наведених прикладах.
+      Ваша відповідь має бути списком елементів.
+
+      Приклади:
+
+      {examples}
+
+
+      Вхідні дані: {input}
+
+      Вихідні дані:
+
+      '
+    to: 'Ви — експерт у сфері індуктивного мислення. Створіть вихідні дані, що відповідають заданому входу.
+
+      Вихідні дані формуються за тим самим правилом, яке пов’язує вхід і вихід у наведених прикладах.
+      Ваша відповідь має бути списком у форматі Python, наприклад, [1, 2, 3].
+
+      Приклади:
+
+      {examples}
+
+
+      Вхід: {input}
+
+      Вихід:
+
+      '
+    reason: 'The Ukrainian draft uses ''Вхідні дані'' and ''Вихідні дані'' in the final lines, but the
+      example_template uses ''Вхід'' and ''Вихід''. This creates inconsistency in terminology: ''Вхідні
+      дані'' vs. ''Вхід'', and ''Вихідні дані'' vs. ''Вихід''. The prompt_template must use the same labels
+      as example_template (''Вхід'' and ''Вихід'') for consistency. Additionally, ''списком елементів''
+      is vague; the English original specifies ''a list of element/elements'' meaning a Python-style list,
+      which should be preserved exactly in structure. The phrase ''визначте вихідні дані, що відповідають
+      заданому вхідному значенню'' is less natural and slightly more abstract than the direct ''Generate
+      an output corresponding to the given input'''
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: prompt_template
+    from: 'Ви — експерт у сфері індуктивного мислення. Створіть вихідні дані, що відповідають заданому
+      входу.
+
+      Вихідні дані формуються за тим самим правилом, яке пов’язує вхід і вихід у наведених прикладах.
+      Ваша відповідь має бути списком у форматі Python, наприклад, [1, 2, 3].
+
+      Приклади:
+
+      {examples}
+
+
+      Вхід: {input}
+
+      Вихід:
+
+      '
+    to: 'Ви — експерт у сфері індуктивного мислення. Створіть вихідні дані, що відповідають заданому входу.
+
+      Вихідні дані формуються за тим самим правилом, яке пов’язує вхід і вихід у наведених прикладах.
+      Ваша відповідь має бути списком елементів.
+
+      Приклади:
+
+      {examples}
+
+
+      Вхід: {input}
+
+      Вихід:
+
+      '
+    reason: The Ukrainian draft adds 'наприклад, [1, 2, 3]' (e.g., [1, 2, 3]) which is not in the English
+      source. This addition changes the instruction by specifying a format example not present in the
+      original, potentially influencing the solver's response. The original English says only 'a list
+      of element/elements' without giving a concrete example of Python syntax. Also, 'списком у форматі
+      Python, наприклад, [1, 2, 3]' is slightly unnatural in this context—while understandable, it's more
+      precise to refer to 'список у стилі Python' or simply state the expected format without an illustrative
+      example that wasn't in the source.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_template: 'Ви — експерт у сфері індуктивного мислення. Створіть вихідні дані, що відповідають заданому
+  входу.
+
+  Вихідні дані формуються за тим самим правилом, яке пов’язує вхід і вихід у наведених прикладах. Ваша
+  відповідь має бути списком елементів.
+
+  Приклади:
+
+  {examples}
+
+
+  Вхід: {input}
+
+  Вихід:
+
+  '
+example_template: 'Вхід {index}: {input}
+
+  Вихід {index}: {output}
+
+  '

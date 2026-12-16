@@ -1,0 +1,115 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"niza znakova" is unnatural and overly literal; the more natural Croatian term
+      would be "nizovi" or "riječi" depending on context, but "niz znakova" is acceptable in programming
+      contexts. However, "poruku o otkupnini" is awkward and less clear than "poruku za otkupninu" or
+      simply "otkupninu". More importantly, "Vrati True" and "a False ako to nije moguće" mixes English
+      code values (True/False) with Croatian text without explanation, which may confuse students. While
+      the instruction says to keep ''True'' and ''False'' untranslated, the Croatian draft should still
+      integrate them more naturally, e.g., using quotes or code formatting — but as written, it reads
+      unnaturally. Also, in the examples, the placeholders are correctly inserted, but the phrase "Vrati
+      True" remains jarring. The phrase "možeš sastaviti" is acceptable but slightly informal; however,
+      the bigger issue is clarity and natural flow. Overall, the meaning is preserved, but the register
+      is inconsistent and slightly unnatural for a teacher-written prompt.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Dane su dvije niske koje predstavljaju ucjenu i časopis. Vrati True ako možeš sastaviti ucjenu
+      koristeći slova iz časopisa, a False ako to nije moguće.
+
+
+      Svako slovo iz niske časopisa može se koristiti najviše jednom u ucjeni.
+
+
+      Ucjena: {ransom_note}
+
+      Časopis: {magazine}
+
+      '
+    to: 'Dane su dvije riječi koje predstavljaju poruku o otkupnini i časopis. Vrati True ako možeš zametnuti
+      poruku o otkupnini koristeći slova iz časopisa, a False ako to nije moguće.
+
+
+      Svako slovo iz časopisa može se koristiti najviše jednom u poruci o otkupnini.
+
+
+      Poruka o otkupnini: {ransom_note}
+
+      Časopis: {magazine}
+
+      '
+    reason: '"ucjenu" and "časopis" are used as translations for ''ransom note'' and ''magazine'', but
+      ''časopis'' means ''magazine'' (correct), while ''ucjenu'' is the accusative form of ''ucena'' (meaning
+      ''blackmail'' or ''extortion''), which is not the same as ''ransom note''. The term ''ransom note''
+      is more specific than ''ucena'' in Croatian, and ''ucena'' can be ambiguous or misleading in this
+      context. Additionally, ''niska'' is used for ''string'', which is acceptable in programming contexts,
+      but the overall phrasing "Dane su dvije niske koje predstavljaju ucjenu i časopis" is slightly unnatural.
+      A more natural phrasing would use ''zametnuti'' or ''napraviti'' instead of ''sastaviti'', and ''poruku
+      o otkupnini'' for ''ransom note'' to avoid ambiguity. The examples show correct grammar with placeholders,
+      but the term ''ucjenu'' remains problematic.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Dane su dvije riječi koje predstavljaju poruku o otkupnini i časopis. Vrati True ako možeš
+      zametnuti poruku o otkupnini koristeći slova iz časopisa, a False ako to nije moguće.
+
+
+      Svako slovo iz časopisa može se koristiti najviše jednom u poruci o otkupnini.
+
+
+      Poruka o otkupnini: {ransom_note}
+
+      Časopis: {magazine}
+
+      '
+    to: 'Dani su dva niza znakova koji predstavljaju poruku o otkupnini i časopis. Vrati True ako možeš
+      sastaviti poruku o otkupnini koristeći slova iz časopisa, a False ako to nije moguće.
+
+
+      Svako slovo iz časopisa može se koristiti najviše jednom u poruci o otkupnini.
+
+
+      Ransom note: {ransom_note}
+
+      Magazine: {magazine}
+
+      '
+    reason: '"zametnuti" is incorrect and unnatural in this context; the correct verb should be "sastaviti"
+      or "napraviti". The word "zametnuti" means ''to detect'' or ''to notice'', not ''to construct''
+      or ''to form'', so it distorts the meaning of the task. Additionally, "riječi" (words) is too narrow
+      and potentially misleading, as the inputs are strings that may not be actual words; "string" or
+      "niz znakova" would be more accurate. The rest of the structure is clear and natural, but these
+      errors affect task understanding.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Dani su dva niza znakova koji predstavljaju poruku o otkupnini i časopis. Vrati True
+  ako možeš sastaviti poruku o otkupnini koristeći slova iz časopisa, a False ako to nije moguće.
+
+
+  Svako slovo iz časopisa može se koristiti najviše jednom u poruci o otkupnini.
+
+
+  Ransom note: {ransom_note}
+
+  Magazine: {magazine}
+
+  '

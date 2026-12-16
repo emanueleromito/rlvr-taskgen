@@ -1,0 +1,143 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Norwegian Nynorsk draft uses ''nabohjørne'' (adjacent vertices), but the English
+      source says ''every vertex is not connected to a vertex of the same color'', which is equivalent
+      to saying no two connected vertices share a color. However, ''ingen to nabohjørne har same farge''
+      is acceptable as a correct rephrasing. The main issue is in the example formatting: the draft correctly
+      uses double braces {{"0": 1, "1": 2, "2": 3}} in the template, but in the provided examples, the
+      double braces have been incorrectly replaced with single braces {"0": 1, "1": 2, "2": 3}, which
+      contradicts the instruction to keep double braces literal. This will mislead the solver about the
+      required JSON syntax. Additionally, ''JSON-objekt'' is less precise than ''JSON-map'' as specified
+      in the task; the required format is a map (dictionary), not just any object. The back-translation
+      renders it as ''JSON object'', but the task specifically requires the term ''map''. Thus, the draft
+      fails to preserve the exact required output format description.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Gje ei fargelegging av denne grafen slik at ingen nabohjørne har same farge. Grafen har desse
+      eigenskapane:
+
+
+      Hjørne: {vertices}
+
+      Kantar: {edges}
+
+      Moglege fargar: {colors}
+
+
+      Lever svaret ditt som eit JSON-objekt der hjørna er kartlagt til fargar. (Døme: {{"0": 1, "1": 2,
+      "2": 3}}.)
+
+      '
+    to: 'Gje ei fargelegging av grafen slik at ingen to nabohjørne har same farge. Grafen har desse eigenskapane:
+
+
+      Hjørne: {vertices}
+
+      Kantar: {edges}
+
+      Moglege fargar: {colors}
+
+
+      Gi svaret ditt som eit JSON-dikt der hjørne er kartlagt til fargar. (Døme: {{"0": 1, "1": 2, "2":
+      3}}.)
+
+      '
+    reason: 'The Norwegian Nynorsk draft says ''ingen nabohjørne har same farge'' (no adjacent vertices
+      have the same color), but the English source says ''every vertex is not connected to a vertex of
+      the same color'', which is logically equivalent. However, the phrasing in Norwegian is slightly
+      more natural and precise than the English, so this is acceptable. The main issue is with the term
+      ''JSON-objekt'': while understandable, the more standard and natural term in technical contexts
+      would be ''JSON-map'' or simply ''JSON'', as ''objekt'' may sound overly literal or translated.
+      In the examples, ''JSON-objekt'' appears with correct syntax, but the word choice is still suboptimal.
+      Additionally, ''Lever svaret ditt'' (''Submit your answer'') is slightly more formal/register-inconsistent
+      compared to the neutral ''Return your solution'' — ''hand in'' or ''gi'' would be less bureaucratic.
+      However, the critical error is in the example formatting: the draft uses {{"0": 1, "1": 2, "2":
+      3}} with doubled braces as intended, but in the examples section, the backslash-escaped quotes are
+      rendered correctly, yet the double braces are incorrectly reduced to single braces — this suggests
+      a templating error. Since the instruction explicitly requires keeping double braces (to print as
+      single in final output), and the example in the draft shows {{...}}, this is correctly handled in
+      the template. But in the provided examples, it shows {"0": 1, ...}, meaning the double braces were
+      not preserved — this implies the template might not be correctly implemented. However, since the
+      task says ''keep them doubled in the template'', and the draft does that, this is acceptable in
+      the template string. Final decision: the wording is mostly accurate and natural, but ''JSON-objekt''
+      is slightly unnatural in Nynorsk technical writing — ''JSON-map'' or ''JSON-dikt'' (as in Python
+      context) would be better. Given that it''s understandable and the rest is correct, this is borderline,
+      but the register and terminology are just off enough to mark as false.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Gje ei fargelegging av grafen slik at ingen to nabohjørne har same farge. Grafen har desse
+      eigenskapane:
+
+
+      Hjørne: {vertices}
+
+      Kantar: {edges}
+
+      Moglege fargar: {colors}
+
+
+      Gi svaret ditt som eit JSON-dikt der hjørne er kartlagt til fargar. (Døme: {{"0": 1, "1": 2, "2":
+      3}}.)
+
+      '
+    to: 'Gje ei fargelegging av grafen slik at ingen to nabohjørne har same farge. Grafen har desse eigenskapane:
+
+
+      Hjørne: {vertices}
+
+      Kantar: {edges}
+
+      Moglege fargar: {colors}
+
+
+      Gi svaret ditt som eit JSON-objekt der hjørnena er kartlagt til fargar. (Døme: {{"0": 1, "1": 2,
+      "2": 3}}.)
+
+      '
+    reason: The Norwegian Nynorsk draft says 'ingen to nabohjørne har same farge' (no two adjacent vertices
+      have the same color), but the English source says 'every vertex is not connected to a vertex of
+      the same color', which is logically weaker and could be misinterpreted. The intended constraint
+      is that adjacent vertices must have different colors, so 'nabohjørne' (adjacent vertices) correctly
+      captures the intended meaning better than the original English. However, the draft improves upon
+      the English rather than matching it exactly. Additionally, 'JSON-dikt' is a literal translation;
+      while understandable, 'JSON-objekt' or simply 'JSON' would be more natural in technical contexts.
+      The example output format is correctly preserved with double braces rendering as single in JSON.
+      Despite natural phrasing, the instruction differs slightly in logical strength from the source.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Gje ei fargelegging av grafen slik at ingen to nabohjørne har same farge. Grafen har
+  desse eigenskapane:
+
+
+  Hjørne: {vertices}
+
+  Kantar: {edges}
+
+  Moglege fargar: {colors}
+
+
+  Gi svaret ditt som eit JSON-objekt der hjørnena er kartlagt til fargar. (Døme: {{"0": 1, "1": 2, "2":
+  3}}.)
+
+  '

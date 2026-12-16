@@ -1,0 +1,107 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Maltese draft starts with 'Tibda b\'matriċi kwadra' (Start with a square matrix),
+      which is not in the English source. The source says 'Given a square matrix', not 'Start with'. This
+      adds an imperative instruction not present in the original and changes the tone. Additionally, 'tal-matriċi
+      oriġinali' (of the original matrix) uses a singular possessive with a plural noun, which is grammatically
+      incorrect in Maltese; it should be 'tal-matriċi oriġinali' (plural) but the structure 'f'istess
+      format' expects a singular, so it should be 'tal-matriċi oriġinal' (singular) or better rephrased
+      as 'bħall-input'. The phrase 'din il-matriċi' (this matrix) is acceptable, but the overall instruction
+      introduces text not in the source ('Tibda b\'...') and thus alters the task framing.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Tikteb matrici kwadra u għandek tirrotala b''għażla tal-ħin.
+
+
+      L-output għandu jkun f''istess format tal-matriċi oriġinali.
+
+
+      Rrotala din il-matriċi {degrees} gradi b''għażla tal-ħin:
+
+      {matrix}
+
+      '
+    to: 'Tġib matrici kwadra u rrotala f''nofs l-ġilda.
+
+
+      L-output għandu jkun f''istess format tal-matriċi oriġinali.
+
+
+      Rrotala din il-matriċi {degrees} gradi f''nofs l-ġilda:
+
+      {matrix}
+
+      '
+    reason: '"Tikteb matrici kwadra" means "Write a square matrix", which changes the meaning from the
+      English "Given a square matrix". The Maltese draft incorrectly implies the student should write
+      or create a matrix, rather than being given one. Also, "b''għażla tal-ħin" is a wrong translation
+      of "clockwise"; the correct term is "f''nofs l-ġilda" or "f''nofs l-orjent"; "għażla tal-ħin" literally
+      means "choice of time", which is nonsensical in this context. This error appears in both the draft
+      and examples, making them incorrect and unnatural.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Tġib matrici kwadra u rrotala f''nofs l-ġilda.
+
+
+      L-output għandu jkun f''istess format tal-matriċi oriġinali.
+
+
+      Rrotala din il-matriċi {degrees} gradi f''nofs l-ġilda:
+
+      {matrix}
+
+      '
+    to: 'Tibda b''matriċi kwadra. It-tiġġi tiegħek huwa li tirrotala f''senso orarju.
+
+
+      Ir-riżultat għandu jkun f''istess format tal-matriċi oriġinali.
+
+
+      Rrotala din il-matriċi {degrees} gradi f''senso orarju:
+
+      {matrix}
+
+      '
+    reason: 'The phrase ''f''nofs l-ġilda'' (meaning ''in the middle of the grid'') is incorrect and misleading.
+      The correct concept should be ''clockwise'', which in Maltese is typically ''f''senso orarju''.
+      The current wording suggests rotating around the center of the grid rather than specifying the direction
+      as clockwise, which changes the meaning. Additionally, ''Tġib'' (Take) is not appropriate here;
+      the intended meaning is ''Given'', not an imperative to take. The back-translation confirms the
+      misinterpretation: ''by the middle of the grid'' instead of ''clockwise''. This leads to a wrong
+      task interpretation. Also, ''L-output'' is an unnatural code-mixing; Maltese should use ''l-ispinta''
+      or better, ''ir-riżultat'' or ''il-matriċi rrotata''. The examples preserve this error, making the
+      instruction incorrect for values like 90 or 450 degrees.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Tibda b''matriċi kwadra. It-tiġġi tiegħek huwa li tirrotala f''senso orarju.
+
+
+  Ir-riżultat għandu jkun f''istess format tal-matriċi oriġinali.
+
+
+  Rrotala din il-matriċi {degrees} gradi f''senso orarju:
+
+  {matrix}
+
+  '

@@ -1,0 +1,54 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Postoji devet različitih blokova: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+  1. Jedan [A], jedan [B] i jedan [C] mogu se spojiti u jedan {{A}}.
+
+  2. Jedan [A] i jedan [B] mogu se spojiti u jedan {{C}}.
+
+  3. Jedan [B] i jedan [C] mogu se spojiti u jedan {{B}}.
+
+  4. Dva [C] mogu se spojiti u jedan {{C}}.
+
+  5. Jedan {{A}} i jedan {{C}} mogu se spojiti u jedan (A) i jedan (B).
+
+  6. Dva {{B}} mogu se spojiti u jedan (C).
+
+
+  Zadano je određeni broj početnih blokova. Tvoj je zadatak prolaziti kroz pravila 1-6 navedena iznad,
+  stvarajući nove blokove sve dok se više nijedno pravilo ne može primijeniti ili dok se ne ponovi stanje
+  (broj svakog tipa blokova).
+
+  Ako se stanje ponovi, odgovor je stanje prije ponavljanja!
+
+
+  Rezultat treba biti broj svakog tipa blokova nakon primjene pravila redom kako su navedena.
+
+  Na primjer, 1 0 3 0 2 0 0 0 1 znači da imaš 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}}, 0 (A), 0
+  (B), 1 (C).
+
+
+  Sada imaš {A_square} [A], {B_square} [B] i {C_square} [C] blokova. Navedi broj svakog tipa blokova nakon
+  primjene navedenih pravila.
+
+  Napomena: Pravila primijeni najviše {max_iterations} puta. Ako se pravila više ne mogu primijeniti ili
+  ako si dosegnuo maksimalan broj iteracija, zaustavi se i navedi trenutne brojeve.'

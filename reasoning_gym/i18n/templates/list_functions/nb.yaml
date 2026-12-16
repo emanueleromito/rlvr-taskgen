@@ -1,0 +1,79 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_template
+    from: 'Du er ekspert på induktiv resonnering. Lag en utdata som tilsvarer den gitte inndataen.
+
+      Utdataverdien genereres ved å bruke samme regel som knytter inndata til utdata i de gitte eksemplene.
+      Svaret ditt skal være en liste med element/elementer.
+
+      Eksempler:
+
+      {examples}
+
+
+      Inndata: {input}
+
+      Utdata:
+
+      '
+    to: 'Du er ekspert på induktiv resonnering. Lag en utdata som tilsvarer den gitte inndataen.
+
+      Utdataverdien genereres ved å bruke samme regel som knytter inndata til utdata i de gitte eksemplene.
+      Svaret ditt skal være en liste med elementer.
+
+      Eksempler:
+
+      {examples}
+
+
+      Inndata: {input}
+
+      Utdata:
+
+      '
+    reason: The phrase "liste med element/elementer" is unnatural and awkward in Norwegian Bokmål; it
+      should be rephrased to something like "en liste av elementer" or "en liste med elementer" for naturalness
+      and grammatical correctness. The slash notation "element/elementer" does not belong in formal or
+      instructional text and may confuse the reader.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_template: 'Du er ekspert på induktiv resonnering. Lag en utdata som tilsvarer den gitte inndataen.
+
+  Utdataverdien genereres ved å bruke samme regel som knytter inndata til utdata i de gitte eksemplene.
+  Svaret ditt skal være en liste med elementer.
+
+  Eksempler:
+
+  {examples}
+
+
+  Inndata: {input}
+
+  Utdata:
+
+  '
+example_template: 'Inndata {index}: {input}
+
+  Utdata {index}: {output}
+
+  '

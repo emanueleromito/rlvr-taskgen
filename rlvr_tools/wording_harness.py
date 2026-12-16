@@ -51,8 +51,9 @@ from check_templates import BANNED_DRAFTERS, compare, near_duplicates  # noqa: E
 from draft_templates import DEFAULT_HF, DEFAULT_MODEL, DEFAULT_PROVIDER, NAMES  # noqa: E402
 from draft_templates import PROMPT as DRAFT_PROMPT  # noqa: E402
 from reasoning_gym.i18n.languages import BANNED, RELEASE_LANGUAGES  # noqa: E402
+from reasoning_gym.i18n.plural import CATEGORIES, REQUIRED, PluralStr, has_plural  # noqa: E402
 
-VERSION = "wording_harness v2.2"
+VERSION = "wording_harness v2.3"
 TEMPLATES = ROOT / "reasoning_gym" / "i18n" / "templates"
 STYLE = ROOT / "rlvr_tools" / "wording_style"  # optional <lang>.md style notes, added to prompts
 TASKS = ROOT / "rlvr_tools" / "wording_tasks"  # optional <task>.yaml: notes + sample values
@@ -60,6 +61,22 @@ OUT = ROOT / "_local" / "out"
 CACHE = OUT / "llm_cache"
 LEDGER = OUT / "llm_ledger.jsonl"
 URL = "https://openrouter.ai/api/v1/chat/completions"
+RETRY_CODES = {429, 500, 502, 503, 504}
+
+
+def _urlopen_retry(req, tries=6, wait=10.0):
+    """POST with backoff on rate limits and server errors (10, 20, 40, 80, 160 s; Retry-After wins)."""
+    import time
+    for attempt in range(tries):
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=180))
+        except urllib.error.HTTPError as e:
+            if e.code not in RETRY_CODES or attempt == tries - 1:
+                raise
+            ra = e.headers.get("Retry-After") if e.headers else None
+            time.sleep(float(ra) if ra and ra.isdigit() else wait * 2 ** attempt)
+
+
 _ledger_lock = threading.Lock()
 
 BACK_PROMPT = """Translate each {name} string below into English, as literally as possible while
@@ -89,12 +106,21 @@ Return a JSON object: {{"<key>": {{"ok": true|false, "reason": "..."}}, ...}}, n
 {items}
 """
 
+PLURAL_NOTE = """
+Plural forms: where a count placeholder needs a noun or verb that changes with the number
+(e.g. English "{{n}} queen(s)", "{{n}} litres"), write an ICU plural block instead of a
+fixed form: {{n, plural, one {{# word}} other {{# words}}}}. `#` stands for the number;
+other placeholders may appear inside a branch; blocks do not nest; no `=0` keys.
+{name} categories: {cats}; every block must give {req}. Use a block only where the
+grammar needs it; a string without one is fine.
+"""
+
 REPAIR_PROMPT = """You are fixing {name} wording for task prompts given to a solver.
 {context}
 For each key: the English source, the current {name} draft, and the problem a reviewer found.
 Write a corrected {name} string that gives the same instruction as the English, in natural
 {name}. Keep placeholders in curly braces exactly as they are.
-{style}
+{plural}{style}
 Return a JSON object mapping each key to the corrected string only:
 {{"<key>": "<corrected {name} string>", ...}}, nothing else.
 
@@ -126,11 +152,11 @@ def set_path(obj, path, value):
         obj[last] = value
 
 
-def structure_issues(en: dict, draft: dict) -> dict[str, str]:
+def structure_issues(en: dict, draft: dict, lang: str | None = None) -> dict[str, str]:
     """Return {path: reason} for local failures; '' key for whole-object errors."""
     errs: list[str] = []
     warns: list[str] = []
-    compare(en, draft, "", errs, warns)
+    compare(en, draft, "", errs, warns, lang)
     issues: dict[str, str] = {}
     for e in errs + [w for w in warns if "identical to English" in w]:
         path, _, reason = e.partition(": ")
@@ -152,25 +178,31 @@ def load_task_cfg(task: str) -> dict:
     return (yaml.safe_load(f.read_text(encoding="utf-8")) or {}) if f.exists() else {}
 
 
-def resolve_sample(sample: dict, strings: dict) -> dict:
+def _fmt(template: str, lang: str | None, **values) -> str:
+    """str.format, resolving plural blocks first when the string has any."""
+    return (PluralStr(template, lang) if lang and has_plural(template) else template).format(**values)
+
+
+def resolve_sample(sample: dict, strings: dict, lang: str | None = None) -> dict:
     """A sample value {ref: <key>, args: {...}} is rendered from the draft's own key, so a slot
     filled by another template (e.g. base_conversion source_binary) shows the language's
     own wording, not the English sample value. Plain values pass through."""
     out = {}
     for k, v in sample.items():
         if isinstance(v, dict) and "ref" in v:
-            out[k] = strings[v["ref"]].format(**(v.get("args") or {}))
+            out[k] = _fmt(strings[v["ref"]], lang, **(v.get("args") or {}))
         else:
             out[k] = v
     return out
 
 
-def render_examples(template: str, samples: list[dict], strings: dict | None = None) -> list[str]:
+def render_examples(template: str, samples: list[dict], strings: dict | None = None,
+                    lang: str | None = None) -> list[str]:
     out = []
     for s in samples:
         try:
-            out.append(template.format(**resolve_sample(s, strings or {})))
-        except (KeyError, IndexError, ValueError):
+            out.append(_fmt(template, lang, **resolve_sample(s, strings or {}, lang)))
+        except (KeyError, IndexError, ValueError, TypeError):
             pass
     return out
 
@@ -200,7 +232,7 @@ class Client:
             req = urllib.request.Request(URL, data=json.dumps(request).encode(), headers={
                 "Authorization": "Bearer " + self.key, "Content-Type": "application/json",
                 "X-Title": "rlvr-taskgen"})
-            resp = json.load(urllib.request.urlopen(req, timeout=180))
+            resp = _urlopen_retry(req)
             CACHE.mkdir(parents=True, exist_ok=True)
             cached.write_text(json.dumps({"request": request, "response": resp}, ensure_ascii=False, indent=1),
                               encoding="utf-8")
@@ -228,6 +260,8 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict, judge: 
     style_file = STYLE / f"{lang}.md"
     style = style_file.read_text(encoding="utf-8").strip() if style_file.exists() else ""
     style_block = f"\nStyle notes for {name}:\n{style}\n" if style else ""
+    plural_block = PLURAL_NOTE.format(name=name, cats=", ".join(CATEGORIES[lang]),
+                                      req=", ".join(REQUIRED[lang])) if lang in CATEGORIES else ""
     task_cfg = load_task_cfg(task)
     context = f"About this task: {task_cfg['notes'].strip()}\n" if task_cfg.get("notes") else ""
     samples = task_cfg.get("samples") or []
@@ -251,14 +285,14 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict, judge: 
         return out
 
     draft_prompt = DRAFT_PROMPT.format(name=name, english=json.dumps(en_body, ensure_ascii=False, indent=2))
-    if context or style:
-        draft_prompt = draft_prompt.replace("\nEnglish:\n", f"\n{context}{style_block}\nEnglish:\n")
+    if context or style or plural_block:
+        draft_prompt = draft_prompt.replace("\nEnglish:\n", f"\n{context}{plural_block}{style_block}\nEnglish:\n")
     draft = call(draft_prompt, "draft")
     first_draft = json.loads(json.dumps(draft))
     flags: dict[str, str] = {}
     to_check = list(en_flat)  # paths still to back-translate and judge
     for rnd in range(a.rounds + 1):
-        issues = structure_issues(en_body, draft)
+        issues = structure_issues(en_body, draft, lang)
         if "" in issues or any(p not in en_flat for p in issues):
             report.update(status="error", error=f"structure: {issues}", cost=cost)
             return report
@@ -271,7 +305,7 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict, judge: 
             items = {}
             for p in sem_paths:
                 items[p] = {"english": en_flat[p], name: d_flat[p], "back_translation": back.get(p, "")}
-                ex = render_examples(d_flat[p], samples, d_flat)
+                ex = render_examples(d_flat[p], samples, d_flat, lang)
                 if ex:
                     items[p]["examples"] = ex
             verdict = call(JUDGE_PROMPT.format(name=name, context=context,
@@ -292,7 +326,7 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict, judge: 
             break
         d_flat = dict(flatten(draft))
         items = {p: {"english": en_flat[p], "draft": d_flat[p], "problem": r} for p, r in flags.items()}
-        fixed = call(REPAIR_PROMPT.format(name=name, context=context, style=style_block,
+        fixed = call(REPAIR_PROMPT.format(name=name, context=context, style=style_block, plural=plural_block,
                                           items=json.dumps(items, ensure_ascii=False, indent=2)), f"repair{rnd}")
         report["steps"][-1]["fixed"] = fixed
         report["steps"][-1]["before"] = {p: d_flat[p] for p in flags}
@@ -335,7 +369,7 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict, judge: 
         "history": history,
     }
     hard: list[str] = []
-    compare(en_body, draft, "", hard, [])
+    compare(en_body, draft, "", hard, [], lang)
     if hard:  # wrong keys/placeholders crash the task or change it (T1, T2): never write such a file
         report.update(status="flagged", written=False,
                       flags={**flags, **{e.partition(": ")[0].lstrip("/").replace("/", "."): e.partition(": ")[2]

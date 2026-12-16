@@ -1,0 +1,108 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    test_template: The phrase 'irteerako sareta bera izan behar da, zifrak zuriune batez banatuta' incorrectly
+      specifies the output format in the instruction ('digits separated by single space'), which is not
+      present in the English source. The English source only says 'the test output grid itself' without
+      describing formatting, so this addition could influence the solver's response format unnecessarily.
+      Additionally, 'sortu' (generate) is a slight shift from 'Predict' which implies forecasting based
+      on a pattern, not generating anew. The back-translation confirms this divergence in wording. The
+      examples confirm that the placeholder substitution works grammatically, but the instruction still
+      adds information not in the original.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: test_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: test_template
+    from: 'Behean sarrerako sare bat dago. Aurkitutako araua aplikatuz, dagokion irteerako sarea iragarri.
+      Azaldu zein arrazoibide jarraitu duzun araua aurkitzeko eta prozesu osoa zehazki. Azken erantzuna
+      irteerako sarearen lerroa bera izan behar da, hutsuneekin banatuta.
+
+
+      Sarrera:
+
+      {input}'
+    to: 'Behean sarrerako sare bat dago. Aurkitutako araua aplikatuz, dagokion irteerako sarea iragarri.
+      Azaldu zein arrazoibide jarraitu duzun araua aurkitzeko eta prozesu osoa zehazki. Azken erantzuna
+      irteerako sare bera izan behar da.
+
+
+      Sarrera:
+
+      {input}'
+    reason: The phrase 'irteerako sarearen lerroa bera izan behar da, hutsuneekin banatuta' incorrectly
+      specifies 'line of the output grid' and 'separated by spaces', but the original English does not
+      mention 'line' or formatting details in the instruction — it only says 'just the test output grid
+      itself'. This adds unnecessary specificity that could mislead the solver about the expected format.
+      Additionally, 'hutsuneekin banatuta' (separated by spaces) is redundant and not in the source, as
+      the placeholder {input} already implies space-separated digits. The instruction should not describe
+      the format of the answer beyond saying it should be the output grid alone.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: test_template
+    from: 'Behean sarrerako sare bat dago. Aurkitutako araua aplikatuz, dagokion irteerako sarea iragarri.
+      Azaldu zein arrazoibide jarraitu duzun araua aurkitzeko eta prozesu osoa zehazki. Azken erantzuna
+      irteerako sare bera izan behar da.
+
+
+      Sarrera:
+
+      {input}'
+    to: 'Behean sarrerako sareta bat dago. Aurkitutako araua aplikatuz, dagokion irteerako sareta sortu.
+      Azaldu zein arrazoibide jarraitu duzun araua aurkitzeko eta prozesu osoa zehazki. Azken erantzuna
+      irteerako sareta bera izan behar da, zifrak zuriune batez banatuta.
+
+
+      Sarrera:
+
+      {input}'
+    reason: 'The Basque draft uses ''sare'' (network) instead of ''sareta'' or ''sare bat'' meaning ''grid'',
+      which is a more accurate translation of ''grid'' in the context of a puzzle with rows of digits.
+      ''Sare'' alone can mean ''network'' or ''web'', which changes the meaning and could confuse the
+      solver. Additionally, ''iragarri'' (predict) is acceptable but slightly less precise than ''aurkitu''
+      (find) or ''sortu'' (generate) in this context, though not incorrect. However, the main issue is
+      terminology: ''sarrera'' and ''irteera'' are acceptable calques for ''input'' and ''output'', but
+      in technical or puzzle contexts, using the English terms in Basque text is more common and clearer.
+      More critically, the phrase ''irteerako sare'' (output network) does not align with standard Basque
+      phrasing for such puzzles. The examples show that the placeholder {input} is correctly inserted
+      and the sentence remains grammatical, but the use of ''sare'' throughout makes the domain less clear.
+      A better term would be ''sareta'' (grid), as in ''ARC-style grid puzzle''. Thus, the translation
+      misrepresents the task domain (grid puzzle vs. network), making it less accurate.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+intro: 'Beheko adibideetan sarrerako sare bat irteerako sare batera eramaten duen arau komun bat aurkitu.
+
+
+  '
+example_template: 'Adibidea {index}:
+
+  Sarrera:  {input}
+
+  Irteera: {output}
+
+
+  '
+test_template: 'Behean sarrerako sareta bat dago. Aurkitutako araua aplikatuz, dagokion irteerako sareta
+  sortu. Azaldu zein arrazoibide jarraitu duzun araua aurkitzeko eta prozesu osoa zehazki. Azken erantzuna
+  irteerako sareta bera izan behar da, zifrak zuriune batez banatuta.
+
+
+  Sarrera:
+
+  {input}'

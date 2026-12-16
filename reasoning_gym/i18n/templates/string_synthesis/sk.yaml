@@ -1,0 +1,219 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Existuje deväť rôznych druhov kockových blokov: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Jeden blok [A], jeden blok [B] a jeden blok [C] možno zkombinovať na vytvorenie jedného bloku
+      {{A}}.
+
+      2. Jeden blok [A] a jeden blok [B] možno zkombinovať na vytvorenie jedného bloku {{C}}.
+
+      3. Jeden blok [B] a jeden blok [C] možno zkombinovať na vytvorenie jedného bloku {{B}}.
+
+      4. Dva bloky [C] možno zkombinovať na vytvorenie jedného bloku {{C}}.
+
+      5. Jeden blok {{A}} a jeden blok {{C}} možno zkombinovať na vytvorenie jedného bloku (A) a jedného
+      bloku (B).
+
+      6. Dva bloky {{B}} možno zkombinovať na vytvorenie jedného bloku (C).
+
+
+      Máte určitý počet počiatočných blokov a vašou úlohou je postupne prechádzať pravidlá 1 až 6, vytvárať
+      nové bloky, až kým sa už žiadne pravidlo nedá použiť alebo kým sa nezopakuje stav (počty jednotlivých
+      druhov blokov).
+
+      Ak sa stav zopakuje, odpoveďou je stav pred opakovaním!
+
+
+      Výsledkom má byť počet jednotlivých druhov blokov po aplikovaní uvedených pravidiel v poradí, v
+      akom sú uvedené.
+
+      Napríklad 1 0 3 0 2 0 0 0 1 znamená, že máte 1 blok [A], 0 blokov [B], 3 bloky [C], 0 blokov {{A}},
+      2 bloky {{B}}, 0 blokov {{C}}, 0 blokov (A), 0 blokov (B) a 1 blok (C).
+
+
+      Teraz máte {A_square} blokov [A], {B_square} blokov [B] a {C_square} blokov [C]. Uveďte počet jednotlivých
+      druhov blokov po aplikovaní uvedených pravidiel.
+
+      Poznámka: Pravidlá aplikujte najviac {max_iterations}-krát. Ak už nie je možné pravidlá aplikovať
+      alebo ak ste dosiahli maximálny počet iterácií, zastavte sa a uveďte aktuálne počty.'
+    to: 'Existuje deväť rôznych druhov blokov: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Jeden blok [A], jeden blok [B] a jeden blok [C] možno zlúčiť do jedného bloku {{A}}.
+
+      2. Jeden blok [A] a jeden blok [B] možno zlúčiť do jedného bloku {{C}}.
+
+      3. Jeden blok [B] a jeden blok [C] možno zlúčiť do jedného bloku {{B}}.
+
+      4. Dva bloky [C] možno zlúčiť do jedného bloku {{C}}.
+
+      5. Jeden blok {{A}} a jeden blok {{C}} možno zlúčiť do jedného bloku (A) a jedného bloku (B).
+
+      6. Dva bloky {{B}} možno zlúčiť do jedného bloku (C).
+
+
+      Máte určitý počet počiatočných blokov a vašou úlohou je postupne prechádzať pravidlá 1 až 6, vytvárať
+      nové bloky, až kým sa už žiadne pravidlo nedá použiť alebo kým sa nezopakuje stav (počty jednotlivých
+      druhov blokov).
+
+      Ak sa stav zopakuje, odpoveďou je stav pred opakovaním!
+
+
+      Výsledkom má byť počet jednotlivých druhov blokov po aplikovaní uvedených pravidiel v poradí, v
+      akom sú uvedené.
+
+      Napríklad 1 0 3 0 2 0 0 0 1 znamená, že máte 1 blok [A], 0 blokov [B], 3 bloky [C], 0 blokov {{A}},
+      2 bloky {{B}}, 0 blokov {{C}}, 0 blokov (A), 0 blokov (B) a 1 blok (C).
+
+
+      Teraz máte {A_square} blokov [A], {B_square} blokov [B] a {C_square} blokov [C]. Uveďte počet jednotlivých
+      druhov blokov po aplikovaní uvedených pravidiel.
+
+      Poznámka: Pravidlá aplikujte najviac {max_iterations}-krát. Ak už nie je možné pravidlá aplikovať
+      alebo ak ste dosiahli maximálny počet iterácií, zastavte sa a uveďte aktuálne počty.'
+    reason: 'The phrase ''zkombinovať na vytvorenie jedného bloku'' is unnecessarily wordy and slightly
+      unnatural in Slovak; the more natural and commonly used expression would be ''zlúčiť do'' or ''zložiť
+      do''. Additionally, in the example with placeholders replaced, the phrase ''1 blokov [A]'' is grammatically
+      incorrect: it should be ''1 blok [A]'' (nominative singular), but the current form uses plural ''blokov''
+      with singular numeral, which is ungrammatical. The same error appears for ''2 blokov [B]'' and ''3
+      blokov [C]'' — it should be ''2 bloky [B]'', ''3 bloky [C]'' for correct noun-number agreement in
+      Slovak. These agreement errors make the draft incorrect in context, even though the overall meaning
+      is mostly preserved. The back-translation is accurate, but the Slovak draft fails on naturalness
+      and grammatical correctness in the instantiated example.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Existuje deväť rôznych druhov blokov: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Jeden blok [A], jeden blok [B] a jeden blok [C] možno zlúčiť do jedného bloku {{A}}.
+
+      2. Jeden blok [A] a jeden blok [B] možno zlúčiť do jedného bloku {{C}}.
+
+      3. Jeden blok [B] a jeden blok [C] možno zlúčiť do jedného bloku {{B}}.
+
+      4. Dva bloky [C] možno zlúčiť do jedného bloku {{C}}.
+
+      5. Jeden blok {{A}} a jeden blok {{C}} možno zlúčiť do jedného bloku (A) a jedného bloku (B).
+
+      6. Dva bloky {{B}} možno zlúčiť do jedného bloku (C).
+
+
+      Máte určitý počet počiatočných blokov a vašou úlohou je postupne prechádzať pravidlá 1 až 6, vytvárať
+      nové bloky, až kým sa už žiadne pravidlo nedá použiť alebo kým sa nezopakuje stav (počty jednotlivých
+      druhov blokov).
+
+      Ak sa stav zopakuje, odpoveďou je stav pred opakovaním!
+
+
+      Výsledkom má byť počet jednotlivých druhov blokov po aplikovaní uvedených pravidiel v poradí, v
+      akom sú uvedené.
+
+      Napríklad 1 0 3 0 2 0 0 0 1 znamená, že máte 1 blok [A], 0 blokov [B], 3 bloky [C], 0 blokov {{A}},
+      2 bloky {{B}}, 0 blokov {{C}}, 0 blokov (A), 0 blokov (B) a 1 blok (C).
+
+
+      Teraz máte {A_square} blokov [A], {B_square} blokov [B] a {C_square} blokov [C]. Uveďte počet jednotlivých
+      druhov blokov po aplikovaní uvedených pravidiel.
+
+      Poznámka: Pravidlá aplikujte najviac {max_iterations}-krát. Ak už nie je možné pravidlá aplikovať
+      alebo ak ste dosiahli maximálny počet iterácií, zastavte sa a uveďte aktuálne počty.'
+    to: 'Existuje deväť rôznych druhov blokov: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Jeden blok [A], jeden blok [B] a jeden blok [C] je možné zlúčiť do jedného bloku {{A}}.
+
+      2. Jeden blok [A] a jeden blok [B] je možné zlúčiť do jedného bloku {{C}}.
+
+      3. Jeden blok [B] a jeden blok [C] je možné zlúčiť do jedného bloku {{B}}.
+
+      4. Dva bloky [C] je možné zlúčiť do jedného bloku {{C}}.
+
+      5. Jeden blok {{A}} a jeden blok {{C}} je možné zlúčiť do jedného bloku (A) a jedného bloku (B).
+
+      6. Dva bloky {{B}} je možné zlúčiť do jedného bloku (C).
+
+
+      Máte určitý počet počiatočných blokov a vašou úlohou je opakovane aplikovať pravidlá 1 až 6 v uvedenom
+      poradí (1, 2, 3, 4, 5, 6, potom znovu 1, 2 atď.), pričom vytvárate nové bloky, až kým sa už žiadne
+      pravidlo nedá použiť alebo kým sa nezopakuje stav (počty jednotlivých druhov blokov).
+
+      Ak sa stav zopakuje, odpoveďou je stav pred opakovaním!
+
+
+      Výsledkom má byť počet jednotlivých druhov blokov po aplikovaní uvedených pravidiel v poradí, v
+      akom sú uvedené.
+
+      Napríklad 1 0 3 0 2 0 0 0 1 znamená, že máte 1 blok [A], 0 blokov [B], 3 bloky [C], 0 blokov {{A}},
+      2 bloky {{B}}, 0 blokov {{C}}, 0 blokov (A), 0 blokov (B) a 1 blok (C).
+
+
+      Teraz máte {A_square} blok [A], {B_square} bloky [B] a {C_square} bloky [C]. Uveďte počet jednotlivých
+      druhov blokov po aplikovaní uvedených pravidiel.
+
+      Poznámka: Pravidlá aplikujte najviac {max_iterations}-krát. Ak už nie je možné pravidlá aplikovať
+      alebo ak ste dosiahli maximálny počet iterácií, zastavte sa a uveďte aktuálne počty.'
+    reason: 'The phrase ''postupne prechádzať pravidlá 1 až 6'' (sequentially go through rules 1 to 6)
+      is ambiguous and potentially misleading. The intended meaning is to repeatedly apply the rules in
+      order (1,2,3,4,5,6, then back to 1, etc.) until termination conditions are met, not just a single
+      pass. The Slovak draft suggests a one-way traversal rather than cyclic application. This changes
+      the task logic. Additionally, in the example, ''Teraz máte 1 blokov [A], 2 blokov [B] a 3 blokov
+      [C]'' contains a grammatical error: ''1 blokov'' should be ''1 blok'' (nominative singular), ''2
+      blokov'' should be ''2 bloky'' (genitive plural after 2), and ''3 blokov'' should be ''3 bloky''
+      — incorrect numeral-noun agreement in Slovak. These errors make the instruction incorrect and unnatural
+      in context.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Existuje deväť rôznych druhov blokov: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+  1. Jeden blok [A], jeden blok [B] a jeden blok [C] je možné zlúčiť do jedného bloku {{A}}.
+
+  2. Jeden blok [A] a jeden blok [B] je možné zlúčiť do jedného bloku {{C}}.
+
+  3. Jeden blok [B] a jeden blok [C] je možné zlúčiť do jedného bloku {{B}}.
+
+  4. Dva bloky [C] je možné zlúčiť do jedného bloku {{C}}.
+
+  5. Jeden blok {{A}} a jeden blok {{C}} je možné zlúčiť do jedného bloku (A) a jedného bloku (B).
+
+  6. Dva bloky {{B}} je možné zlúčiť do jedného bloku (C).
+
+
+  Máte určitý počet počiatočných blokov a vašou úlohou je opakovane aplikovať pravidlá 1 až 6 v uvedenom
+  poradí (1, 2, 3, 4, 5, 6, potom znovu 1, 2 atď.), pričom vytvárate nové bloky, až kým sa už žiadne pravidlo
+  nedá použiť alebo kým sa nezopakuje stav (počty jednotlivých druhov blokov).
+
+  Ak sa stav zopakuje, odpoveďou je stav pred opakovaním!
+
+
+  Výsledkom má byť počet jednotlivých druhov blokov po aplikovaní uvedených pravidiel v poradí, v akom
+  sú uvedené.
+
+  Napríklad 1 0 3 0 2 0 0 0 1 znamená, že máte 1 blok [A], 0 blokov [B], 3 bloky [C], 0 blokov {{A}},
+  2 bloky {{B}}, 0 blokov {{C}}, 0 blokov (A), 0 blokov (B) a 1 blok (C).
+
+
+  Teraz máte {A_square} blok [A], {B_square} bloky [B] a {C_square} bloky [C]. Uveďte počet jednotlivých
+  druhov blokov po aplikovaní uvedených pravidiel.
+
+  Poznámka: Pravidlá aplikujte najviac {max_iterations}-krát. Ak už nie je možné pravidlá aplikovať alebo
+  ak ste dosiahli maximálny počet iterácií, zastavte sa a uveďte aktuálne počty.'

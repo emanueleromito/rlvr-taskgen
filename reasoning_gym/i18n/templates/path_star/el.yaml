@@ -1,0 +1,114 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: '
+
+      Βρείτε ένα μονοπάτι από τον αρχικό κόμβο προς τον τελικό κόμβο στο παρακάτω γράφημα αστεροειδούς
+      μορφής.
+
+      Απαντήστε μόνο με την ακολουθία των ετικετών των κόμβων του μονοπατιού, συμπεριλαμβανομένου του
+      αρχικού και του τελικού κόμβου.
+
+      Χωρίστε τις ετικέτες των κόμβων με ένα μόνο κενό.
+
+
+      Το γράφημα αναπαρίσταται ως λίστα ακμών, όπου κάθε ακμή ορίζεται από δύο ετικέτες κόμβων.
+
+      Οι ακμές χωρίζονται με κάθετο ''|''. Στη συνέχεια, ο αρχικός και ο τελικός κόμβος καθορίζονται μετά
+      από κάθετο ''/''.
+
+
+      Παράδειγμα:
+
+      |1 2|1 3|2 4|3 5/1 5 = 1 3 5
+
+
+      Λύστε την παρακάτω άσκηση:
+
+      {task}
+
+      '
+    to: '
+
+      Βρείτε ένα μονοπάτι από τον αρχικό κόμβο προς τον τελικό κόμβο στο παρακάτω γράφημα τύπου «αστέρας
+      με μονοπάτια» (path-star).
+
+      Απαντήστε μόνο με την ακολουθία των ετικετών των κόμβων του μονοπατιού, συμπεριλαμβανομένου του
+      αρχικού και του τελικού κόμβου.
+
+      Χωρίστε τις ετικέτες των κόμβων με ένα μόνο κενό.
+
+
+      Το γράφημα αναπαρίσταται ως λίστα ακμών, όπου κάθε ακμή ορίζεται από δύο ετικέτες κόμβων.
+
+      Οι ακμές χωρίζονται με τον χαρακτήρα ''|''. Στη συνέχεια, ο αρχικός και ο τελικός κόμβος καθορίζονται
+      μετά τον χαρακτήρα ''/''.
+
+
+      Παράδειγμα:
+
+      |1 2|1 3|2 4|3 5/1 5 = 1 3 5
+
+
+      Λύστε την παρακάτω άσκηση:
+
+      {task}
+
+      '
+    reason: The term "γράφημα αστεροειδούς μορφής" (star-shaped graph) is misleading and does not accurately
+      convey "path-star" graph, which is a specific structure with a central node and paths radiating
+      from it. The Greek phrase suggests a generic star shape, potentially confusing the solver about
+      the actual graph topology. The original English specifies a "path-star" graph, which is more precise.
+      Additionally, "κάθετο" for '|' is unnatural; the symbol '|' is typically described as "κάθετος γραμμή"
+      or simply "παύλα" or left as '|' without translation. The back-translation shows "star-shaped graph"
+      instead of "path-star", confirming the loss of specificity. The examples are grammatically correct
+      but inherit this inaccuracy.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: '
+
+  Βρείτε ένα μονοπάτι από τον αρχικό κόμβο προς τον τελικό κόμβο στο παρακάτω γράφημα τύπου «αστέρας με
+  μονοπάτια» (path-star).
+
+  Απαντήστε μόνο με την ακολουθία των ετικετών των κόμβων του μονοπατιού, συμπεριλαμβανομένου του αρχικού
+  και του τελικού κόμβου.
+
+  Χωρίστε τις ετικέτες των κόμβων με ένα μόνο κενό.
+
+
+  Το γράφημα αναπαρίσταται ως λίστα ακμών, όπου κάθε ακμή ορίζεται από δύο ετικέτες κόμβων.
+
+  Οι ακμές χωρίζονται με τον χαρακτήρα ''|''. Στη συνέχεια, ο αρχικός και ο τελικός κόμβος καθορίζονται
+  μετά τον χαρακτήρα ''/''.
+
+
+  Παράδειγμα:
+
+  |1 2|1 3|2 4|3 5/1 5 = 1 3 5
+
+
+  Λύστε την παρακάτω άσκηση:
+
+  {task}
+
+  '

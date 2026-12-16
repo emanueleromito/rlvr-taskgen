@@ -1,0 +1,227 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''nuosekliai taikyti taisykles 1–5'' (sequentially apply rules 1–5)
+      is ambiguous and does not clearly convey the required cycling behavior: after each rule application,
+      the process must restart from rule 1. The English source specifies ''continuously cycle through
+      the rules 1-5... restart the process from rule 1'', which is critical for correct interpretation.
+      The Lithuanian draft omits the cycling instruction and may lead the solver to apply each rule only
+      once per cycle or in a fixed sequence without restarting, altering the logic. Additionally, ''kol
+      pasikartos būsena'' (until a state repeats) is not fully aligned with ''until no more rules can
+      be applied, or until a state is repeated'' — the draft implies stopping only on repetition, omitting
+      the ''no rule applicable'' condition as a stopping criterion. Furthermore, in the example, ''2 mašinų
+      A'' is incorrect — it should be ''2 mašinos A'' (nominative plural for numbers ending in 2 in Lithuanian
+      when counting objects); this grammatical error affects clarity.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Yra demontavimo inžinierius, turintis senų mašinų A, B ir C.
+
+      Jis atrado, kad pagal šias taisykles gali gauti naujų detalių X, Y, Z:
+
+      1. Viena mašina A gali būti išardyta į dvi detales X ir vieną detalę Y.
+
+      2. Dvi mašinos B gali būti išardytos į vieną detalę X.
+
+      3. Dvi mašinos C gali būti išardytos į vieną detalę Y.
+
+      4. Viena mašina B ir viena mašina C gali būti sujungtos į vieną mašiną A.
+
+      5. Viena detalė X ir viena detalė Y gali būti sujungtos į vieną detalę Z.
+
+
+      Turėdami tam tikrą pradinį mašinų skaičių, jūsų užduotis – nuosekliai taikyti taisykles 1–5, kol
+      nė viena taisyklė nebegalės būti pritaikyta arba kol pasikartos būsena (mašinų ir detalių kiekiai).
+
+      Kiekvieną kartą pritaikius taisyklę, atnaujinkite mašinų ir detalių kiekius, o tada grįžkite prie
+      pirmosios taisyklės.
+
+
+      Rezultatas turi būti mašinų ir detalių kiekiai po to, kai taisyklės buvo išsamiai pritaikytos šia
+      tvarka: A B C X Y Z.
+
+      Pavyzdžiui, „1 0 1 5 4 3“ reiškia, kad turite 1 mašiną A, 0 mašinų B, 1 mašiną C, 5 detales X, 4
+      detales Y ir 3 detales Z.
+
+
+      Dabar turite {A_machine} mašiną A, {B_machine} mašiną B ir {C_machine} mašiną C. Nurodykite mašinų
+      ir detalių kiekius po to, kai bus pritaikytos aukščiau pateiktos taisyklės.
+
+      Pastaba: Taisykles taikykite ne daugiau kaip {max_iterations} kartų. Jei taisyklės nebegalima pritaikyti
+      arba pasiektas maksimalus bandymų skaičius, sustokite ir pateikite esamus mašinų ir detalių kiekius.'
+    to: 'Yra demontavimo inžinierius, turintis senų mašinų A, B ir C.
+
+      Jis atrado, kad pagal šias taisykles gali gauti naujų detalių X, Y, Z:
+
+      1. Viena mašina A gali būti išardyta į dvi detales X ir vieną detalę Y.
+
+      2. Dvi mašinos B gali būti išardytos į vieną detalę X.
+
+      3. Dvi mašinos C gali būti išardytos į vieną detalę Y.
+
+      4. Viena mašina B ir viena mašina C gali būti sujungtos į vieną mašiną A.
+
+      5. Viena detalė X ir viena detalė Y gali būti sujungtos į vieną detalę Z.
+
+
+      Turėdami tam tikrą pradinį mašinų skaičių, jūsų užduotis – nuosekliai taikyti taisykles 1–5, kol
+      nė viena taisyklė nebegalės būti pritaikyta arba kol pasikartos būsena (mašinų ir detalių kiekiai).
+
+      Kiekvieną kartą pritaikius taisyklę, atnaujinkite mašinų ir detalių kiekius, o tada grįžkite prie
+      pirmosios taisyklės.
+
+
+      Rezultatas turi būti mašinų ir detalių kiekiai po to, kai taisyklės buvo išsamiai pritaikytos šia
+      tvarka: A B C X Y Z.
+
+      Pavyzdžiui, „1 0 1 5 4 3“ reiškia, kad turite 1 mašiną A, 0 mašinų B, 1 mašiną C, 5 detales X, 4
+      detales Y ir 3 detales Z.
+
+
+      Dabar turite {A_machine} mašiną(-as, -ų) A, {B_machine} mašiną(-as, -ų) B ir {C_machine} mašiną(-as,
+      -ų) C. Nurodykite mašinų ir detalių kiekius po to, kai bus pritaikytos aukščiau pateiktos taisyklės.
+
+      Pastaba: Taisykles taikykite ne daugiau kaip {max_iterations} kartų. Jei taisyklės nebegalima pritaikyti
+      arba pasiektas maksimalus bandymų skaičius, sustokite ir pateikite esamus mašinų ir detalių kiekius.'
+    reason: The phrase '{A_machine} mašiną A, {B_machine} mašiną B ir {C_machine} mašiną C' uses the accusative
+      singular form 'mašiną' for all three placeholders, but in Lithuanian, when a number greater than
+      1 is used, the noun should be in the nominative plural (e.g., '2 mašinos A'). The current form is
+      grammatically incorrect when values like 2, 3, etc., are inserted, as seen in the example where
+      '2 mašiną A' should be '2 mašinos A'. This affects naturalness and correctness in real usage. The
+      same error occurs with '0 mašiną B' — it should be '0 mašinų B' (genitive plural after zero). These
+      case and number agreement errors make the draft unsuitable as a teacher-written instruction.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Yra demontavimo inžinierius, turintis senų mašinų A, B ir C.
+
+      Jis atrado, kad pagal šias taisykles gali gauti naujų detalių X, Y, Z:
+
+      1. Viena mašina A gali būti išardyta į dvi detales X ir vieną detalę Y.
+
+      2. Dvi mašinos B gali būti išardytos į vieną detalę X.
+
+      3. Dvi mašinos C gali būti išardytos į vieną detalę Y.
+
+      4. Viena mašina B ir viena mašina C gali būti sujungtos į vieną mašiną A.
+
+      5. Viena detalė X ir viena detalė Y gali būti sujungtos į vieną detalę Z.
+
+
+      Turėdami tam tikrą pradinį mašinų skaičių, jūsų užduotis – nuosekliai taikyti taisykles 1–5, kol
+      nė viena taisyklė nebegalės būti pritaikyta arba kol pasikartos būsena (mašinų ir detalių kiekiai).
+
+      Kiekvieną kartą pritaikius taisyklę, atnaujinkite mašinų ir detalių kiekius, o tada grįžkite prie
+      pirmosios taisyklės.
+
+
+      Rezultatas turi būti mašinų ir detalių kiekiai po to, kai taisyklės buvo išsamiai pritaikytos šia
+      tvarka: A B C X Y Z.
+
+      Pavyzdžiui, „1 0 1 5 4 3“ reiškia, kad turite 1 mašiną A, 0 mašinų B, 1 mašiną C, 5 detales X, 4
+      detales Y ir 3 detales Z.
+
+
+      Dabar turite {A_machine} mašiną(-as, -ų) A, {B_machine} mašiną(-as, -ų) B ir {C_machine} mašiną(-as,
+      -ų) C. Nurodykite mašinų ir detalių kiekius po to, kai bus pritaikytos aukščiau pateiktos taisyklės.
+
+      Pastaba: Taisykles taikykite ne daugiau kaip {max_iterations} kartų. Jei taisyklės nebegalima pritaikyti
+      arba pasiektas maksimalus bandymų skaičius, sustokite ir pateikite esamus mašinų ir detalių kiekius.'
+    to: 'Yra demontavimo inžinierius, turintis senų mašinų A, B ir C.
+
+      Jis atrado, kad pagal šias taisykles gali gauti naujų detalių X, Y, Z:
+
+      1. Viena mašina A gali būti išardyta į dvi detales X ir vieną detalę Y.
+
+      2. Dvi mašinos B gali būti išardytos į vieną detalę X.
+
+      3. Dvi mašinos C gali būti išardytos į vieną detalę Y.
+
+      4. Viena mašina B ir viena mašina C gali būti sujungtos į vieną mašiną A.
+
+      5. Viena detalė X ir viena detalė Y gali būti sujungtos į vieną detalę Z.
+
+
+      Turėdami tam tikrą pradinį mašinų skaičių, jūsų užduotis – nuosekliai taikyti taisykles 1–5, kol
+      nė viena taisyklė nebegalės būti pritaikyta arba kol pasikartos būsena (mašinų ir detalių kiekiai).
+
+      Kiekvieną kartą pritaikius taisyklę, atnaujinkite mašinų ir detalių kiekius, o tada grįžkite prie
+      pirmosios taisyklės ir tęskite procesą.
+
+
+      Rezultatas turi būti mašinų ir detalių kiekiai po to, kai taisyklės buvo išsamiai pritaikytos šia
+      tvarka: A B C X Y Z.
+
+      Pavyzdžiui, „1 0 1 5 4 3“ reiškia, kad turite 1 mašiną A, 0 mašinų B, 1 mašiną C, 5 detales X, 4
+      detales Y ir 3 detales Z.
+
+
+      Dabar turite {A_machine} mašinų A, {B_machine} mašinų B ir {C_machine} mašinų C. Nurodykite mašinų
+      ir detalių kiekius po to, kai bus pritaikytos aukščiau pateiktos taisyklės.
+
+      Pastaba: Taisykles taikykite ne daugiau kaip {max_iterations} kartų. Jei taisyklės nebegalima pritaikyti
+      arba pasiektas maksimalus bandymų skaičius, sustokite ir pateikite esamus mašinų ir detalių kiekius.'
+    reason: The phrase 'mašiną(-as, -ų)' in the Lithuanian draft is problematic because it uses parentheses
+      to indicate case endings, which is not natural in standard Lithuanian prose and would confuse a
+      reader. In proper Lithuanian, the noun form must agree with the numeral in gender, number, and case.
+      The placeholder {A_machine} could be any number, so the correct form of 'mašina' must be used based
+      on that number (e.g., '2 mašinas' for accusative plural after 'turite'). The current notation with
+      '(-as, -ų)' is a technical artifact and not acceptable in natural language. Additionally, the back-translation
+      shows 'machine(s)' which confirms the ambiguity. This affects all instances where {A_machine}, {B_machine},
+      {C_machine} are inserted. The instruction must use grammatically correct and contextually appropriate
+      forms, but as written, it fails to do so when values are inserted (e.g., '2 mašiną(-as, -ų) A' is
+      ungrammatical).
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Yra demontavimo inžinierius, turintis senų mašinų A, B ir C.
+
+  Jis atrado, kad pagal šias taisykles gali gauti naujų detalių X, Y, Z:
+
+  1. Viena mašina A gali būti išardyta į dvi detales X ir vieną detalę Y.
+
+  2. Dvi mašinos B gali būti išardytos į vieną detalę X.
+
+  3. Dvi mašinos C gali būti išardytos į vieną detalę Y.
+
+  4. Viena mašina B ir viena mašina C gali būti sujungtos į vieną mašiną A.
+
+  5. Viena detalė X ir viena detalė Y gali būti sujungtos į vieną detalę Z.
+
+
+  Turėdami tam tikrą pradinį mašinų skaičių, jūsų užduotis – nuosekliai taikyti taisykles 1–5, kol nė
+  viena taisyklė nebegalės būti pritaikyta arba kol pasikartos būsena (mašinų ir detalių kiekiai).
+
+  Kiekvieną kartą pritaikius taisyklę, atnaujinkite mašinų ir detalių kiekius, o tada grįžkite prie pirmosios
+  taisyklės ir tęskite procesą.
+
+
+  Rezultatas turi būti mašinų ir detalių kiekiai po to, kai taisyklės buvo išsamiai pritaikytos šia tvarka:
+  A B C X Y Z.
+
+  Pavyzdžiui, „1 0 1 5 4 3“ reiškia, kad turite 1 mašiną A, 0 mašinų B, 1 mašiną C, 5 detales X, 4 detales
+  Y ir 3 detales Z.
+
+
+  Dabar turite {A_machine} mašinų A, {B_machine} mašinų B ir {C_machine} mašinų C. Nurodykite mašinų ir
+  detalių kiekius po to, kai bus pritaikytos aukščiau pateiktos taisyklės.
+
+  Pastaba: Taisykles taikykite ne daugiau kaip {max_iterations} kartų. Jei taisyklės nebegalima pritaikyti
+  arba pasiektas maksimalus bandymų skaičius, sustokite ir pateikite esamus mašinų ir detalių kiekius.'

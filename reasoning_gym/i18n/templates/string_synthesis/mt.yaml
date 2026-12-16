@@ -1,0 +1,244 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'In the Maltese draft, the placeholder syntax is incorrect: the template uses {A_square},
+      {B_square}, {C_square}, and {max_iterations}, but in the text they appear as literal strings without
+      being replaced in the example (e.g., ''għandek {A_square} blokk [A]'' instead of ''għandek 1 blokk
+      [A]''). However, the example section shows that real values should be inserted, so the draft must
+      use placeholders correctly. The Maltese version fails to handle placeholder substitution properly
+      — it keeps the literal ''{A_square}'' etc. instead of allowing dynamic insertion. This would confuse
+      a solver expecting numerical input. Additionally, in the example, ''2 blokk [B]'' and ''3 blokk
+      [C]'' are ungrammatical: after a number greater than 1, the noun should be plural and the quantifier
+      should agree (e.g., ''2 blokk **ijiet** [B]''). The correct form should be ''2 blokkijiet [B]''
+      and ''3 blokkijiet [C]''. The same error occurs with ''blokks'' — it should be ''blokkijiet'' in
+      plural. Multiple instances of ''blokks'' make the text unnatural and incorrect in Maltese. Also,
+      ''stat repetut'' is acceptable, but ''stat repetut'' for ''repeated state'' is slightly off — ''stat
+      li jirripeti'' or ''stat ripetut'' would be better; however, this is minor. The main issues are
+      grammatical agreement and incorrect handling of placeholders in the template.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Hemm disgħa tipi differenti ta’ blokks: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C)
+
+      1. Wieħed [A], wieħed [B] u wieħed [C] jistgħu jiġu mqabbla biex ifformaw wieħed {{A}}.
+
+      2. Wieħed [A] u wieħed [B] jistgħu jiġu mqabbla biex ifformaw wieħed {{C}}.
+
+      3. Wieħed [B] u wieħed [C] jistgħu jiġu mqabbla biex ifformaw wieħed {{B}}.
+
+      4. Żewġ [C] jistgħu jiġu mqabbla biex ifformaw wieħed {{C}}.
+
+      5. Wieħed {{A}} u wieħed {{C}} jistgħu jiġu mqabbla biex ifformaw wieħed (A) u wieħed (B).
+
+      6. Żewġ {{B}} jistgħu jiġu mqabbla biex ifformaw wieħed (C).
+
+
+      Għandek numru ta’ blokks inizjali. Il-ħidma tiegħek hi li taqbeż bejn ir-regoli 1 sa 6 hawn fuq,
+      u tibni blokks ġodda sakemm ma jkunx possibbli applika regoli oħra, jew sakemm jinħoloq stat (għadd
+      ta’ kull tip ta’ blokk) li diġà kien hemm.
+
+      Jekk stat jinħoloq repetut, ir-risposta hi l-istat qabel ir-repetizzjoni!
+
+
+      Ir-riżultat għandu jkun il-għadd ta’ kull tip ta’ blokk wara li jkunu applikati r-regoli skont l-ordni
+      mogħtija hawn fuq.
+
+      Per eżempju, 1 0 3 0 2 0 0 0 1 ifisser li għandek 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}},
+      0 (A), 0 (B), u 1 (C).
+
+
+      Issa għandek {A_square} blokks [A], {B_square} blokks [B], u {C_square} blokks [C]. Agħti l-għadd
+      ta’ kull tip ta’ blokk wara li jkunu applikati r-regoli hawn fuq.
+
+      Nota: Applika r-regoli sa massimu ta’ {max_iterations} darbiet. Jekk ma jkunx possibbli applika
+      regoli oħra, jew jekk tasal għall-għadd massimu ta’ iterazzjonijiet, waqaf u agħti l-għadd attwali
+      tal-blokks.'
+    to: 'Hemm disgħa blokkijiet distinti b’isemijiet: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Blokk [A], blokk [B] u blokk [C] jistgħu jiġu kombiniti biex ifformaw blokk wieħed {{A}}.
+
+      2. Blokk [A] u blokk [B] jistgħu jiġu kombiniti biex ifformaw blokk wieħed {{C}}.
+
+      3. Blokk [B] u blokk [C] jistgħu jiġu kombiniti biex ifformaw blokk wieħed {{B}}.
+
+      4. Żewġ blokks [C] jistgħu jiġu kombiniti biex ifformaw blokk wieħed {{C}}.
+
+      5. Blokk {{A}} u blokk {{C}} jistgħu jiġu kombiniti biex ifformaw blokk wieħed (A) u blokk wieħed
+      (B).
+
+      6. Żewġ blokks {{B}} jistgħu jiġu kombiniti biex ifformaw blokk wieħed (C).
+
+
+      Għandek numru ta’ blokkijiet inizjali. Il-ħidma tiegħek hi li ċikla minn regola 1 sa 6 hawn fuq,
+      u tibni blokkijiet ġodda sakemm ma jkunx possibbli applikar regola oħra, jew sakemm jinħoloq stat
+      repetut (għadd ta’ kull tip ta’ blokk).
+
+      Jekk stat jinħoloq repetut, ir-risposta hi l-istat qabel ir-repetizzjoni!
+
+
+      Ir-riżultat għandu jkun il-għadd ta’ kull tip ta’ blokk wara li jkunu applikati r-regoli skont l-ordni
+      mogħtija hawn fuq.
+
+      Per eżempju, 1 0 3 0 2 0 0 0 1 ifisser li għandek blokk 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0
+      {{C}}, 0 (A), 0 (B), u 1 (C).
+
+
+      Issa għandek {A_square} blokk [A], {B_square} blokk [B], u {C_square} blokk [C]. Agħti l-għadd ta’
+      kull tip ta’ blokk wara li jkunu applikati r-regoli hawn fuq.
+
+      Nota: Applika r-regoli sa massimu ta’ {max_iterations} darbiet. Jekk ma jkunx possibbli applikar
+      regoli oħra, jew jekk tasal għall-għadd massimu ta’ iterazzjonijiet, waqaf u agħti l-għadd attwali
+      tal-blokkijiet.'
+    reason: The Maltese draft uses 'disgħa tipi differenti ta’ blokks' which implies 'nine different types
+      of blocks', but the English original says 'nine different blocks', meaning nine distinct block types
+      named with different brackets. The Maltese version slightly misrepresents the meaning by suggesting
+      variability in type rather than naming the nine specific symbols. Also, 'blokks' is an anglicized
+      plural; the more natural Maltese plural would be 'blokkijiet'. Furthermore, in the examples, '1
+      blokks [A]' is ungrammatical—'blokks' should agree in number and form; it should be 'blokk [A]'
+      for singular. The phrase 'taqbeż bejn ir-regoli' ('cycle through the rules') is not accurately reflected;
+      'taqbeż' means 'to skip', not 'to cycle'; a better term would be 'applika r-regoli siklikament'
+      or 'ċikla minn regola 1 sa 6'. The phrase 'stat (għadd ta’ kull tip ta’ blokk) li diġà kien hemm'
+      is awkward and less precise than 'repeated state'. The back-translation shows a more accurate rendering,
+      indicating the Maltese is less clear. Overall, while mostly understandable, the Maltese draft has
+      unnatural phrasing, minor meaning shifts, and grammatical issues in number agreement when placeholders
+      are replaced.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Hemm disgħa blokkijiet distinti b’isemijiet: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Blokk [A], blokk [B] u blokk [C] jistgħu jiġu kombiniti biex ifformaw blokk wieħed {{A}}.
+
+      2. Blokk [A] u blokk [B] jistgħu jiġu kombiniti biex ifformaw blokk wieħed {{C}}.
+
+      3. Blokk [B] u blokk [C] jistgħu jiġu kombiniti biex ifformaw blokk wieħed {{B}}.
+
+      4. Żewġ blokks [C] jistgħu jiġu kombiniti biex ifformaw blokk wieħed {{C}}.
+
+      5. Blokk {{A}} u blokk {{C}} jistgħu jiġu kombiniti biex ifformaw blokk wieħed (A) u blokk wieħed
+      (B).
+
+      6. Żewġ blokks {{B}} jistgħu jiġu kombiniti biex ifformaw blokk wieħed (C).
+
+
+      Għandek numru ta’ blokkijiet inizjali. Il-ħidma tiegħek hi li ċikla minn regola 1 sa 6 hawn fuq,
+      u tibni blokkijiet ġodda sakemm ma jkunx possibbli applikar regola oħra, jew sakemm jinħoloq stat
+      repetut (għadd ta’ kull tip ta’ blokk).
+
+      Jekk stat jinħoloq repetut, ir-risposta hi l-istat qabel ir-repetizzjoni!
+
+
+      Ir-riżultat għandu jkun il-għadd ta’ kull tip ta’ blokk wara li jkunu applikati r-regoli skont l-ordni
+      mogħtija hawn fuq.
+
+      Per eżempju, 1 0 3 0 2 0 0 0 1 ifisser li għandek blokk 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0
+      {{C}}, 0 (A), 0 (B), u 1 (C).
+
+
+      Issa għandek {A_square} blokk [A], {B_square} blokk [B], u {C_square} blokk [C]. Agħti l-għadd ta’
+      kull tip ta’ blokk wara li jkunu applikati r-regoli hawn fuq.
+
+      Nota: Applika r-regoli sa massimu ta’ {max_iterations} darbiet. Jekk ma jkunx possibbli applikar
+      regoli oħra, jew jekk tasal għall-għadd massimu ta’ iterazzjonijiet, waqaf u agħti l-għadd attwali
+      tal-blokkijiet.'
+    to: 'Hemm disgħa tipi ta’ blokkijiet distinti b’isemijiet: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Blokk [A], blokk [B] u blokk [C] jistgħu jiġu kombiniti biex ifformaw blokk wieħed {{A}}.
+
+      2. Blokk [A] u blokk [B] jistgħu jiġu kombiniti biex ifformaw blokk wieħed {{C}}.
+
+      3. Blokk [B] u blokk [C] jistgħu jiġu kombiniti biex ifformaw blokk wieħed {{B}}.
+
+      4. Żewġ blokks [C] jistgħu jiġu kombiniti biex ifformaw blokk wieħed {{C}}.
+
+      5. Blokk {{A}} u blokk {{C}} jistgħu jiġu kombiniti biex ifformaw blokk wieħed (A) u blokk wieħed
+      (B).
+
+      6. Żewġ blokks {{B}} jistgħu jiġu kombiniti biex ifformaw blokk wieħed (C).
+
+
+      Għandek numru ta’ blokkijiet inizjali. Il-ħidma tiegħek hi li ċikla minn regola 1 sa 6 hawn fuq,
+      u tibni blokkijiet ġodda sakemm ma jkunx possibbli applikar regola oħra, jew sakemm jinħoloq stat
+      repetut (għadd ta’ kull tip ta’ blokk).
+
+      Jekk stat jinħoloq repetut, ir-risposta hi l-istat qabel ir-repetizzjoni!
+
+
+      Ir-riżultat għandu jkun il-għadd ta’ kull tip ta’ blokk wara li jkunu applikati r-regoli skont l-ordni
+      mogħtija hawn fuq.
+
+      Per eżempju, 1 0 3 0 2 0 0 0 1 ifisser li għandek 1 blokk [A], 0 blokks [B], 3 blokks [C], 0 blokks
+      {{A}}, 2 blokks {{B}}, 0 blokks {{C}}, 0 blokks (A), 0 blokks (B), u 1 blokk (C).
+
+
+      Issa għandek {A_square} blokk [A], {B_square} blokk [B], u {C_square} blokk [C]. Agħti l-għadd ta’
+      kull tip ta’ blokk wara li jkunu applikati r-regoli hawn fuq.
+
+      Nota: Applika r-regoli sa massimu ta’ {max_iterations} darbiet. Jekk ma jkunx possibbli applikar
+      regoli oħra, jew jekk tasal għall-għadd massimu ta’ iterazzjonijiet, waqaf u agħti l-għadd attwali
+      tal-blokkijiet.'
+    reason: In the Maltese draft, the phrase 'blokk wieħed {A}' incorrectly replaces the doubled braces
+      '{{A}}' with single braces '{A}', which changes the block name and violates the requirement to keep
+      literal braces doubled ({{A}}). This error appears in the rules (e.g., rule 1, 2, etc.) and in the
+      example explanation, where '{A}' should be '{{A}}'. The same issue occurs with {B}, {C}, etc. The
+      instruction requires that doubled braces be preserved exactly as {{A}}, {{B}}, {{C}}, but the draft
+      uses single braces, altering the block identifiers. This misrepresentation affects the correctness
+      of the task setup and would confuse the solver. Additionally, in the example sentence 'blokk 1 [A]',
+      the word order is unnatural in Maltese; it should be '1 blokk [A]' to match natural Maltese syntax,
+      as confirmed by the back-translation showing correct English word order but incorrect transfer to
+      Maltese.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Hemm disgħa tipi ta’ blokkijiet distinti b’isemijiet: [A] [B] [C] {{A}} {{B}} {{C}}
+  (A) (B) (C).
+
+  1. Blokk [A], blokk [B] u blokk [C] jistgħu jiġu kombiniti biex ifformaw blokk wieħed {{A}}.
+
+  2. Blokk [A] u blokk [B] jistgħu jiġu kombiniti biex ifformaw blokk wieħed {{C}}.
+
+  3. Blokk [B] u blokk [C] jistgħu jiġu kombiniti biex ifformaw blokk wieħed {{B}}.
+
+  4. Żewġ blokks [C] jistgħu jiġu kombiniti biex ifformaw blokk wieħed {{C}}.
+
+  5. Blokk {{A}} u blokk {{C}} jistgħu jiġu kombiniti biex ifformaw blokk wieħed (A) u blokk wieħed (B).
+
+  6. Żewġ blokks {{B}} jistgħu jiġu kombiniti biex ifformaw blokk wieħed (C).
+
+
+  Għandek numru ta’ blokkijiet inizjali. Il-ħidma tiegħek hi li ċikla minn regola 1 sa 6 hawn fuq, u tibni
+  blokkijiet ġodda sakemm ma jkunx possibbli applikar regola oħra, jew sakemm jinħoloq stat repetut (għadd
+  ta’ kull tip ta’ blokk).
+
+  Jekk stat jinħoloq repetut, ir-risposta hi l-istat qabel ir-repetizzjoni!
+
+
+  Ir-riżultat għandu jkun il-għadd ta’ kull tip ta’ blokk wara li jkunu applikati r-regoli skont l-ordni
+  mogħtija hawn fuq.
+
+  Per eżempju, 1 0 3 0 2 0 0 0 1 ifisser li għandek 1 blokk [A], 0 blokks [B], 3 blokks [C], 0 blokks
+  {{A}}, 2 blokks {{B}}, 0 blokks {{C}}, 0 blokks (A), 0 blokks (B), u 1 blokk (C).
+
+
+  Issa għandek {A_square} blokk [A], {B_square} blokk [B], u {C_square} blokk [C]. Agħti l-għadd ta’ kull
+  tip ta’ blokk wara li jkunu applikati r-regoli hawn fuq.
+
+  Nota: Applika r-regoli sa massimu ta’ {max_iterations} darbiet. Jekk ma jkunx possibbli applikar regoli
+  oħra, jew jekk tasal għall-għadd massimu ta’ iterazzjonijiet, waqaf u agħti l-għadd attwali tal-blokkijiet.'

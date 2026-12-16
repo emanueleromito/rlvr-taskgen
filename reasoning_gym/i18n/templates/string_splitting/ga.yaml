@@ -1,0 +1,245 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''agus ansin filleadh ar riail 1 arís'' (and then return to rule 1
+      again) inaccurately translates the original instruction. The original specifies to ''cycle through
+      rules 1-5'', applying them in order and restarting from rule 1 after each application, but the Irish
+      draft implies restarting from rule 1 only after using a rule, without clearly conveying the ordered
+      cycling through all five rules. This could mislead the solver into checking only rule 1 repeatedly.
+      Additionally, ''caithfidh tú na rialacha 1-5 thuas a chur i bhfeidhm i gcónaí, ag tosú le riail
+      1 gach uair'' (you must always apply rules 1-5 above, starting with rule 1 each time) is ambiguous
+      and does not clearly express the required iterative cycle: check rule 1, if applicable apply it
+      and restart from rule 1; else check rule 2, etc. The instruction should emphasize checking rules
+      in numerical order, applying the first applicable one, then restarting the sequence from rule 1
+      — a nuance missing in the Irish. Also, ''go dtí go dtagann tú ar staid (lionta) atá déanta cheana
+      féin'' (until you reach a state that has already occurred) adds a repetition condition not fully
+      aligned with the original''s primary stopping condition of ''no more rules can be applied'', with
+      repetition as a secondary safeguard; the Irish overemphasizes repetition. Finally, ''Ná cuir na
+      rialacha i bhfeidhm níos mó ná {max_iterations} uair'' is correct, but the tripartite stop condition
+      in the note is worded in a way that may conflate three separate conditions, reducing clarity.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Tá innealtóir díchoimisiúnta ann a bhfuil seanmheaisíní A, B agus C aige.
+
+      Fuair sé amach gur féidir leis tacar páirteanna nua X, Y, Z a fháil de réir na rialacha seo a leanas:
+
+      1. Is féidir aonad amháin de mheaisín A a dhíchoimisiúnú ina dhá aonad de pháirt X agus aonad amháin
+      de pháirt Y.
+
+      2. Is féidir dhá aonad de mheaisín B a dhíchoimisiúnú in aonad amháin de pháirt X.
+
+      3. Is féidir dhá aonad de mheaisín C a dhíchoimisiúnú in aonad amháin de pháirt Y.
+
+      4. Is féidir aonad amháin de mheaisín B agus aonad amháin de mheaisín C a chumascadh le chéile chun
+      aonad amháin de mheaisín A a chruthú.
+
+      5. Is féidir aonad amháin de pháirt X agus aonad amháin de pháirt Y a chumascadh le chéile chun
+      aonad amháin de pháirt Z a chruthú.
+
+
+      Ag tosú le líon áirithe meaisíní, caithfidh tú dul trí na rialacha 1-5 thuas i ndiaidh a chéile,
+      ag úsáid riail amháin ag an am, go dtí nach féidir aon riail eile a chur i bhfeidhm, nó go dtí go
+      bhfillfidh an staid (na lionta de gach cineál meaisín agus páirt) ar an gcéanna.
+
+      Tar éis duit riail a úsáid, nuashonraigh na lionta de gach cineál meaisín agus páirt dá réir, agus
+      ansin tosaigh arís ó riail 1.
+
+
+      Ba chóir duit na lionta de gach cineál meaisín agus páirt a thabhairt tar éis na rialacha a bheith
+      curtha i bhfeidhm go huile is go hiomlán, san ord seo a leanas: A B C X Y Z.
+
+      Mar shampla, ciallaíonn 1 0 1 5 4 3 go bhfuil 1 mheaisín A agat, 0 mheaisín B, 1 mheaisín C, 5 pháirt
+      X, 4 pháirt Y agus 3 pháirt Z.
+
+
+      Anois, tá {A_machine} meaisín A agat, {B_machine} meaisín B agus {C_machine} meaisín C. Tabhair
+      na lionta de gach cineál meaisín agus páirt tar éis na rialacha thuas a chur i bhfeidhm.
+
+      Nóta: Cuir na rialacha i bhfeidhm uair amháin in aghaidh gach ceann, agus ná déan níos mó ná {max_iterations}
+      uair é. Má thagann tú ar staid nach féidir aon riail eile a chur i bhfeidhm, nó má shroicheann tú
+      an líon uasta imeachtaí, stad agus tabhair na lionta reatha de gach cineál meaisín agus páirt.'
+    to: 'Tá innealtóir díchoimisiúnta ann a bhfuil seanmheaisíní A, B agus C aige. Fuair sé amach gur
+      féidir leis tacar páirteanna nua X, Y, Z a fháil de réir na rialacha seo a leanas:
+
+      1. Is féidir aonad amháin de mheaisín A a dhíchoimisiúnú ina dhá aonad de pháirt X agus aonad amháin
+      de pháirt Y.
+
+      2. Is féidir dhá aonad de mheaisín B a dhíchoimisiúnú in aonad amháin de pháirt X.
+
+      3. Is féidir dhá aonad de mheaisín C a dhíchoimisiúnú in aonad amháin de pháirt Y.
+
+      4. Is féidir aonad amháin de mheaisín B agus aonad amháin de mheaisín C a chumascadh le chéile chun
+      aonad amháin de mheaisín A a chruthú.
+
+      5. Is féidir aonad amháin de pháirt X agus aonad amháin de pháirt Y a chumascadh le chéile chun
+      aonad amháin de pháirt Z a chruthú.
+
+
+      Ag tosú leis an líon tosaigh meaisíní, caithfidh tú na rialacha 1-5 thuas a chur i bhfeidhm in ord,
+      ag tosú le riail 1 gach uair. Má úsáideann tú riail, nuashonraigh na lionta de gach cineál meaisín
+      agus páirt dá réir, agus ansin filleadh ar riail 1 arís. Lean ar aghaidh leis an bpróiseas seo go
+      dtí nach féidir aon riail eile a chur i bhfeidhm, nó go dtí go mbainfidh tú amach an líon uasta
+      imeachtaí.
+
+
+      Ba chóir duit na lionta deireanacha de gach cineál meaisín agus páirt a thabhairt san ord seo: A
+      B C X Y Z. Mar shampla, ciallaíonn ''1 0 1 5 4 3'' go bhfuil 1 mheaisín A agat, 0 mheaisín B, 1
+      mheaisín C, 5 pháirt X, 4 pháirt Y agus 3 pháirt Z.
+
+
+      Anois, tá {A_machine} meaisín A, {B_machine} meaisín B agus {C_machine} meaisín C agat. Tabhair
+      na lionta deireanacha de gach cineál meaisín agus páirt tar éis na rialacha thuas a chur i bhfeidhm.
+
+      Nóta: Ná cuir na rialacha i bhfeidhm níos mó ná {max_iterations} uair. Má thagann tú ar staid nach
+      féidir aon riail eile a chur i bhfeidhm, nó má shroicheann tú an líon uasta imeachtaí, stad agus
+      tabhair na lionta reatha.'
+    reason: The phrase 'ag úsáid riail amháin ag an am' (using one rule at a time) is misleading — the
+      correct instruction is to apply rules in order (1 to 5), restarting from rule 1 after each application,
+      not to use only one rule total. The Irish draft implies cycling through all rules sequentially but
+      does not clearly convey the required priority order (always return to rule 1 after any rule is applied),
+      which is central to the task. Also, 'go dtí go bhfillfidh an staid' (until the state repeats) adds
+      a stopping condition not present in the original English, which says to stop when no rule applies
+      OR when max iterations is reached — this addition changes the logic. Furthermore, 'uair amháin in
+      aghaidh gach ceann' in the note is unclear and awkward; it does not properly convey 'apply the rules
+      at most {max_iterations} times'. The example with numbers is grammatical, but the core instruction
+      about rule priority and iteration limit is inaccurately rendered.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Tá innealtóir díchoimisiúnta ann a bhfuil seanmheaisíní A, B agus C aige. Fuair sé amach gur
+      féidir leis tacar páirteanna nua X, Y, Z a fháil de réir na rialacha seo a leanas:
+
+      1. Is féidir aonad amháin de mheaisín A a dhíchoimisiúnú ina dhá aonad de pháirt X agus aonad amháin
+      de pháirt Y.
+
+      2. Is féidir dhá aonad de mheaisín B a dhíchoimisiúnú in aonad amháin de pháirt X.
+
+      3. Is féidir dhá aonad de mheaisín C a dhíchoimisiúnú in aonad amháin de pháirt Y.
+
+      4. Is féidir aonad amháin de mheaisín B agus aonad amháin de mheaisín C a chumascadh le chéile chun
+      aonad amháin de mheaisín A a chruthú.
+
+      5. Is féidir aonad amháin de pháirt X agus aonad amháin de pháirt Y a chumascadh le chéile chun
+      aonad amháin de pháirt Z a chruthú.
+
+
+      Ag tosú leis an líon tosaigh meaisíní, caithfidh tú na rialacha 1-5 thuas a chur i bhfeidhm in ord,
+      ag tosú le riail 1 gach uair. Má úsáideann tú riail, nuashonraigh na lionta de gach cineál meaisín
+      agus páirt dá réir, agus ansin filleadh ar riail 1 arís. Lean ar aghaidh leis an bpróiseas seo go
+      dtí nach féidir aon riail eile a chur i bhfeidhm, nó go dtí go mbainfidh tú amach an líon uasta
+      imeachtaí.
+
+
+      Ba chóir duit na lionta deireanacha de gach cineál meaisín agus páirt a thabhairt san ord seo: A
+      B C X Y Z. Mar shampla, ciallaíonn ''1 0 1 5 4 3'' go bhfuil 1 mheaisín A agat, 0 mheaisín B, 1
+      mheaisín C, 5 pháirt X, 4 pháirt Y agus 3 pháirt Z.
+
+
+      Anois, tá {A_machine} meaisín A, {B_machine} meaisín B agus {C_machine} meaisín C agat. Tabhair
+      na lionta deireanacha de gach cineál meaisín agus páirt tar éis na rialacha thuas a chur i bhfeidhm.
+
+      Nóta: Ná cuir na rialacha i bhfeidhm níos mó ná {max_iterations} uair. Má thagann tú ar staid nach
+      féidir aon riail eile a chur i bhfeidhm, nó má shroicheann tú an líon uasta imeachtaí, stad agus
+      tabhair na lionta reatha.'
+    to: 'Tá innealtóir díchoimisiúnta ann a bhfuil seanmheaisíní A, B agus C aige. Fuair sé amach gur
+      féidir leis tacar páirteanna nua X, Y, Z a fháil de réir na rialacha seo a leanas:
+
+      1. Is féidir aonad amháin de mheaisín A a dhíchoimisiúnú ina dhá aonad de pháirt X agus aonad amháin
+      de pháirt Y.
+
+      2. Is féidir dhá aonad de mheaisín B a dhíchoimisiúnú in aonad amháin de pháirt X.
+
+      3. Is féidir dhá aonad de mheaisín C a dhíchoimisiúnú in aonad amháin de pháirt Y.
+
+      4. Is féidir aonad amháin de mheaisín B agus aonad amháin de mheaisín C a chumascadh le chéile chun
+      aonad amháin de mheaisín A a chruthú.
+
+      5. Is féidir aonad amháin de pháirt X agus aonad amháin de pháirt Y a chumascadh le chéile chun
+      aonad amháin de pháirt Z a chruthú.
+
+
+      Ag tosú leis an líon tosaigh meaisíní, caithfidh tú na rialacha 1-5 thuas a chur i bhfeidhm i gcónaí,
+      ag tosú le riail 1 gach uair. Má úsáideann tú riail, nuashonraigh na lionta de gach cineál meaisín
+      agus páirt dá réir, agus ansin filleadh ar riail 1 arís. Lean ar aghaidh leis an bpróiseas seo go
+      dtí nach féidir aon riail eile a chur i bhfeidhm, nó go dtí go dtagann tú ar staid (lionta) atá
+      déanta cheana féin.
+
+
+      Ba chóir duit na lionta deireanacha de gach cineál meaisín agus páirt a thabhairt san ord seo: A
+      B C X Y Z. Mar shampla, ciallaíonn ''1 0 1 5 4 3'' go bhfuil 1 mheaisín A agat, 0 mheaisín B, 1
+      mheaisín C, 5 pháirt X, 4 pháirt Y agus 3 pháirt Z.
+
+
+      Anois, tá {A_machine} meaisín A, {B_machine} meaisín B agus {C_machine} meaisín C agat. Tabhair
+      na lionta deireanacha de gach cineál meaisín agus páirt tar éis na rialacha thuas a chur i bhfeidhm.
+
+      Nóta: Ná cuir na rialacha i bhfeidhm níos mó ná {max_iterations} uair. Má thagann tú ar staid nach
+      féidir aon riail eile a chur i bhfeidhm, nó má thagann tú ar staid atá déanta cheana féin, nó má
+      shroicheann tú an líon uasta úsáidí na rialacha ({max_iterations}), stad agus tabhair na lionta
+      reatha.'
+    reason: 'The phrase ''go dtí go mbainfidh tú amach an líon uasta imeachtaí'' in the Irish draft incorrectly
+      translates the original ''until a state is repeated'' and instead means ''until you determine the
+      maximum number of operations'', which changes the task. The original English specifies two stopping
+      conditions: (1) no more rules can be applied, OR (2) a state (counts) is repeated. The Irish version
+      replaces the second condition with reaching {max_iterations}, but fails to mention state repetition
+      at all. Additionally, in the note, ''Má shroicheann tú an líon uasta imeachtaí'' refers only to
+      iteration count, not state repetition. This omission alters the problem logic. Also, ''imeachtaí''
+      is an unnatural translation of ''iterations'' in this context; ''uaimh'' or ''úsáid na rialaí''
+      would be more accurate. The example also shows ''1000 uair'' correctly, but the structural error
+      in the stopping condition remains.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Tá innealtóir díchoimisiúnta ann a bhfuil seanmheaisíní A, B agus C aige. Fuair sé
+  amach gur féidir leis tacar páirteanna nua X, Y, Z a fháil de réir na rialacha seo a leanas:
+
+  1. Is féidir aonad amháin de mheaisín A a dhíchoimisiúnú ina dhá aonad de pháirt X agus aonad amháin
+  de pháirt Y.
+
+  2. Is féidir dhá aonad de mheaisín B a dhíchoimisiúnú in aonad amháin de pháirt X.
+
+  3. Is féidir dhá aonad de mheaisín C a dhíchoimisiúnú in aonad amháin de pháirt Y.
+
+  4. Is féidir aonad amháin de mheaisín B agus aonad amháin de mheaisín C a chumascadh le chéile chun
+  aonad amháin de mheaisín A a chruthú.
+
+  5. Is féidir aonad amháin de pháirt X agus aonad amháin de pháirt Y a chumascadh le chéile chun aonad
+  amháin de pháirt Z a chruthú.
+
+
+  Ag tosú leis an líon tosaigh meaisíní, caithfidh tú na rialacha 1-5 thuas a chur i bhfeidhm i gcónaí,
+  ag tosú le riail 1 gach uair. Má úsáideann tú riail, nuashonraigh na lionta de gach cineál meaisín agus
+  páirt dá réir, agus ansin filleadh ar riail 1 arís. Lean ar aghaidh leis an bpróiseas seo go dtí nach
+  féidir aon riail eile a chur i bhfeidhm, nó go dtí go dtagann tú ar staid (lionta) atá déanta cheana
+  féin.
+
+
+  Ba chóir duit na lionta deireanacha de gach cineál meaisín agus páirt a thabhairt san ord seo: A B C
+  X Y Z. Mar shampla, ciallaíonn ''1 0 1 5 4 3'' go bhfuil 1 mheaisín A agat, 0 mheaisín B, 1 mheaisín
+  C, 5 pháirt X, 4 pháirt Y agus 3 pháirt Z.
+
+
+  Anois, tá {A_machine} meaisín A, {B_machine} meaisín B agus {C_machine} meaisín C agat. Tabhair na lionta
+  deireanacha de gach cineál meaisín agus páirt tar éis na rialacha thuas a chur i bhfeidhm.
+
+  Nóta: Ná cuir na rialacha i bhfeidhm níos mó ná {max_iterations} uair. Má thagann tú ar staid nach féidir
+  aon riail eile a chur i bhfeidhm, nó má thagann tú ar staid atá déanta cheana féin, nó má shroicheann
+  tú an líon uasta úsáidí na rialacha ({max_iterations}), stad agus tabhair na lionta reatha.'

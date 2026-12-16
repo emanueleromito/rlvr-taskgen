@@ -1,0 +1,211 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Polish draft uses 'klocek/klocki' with a slash in 'Teraz masz {A_square} klocek/klocki
+      [A]', which is not grammatically correct when placeholders are replaced. For example, '1 klocek/klocki
+      [A]' is incorrect; it should be '1 klocek' (nominative singular), '2 klocki' (plural), etc. The
+      current form does not handle Polish case and number agreement properly and would confuse a solver.
+      A correct version should use dynamic number forms (e.g., 'klocek', 'klocki', 'klocków') based on
+      the value of {A_square}, {B_square}, {C_square}, which the template fails to do.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Mamy dziewięć różnych typów klocków: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Jeden klocek [A], jeden [B] i jeden [C] można połączyć w jeden klocek {{A}}.
+
+      2. Jeden klocek [A] i jeden [B] można połączyć w jeden klocek {{C}}.
+
+      3. Jeden klocek [B] i jeden [C] można połączyć w jeden klocek {{B}}.
+
+      4. Dwa klocki [C] można połączyć w jeden klocek {{C}}.
+
+      5. Jeden klocek {{A}} i jeden {{C}} można połączyć w jeden klocek (A) i jeden (B).
+
+      6. Dwa klocki {{B}} można połączyć w jeden klocek (C).
+
+
+      Mając określoną liczbę początkowych klocków, twoim zadaniem jest cykliczne stosowanie powyższych
+      reguł 1-6, tworząc nowe klocki, aż do momentu, gdy żadna reguła nie może być już zastosowana lub
+      gdy powtórzy się stan (liczba klocków każdego typu).
+
+      W przypadku powtórzenia stanu odpowiedzią jest stan sprzed powtórzenia!
+
+
+      Wynikiem powinny być liczby klocków każdego typu po zastosowaniu reguł w podanej kolejności.
+
+      Na przykład 1 0 3 0 2 0 0 0 1 oznacza, że masz 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}}, 0
+      (A), 0 (B), 1 (C).
+
+
+      Teraz masz {A_square} klocków [A], {B_square} klocków [B] i {C_square} klocków [C]. Podaj liczbę
+      klocków każdego typu po zastosowaniu powyższych reguł.
+
+      Uwaga: Stosuj reguły maksymalnie {max_iterations} razy. Jeśli reguły nie mogą być już zastosowane
+      lub osiągnąłeś maksymalną liczbę iteracji, zatrzymaj się i podaj aktualne liczby klocków.'
+    to: 'Mamy dziewięć różnych typów klocków: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Jeden klocek [A], jeden [B] i jeden [C] można połączyć w jeden klocek {{A}}.
+
+      2. Jeden klocek [A] i jeden [B] można połączyć w jeden klocek {{C}}.
+
+      3. Jeden klocek [B] i jeden [C] można połączyć w jeden klocek {{B}}.
+
+      4. Dwa klocki [C] można połączyć w jeden klocek {{C}}.
+
+      5. Jeden klocek {{A}} i jeden {{C}} można połączyć w jeden klocek (A) i jeden (B).
+
+      6. Dwa klocki {{B}} można połączyć w jeden klocek (C).
+
+
+      Mając określoną liczbę początkowych klocków, twoim zadaniem jest cykliczne stosowanie powyższych
+      reguł 1-6, tworząc nowe klocki, aż do momentu, gdy żadna reguła nie może być już zastosowana lub
+      gdy powtórzy się stan (liczba klocków każdego typu).
+
+      W przypadku powtórzenia stanu odpowiedzią jest stan sprzed powtórzenia!
+
+
+      Wynikiem powinny być liczby klocków każdego typu po zastosowaniu reguł w podanej kolejności.
+
+      Na przykład 1 0 3 0 2 0 0 0 1 oznacza, że masz 1 klocek [A], 0 klocków [B], 3 klocki [C], 0 klocków
+      {{A}}, 2 klocki {{B}}, 0 klocków {{C}}, 0 klocków (A), 0 klocków (B), 1 klocek (C).
+
+
+      Teraz masz {A_square} klocków [A], {B_square} klocków [B] i {C_square} klocków [C]. Podaj liczbę
+      klocków każdego typu po zastosowaniu powyższych reguł.
+
+      Uwaga: Stosuj reguły maksymalnie {max_iterations} razy. Jeśli reguły nie mogą być już zastosowane
+      lub osiągnąłeś maksymalną liczbę iteracji, zatrzymaj się i podaj aktualne liczby klocków.'
+    reason: 'The phrase ''1 klocków [A]'' in the example is ungrammatical: ''klocków'' is genitive plural,
+      but the numeral ''1'' requires the singular form ''klocek''. The correct form should be ''1 klocek
+      [A]''. Similarly, ''2 klocków [B]'' and ''3 klocków [C]'' are incorrect: numerals 2, 3, 4 require
+      genitive singular (''klocki'') in Polish, not genitive plural. The correct forms are ''2 klocki
+      [B]'' and ''3 klocki [C]''. The current phrasing fails to maintain proper noun-number agreement
+      in Polish.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Mamy dziewięć różnych typów klocków: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Jeden klocek [A], jeden [B] i jeden [C] można połączyć w jeden klocek {{A}}.
+
+      2. Jeden klocek [A] i jeden [B] można połączyć w jeden klocek {{C}}.
+
+      3. Jeden klocek [B] i jeden [C] można połączyć w jeden klocek {{B}}.
+
+      4. Dwa klocki [C] można połączyć w jeden klocek {{C}}.
+
+      5. Jeden klocek {{A}} i jeden {{C}} można połączyć w jeden klocek (A) i jeden (B).
+
+      6. Dwa klocki {{B}} można połączyć w jeden klocek (C).
+
+
+      Mając określoną liczbę początkowych klocków, twoim zadaniem jest cykliczne stosowanie powyższych
+      reguł 1-6, tworząc nowe klocki, aż do momentu, gdy żadna reguła nie może być już zastosowana lub
+      gdy powtórzy się stan (liczba klocków każdego typu).
+
+      W przypadku powtórzenia stanu odpowiedzią jest stan sprzed powtórzenia!
+
+
+      Wynikiem powinny być liczby klocków każdego typu po zastosowaniu reguł w podanej kolejności.
+
+      Na przykład 1 0 3 0 2 0 0 0 1 oznacza, że masz 1 klocek [A], 0 klocków [B], 3 klocki [C], 0 klocków
+      {{A}}, 2 klocki {{B}}, 0 klocków {{C}}, 0 klocków (A), 0 klocków (B), 1 klocek (C).
+
+
+      Teraz masz {A_square} klocków [A], {B_square} klocków [B] i {C_square} klocków [C]. Podaj liczbę
+      klocków każdego typu po zastosowaniu powyższych reguł.
+
+      Uwaga: Stosuj reguły maksymalnie {max_iterations} razy. Jeśli reguły nie mogą być już zastosowane
+      lub osiągnąłeś maksymalną liczbę iteracji, zatrzymaj się i podaj aktualne liczby klocków.'
+    to: 'Mamy dziewięć różnych typów klocków: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Jeden klocek [A], jeden [B] i jeden [C] można połączyć w jeden klocek {{A}}.
+
+      2. Jeden klocek [A] i jeden [B] można połączyć w jeden klocek {{C}}.
+
+      3. Jeden klocek [B] i jeden [C] można połączyć w jeden klocek {{B}}.
+
+      4. Dwa klocki [C] można połączyć w jeden klocek {{C}}.
+
+      5. Jeden klocek {{A}} i jeden {{C}} można połączyć w jeden klocek (A) i jeden (B).
+
+      6. Dwa klocki {{B}} można połączyć w jeden klocek (C).
+
+
+      Mając określoną liczbę początkowych klocków, twoim zadaniem jest cykliczne stosowanie powyższych
+      reguł 1-6, tworząc nowe klocki, aż do momentu, gdy żadna reguła nie może być już zastosowana lub
+      gdy powtórzy się stan (liczba klocków każdego typu).
+
+      W przypadku powtórzenia stanu odpowiedzią jest stan sprzed powtórzenia!
+
+
+      Wynikiem powinny być liczby klocków każdego typu po zastosowaniu reguł w podanej kolejności.
+
+      Na przykład 1 0 3 0 2 0 0 0 1 oznacza, że masz 1 klocek [A], 0 klocków [B], 3 klocki [C], 0 klocków
+      {{A}}, 2 klocki {{B}}, 0 klocków {{C}}, 0 klocków (A), 0 klocków (B) i 1 klocek (C).
+
+
+      Teraz masz {A_square} klocek/klocki [A], {B_square} klocek/klocki [B] i {C_square} klocek/klocki
+      [C]. Podaj liczbę klocków każdego typu po zastosowaniu powyższych reguł.
+
+      Uwaga: Stosuj reguły maksymalnie {max_iterations} razy. Jeśli reguły nie mogą być już zastosowane
+      lub osiągnąłeś maksymalną liczbę iteracji, zatrzymaj się i podaj aktualne liczby klocków.'
+    reason: 'In the example sentence with placeholders replaced: ''Teraz masz 1 klocków [A], 2 klocków
+      [B] i 3 klocków [C].'' — the word ''klocków'' is used for all three numbers, but Polish requires
+      correct case and number agreement. For ''1'' (nominative singular), it should be ''klocek'', not
+      ''klocków''. The correct form is ''1 klocek [A]'', but the template uses ''klocków'' regardless
+      of number, which is grammatically incorrect. This affects naturalness and correctness in Polish.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Mamy dziewięć różnych typów klocków: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+  1. Jeden klocek [A], jeden [B] i jeden [C] można połączyć w jeden klocek {{A}}.
+
+  2. Jeden klocek [A] i jeden [B] można połączyć w jeden klocek {{C}}.
+
+  3. Jeden klocek [B] i jeden [C] można połączyć w jeden klocek {{B}}.
+
+  4. Dwa klocki [C] można połączyć w jeden klocek {{C}}.
+
+  5. Jeden klocek {{A}} i jeden {{C}} można połączyć w jeden klocek (A) i jeden (B).
+
+  6. Dwa klocki {{B}} można połączyć w jeden klocek (C).
+
+
+  Mając określoną liczbę początkowych klocków, twoim zadaniem jest cykliczne stosowanie powyższych reguł
+  1-6, tworząc nowe klocki, aż do momentu, gdy żadna reguła nie może być już zastosowana lub gdy powtórzy
+  się stan (liczba klocków każdego typu).
+
+  W przypadku powtórzenia stanu odpowiedzią jest stan sprzed powtórzenia!
+
+
+  Wynikiem powinny być liczby klocków każdego typu po zastosowaniu reguł w podanej kolejności.
+
+  Na przykład 1 0 3 0 2 0 0 0 1 oznacza, że masz 1 klocek [A], 0 klocków [B], 3 klocki [C], 0 klocków
+  {{A}}, 2 klocki {{B}}, 0 klocków {{C}}, 0 klocków (A), 0 klocków (B) i 1 klocek (C).
+
+
+  Teraz masz {A_square} klocek/klocki [A], {B_square} klocek/klocki [B] i {C_square} klocek/klocki [C].
+  Podaj liczbę klocków każdego typu po zastosowaniu powyższych reguł.
+
+  Uwaga: Stosuj reguły maksymalnie {max_iterations} razy. Jeśli reguły nie mogą być już zastosowane lub
+  osiągnąłeś maksymalną liczbę iteracji, zatrzymaj się i podaj aktualne liczby klocków.'

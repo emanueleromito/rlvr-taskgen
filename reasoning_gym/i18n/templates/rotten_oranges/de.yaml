@@ -1,0 +1,190 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'jede frische Orange, die zu einer verrotteten Orange orthogonal benachbart
+      ist' is incorrect because it implies that only fresh oranges already adjacent to a rotten one at
+      the start of the minute will rot, but the process is cumulative and should include oranges that
+      become rotten during previous minutes. The original English says 'any fresh orange that is 4-directionally
+      adjacent to a rotten orange', meaning any such fresh orange at the beginning of each minute. The
+      German wording could be misinterpreted as static adjacency rather than dynamic spread. Additionally,
+      'verfault' is less standard than 'wird verrottet' or 'wird faul' in this context; 'verfault' as
+      a verb is less commonly used in technical descriptions. More natural and precise would be 'wird
+      faul' or 'wird verrottet'. Furthermore, 'die zu einer verrotteten Orange orthogonal benachbart ist'
+      uses 'zu ... benachbart', which is less idiomatic than 'benachbart an' or 'an ... grenzt'. The correct
+      and natural phrasing would be 'benachbart an eine verrottete Orange' or 'an eine verrottete Orange
+      grenzt'. Thus, the translation inaccurately conveys the spreading mechanism and uses unnatural collocations.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Gegeben ist ein n x n-Gitter, in dem jedes Feld einen von drei Werten annehmen kann:
+
+      - 0 steht für ein leeres Feld
+
+      - 1 steht für eine frische Orange
+
+      - 2 steht für eine faulige Orange
+
+
+      Jede Minute verfault jede frische Orange, die in vier Richtungen (oben, unten, links, rechts) an
+      eine faulige Orange angrenzt.
+
+
+      Ermittle die minimale Anzahl an Minuten, die vergehen muss, bis keine frische Orange mehr im Gitter
+      vorhanden ist.
+
+      Falls dies nicht möglich ist, gib -1 zurück.
+
+
+      Bestimme nun die minimale Anzahl an Minuten, die vergehen muss, bis keine frische Orange mehr in
+      folgendem Gitter vorhanden ist:
+
+      {matrix}
+
+      '
+    to: 'Gegeben ist ein n x n-Gitter, in dem jedes Feld einen von drei Werten annehmen kann:
+
+      - 0 steht für ein leeres Feld
+
+      - 1 steht für eine frische Orange
+
+      - 2 steht für eine verfaulte Orange
+
+
+      Jede Minute verfault jede frische Orange, die orthogonal (oben, unten, links, rechts) an eine verfaulte
+      Orange angrenzt.
+
+
+      Ermittle die minimale Anzahl an Minuten, die vergehen muss, bis keine frische Orange mehr im Gitter
+      vorhanden ist.
+
+      Falls dies nicht möglich ist, gib -1 zurück.
+
+
+      Bestimme nun die minimale Anzahl an Minuten, die vergehen muss, bis keine frische Orange mehr in
+      folgendem Gitter vorhanden ist:
+
+      {matrix}
+
+      '
+    reason: '"verfault jede frische Orange, die in vier Richtungen ... angrenzt" is incorrect and unnatural.
+      The German sentence implies that fresh oranges rot spontaneously if they are adjacent, but does
+      not convey the causality (they become rotten *because* they are adjacent to a rotten one). The correct
+      meaning requires that rotting *spreads* from rotten to adjacent fresh oranges. The phrase "jede
+      frische Orange, die ... angrenzt" ("every fresh orange that is adjacent") suggests a static condition
+      rather than a spreading process. A better phrasing would be "wird jede frische Orange, die ... an
+      eine faulige Orange angrenzt, faulig" or similar. Additionally, "faulige Orange" is an awkward choice;
+      "verfaulte Orange" or "faulige Orange" is acceptable but "verrottete" or standard "verfault" would
+      be more natural. The back-translation shows a correct meaning, but the German does not fully capture
+      it. Also, "in vier Richtungen (oben, unten, links, rechts)" is redundant and slightly awkward; standard
+      phrasing would be "in einer der vier Hauptrichtungen" or simply "4-nachbar" or "orthogonal benachbart".
+      The examples are grammatically correct but inherit the same issues.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Gegeben ist ein n x n-Gitter, in dem jedes Feld einen von drei Werten annehmen kann:
+
+      - 0 steht für ein leeres Feld
+
+      - 1 steht für eine frische Orange
+
+      - 2 steht für eine verfaulte Orange
+
+
+      Jede Minute verfault jede frische Orange, die orthogonal (oben, unten, links, rechts) an eine verfaulte
+      Orange angrenzt.
+
+
+      Ermittle die minimale Anzahl an Minuten, die vergehen muss, bis keine frische Orange mehr im Gitter
+      vorhanden ist.
+
+      Falls dies nicht möglich ist, gib -1 zurück.
+
+
+      Bestimme nun die minimale Anzahl an Minuten, die vergehen muss, bis keine frische Orange mehr in
+      folgendem Gitter vorhanden ist:
+
+      {matrix}
+
+      '
+    to: 'Gegeben ist ein n x n-Gitter, in dem jedes Feld einen von drei Werten annehmen kann:
+
+      - 0 steht für ein leeres Feld
+
+      - 1 steht für eine frische Orange
+
+      - 2 steht für eine verrottete Orange
+
+
+      Jede Minute verfault jede frische Orange, die zu einer verrotteten Orange orthogonal benachbart
+      ist (oben, unten, links, rechts).
+
+
+      Ermittle die minimale Anzahl an Minuten, die vergehen muss, bis keine frische Orange mehr im Gitter
+      vorhanden ist.
+
+      Falls dies nicht möglich ist, gib -1 zurück.
+
+
+      Bestimme nun die minimale Anzahl an Minuten, die vergehen muss, bis keine frische Orange mehr in
+      folgendem Gitter vorhanden ist:
+
+      {matrix}
+
+      '
+    reason: The phrase 'jede frische Orange, die orthogonal ... angrenzt' is incorrect because it implies
+      that the fresh orange itself is orthogonal, rather than the adjacency being orthogonal. The correct
+      phrasing should describe the positional relationship between oranges. The intended meaning is that
+      fresh oranges become rotten if they are orthogonally adjacent to a rotten one, but the current wording
+      suggests the fresh oranges are 'orthogonal', which is nonsensical. A correct and natural version
+      would be 'jede frische Orange, die orthogonal an eine verfaulte Orange angrenzt' or better 'jede
+      frische Orange, die zu einer verfaulten Orange orthogonal benachbart ist'. Furthermore, 'verfault'
+      is less standard than 'verrottet' in this context; 'verrottet' is used in the original problem and
+      is more natural in German for 'rotten'. The back-translation shows 'becomes rotten', but the German
+      uses 'verfault', which is a valid verb, yet 'verrottet' is more commonly used in such puzzles. However,
+      the main issue is the awkward and incorrect use of 'die orthogonal ... angrenzt' modifying 'Orange'
+      instead of the adjacency.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Gegeben ist ein n x n-Gitter, in dem jedes Feld einen von drei Werten annehmen kann:
+
+  - 0 steht für ein leeres Feld
+
+  - 1 steht für eine frische Orange
+
+  - 2 steht für eine verrottete Orange
+
+
+  Jede Minute verfault jede frische Orange, die zu einer verrotteten Orange orthogonal benachbart ist
+  (oben, unten, links, rechts).
+
+
+  Ermittle die minimale Anzahl an Minuten, die vergehen muss, bis keine frische Orange mehr im Gitter
+  vorhanden ist.
+
+  Falls dies nicht möglich ist, gib -1 zurück.
+
+
+  Bestimme nun die minimale Anzahl an Minuten, die vergehen muss, bis keine frische Orange mehr in folgendem
+  Gitter vorhanden ist:
+
+  {matrix}
+
+  '

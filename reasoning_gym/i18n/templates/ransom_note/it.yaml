@@ -1,0 +1,118 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"raccolta di lettere" translates back to "collection of letters", which changes
+      the meaning from the original "magazine" (referring to a publication, not a collection). The Italian
+      draft uses "raccolta" instead of translating "magazine", which alters the task''s wording and could
+      confuse the solver. The placeholders "Ransom note:" and "Magazine:" are kept in English, which is
+      acceptable per instructions, but the label "Magazine:" in the output refers to something different
+      than "raccolta", creating inconsistency. The examples preserve this mismatch, making it systematic.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Dati due stringhe che rappresentano un biglietto di riscatto e una rivista, restituisci True
+      se puoi costruire il biglietto di riscatto utilizzando le lettere della rivista, altrimenti restituisci
+      False.
+
+
+      Ogni lettera della stringa della rivista può essere utilizzata al massimo una volta nel biglietto
+      di riscatto.
+
+
+      Ransom note: {ransom_note}
+
+      Magazine: {magazine}
+
+      '
+    to: 'Dati un biglietto di riscatto e una rivista rappresentati da due stringhe, restituisci True se
+      puoi costruire il biglietto usando le lettere della rivista, False altrimenti.
+
+
+      Ogni lettera nella rivista può essere utilizzata al massimo una volta.
+
+
+      Ransom note: {ransom_note}
+
+      Magazine: {magazine}
+
+      '
+    reason: The Italian draft uses 'stringhe' (strings) but the back-translation and original English
+      refer to 'strings' correctly; however, the phrase 'Ogni lettera della stringa della rivista' is
+      awkward and unnatural in Italian. More natural phrasing would be 'Ogni lettera nella rivista' or
+      'Ogni carattere nella stringa della rivista'. Additionally, 'restituisci True... altrimenti restituisci
+      False' is repetitive and stilted; a more natural formulation would be 'restituisci True se... False
+      altrimenti'. The examples preserve the same issues, and while grammatically acceptable, the register
+      is overly literal and not how a native Italian speaker (especially a teacher) would typically phrase
+      it. The term 'stringa della rivista' is technically correct but unnecessarily redundant since 'rivista'
+      already refers to the string in context.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Dati un biglietto di riscatto e una rivista rappresentati da due stringhe, restituisci True
+      se puoi costruire il biglietto usando le lettere della rivista, False altrimenti.
+
+
+      Ogni lettera nella rivista può essere utilizzata al massimo una volta.
+
+
+      Ransom note: {ransom_note}
+
+      Magazine: {magazine}
+
+      '
+    to: 'Date due stringhe che rappresentano un biglietto di riscatto e una raccolta di lettere, restituisci
+      True se puoi costruire il biglietto di riscatto usando le lettere della raccolta, altrimenti False.
+
+
+      Ogni lettera della raccolta può essere utilizzata al massimo una volta nel biglietto di riscatto.
+
+
+      Ransom note: {ransom_note}
+
+      Magazine: {magazine}
+
+      '
+    reason: 'The Italian draft uses ''rivista'' for ''magazine'', which is ambiguous and less precise
+      in this context—''rivista'' typically means a periodical or journal, whereas ''magazine'' here refers
+      to a source of letters, better translated as ''rivista'' but potentially confusing. However, the
+      main issue is with ''il biglietto'' in ''costruire il biglietto'': the pronoun ''il'' implies a
+      specific ransom note previously mentioned, but the task introduces it only now. It should be ''il
+      biglietto di riscatto'' for clarity and correctness. Furthermore, ''rappresentati da due stringhe''
+      modifies ''un biglietto di riscatto e una rivista'', which is syntactically awkward and could be
+      misinterpreted as the objects being represented, rather than the strings themselves. The English
+      original treats the strings as the primary inputs. A more accurate phrasing would center on ''due
+      stringhe'' as subject. Thus, the structure distorts the original meaning and is slightly unnatural
+      in Italian technical writing.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Date due stringhe che rappresentano un biglietto di riscatto e una raccolta di lettere,
+  restituisci True se puoi costruire il biglietto di riscatto usando le lettere della raccolta, altrimenti
+  False.
+
+
+  Ogni lettera della raccolta può essere utilizzata al massimo una volta nel biglietto di riscatto.
+
+
+  Ransom note: {ransom_note}
+
+  Magazine: {magazine}
+
+  '

@@ -1,0 +1,80 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    prompt_templates[0]: 'The phrase ''na 1 simulatiestappen'' in the example shows incorrect plural agreement:
+      ''stappen'' is plural but follows the singular number ''1'', which should be ''simulatiestap'' in
+      Dutch. This makes the example ungrammatical. The draft uses ''simulatiestappen'' as a fixed plural
+      form, but it should adapt to the singular when {simulation_steps}=1. Additionally, ''Moore-buurtype''
+      is less standard and slightly unnatural; ''Moore-omgeving'' or ''Moore-nabijheid'' would be more
+      typical in Dutch scientific contexts. The back-translation is accurate, but the Dutch draft fails
+      to maintain grammatical correctness in number agreement with placeholder values.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[0]
+    from: 'Hoe ziet dit Conway''s Game of Life-bord eruit na {simulation_steps} simulatiestappen? Ga uit
+      van een Moore-buurtype en een torusvormige (omsluitende) topologie. Geef je antwoord als een array
+      van arrays, waarbij de rijen van boven naar beneden in JSON-formaat worden weergegeven. (Een leeg
+      3×3-raster ziet er zo uit: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    to: 'Hoe ziet dit Conway''s Game of Life-bord eruit na {simulation_steps} simulatiestap{simulation_steps|pen}?
+      Ga uit van een Moore-buurtype en een torusvormige (omsluitende) topologie. Geef je antwoord als
+      een array van arrays, waarbij de rijen van boven naar beneden in JSON-formaat worden weergegeven.
+      (Een leeg 3×3-raster ziet er zo uit: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    reason: 'The phrase ''1 simulatiestappen'' in the example shows incorrect plural agreement: ''stap''
+      should be singular ''stap'' when the placeholder value is 1, but the template uses the plural form
+      ''stappen'' regardless of the number. This leads to ungrammatical Dutch in the example (e.g., ''na
+      1 simulatiestappen'' instead of ''na 1 simulatiestap''). Although the rest of the translation is
+      accurate and natural, this grammatical error in number agreement makes the instruction incorrect
+      in real usage.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[0]
+    from: 'Hoe ziet dit Conway''s Game of Life-bord eruit na {simulation_steps} simulatiestap{simulation_steps|pen}?
+      Ga uit van een Moore-buurtype en een torusvormige (omsluitende) topologie. Geef je antwoord als
+      een array van arrays, waarbij de rijen van boven naar beneden in JSON-formaat worden weergegeven.
+      (Een leeg 3×3-raster ziet er zo uit: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    to: 'Hoe ziet dit Conway''s Game of Life-bord eruit na {simulation_steps} simulatiestappen? Ga uit
+      van een Moore-buurtype en een torusvormige (omsluitende) topologie. Geef je antwoord als een JSON-array
+      van arrays, waarbij de rijen van boven naar beneden worden weergegeven. (Een leeg 3×3-raster ziet
+      er zo uit: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    reason: placeholders ['board', 'simulation_steps', 'simulation_steps|pen'] != English ['board', 'simulation_steps']
+      (T2)
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+prompt_templates:
+- 'Hoe ziet dit Conway''s Game of Life-bord eruit na {simulation_steps} simulatiestappen? Ga uit van een
+  Moore-buurtype en een torusvormige (omsluitende) topologie. Geef je antwoord als een JSON-array van
+  arrays, waarbij de rijen van boven naar beneden worden weergegeven. (Een leeg 3×3-raster ziet er zo
+  uit: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+  {board}.'

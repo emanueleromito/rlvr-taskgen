@@ -1,0 +1,84 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_template
+    from: 'Είσαι ειδικός στην επαγωγική συλλογιστική. Δημιούργησε μια έξοδο που να αντιστοιχεί στην δοθείσα
+      είσοδο.
+
+      Η έξοδος παράγεται εφαρμόζοντας τον ίδιο κανόνα που αντιστοιχίζει την είσοδο στην έξοδο στα παραδείγματα
+      που δίνονται. Η απάντησή σου πρέπει να είναι μια λίστα με στοιχείο/στοιχεία.
+
+      Παραδείγματα:
+
+      {examples}
+
+
+      Είσοδος: {input}
+
+      Έξοδος:
+
+      '
+    to: 'Είσαι ειδικός στην επαγωγική συλλογιστική. Δημιούργησε μια έξοδο που να αντιστοιχεί στην δοθείσα
+      είσοδο.
+
+      Η έξοδος παράγεται εφαρμόζοντας τον ίδιο κανόνα που αντιστοιχίζει την είσοδο στην έξοδο στα παραδείγματα
+      που δίνονται. Η απάντησή σου πρέπει να είναι μία λίστα από στοιχεία.
+
+      Παραδείγματα:
+
+      {examples}
+
+
+      Είσοδος: {input}
+
+      Έξοδος:
+
+      '
+    reason: The phrase 'μια λίστα με στοιχείο/στοιχεία' is unnatural and awkward in Greek. The back-translation
+      'a list with one or more elements' is correct, but the Greek construction 'στοιχείο/στοιχεία' (singular/plural
+      combined with a slash) is not standard or natural in Greek academic or instructional language. It
+      should be rephrased to something like 'μία λίστα με στοιχεία' (plural understood to include singular
+      by context) or 'μία λίστα από στοιχεία'. The current form may confuse or sound unprofessional to
+      a native Greek speaker.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_template: 'Είσαι ειδικός στην επαγωγική συλλογιστική. Δημιούργησε μια έξοδο που να αντιστοιχεί
+  στην δοθείσα είσοδο.
+
+  Η έξοδος παράγεται εφαρμόζοντας τον ίδιο κανόνα που αντιστοιχίζει την είσοδο στην έξοδο στα παραδείγματα
+  που δίνονται. Η απάντησή σου πρέπει να είναι μία λίστα από στοιχεία.
+
+  Παραδείγματα:
+
+  {examples}
+
+
+  Είσοδος: {input}
+
+  Έξοδος:
+
+  '
+example_template: 'Είσοδος {index}: {input}
+
+  Έξοδος {index}: {output}
+
+  '

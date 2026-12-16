@@ -1,0 +1,82 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_templates[0]
+    from: 'Tai yra BF (Brainf*ck) kompiuterinė programa. Koks bus jos išvesties rezultatas?
+
+
+      {bf_program}
+
+
+      Atsakykite tik tiksliu programos išvesties tekstu.'
+    to: 'Tai yra BF (Brainf*ck) kompiuterinė programa. Kokia bus jos išvestis?
+
+
+      {bf_program}
+
+
+      Atsakykite tik tikslią programos išvestį.'
+    reason: '"išvesties rezultatas" is redundant and unnatural; ''output'' alone would suffice. The phrase
+      ''Koks bus jos išvesties rezultatas?'' adds ''result'' (rezultatas) which is not in the source and
+      makes it less natural. Also, ''Atsakykite tik tiksliu programos išvesties tekstu'' uses ''tekstu''
+      (text form) which slightly alters the meaning by emphasizing ''text'' rather than just the ''output'';
+      the original does not specify ''text'', so this addition affects precision and naturalness.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: prompt_templates[0]
+    from: 'Tai yra BF (Brainf*ck) kompiuterinė programa. Kokia bus jos išvestis?
+
+
+      {bf_program}
+
+
+      Atsakykite tik tikslią programos išvestį.'
+    to: 'Tai yra BF (Brainf*ck) kompiuterinė programa. Koks jos išvesties tekstas?
+
+
+      {bf_program}
+
+
+      Pateikite tik tikslią programos išvestį.'
+    reason: The phrase 'Atsakykite tik tikslią programos išvestį' uses the accusative case 'tikslią',
+      but it should be the nominative 'tikslia' to match the predicate noun phrase in Lithuanian. The
+      correct form should be 'Atsakykite tikslia programa išvestimi' or better rephrased as 'Pateikite
+      tikslų programos išvesties tekstą' for natural, imperative instruction. As written, it is grammatically
+      incorrect and unnatural for a teacher's prompt.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_templates:
+- 'Tai yra BF (Brainf*ck) kompiuterinė programa. Koks jos išvesties tekstas?
+
+
+  {bf_program}
+
+
+  Pateikite tik tikslią programos išvestį.'
+- 'Panagrinėkite šią BF (Brainf*ck) programos kodą. Ką ji išves?
+
+
+  {bf_program}
+
+
+  Pateikite tik tikslią kodo išvestį.'

@@ -1,0 +1,92 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_template
+    from: 'Descubra a regra comum que transforma uma grelha de entrada numa grelha de saída, com base
+      nos exemplos abaixo.
+
+
+      {examples}
+
+      Abaixo está uma grelha de entrada para teste. Preveja a grelha de saída correspondente, aplicando
+      a regra que identificou.
+
+      A sua resposta final deve ser apenas o texto da grelha de saída.
+
+
+      Entrada:
+
+      {input_grid}
+
+      '
+    to: 'Descubra a regra comum que transforma uma matriz de entrada na matriz de saída correspondente,
+      com base nos exemplos abaixo.
+
+
+      {examples}
+
+      Abaixo está uma matriz de teste. Preveja a matriz de saída aplicando a regra que identificou.
+
+      A sua resposta final deve ser apenas o texto da matriz de saída.
+
+
+      Entrada:
+
+      {input_grid}
+
+      '
+    reason: The word 'grelha' is used, which is uncommon in European Portuguese for 'grid'; the more standard
+      term would be 'matriz' or 'tabela'. While 'grelha' might be understood, it's not the natural choice
+      a teacher would use. Additionally, 'grelha de entrada' and 'grelha de saída' sound repetitive and
+      slightly awkward. A more natural phrasing would use 'matriz' or simply 'entrada' and 'saída' in
+      context. The repetition of 'grelha' could confuse rather than clarify.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_template: 'Descubra a regra comum que transforma uma matriz de entrada na matriz de saída correspondente,
+  com base nos exemplos abaixo.
+
+
+  {examples}
+
+  Abaixo está uma matriz de teste. Preveja a matriz de saída aplicando a regra que identificou.
+
+  A sua resposta final deve ser apenas o texto da matriz de saída.
+
+
+  Entrada:
+
+  {input_grid}
+
+  '
+example_template: 'Exemplo {index}:
+
+
+  Entrada:
+
+  {input}
+
+  Saída:
+
+  {output}
+
+
+  '

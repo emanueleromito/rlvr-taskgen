@@ -1,0 +1,108 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'rútugrind' is not a natural or standard term in Icelandic for a grid;
+      'gitter' or 'fylki' would be more appropriate. Additionally, 'umlykjandi (tóroidal) umhverfi' translates
+      to 'wrapping (toroidal) environment', but 'umhverfi' means 'environment' or 'surroundings', which
+      is misleading in this context; the correct term should be 'topology' or 'hnitakerfi' to match the
+      technical meaning. The back-translation shows 'environment' instead of 'topology', confirming the
+      inaccuracy. Also, 'Mun þessi leikur stöðvast á eða fyrir {max_simulation_steps} skref?' uses 'fyrir'
+      which means 'before', but the original requires 'at or before', so 'á eða fyrir' is acceptable,
+      though slightly ambiguous in Icelandic. However, the bigger issue is the unnatural phrasing and
+      technical inaccuracy of key terms.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Þetta er spilaborð í "Game of Life". Leikurinn telst hafa stöðvast ef engar frumur eru á lífi.
+
+      Mun þessi leikur stöðvast eftir {max_simulation_steps} skref eða fyrr? Gera skal ráð fyrir Moore-nánd
+      (allar 8 nágrannafrumur) og víðavangi (tóroidal) umhverfi. Ef leikurinn mun stöðvast, svaraðu "True".
+      Ef hann mun ekki stöðvast, svaraðu "False".
+
+
+      Upphafsstöðu borðs:
+
+      {board}'
+    to: 'Þetta er rútugrind í "Game of Life". Leikurinn telst hafa stöðvast ef engar frumur eru á lífi.
+
+      Mun þessi leikur stöðvast innan {max_simulation_steps} skrefa? Gera skal ráð fyrir Moore-nánd (allar
+      8 nágrannafrumur) og sprettur (tóroidal) umhverfi. Ef leikurinn mun stöðvast, svaraðu "True". Ef
+      hann mun ekki stöðvast, svaraðu "False".
+
+
+      Upphafsstöðu borðsins:
+
+      {board}'
+    reason: 'The phrase ''spilaborð í "Game of Life"'' is unnatural and inaccurate; ''spilaborð'' implies
+      a board for a board game with pieces, not a cellular automaton grid. The correct and natural term
+      would be ''rútusker (grid)'' or simply ''borð'' without ''spilaborð''. Additionally, ''víðavangi
+      (tóroidal) umhverfi'' is an incorrect translation of ''wrapping (toroidal) topology'': ''víðavangi''
+      means ''expansive'' or ''wide-reaching'', not ''wrapping''. The correct term should be ''sprett''
+      or ''sprettur'' (wrap-around) or ''tóroidal'' alone with explanation. Also, ''Upphafsstöðu borðs''
+      is ungrammatical; it should be ''Upphafsstöðu borðsins'' (genitive case required). The examples
+      confirm the grammatical error in ''Upphafsstöðu borðs''. Furthermore, ''Mun þessi leikur stöðvast
+      eftir {max_simulation_steps} skref eða fyrr?'' misrepresents the original: ''at or before'' is correctly
+      ''eða fyrr'', but ''eftir'' means ''after'', which changes the meaning. It should be ''innan {max_simulation_steps}
+      skrefa'' or ''í {max_simulation_steps} eða færri skrefum'' to preserve ''at or before''. These errors
+      alter the task''s meaning and reduce clarity.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Þetta er rútugrind í "Game of Life". Leikurinn telst hafa stöðvast ef engar frumur eru á lífi.
+
+      Mun þessi leikur stöðvast innan {max_simulation_steps} skrefa? Gera skal ráð fyrir Moore-nánd (allar
+      8 nágrannafrumur) og sprettur (tóroidal) umhverfi. Ef leikurinn mun stöðvast, svaraðu "True". Ef
+      hann mun ekki stöðvast, svaraðu "False".
+
+
+      Upphafsstöðu borðsins:
+
+      {board}'
+    to: 'Þetta er rútugrind í "Game of Life". Leikurinn telst hafa stöðvast ef engar frumur eru á lífi.
+
+      Mun þessi leikur stöðvast á eða fyrir {max_simulation_steps} skref? Gera skal ráð fyrir Moore-nánd
+      (allar 8 nágrannafrumur) og umlykjandi (tóroidal) umhverfi. Ef leikurinn mun stöðvast, svaraðu "True".
+      Ef hann mun ekki stöðvast, svaraðu "False".
+
+
+      Upphafsstöða borðsins:
+
+      {board}'
+    reason: '"sprettur (tóroidal) umhverfi" is incorrect; ''sprettur'' means ''jumps'' or ''springs'',
+      which is not the right term for ''wrapping'' or ''toroidal''. The correct and natural term in Icelandic
+      for ''wrapping topology'' in this context would be something like ''sprettur'' is misleading and
+      unnatural. The phrase ''tóroidal umhverfi'' alone is too technical and not idiomatic. A better phrasing
+      would be ''sprettur'' is being used incorrectly here. Also, ''Upphafsstöðu borðsins'' is ungrammatical;
+      it should be ''Upphafsstöða borðsins'' (nominative plural) to match ''Initial board''. This error
+      appears in the examples too, so the sentence is not grammatical with the placeholder value substituted.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Þetta er rútugrind í "Game of Life". Leikurinn telst hafa stöðvast ef engar frumur
+  eru á lífi.
+
+  Mun þessi leikur stöðvast á eða fyrir {max_simulation_steps} skref? Gera skal ráð fyrir Moore-nánd (allar
+  8 nágrannafrumur) og umlykjandi (tóroidal) umhverfi. Ef leikurinn mun stöðvast, svaraðu "True". Ef hann
+  mun ekki stöðvast, svaraðu "False".
+
+
+  Upphafsstöða borðsins:
+
+  {board}'

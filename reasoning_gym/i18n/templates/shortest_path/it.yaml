@@ -1,0 +1,235 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Italian draft uses the English words "up, down, left e right" instead of translating
+      them, but the instruction says to use the English words and this is correct per requirements. However,
+      the phrase "in inglese" (in English) is added in the output instruction, which is not in the original
+      and could confuse the solver about whether the entire output must be in English or just the direction
+      words. The original specifies that the answer must use these English words but does not require
+      the rest of the output to be in English. Additionally, the back-translation and example show that
+      the Italian version adds "in inglese" (in English) in the output instruction, which is not in the
+      source and introduces a slight over-specification. This could mislead the solver into thinking language
+      choice matters beyond the direction words. Also, the Italian draft says "ad esempio: right right
+      down down up left" without translating the example directions, which is correct per requirements,
+      but the addition of "in inglese" unnecessarily emphasizes the language of the entire output. The
+      instruction should clearly state that the direction words must be in English, as required, but not
+      imply the rest of the output should be. The current phrasing risks confusion.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Il tuo compito è trovare il percorso più breve dal punto di partenza a quello di destinazione
+      in una griglia.
+
+
+      La griglia è rappresentata come una matrice con i seguenti tipi di celle:
+
+      - *: punto di partenza
+
+      - #: punto di destinazione
+
+      - O: cella libera
+
+      - X: cella bloccata
+
+
+      Devi quindi trovare il percorso più breve da * a #, muovendoti solo attraverso celle libere.
+
+
+      Puoi spostarti solo in quattro direzioni: up, down, left e right.
+
+
+      Se non esiste un percorso da * a #, scrivi semplicemente "infeasible" (senza virgolette).
+
+
+      La risposta deve essere una sequenza di direzioni che porta da * a #, ad esempio: right right down
+      down up left
+
+
+      Ora trova il percorso più breve da * a # nella seguente griglia:
+
+      {grid}
+
+      '
+    to: 'Il tuo compito è trovare il percorso più breve dal punto di partenza a quello di destinazione
+      in una griglia.
+
+
+      La griglia è rappresentata come una matrice con i seguenti tipi di celle:
+
+      - *: punto di partenza
+
+      - #: punto di destinazione
+
+      - O: cella aperta
+
+      - X: cella bloccata
+
+
+      Devi quindi trovare il percorso più breve da * a #, spostandoti solo attraverso celle aperte.
+
+
+      Puoi muoverti solo in quattro direzioni: up, down, left e right.
+
+
+      Se non esiste un percorso da * a #, scrivi semplicemente "infeasible" (senza virgolette).
+
+
+      L''output deve essere una sequenza di direzioni in inglese che porta da * a #, ad esempio: right
+      right down down up left
+
+
+      Ora trova il percorso più breve da * a # nella seguente griglia:
+
+      {grid}
+
+      '
+    reason: 'The directions ''up, down, left e right'' are left in English, but the instruction says they
+      must be used in English and this is correct; however, the phrase ''scrivi semplicemente "infeasible"''
+      is problematic because ''infeasible'' is not translated but should be kept in English as per requirements
+      — this is actually correct per the task rules. However, the bigger issue is that the Italian draft
+      uses ''cella libera'' and ''cella bloccata'', which correspond to ''open cell'' and ''blocked cell'',
+      but the original legend specifies to keep ''O'' as ''(open cell, the letter O)'' — the term ''open
+      cell'' should be reflected more clearly to avoid ambiguity. More importantly, the example output
+      instruction says ''ad esempio: right right down down up left'' — this is correct since directions
+      must be in English, but the surrounding phrasing ''la risposta deve essere una sequenza di direzioni
+      che porta da * a #'' is acceptable. However, the word ''muovendoti'' implies ''moving yourself'',
+      which introduces an unnecessary agentive perspective (''you move'') that isn''t in the original;
+      the original is more neutral: ''moving only through open cells''. This slight shift in register
+      and focus makes the translation less precise. Also, ''trova'' in ''Ora trova...'' is an imperative,
+      which matches the English ''Now, find...'', so that''s acceptable. But overall, while mostly accurate,
+      the use of ''muovendoti'' and the slightly informal tone reduce the precision. However, the critical
+      requirement — keeping *, #, O, X, and the direction words in English — is respected. After careful
+      review, the only real flaw is that ''O'' is described as ''cella libera'' (free cell) rather than
+      ''cella aperta'' (open cell), which mismatches the specified legend that says ''O'' stands for ''open
+      cell''. This is a factual deviation: ''free cell'' is not the same as ''open cell'' in technical
+      context. Therefore, the draft incorrectly renders the legend.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Il tuo compito è trovare il percorso più breve dal punto di partenza a quello di destinazione
+      in una griglia.
+
+
+      La griglia è rappresentata come una matrice con i seguenti tipi di celle:
+
+      - *: punto di partenza
+
+      - #: punto di destinazione
+
+      - O: cella aperta
+
+      - X: cella bloccata
+
+
+      Devi quindi trovare il percorso più breve da * a #, spostandoti solo attraverso celle aperte.
+
+
+      Puoi muoverti solo in quattro direzioni: up, down, left e right.
+
+
+      Se non esiste un percorso da * a #, scrivi semplicemente "infeasible" (senza virgolette).
+
+
+      L''output deve essere una sequenza di direzioni in inglese che porta da * a #, ad esempio: right
+      right down down up left
+
+
+      Ora trova il percorso più breve da * a # nella seguente griglia:
+
+      {grid}
+
+      '
+    to: 'Il tuo compito è trovare il percorso più breve dal punto di partenza a quello di destinazione
+      in una griglia.
+
+
+      La griglia è rappresentata come una matrice con i seguenti tipi di celle:
+
+      - *: punto di partenza
+
+      - #: punto di destinazione
+
+      - O: cella aperta
+
+      - X: cella bloccata
+
+
+      Devi quindi trovare il percorso più breve da * a #, spostandoti solo attraverso celle aperte.
+
+
+      Puoi muoverti solo in quattro direzioni: up, down, left e right.
+
+
+      Se non esiste un percorso da * a #, scrivi semplicemente "infeasible" (senza virgolette).
+
+
+      L''output deve essere una sequenza di direzioni in inglese che conduca da * a #, ad esempio: right
+      right down down up left
+
+
+      Ora trova il percorso più breve da * a # nella seguente griglia:
+
+      {grid}
+
+      '
+    reason: 'The phrase "up, down, left e right" mixes English direction words with Italian conjunction
+      "e" (should be "and" to match the required English format). The instruction says the directions
+      must be in English, but then uses an Italian word in the list, which is inconsistent and could confuse
+      the solver. Additionally, the phrase "una sequenza di direzioni in inglese" is redundant and slightly
+      unnatural in Italian; the simpler and more natural phrasing would be sufficient if the directions
+      were correctly presented in English. Furthermore, in the example, the sentence ''L''output deve
+      essere una sequenza di direzioni in inglese che porta da * a #'' uses ''porta'' (singular) with
+      a plural subject ''direzioni'', creating a subject-verb agreement error.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Il tuo compito è trovare il percorso più breve dal punto di partenza a quello di destinazione
+  in una griglia.
+
+
+  La griglia è rappresentata come una matrice con i seguenti tipi di celle:
+
+  - *: punto di partenza
+
+  - #: punto di destinazione
+
+  - O: cella aperta
+
+  - X: cella bloccata
+
+
+  Devi quindi trovare il percorso più breve da * a #, spostandoti solo attraverso celle aperte.
+
+
+  Puoi muoverti solo in quattro direzioni: up, down, left e right.
+
+
+  Se non esiste un percorso da * a #, scrivi semplicemente "infeasible" (senza virgolette).
+
+
+  L''output deve essere una sequenza di direzioni in inglese che conduca da * a #, ad esempio: right right
+  down down up left
+
+
+  Ora trova il percorso più breve da * a # nella seguente griglia:
+
+  {grid}
+
+  '

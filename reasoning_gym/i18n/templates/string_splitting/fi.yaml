@@ -1,0 +1,207 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Finnish draft adds a stopping condition not present in the English source:
+      ''kunnes tila (koneiden ja osien määrät) toistuu'' (until the state repeats). The English original
+      mentions stopping only when no more rules can be applied or when the iteration limit is reached.
+      This additional condition changes the task logic. Also, the phrase ''sääntöjä on sovellettu enintään
+      {max_iterations} kertaa'' (rules have been applied at most {max_iterations} times) is placed as
+      a third stopping condition connected by ''tai'', which weakens the clear instruction in the English
+      source that the iteration limit is a hard cap. The English source separates the two stopping conditions
+      with ''or'', but the Finnish combines three, altering the intended behavior. Furthermore, ''aluksi''
+      (initially) in ''Nyt sinulla on aluksi...'' is redundant and slightly confusing since ''Nyt sinulla
+      on'' already implies the starting state. The example sentence with values is grammatical, but the
+      core instruction is altered.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Purkamisinsinöörillä on käytössään vanhoja koneita A, B ja C.
+
+      Hän havaitsi, että seuraavien sääntöjen avulla hän voi saada uusia osia X, Y ja Z:
+
+      1. Yksi kone A voidaan purkaa kahdeksi osaksi X ja yhdeksi osaksi Y.
+
+      2. Kaksi konetta B voidaan purkaa yhdeksi osaksi X.
+
+      3. Kaksi konetta C voidaan purkaa yhdeksi osaksi Y.
+
+      4. Yksi kone B ja yksi kone C voidaan yhdistää yhdeksi koneeksi A.
+
+      5. Yksi osa X ja yksi osa Y voidaan yhdistää yhdeksi osaksi Z.
+
+
+      Alkuperäisillä koneiden määrillä tehtävänäsi on käydä sääntöjä 1–5 läpi järjestyksessä, soveltaen
+      kutakin sääntöä vuorollaan, kunnes yhtään sääntöä ei voida enää käyttää tai tila (koneiden ja osien
+      määrät) toistuu.
+
+      Kun olet käyttänyt sääntöä, päivitä koneiden ja osien määrät ja aloita prosessi alusta säännöstä
+      1.
+
+
+      Lopputuloksen tulee olla koneiden ja osien määrät seuraavassa järjestyksessä: A B C X Y Z.
+
+      Esimerkiksi 1 0 1 5 4 3 tarkoittaa, että sinulla on 1 kone A, 0 konetta B, 1 kone C, 5 osaa X, 4
+      osaa Y ja 3 osaa Z.
+
+
+      Nyt sinulla on {A_machine} konetta A, {B_machine} konetta B ja {C_machine} konetta C. Ilmoita koneiden
+      ja osien määrät sen jälkeen, kun olet soveltanut yllä olevia sääntöjä.
+
+      Huomio: Sääntöjä voidaan soveltaa enintään {max_iterations} kertaa. Jos sääntöjä ei voida enää käyttää
+      tai olet saavuttanut maksimimäärän iteraatioita, lopeta ja ilmoita koneiden ja osien nykyiset määrät.'
+    to: 'Purkamisinsinöörillä on käytössään vanhoja koneita A, B ja C. Hän havaitsi, että seuraavien sääntöjen
+      avulla hän voi saada uusia osia X, Y ja Z:
+
+      1. Yksi kone A voidaan purkaa kahdeksi osaksi X ja yhdeksi osaksi Y.
+
+      2. Kaksi konetta B voidaan purkaa yhdeksi osaksi X.
+
+      3. Kaksi konetta C voidaan purkaa yhdeksi osaksi Y.
+
+      4. Yksi kone B ja yksi kone C voidaan yhdistää yhdeksi koneeksi A.
+
+      5. Yksi osa X ja yksi osa Y voidaan yhdistää yhdeksi osaksi Z.
+
+
+      Sinun tehtäväsi on soveltaa sääntöjä 1–5 järjestyksessä toistuvasti, aloittaen aina säännöstä 1
+      jokaisen säännön soveltamisen jälkeen, kunnes yhtään sääntöä ei voida enää käyttää tai kunnes sääntöjä
+      on sovellettu enintään {max_iterations} kertaa.
+
+      Kun sovellat sääntöä, päivitä koneiden ja osien määrät vastaavasti ja jatka prosessia säännöstä
+      1.
+
+
+      Tuloksen tulee olla koneiden ja osien määrät seuraavassa järjestyksessä: A B C X Y Z.
+
+      Esimerkiksi 1 0 1 5 4 3 tarkoittaa, että sinulla on 1 kone A, 0 konetta B, 1 kone C, 5 osaa X, 4
+      osaa Y ja 3 osaa Z.
+
+
+      Nyt sinulla on aluksi {A_machine} konetta A, {B_machine} konetta B ja {C_machine} konetta C. Ilmoita
+      koneiden ja osien määrät sen jälkeen, kun olet soveltanut yllä olevia sääntöjä.'
+    reason: The Finnish draft incorrectly states 'käydä sääntöjä 1–5 läpi järjestyksessä, soveltaen kutakin
+      sääntöä vuorollaan' which implies applying each rule once in turn, but the original English requires
+      cycling through rules 1-5 repeatedly and restarting from rule 1 after each rule application, continuing
+      until no rule applies. The phrase 'vuorollaan' suggests a single round-robin pass, not repeated
+      cycling as required. Also, the condition 'tai tila toistuu' (or state repeats) is not in the English
+      source, which only stops when no rules apply or max iterations reached. This adds an incorrect stopping
+      condition. Furthermore, 'alkuperäisillä koneiden määrillä' is awkward and less clear than the original
+      context setup. The example handling is correct numerically, but the instruction logic is flawed.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Purkamisinsinöörillä on käytössään vanhoja koneita A, B ja C. Hän havaitsi, että seuraavien
+      sääntöjen avulla hän voi saada uusia osia X, Y ja Z:
+
+      1. Yksi kone A voidaan purkaa kahdeksi osaksi X ja yhdeksi osaksi Y.
+
+      2. Kaksi konetta B voidaan purkaa yhdeksi osaksi X.
+
+      3. Kaksi konetta C voidaan purkaa yhdeksi osaksi Y.
+
+      4. Yksi kone B ja yksi kone C voidaan yhdistää yhdeksi koneeksi A.
+
+      5. Yksi osa X ja yksi osa Y voidaan yhdistää yhdeksi osaksi Z.
+
+
+      Sinun tehtäväsi on soveltaa sääntöjä 1–5 järjestyksessä toistuvasti, aloittaen aina säännöstä 1
+      jokaisen säännön soveltamisen jälkeen, kunnes yhtään sääntöä ei voida enää käyttää tai kunnes sääntöjä
+      on sovellettu enintään {max_iterations} kertaa.
+
+      Kun sovellat sääntöä, päivitä koneiden ja osien määrät vastaavasti ja jatka prosessia säännöstä
+      1.
+
+
+      Tuloksen tulee olla koneiden ja osien määrät seuraavassa järjestyksessä: A B C X Y Z.
+
+      Esimerkiksi 1 0 1 5 4 3 tarkoittaa, että sinulla on 1 kone A, 0 konetta B, 1 kone C, 5 osaa X, 4
+      osaa Y ja 3 osaa Z.
+
+
+      Nyt sinulla on aluksi {A_machine} konetta A, {B_machine} konetta B ja {C_machine} konetta C. Ilmoita
+      koneiden ja osien määrät sen jälkeen, kun olet soveltanut yllä olevia sääntöjä.'
+    to: 'Purkamisinsinöörillä on käytössään vanhoja koneita A, B ja C. Hän havaitsi, että seuraavien sääntöjen
+      avulla hän voi saada uusia osia X, Y ja Z:
+
+      1. Yksi kone A voidaan purkaa kahdeksi osaksi X ja yhdeksi osaksi Y.
+
+      2. Kaksi konetta B voidaan purkaa yhdeksi osaksi X.
+
+      3. Kaksi konetta C voidaan purkaa yhdeksi osaksi Y.
+
+      4. Yksi kone B ja yksi kone C voidaan yhdistää yhdeksi koneeksi A.
+
+      5. Yksi osa X ja yksi osa Y voidaan yhdistää yhdeksi osaksi Z.
+
+
+      Sinun tehtäväsi on soveltaa sääntöjä 1–5 järjestyksessä toistuvasti, aloittaen aina säännöstä 1
+      jokaisen säännön soveltamisen jälkeen, kunnes yhtään sääntöä ei voida enää käyttää, kunnes tila
+      (koneiden ja osien määrät) toistuu tai kunnes sääntöjä on sovellettu enintään {max_iterations} kertaa.
+
+      Kun sovellat sääntöä, päivitä koneiden ja osien määrät vastaavasti ja jatka prosessia säännöstä
+      1.
+
+
+      Tuloksen tulee olla koneiden ja osien määrät seuraavassa järjestyksessä: A B C X Y Z.
+
+      Esimerkiksi 1 0 1 5 4 3 tarkoittaa, että sinulla on 1 kone A, 0 konetta B, 1 kone C, 5 osaa X, 4
+      osaa Y ja 3 osaa Z.
+
+
+      Nyt sinulla on aluksi {A_machine} konetta A, {B_machine} konetta B ja {C_machine} konetta C. Ilmoita
+      koneiden ja osien määrät sen jälkeen, kun olet soveltanut yllä olevia sääntöjä.'
+    reason: 'The Finnish draft omits the condition about stopping if a state (counts of each machine and
+      part type) is repeated. The English source says: ''until no more rules can be applied, or until
+      a state (counts of each machine and part type) is repeated'', but the Finnish version only mentions
+      stopping when no rule applies or when the maximum number of iterations is reached. This omission
+      changes the task logic, as detecting repeated states is part of the termination condition. Therefore,
+      the instruction is not equivalent.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Purkamisinsinöörillä on käytössään vanhoja koneita A, B ja C. Hän havaitsi, että seuraavien
+  sääntöjen avulla hän voi saada uusia osia X, Y ja Z:
+
+  1. Yksi kone A voidaan purkaa kahdeksi osaksi X ja yhdeksi osaksi Y.
+
+  2. Kaksi konetta B voidaan purkaa yhdeksi osaksi X.
+
+  3. Kaksi konetta C voidaan purkaa yhdeksi osaksi Y.
+
+  4. Yksi kone B ja yksi kone C voidaan yhdistää yhdeksi koneeksi A.
+
+  5. Yksi osa X ja yksi osa Y voidaan yhdistää yhdeksi osaksi Z.
+
+
+  Sinun tehtäväsi on soveltaa sääntöjä 1–5 järjestyksessä toistuvasti, aloittaen aina säännöstä 1 jokaisen
+  säännön soveltamisen jälkeen, kunnes yhtään sääntöä ei voida enää käyttää, kunnes tila (koneiden ja
+  osien määrät) toistuu tai kunnes sääntöjä on sovellettu enintään {max_iterations} kertaa.
+
+  Kun sovellat sääntöä, päivitä koneiden ja osien määrät vastaavasti ja jatka prosessia säännöstä 1.
+
+
+  Tuloksen tulee olla koneiden ja osien määrät seuraavassa järjestyksessä: A B C X Y Z.
+
+  Esimerkiksi 1 0 1 5 4 3 tarkoittaa, että sinulla on 1 kone A, 0 konetta B, 1 kone C, 5 osaa X, 4 osaa
+  Y ja 3 osaa Z.
+
+
+  Nyt sinulla on aluksi {A_machine} konetta A, {B_machine} konetta B ja {C_machine} konetta C. Ilmoita
+  koneiden ja osien määrät sen jälkeen, kun olet soveltanut yllä olevia sääntöjä.'

@@ -1,0 +1,102 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Máte reťazec zložený z písmen A, B, C, D a E. Vašou úlohou je vložiť znak podľa nasledujúceho
+      pravidla:
+
+      1. Ak sa v reťazci nachádza podreťazec ABCD, vložte za neho písmeno A.
+
+      2. Ak sa v reťazci nachádza podreťazec BCDE, vložte za neho písmeno B.
+
+      3. Ak sa v reťazci nachádza podreťazec CDEA, vložte za neho písmeno C.
+
+      4. Ak sa v reťazci nachádza podreťazec DEAB, vložte za neho písmeno D.
+
+      5. Ak sa v reťazci nachádza podreťazec EABC, vložte za neho písmeno E.
+
+
+      Po vložení znaku preskočte podreťazec aj vložený znak a pokračujte v hľadaní od nasledujúceho písmena.
+
+
+      Výsledkom by mal byť reťazec upravený podľa uvedeného pravidla.
+
+
+      Pre daný reťazec uveďte výsledok po vložení znakov podľa pravidla: {string}
+
+      '
+    to: 'Máte reťazec zložený z písmen A, B, C, D a E. Vašou úlohou je vložiť písmeno podľa nasledujúcich
+      pravidiel:
+
+      1. Ak sa v reťazci nachádza podreťazec ABCD, vložte za neho písmeno A.
+
+      2. Ak sa v reťazci nachádza podreťazec BCDE, vložte za neho písmeno B.
+
+      3. Ak sa v reťazci nachádza podreťazec CDEA, vložte za neho písmeno C.
+
+      4. Ak sa v reťazci nachádza podreťazec DEAB, vložte za neho písmeno D.
+
+      5. Ak sa v reťazci nachádza podreťazec EABC, vložte za neho písmeno E.
+
+
+      Po vložení písmena preskočte podreťazec aj vložené písmeno a pokračujte v hľadaní od nasledujúceho
+      písmena.
+
+
+      Výsledkom by mal byť reťazec upravený podľa uvedených pravidiel.
+
+
+      Pre daný reťazec uveďte výsledok po vložení písmen podľa pravidiel: {string}'
+    reason: The phrase 'podľa nasledujúceho pravidla' (according to the following rule) is singular, but
+      the instruction lists five distinct rules (numbered 1–5), which should be referred to in plural
+      as 'pravidlá' rather than singular 'pravidlo'. This creates a disagreement in number and may mislead
+      the solver into thinking there is only one rule. Additionally, 'znak' (character) is used generically,
+      but the rules specify inserting specific letters (A, B, C, etc.), so 'písmeno' is correct; however,
+      mixing 'znak' and 'písmeno' inconsistently ('vložiť znak', then 'vložte ... písmeno') is awkward
+      and slightly confusing. The back-translation matches the English well, but the Slovak formulation
+      loses precision in number agreement and register. Also, 'preskočte podreťazec aj vložený znak' should
+      ideally clarify 'preskočte aj podreťazec, aj vložený znak' for parallelism, though it's understandable.
+      The examples are grammatically correct with placeholders, but the core issue remains the singular
+      'pravidlo' versus multiple rules.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Máte reťazec zložený z písmen A, B, C, D a E. Vašou úlohou je vložiť písmeno podľa
+  nasledujúcich pravidiel:
+
+  1. Ak sa v reťazci nachádza podreťazec ABCD, vložte za neho písmeno A.
+
+  2. Ak sa v reťazci nachádza podreťazec BCDE, vložte za neho písmeno B.
+
+  3. Ak sa v reťazci nachádza podreťazec CDEA, vložte za neho písmeno C.
+
+  4. Ak sa v reťazci nachádza podreťazec DEAB, vložte za neho písmeno D.
+
+  5. Ak sa v reťazci nachádza podreťazec EABC, vložte za neho písmeno E.
+
+
+  Po vložení písmena preskočte podreťazec aj vložené písmeno a pokračujte v hľadaní od nasledujúceho písmena.
+
+
+  Výsledkom by mal byť reťazec upravený podľa uvedených pravidiel.
+
+
+  Pre daný reťazec uveďte výsledok po vložení písmen podľa pravidiel: {string}'

@@ -1,0 +1,55 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Hay nueve tipos distintos de bloques: [A], [B], [C], {{A}}, {{B}}, {{C}}, (A), (B)
+  y (C).
+
+  1. Un [A], un [B] y un [C] pueden combinarse para formar un {{A}}.
+
+  2. Un [A] y un [B] pueden combinarse para formar un {{C}}.
+
+  3. Un [B] y un [C] pueden combinarse para formar un {{B}}.
+
+  4. Dos [C] pueden combinarse para formar un {{C}}.
+
+  5. Un {{A}} y un {{C}} pueden combinarse para formar un (A) y un (B).
+
+  6. Dos {{B}} pueden combinarse para formar un (C).
+
+
+  Dada una cantidad inicial de bloques, tu tarea es recorrer cíclicamente las reglas 1 a 6 anteriores,
+  sintetizando nuevos bloques hasta que no se puedan aplicar más reglas o hasta que se repita un estado
+  (las cantidades de cada tipo de bloque).
+
+  ¡En caso de que se repita un estado, la respuesta es el estado anterior a la repetición!
+
+
+  El resultado debe ser la cantidad de cada tipo de bloque después de aplicar las reglas en el orden indicado.
+
+  Por ejemplo, 1 0 3 0 2 0 0 0 1 significa que tienes 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}},
+  0 (A), 0 (B) y 1 (C).
+
+
+  Ahora tienes {A_square} bloques [A], {B_square} bloques [B] y {C_square} bloques [C]. Indica la cantidad
+  de cada tipo de bloque después de aplicar las reglas anteriores.
+
+  Nota: Aplica las reglas como máximo {max_iterations} veces. Si no se pueden aplicar más reglas o si
+  has alcanzado el número máximo de iteraciones, detente y proporciona las cantidades actuales.'

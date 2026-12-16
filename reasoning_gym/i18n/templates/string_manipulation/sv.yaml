@@ -1,0 +1,84 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rule_line_template: identical to English (T9?)
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rule_line_template
+    from: '{number}. {rule}'
+    to: '{nummer}. {rule}'
+    reason: identical to English (T9?)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rule_line_template
+    from: '{nummer}. {rule}'
+    to: '{number}. {rule}'
+    reason: placeholders ['nummer', 'rule'] != English ['number', 'rule'] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Din uppgift är att upprepade gånger transformera en sträng enligt en uppsättning regler
+  tills inga fler transformationer kan utföras eller ett tillstånd upprepas.
+
+
+  Utvärdera följande regler i ordning och tillämpa den första tillämpliga regeln på strängen:
+
+  {rules}
+
+
+  När du har tillämpat en regel, upprepa processen med den nya strängen tills inga fler transformationer
+  kan utföras (dvs. strängen förändras inte) eller ett tillstånd upprepas.
+
+  Om ett tillstånd upprepas avslutas processen, och det upprepade tillståndet ignoreras (dvs. det räknas
+  inte som slutgiltigt svar). Tillståndet före det upprepade tillståndet anses då vara det slutgiltiga
+  svaret.
+
+
+  Ditt svar ska vara den slutgiltigt transformerade strängen efter att alla regler har tillämpats.
+
+
+  Transformera följande sträng enligt ovanstående regler:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Om strängens början är 'ab', ersätt den med 'ca'.
+- Om strängens slut är 'ac', ersätt det med 'cb'.
+- Om strängens början är 'bc', ta bort de två första tecknen och lägg till 'aa' i slutet.
+- Om strängens slut är 'bb', ta bort de två sista tecknen.
+- Om strängens början är 'cb', ersätt den med 'aa' och ta bort det sista tecknet.
+- Om strängens början är 'ca', ersätt den med 'bb' och lägg till 'c' i slutet.
+- Om strängens slut är 'cc', ersätt det med 'b' och lägg till 'a' i början.
+- Om strängens början är 'aa', ta bort det första tecknet.
+- Om strängen innehåller 'abc', ersätt den första förekomsten med 'cab'.
+- Om strängen innehåller 'bca', ta bort den första förekomsten helt.
+- Om strängen slutar på 'ba', ersätt det med 'ab'.
+- Om strängen börjar med 'cc', ta bort de två första tecknen.
+- Om strängen innehåller 'acb', ersätt den första förekomsten med dess omvändning ('bca').
+- Om strängen slutar på 'ca', ta bort det sista tecknet.
+- Om strängen börjar med 'bb', ta bort det andra tecknet.
+- Om strängen slutar på 'aa', ersätt det med 'cc'.
+- Om strängen innehåller 'ca' (inte i början), ta bort den första förekomsten som hittas efter det första
+  tecknet.
+- Om strängen innehåller ett jämnt antal 'b' (och minst ett 'b'), lägg till 'ab' i slutet.
+- Om strängens längd är större än 15, ta bort det mittersta tecknet.
+- Om strängen börjar med 'ac', ersätt de två första tecknen med 'zz'.

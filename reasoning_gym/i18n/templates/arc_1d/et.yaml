@@ -1,0 +1,67 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: test_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: test_template
+    from: 'Allpool on test-sisendrea. Ennusta vastav väljundrea, rakendades leitud reeglit. Kirjelda üksikasjalikult,
+      kuidas sa reegli tuletasid ja milline oli sinu mõtlemisprotsess, enne kui esitate vastuse. Lõppvastus
+      peab olema ainult test-väljundrea ise.
+
+
+      Sisend:
+
+      {input}'
+    to: 'Allpool on testi sisendrida. Ennusta vastav väljundrida, rakendades leitud reeglit. Kirjelda
+      üksikasjalikult, kuidas sa reegli tuletasid ja milline oli sinu mõtlemisprotsess, enne kui esitad
+      vastuse. Lõppvastus peab olema ainult testi väljundrida ise.
+
+
+      Sisend:
+
+      {input}'
+    reason: The phrase "esitate vastuse" uses the formal plural or impersonal form 'esitate', which does
+      not match the singular informal 'sa' used earlier in the sentence ('kuidas sa reegli tuletasid').
+      This creates a register mismatch. The correct form should be 'esita vastus' to maintain consistent
+      informal singular address. Additionally, 'test-sisendrea' and 'test-väljundrea' are slightly unnatural
+      compound forms; while understandable, native phrasing would prefer 'testi sisendrida' and 'testi
+      väljundrida' or similar. However, the main issue is the pronoun-verb agreement.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+intro: 'Leia ülesannete põhjal sisendrea ja väljundrea vahel kehtiv ühine reegel.
+
+
+  '
+example_template: 'Näide {index}:
+
+  Sisend:  {input}
+
+  Väljund: {output}
+
+
+  '
+test_template: 'Allpool on testi sisendrida. Ennusta vastav väljundrida, rakendades leitud reeglit. Kirjelda
+  üksikasjalikult, kuidas sa reegli tuletasid ja milline oli sinu mõtlemisprotsess, enne kui esitad vastuse.
+  Lõppvastus peab olema ainult testi väljundrida ise.
+
+
+  Sisend:
+
+  {input}'

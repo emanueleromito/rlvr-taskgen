@@ -1,0 +1,115 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    op_remove_col_n2: The ordinal indicator '{n}-ena' is incorrect for n=2 in Catalan; it should be 'segona'
+      for 2nd, but the pattern '{n}-ena' would produce '2ena', which is not standard. The correct form
+      for '2nd' in Catalan is 'segona', so using '{n}-ena' here creates an unnatural and incorrect ordinal.
+      The placeholder {n} is 2 in this case, and the form must reflect proper Catalan ordinals.
+    op_remove_row_n2: 'Same issue as op_remove_col_n2: ''{n}-ena'' for n=2 yields ''2ena'', which is incorrect.
+      In Catalan, ''2nd row'' should be ''segona fila'', not ''2ena fila''. The pattern fails to produce
+      the correct ordinal form for second.'
+    op_remove_row_other: The phrasing 'cada fila número {n}' and 'cada {n} files' is awkward and redundant.
+      It literally means 'every row number {n} (counting from 1, every {n} rows)', which is confusing.
+      The original English 'every {n}-th row (1-indexed)' is concise and clear; this version adds unnecessary
+      words and misrepresents the instruction by suggesting only row number {n} is removed, rather than
+      every {n}th row. Also, 'número {n}' implies a specific row, not a periodic removal.
+    op_remove_col_other: 'Same issue as op_remove_row_other: ''cada columna número {n}'' incorrectly suggests
+      removing only the column with number {n}, not every {n}th column. The clarification ''(comptant
+      des de 1, cada {n} columnes)'' is tacked on but doesn''t fix the main error. The phrasing fails
+      to convey the periodic removal intended in the original English.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: op_remove_col_n2, op_remove_col_other, op_remove_row_n2, op_remove_row_other.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: op_remove_row_n2
+    from: '- Elimina cada {n}-ena fila (indexació començant per 1)'
+    to: '- Elimina cada 2a fila (indexació començant per 1)'
+    reason: '"{n}-ena" is incorrect for n=2; in Catalan, the correct ordinal for 2nd is "2a" (feminine)
+      or "2n" (masculine), but here "fila" is feminine, so it should be "2a", not "2ena". The pattern
+      "{n}-ena" works for 1a, 3a, 4a, etc., but not for 2a. Using "{n}-ena" for n=2 produces "2ena", which
+      is ungrammatical.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: op_remove_col_n2
+    from: '- Elimina cada {n}-ena columna (indexació començant per 1)'
+    to: '- Elimina cada 2a columna (indexació començant per 1)'
+    reason: 'Same as op_remove_row_n2: "{n}-ena columna" with n=2 yields "2ena columna", but the correct
+      ordinal for 2nd (feminine) is "2a". "2ena" is not a valid ordinal in Catalan.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: op_remove_col_n2
+    from: '- Elimina cada 2a columna (indexació començant per 1)'
+    to: '- Elimina cada {n}-ena columna (1-indexada)'
+    reason: placeholders [] != English ['n'] (T2)
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: op_remove_row_n2
+    from: '- Elimina cada 2a fila (indexació començant per 1)'
+    to: '- Elimina cada {n}-ena fila (1-indexada)'
+    reason: placeholders [] != English ['n'] (T2)
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: op_remove_row_other
+    from: '- Elimina cada {n}-ena fila (indexació començant per 1)'
+    to: '- Elimina cada fila número {n} (comptant des de 1, cada {n} files)'
+    reason: The term '{n}-ena' may not be correct for all values of {n}; in Catalan, ordinal numbers have
+      irregular forms and gender agreement. For example, if {n}=3, '3-ena' should be 'tercera', not '3-ena'.
+      The construction 'cada {n}-ena fila' is unnatural and ungrammatical when instantiated with actual
+      numbers. It should use a proper ordinal expression that agrees in gender and number, or rephrase
+      to avoid incorrect morphology.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: op_remove_col_other
+    from: '- Elimina cada {n}-ena columna (indexació començant per 1)'
+    to: '- Elimina cada columna número {n} (comptant des de 1, cada {n} columnes)'
+    reason: 'Same issue as op_remove_row_other: ''cada {n}-ena columna'' is grammatically incorrect when
+      {n} is replaced by a number (e.g., 3 → ''3-ena columna'' instead of ''tercera columna''). The use
+      of ''{n}-ena'' assumes a regular suffix that doesn''t exist in Catalan for ordinals, leading to
+      unnatural and incorrect forms.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 4
+question_template: 'Per a la matriu següent:
+
+  {matrix}
+
+
+  Realitza la sèrie d''operacions següents en ordre:
+
+  - Transformació identitat, és a dir, sense cap canvi
+
+  {operations}
+
+  '
+op_rotate: '- Gira la matriu {degrees} graus en sentit horari'
+op_hmirror: '- Reflecteix la matriu horitzontalment (de dalt a baix)'
+op_vmirror: '- Reflecteix la matriu verticalment (d''esquerra a dreta)'
+op_dmirror: '- Reflecteix la matriu al llarg de la diagonal principal (transposa)'
+op_cmirror: '- Reflecteix la matriu al llarg de la contradiagonal'
+op_map: '- Substitueix cada ocurrència del dígit {a} pel dígit {b}'
+op_zero_divisible: '- Posa a zero tots els elements divisibles per {k}'
+op_crop: '- Retalla la matriu per mantenir les files {row_start} a {row_end} i les columnes {col_start}
+  a {col_end} (indexació començant per 1)'
+op_remove_row_n2: '- Elimina cada {n}-ena fila (1-indexada)'
+op_remove_row_other: '- Elimina cada fila número {n} (comptant des de 1, cada {n} files)'
+op_remove_col_n2: '- Elimina cada {n}-ena columna (1-indexada)'
+op_remove_col_other: '- Elimina cada columna número {n} (comptant des de 1, cada {n} columnes)'

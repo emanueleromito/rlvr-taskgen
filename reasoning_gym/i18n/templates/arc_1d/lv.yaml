@@ -1,0 +1,122 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: example_template, test_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: example_template
+    from: 'Piemērs {index}:
+
+      Ievade:  {input}
+
+      Izeja:   {output}
+
+
+      '
+    to: 'Piemērs {index}:
+
+      Ievade:  {input}
+
+      Izeja: {output}
+
+
+      '
+    reason: 'The Latvian template uses ''Ievade:  {input}'' with two spaces and ''Izeja:   {output}''
+      with three spaces. The English original has ''Input:  '' (two spaces after) and ''Output: '' (one
+      space after). The alignment must be preserved exactly as in the English version for consistency
+      in formatting. The extra space in ''Izeja:   '' is incorrect and breaks the required alignment.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: test_template
+    from: 'Zemāk dots testa ievades režģis. Prognozējiet atbilstošo izejas režģi, izmantojot atrastos
+      likumus. Detalizēti aprakstiet, kā esat atklājis likumu un kā veicāt loģisko secinājumu procesu,
+      pirms iesniedzat atbildi. Jūsu galīgajā atbildē jābūt tikai testa izejas režģim.
+
+
+      Ievade:
+
+      {input}'
+    to: 'Zemāk dots testa ievades režģis. Prognozējiet atbilstošo izejas režģi, piemērojot atrastos likumu.
+      Detalizēti aprakstiet, kā esat atklājis likumu un kā veicāt loģisko secināšanu, pirms iesniedziet
+      savu atbildi. Jūsu galīgajā atbildē jābūt tikai testa izejas režģim.
+
+
+      Ievade:
+
+      {input}'
+    reason: The phrase 'atradus likumus' (discovered rules) implies multiple rules, while the English
+      source says 'the rule you found', singular. This changes the meaning and may mislead the solver.
+      Additionally, 'kā veicāt loģisko secinājumu procesu' (how you perform the logical reasoning process)
+      is in the second person imperative/mood, but the Latvian verb form 'veicāt' is infinitive, creating
+      a grammatical mismatch. It should be 'kā tu veic' or 'kā veic', depending on register. The correct
+      register should be formal imperative or infinitive construction. Also, 'iesniedzat' is second person
+      plural past tense, which is inappropriate; it should be 'iesniedziet' (imperative) or rephrased
+      to infinitive for consistency. These issues affect both grammar and register.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: test_template
+    from: 'Zemāk dots testa ievades režģis. Prognozējiet atbilstošo izejas režģi, piemērojot atrastos
+      likumu. Detalizēti aprakstiet, kā esat atklājis likumu un kā veicāt loģisko secināšanu, pirms iesniedziet
+      savu atbildi. Jūsu galīgajā atbildē jābūt tikai testa izejas režģim.
+
+
+      Ievade:
+
+      {input}'
+    to: 'Zemāk dots testa ievades režģis. Prognozējiet atbilstošo izejas režģi, piemērojot likumu, ko
+      esat atklājis. Detalizēti aprakstiet, kā atklājāt likumu un kā veicāt secinājumu procesu, pirms
+      iesniedzāt savu atbildi. Jūsu galīgajā atbildē jābūt tikai testa izejas režģim.
+
+
+      Ievade:
+
+      {input}'
+    reason: The phrase 'atradenos likumu' (the discovered rule) implies the rule has already been found,
+      but the instruction should guide the solver to discover it during the task. The correct phrasing
+      should be neutral, such as 'the rule you found' or 'the underlying rule', to allow for discovery.
+      The back-translation shows 'discovered rule', which is past tense and suggests prior knowledge,
+      altering the task's intent. Additionally, 'kā veicāt loģisko secināšanu' is awkward and unnatural;
+      a more natural Latvian expression would be 'kā izveidojāt savu secinājumu' or 'kā veicāt secinājumu
+      procesu'. The phrase 'galīgajā atbildē jābūt tikai' is grammatically correct but slightly stiff;
+      however, the main issue is the implication of prior discovery of the rule, which changes the task's
+      meaning.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+intro: 'Zemāk dotajos piemēros atrodiet kopējo likumu, kas ievades režģi pārvērš izejas režģī.
+
+
+  '
+example_template: 'Piemērs {index}:
+
+  Ievade:  {input}
+
+  Izeja: {output}
+
+
+  '
+test_template: 'Zemāk dots testa ievades režģis. Prognozējiet atbilstošo izejas režģi, piemērojot likumu,
+  ko esat atklājis. Detalizēti aprakstiet, kā atklājāt likumu un kā veicāt secinājumu procesu, pirms iesniedzāt
+  savu atbildi. Jūsu galīgajā atbildē jābūt tikai testa izejas režģim.
+
+
+  Ievade:
+
+  {input}'

@@ -1,0 +1,107 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    test_template: '"greille ionchurtha tástála" is unnatural and incorrect syntax; should be something
+      like "greille tástála ionchuir" for ''test input grid''. The phrase "greille aschuir chomhfhreagrach"
+      while close, uses an awkward construction (''aschuir chomhfhreagrach'') that is not standard Irish
+      phrasing for ''corresponding output grid''. More natural would be "an greille aschuir comhfhreagrach"
+      with proper lenition and spelling. Also, "Ionchur:" as label does not match the placeholder {input}
+      formatting instruction which expects "Input:  " (two spaces); the Irish version uses a single word
+      label without alignment or spacing, breaking consistency. The instruction requires preserving the
+      exact format including spacing, which is not followed here.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: test_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: test_template
+    from: 'Tá greille ionchurtha tástála thíos. Tuairimigh an greille aschuir chomhfhreagrach trí an riail
+      a aimsíodh a chur i bhfeidhm. Déan cur síos ar conas a fuair tú amach faoin riail agus ar do phróiseas
+      smaointeoireachta go léir roimh do fhreagra a thabhairt. Níor chóir duit ach an greille aschuir
+      féin a chur mar d’fhreagra deireanach.
+
+
+      Ionchur:
+
+      {input}'
+    to: 'Tá greille ionchurtha tástála thíos. Tuairimigh an greille aschuir chomhfhreagrach trí an riail
+      a aimsíos a chur i bhfeidhm. Déan cur síos ar conas a fuair tú amach faoin riail agus ar do phróiseas
+      smaointeoireachta go léir roimh do fhreagra a thabhairt. Níor chóir duit ach an greille aschuir
+      féin a chur mar d’fhreagra deireanach.
+
+
+      Ionchur:
+
+      {input}'
+    reason: The phrase ‘an riail a aimsíodh’ (the rule found) implies the rule has already been found,
+      but in the context of the test prompt, the solver is still in the process of finding it. This creates
+      a logical inconsistency. The correct phrasing should refer to ‘the rule you found’ or ‘the rule
+      you have discovered’ using a relative clause that reflects the solver's perspective, such as ‘an
+      riail a aimsíos’ or ‘an riail a aimsíodh agat’. The current wording is misleading and breaks narrative
+      coherence.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: test_template
+    from: 'Tá greille ionchurtha tástála thíos. Tuairimigh an greille aschuir chomhfhreagrach trí an riail
+      a aimsíos a chur i bhfeidhm. Déan cur síos ar conas a fuair tú amach faoin riail agus ar do phróiseas
+      smaointeoireachta go léir roimh do fhreagra a thabhairt. Níor chóir duit ach an greille aschuir
+      féin a chur mar d’fhreagra deireanach.
+
+
+      Ionchur:
+
+      {input}'
+    to: 'Tá greille ionchurtha tástála thíos. Tuairimigh an greille aschuir chomhfhreagrach trí an riail
+      a fuair tú a chur i bhfeidhm. Déan cur síos ar conas a fuair tú amach faoin riail agus ar do phróiseas
+      smaointeoireachta go léir roimh do fhreagra a thabhairt. Níor chóir duit ach an greille aschuir
+      féin a chur mar d’fhreagra deireanach.
+
+
+      Ionchur:
+
+      {input}'
+    reason: 'The phrase ''an riail a aimsíos'' ("the rule you found") is incorrect because ''aimsíos''
+      is the imperative form of ''aimsigh'' (find), so ''a aimsíos'' implies a command ("find the rule")
+      rather than referring to a rule already found. This distorts the meaning: the English asks the solver
+      to apply a rule they have already discovered, but the Irish draft uses a grammatical form that suggests
+      they should find it now. The correct phrasing should be something like ''an riail a aimsigh tú''
+      or ''an riail a fuair tú''. This error affects both meaning and naturalness.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+intro: 'Aimsigh an riail choiteann a mhapeálann greille ionchurtha go greille aschuir, de réir na samplaí
+  thíos.
+
+
+  '
+example_template: 'Sampla {index}:
+
+  Ionchur:  {input}
+
+  Aschur: {output}
+
+
+  '
+test_template: 'Tá greille ionchurtha tástála thíos. Tuairimigh an greille aschuir chomhfhreagrach trí
+  an riail a fuair tú a chur i bhfeidhm. Déan cur síos ar conas a fuair tú amach faoin riail agus ar do
+  phróiseas smaointeoireachta go léir roimh do fhreagra a thabhairt. Níor chóir duit ach an greille aschuir
+  féin a chur mar d’fhreagra deireanach.
+
+
+  Ionchur:
+
+  {input}'

@@ -1,0 +1,259 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Dutch draft incorrectly states ''waarbij je na elke toepassing van een regel
+      opnieuw begint bij regel 1'' and ''ga daarna direct terug naar regel 1'', which implies returning
+      to rule 1 after every rule application, but the original English specifies cycling through rules
+      1-5 in order and only restarting from rule 1 after a rule is applied, not unconditionally after
+      each application. This changes the rule priority logic. Additionally, ''exausting one rule at a
+      time'' in the English is mistranslated in spirit: the Dutch does not clearly convey that you exhaust
+      a rule (apply it repeatedly) before moving on; instead it suggests only applying one rule once per
+      cycle. The phrase ''pas telkens één regel toe als deze van toepassing is'' suggests checking rules
+      sequentially but applying only one per cycle, which aligns partially, but the key nuance of ''exhausting''
+      a rule (i.e., applying it as long as possible in one go) is missing. Thus, the instruction differs
+      in meaning and could lead to incorrect solver behavior.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Een demontage-ingenieur heeft oude machines A, B en C.
+
+      Hij heeft ontdekt dat hij via de volgende regels nieuwe onderdelen X, Y en Z kan verkrijgen:
+
+      1. Eén eenheid van machine A kan worden gedemonteerd in twee eenheden van onderdeel X en één eenheid
+      van onderdeel Y.
+
+      2. Twee eenheden van machine B kunnen worden gedemonteerd in één eenheid van onderdeel X.
+
+      3. Twee eenheden van machine C kunnen worden gedemonteerd in één eenheid van onderdeel Y.
+
+      4. Eén eenheid van machine B en één eenheid van machine C kunnen worden gecombineerd tot één eenheid
+      van machine A.
+
+      5. Eén eenheid van onderdeel X en één eenheid van onderdeel Y kunnen worden gecombineerd tot één
+      eenheid van onderdeel Z.
+
+
+      Gegeven een bepaald aantal initiële machines is het jouw taak om de regels 1 tot en met 5 cyclisch
+      toe te passen, waarbij je telkens één regel volledig uitput, totdat geen enkele regel meer kan worden
+      toegepast of totdat een toestand (aantallen van elk type machine en onderdeel) zich herhaalt.
+
+      Nadat je een regel hebt toegepast, werk je de aantallen van elk type machine en onderdeel bij en
+      begin je opnieuw bij regel 1.
+
+
+      De uitkomst moet het aantal van elk type machine en onderdeel zijn nadat de regels volledig zijn
+      toegepast, in de volgende volgorde: A B C X Y Z.
+
+      Bijvoorbeeld: 1 0 1 5 4 3 betekent dat je 1 machine A, 0 machines B, 1 machine C, 5 onderdelen X,
+      4 onderdelen Y en 3 onderdelen Z hebt.
+
+
+      Je begint met {A_machine} machine A, {B_machine} machine B en {C_machine} machine C. Geef het aantal
+      van elk type machine en onderdeel nadat de bovenstaande regels zijn toegepast.
+
+      Let op: Pas de regels maximaal {max_iterations} keer toe. Als de regels niet meer kunnen worden
+      toegepast of als je het maximale aantal iteraties hebt bereikt, stop dan en geef de huidige aantallen
+      van elk type machine en onderdeel.'
+    to: 'Een demontage-ingenieur heeft oude machines A, B en C.
+
+      Hij heeft ontdekt dat hij via de volgende regels nieuwe onderdelen X, Y en Z kan verkrijgen:
+
+      1. Eén eenheid van machine A kan worden gedemonteerd in twee eenheden van onderdeel X en één eenheid
+      van onderdeel Y.
+
+      2. Twee eenheden van machine B kunnen worden gedemonteerd in één eenheid van onderdeel X.
+
+      3. Twee eenheden van machine C kunnen worden gedemonteerd in één eenheid van onderdeel Y.
+
+      4. Eén eenheid van machine B en één eenheid van machine C kunnen worden gecombineerd tot één eenheid
+      van machine A.
+
+      5. Eén eenheid van onderdeel X en één eenheid van onderdeel Y kunnen worden gecombineerd tot één
+      eenheid van onderdeel Z.
+
+
+      Gegeven een bepaald aantal initiële machines is het jouw taak om de regels 1 tot en met 5 cyclisch
+      toe te passen. Pas elke regel herhaaldelijk toe zolang deze van toepassing is, voordat je doorgaat
+      naar de volgende regel. Dit proces herhaal je totdat geen enkele regel meer kan worden toegepast
+      of totdat een toestand (aantallen van elk type machine en onderdeel) zich herhaalt.
+
+      Nadat je een regel hebt toegepast, werk je de aantallen van elk type machine en onderdeel bij en
+      begin je opnieuw bij regel 1.
+
+
+      De uitkomst moet het aantal van elk type machine en onderdeel zijn nadat de regels volledig zijn
+      toegepast, in de volgende volgorde: A B C X Y Z.
+
+      Bijvoorbeeld: 1 0 1 5 4 3 betekent dat je 1 machine A, 0 machines B, 1 machine C, 5 onderdelen X,
+      4 onderdelen Y en 3 onderdelen Z hebt.
+
+
+      Je begint met {A_machine} machine A, {B_machine} machine B en {C_machine} machine C. Geef het aantal
+      van elk type machine en onderdeel nadat de bovenstaande regels zijn toegepast.
+
+      Let op: Pas de regels maximaal {max_iterations} keer toe. Als de regels niet meer kunnen worden
+      toegepast of als je het maximale aantal iteraties hebt bereikt, stop dan en geef de huidige aantallen
+      van elk type machine en onderdeel.'
+    reason: The phrase 'telkens één regel volledig uitput' is problematic. The word 'uitput' (exhaust)
+      is used here in a technical sense meaning to apply a rule until it can no longer be applied, but
+      in Dutch, 'uitputten' literally means 'to exhaust' or 'to tire out', which is unnatural and misleading
+      in this context. The correct and more natural phrasing would be 'een regel volledig toepassen totdat
+      deze niet meer toepasbaar is' or 'een regel herhaaldelijk toepassen zolang deze geldt'. The current
+      phrasing may confuse students because 'uitputten' does not clearly convey the intended iterative
+      application of a rule until exhaustion in the computational sense. Additionally, 'machines B' in
+      the example uses plural 'machines' after '0', but the Dutch text uses 'machine B' (singular) after
+      '0', which is grammatically incorrect — it should be '0 machines B' to match number agreement.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Een demontage-ingenieur heeft oude machines A, B en C.
+
+      Hij heeft ontdekt dat hij via de volgende regels nieuwe onderdelen X, Y en Z kan verkrijgen:
+
+      1. Eén eenheid van machine A kan worden gedemonteerd in twee eenheden van onderdeel X en één eenheid
+      van onderdeel Y.
+
+      2. Twee eenheden van machine B kunnen worden gedemonteerd in één eenheid van onderdeel X.
+
+      3. Twee eenheden van machine C kunnen worden gedemonteerd in één eenheid van onderdeel Y.
+
+      4. Eén eenheid van machine B en één eenheid van machine C kunnen worden gecombineerd tot één eenheid
+      van machine A.
+
+      5. Eén eenheid van onderdeel X en één eenheid van onderdeel Y kunnen worden gecombineerd tot één
+      eenheid van onderdeel Z.
+
+
+      Gegeven een bepaald aantal initiële machines is het jouw taak om de regels 1 tot en met 5 cyclisch
+      toe te passen. Pas elke regel herhaaldelijk toe zolang deze van toepassing is, voordat je doorgaat
+      naar de volgende regel. Dit proces herhaal je totdat geen enkele regel meer kan worden toegepast
+      of totdat een toestand (aantallen van elk type machine en onderdeel) zich herhaalt.
+
+      Nadat je een regel hebt toegepast, werk je de aantallen van elk type machine en onderdeel bij en
+      begin je opnieuw bij regel 1.
+
+
+      De uitkomst moet het aantal van elk type machine en onderdeel zijn nadat de regels volledig zijn
+      toegepast, in de volgende volgorde: A B C X Y Z.
+
+      Bijvoorbeeld: 1 0 1 5 4 3 betekent dat je 1 machine A, 0 machines B, 1 machine C, 5 onderdelen X,
+      4 onderdelen Y en 3 onderdelen Z hebt.
+
+
+      Je begint met {A_machine} machine A, {B_machine} machine B en {C_machine} machine C. Geef het aantal
+      van elk type machine en onderdeel nadat de bovenstaande regels zijn toegepast.
+
+      Let op: Pas de regels maximaal {max_iterations} keer toe. Als de regels niet meer kunnen worden
+      toegepast of als je het maximale aantal iteraties hebt bereikt, stop dan en geef de huidige aantallen
+      van elk type machine en onderdeel.'
+    to: 'Een demontage-ingenieur heeft oude machines A, B en C.
+
+      Hij heeft ontdekt dat hij via de volgende regels nieuwe onderdelen X, Y en Z kan verkrijgen:
+
+      1. Eén eenheid van machine A kan worden gedemonteerd in twee eenheden van onderdeel X en één eenheid
+      van onderdeel Y.
+
+      2. Twee eenheden van machine B kunnen worden gedemonteerd in één eenheid van onderdeel X.
+
+      3. Twee eenheden van machine C kunnen worden gedemonteerd in één eenheid van onderdeel Y.
+
+      4. Eén eenheid van machine B en één eenheid van machine C kunnen worden gecombineerd tot één eenheid
+      van machine A.
+
+      5. Eén eenheid van onderdeel X en één eenheid van onderdeel Y kunnen worden gecombineerd tot één
+      eenheid van onderdeel Z.
+
+
+      Gegeven een bepaald aantal initiële machines is het jouw taak om de regels 1 tot en met 5 cyclisch
+      toe te passen, waarbij je na elke toepassing van een regel opnieuw begint bij regel 1. Pas telkens
+      één regel toe als deze van toepassing is, en ga daarna direct terug naar regel 1. Dit proces herhaal
+      je totdat geen enkele regel meer kan worden toegepast of totdat een toestand (aantallen van elk
+      type machine en onderdeel) zich herhaalt.
+
+      Nadat je een regel hebt toegepast, werk je de aantallen van elk type machine en onderdeel bij en
+      begin je opnieuw bij regel 1.
+
+
+      De uitkomst moet het aantal van elk type machine en onderdeel zijn nadat de regels volledig zijn
+      toegepast, in de volgende volgorde: A B C X Y Z.
+
+      Bijvoorbeeld: 1 0 1 5 4 3 betekent dat je 1 machine A, 0 machines B, 1 machine C, 5 onderdelen X,
+      4 onderdelen Y en 3 onderdelen Z hebt.
+
+
+      Je begint met {A_machine} machine A, {B_machine} machine B en {C_machine} machine C. Geef het aantal
+      van elk type machine en onderdeel nadat de bovenstaande regels zijn toegepast.
+
+      Let op: Pas de regels maximaal {max_iterations} keer toe. Als de regels niet meer kunnen worden
+      toegepast of als je het maximale aantal iteraties hebt bereikt, stop dan en geef de huidige aantallen
+      van elk type machine en onderdeel.'
+    reason: 'The Dutch draft changes the rule application order logic: it says ''Pas elke regel herhaaldelijk
+      toe zolang deze van toepassing is, voordat je doorgaat naar de volgende regel'', which means to
+      exhaust one rule completely before moving to the next, but the English source and back-translation
+      specify to ''cycle through rules 1-5, restarting from rule 1 after each use'', meaning only one
+      application per rule before returning to rule 1. This discrepancy alters the solver''s strategy
+      and outcome. Additionally, ''herhaaldelijk'' and ''dit proces herhaal je'' suggest repeating the
+      entire cycle only after exhausting a rule, which conflicts with the required priority: after each
+      single rule application, restart from rule 1. The instruction should emphasize cycling one rule
+      at a time, not exhausting a rule fully before proceeding.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Een demontage-ingenieur heeft oude machines A, B en C.
+
+  Hij heeft ontdekt dat hij via de volgende regels nieuwe onderdelen X, Y en Z kan verkrijgen:
+
+  1. Eén eenheid van machine A kan worden gedemonteerd in twee eenheden van onderdeel X en één eenheid
+  van onderdeel Y.
+
+  2. Twee eenheden van machine B kunnen worden gedemonteerd in één eenheid van onderdeel X.
+
+  3. Twee eenheden van machine C kunnen worden gedemonteerd in één eenheid van onderdeel Y.
+
+  4. Eén eenheid van machine B en één eenheid van machine C kunnen worden gecombineerd tot één eenheid
+  van machine A.
+
+  5. Eén eenheid van onderdeel X en één eenheid van onderdeel Y kunnen worden gecombineerd tot één eenheid
+  van onderdeel Z.
+
+
+  Gegeven een bepaald aantal initiële machines is het jouw taak om de regels 1 tot en met 5 cyclisch toe
+  te passen, waarbij je na elke toepassing van een regel opnieuw begint bij regel 1. Pas telkens één regel
+  toe als deze van toepassing is, en ga daarna direct terug naar regel 1. Dit proces herhaal je totdat
+  geen enkele regel meer kan worden toegepast of totdat een toestand (aantallen van elk type machine en
+  onderdeel) zich herhaalt.
+
+  Nadat je een regel hebt toegepast, werk je de aantallen van elk type machine en onderdeel bij en begin
+  je opnieuw bij regel 1.
+
+
+  De uitkomst moet het aantal van elk type machine en onderdeel zijn nadat de regels volledig zijn toegepast,
+  in de volgende volgorde: A B C X Y Z.
+
+  Bijvoorbeeld: 1 0 1 5 4 3 betekent dat je 1 machine A, 0 machines B, 1 machine C, 5 onderdelen X, 4
+  onderdelen Y en 3 onderdelen Z hebt.
+
+
+  Je begint met {A_machine} machine A, {B_machine} machine B en {C_machine} machine C. Geef het aantal
+  van elk type machine en onderdeel nadat de bovenstaande regels zijn toegepast.
+
+  Let op: Pas de regels maximaal {max_iterations} keer toe. Als de regels niet meer kunnen worden toegepast
+  of als je het maximale aantal iteraties hebt bereikt, stop dan en geef de huidige aantallen van elk
+  type machine en onderdeel.'

@@ -1,0 +1,137 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'En demonteringsingeniør har gamle maskiner A, B og C.
+
+      Han har funnet ut at han kan skaffe nye deler X, Y og Z ved å følge disse reglene:
+
+      1. Én enhet av maskin A kan demonteres til to enheter av del X og én enhet av del Y.
+
+      2. To enheter av maskin B kan demonteres til én enhet av del X.
+
+      3. To enheter av maskin C kan demonteres til én enhet av del Y.
+
+      4. Én enhet av maskin B og én enhet av maskin C kan settes sammen til én enhet av maskin A.
+
+      5. Én enhet av del X og én enhet av del Y kan settes sammen til én enhet av del Z.
+
+
+      Gitt et visst antall maskiner i utgangspunktet, skal du gå gjennom reglene 1–5 i rekkefølge, én
+      regel om gangen, og fortsette til ingen flere regler kan brukes eller til en tilstand (antall av
+      hver maskin og del) gjentar seg.
+
+      Etter at du har brukt en regel, oppdaterer du antallet av hver maskin og del, og starter deretter
+      prosessen på nytt fra regel 1.
+
+
+      Resultatet skal være antallet av hver maskin og del etter at reglene er brukt fullstendig, i følgende
+      rekkefølge: A B C X Y Z.
+
+      For eksempel betyr 1 0 1 5 4 3 at du har 1 maskin A, 0 maskiner B, 1 maskin C, 5 deler X, 4 deler
+      Y og 3 deler Z.
+
+
+      Nå har du {A_machine} maskin A, {B_machine} maskin B og {C_machine} maskin C. Oppgi antallet av
+      hver maskin og del etter at reglene ovenfor er brukt.
+
+      Merk: Bruk reglene maksimalt {max_iterations} ganger. Hvis reglene ikke kan brukes lenger, eller
+      hvis du har nådd maksimalt antall iterasjoner, stopper du og oppgir det gjeldende antallet av hver
+      maskin og del.'
+    to: 'En demonteringsingeniør har gamle maskiner A, B og C.
+
+      Han har oppdaget at han kan skaffe nye deler X, Y og Z ved å følge disse reglene:
+
+      1. Én enhet av maskin A kan demonteres til to enheter av del X og én enhet av del Y.
+
+      2. To enheter av maskin B kan demonteres til én enhet av del X.
+
+      3. To enheter av maskin C kan demonteres til én enhet av del Y.
+
+      4. Én enhet av maskin B og én enhet av maskin C kan settes sammen til én enhet av maskin A.
+
+      5. Én enhet av del X og én enhet av del Y kan settes sammen til én enhet av del Z.
+
+
+      Gitt et visst antall maskiner i utgangspunktet, skal du bruke reglene i syklisk rekkefølge fra 1
+      til 5. Etter hver regel du bruker, oppdaterer du antallet av hver maskin og del, og starter deretter
+      på nytt fra regel 1. Fortsett denne prosessen til ingen regler lenger kan brukes, eller til en tilstand
+      (antall av hver maskin og del) gjentar seg.
+
+
+      Resultatet skal være antallet av hver maskin og del etter at reglene er brukt i følgende rekkefølge:
+      A B C X Y Z.
+
+      For eksempel betyr 1 0 1 5 4 3 at du har 1 maskin A, 0 maskiner B, 1 maskin C, 5 deler X, 4 deler
+      Y og 3 deler Z.
+
+
+      Nå har du {A_machine} maskin A, {B_machine} maskin B og {C_machine} maskin C. Oppgi antallet av
+      hver maskin og del etter at reglene ovenfor er brukt.
+
+      Merk: Bruk reglene maksimalt {max_iterations} ganger. Hvis ingen regler kan brukes eller hvis du
+      har nådd maksimalt antall iterasjoner, stopper du og oppgir det gjeldende antallet av hver maskin
+      og del.'
+    reason: The phrase 'gå gjennom reglene 1–5 i rekkefølge, én regel om gangen' implies checking each
+      rule in sequence only once per cycle, but the original English requires cycling through rules 1-5
+      repeatedly, restarting from rule 1 after each rule application. The Norwegian back-translation and
+      draft both fail to clearly convey that after applying any rule, the process must restart from rule
+      1 — instead, it suggests a single pass through the rules until none apply, which could be interpreted
+      as checking each rule only once in order. This changes the intended algorithm. Additionally, 'brukt
+      fullstendig' (fully applied) is vague and does not capture the precise iterative, priority-based
+      cycling mechanism. The instruction should emphasize repeatedly cycling through rules 1 to 5 starting
+      from 1 after each rule application, which is critical to the task logic.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'En demonteringsingeniør har gamle maskiner A, B og C.
+
+  Han har oppdaget at han kan skaffe nye deler X, Y og Z ved å følge disse reglene:
+
+  1. Én enhet av maskin A kan demonteres til to enheter av del X og én enhet av del Y.
+
+  2. To enheter av maskin B kan demonteres til én enhet av del X.
+
+  3. To enheter av maskin C kan demonteres til én enhet av del Y.
+
+  4. Én enhet av maskin B og én enhet av maskin C kan settes sammen til én enhet av maskin A.
+
+  5. Én enhet av del X og én enhet av del Y kan settes sammen til én enhet av del Z.
+
+
+  Gitt et visst antall maskiner i utgangspunktet, skal du bruke reglene i syklisk rekkefølge fra 1 til
+  5. Etter hver regel du bruker, oppdaterer du antallet av hver maskin og del, og starter deretter på
+  nytt fra regel 1. Fortsett denne prosessen til ingen regler lenger kan brukes, eller til en tilstand
+  (antall av hver maskin og del) gjentar seg.
+
+
+  Resultatet skal være antallet av hver maskin og del etter at reglene er brukt i følgende rekkefølge:
+  A B C X Y Z.
+
+  For eksempel betyr 1 0 1 5 4 3 at du har 1 maskin A, 0 maskiner B, 1 maskin C, 5 deler X, 4 deler Y
+  og 3 deler Z.
+
+
+  Nå har du {A_machine} maskin A, {B_machine} maskin B og {C_machine} maskin C. Oppgi antallet av hver
+  maskin og del etter at reglene ovenfor er brukt.
+
+  Merk: Bruk reglene maksimalt {max_iterations} ganger. Hvis ingen regler kan brukes eller hvis du har
+  nådd maksimalt antall iterasjoner, stopper du og oppgir det gjeldende antallet av hver maskin og del.'

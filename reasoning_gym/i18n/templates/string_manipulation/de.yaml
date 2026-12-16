@@ -1,0 +1,87 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rule_line_template: identical to English (T9?)
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rule_line_template
+    from: '{number}. {rule}'
+    to: '{Nummer}. {rule}'
+    reason: identical to English (T9?)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rule_line_template
+    from: '{Nummer}. {rule}'
+    to: '{number}. {rule}'
+    reason: placeholders ['Nummer', 'rule'] != English ['number', 'rule'] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Deine Aufgabe ist es, eine Zeichenkette nach einer Reihe von Regeln so lange umzuformen,
+  bis keine weiteren Änderungen mehr möglich sind oder ein Zustand wiederholt wird.
+
+
+  Wende die folgenden Regeln der Reihe nach an und führe die erste zutreffende Regel auf die Zeichenkette
+  aus:
+
+  {rules}
+
+
+  Sobald du eine Regel angewendet hast, wiederhole den Vorgang mit der neuen Zeichenkette, bis keine weiteren
+  Umformungen mehr möglich sind (d. h., die Zeichenkette sich nicht mehr ändert) oder ein Zustand wiederholt
+  wird.
+
+  Falls ein Zustand wiederholt auftritt, wird der Prozess abgebrochen, und der wiederholte Zustand wird
+  verworfen (d. h., er gilt nicht als Endergebnis). Der Zustand vor dem wiederholten Zustand ist dann
+  das Endergebnis.
+
+
+  Gib die endgültig umgeformte Zeichenkette nach Anwendung aller Regeln aus.
+
+
+  Forme die folgende Zeichenkette nach den oben genannten Regeln um:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Falls die Zeichenkette mit 'ab' beginnt, ersetze dies durch 'ca'.
+- Falls die Zeichenkette auf 'ac' endet, ersetze dies durch 'cb'.
+- Falls die Zeichenkette mit 'bc' beginnt, lösche die ersten beiden Zeichen und hänge 'aa' am Ende an.
+- Falls die Zeichenkette auf 'bb' endet, lösche die letzten beiden Zeichen.
+- Falls die Zeichenkette mit 'cb' beginnt, ersetze dies durch 'aa' und lösche das letzte Zeichen.
+- Falls die Zeichenkette mit 'ca' beginnt, ersetze dies durch 'bb' und hänge 'c' am Ende an.
+- Falls die Zeichenkette auf 'cc' endet, ersetze dies durch 'b' und füge 'a' am Anfang ein.
+- Falls die Zeichenkette mit 'aa' beginnt, entferne das erste Zeichen.
+- Falls die Zeichenkette 'abc' enthält, ersetze das erste Vorkommen durch 'cab'.
+- Falls die Zeichenkette 'bca' enthält, lösche das erste Vorkommen vollständig.
+- Falls die Zeichenkette auf 'ba' endet, ersetze dies durch 'ab'.
+- Falls die Zeichenkette mit 'cc' beginnt, entferne die ersten beiden Zeichen.
+- Falls die Zeichenkette 'acb' enthält, ersetze das erste Vorkommen durch seine Umkehrung ('bca').
+- Falls die Zeichenkette auf 'ca' endet, entferne das letzte Zeichen.
+- Falls die Zeichenkette mit 'bb' beginnt, entferne das zweite Zeichen.
+- Falls die Zeichenkette auf 'aa' endet, ersetze dies durch 'cc'.
+- Falls die Zeichenkette 'ca' enthält (nicht am Anfang), entferne das erste Vorkommen nach dem ersten
+  Zeichen.
+- Falls die Zeichenkette eine gerade Anzahl an 'b's enthält (und mindestens ein 'b'), hänge 'ab' am Ende
+  an.
+- Falls die Länge der Zeichenkette größer als 15 ist, entferne das mittlere Zeichen.
+- Falls die Zeichenkette mit 'ac' beginnt, ersetze die ersten beiden Zeichen durch 'zz'.

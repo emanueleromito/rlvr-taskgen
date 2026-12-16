@@ -1,0 +1,234 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"редом проверавате и примењујете правила од 1 до 5, почевши увек од правила 1
+      након сваке примене било ког правила" is ambiguous and does not clearly convey the required cycling
+      priority: after each rule application, restart from rule 1 and check rules 1 through 5 in order
+      until one applies. The phrase "почевши увек од правила 1 након сваке примене" suggests restarting
+      from rule 1, which is correct, but "редом проверавате и примењујете правила од 1 до 5" may be interpreted
+      as applying all rules in sequence per cycle, rather than applying only the first applicable rule
+      and then restarting from 1. The English source specifies to "cycle through the rules 1-5, exhausting
+      one rule at a time", meaning only one rule is applied per iteration, then restart from rule 1. The
+      Serbian version risks misinterpretation as applying multiple rules per full pass. Also, "исход"
+      or "резултат" should reflect final counts after rule exhaustion, but the flow implies possible misreading
+      of the loop logic. Additionally, in the example, "2 машина A" is incorrect grammar; it should be
+      "2 машине A" (plural), showing lack of proper case agreement. This affects naturalness and correctness.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Инжењер за демонтажу поседује старе машине A, B и C.
+
+      Открио је да може да добије серију нових делова X, Y, Z применом следећих правила:
+
+      1. Једна машина A може се демонтирати у два дела X и један део Y.
+
+      2. Две машине B могу се демонтирати у један део X.
+
+      3. Две машине C могу се демонтирати у један део Y.
+
+      4. Једна машина B и једна машина C могу се комбиновати у једну машину A.
+
+      5. Један део X и један део Y могу се комбиновати у један део Z.
+
+
+      За дати почетни број машина, ваш задатак је да континуирано пролазите кроз правила 1–5, примењујући
+      по једно правило истовремено, све док се више ниједно правило не може применити или док се не понови
+      нека претходна комбинација (број машина и делова).
+
+      Након примене неког правила, ажурирајте број машина и делова, а затим поново почните од правила
+      1.
+
+
+      Резултат треба да буде број машина и делова након исцрпне примене правила, по следећем редоследу:
+      A B C X Y Z.
+
+      На пример, 1 0 1 5 4 3 значи да имате 1 машину A, 0 машина B, 1 машину C, 5 делова X, 4 дела Y и
+      3 дела Z.
+
+
+      Сада имате {A_machine} машина A, {B_machine} машина B и {C_machine} машина C. Одредите број машина
+      и делова након примене наведених правила.
+
+      Напомена: Правила примењујте највише {max_iterations} пута. Ако се више правила не могу применити
+      или сте достигли максимални број итерација, зауставите се и наведите тренутни број машина и делова.'
+    to: 'Инжењер за демонтажу поседује старе машине A, B и C.
+
+      Открио је да може да добије серију нових делова X, Y, Z применом следећих правила:
+
+      1. Једна машина A може се демонтирати у два дела X и један део Y.
+
+      2. Две машине B могу се демонтирати у један део X.
+
+      3. Две машине C могу се демонтирати у један део Y.
+
+      4. Једна машина B и једна машина C могу се комбиновати у једну машину A.
+
+      5. Један део X и један део Y могу се комбиновати у један део Z.
+
+
+      За дати почетни број машина, ваш задатак је да континуирано пролазите кроз правила од 1 до 5, примењујући
+      их редом, једно по једно, све док се више ниједно правило не може применити или док се не понови
+      неко претходно стање (број машина и делова).
+
+      Након примене сваког правила, ажурирајте број машина и делова, а затим поново почните од правила
+      1.
+
+
+      Резултат треба да буде број машина и делова након исцрпне примене правила, по следећем редоследу:
+      A B C X Y Z.
+
+      На пример, 1 0 1 5 4 3 значи да имате 1 машину A, 0 машина B, 1 машину C, 5 делова X, 4 дела Y и
+      3 дела Z.
+
+
+      Сада имате {A_machine} машина A, {B_machine} машина B и {C_machine} машина C. Одредите број машина
+      и делова након примене наведених правила.
+
+      Напомена: Правила примењујте највише {max_iterations} пута. Ако се више правила не могу применити
+      или сте достигли максимални број итерација, зауставите се и наведите тренутни број машина и делова.'
+    reason: '"примењујући по једно правило истовремено" incorrectly translates to ''applying one rule
+      simultaneously'', which is contradictory and misleading. The original English says to apply rules
+      in order, one at a time, restarting from rule 1 after each application. The phrase ''истовремено''
+      (simultaneously) suggests concurrency, which changes the meaning. Also, ''претходна комбинација
+      (број машина и делова)'' refers to a ''previous combination'', but the original specifies ''a state
+      is repeated'', meaning any prior state, not necessarily the immediate previous one — this could
+      mislead the solver. Additionally, in the example, ''2 машина A'' should be ''2 машине A'' to match
+      grammatical case and number agreement; the current form is ungrammatical. These issues affect both
+      accuracy and naturalness.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Инжењер за демонтажу поседује старе машине A, B и C.
+
+      Открио је да може да добије серију нових делова X, Y, Z применом следећих правила:
+
+      1. Једна машина A може се демонтирати у два дела X и један део Y.
+
+      2. Две машине B могу се демонтирати у један део X.
+
+      3. Две машине C могу се демонтирати у један део Y.
+
+      4. Једна машина B и једна машина C могу се комбиновати у једну машину A.
+
+      5. Један део X и један део Y могу се комбиновати у један део Z.
+
+
+      За дати почетни број машина, ваш задатак је да континуирано пролазите кроз правила од 1 до 5, примењујући
+      их редом, једно по једно, све док се више ниједно правило не може применити или док се не понови
+      неко претходно стање (број машина и делова).
+
+      Након примене сваког правила, ажурирајте број машина и делова, а затим поново почните од правила
+      1.
+
+
+      Резултат треба да буде број машина и делова након исцрпне примене правила, по следећем редоследу:
+      A B C X Y Z.
+
+      На пример, 1 0 1 5 4 3 значи да имате 1 машину A, 0 машина B, 1 машину C, 5 делова X, 4 дела Y и
+      3 дела Z.
+
+
+      Сада имате {A_machine} машина A, {B_machine} машина B и {C_machine} машина C. Одредите број машина
+      и делова након примене наведених правила.
+
+      Напомена: Правила примењујте највише {max_iterations} пута. Ако се више правила не могу применити
+      или сте достигли максимални број итерација, зауставите се и наведите тренутни број машина и делова.'
+    to: 'Инжењер за демонтажу поседује старе машине A, B и C. Открио је да може да добије нове делове
+      X, Y и Z применом следећих правила:
+
+      1. Једна машина A може се демонтирати у два дела X и један део Y.
+
+      2. Две машине B могу се демонтирати у један део X.
+
+      3. Две машине C могу се демонтирати у један део Y.
+
+      4. Једна машина B и једна машина C могу се комбиновати у једну машину A.
+
+      5. Један део X и један део Y могу се комбиновати у један део Z.
+
+
+      За дати почетни број машина, ваш задатак је да редом проверавате и примењујете правила од 1 до 5,
+      почевши увек од правила 1 након сваке примене било ког правила. Процес се наставља све док се више
+      ниједно правило не може применити или док се не понови исто стање (број машина и делова).
+
+      Након сваке примене правила, одмах ажурирајте број машина и делова и поново почните проверу од правила
+      1.
+
+
+      Резултат треба да буде број машина и делова након завршетка процеса, по следећем редоследу: A B
+      C X Y Z.
+
+      На пример, 1 0 1 5 4 3 значи да имате 1 машину A, 0 машина B, 1 машину C, 5 делова X, 4 дела Y и
+      3 дела Z.
+
+
+      Сада имате {A_machine} машина A, {B_machine} машина B и {C_machine} машина C. Одредите број машина
+      и делова након примене наведених правила.
+
+      Напомена: Правила примењујте највише {max_iterations} пута. Ако се више ниједно правило не може
+      применити или сте достигли максимални број итерација, зауставите се и наведите тренутни број машина
+      и делова.'
+    reason: 'The phrase ''континуирано пролазите кроз правила од 1 до 5, примењујући их редом, једно по
+      једно'' suggests applying all rules in sequence once per cycle, but the original English requires
+      cycling through rules 1-5 in order and restarting from rule 1 after each rule application (i.e.,
+      priority order with immediate restart after each use). The Serbian version does not clearly convey
+      that after applying any rule, the process must restart from rule 1 — it may be interpreted as going
+      through all five rules in a fixed loop. This changes the rule application logic. Additionally, ''исцрпне
+      примене правила'' (exhaustive application) is ambiguous and does not clearly reflect the two stopping
+      conditions: unapplicable rules or repeated state. The back-translation matches the English well,
+      but the Serbian formulation lacks precision in conveying the cyclic priority mechanism essential
+      to the task.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Инжењер за демонтажу поседује старе машине A, B и C. Открио је да може да добије нове
+  делове X, Y и Z применом следећих правила:
+
+  1. Једна машина A може се демонтирати у два дела X и један део Y.
+
+  2. Две машине B могу се демонтирати у један део X.
+
+  3. Две машине C могу се демонтирати у један део Y.
+
+  4. Једна машина B и једна машина C могу се комбиновати у једну машину A.
+
+  5. Један део X и један део Y могу се комбиновати у један део Z.
+
+
+  За дати почетни број машина, ваш задатак је да редом проверавате и примењујете правила од 1 до 5, почевши
+  увек од правила 1 након сваке примене било ког правила. Процес се наставља све док се више ниједно правило
+  не може применити или док се не понови исто стање (број машина и делова).
+
+  Након сваке примене правила, одмах ажурирајте број машина и делова и поново почните проверу од правила
+  1.
+
+
+  Резултат треба да буде број машина и делова након завршетка процеса, по следећем редоследу: A B C X
+  Y Z.
+
+  На пример, 1 0 1 5 4 3 значи да имате 1 машину A, 0 машина B, 1 машину C, 5 делова X, 4 дела Y и 3 дела
+  Z.
+
+
+  Сада имате {A_machine} машина A, {B_machine} машина B и {C_machine} машина C. Одредите број машина и
+  делова након примене наведених правила.
+
+  Напомена: Правила примењујте највише {max_iterations} пута. Ако се више ниједно правило не може применити
+  или сте достигли максимални број итерација, зауставите се и наведите тренутни број машина и делова.'

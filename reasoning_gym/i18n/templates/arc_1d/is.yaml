@@ -1,0 +1,95 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: test_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: test_template
+    from: 'Hér að neðan er prófunarinntaksrúða. Spáðu fyrir um samsvarandi úttaksrúðu með því að beita
+      reglunni sem þú fannst. Lýstu ítarlega hvernig þú komst að reglunni og rökstuðningi þínum áður en
+      þú skilar svari. Lokasvarið á að vera einungis úttaksrúðan sjálf.
+
+
+      Inntak:
+
+      {input}'
+    to: 'Hér að neðan er prófunarinntak. Finndu samsvarandi úttaksrúðu með því að beita reglunni sem þú
+      uppgötvaðir. Lýstu ítarlega hvernig þú komst að reglunni og hugsunaraðferð þinni áður en þú skilar
+      svari. Lokasvarið á að vera einungis úttaksrúðan sjálf.
+
+
+      Inntak:
+
+      {input}'
+    reason: The phrase 'prófunarinntaksrúða' is unnatural and overly literal; the correct and more natural
+      term would be 'prófunardæmi' or 'prófunarinntak'. Additionally, 'spáðu fyrir um samsvarandi úttaksrúðu'
+      uses 'spáðu fyrir um' which implies prediction with uncertainty, whereas the original expects a
+      confident application of a rule. A better phrasing would be 'finndu úttaksrúðuna sem svarar inntakinu'
+      or similar. Also, 'rökstuðningi þínum' is an awkward translation of 'reasoning process'; ' hugsunargerð'
+      or ' hugsunaraðferð' would be more natural in Icelandic academic context.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: test_template
+    from: 'Hér að neðan er prófunarinntak. Finndu samsvarandi úttaksrúðu með því að beita reglunni sem
+      þú uppgötvaðir. Lýstu ítarlega hvernig þú komst að reglunni og hugsunaraðferð þinni áður en þú skilar
+      svari. Lokasvarið á að vera einungis úttaksrúðan sjálf.
+
+
+      Inntak:
+
+      {input}'
+    to: 'Hér að neðan er prófunarinntaksrúða. Spáðu fyrir um samsvarandi úttaksrúðu með því að beita reglunni
+      sem þú uppgötvaðir. Lýstu ítarlega hvernig þú komst að reglunni og rökstuðningsferli þínu áður en
+      þú sendir inn svarið. Gefðu einungis úttaksrúðuna sem lokasvar.
+
+
+      Inntak:
+
+      {input}'
+    reason: The Icelandic draft uses 'prófunarinntak' (test input) instead of 'prófunarinntaksrúða' or
+      similar to match the English 'test input grid'. The term 'rúða' (grid) is missing, which changes
+      the meaning slightly. The instruction refers to finding an 'output grid', but the input is only
+      called 'prófunarinntak' without specifying it is a grid. This could confuse the solver about the
+      nature of the input. Also, 'skilar svari' (submitting an answer) is less natural in this context;
+      'senda inn' or 'gefðu' would be more typical. Furthermore, 'Lokasvarið á að vera einungis úttaksrúðan
+      sjálf' is awkward; 'einingis úttaksrúðan' would be better without 'sjálf'. The examples confirm
+      the grammatical correctness with placeholder values, but the structural mismatch remains.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+intro: 'Finndu sameiginlega reglu sem varpar inntaksrúðu í úttaksrúðu út frá dæmunum hér að neðan.
+
+
+  '
+example_template: 'Dæmi {index}:
+
+  Inntak:  {input}
+
+  Úttak: {output}
+
+
+  '
+test_template: 'Hér að neðan er prófunarinntaksrúða. Spáðu fyrir um samsvarandi úttaksrúðu með því að
+  beita reglunni sem þú uppgötvaðir. Lýstu ítarlega hvernig þú komst að reglunni og rökstuðningsferli
+  þínu áður en þú sendir inn svarið. Gefðu einungis úttaksrúðuna sem lokasvar.
+
+
+  Inntak:
+
+  {input}'

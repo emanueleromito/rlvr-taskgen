@@ -1,0 +1,157 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"maximum- vagy átlagpoololást" implies a choice between max or average pooling,
+      but the task requires performing the specific type filled in by {pool_type}, not choosing. The phrase
+      ''maximum- vagy átlagpoololást'' in the first sentence contradicts the later instruction to perform
+      {pool_type} pooling, which is either max or average. This creates ambiguity: the student might think
+      they can choose, while the task requires a specific operation. Also, ''{pool_type}'' is inserted
+      as ''átlag poololást'' or ''max poololást'' in the examples, which is unnatural Hungarian; it should
+      be ''átlagpoololást'' or ''maxpoololást'' (as one word) or better, ''maximum poololást''/''átlagérték-poololást''
+      with proper compounding and hyphenation. The current form is both semantically misleading and stylistically
+      awkward.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Feladatod a megadott mátrixon végrehajtani max/átlag pooling műveletet.
+
+      A lépésköz megegyezik a kernel méretével, tehát a pooling régiók nem fedik át egymást.
+
+
+      Az eredményként kapott mátrixot ugyanolyan formátumban add meg, mint a bemeneti mátrixot.
+
+      A kimeneti mátrix kisebb lesz a bemeneti mátrixnál, ha a kernel mérete nagyobb, mint 1, és elemei
+      lebegőpontos számok lehetnek.
+
+      Az eredmény mátrix elemeit két tizedesjegy pontossággal add meg.
+
+
+      Végezd el a következő mátrixon a {pool_size} kernel mérettel a {pool_type} pooling műveletet:
+
+      {matrix}
+
+      '
+    to: 'Feladatod a megadott mátrixon max vagy átlagpoololást végrehajtani.
+
+      A lépésköz megegyezik a kernel méretével, így a pooling régiók nem fedik át egymást.
+
+
+      Az eredményként kapott mátrixot ugyanolyan formátumban add meg, mint a bemeneti mátrixot.
+
+      A kimeneti mátrix kisebb lesz a bemeneti mátrixnál, ha a kernel mérete nagyobb, mint 1, és elemei
+      lebegőpontos számok lehetnek.
+
+      Az eredmény mátrix elemeit két tizedesjegy pontossággal add meg.
+
+
+      Végezd el a következő mátrixon a {pool_size} kernelmérettel a {pool_type} poololást:
+
+      {matrix}
+
+      '
+    reason: The phrase 'végrehajtani max/átlag pooling műveletet' is unnatural and ungrammatical in Hungarian.
+      The correct construction would require a noun phrase in the object position with proper case marking;
+      'a megadott mátrixon' (on the given matrix) incorrectly governs the verb, leading to a case-agreement
+      issue. It should be something like 'a ... mátrixon végrehajtani a max/átlag poololást' to be grammatical.
+      Also, 'max/átlag' mixes English and Hungarian, which is not appropriate in this context — it should
+      be 'max' or 'átlag' consistently, but not both in a slash form in Hungarian. Furthermore, the slash
+      notation 'max/átlag' in Hungarian text is not natural; the instruction should either list both options
+      clearly or use a more natural construction. The examples confirm the ungrammatical structure when
+      filled in, e.g., 'a 2 kernel mérettel a átlag pooling műveletet' has incorrect article use ('a átlag')
+      and awkward word order.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Feladatod a megadott mátrixon max vagy átlagpoololást végrehajtani.
+
+      A lépésköz megegyezik a kernel méretével, így a pooling régiók nem fedik át egymást.
+
+
+      Az eredményként kapott mátrixot ugyanolyan formátumban add meg, mint a bemeneti mátrixot.
+
+      A kimeneti mátrix kisebb lesz a bemeneti mátrixnál, ha a kernel mérete nagyobb, mint 1, és elemei
+      lebegőpontos számok lehetnek.
+
+      Az eredmény mátrix elemeit két tizedesjegy pontossággal add meg.
+
+
+      Végezd el a következő mátrixon a {pool_size} kernelmérettel a {pool_type} poololást:
+
+      {matrix}
+
+      '
+    to: 'Feladatod a megadott mátrixon maximum- vagy átlagpoololást végrehajtani.
+
+      A lépésköz megegyezik a kernel méretével, így a pooling régiók nem fedik át egymást.
+
+
+      Az eredményként kapott mátrixot ugyanolyan formátumban add meg, mint a bemeneti mátrixot.
+
+      A kimeneti mátrix kisebb lesz a bemeneti mátrixnál, ha a kernel mérete nagyobb, mint 1, és elemei
+      lebegőpontos számok lehetnek.
+
+      Az eredmény mátrix elemeit 2 tizedesjegy pontossággal add meg.
+
+
+      Végezd el a következő mátrixon a {pool_size} kernelméretű {pool_type} poololást:
+
+      {matrix}
+
+      '
+    reason: '"max vagy átlagpoololást" is incorrect because the back-translation and context expect both
+      forms to be expressed in their full, proper grammatical forms as per the placeholder {pool_type},
+      which will be either ''max'' or ''average''. The Hungarian draft uses ''max'' as a loanword without
+      Hungarian inflection and combines it with ''vagy átlagpoololást'', creating a hybrid ungrammatical
+      construction. Furthermore, in the instruction sentence, ''{pool_type} poololást'' is used, but ''poololást''
+      is not the correct Hungarian rendering of ''pooling'' in a natural, native way — it should be ''poololás''
+      or better ''poololás típusa'', but more importantly, the placeholder {pool_type} must agree in case
+      and grammar. In the example, we see ''átlag poololást'' and ''max poololást'' — these are unnatural:
+      ''átlag'' should be ''átlag-'' as a prefix or ''átlagpoololás'', but splitting ''átlag poololást''
+      is incorrect. Similarly, ''max'' is left untranslated and uninflected, whereas in natural Hungarian,
+      it should be either fully adapted (e.g., ''maxpoololás'') or translated (e.g., ''maximum''). The
+      phrase "a {pool_size} kernelmérettel a {pool_type} poololást" is awkward and unidiomatic; the article
+      ''a'' before {pool_type} is incorrect when {pool_type} is a placeholder for an uninflected foreign
+      word. The correct structure would avoid stacking determiners before a foreign compound. Also, ''kernelmérettel''
+      should be ''kernelméret'' or ''kernel méret'' consistently; ''kernel'' is used untranslated, which
+      is acceptable in technical contexts, but the compounding and grammar must be consistent. The instruction
+      fails to maintain grammatical consistency when placeholders are substituted, as seen in the examples.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Feladatod a megadott mátrixon maximum- vagy átlagpoololást végrehajtani.
+
+  A lépésköz megegyezik a kernel méretével, így a pooling régiók nem fedik át egymást.
+
+
+  Az eredményként kapott mátrixot ugyanolyan formátumban add meg, mint a bemeneti mátrixot.
+
+  A kimeneti mátrix kisebb lesz a bemeneti mátrixnál, ha a kernel mérete nagyobb, mint 1, és elemei lebegőpontos
+  számok lehetnek.
+
+  Az eredmény mátrix elemeit 2 tizedesjegy pontossággal add meg.
+
+
+  Végezd el a következő mátrixon a {pool_size} kernelméretű {pool_type} poololást:
+
+  {matrix}
+
+  '
+pool_type_average: átlag
+pool_type_max: max

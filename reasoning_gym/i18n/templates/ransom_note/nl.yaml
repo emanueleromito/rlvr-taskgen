@@ -1,0 +1,110 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Gegeven twee strings die een losgeldbriefje en een tijdschrift voorstellen, geef True terug
+      als je het losgeldbriefje kunt samenstellen met de letters uit het tijdschrift, en anders False.
+
+
+      Elke letter in de tijdschriftstring mag maar één keer gebruikt worden in het losgeldbriefje.
+
+
+      Ransom note: {ransom_note}
+
+      Magazine: {magazine}
+
+      '
+    to: 'Gegeven twee strings die een losgeldbrief en een magazine voorstellen, geef True terug als je
+      de losgeldbrief kunt samenstellen met de letters uit het magazine, en anders False.
+
+
+      Elke letter in de magazine-string mag maar één keer gebruikt worden in de losgeldbrief.
+
+
+      Ransom note: {ransom_note}
+
+      Magazine: {magazine}
+
+      '
+    reason: '"tijdschriftstring" is unnatural and incorrect; the word "string" should not be combined
+      with "tijdschrift" in Dutch. It should be "de string van het tijdschrift" or "de tijdschrift-string"
+      with a hyphen if at all, but better rephrased as "de string die het tijdschrift voorstelt" or simply
+      "de magazine-string" to match the technical context. However, since the original English uses ''magazine''
+      as a metaphor, keeping ''magazine'' as a loanword in Dutch with quotes or as a proper noun would
+      be more appropriate than translating it to ''tijdschrift'', which changes the meaning (a magazine
+      in the journalistic sense is not typically associated with cut-out letters). The metaphor is lost
+      and could confuse students familiar with the classic ''ransom note'' problem. Furthermore, ''losgeldbriefje''
+      is somewhat awkward diminutive form; ''losbrief'' or ''afpersingsbrief'' would be more standard,
+      but ''losgeldbrief'' is acceptable. The main issue is the unnatural compound ''tijdschriftstring''
+      and the misleading translation of ''magazine'' as ''tijdschrift'' which distorts the intended technical
+      metaphor.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Gegeven twee strings die een losgeldbrief en een magazine voorstellen, geef True terug als
+      je de losgeldbrief kunt samenstellen met de letters uit het magazine, en anders False.
+
+
+      Elke letter in de magazine-string mag maar één keer gebruikt worden in de losgeldbrief.
+
+
+      Ransom note: {ransom_note}
+
+      Magazine: {magazine}
+
+      '
+    to: 'Gegeven twee strings die een losgeldbrief en een magazine voorstellen, geef True terug als je
+      de losgeldbrief kunt samenstellen met de letters uit het magazine, en anders False.
+
+
+      Elke letter in het magazine mag maar één keer gebruikt worden in de losgeldbrief.
+
+
+      Ransom note: {ransom_note}
+
+      Magazine: {magazine}
+
+      '
+    reason: The word 'magazine-string' is unnatural Dutch; it should be 'magazine' or 'de string van het
+      magazine' for consistency and clarity. The compound 'magazine-string' appears to be a direct loan
+      translation from English and does not fit natural Dutch phrasing. Additionally, 'de magazine-string'
+      uses the English word 'magazine' as a noun in Dutch without adaptation, which is acceptable in context,
+      but combining it with '-string' creates an awkward hybrid term. It would be better as 'de letters
+      in de magazine' or 'elke letter in de string magazine'. Furthermore, 'de magazine-string' lacks
+      proper article or determiner agreement and appears technically incorrect. The examples confirm that
+      the placeholder substitution works grammatically, but the term 'magazine-string' remains stylistically
+      and linguistically awkward.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Gegeven twee strings die een losgeldbrief en een magazine voorstellen, geef True terug
+  als je de losgeldbrief kunt samenstellen met de letters uit het magazine, en anders False.
+
+
+  Elke letter in het magazine mag maar één keer gebruikt worden in de losgeldbrief.
+
+
+  Ransom note: {ransom_note}
+
+  Magazine: {magazine}
+
+  '

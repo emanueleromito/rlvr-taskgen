@@ -1,0 +1,239 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''cykliczne stosowanie reguł od 1 do 5, sprawdzając każdą regułę po
+      kolei'' suggests checking rules in sequence, but does not clearly convey the required behavior of
+      restarting from rule 1 after each rule application, which is critical. The English original specifies
+      ''restart the process from rule 1'' explicitly after each rule use, but the Polish version only
+      says ''wróć do reguły 1 i kontynuuj proces'' — while this seems correct, the earlier phrasing ''cykliczne
+      stosowanie reguł od 1 do 5'' may imply a fixed cycle 1→2→3→4→5→1, rather than always restarting
+      from 1 after any rule is applied. This could mislead the solver about rule priority. Additionally,
+      in the example, ''2 jednostek maszyny A, 0 jednostek maszyny B i 3 jednostek maszyny C'' has incorrect
+      case agreement: should be ''2 jednostki'', ''0 jednostek'', ''3 jednostki'' — but ''jednostek''
+      is used for all, which is acceptable in plural, however ''2 jednostek'' is grammatically incorrect
+      (should be ''2 jednostki''). The number 2 requires genitive singular or nominative plural, but ''jednostek''
+      is genitive plural — so ''2 jednostki'' is correct form, not ''2 jednostek''. Thus, ''2 jednostek''
+      is a grammatical error in Polish.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Inżynier demontażu dysponuje starymi maszynami A, B i C.
+
+      Odkrył, że może uzyskać zestaw nowych części X, Y, Z, stosując następujące reguły:
+
+      1. Jedna jednostka maszyny A może zostać rozłożona na dwie jednostki części X i jedną jednostkę
+      części Y.
+
+      2. Dwie jednostki maszyny B mogą zostać rozłożone na jedną jednostkę części X.
+
+      3. Dwie jednostki maszyny C mogą zostać rozłożone na jedną jednostkę części Y.
+
+      4. Jedna jednostka maszyny B i jedna jednostka maszyny C mogą zostać połączone w jedną jednostkę
+      maszyny A.
+
+      5. Jedna jednostka części X i jedna jednostka części Y mogą zostać połączone w jedną jednostkę części
+      Z.
+
+
+      Mając określoną liczbę maszyn początkowych, twoim zadaniem jest cykliczne stosowanie reguł 1-5,
+      wykorzystując jedną regułę naraz, aż żadna reguła nie będzie mogła być już zastosowana lub do momentu
+      powtórzenia się stanu (liczby poszczególnych maszyn i części).
+
+      Po zastosowaniu reguły należy zaktualizować liczbę maszyn i części, a następnie rozpocząć proces
+      od reguły 1.
+
+
+      Wynikiem powinna być liczba poszczególnych maszyn i części po wyczerpującym zastosowaniu reguł w
+      następującej kolejności: A B C X Y Z.
+
+      Na przykład 1 0 1 5 4 3 oznacza, że masz 1 maszynę A, 0 maszyn B, 1 maszynę C, 5 części X, 4 części
+      Y i 3 części Z.
+
+
+      Aktualnie masz {A_machine} maszynę A, {B_machine} maszynę B i {C_machine} maszynę C. Podaj liczbę
+      poszczególnych maszyn i części po zastosowaniu powyższych reguł.
+
+      Uwaga: Zastosuj reguły maksymalnie {max_iterations} razy. Jeśli reguły nie mogą być już zastosowane
+      lub osiągnięto maksymalną liczbę iteracji, zatrzymaj się i podaj aktualną liczbę poszczególnych
+      maszyn i części.'
+    to: 'Inżynier demontażu dysponuje starymi maszynami A, B i C. Odkrył, że może uzyskać zestaw nowych
+      części X, Y, Z, stosując następujące reguły:
+
+      1. Jedna jednostka maszyny A może zostać rozłożona na dwie jednostki części X i jedną jednostkę
+      części Y.
+
+      2. Dwie jednostki maszyny B mogą zostać rozłożone na jedną jednostkę części X.
+
+      3. Dwie jednostki maszyny C mogą zostać rozłożone na jedną jednostkę części Y.
+
+      4. Jedna jednostka maszyny B i jedna jednostka maszyny C mogą zostać połączone w jedną jednostkę
+      maszyny A.
+
+      5. Jedna jednostka części X i jedna jednostka części Y mogą zostać połączone w jedną jednostkę części
+      Z.
+
+
+      Mając określoną liczbę maszyn początkowych, twoim zadaniem jest stosowanie reguł w kolejności od
+      1 do 5, próbując zastosować każdą regułę po kolei. Jeśli któraś reguła może być zastosowana, zaktualizuj
+      liczbę maszyn i części, a następnie rozpocznij proces ponownie od reguły 1. Kontynuuj ten proces,
+      aż żadna reguła nie będzie mogła być już zastosowana lub do momentu powtórzenia się stanu (liczby
+      poszczególnych maszyn i części).
+
+
+      Wynikiem powinna być liczba poszczególnych maszyn i części po wyczerpującym zastosowaniu reguł w
+      następującej kolejności: A B C X Y Z. Na przykład 1 0 1 5 4 3 oznacza, że masz 1 maszynę A, 0 maszyn
+      B, 1 maszynę C, 5 części X, 4 części Y i 3 części Z.
+
+
+      Aktualnie masz {A_machine} jednostek maszyny A, {B_machine} jednostek maszyny B i {C_machine} jednostek
+      maszyny C. Podaj liczbę poszczególnych maszyn i części po zastosowaniu powyższych reguł.
+
+      Uwaga: Zastosuj reguły maksymalnie {max_iterations} razy. Jeśli reguły nie mogą być już zastosowane
+      lub osiągnięto maksymalną liczbę iteracji, zatrzymaj się i podaj aktualną liczbę poszczególnych
+      maszyn i części.'
+    reason: 'The phrase ''cykliczne stosowanie reguł 1-5, wykorzystując jedną regułę naraz'' is misleading:
+      ''wykorzystując jedną regułę naraz'' suggests only one rule is ever used, which contradicts the
+      required cycling through all rules. The correct instruction is to try rules in order (1 to 5), applying
+      each if possible, and restarting from 1 after any rule is applied. Also, in the examples, the phrases
+      ''{A_machine} maszynę A'', ''{B_machine} maszynę B'', ''{C_machine} maszynę C'' use incorrect case
+      agreement: when the placeholder is a number like ''2'', it requires the correct plural form (e.g.,
+      ''2 maszyny A''), but ''maszynę'' is accusative singular feminine, which only works with ''1''.
+      For values other than 1, this results in ungrammatical Polish. The correct form should use a construction
+      that agrees with the number (e.g., ''maszyny A'' for plural, or a rephrased structure like ''masz
+      ... jednostek maszyny A'').'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Inżynier demontażu dysponuje starymi maszynami A, B i C. Odkrył, że może uzyskać zestaw nowych
+      części X, Y, Z, stosując następujące reguły:
+
+      1. Jedna jednostka maszyny A może zostać rozłożona na dwie jednostki części X i jedną jednostkę
+      części Y.
+
+      2. Dwie jednostki maszyny B mogą zostać rozłożone na jedną jednostkę części X.
+
+      3. Dwie jednostki maszyny C mogą zostać rozłożone na jedną jednostkę części Y.
+
+      4. Jedna jednostka maszyny B i jedna jednostka maszyny C mogą zostać połączone w jedną jednostkę
+      maszyny A.
+
+      5. Jedna jednostka części X i jedna jednostka części Y mogą zostać połączone w jedną jednostkę części
+      Z.
+
+
+      Mając określoną liczbę maszyn początkowych, twoim zadaniem jest stosowanie reguł w kolejności od
+      1 do 5, próbując zastosować każdą regułę po kolei. Jeśli któraś reguła może być zastosowana, zaktualizuj
+      liczbę maszyn i części, a następnie rozpocznij proces ponownie od reguły 1. Kontynuuj ten proces,
+      aż żadna reguła nie będzie mogła być już zastosowana lub do momentu powtórzenia się stanu (liczby
+      poszczególnych maszyn i części).
+
+
+      Wynikiem powinna być liczba poszczególnych maszyn i części po wyczerpującym zastosowaniu reguł w
+      następującej kolejności: A B C X Y Z. Na przykład 1 0 1 5 4 3 oznacza, że masz 1 maszynę A, 0 maszyn
+      B, 1 maszynę C, 5 części X, 4 części Y i 3 części Z.
+
+
+      Aktualnie masz {A_machine} jednostek maszyny A, {B_machine} jednostek maszyny B i {C_machine} jednostek
+      maszyny C. Podaj liczbę poszczególnych maszyn i części po zastosowaniu powyższych reguł.
+
+      Uwaga: Zastosuj reguły maksymalnie {max_iterations} razy. Jeśli reguły nie mogą być już zastosowane
+      lub osiągnięto maksymalną liczbę iteracji, zatrzymaj się i podaj aktualną liczbę poszczególnych
+      maszyn i części.'
+    to: 'Inżynier demontażu dysponuje starymi maszynami A, B i C. Odkrył, że może uzyskać zestaw nowych
+      części X, Y, Z, stosując następujące reguły:
+
+      1. Jedna jednostka maszyny A może zostać rozłożona na dwie jednostki części X i jedną jednostkę
+      części Y.
+
+      2. Dwie jednostki maszyny B mogą zostać rozłożone na jedną jednostkę części X.
+
+      3. Dwie jednostki maszyny C mogą zostać rozłożone na jedną jednostkę części Y.
+
+      4. Jedna jednostka maszyny B i jedna jednostka maszyny C mogą zostać połączone w jedną jednostkę
+      maszyny A.
+
+      5. Jedna jednostka części X i jedna jednostka części Y mogą zostać połączone w jedną jednostkę części
+      Z.
+
+
+      Mając określoną liczbę maszyn początkowych, twoim zadaniem jest cykliczne stosowanie reguł od 1
+      do 5, sprawdzając każdą regułę po kolei. Jeśli któraś reguła może być zastosowana, zaktualizuj liczbę
+      maszyn i części, a następnie wróć do reguły 1 i kontynuuj proces. Powtarzaj ten cykl, aż żadna reguła
+      nie będzie mogła być już zastosowana lub do momentu powtórzenia się stanu (liczby poszczególnych
+      maszyn i części).
+
+
+      Wynikiem powinna być liczba poszczególnych maszyn i części po wyczerpującym zastosowaniu reguł w
+      następującej kolejności: A B C X Y Z. Na przykład 1 0 1 5 4 3 oznacza, że masz 1 maszynę A, 0 maszyn
+      B, 1 maszynę C, 5 części X, 4 części Y i 3 części Z.
+
+
+      Aktualnie masz {A_machine} jednostek maszyny A, {B_machine} jednostek maszyny B i {C_machine} jednostek
+      maszyny C. Podaj liczbę poszczególnych maszyn i części po zastosowaniu powyższych reguł.
+
+      Uwaga: Zastosuj reguły maksymalnie {max_iterations} razy. Jeśli reguły nie mogą być już zastosowane
+      lub osiągnięto maksymalną liczbę iteracji, zatrzymaj się i podaj aktualną liczbę poszczególnych
+      maszyn i części.'
+    reason: The phrase 'stosowanie reguł w kolejności od 1 do 5, próbując zastosować każdą regułę po kolei'
+      is ambiguous and does not clearly convey the required behavior of cycling through rules 1-5 and
+      restarting from rule 1 after any rule is applied. The original English specifies to 'continuously
+      cycle through the rules 1-5', 'exhausting one rule at a time', and 'restart the process from rule
+      1' after each rule application, which ensures a strict round-robin priority. The Polish draft implies
+      trying each rule in turn but does not clearly require restarting from rule 1 after each successful
+      application, potentially leading to misinterpretation. Additionally, in the example with placeholders,
+      the phrases '2 jednostek maszyny A', '0 jednostek maszyny B', '3 jednostek maszyny C' are grammatically
+      incorrect — should be '2 jednostki', '0 jednostek', '3 jednostki' (mismatched case/number agreement).
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Inżynier demontażu dysponuje starymi maszynami A, B i C. Odkrył, że może uzyskać zestaw
+  nowych części X, Y, Z, stosując następujące reguły:
+
+  1. Jedna jednostka maszyny A może zostać rozłożona na dwie jednostki części X i jedną jednostkę części
+  Y.
+
+  2. Dwie jednostki maszyny B mogą zostać rozłożone na jedną jednostkę części X.
+
+  3. Dwie jednostki maszyny C mogą zostać rozłożone na jedną jednostkę części Y.
+
+  4. Jedna jednostka maszyny B i jedna jednostka maszyny C mogą zostać połączone w jedną jednostkę maszyny
+  A.
+
+  5. Jedna jednostka części X i jedna jednostka części Y mogą zostać połączone w jedną jednostkę części
+  Z.
+
+
+  Mając określoną liczbę maszyn początkowych, twoim zadaniem jest cykliczne stosowanie reguł od 1 do 5,
+  sprawdzając każdą regułę po kolei. Jeśli któraś reguła może być zastosowana, zaktualizuj liczbę maszyn
+  i części, a następnie wróć do reguły 1 i kontynuuj proces. Powtarzaj ten cykl, aż żadna reguła nie będzie
+  mogła być już zastosowana lub do momentu powtórzenia się stanu (liczby poszczególnych maszyn i części).
+
+
+  Wynikiem powinna być liczba poszczególnych maszyn i części po wyczerpującym zastosowaniu reguł w następującej
+  kolejności: A B C X Y Z. Na przykład 1 0 1 5 4 3 oznacza, że masz 1 maszynę A, 0 maszyn B, 1 maszynę
+  C, 5 części X, 4 części Y i 3 części Z.
+
+
+  Aktualnie masz {A_machine} jednostek maszyny A, {B_machine} jednostek maszyny B i {C_machine} jednostek
+  maszyny C. Podaj liczbę poszczególnych maszyn i części po zastosowaniu powyższych reguł.
+
+  Uwaga: Zastosuj reguły maksymalnie {max_iterations} razy. Jeśli reguły nie mogą być już zastosowane
+  lub osiągnięto maksymalną liczbę iteracji, zatrzymaj się i podaj aktualną liczbę poszczególnych maszyn
+  i części.'

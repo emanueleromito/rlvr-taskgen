@@ -1,0 +1,133 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Obstaja devet različnih tipov blokov: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Eden [A], eden [B] in eden [C] se lahko združijo v en {{A}}.
+
+      2. Eden [A] in eden [B] se lahko združita v en {{C}}.
+
+      3. Eden [B] in eden [C] se lahko združita v en {{B}}.
+
+      4. Dva [C] se lahko združita v en {{C}}.
+
+      5. Eden {{A}} in eden {{C}} se lahko združita v en (A) in en (B).
+
+      6. Dva {{B}} se lahko združita v en (C).
+
+
+      Za dano začetno število blokov je vaša naloga, da po vrsti preverite pravila 1–6 in izdelujete nove
+      bloke, dokler ni več mogoče uporabiti nobenega pravila ali pa se stanje (števila posameznih tipov
+      blokov) ponovi.
+
+      Če se stanje ponovi, je odgovor stanje pred ponovitvijo!
+
+
+      Rezultat naj bo število posameznih tipov blokov po uporabi zgoraj navedenih pravil.
+
+      Na primer, 1 0 3 0 2 0 0 0 1 pomeni, da imate 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}}, 0
+      (A), 0 (B) in 1 (C).
+
+
+      Imate {A_square} blokov [A], {B_square} blokov [B] in {C_square} blokov [C]. Navedite število posameznih
+      tipov blokov po uporabi zgoraj navedenih pravil.
+
+      Pozor: Pravila uporabite največ {max_iterations}-krat. Če pravila ni več mogoče uporabiti ali če
+      ste dosegli največje število iteracij, ustavite postopek in navedite trenutna števila.'
+    to: 'Obstaja devet različnih tipov blokov: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Eden [A], eden [B] in eden [C] se lahko združijo v en {{A}}.
+
+      2. Eden [A] in eden [B] se lahko združita v en {{C}}.
+
+      3. Eden [B] in eden [C] se lahko združita v en {{B}}.
+
+      4. Dva [C] se lahko združita v en {{C}}.
+
+      5. Eden {{A}} in eden {{C}} se lahko združita v en (A) in en (B).
+
+      6. Dva {{B}} se lahko združita v en (C).
+
+
+      Za dano začetno število blokov je vaša naloga, da po vrsti preverite pravila 1–6 in izdelujete nove
+      bloke, dokler ni več mogoče uporabiti nobenega pravila ali pa se stanje (števila posameznih tipov
+      blokov) ponovi.
+
+      Če se stanje ponovi, je odgovor stanje pred ponovitvijo!
+
+
+      Rezultat naj bo število posameznih tipov blokov po uporabi zgoraj navedenih pravil.
+
+      Na primer, 1 0 3 0 2 0 0 0 1 pomeni, da imate 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}}, 0
+      (A), 0 (B) in 1 (C).
+
+
+      Imate {A_square} [A], {B_square} [B] in {C_square} [C]. Navedite število posameznih tipov blokov
+      po uporabi zgoraj navedenih pravil.
+
+      Pozor: Pravila uporabite največ {max_iterations}-krat. Če pravila ni več mogoče uporabiti ali če
+      ste dosegli največje število iteracij, ustavite postopek in navedite trenutna števila.'
+    reason: 'The phrase ''{A_square} blokov [A]'' is grammatically incorrect in Slovenian because the
+      word ''blokov'' (genitive plural) does not agree with the numeral {A_square} when it is 1; for example,
+      ''1 blokov [A]'' should be ''1 [A]'' or ''1 blok [A]''. The correct form depends on the number:
+      1 requires the singular nominative (e.g., ''1 blok [A]''), 2–3–4 require genitive singular (''2
+      bloka [A]''), and 5+ require genitive plural (''5 blokov [A]''). The current draft uses ''blokov''
+      for all values, which fails to adjust for number-case agreement. This issue appears in the example
+      ''1 blokov [A], 2 blokov [B] and 3 blokov [C]'', which should be ''1 blok [A], 2 bloka [B] in 3
+      bloke [C]'' or similar, depending on exact grammar. The lack of proper number inflection makes the
+      sentence ungrammatical and unnatural in Slovenian.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Obstaja devet različnih tipov blokov: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+  1. Eden [A], eden [B] in eden [C] se lahko združijo v en {{A}}.
+
+  2. Eden [A] in eden [B] se lahko združita v en {{C}}.
+
+  3. Eden [B] in eden [C] se lahko združita v en {{B}}.
+
+  4. Dva [C] se lahko združita v en {{C}}.
+
+  5. Eden {{A}} in eden {{C}} se lahko združita v en (A) in en (B).
+
+  6. Dva {{B}} se lahko združita v en (C).
+
+
+  Za dano začetno število blokov je vaša naloga, da po vrsti preverite pravila 1–6 in izdelujete nove
+  bloke, dokler ni več mogoče uporabiti nobenega pravila ali pa se stanje (števila posameznih tipov blokov)
+  ponovi.
+
+  Če se stanje ponovi, je odgovor stanje pred ponovitvijo!
+
+
+  Rezultat naj bo število posameznih tipov blokov po uporabi zgoraj navedenih pravil.
+
+  Na primer, 1 0 3 0 2 0 0 0 1 pomeni, da imate 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}}, 0 (A),
+  0 (B) in 1 (C).
+
+
+  Imate {A_square} [A], {B_square} [B] in {C_square} [C]. Navedite število posameznih tipov blokov po
+  uporabi zgoraj navedenih pravil.
+
+  Pozor: Pravila uporabite največ {max_iterations}-krat. Če pravila ni več mogoče uporabiti ali če ste
+  dosegli največje število iteracij, ustavite postopek in navedite trenutna števila.'

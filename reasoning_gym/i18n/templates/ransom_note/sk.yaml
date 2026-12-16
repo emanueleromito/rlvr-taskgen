@@ -1,0 +1,114 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"zdroj písmen" (source of letters) is an unnatural and misleading paraphrase of
+      "magazine"; in context, "magazine" refers to a string of letters, not a publication or literal source.
+      The back-translation confirms this deviation. The original meaning is lost, as "magazine" should
+      be translated contextually as "časopis" (if literal) or kept as a technical term, but here it''s
+      abstracted incorrectly. Furthermore, "výkupné (správu)" is awkward — "správa výkupného" reverses
+      word order unnaturally. The examples preserve placeholders correctly, but the phrasing "zostaviť
+      správu výkupného z písmen vo zdroji" is stilted and not how a native Slovak teacher would phrase
+      it. The instruction should clearly and naturally convey constructing a ransom note from a string
+      (magazine), with each letter used at most once.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Máme dva reťazce predstavujúce vydieračskú správu a časopis. Vráťte True, ak je možné zostaviť
+      vydieračskú správu z písmen v časopise, inak vráťte False.
+
+
+      Každé písmeno v reťazci časopisu môžete použiť v vydieračskej správe najviac raz.
+
+
+      Vydieračská správa: {ransom_note}
+
+      Časopis: {magazine}
+
+      '
+    to: 'Dva reťazce predstavujú výdržiarsku správu a časopis. Napíšte True, ak je možné zostaviť výdržiarsku
+      správu z písmen v časopise, inak napíšte False.
+
+
+      Každé písmeno v reťazci časopisu môžete použiť vo výdržiarskej správe nanajvýš raz.
+
+
+      Výdržiarska správa: {ransom_note}
+
+      Časopis: {magazine}
+
+      '
+    reason: '"vydieračská správa" is an unnatural and incorrect translation of "ransom note"; the correct
+      and natural term in Slovak would be "výdržiarska správa" or "list s výdržou". "Vydieračská" is derived
+      from "vydierač" (extortionist), which is awkward and not idiomatic in this context. Additionally,
+      "vráťte" (imperative) does not match the original''s neutral tone of ''return'' in a programming
+      context; a better phrasing would use ''vráť True/False'' or ''napíš True/False''. Furthermore, "v
+      vydieračskej správe" contains a typo: "v v" should be "vo". The examples inherit these issues, compounding
+      the unnatural phrasing.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Dva reťazce predstavujú výdržiarsku správu a časopis. Napíšte True, ak je možné zostaviť výdržiarsku
+      správu z písmen v časopise, inak napíšte False.
+
+
+      Každé písmeno v reťazci časopisu môžete použiť vo výdržiarskej správe nanajvýš raz.
+
+
+      Výdržiarska správa: {ransom_note}
+
+      Časopis: {magazine}
+
+      '
+    to: 'Dva reťazce predstavujú výkupné (správu) a zdroj písmen. Vráťte True, ak je možné zostaviť správu
+      výkupného z písmen vo zdroji, inak vráťte False.
+
+
+      Každé písmeno v reťazci zdroja môžete použiť v správe výkupného nanajvýš raz.
+
+
+      Správa výkupného: {ransom_note}
+
+      Zdroj písmen: {magazine}
+
+      '
+    reason: '"výdržiarsku správu" and "výdržiarska správa" are incorrect translations of "ransom note";
+      the correct and commonly used term in Slovak is "výkupné" or "správa s výkupným požiadavkom", but
+      "výdržiárska" is not a standard word and appears to be a malformed derivation (possibly from "výdrž",
+      which means endurance, not ransom). This creates confusion and is not natural Slovak. Additionally,
+      "časopis" for "magazine" is correct in the literal sense (magazine as a publication), but in the
+      context of the problem, "magazine" is a technical term from the classic "ransom note" problem in
+      computer science, where it refers to a source of letters; however, using "časopis" might mislead
+      a Slovak speaker to think of a physical magazine rather than a string of characters. Despite this,
+      the main issue is the non-existent word "výdržiárska", which makes the instruction unclear and unprofessional.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Dva reťazce predstavujú výkupné (správu) a zdroj písmen. Vráťte True, ak je možné
+  zostaviť správu výkupného z písmen vo zdroji, inak vráťte False.
+
+
+  Každé písmeno v reťazci zdroja môžete použiť v správe výkupného nanajvýš raz.
+
+
+  Správa výkupného: {ransom_note}
+
+  Zdroj písmen: {magazine}
+
+  '

@@ -1,0 +1,95 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: example_template, prompt_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_template
+    from: 'Sei un esperto nel ragionamento induttivo. Genera un output corrispondente all''input dato.
+
+      L''output viene generato applicando la stessa regola che associa l''input all''output negli esempi
+      forniti. La tua risposta deve essere una lista di elemento/i.
+
+      Esempi:
+
+      {examples}
+
+
+      Input: {input}
+
+      Output:
+
+      '
+    to: 'Sei un esperto nel ragionamento induttivo. Genera un output corrispondente all''input dato.
+
+      L''output viene generato applicando la stessa regola che associa l''input all''output negli esempi
+      forniti. La tua risposta deve essere una lista di elementi.
+
+      Esempi:
+
+      {examples}
+
+
+      Input: {input}
+
+      Output:
+
+      '
+    reason: The phrase 'una lista di elemento/i' is unnatural and grammatically incorrect in Italian.
+      It should be 'una lista di elementi' to match the plural form expected in the context. The current
+      wording 'elemento/i' mixes singular and plural in a way that is not idiomatic in Italian, and 'elementi'
+      alone would be correct and natural.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: example_template
+    from: 'Input {index}: {input}
+
+      Output {index}: {output}
+
+      '
+    to: 'Ingresso {index}: {input}
+
+      Uscita {index}: {output}
+
+      '
+    reason: identical to English (T9?)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_template: 'Sei un esperto nel ragionamento induttivo. Genera un output corrispondente all''input
+  dato.
+
+  L''output viene generato applicando la stessa regola che associa l''input all''output negli esempi forniti.
+  La tua risposta deve essere una lista di elementi.
+
+  Esempi:
+
+  {examples}
+
+
+  Input: {input}
+
+  Output:
+
+  '
+example_template: 'Ingresso {index}: {input}
+
+  Uscita {index}: {output}
+
+  '

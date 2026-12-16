@@ -1,0 +1,85 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[0], prompt_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_templates[0]
+    from: 'Dette er eit BF- (Brainf*ck-) dataprogram. Kva er utdata?
+
+
+      {bf_program}
+
+
+      Svar berre med den eksakte utdata frå programmet.'
+    to: 'Dette er eit BF (Brainf*ck)-program. Kva er utdata?
+
+
+      {bf_program}
+
+
+      Svar berre med den eksakte utdata frå programmet.'
+    reason: The Norwegian word 'dataprogram' is unnatural and incorrect in this context; the correct and
+      natural term would be 'program' or 'datamaskinprogram'. 'Dataprogram' is not a standard term in
+      Norwegian Nynorsk for a Brainf*ck program, which is a type of programming language. This could confuse
+      the student about the nature of the task. Additionally, the hyphenated 'BF-' and 'Brainf*ck-' followed
+      by a space and parenthesis is awkward and not standard punctuation usage. It should be 'BF (Brainf*ck)'
+      without hyphens. The examples confirm the awkward phrasing persists when instantiated.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_templates[1]
+    from: 'Sjå på dette BF- (Brainf*ck-) kodesnutten. Kva vil han skriva ut?
+
+
+      {bf_program}
+
+
+      Gje berre den eksakte utdata frå koden.'
+    to: 'Sjå på følgjande BF (Brainf*ck)-kode. Kva blir utdata?
+
+
+      {bf_program}
+
+
+      Gje berre den eksakte utdata frå koden.'
+    reason: The phrase 'kodesnutten' implies a small code snippet, which may not reflect the potentially
+      large size of {bf_program}; this could misrepresent the task. More importantly, 'han' (he) when
+      referring to the code is grammatically incorrect and unnatural — 'det' should be used instead, as
+      'kode' is neuter. The verb 'skriva ut' is acceptable for 'output', but 'vil han skriva ut' anthropomorphizes
+      the code in an inappropriate way for a technical prompt. The back-translation shows 'print out',
+      but the original asks for 'output', which is more general. The phrasing should be more neutral and
+      accurate. Also, the hyphenation 'BF-' and 'Brainf*ck-' is again incorrect and should be 'BF (Brainf*ck)'.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_templates:
+- 'Dette er eit BF (Brainf*ck)-program. Kva er utdata?
+
+
+  {bf_program}
+
+
+  Svar berre med den eksakte utdata frå programmet.'
+- 'Sjå på følgjande BF (Brainf*ck)-kode. Kva blir utdata?
+
+
+  {bf_program}
+
+
+  Gje berre den eksakte utdata frå koden.'

@@ -1,0 +1,63 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_templates[1]
+    from: 'Hugsaðu um eftirfarandi BF (Brainf*ck) kóða. Hvað myndi hann skrifa út?
+
+
+      {bf_program}
+
+
+      Gefðu eingöngu upp nákvæma útskrift kóðans.'
+    to: 'Skoðaðu eftirfarandi BF (Brainf*ck) kóða. Hvað skrifar hann út?
+
+
+      {bf_program}
+
+
+      Gefðu eingöngu upp nákvæma útskrift kóðans.'
+    reason: '"Hugsaðu um eftirfarandi BF (Brainf*ck) kóða" – ''Hugsaðu um'' means ''think about'', which
+      is softer and less task-oriented than the imperative expectation of a direct question; in instructional
+      contexts like this, a more direct phrasing is expected. The original English ''Consider'' is a mild
+      imperative, but ''Hugsaðu um'' feels more like ''ponder'' rather than ''examine and respond to'',
+      making it less appropriate for a direct task prompt. Also, ''kóða'' is the indefinite accusative
+      singular, but ''einnig eftirfarandi kóða'' would typically expect a definite form or a more neutral
+      phrasing like ''eftirfarandi BF kóða'' without case inflection issues. However, the main issue is
+      register: ''Hugsaðu um'' is too vague and not standard for task instructions in Icelandic educational
+      contexts.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_templates:
+- 'Hér er forrit skrifað í BF (Brainf*ck). Hvað skrifar það út?
+
+
+  {bf_program}
+
+
+  Svaraðu eingöngu með nákvæmri útskrift forritsins.'
+- 'Skoðaðu eftirfarandi BF (Brainf*ck) kóða. Hvað skrifar hann út?
+
+
+  {bf_program}
+
+
+  Gefðu eingöngu upp nákvæma útskrift kóðans.'

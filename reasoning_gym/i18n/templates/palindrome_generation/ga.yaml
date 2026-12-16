@@ -1,0 +1,214 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"téacs leanúnach aonair" in the phrase "Ba chóir go mbeadh sé ina théacs leanúnach
+      aonair" is unnatural and not standard Irish phrasing; a more natural expression would be needed.
+      Additionally, "cruthú palindrom" is awkward — while understandable, it''s not idiomatic. The phrase
+      "Tá sé de chúram ort" is somewhat awkward in register; a simpler imperative like "Cruthaigh..."
+      would be more natural in instructional contexts. Also, the back-translation shows minor divergence
+      in tone and clarity, suggesting the Irish does not perfectly mirror the English. The instruction
+      to use all letters is present but could be clearer. Overall, the meaning is mostly preserved but
+      the phrasing is unnatural in several places, affecting clarity and register.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Is é do chuid oibre, ón liosta litreacha seo a leanas, frása palindróm bailí a chruthú.
+
+
+      Is frása palindróm é frása a léitear mar an gcéanna ar aghaidh is ar gcúl.
+
+
+      Má tá níos mó ná freagra amháin ar fáil, tabhair ceann amháin díobh. Caithfidh tú na litreacha go
+      léir a úsáid.
+
+
+      Níor chóir go mbeadh spásanna ná poncaíocht sa do fhreagra. Ba chóir go mbeadh sé ina shraith aonair.
+
+
+      Anois, cruthaigh palindróm bailí ó na litreacha seo a leanas: {letters}
+
+      '
+    to: 'Is é do chuid oibre, ón liosta litreacha seo a leanas, palindróm bailí a chruthú.
+
+
+      Is é palindróm ná sraith a léitear mar an gcéanna ar aghaidh is ar gcúl.
+
+
+      Má tá níos mó ná freagra amháin ar fáil, tabhair ceann amháin díobh. Caithfidh tú na litreacha go
+      léir a úsáid.
+
+
+      Níor chóir go mbeadh spásanna ná poncaíocht sa do fhreagra. Ba chóir go mbeadh sé ina shraith aonair.
+
+
+      Anois, cruthaigh palindróm bailí ó na litreacha seo a leanas: {letters}'
+    reason: The phrase 'frása palindróm' (palindrome phrase) is inaccurate and misleading — the task requires
+      forming a single string (not necessarily a phrase) from letters, not a meaningful phrase. The original
+      English says 'a valid palindrome', not 'a valid palindrome phrase'. This adds an unintended constraint
+      implying natural language words or readability, which is not required. Additionally, 'frása' (phrase)
+      contradicts 'single string with no spaces or punctuation'. The use of 'frása' makes the instruction
+      unnatural and incorrect for the task.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Is é do chuid oibre, ón liosta litreacha seo a leanas, palindróm bailí a chruthú.
+
+
+      Is é palindróm ná sraith a léitear mar an gcéanna ar aghaidh is ar gcúl.
+
+
+      Má tá níos mó ná freagra amháin ar fáil, tabhair ceann amháin díobh. Caithfidh tú na litreacha go
+      léir a úsáid.
+
+
+      Níor chóir go mbeadh spásanna ná poncaíocht sa do fhreagra. Ba chóir go mbeadh sé ina shraith aonair.
+
+
+      Anois, cruthaigh palindróm bailí ó na litreacha seo a leanas: {letters}'
+    to: 'Tá sé de chúram ort, ón liosta litreacha seo thíos, palindrom a chruthú.
+
+
+      Is é palindrom ná frása a léitear mar an gcéanna ar aghaidh is ar gcúl.
+
+
+      Má tá níos mó ná aon fhreagra amháin ar fáil, tabhair ceann amháin díobh. Ní mór duit gach litir
+      a úsáid.
+
+
+      Níor chóir go mbeadh spásanna ná poncaíocht i do fhreagra. Ba chóir go mbeadh sé ina théacs leanúnach
+      aonair.
+
+
+      Anois, cruthaigh palindrom ó na litreacha seo thíos: {letters}'
+    reason: The phrase 'Is é do chuid oibre' is unnatural and awkward in Irish; a more natural phrasing
+      would be 'Tá do chuid oibre...' or 'Ba é do chuid oibre...'. Additionally, 'palindróm bailí' uses
+      English loanword 'palindróm' instead of the Irish term 'palindrom', though this is minor. More importantly,
+      'ó na litreacha seo a leanas' in the final sentence incorrectly implies 'from the following letters'
+      as a source rather than 'using the following letters', potentially misleading the solver about using
+      all provided letters. The instruction to 'use all letters' is present but the phrasing around the
+      task setup is slightly off-register and not as clear or natural as the English original.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Is é do chuid oibre, ón liosta litreacha seo a leanas, frása palindróm bailí a chruthú.
+
+
+      Is frása palindróm é frása a léitear mar an gcéanna ar aghaidh is ar gcúl.
+
+
+      Má tá níos mó ná freagra amháin ar fáil, tabhair ceann amháin díobh. Caithfidh tú na litreacha go
+      léir a úsáid.
+
+
+      Níor chóir go mbeadh spásanna ná poncaíocht sa do fhreagra. Ba chóir go mbeadh sé ina shraith aonair.
+
+
+      Anois, cruthaigh palindróm bailí ó na litreacha seo a leanas: {letters}
+
+      '
+    to: 'Is é do chuid oibre, ón liosta litreacha seo a leanas, palindróm bailí a chruthú.
+
+
+      Is é palindróm ná sraith a léitear mar an gcéanna ar aghaidh is ar gcúl.
+
+
+      Má tá níos mó ná freagra amháin ar fáil, tabhair ceann amháin díobh. Caithfidh tú na litreacha go
+      léir a úsáid.
+
+
+      Níor chóir go mbeadh spásanna ná poncaíocht sa do fhreagra. Ba chóir go mbeadh sé ina shraith aonair.
+
+
+      Anois, cruthaigh palindróm bailí ó na litreacha seo a leanas: {letters}'
+    reason: The phrase 'frása palindróm' (palindrome phrase) is inaccurate and misleading — the task requires
+      forming a single string (not necessarily a phrase) from letters, not a meaningful phrase. The original
+      English says 'a valid palindrome', not 'a valid palindrome phrase'. This adds an unintended constraint
+      implying natural language words or readability, which is not required. Additionally, 'frása' (phrase)
+      contradicts 'single string with no spaces or punctuation'. The use of 'frása' makes the instruction
+      unnatural and incorrect for the task.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Is é do chuid oibre, ón liosta litreacha seo a leanas, palindróm bailí a chruthú.
+
+
+      Is é palindróm ná sraith a léitear mar an gcéanna ar aghaidh is ar gcúl.
+
+
+      Má tá níos mó ná freagra amháin ar fáil, tabhair ceann amháin díobh. Caithfidh tú na litreacha go
+      léir a úsáid.
+
+
+      Níor chóir go mbeadh spásanna ná poncaíocht sa do fhreagra. Ba chóir go mbeadh sé ina shraith aonair.
+
+
+      Anois, cruthaigh palindróm bailí ó na litreacha seo a leanas: {letters}'
+    to: 'Tá sé de chúram ort, ón liosta litreacha seo thíos, palindrom a chruthú.
+
+
+      Is é palindrom ná frása a léitear mar an gcéanna ar aghaidh is ar gcúl.
+
+
+      Má tá níos mó ná aon fhreagra amháin ar fáil, tabhair ceann amháin díobh. Ní mór duit gach litir
+      a úsáid.
+
+
+      Níor chóir go mbeadh spásanna ná poncaíocht i do fhreagra. Ba chóir go mbeadh sé ina théacs leanúnach
+      aonair.
+
+
+      Anois, cruthaigh palindrom ó na litreacha seo thíos: {letters}'
+    reason: The phrase 'Is é do chuid oibre' is unnatural and awkward in Irish; a more natural phrasing
+      would be 'Tá do chuid oibre...' or 'Ba é do chuid oibre...'. Additionally, 'palindróm bailí' uses
+      English loanword 'palindróm' instead of the Irish term 'palindrom', though this is minor. More importantly,
+      'ó na litreacha seo a leanas' in the final sentence incorrectly implies 'from the following letters'
+      as a source rather than 'using the following letters', potentially misleading the solver about using
+      all provided letters. The instruction to 'use all letters' is present but the phrasing around the
+      task setup is slightly off-register and not as clear or natural as the English original.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Tá sé de chúram ort, ón liosta litreacha seo thíos, palindrom a chruthú.
+
+
+  Is é palindrom ná frása a léitear mar an gcéanna ar aghaidh is ar gcúl.
+
+
+  Má tá níos mó ná aon fhreagra amháin ar fáil, tabhair ceann amháin díobh. Ní mór duit gach litir a úsáid.
+
+
+  Níor chóir go mbeadh spásanna ná poncaíocht i do fhreagra. Ba chóir go mbeadh sé ina théacs leanúnach
+  aonair.
+
+
+  Anois, cruthaigh palindrom ó na litreacha seo thíos: {letters}'

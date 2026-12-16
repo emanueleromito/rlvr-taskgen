@@ -1,0 +1,73 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: test_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: test_template
+    from: 'Unten siehst du ein Test-Eingabegitter. Sage das zugehörige Ausgabegitter voraus, indem du
+      die gefundene Regel anwendest. Erkläre ausführlich, wie du die Regel abgeleitet hast und beschreibe
+      deinen gesamten Denkprozess, bevor du deine Antwort abgibst. Deine endgültige Antwort sollte nur
+      das Test-Ausgabegitter selbst sein.
+
+
+      Eingabe:
+
+      {input}'
+    to: 'Unten siehst du das Eingabegitter für den Test. Ermittle das entsprechende Ausgabegitter, indem
+      du die von dir gefundene Regel anwendest. Erkläre detailliert, wie du die Regel abgeleitet hast,
+      und beschreibe deinen gesamten Denkprozess, bevor du deine Antwort abgibst. Deine endgültige Antwort
+      sollte nur das Test-Ausgabegitter selbst sein.
+
+
+      Eingabe:
+
+      {input}'
+    reason: The phrase "Sage das zugehörige Ausgabegitter voraus" is an unnatural and incorrect collocation
+      in German. "voraussagen" means 'to predict' but is typically not used with "Sage ... voraus" in
+      this imperative form in instructional contexts; it sounds awkward and non-idiomatic. A more natural
+      phrasing would be "Vorhersage des zugehörigen Ausgabegitters" or "Gib die Ausgabe voraus" if imperative
+      is needed, but the current construction is ungrammatical in form and register. Additionally, "Test-Eingabegitter"
+      is hyphenated unnecessarily and less clearly than the standard compound "Testeingabegitter" or simply
+      "Eingabegitter" in context. The back-translation is accurate, but the German draft fails on naturalness
+      and register.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+intro: 'Ermittle die gemeinsame Regel, die ein Eingabegitter in ein Ausgabegitter überführt, anhand der
+  folgenden Beispiele.
+
+
+  '
+example_template: 'Beispiel {index}:
+
+  Eingabe:  {input}
+
+  Ausgabe: {output}
+
+
+  '
+test_template: 'Unten siehst du das Eingabegitter für den Test. Ermittle das entsprechende Ausgabegitter,
+  indem du die von dir gefundene Regel anwendest. Erkläre detailliert, wie du die Regel abgeleitet hast,
+  und beschreibe deinen gesamten Denkprozess, bevor du deine Antwort abgibst. Deine endgültige Antwort
+  sollte nur das Test-Ausgabegitter selbst sein.
+
+
+  Eingabe:
+
+  {input}'

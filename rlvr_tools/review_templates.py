@@ -49,7 +49,7 @@ def main() -> int:
     en = yaml.safe_load((TEMPLATES / a.task / "en.yaml").read_text(encoding="utf-8"))
     en.pop("_meta", None)
     errs: list[str] = []
-    compare(en, data, rel, errs, [])
+    compare(en, data, rel, errs, [], a.lang)
     if errs:
         sys.exit("structure errors, fix before recording a review:\n" + "\n".join(errs))
 

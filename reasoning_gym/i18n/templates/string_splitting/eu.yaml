@@ -1,0 +1,228 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''arau bakoitza behin aplikatu ahal denean'' in the Basque draft translates
+      to ''each rule can be applied once when possible'', which inaccurately represents the original instruction.
+      The English source specifies to ''continuously cycle through the rules 1-5... exhausting one rule
+      at a time'', meaning that each rule should be applied repeatedly (as many times as it applies) before
+      moving to the next, not just once per cycle. This critical difference changes the solver''s behavior.
+      Additionally, ''ondoren hurrengo araura pasatuz (1. araura itzuliz arau bat aplikatu ondoren)''
+      is confusing and contradictory: it says to move to the next rule after applying one, but then says
+      to return to rule 1 after each application, which conflicts with the intended cycling logic. The
+      correct logic is to restart from rule 1 after *any* rule application, not to proceed sequentially.
+      This misrepresents the rule priority mechanism. Also, ''emaitza'' is less precise than ''irteera''
+      or ''erantzuna'' in this context, though not fatal. The example with values is grammatical and correctly
+      inflected.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Makina zaharrak desmuntatzen dituen ingeniari bat dago, A, B eta C makinak dituena.
+
+      Hurrengo arauak erabiliz, X, Y, Z pieza berriak lortu ditzakeela ikusi du:
+
+      1. Makina A bat bi X pieza eta Y pieza bat lortzeko desmuntatu daiteke.
+
+      2. Bi B makina X pieza bat lortzeko desmuntatu daitezke.
+
+      3. Bi C makina Y pieza bat lortzeko desmuntatu daitezke.
+
+      4. B makina bat eta C makina bat A makina bat lortzeko konbina daitezke.
+
+      5. X pieza bat eta Y pieza bat Z pieza bat lortzeko konbina daitezke.
+
+
+      Hasierako makina kopuru jakin batekin, zure lana 1-5 arauen artean ziklikoki mugitzea da, arau bat
+      agortuz aldi bakoitzean, araurik gehiago aplikatu ezin den arte, edo makina eta pieza kopuruen egoera
+      bat errepikatzen den arte.
+
+      Arau bat erabili ondoren, makina eta pieza kopuruak eguneratu behar dituzu, eta prozesua 1. arautik
+      hasieratik hasi.
+
+
+      Emaitza makina eta pieza mota bakoitzaren kopurua izan behar da, honako ordenan: A B C X Y Z.
+
+      Adibidez, 1 0 1 5 4 3 esatea da 1 A makina, 0 B makina, 1 C makina, 5 X pieza, 4 Y pieza eta 3 Z
+      pieza dituzula.
+
+
+      Orain, {A_machine} A makina, {B_machine} B makina eta {C_machine} C makina dituzu. Aurreko arauak
+      aplikatuz, makina eta pieza mota bakoitzaren kopurua eman.
+
+      Oharra: Arauak gehienez {max_iterations} aldiz aplikatu. Araurik gehiago aplikatu ezin bada, edo
+      gehienezko iterazio kopurura iristen bazara, gelditu eta makina eta pieza mota bakoitzaren uneko
+      kopurua eman.'
+    to: 'Makina zaharrak desmuntatzen dituen ingeniari bat dago, A, B eta C makinak dituena.
+
+      Hurrengo arauak erabiliz, X, Y, Z pieza berriak lortu ditzakeela ikusi du:
+
+      1. Makina A bat bi X pieza eta Y pieza bat lortzeko desmuntatu daiteke.
+
+      2. Bi B makina X pieza bat lortzeko desmuntatu daitezke.
+
+      3. Bi C makina Y pieza bat lortzeko desmuntatu daitezke.
+
+      4. B makina bat eta C makina bat A makina bat lortzeko konbina daitezke.
+
+      5. X pieza bat eta Y pieza bat Z pieza bat lortzeko konbina daitezke.
+
+
+      Hasierako makina kopuru jakin batekin, zure lana 1-5 arauak ordenan aplikatzea da, arau bakoitza
+      ahalik eta gehienetan erabiliz (arau hori gehiago aplikatu ezin den arte), eta ondoren hurrengo
+      araura pasatuz. Arau bat aplikatu ondoren, makina eta pieza kopuruak eguneratu behar dituzu, eta
+      prozesua 1. arautik hasieratik hasi berriro. Arauak 1-5 zikloan zehar jarraitu behar duzu, araurik
+      gehiago aplikatu ezin den arte, edo makina eta pieza kopuruen egoera bat errepikatzen den arte.
+
+
+      Emaitza makina eta pieza mota bakoitzaren kopurua izan behar da, honako ordenan: A B C X Y Z.
+
+      Adibidez, 1 0 1 5 4 3 esatea da 1 A makina, 0 B makina, 1 C makina, 5 X pieza, 4 Y pieza eta 3 Z
+      pieza dituzula.
+
+
+      Orain, {A_machine} A makina, {B_machine} B makina eta {C_machine} C makina dituzu. Aurreko arauak
+      aplikatuz, makina eta pieza mota bakoitzaren kopurua eman.
+
+      Oharra: Arauak gehienez {max_iterations} aldiz aplikatu. Araurik gehiago aplikatu ezin bada, edo
+      gehienezko iterazio kopurura iristen bazara, gelditu eta makina eta pieza mota bakoitzaren uneko
+      kopurua eman.'
+    reason: The phrase 'arau bat agortuz aldi bakoitzean' ('using one rule at a time') is misleading and
+      does not accurately convey the intended meaning of exhausting all possible applications of a rule
+      before moving to the next. The correct interpretation should be 'apply a rule as many times as possible
+      (until it can no longer be applied) before moving to the next rule in the cycle', but 'agortuz'
+      suggests merely 'using' or 'exhausting an opportunity', not repeatedly applying until no more instances
+      are possible. This could lead to misinterpretation of the rule application strategy. Additionally,
+      'ziklikoki mugitzea' ('cyclically moving') is vague without explicit mention of restarting from
+      rule 1 after each rule application, which is critical to the process. The instruction should clearly
+      state to restart from rule 1 after each update, but the current phrasing leaves this ambiguous.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Makina zaharrak desmuntatzen dituen ingeniari bat dago, A, B eta C makinak dituena.
+
+      Hurrengo arauak erabiliz, X, Y, Z pieza berriak lortu ditzakeela ikusi du:
+
+      1. Makina A bat bi X pieza eta Y pieza bat lortzeko desmuntatu daiteke.
+
+      2. Bi B makina X pieza bat lortzeko desmuntatu daitezke.
+
+      3. Bi C makina Y pieza bat lortzeko desmuntatu daitezke.
+
+      4. B makina bat eta C makina bat A makina bat lortzeko konbina daitezke.
+
+      5. X pieza bat eta Y pieza bat Z pieza bat lortzeko konbina daitezke.
+
+
+      Hasierako makina kopuru jakin batekin, zure lana 1-5 arauak ordenan aplikatzea da, arau bakoitza
+      ahalik eta gehienetan erabiliz (arau hori gehiago aplikatu ezin den arte), eta ondoren hurrengo
+      araura pasatuz. Arau bat aplikatu ondoren, makina eta pieza kopuruak eguneratu behar dituzu, eta
+      prozesua 1. arautik hasieratik hasi berriro. Arauak 1-5 zikloan zehar jarraitu behar duzu, araurik
+      gehiago aplikatu ezin den arte, edo makina eta pieza kopuruen egoera bat errepikatzen den arte.
+
+
+      Emaitza makina eta pieza mota bakoitzaren kopurua izan behar da, honako ordenan: A B C X Y Z.
+
+      Adibidez, 1 0 1 5 4 3 esatea da 1 A makina, 0 B makina, 1 C makina, 5 X pieza, 4 Y pieza eta 3 Z
+      pieza dituzula.
+
+
+      Orain, {A_machine} A makina, {B_machine} B makina eta {C_machine} C makina dituzu. Aurreko arauak
+      aplikatuz, makina eta pieza mota bakoitzaren kopurua eman.
+
+      Oharra: Arauak gehienez {max_iterations} aldiz aplikatu. Araurik gehiago aplikatu ezin bada, edo
+      gehienezko iterazio kopurura iristen bazara, gelditu eta makina eta pieza mota bakoitzaren uneko
+      kopurua eman.'
+    to: 'Makina zaharrak desmuntatzen dituen ingeniari bat dago, A, B eta C makinak dituena.
+
+      Hurrengo arauak erabiliz, X, Y, Z pieza berriak lortu ditzakeela ikusi du:
+
+      1. Makina A bat bi X pieza eta Y pieza bat lortzeko desmuntatu daiteke.
+
+      2. Bi B makina X pieza bat lortzeko desmuntatu daitezke.
+
+      3. Bi C makina Y pieza bat lortzeko desmuntatu daitezke.
+
+      4. B makina bat eta C makina bat A makina bat lortzeko konbina daitezke.
+
+      5. X pieza bat eta Y pieza bat Z pieza bat lortzeko konbina daitezke.
+
+
+      Hasierako makina kopuru jakin batekin, zure lana 1-5 arauak ordenan aplikatzea da, arau bakoitza
+      behin aplikatu ahal denean, eta ondoren hurrengo araura pasatuz (1. araura itzuliz arau bat aplikatu
+      ondoren). Prozesua errepikatu behar duzu, araurik gehiago aplikatu ezin den arte, edo makina eta
+      pieza kopuruen egoera bat errepikatzen den arte.
+
+
+      Emaitza makina eta pieza mota bakoitzaren kopurua izan behar da, honako ordenan: A B C X Y Z.
+
+      Adibidez, 1 0 1 5 4 3 esatea da 1 A makina, 0 B makina, 1 C makina, 5 X pieza, 4 Y pieza eta 3 Z
+      pieza dituzula.
+
+
+      Orain, {A_machine} A makina, {B_machine} B makina eta {C_machine} C makina dituzu. Aurreko arauak
+      aplikatuz, makina eta pieza mota bakoitzaren kopurua eman.
+
+      Oharra: Arauak gehienez {max_iterations} aldiz aplikatu. Araurik gehiago aplikatu ezin bada, edo
+      gehienezko iterazio kopurura iristen bazara, gelditu eta makina eta pieza mota bakoitzaren uneko
+      kopurua eman.'
+    reason: The phrase 'arau bakoitza ahalik eta gehienetan erabiliz (arau hori gehiago aplikatu ezin
+      den arte)' incorrectly suggests that each rule must be applied as many times as possible before
+      moving to the next, which contradicts the required behavior of applying rules one at a time and
+      cycling back to rule 1 after each single application. The correct instruction is to apply rules
+      in order (1,2,3,4,5, then back to 1), each time checking whether the current rule can be applied,
+      applying it once if possible, updating counts, and restarting from rule 1 — not exhausting each
+      rule completely before proceeding. This misinterpretation changes the algorithm significantly. Additionally,
+      the back-translation confirms this error, showing 'using each rule as many times as possible', which
+      is not aligned with the original English source requiring cycling through rules one by one and restarting
+      from rule 1 after each use.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Makina zaharrak desmuntatzen dituen ingeniari bat dago, A, B eta C makinak dituena.
+
+  Hurrengo arauak erabiliz, X, Y, Z pieza berriak lortu ditzakeela ikusi du:
+
+  1. Makina A bat bi X pieza eta Y pieza bat lortzeko desmuntatu daiteke.
+
+  2. Bi B makina X pieza bat lortzeko desmuntatu daitezke.
+
+  3. Bi C makina Y pieza bat lortzeko desmuntatu daitezke.
+
+  4. B makina bat eta C makina bat A makina bat lortzeko konbina daitezke.
+
+  5. X pieza bat eta Y pieza bat Z pieza bat lortzeko konbina daitezke.
+
+
+  Hasierako makina kopuru jakin batekin, zure lana 1-5 arauak ordenan aplikatzea da, arau bakoitza behin
+  aplikatu ahal denean, eta ondoren hurrengo araura pasatuz (1. araura itzuliz arau bat aplikatu ondoren).
+  Prozesua errepikatu behar duzu, araurik gehiago aplikatu ezin den arte, edo makina eta pieza kopuruen
+  egoera bat errepikatzen den arte.
+
+
+  Emaitza makina eta pieza mota bakoitzaren kopurua izan behar da, honako ordenan: A B C X Y Z.
+
+  Adibidez, 1 0 1 5 4 3 esatea da 1 A makina, 0 B makina, 1 C makina, 5 X pieza, 4 Y pieza eta 3 Z pieza
+  dituzula.
+
+
+  Orain, {A_machine} A makina, {B_machine} B makina eta {C_machine} C makina dituzu. Aurreko arauak aplikatuz,
+  makina eta pieza mota bakoitzaren kopurua eman.
+
+  Oharra: Arauak gehienez {max_iterations} aldiz aplikatu. Araurik gehiago aplikatu ezin bada, edo gehienezko
+  iterazio kopurura iristen bazara, gelditu eta makina eta pieza mota bakoitzaren uneko kopurua eman.'

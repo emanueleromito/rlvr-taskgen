@@ -1,0 +1,138 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Irish draft starts with 'Faighte teaghrán {string}' which translates to 'Given
+      string {string}', but the word 'Faighte' is not standard Irish for 'Given' in this context; the
+      more natural and correct phrasing would be 'Tugtar teaghrán {string}' or 'Go dtugtar teaghrán {string}'.
+      'Faighte' means 'received' or 'obtained', which changes the meaning and sounds unnatural here. Additionally,
+      'déan dáileadh air' is repeated twice, which is redundant. The repetition of the instruction to
+      partition the string makes the prompt confusing and less natural. Also, 'dáileadh ar phalaindróm'
+      is an incorrect translation of 'palindrome partitioning'; 'dáileadh' means 'distribution' or 'partitioning',
+      but 'ar phalaindróm' ('on a palindrome') is syntactically and semantically incorrect. The correct
+      phrasing should be 'dáileadh phalaindrómach' or 'dáileadh i bpailindróim'. Furthermore, in the example
+      output, the format is correctly represented, but the Irish explanation does not clearly convey that
+      the output must be in exactly the JSON format shown, which is critical for parsing. The phrase 'Ba
+      chóir duit liosta de liostaí a thabhairt ar ais' is acceptable, but 'áit a léiríonn gach liosta
+      dáileadh ar phalaindróm' is awkward and unidiomatic. A better phrasing would be 'ina léiríonn gach
+      liosta comhdhéanamh de pailindróimí'. These issues affect both accuracy and naturalness, making
+      the instruction potentially misleading.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Tabhair teaghrán agus roinn é ionas go mbeadh gach fo-theaghrán ina phalaindróm.
+
+
+      Is é palaindróm focal a léann mar an gcéanna ar ais agus ar aghaidh.
+
+
+      Is féidir leat na deighiltí palaindróm uile a fháil in aon ord.
+
+
+      Ba chóir duit liosta de liostaí a thabhairt ar ais, áit a léiríonn gach liosta deighilt phalaindróm,
+      m.sh. [["a","a","b"],["aa","b"]].
+
+
+      Roinn an teaghrán seo a leanas ina phalaindróim: {string}
+
+      '
+    to: 'Tabhair teaghrán agus déan roinnt air ionas go mbeidh gach fo-theaghrán ina phalaindróm.
+
+
+      Is focal é palaindróm a léitear mar an gcéanna ar ais agus ar aghaidh.
+
+
+      Is féidir leat gach dáileadh palaindróm is féidir a fháil in aon ord.
+
+
+      Ba chóir duit liosta de liostaí a thabhairt ar ais, áit a léiríonn gach liosta roinnt ar phalaindróm,
+      mar shampla [["a","a","b"],["aa","b"]].
+
+
+      Déan roinnt ar an teaghrán seo a leanas ionas go mbeidh gach cuid ina phalaindróm: {string}'
+    reason: The phrase 'roinn é ionas go mbeadh gach fo-theaghrán ina phalaindróm' uses the future subjunctive
+      'mbeadh', which is unnecessarily complex and unnatural in this context; a simpler conditional or
+      imperative construction would be more appropriate. Additionally, 'deighiltí palaindróm' is an unnatural
+      translation of 'palindrome partitioning'; 'dáileadh palaindróm' or 'roinnt ar phalaindróim' would
+      be more accurate and natural. The phrase 'Roinn an teaghrán seo a leanas ina phalaindróim' incorrectly
+      uses the plural form 'phalaindróim' (genitive plural) instead of the singular 'palaindróm' (accusative
+      singular) after 'ina'; it should be 'ina phalaindróm' (as a palindrome) but even that is awkward—better
+      would be 'ar phalaindróim' or 'go bhfuil gach cuid mar phalaindróm'. Furthermore, 'm.sh.' is an
+      abbreviation for 'mar shampla', but the standard abbreviation in Irish is 'm.sh.' or 'mar shampl.';
+      however, in formal writing, it should be written out. The example output format is correctly presented,
+      but the surrounding Irish phrasing is awkward and not something a native teacher would naturally
+      write.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Tabhair teaghrán agus déan roinnt air ionas go mbeidh gach fo-theaghrán ina phalaindróm.
+
+
+      Is focal é palaindróm a léitear mar an gcéanna ar ais agus ar aghaidh.
+
+
+      Is féidir leat gach dáileadh palaindróm is féidir a fháil in aon ord.
+
+
+      Ba chóir duit liosta de liostaí a thabhairt ar ais, áit a léiríonn gach liosta roinnt ar phalaindróm,
+      mar shampla [["a","a","b"],["aa","b"]].
+
+
+      Déan roinnt ar an teaghrán seo a leanas ionas go mbeidh gach cuid ina phalaindróm: {string}'
+    to: 'Faighte teaghrán {string} agus déan dáileadh air ionas go mbeidh gach fo-theaghrán ina phalaindróm.
+
+
+      Is focal é palaindróm a léitear mar an gcéanna ar ais is ar aghaidh.
+
+
+      Is féidir leat gach dáileadh palaindróm is féidir a thabhairt ar ais in aon ord.
+
+
+      Ba chóir duit liosta de liostaí a thabhairt ar ais, áit a léiríonn gach liosta dáileadh ar phalaindróm,
+      mar shampla [["a","a","b"],["aa","b"]].
+
+
+      Déan dáileadh ar an teaghrán seo ionas go mbeidh gach fo-theaghrán ina phalaindróm: {string}'
+    reason: '"Tabhair teaghrán agus déan roinnt air" incorrectly adds an imperative ''give a string''
+      which is not in the original English source; the task is to partition a given string, not to give
+      one. This changes the instruction and could confuse the solver. Also, "roinnt" is not the correct
+      term for ''partition'' in this context; the more accurate mathematical/computational term would
+      be "dáileadh" or "scaoil" but even then, consistency with the concept is poor. The phrase "déan
+      roinnt air" is particularly unnatural and misleading. Furthermore, "gach dáileadh palaindróm is
+      féidir a fháil in aon ord" back-translates to ''any possible palindrome partitioning in any order''
+      but the Irish uses wording that is vague and slightly off-register. The example format is correctly
+      presented, but the instruction''s phrasing is problematic both semantically and stylistically.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Faighte teaghrán {string} agus déan dáileadh air ionas go mbeidh gach fo-theaghrán
+  ina phalaindróm.
+
+
+  Is focal é palaindróm a léitear mar an gcéanna ar ais is ar aghaidh.
+
+
+  Is féidir leat gach dáileadh palaindróm is féidir a thabhairt ar ais in aon ord.
+
+
+  Ba chóir duit liosta de liostaí a thabhairt ar ais, áit a léiríonn gach liosta dáileadh ar phalaindróm,
+  mar shampla [["a","a","b"],["aa","b"]].
+
+
+  Déan dáileadh ar an teaghrán seo ionas go mbeidh gach fo-theaghrán ina phalaindróm: {string}'

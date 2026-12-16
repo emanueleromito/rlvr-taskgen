@@ -1,0 +1,245 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The German draft incorrectly omits the condition about stopping when a state (counts)
+      is repeated. The English source says: ''until no more rules can be applied, or until a state (counts
+      of each machine and part type) is repeated'', but the German only mentions ''bis keine Regel mehr
+      angewendet werden kann'', leaving out the repetition condition. This changes the task specification
+      and could lead the solver to ignore cycle detection. Additionally, in the example, ''2 Maschinen
+      A'' is correct, but the phrasing throughout uses ''Maschinen'' and ''Teile'' as plural generics,
+      which is acceptable; however, the omission of a key stopping condition makes it incorrect.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Ein Zerlegungsingenieur besitzt alte Maschinen A, B und C.
+
+      Er hat herausgefunden, dass er durch folgende Regeln neue Teile X, Y und Z gewinnen kann:
+
+      1. Eine Einheit der Maschine A lässt sich in zwei Einheiten des Teils X und eine Einheit des Teils
+      Y zerlegen.
+
+      2. Zwei Einheiten der Maschine B lassen sich in eine Einheit des Teils X zerlegen.
+
+      3. Zwei Einheiten der Maschine C lassen sich in eine Einheit des Teils Y zerlegen.
+
+      4. Eine Einheit der Maschine B und eine Einheit der Maschine C können zu einer Einheit der Maschine
+      A kombiniert werden.
+
+      5. Eine Einheit des Teils X und eine Einheit des Teils Y können zu einer Einheit des Teils Z kombiniert
+      werden.
+
+
+      Ausgehend von einer bestimmten Anzahl an Ausgangsmaschinen besteht deine Aufgabe darin, die Regeln
+      1 bis 5 nacheinander zyklisch anzuwenden, wobei immer nur eine Regel pro Durchgang genutzt wird,
+      bis keine Regel mehr anwendbar ist oder ein Zustand (Anzahl der Maschinen und Teile) wiederholt
+      wird.
+
+      Nach jeder Anwendung einer Regel aktualisierst du die Anzahlen der Maschinen und Teile entsprechend
+      und beginnst den Prozess erneut bei Regel 1.
+
+
+      Die Ausgabe soll die Anzahl der Maschinen und Teile nach vollständiger Anwendung der Regeln in folgender
+      Reihenfolge sein: A B C X Y Z.
+
+      Zum Beispiel bedeutet 1 0 1 5 4 3, dass du 1 Maschine A, 0 Maschinen B, 1 Maschine C, 5 Teile X,
+      4 Teile Y und 3 Teile Z hast.
+
+
+      Nun hast du {A_machine} Maschine A, {B_machine} Maschine B und {C_machine} Maschine C. Gib die Anzahl
+      der Maschinen und Teile an, nachdem die oben genannten Regeln angewendet wurden.
+
+      Hinweis: Wende die Regeln höchstens {max_iterations}-mal an. Falls keine Regel mehr anwendbar ist
+      oder die maximale Anzahl an Durchläufen erreicht wurde, brich ab und gib die aktuellen Anzahlen
+      der Maschinen und Teile an.'
+    to: 'Ein Ingenieur für Demontage besitzt alte Maschinen A, B und C.
+
+      Er hat herausgefunden, dass er durch folgende Regeln neue Teile X, Y und Z gewinnen kann:
+
+      1. Eine Einheit der Maschine A lässt sich in zwei Einheiten des Teils X und eine Einheit des Teils
+      Y zerlegen.
+
+      2. Zwei Einheiten der Maschine B lassen sich in eine Einheit des Teils X zerlegen.
+
+      3. Zwei Einheiten der Maschine C lassen sich in eine Einheit des Teils Y zerlegen.
+
+      4. Eine Einheit der Maschine B und eine Einheit der Maschine C können zu einer Einheit der Maschine
+      A kombiniert werden.
+
+      5. Eine Einheit des Teils X und eine Einheit des Teils Y können zu einer Einheit des Teils Z kombiniert
+      werden.
+
+
+      Ausgehend von einer bestimmten Anzahl an Ausgangsmaschinen besteht deine Aufgabe darin, die Regeln
+      zyklisch in der Reihenfolge 1 bis 5 anzuwenden, bis keine Regel mehr anwendbar ist oder ein Zustand
+      (Anzahl der Maschinen und Teile) wiederholt wird.
+
+      Nach jeder Anwendung einer Regel aktualisierst du die Anzahlen der Maschinen und Teile entsprechend
+      und beginnst den Prozess erneut bei Regel 1.
+
+
+      Die Ausgabe soll die Anzahl der Maschinen und Teile nach vollständiger Anwendung der Regeln in folgender
+      Reihenfolge sein: A B C X Y Z.
+
+      Zum Beispiel bedeutet 1 0 1 5 4 3, dass du 1 Maschine A, 0 Maschinen B, 1 Maschine C, 5 Teile X,
+      4 Teile Y und 3 Teile Z hast.
+
+
+      Nun hast du {A_machine} Maschinen A, {B_machine} Maschinen B und {C_machine} Maschinen C. Gib die
+      Anzahl der Maschinen und Teile an, nachdem die oben genannten Regeln angewendet wurden.
+
+      Hinweis: Wende die Regeln höchstens {max_iterations} Mal an. Falls keine Regel mehr anwendbar ist
+      oder die maximale Anzahl an Durchläufen erreicht wurde, brich ab und gib die aktuellen Anzahlen
+      der Maschinen und Teile an.'
+    reason: '"{max_iterations}-mal" uses a hyphen instead of a space before "mal", which is incorrect
+      punctuation in German; it should be "{max_iterations} Mal" (with space and capitalized Mal). Also,
+      in the example, "2 Maschine A, 0 Maschine B und 3 Maschine C" has incorrect noun-adjective agreement:
+      it should be "2 Maschinen A, 0 Maschinen B und 3 Maschinen C" (plural form requiring plural noun
+      and correct article/quantifier agreement). The singular "Maschine" after numbers greater than 1
+      is grammatically wrong. Furthermore, "Zerlegungsingenieur" is awkward and not idiomatic; while technically
+      understandable, a more natural term would be "Ingenieur für Demontage" or simply avoided; however,
+      this is minor. The phrase "nacheinander zyklisch anzuwenden, wobei immer nur eine Regel pro Durchgang
+      genutzt wird" is slightly redundant and awkward; better would be "zyklisch in der Reihenfolge 1
+      bis 5 anzuwenden". The core issue is the grammatical error in number-noun agreement in the example,
+      which would confuse a native speaker.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Ein Ingenieur für Demontage besitzt alte Maschinen A, B und C.
+
+      Er hat herausgefunden, dass er durch folgende Regeln neue Teile X, Y und Z gewinnen kann:
+
+      1. Eine Einheit der Maschine A lässt sich in zwei Einheiten des Teils X und eine Einheit des Teils
+      Y zerlegen.
+
+      2. Zwei Einheiten der Maschine B lassen sich in eine Einheit des Teils X zerlegen.
+
+      3. Zwei Einheiten der Maschine C lassen sich in eine Einheit des Teils Y zerlegen.
+
+      4. Eine Einheit der Maschine B und eine Einheit der Maschine C können zu einer Einheit der Maschine
+      A kombiniert werden.
+
+      5. Eine Einheit des Teils X und eine Einheit des Teils Y können zu einer Einheit des Teils Z kombiniert
+      werden.
+
+
+      Ausgehend von einer bestimmten Anzahl an Ausgangsmaschinen besteht deine Aufgabe darin, die Regeln
+      zyklisch in der Reihenfolge 1 bis 5 anzuwenden, bis keine Regel mehr anwendbar ist oder ein Zustand
+      (Anzahl der Maschinen und Teile) wiederholt wird.
+
+      Nach jeder Anwendung einer Regel aktualisierst du die Anzahlen der Maschinen und Teile entsprechend
+      und beginnst den Prozess erneut bei Regel 1.
+
+
+      Die Ausgabe soll die Anzahl der Maschinen und Teile nach vollständiger Anwendung der Regeln in folgender
+      Reihenfolge sein: A B C X Y Z.
+
+      Zum Beispiel bedeutet 1 0 1 5 4 3, dass du 1 Maschine A, 0 Maschinen B, 1 Maschine C, 5 Teile X,
+      4 Teile Y und 3 Teile Z hast.
+
+
+      Nun hast du {A_machine} Maschinen A, {B_machine} Maschinen B und {C_machine} Maschinen C. Gib die
+      Anzahl der Maschinen und Teile an, nachdem die oben genannten Regeln angewendet wurden.
+
+      Hinweis: Wende die Regeln höchstens {max_iterations} Mal an. Falls keine Regel mehr anwendbar ist
+      oder die maximale Anzahl an Durchläufen erreicht wurde, brich ab und gib die aktuellen Anzahlen
+      der Maschinen und Teile an.'
+    to: 'Ein Demontageingenieur besitzt alte Maschinen A, B und C.
+
+      Er hat entdeckt, dass er durch folgende Regeln neue Teile X, Y und Z erhalten kann:
+
+      1. Eine Einheit der Maschine A kann in zwei Einheiten des Teils X und eine Einheit des Teils Y zerlegt
+      werden.
+
+      2. Zwei Einheiten der Maschine B können in eine Einheit des Teils X zerlegt werden.
+
+      3. Zwei Einheiten der Maschine C können in eine Einheit des Teils Y zerlegt werden.
+
+      4. Eine Einheit der Maschine B und eine Einheit der Maschine C können zu einer Einheit der Maschine
+      A kombiniert werden.
+
+      5. Eine Einheit des Teils X und eine Einheit des Teils Y können zu einer Einheit des Teils Z kombiniert
+      werden.
+
+
+      Ausgehend von einer bestimmten Anzahl an Ausgangsmaschinen besteht deine Aufgabe darin, die Regeln
+      in der Reihenfolge 1 bis 5 zyklisch anzuwenden, bis keine Regel mehr angewendet werden kann. Nach
+      jeder Anwendung einer Regel aktualisierst du die Anzahlen der Maschinen und Teile entsprechend und
+      beginnst den Prozess erneut bei Regel 1.
+
+
+      Die Ausgabe soll die Anzahl der Maschinen und Teile nach vollständiger Anwendung der Regeln in folgender
+      Reihenfolge sein: A B C X Y Z.
+
+      Zum Beispiel bedeutet 1 0 1 5 4 3, dass du 1 Maschine A, 0 Maschinen B, 1 Maschine C, 5 Teile X,
+      4 Teile Y und 3 Teile Z hast.
+
+
+      Nun hast du {A_machine} Maschinen A, {B_machine} Maschinen B und {C_machine} Maschinen C. Gib die
+      Anzahl der Maschinen und Teile an, nachdem die oben genannten Regeln angewendet wurden.
+
+      Hinweis: Wende die Regeln höchstens {max_iterations} Mal an. Falls keine Regel mehr anwendbar ist
+      oder die maximale Anzahl an Iterationen erreicht wurde, brich ab und gib die aktuellen Anzahlen
+      der Maschinen und Teile an.'
+    reason: The phrase 'bis keine Regel mehr anwendbar ist oder ein Zustand (Anzahl der Maschinen und
+      Teile) wiederholt wird' incorrectly adds a stopping condition not present in the English source.
+      The English source says to stop only when no rules can be applied or the iteration limit is reached,
+      but the German draft adds 'a state repeats' as a stopping condition, which changes the task logic.
+      Additionally, 'Durchläufen' in the note is less precise than 'iterations' and could be ambiguous
+      in context. The example with numbers is grammatically correct and natural.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Ein Demontageingenieur besitzt alte Maschinen A, B und C.
+
+  Er hat entdeckt, dass er durch folgende Regeln neue Teile X, Y und Z erhalten kann:
+
+  1. Eine Einheit der Maschine A kann in zwei Einheiten des Teils X und eine Einheit des Teils Y zerlegt
+  werden.
+
+  2. Zwei Einheiten der Maschine B können in eine Einheit des Teils X zerlegt werden.
+
+  3. Zwei Einheiten der Maschine C können in eine Einheit des Teils Y zerlegt werden.
+
+  4. Eine Einheit der Maschine B und eine Einheit der Maschine C können zu einer Einheit der Maschine
+  A kombiniert werden.
+
+  5. Eine Einheit des Teils X und eine Einheit des Teils Y können zu einer Einheit des Teils Z kombiniert
+  werden.
+
+
+  Ausgehend von einer bestimmten Anzahl an Ausgangsmaschinen besteht deine Aufgabe darin, die Regeln in
+  der Reihenfolge 1 bis 5 zyklisch anzuwenden, bis keine Regel mehr angewendet werden kann. Nach jeder
+  Anwendung einer Regel aktualisierst du die Anzahlen der Maschinen und Teile entsprechend und beginnst
+  den Prozess erneut bei Regel 1.
+
+
+  Die Ausgabe soll die Anzahl der Maschinen und Teile nach vollständiger Anwendung der Regeln in folgender
+  Reihenfolge sein: A B C X Y Z.
+
+  Zum Beispiel bedeutet 1 0 1 5 4 3, dass du 1 Maschine A, 0 Maschinen B, 1 Maschine C, 5 Teile X, 4 Teile
+  Y und 3 Teile Z hast.
+
+
+  Nun hast du {A_machine} Maschinen A, {B_machine} Maschinen B und {C_machine} Maschinen C. Gib die Anzahl
+  der Maschinen und Teile an, nachdem die oben genannten Regeln angewendet wurden.
+
+  Hinweis: Wende die Regeln höchstens {max_iterations} Mal an. Falls keine Regel mehr anwendbar ist oder
+  die maximale Anzahl an Iterationen erreicht wurde, brich ab und gib die aktuellen Anzahlen der Maschinen
+  und Teile an.'

@@ -1,0 +1,90 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_template
+    from: 'Zemāk dotajos piemēros atrodiet kopējo likumu, kas ievades režģi attēlo izvades režģī.
+
+
+      {examples}
+
+      Zemāk dots testa ievades režģis. Prognozējiet atbilstošo izvades režģi, lietojot atrastos likumus.
+
+      Galīgā atbildei jābūt tikai pašam izvades režģa tekstam.
+
+
+      Ievade:
+
+      {input_grid}
+
+      '
+    to: 'Dotajos piemēros atrodiet kopējo likumu, kas ievades režģi pārveido par izvades režģi.
+
+
+      {examples}
+
+      Zemāk dots testa ievades režģis. Prognozējiet atbilstošo izvades režģi, lietojot atrastā likuma
+      palīdzību.
+
+      Jūsu atbildei jābūt tikai izvades režģa tekstam.
+
+
+      Ievade:
+
+      {input_grid}
+
+      '
+    reason: The phrase 'lietojot atrastos likumus' (using the found rules) implies plural, but the instruction
+      asks for 'the common rule' (singular) in English. This creates a mismatch in number agreement. Additionally,
+      'Galīgā atbildei jābūt' (The final answer should be) is less natural; a more typical phrasing would
+      be 'Atbildē jābūt tikai...' or 'Jūsu atbilde ir jābūt...'. The phrase 'atrodiet kopējo likumu, kas
+      ievades režģi attēlo izvades režģī' is somewhat awkward; 'attēlo' is not the best verb here—'pārveido'
+      or 'pārvērš' would be more natural for a transformation rule.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_template: 'Dotajos piemēros atrodiet kopējo likumu, kas ievades režģi pārveido par izvades režģi.
+
+
+  {examples}
+
+  Zemāk dots testa ievades režģis. Prognozējiet atbilstošo izvades režģi, lietojot atrastā likuma palīdzību.
+
+  Jūsu atbildei jābūt tikai izvades režģa tekstam.
+
+
+  Ievade:
+
+  {input_grid}
+
+  '
+example_template: 'Piemērs {index}:
+
+
+  Ievade:
+
+  {input}
+
+  Izvade:
+
+  {output}
+
+
+  '

@@ -1,0 +1,99 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'A, B, C, D ve E karakterlerinden oluşan bir dizge verildiğinde, aşağıdaki kurallara göre bir
+      karakter eklemeniz istenmektedir:
+
+      1. Dizgede ABCD alt dizgesi varsa, bu alt dizgenin sonuna A karakteri eklenir.
+
+      2. Dizgede BCDE alt dizgesi varsa, bu alt dizgenin sonuna B karakteri eklenir.
+
+      3. Dizgede CDEA alt dizgesi varsa, bu alt dizgenin sonuna C karakteri eklenir.
+
+      4. Dizgede DEAB alt dizgesi varsa, bu alt dizgenin sonuna D karakteri eklenir.
+
+      5. Dizgede EABC alt dizgesi varsa, bu alt dizgenin sonuna E karakteri eklenir.
+
+
+      Bir karakter ekledikten sonra, alt dizge ve eklenen karakter atlanır ve arama bir sonraki karakterden
+      devam eder.
+
+
+      Bu kurallara göre değiştirilmiş dizgeyi bulunuz.
+
+
+      Verilen dizge için, yukarıdaki kurallara göre karakter ekledikten sonra elde edilen sonucu yazınız:
+      {string}
+
+      '
+    to: 'A, B, C, D ve E karakterlerinden oluşan bir {string} dizgesi verildiğinde, aşağıdaki kurallara
+      göre karakter eklemeniz gerekmektedir:
+
+      1. Dizgede ABCD alt dizgesi varsa, bu alt dizgenin sonuna A karakterini ekleyin.
+
+      2. Dizgede BCDE alt dizgesi varsa, bu alt dizgenin sonuna B karakterini ekleyin.
+
+      3. Dizgede CDEA alt dizgesi varsa, bu alt dizgenin sonuna C karakterini ekleyin.
+
+      4. Dizgede DEAB alt dizgesi varsa, bu alt dizgenin sonuna D karakterini ekleyin.
+
+      5. Dizgede EABC alt dizgesi varsa, bu alt dizgenin sonuna E karakterini ekleyin.
+
+
+      Bir karakter ekledikten sonra, alt dizge ve eklenen karakter atlanır ve arama bir sonraki karakterden
+      itibaren sürdürülür.
+
+
+      Verilen {string} dizgesine bu kuralları uyguladıktan sonra elde edilen sonucu yazınız.'
+    reason: '"bu alt dizgenin sonuna A karakteri eklenir" implies a passive construction that does not
+      clearly assign agency to the solver. The original English instructs the solver to actively insert
+      the character, but the Turkish draft uses an impersonal passive voice ("eklenir"), which weakens
+      the directive force. A natural and instructional Turkish prompt would use an imperative or active
+      directive form such as "...ise, bu alt dizgenin sonuna A karakterini ekleyin." The same issue repeats
+      in rules 2–5. Additionally, the final instruction "elde edilen sonucu yazınız" is acceptable, but
+      earlier parts like "değiştirilmiş dizgeyi bulunuz" are vague—"find" does not fully capture the procedural
+      task of applying rules step by step. The phrase "aramaya bir sonraki karakterden devam eder" is
+      also slightly unnatural; "aramaya sonraki karakterden itibaren devam edilir" or better, "arama bir
+      sonraki karakterden itibaren sürdürülür" would be more natural. Overall, the draft is comprehensible
+      but fails to match the clarity, register, and active instruction style of the original.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'A, B, C, D ve E karakterlerinden oluşan bir {string} dizgesi verildiğinde, aşağıdaki
+  kurallara göre karakter eklemeniz gerekmektedir:
+
+  1. Dizgede ABCD alt dizgesi varsa, bu alt dizgenin sonuna A karakterini ekleyin.
+
+  2. Dizgede BCDE alt dizgesi varsa, bu alt dizgenin sonuna B karakterini ekleyin.
+
+  3. Dizgede CDEA alt dizgesi varsa, bu alt dizgenin sonuna C karakterini ekleyin.
+
+  4. Dizgede DEAB alt dizgesi varsa, bu alt dizgenin sonuna D karakterini ekleyin.
+
+  5. Dizgede EABC alt dizgesi varsa, bu alt dizgenin sonuna E karakterini ekleyin.
+
+
+  Bir karakter ekledikten sonra, alt dizge ve eklenen karakter atlanır ve arama bir sonraki karakterden
+  itibaren sürdürülür.
+
+
+  Verilen {string} dizgesine bu kuralları uyguladıktan sonra elde edilen sonucu yazınız.'

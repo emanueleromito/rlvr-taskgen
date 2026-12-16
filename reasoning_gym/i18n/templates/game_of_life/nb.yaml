@@ -1,0 +1,83 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[0]
+    from: 'Hvordan vil denne Game of Life-brettet se ut etter {simulation_steps} simuleringssteg? Anta
+      en Moore-nabolag og toroidisk topologi. Svar som en matrise av matriser som representerer radene
+      i rutenettet fra topp til bunn i JSON-format. (Et tomt 3×3-brett vil se slik ut: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    to: 'Hvordan vil dette Game of Life-brettet se ut etter {simulation_steps} steg i simuleringen? Anta
+      et Moore-naboskap (8-nabolag) og med wrapping (torusformet rutenett). Svar som en array av arrayer
+      som representerer radene i rutenettet fra topp til bunn i JSON-format. (Et tomt 3×3-brett vil se
+      slik ut: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    reason: The phrase 'Moore-nabolag' is incorrect; it should be 'Moore-naboskap' or 'Moore-nabolag (8-nabolag)'
+      to match the standard term in Norwegian Bokmål for 'Moore neighborhood'. 'Nabolag' literally means
+      'neighborhood' but 'Moore-nabolag' is not an established collocation in Norwegian scientific or
+      mathematical contexts. Furthermore, 'toroidisk topologi' is technically correct but 'topologi' is
+      overly abstract here; 'wrapping (toroidal) topology' is better rendered as 'med wrapping (torusformet)'
+      or 'med torusformet rutenett' to ensure clarity and natural phrasing. The phrase 'Svar som en matrise
+      av matriser' is unnatural; in Norwegian, 'matrise av matriser' is not idiomatic when describing
+      nested arrays — 'liste over lister' or 'array av arrayer' would be more appropriate given the JSON
+      context. Additionally, 'simuleringssteg' is acceptable but 'steg i simuleringen' would be more natural.
+      The example sentences confirm that the phrasing remains awkward when instantiated, especially 'matrise
+      av matriser'.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[0]
+    from: 'Hvordan vil dette Game of Life-brettet se ut etter {simulation_steps} steg i simuleringen?
+      Anta et Moore-naboskap (8-nabolag) og med wrapping (torusformet rutenett). Svar som en array av
+      arrayer som representerer radene i rutenettet fra topp til bunn i JSON-format. (Et tomt 3×3-brett
+      vil se slik ut: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    to: 'Hvordan vil dette brettet i Game of Life se ut etter {simulation_steps} simuleringssteg? Anta
+      et Moore-nabolag (alle 8 naboceller) og torusformet topologi (wrapping). Svar med en liste over
+      lister som representerer radene i rutenettet fra topp til bunn i JSON-format. (Et tomt 3×3-rutenett
+      vil se slik ut: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    reason: '"simuleringen" implies ''the simulation'' (definite form), but the context refers to a general
+      process of simulation steps; should be "simulering" (indefinite) to match ''after {simulation_steps}
+      steps of simulation''. Also, ''steg i simuleringen'' is less natural than ''simuleringssteg''; the
+      current phrasing is slightly awkward. Furthermore, ''med wrapping'' is redundant since ''wrapping''
+      is already described in parentheses; ''og med'' should be just ''og'' for better flow. The phrase
+      ''Svar som en array'' is unnatural; Norwegian would typically use ''Svar med en array'' or ''Svar
+      med en liste over lister''. Lastly, ''Game of Life-brettet'' uses an English name; while possibly
+      acceptable, it''s inconsistent with Norwegian terminology expectations, but this is minor. The example
+      phrasing with numbers is grammatically correct, but the issues above affect clarity and naturalness.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_templates:
+- 'Hvordan vil dette brettet i Game of Life se ut etter {simulation_steps} simuleringssteg? Anta et Moore-nabolag
+  (alle 8 naboceller) og torusformet topologi (wrapping). Svar med en liste over lister som representerer
+  radene i rutenettet fra topp til bunn i JSON-format. (Et tomt 3×3-rutenett vil se slik ut: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+  {board}.'

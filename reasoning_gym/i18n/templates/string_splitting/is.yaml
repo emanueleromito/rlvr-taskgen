@@ -1,0 +1,234 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"hluti af vél A" (part from machine A) is misleading and incorrect. The original
+      English says "one unit of machine A", meaning the entire machine A is being dismantled, not a part
+      of it. Using "hluti af vél A" suggests that only a component of machine A is used, which distorts
+      the meaning of the rule. This error appears in rules 1–5 in the Icelandic version, where "hluti
+      af vél A/B/C" should be "vél A/B/C" or "einn hluti af gerðinni A/B/C" to correctly refer to one
+      unit of machine type A, B, or C. This misphrasing fundamentally changes the interpretation of the
+      rules and would confuse the solver about what is being processed. The examples also inherit this
+      error (e.g., "einn hluti af vél A"), making them ungrammatical and semantically wrong when values
+      are inserted.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Verkfræðingur sem vinnur við að taka í sundur gömul vélarafbrigði A, B og C hefur uppgötvað
+      að hann getur fengið nýjar hlutabúnaðarhluti X, Y og Z með eftirfarandi reglum:
+
+      1. Einn hluti af vél A má taka í sundur í tvo hluta af X og einn hluta af Y.
+
+      2. Tveir hlutar af vél B má taka í sundur í einn hluta af X.
+
+      3. Tveir hlutar af vél C má taka í sundur í einn hluta af Y.
+
+      4. Einn hluti af vél B og einn hluti af vél C má sameina í einn hluta af vél A.
+
+      5. Einn hluti af X og einn hluti af Y má sameina í einn hluta af Z.
+
+
+      Þú færð gefinn upphafsfjölda af vélum. Þitt verkefni er að fara í gegnum reglurnar 1-5 í þessari
+      röð, beita einni reglu í einu, og halda áfram þar til engin regla er lengur beitanleg eða þar til
+      sömu stöðu (fjöldi véla og hluta) endurtekur sig.
+
+      Eftir að þú hefur beitt einhverri reglu, áttu að uppfæra fjölda véla og hluta og byrja síðan aftur
+      á reglu 1.
+
+
+      Niðurstaðan á að vera fjöldi véla og hluta eftir að reglurnar hafa verið fullbeittar í eftirfarandi
+      röð: A B C X Y Z.
+
+      Til dæmis þýðir 1 0 1 5 4 3 að þú átt 1 vél A, 0 vélar B, 1 vél C, 5 hluta X, 4 hluta Y og 3 hluta
+      Z.
+
+
+      Nú áttu {A_machine} vél A, {B_machine} vél B og {C_machine} vél C. Gefðu upp fjölda véla og hluta
+      eftir að reglurnar hafa verið beittar.
+
+      Athugið: Beitið reglum að hámarki {max_iterations} sinnum. Ef engar reglur eru lengur beitanlegar
+      eða ef hámarksfjöldi ítranir hefur verið náð, áttu að stöðva ferlið og gefa upp núverandi fjölda
+      véla og hluta.'
+    to: 'Verkfræðingur hefur gamlar vélar A, B og C.
+
+      Hann uppgötvaði að hann getur fengið nýja hluti X, Y og Z með eftirfarandi reglum:
+
+      1. Einn hluti af vél A má taka í sundur í tvo hluta af X og einn hluta af Y.
+
+      2. Tveir hlutar af vél B má taka í sundur í einn hluta af X.
+
+      3. Tveir hlutar af vél C má taka í sundur í einn hluta af Y.
+
+      4. Einn hluti af vél B og einn hluti af vél C má sameina í einn hluta af vél A.
+
+      5. Einn hluti af X og einn hluti af Y má sameina í einn hluta af Z.
+
+
+      Þú færð upphafsfjölda véla. Þitt verkefni er að fara í gegnum reglurnar 1-5 í þessari röð, beita
+      einni reglu í einu og halda áfram þar til engin regla er lengur beitanleg eða þar til hámarksfjöldi
+      ítrana {max_iterations} hefur verið náð.
+
+      Eftir að þú hefur beitt einhverri reglu, áttu að uppfæra fjölda véla og hluta og byrja síðan aftur
+      á reglu 1.
+
+
+      Niðurstaðan á að vera fjöldi véla og hluta eftir að reglurnar hafa verið beittar alveg í eftirfarandi
+      röð: A B C X Y Z.
+
+      Til dæmis þýðir 1 0 1 5 4 3 að þú átt 1 vél A, 0 vélar B, 1 vél C, 5 hluti X, 4 hluti Y og 3 hluti
+      Z.
+
+
+      Nú áttu {A_machine} vél A, {B_machine} vél B og {C_machine} vél C. Gefðu upp fjölda véla og hluta
+      eftir að reglurnar hafa verið beittar.
+
+      Athugið: Beitið reglum að hámarki {max_iterations} sinnum. Ef engar reglur eru lengur beitanlegar
+      eða ef hámarksfjöldi ítrana hefur verið náð, áttu að stöðva ferlið og gefa upp núverandi fjölda
+      véla og hluta.'
+    reason: 'The phrase ''fullbeittar'' in ''reglurnar hafa verið fullbeittar'' is unnatural and incorrect
+      in this context; ''fullbeittar'' implies ''fully executed'' in a legal or contractual sense, not
+      ''applied exhaustively'' as intended. The correct and natural term would be ''beittar alveg'' or
+      ''beittar í fullri lengd''. Additionally, ''verkfræðingur sem vinnur við að taka í sundur gömul
+      vélarafbrigði'' is awkward; ''vélarafbrigði'' (machine variants/models) is unnecessarily specific
+      and not in the source; ''vélar'' suffices. The back-translation shows fidelity to meaning, but the
+      Icelandic draft uses unnatural or incorrect terminology. Furthermore, in the example, ''2 vél A,
+      0 vél B og 3 vél C'' violates grammatical agreement: it should be ''2 vélar af A, 0 vélar af B og
+      3 vélar af C'' (plural) or use proper singular/plural forms with numbers. The phrase ''sömu stöðu
+      (fjöldi véla og hluta) endurtekur sig'' introduces a repetition condition not clearly present in
+      the English source, which only mentions stopping when no rule applies or max iterations reached
+      — adding a new condition (state repetition) is a critical addition that changes the task logic.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Verkfræðingur hefur gamlar vélar A, B og C.
+
+      Hann uppgötvaði að hann getur fengið nýja hluti X, Y og Z með eftirfarandi reglum:
+
+      1. Einn hluti af vél A má taka í sundur í tvo hluta af X og einn hluta af Y.
+
+      2. Tveir hlutar af vél B má taka í sundur í einn hluta af X.
+
+      3. Tveir hlutar af vél C má taka í sundur í einn hluta af Y.
+
+      4. Einn hluti af vél B og einn hluti af vél C má sameina í einn hluta af vél A.
+
+      5. Einn hluti af X og einn hluti af Y má sameina í einn hluta af Z.
+
+
+      Þú færð upphafsfjölda véla. Þitt verkefni er að fara í gegnum reglurnar 1-5 í þessari röð, beita
+      einni reglu í einu og halda áfram þar til engin regla er lengur beitanleg eða þar til hámarksfjöldi
+      ítrana {max_iterations} hefur verið náð.
+
+      Eftir að þú hefur beitt einhverri reglu, áttu að uppfæra fjölda véla og hluta og byrja síðan aftur
+      á reglu 1.
+
+
+      Niðurstaðan á að vera fjöldi véla og hluta eftir að reglurnar hafa verið beittar alveg í eftirfarandi
+      röð: A B C X Y Z.
+
+      Til dæmis þýðir 1 0 1 5 4 3 að þú átt 1 vél A, 0 vélar B, 1 vél C, 5 hluti X, 4 hluti Y og 3 hluti
+      Z.
+
+
+      Nú áttu {A_machine} vél A, {B_machine} vél B og {C_machine} vél C. Gefðu upp fjölda véla og hluta
+      eftir að reglurnar hafa verið beittar.
+
+      Athugið: Beitið reglum að hámarki {max_iterations} sinnum. Ef engar reglur eru lengur beitanlegar
+      eða ef hámarksfjöldi ítrana hefur verið náð, áttu að stöðva ferlið og gefa upp núverandi fjölda
+      véla og hluta.'
+    to: 'Verkfræðingur hefur gamlar vélar A, B og C.
+
+      Hann uppgötvaði að hann getur fengið nýja hluti X, Y og Z með eftirfarandi reglum:
+
+      1. Einn hluti af vél A má taka í sundur í tvo hluti af X og einn hluta af Y.
+
+      2. Tveir hlutar af vél B má taka í sundur í einn hluta af X.
+
+      3. Tveir hlutar af vél C má taka í sundur í einn hluta af Y.
+
+      4. Einn hluti af vél B og einn hluti af vél C má sameina í einn hluta af vél A.
+
+      5. Einn hluti af X og einn hluti af Y má sameina í einn hluta af Z.
+
+
+      Þitt verkefni er að fara í gegnum reglurnar 1-5 í þessari röð, beita einni reglu í einu og endurtaka
+      ferlið frá byrjun (reglu 1) eftir hverja beitingu, þar til engin regla er lengur beitanleg eða þar
+      til hámarksfjöldi ítrana {max_iterations} hefur verið náð.
+
+
+      Niðurstaðan á að vera fjöldi véla og hluta eftir að reglurnar hafa verið fullt útfærðar, í eftirfarandi
+      röð: A B C X Y Z.
+
+      Til dæmis þýðir 1 0 1 5 4 3 að þú átt 1 vél A, 0 vélar B, 1 vél C, 5 hluti X, 4 hluti Y og 3 hluti
+      Z.
+
+
+      Nú áttu {A_machine} vélar A, {B_machine} vélar B og {C_machine} vélar C. Gefðu upp fjölda véla og
+      hluta eftir að reglurnar hafa verið beittar.
+
+      Athugið: Beitið reglum að hámarki {max_iterations} sinnum. Ef engar reglur eru lengur beitanlegar
+      eða ef hámarksfjöldi ítrana hefur verið náð, áttu að stöðva ferlið og gefa upp núverandi fjölda
+      véla og hluta.'
+    reason: 'The phrase ''Þú færð upphafsfjölda véla'' is problematic because it introduces a new idea
+      not present in the English source: that the solver is given the initial counts separately or as
+      input. The English source states ''Now, you have {A_machine} machine A...'' directly, without implying
+      prior delivery of counts. This could confuse the solver about when and how the initial counts are
+      provided. Additionally, ''fjölda véla'' (count of machines) is too narrow since the initial counts
+      include only machines A, B, C, but later the state includes parts X, Y, Z — the Icelandic version
+      should not imply only machines are counted initially. Also, ''reglurnar hafa verið beittar alveg''
+      is awkward and unnatural; ''alveg'' does not properly convey ''exhaustively'' in this context —
+      a better phrasing would be ''fullt útfærðar'' or ''endanlega beittar''. Furthermore, in the example,
+      ''2 vél A, 0 vél B og 3 vél C'' is ungrammatical: it should be ''2 vélar A, 0 vélar B og 3 vélar
+      C'' to agree in number and case (nominative plural after numbers greater than 1). The current form
+      incorrectly uses singular ''vél'' after ''2'' and ''3'', which violates Icelandic grammar.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Verkfræðingur hefur gamlar vélar A, B og C.
+
+  Hann uppgötvaði að hann getur fengið nýja hluti X, Y og Z með eftirfarandi reglum:
+
+  1. Einn hluti af vél A má taka í sundur í tvo hluti af X og einn hluta af Y.
+
+  2. Tveir hlutar af vél B má taka í sundur í einn hluta af X.
+
+  3. Tveir hlutar af vél C má taka í sundur í einn hluta af Y.
+
+  4. Einn hluti af vél B og einn hluti af vél C má sameina í einn hluta af vél A.
+
+  5. Einn hluti af X og einn hluti af Y má sameina í einn hluta af Z.
+
+
+  Þitt verkefni er að fara í gegnum reglurnar 1-5 í þessari röð, beita einni reglu í einu og endurtaka
+  ferlið frá byrjun (reglu 1) eftir hverja beitingu, þar til engin regla er lengur beitanleg eða þar til
+  hámarksfjöldi ítrana {max_iterations} hefur verið náð.
+
+
+  Niðurstaðan á að vera fjöldi véla og hluta eftir að reglurnar hafa verið fullt útfærðar, í eftirfarandi
+  röð: A B C X Y Z.
+
+  Til dæmis þýðir 1 0 1 5 4 3 að þú átt 1 vél A, 0 vélar B, 1 vél C, 5 hluti X, 4 hluti Y og 3 hluti Z.
+
+
+  Nú áttu {A_machine} vélar A, {B_machine} vélar B og {C_machine} vélar C. Gefðu upp fjölda véla og hluta
+  eftir að reglurnar hafa verið beittar.
+
+  Athugið: Beitið reglum að hámarki {max_iterations} sinnum. Ef engar reglur eru lengur beitanlegar eða
+  ef hámarksfjöldi ítrana hefur verið náð, áttu að stöðva ferlið og gefa upp núverandi fjölda véla og
+  hluta.'

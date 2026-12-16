@@ -1,0 +1,83 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rule_line_template: identical to English (T9?)
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rule_line_template
+    from: '{number}. {rule}'
+    to: '{nummer}. {rule}'
+    reason: identical to English (T9?)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rule_line_template
+    from: '{nummer}. {rule}'
+    to: '{number}. {rule}'
+    reason: placeholders ['nummer', 'rule'] != English ['number', 'rule'] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Je taak is om een string herhaaldelijk te transformeren volgens een reeks regels,
+  totdat er geen verdere transformaties meer mogelijk zijn of een toestand zich herhaalt.
+
+
+  Evalueer de volgende regels in volgorde en pas de eerste toepasbare regel op de string toe:
+
+  {rules}
+
+
+  Zodra je een regel hebt toegepast, herhaal je het proces met de nieuwe string totdat er geen verdere
+  transformaties meer mogelijk zijn (d.w.z. de string verandert niet meer) of een toestand zich herhaalt.
+
+  Als een toestand zich herhaalt, wordt het proces beëindigd en wordt de herhaalde toestand genegeerd
+  (d.w.z. deze telt niet als eindantwoord). De toestand vóór de herhaalde toestand geldt dan als het eindantwoord.
+
+
+  Je uitvoer moet de uiteindelijk getransformeerde string zijn na toepassing van alle regels.
+
+
+  Transformeer de volgende string volgens bovenstaande regels:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Als de string begint met 'ab', vervang dit dan door 'ca'.
+- Als de string eindigt op 'ac', vervang dit dan door 'cb'.
+- Als de string begint met 'bc', verwijder dan de eerste twee tekens en voeg 'aa' toe aan het einde.
+- Als de string eindigt op 'bb', verwijder dan de laatste twee tekens.
+- Als de string begint met 'cb', vervang dit dan door 'aa' en verwijder het laatste teken.
+- Als de string begint met 'ca', vervang dit dan door 'bb' en voeg 'c' toe aan het einde.
+- Als de string eindigt op 'cc', vervang dit dan door 'b' en voeg 'a' toe aan het begin.
+- Als de string begint met 'aa', verwijder dan het eerste teken.
+- Als de string 'abc' bevat, vervang dan de eerste keer dat dit voorkomt door 'cab'.
+- Als de string 'bca' bevat, verwijder dan de eerste keer dat dit voorkomt volledig.
+- Als de string eindigt op 'ba', vervang dit dan door 'ab'.
+- Als de string begint met 'cc', verwijder dan de eerste twee tekens.
+- Als de string 'acb' bevat, vervang dan de eerste keer dat dit voorkomt door de omgekeerde volgorde ('bca').
+- Als de string eindigt op 'ca', verwijder dan het laatste teken.
+- Als de string begint met 'bb', verwijder dan het tweede teken.
+- Als de string eindigt op 'aa', vervang dit dan door 'cc'.
+- Als de string 'ca' bevat (niet aan het begin), verwijder dan de eerste keer dat dit voorkomt na het
+  eerste teken.
+- Als de string een even aantal 'b's bevat (en minstens één 'b'), voeg dan 'ab' toe aan het einde.
+- Als de lengte van de string groter is dan 15, verwijder dan het middelste teken.
+- Als de string begint met 'ac', vervang dan de eerste twee tekens door 'zz'.

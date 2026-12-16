@@ -1,0 +1,85 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rule_line_template: identical to English (T9?)
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rule_line_template
+    from: '{number}. {rule}'
+    to: '{numéro}. {rule}'
+    reason: identical to English (T9?)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rule_line_template
+    from: '{numéro}. {rule}'
+    to: '{number}. {rule}'
+    reason: placeholders ['numéro', 'rule'] != English ['number', 'rule'] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Votre tâche consiste à transformer une chaîne de caractères de manière répétée en
+  appliquant un ensemble de règles, jusqu''à ce qu''aucune transformation supplémentaire ne soit possible
+  ou qu''un état se répète.
+
+
+  Évaluez les règles suivantes dans l''ordre et appliquez la première règle applicable à la chaîne :
+
+  {rules}
+
+
+  Une fois une règle appliquée, recommencez le processus avec la nouvelle chaîne jusqu''à ce qu''aucune
+  transformation ne soit plus possible (c''est-à-dire que la chaîne ne change plus) ou qu''un état se
+  répète.
+
+  Si un état se répète, le processus est interrompu, et l''état répété est ignoré (il n''est pas considéré
+  comme la réponse finale). L''état précédant l''état répété est alors retenu comme réponse finale.
+
+
+  Votre résultat doit être la chaîne finale obtenue après application de toutes les règles.
+
+
+  Transformez la chaîne suivante en appliquant la liste de règles ci-dessus :
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Si le préfixe de la chaîne est 'ab', remplacez-le par 'ca'.
+- Si le suffixe de la chaîne est 'ac', remplacez-le par 'cb'.
+- Si le préfixe de la chaîne est 'bc', supprimez les deux premiers caractères et ajoutez 'aa' à la fin.
+- Si le suffixe de la chaîne est 'bb', supprimez les deux derniers caractères.
+- Si le préfixe de la chaîne est 'cb', remplacez-le par 'aa' et supprimez le dernier caractère.
+- Si le préfixe de la chaîne est 'ca', remplacez-le par 'bb' et ajoutez 'c' à la fin.
+- Si le suffixe de la chaîne est 'cc', remplacez-le par 'b' et ajoutez 'a' au début.
+- Si le préfixe de la chaîne est 'aa', supprimez le premier caractère.
+- Si la chaîne contient 'abc', remplacez la première occurrence par 'cab'.
+- Si la chaîne contient 'bca', supprimez entièrement la première occurrence.
+- Si la chaîne se termine par 'ba', remplacez-le par 'ab'.
+- Si la chaîne commence par 'cc', supprimez les deux premiers caractères.
+- Si la chaîne contient 'acb', remplacez la première occurrence par son inverse ('bca').
+- Si la chaîne se termine par 'ca', supprimez le dernier caractère.
+- Si la chaîne commence par 'bb', supprimez le deuxième caractère.
+- Si la chaîne se termine par 'aa', remplacez-le par 'cc'.
+- Si la chaîne contient 'ca' (pas au début), supprimez la première occurrence trouvée après le premier
+  caractère.
+- Si la chaîne contient un nombre pair de 'b' (et au moins un 'b'), ajoutez 'ab' à la fin.
+- Si la longueur de la chaîne est supérieure à 15, supprimez le caractère du milieu.
+- Si la chaîne commence par 'ac', remplacez les deux premiers caractères par 'zz'.

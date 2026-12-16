@@ -1,0 +1,68 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rule_line_template: identical to English (T9?)
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Oppgåva di er å omforme ein streng etter ei rekkje reglar så lenge det er mogleg,
+  eller til ein tilstand blir gjenteken.
+
+
+  Gå gjennom reglane i rekkjefølgja, og bruk den første regelen som passar på strengen:
+
+  {rules}
+
+
+  Når du har brukt ein regel, start på nytt med den nye strengen til det ikkje lenger er mogleg å gjere
+  endringar (dvs. strengen ikkje blir endra), eller til ein tilstand blir gjenteken.
+
+  Dersom ein tilstand blir gjenteken, er prosessen ferdig, og den gjentekne tilstanden blir ikkje rekna
+  med (dvs. ho er ikkje svaret). Den tilstanden som kom like før den gjentekne, er det endelege svaret.
+
+
+  Svaret ditt skal vere den endelege strengen etter at alle reglane er brukte.
+
+
+  Omform denne strengen etter reglane ovanfor:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Viss strengen byrjar med 'ab', erstatt det med 'ca'.
+- Viss strengen sluttar med 'ac', erstatt det med 'cb'.
+- Viss strengen byrjar med 'bc', slett dei to første teikna og legg til 'aa' på slutten.
+- Viss strengen sluttar med 'bb', slett dei to siste teikna.
+- Viss strengen byrjar med 'cb', erstatt det med 'aa' og slett det siste teiknet.
+- Viss strengen byrjar med 'ca', erstatt det med 'bb' og legg til 'c' på slutten.
+- Viss strengen sluttar med 'cc', erstatt det med 'b' og legg til 'a' framst.
+- Viss strengen byrjar med 'aa', fjern det første teiknet.
+- Viss strengen inneheld 'abc', erstatt den første førekomsten med 'cab'.
+- Viss strengen inneheld 'bca', slett den første førekomsten heilt.
+- Viss strengen sluttar med 'ba', erstatt det med 'ab'.
+- Viss strengen byrjar med 'cc', fjern dei to første teikna.
+- Viss strengen inneheld 'acb', erstatt den første førekomsten med den omvendte ('bca').
+- Viss strengen sluttar med 'ca', fjern det siste teiknet.
+- Viss strengen byrjar med 'bb', fjern det andre teiknet.
+- Viss strengen sluttar med 'aa', erstatt det med 'cc'.
+- Viss strengen inneheld 'ca' (ikkje i starten), fjern den første førekomsten etter det første teiknet.
+- Viss strengen inneheld eit jamt tal 'b'ar (og minst éin 'b'), legg til 'ab' på slutten.
+- Viss lengda på strengen er større enn 15, fjern det midterste teiknet.
+- Viss strengen byrjar med 'ac', erstatt dei to første teikna med 'zz'.

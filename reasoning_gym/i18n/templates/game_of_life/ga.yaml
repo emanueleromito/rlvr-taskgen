@@ -1,0 +1,86 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    prompt_templates[0]: '"aonad JSON" is incorrect for ''array of arrays''; the correct term is ''eagar
+      níos mó'' or ''eagar eagar'' or ''eagar de eagar'', but not ''aonad'' which means ''unit'' or ''single
+      entity''. This misrepresents the required JSON structure. Also, ''grille'' is a French loanword
+      not commonly used in Irish; ''clár'' or ''grids'' should be used consistently. Furthermore, ''samhlú''
+      is acceptable for ''simulation'', but ''céim den tsamhlú'' is awkward; ''céim'' (step) is correct,
+      but ''den tsamhlú'' (of the simulation) is redundant and unnatural in this context. The phrase ''ina
+      bhfuil sraitheanna ón mbarr síos'' is acceptable, but ''ó thuaidh síos'' would be more natural for
+      ''from top to bottom''. The example format is correctly preserved, but the instruction''s phrasing
+      reduces clarity and accuracy.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[0]
+    from: 'Cén chuma a bheidh ar an gclár *Game of Life* seo tar éis {simulation_steps} céim den tsamhlú?
+      Glac le comharsanacht Moore agus topolaíocht thoirciúil. Freagair mar shraith de shraitheanna a
+      léiríonn na sraitheanna sa ghrille ón mbarr síos i bhformáid JSON. (D’fhéadfadh gnáthghrille 3x3
+      folamh a bheith mar seo: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    to: 'Cén chuma a bheidh ar an gclár *Game of Life* seo tar éis {simulation_steps} céim den tsamhlú?
+      Glac le comharsanacht Moore agus topolaíocht thoirciúil. Freagair mar aonad JSON d’achair shraitheanna
+      ón mbarr síos. (Sampla de ghrille 3x3 folamh: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    reason: '"gnáthghrille 3x3 folamh" translates to "a typical empty 3x3 grid", but the original says
+      "an empty 3x3 grid would look like this", which is descriptive and not about typicality. The use
+      of "gnáthghrille" (typical grid) introduces an unintended nuance. The example should simply describe
+      the format, not imply that it''s one of several possible forms. This misrepresents the original
+      intent. The correct phrasing should stick to "grille 3x3 folamh" or similar. Additionally, "sraith
+      de shraitheanna" (a series of rows) is redundant and slightly unnatural; "sraith sraitheanna" or
+      better "sraith shraitheanna" (genitive after ''de'' is not required here) could be simplified to
+      "sraith shraitheanna" or rephrased more naturally as "achair shraitheanna" or just "sraith shraitheanna".
+      However, the core issue is "gnáthghrille".'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[0]
+    from: 'Cén chuma a bheidh ar an gclár *Game of Life* seo tar éis {simulation_steps} céim den tsamhlú?
+      Glac le comharsanacht Moore agus topolaíocht thoirciúil. Freagair mar aonad JSON d’achair shraitheanna
+      ón mbarr síos. (Sampla de ghrille 3x3 folamh: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    to: 'Cén chuma a bheidh ar an gclár *Game of Life* seo tar éis {simulation_steps} céim den tsamhlú?
+      Glac le comharsanacht Moore agus topolaíocht thoirciúil. Tabhair freagra mar aonad JSON ina bhfuil
+      sraitheanna ón mbarr síos. (Sampla de ghrille 3x3 folamh: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    reason: '"aonad JSON" is unnatural and incorrect terminology; the correct and natural phrasing would
+      be "achar de chláracha" or "achar 2T" for ''array of arrays'', not ''aonad JSON''. The term ''aonad''
+      here is a calque of ''array'' but not used in this context in Irish. Additionally, ''d’achair shraitheanna''
+      (of row arrays) is awkward and unidiomatic; ''sraitheanna ón mbarr síos'' would suffice. The back-translation
+      shows a more accurate rendering of the English, confirming that the Irish draft does not match in
+      clarity or register. The example strings are grammatically acceptable but rely on unnatural technical
+      phrasing that a teacher would not typically use.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+prompt_templates:
+- 'Cén chuma a bheidh ar an gclár *Game of Life* seo tar éis {simulation_steps} céim den tsamhlú? Glac
+  le comharsanacht Moore agus topolaíocht thoirciúil. Tabhair freagra mar aonad JSON ina bhfuil sraitheanna
+  ón mbarr síos. (Sampla de ghrille 3x3 folamh: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+  {board}.'

@@ -1,0 +1,86 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: "A::B je sustav s četiri tokena: `A#`, `#A`, `B#` i `#B`.\n\nProgram u A::B sustavu je niz tokena.\
+      \ Primjer:\n\n    B# A# #B #A B#\n\nDa bismo *izračunali* program, moramo prepisivati susjedne tokene\
+      \ koristeći pravila:\n\n    A# #A ... se briše\n    A# #B ... postaje ... #B A#\n    B# #A ... postaje\
+      \ ... #A B#\n    B# #B ... se briše\n\nDrugim riječima, kad god dva susjedna tokena imaju '#' okrenuta\
+      \ jedan prema drugome,\nmoraju se prepisati prema odgovarajućem pravilu.\n\nSada razmotrite sljedeći\
+      \ program:\n\n{program}\n\nVratite konačno stanje programa.\n"
+    to: "A::B je sustav s četiri tokena: `A#`, `#A`, `B#` i `#B`.\n\nProgram u A::B sustavu je niz tokena.\
+      \ Primjer:\n\n    B# A# #B #A B#\n\nDa bismo *izračunali* program, moramo prepisivati susjedne tokene\
+      \ koristeći pravila:\n\n    A# #A ... postaje ... ništa\n    A# #B ... postaje ... #B A#\n    B#\
+      \ #A ... postaje ... #A B#\n    B# #B ... postaje ... ništa\n\nDrugim riječima, kad god dva susjedna\
+      \ tokena imaju '#' okrenuta jedan prema drugome,\nmoraju se prepisati prema odgovarajućem pravilu.\n\
+      \nSada razmotrite sljedeći program:\n\n{program}\n\nVratite konačno stanje programa."
+    reason: '"se briše" is used for "becomes nothing", but the original uses "becomes" consistently and
+      the Croatian should mirror the structure of the rules. The phrase "se briše" (is erased) changes
+      the voice and structure compared to the other rules which use "postaje" (becomes). This breaks parallelism
+      and may confuse the reader. To maintain consistency with the other rules and the original wording,
+      it should be "postaje ništa" or "postaje prazno", but since the original instruction uses "nothing"
+      as a noun ("becomes nothing"), the Croatian should reflect that with "postaje ništa". Using "se
+      briše" introduces a different verb and passive-like construction that is not present in the source
+      and alters the uniformity of the rule presentation.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: "A::B je sustav s četiri tokena: `A#`, `#A`, `B#` i `#B`.\n\nProgram u A::B sustavu je niz tokena.\
+      \ Primjer:\n\n    B# A# #B #A B#\n\nDa bismo *izračunali* program, moramo prepisivati susjedne tokene\
+      \ koristeći pravila:\n\n    A# #A ... se briše\n    A# #B ... postaje ... #B A#\n    B# #A ... postaje\
+      \ ... #A B#\n    B# #B ... se briše\n\nDrugim riječima, kad god dva susjedna tokena imaju '#' okrenuta\
+      \ jedan prema drugome,\nmoraju se prepisati prema odgovarajućem pravilu.\n\nSada razmotrite sljedeći\
+      \ program:\n\n{program}\n\nVratite konačno stanje programa.\n"
+    to: "A::B je sustav s četiri tokena: `A#`, `#A`, `B#` i `#B`.\n\nProgram u A::B sustavu je niz tokena.\
+      \ Primjer:\n\n    B# A# #B #A B#\n\nDa bismo *izračunali* program, moramo prepisivati susjedne tokene\
+      \ koristeći pravila:\n\n    A# #A ... postaje ... ništa\n    A# #B ... postaje ... #B A#\n    B#\
+      \ #A ... postaje ... #A B#\n    B# #B ... postaje ... ništa\n\nDrugim riječima, kad god dva susjedna\
+      \ tokena imaju '#' okrenuta jedan prema drugome,\nmoraju se prepisati prema odgovarajućem pravilu.\n\
+      \nSada razmotrite sljedeći program:\n\n{program}\n\nVratite konačno stanje programa."
+    reason: '"se briše" is used for "becomes nothing", but the original uses "becomes" consistently and
+      the Croatian should mirror the structure of the rules. The phrase "se briše" (is erased) changes
+      the voice and structure compared to the other rules which use "postaje" (becomes). This breaks parallelism
+      and may confuse the reader. To maintain consistency with the other rules and the original wording,
+      it should be "postaje ništa" or "postaje prazno", but since the original instruction uses "nothing"
+      as a noun ("becomes nothing"), the Croatian should reflect that with "postaje ništa". Using "se
+      briše" introduces a different verb and passive-like construction that is not present in the source
+      and alters the uniformity of the rule presentation.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: "A::B je sustav s četiri tokena: `A#`, `#A`, `B#` i `#B`.\n\nProgram u A::B sustavu\
+  \ je niz tokena. Primjer:\n\n    B# A# #B #A B#\n\nDa bismo *izračunali* program, moramo prepisivati\
+  \ susjedne tokene koristeći pravila:\n\n    A# #A ... postaje ... ništa\n    A# #B ... postaje ... #B\
+  \ A#\n    B# #A ... postaje ... #A B#\n    B# #B ... postaje ... ništa\n\nDrugim riječima, kad god dva\
+  \ susjedna tokena imaju '#' okrenuta jedan prema drugome,\nmoraju se prepisati prema odgovarajućem pravilu.\n\
+  \nSada razmotrite sljedeći program:\n\n{program}\n\nVratite konačno stanje programa."

@@ -1,0 +1,136 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'lehenengo kateko karaktereak bigarren kateko karaktereekin ordezkatuz'
+      incorrectly implies replacing characters from the first string with characters *from* the second
+      string, which is misleading. The correct concept is replacing characters *with other characters*
+      (not necessarily those in the second string) such that the mapping produces the second string. The
+      back-translation reveals this nuance is lost. Also, 'karaktere bakar batekin' (a single other character)
+      is acceptable, but the overall phrasing is slightly unnatural in Basque. The instruction should
+      clarify that it's a consistent character-to-character mapping, not copying characters from the second
+      string. Furthermore, 'Eman True ...' uses an imperative that is slightly informal; 'Itzuli True'
+      (Return True) would be more standard in programming contexts.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Bi kate isomorfoak dira karaktere bat beste batekin ordezkatuz bigarren katea lor badaiteke.
+
+
+      Karaktere baten agerpen guztiak beste karaktere batekin ordeztu behar dira, karaktereen ordena mantenduz.
+
+
+      Bi karaktere ezin dira karaktere berera mapatu, baina karaktere bat bere burura mapatu daiteke.
+
+
+      Itzuli True ondorengo bi kateak isomorfoak badira, bestela False:
+
+      {s} {t}
+
+      '
+    to: 'Bi kate isomorfoak dira baldin eta soilik baldin lehenengo kateko karaktere bakoitza bigarreneko
+      karaktere bakar batekin ordezkatuz bigarren katea lor badaiteke, eta alderantziz ere.
+
+
+      Karaktere bakoitzaren agerpen guztiak beste karaktere bakar batekin ordeztu behar dira, karaktereen
+      ordena mantenduz.
+
+
+      Ez da onartzen bi karaktere desberdin karaktere berera aldatzea, baina karaktere bat bere buruarekin
+      ordezka daiteke.
+
+
+      Eman True ondorengo bi kateak isomorfoak badira, bestela False:
+
+      {s} {t}
+
+      '
+    reason: The phrase 'karaktere bat beste batekin ordezkatuz' (replacing one character with another)
+      is too vague and does not accurately convey the requirement of a consistent, one-to-one character
+      mapping across the entire string. The back-translation shows a correct understanding, but the Basque
+      draft uses 'mapatu' in the third sentence, which is a loanword from English 'map' and is unnatural
+      in this context in Basque; 'elkartu' or 'lotu' would be more appropriate if needed, but better phrasing
+      exists. Additionally, 'karaktere berera mapatu' (map to the same character) is awkward and non-idiomatic.
+      The instruction should clearly express that the mapping must be bijective (injective and structure-preserving),
+      but the current wording fails to do so clearly in natural Basque. Furthermore, 'Itzuli True... bestela
+      False' is unnatural; a more natural phrasing would be 'Itzuli True... False bestela' or better yet,
+      restructured for fluency. The examples are grammatically acceptable but inherit the same terminology
+      issues.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Bi kate isomorfoak dira baldin eta soilik baldin lehenengo kateko karaktere bakoitza bigarreneko
+      karaktere bakar batekin ordezkatuz bigarren katea lor badaiteke, eta alderantziz ere.
+
+
+      Karaktere bakoitzaren agerpen guztiak beste karaktere bakar batekin ordeztu behar dira, karaktereen
+      ordena mantenduz.
+
+
+      Ez da onartzen bi karaktere desberdin karaktere berera aldatzea, baina karaktere bat bere buruarekin
+      ordezka daiteke.
+
+
+      Eman True ondorengo bi kateak isomorfoak badira, bestela False:
+
+      {s} {t}
+
+      '
+    to: 'Bi kate isomorfoak dira lehenengo kateko karaktereak bigarren kateko karaktereekin ordezkatuz
+      bigarren katea lor badaiteke.
+
+
+      Karaktere bakoitzaren agerpen guztiak beste karaktere bakar batekin ordeztu behar dira, karaktereen
+      ordena mantenduz.
+
+
+      Ez da onartzen bi karaktere desberdin karaktere berera aldatzea, baina karaktere bat bere buruarekin
+      ordezka daiteke.
+
+
+      Eman True ondorengo bi kateak isomorfoak badira, bestela False:
+
+      {s} {t}
+
+      '
+    reason: The phrase 'baldin eta soilik baldin' (if and only if) introduces a logical condition stricter
+      than the original English, which only states a one-directional definition ('if'). This changes the
+      meaning. Additionally, 'eta alderantziz ere' (and vice versa) is not present in the original and
+      incorrectly implies symmetry between the two strings, which is not required for isomorphism as defined.
+      The rest of the translation is accurate and natural, but these additions distort the original condition.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Bi kate isomorfoak dira lehenengo kateko karaktereak bigarren kateko karaktereekin
+  ordezkatuz bigarren katea lor badaiteke.
+
+
+  Karaktere bakoitzaren agerpen guztiak beste karaktere bakar batekin ordeztu behar dira, karaktereen
+  ordena mantenduz.
+
+
+  Ez da onartzen bi karaktere desberdin karaktere berera aldatzea, baina karaktere bat bere buruarekin
+  ordezka daiteke.
+
+
+  Eman True ondorengo bi kateak isomorfoak badira, bestela False:
+
+  {s} {t}
+
+  '

@@ -1,0 +1,83 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_template
+    from: 'Eres un experto en razonamiento inductivo. Genera un resultado que corresponda al dato de entrada
+      proporcionado.
+
+      El resultado se obtiene aplicando la misma regla que relaciona los datos de entrada y salida en
+      los ejemplos mostrados. Tu respuesta debe ser una lista con el/los elemento/s.
+
+      Ejemplos:
+
+      {examples}
+
+
+      Entrada: {input}
+
+      Salida:
+
+      '
+    to: 'Eres un experto en razonamiento inductivo. Genera una salida que corresponda a la entrada dada.
+
+      La salida se obtiene aplicando la misma regla que relaciona las entradas y salidas en los ejemplos
+      proporcionados. Tu respuesta debe ser una lista de elementos.
+
+      Ejemplos:
+
+      {examples}
+
+
+      Entrada: {input}
+
+      Salida:
+
+      '
+    reason: The phrase 'el/los elemento/s' is unnatural and ungrammatical in Spanish; it should be 'los
+      elementos' or 'el elemento' depending on number, but the slash notation is inappropriate in this
+      context. Additionally, 'dato de entrada proporcionado' is unnecessarily wordy and less natural than
+      simply 'entrada dada' or similar; 'resultado' is acceptable but 'salida' would be more consistent
+      with technical usage in such tasks. The phrase 'con el/los elemento/s' creates agreement issues
+      and reads poorly, especially when real values are inserted in examples.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_template: 'Eres un experto en razonamiento inductivo. Genera una salida que corresponda a la entrada
+  dada.
+
+  La salida se obtiene aplicando la misma regla que relaciona las entradas y salidas en los ejemplos proporcionados.
+  Tu respuesta debe ser una lista de elementos.
+
+  Ejemplos:
+
+  {examples}
+
+
+  Entrada: {input}
+
+  Salida:
+
+  '
+example_template: 'Entrada {index}: {input}
+
+  Salida {index}: {output}
+
+  '

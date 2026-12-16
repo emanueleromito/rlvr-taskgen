@@ -1,0 +1,234 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''iekārtas'' is used for both ''machines'' and ''parts'', but in the
+      context, ''detaļas'' is correctly used for ''parts''. However, the problem is in the instruction:
+      ''secīgi piemērot noteikumus no 1. līdz 5.'' — this suggests applying rules 1 to 5 in sequence only
+      once, but the original English requires cycling through rules 1-5 repeatedly, restarting from rule
+      1 after each application. The Latvian draft fails to clearly convey the cyclical priority: after
+      using any rule, restart from rule 1. Instead, ''secīgi piemērot noteikumus no 1. līdz 5.'' implies
+      a single forward pass, not repeated cycling. This changes the task logic. Additionally, the back-translation
+      and example confirm this misinterpretation: ''sequentially apply rules from 1 to 5'' suggests a
+      one-way sequence, not a loop. The correct instruction must emphasize restarting from rule 1 after
+      every rule application, which is missing. Also, ''iekārtas A, B un C'' — ''iekārtas'' is acceptable
+      for ''machines'', but the plural form agreement with numbers (e.g., ''2 iekārtas A'') is correct
+      in the example, so grammar with placeholders is fine. However, the core procedural misunderstanding
+      invalidates the otherwise natural Latvian.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Ir viens demontāžas inženieris, kam ir vecas iekārtas A, B un C.
+
+      Viņš atklāja, ka var iegūt jaunus komponentus X, Y un Z, izmantojot šādus noteikumus:
+
+      1. Viena iekārta A var tikt sadalīta divos komponentos X un vienā komponentā Y.
+
+      2. Divas iekārtas B var tikt sadalītas vienā komponentā X.
+
+      3. Divas iekārtas C var tikt sadalītas vienā komponentā Y.
+
+      4. Viena iekārta B un viena iekārta C var tikt apvienotas vienā iekārtā A.
+
+      5. Viens komponents X un viens komponents Y var tikt apvienoti vienā komponentā Z.
+
+
+      Pie noteikta sākotnējā iekārtu skaita Jūsu uzdevums ir secīgi pārbaudīt noteikumus no 1. līdz 5.,
+      izmantojot pa vienam noteikumam katru reizi, līdz neviens noteikums vairs nav piemērojams vai līdz
+      kāds stāvoklis (iekārtu un komponenetu skaits) sākas atkārtot.
+
+      Pēc katra noteikuma izmantošanas atjauniniet iekārtu un komponenetu skaitu un pēc tam atkal sāciet
+      no 1. noteikuma.
+
+
+      Rezultātā jānorāda iekārtu un komponenetu skaits šādā secībā: A B C X Y Z.
+
+      Piemēram, 1 0 1 5 4 3 nozīmē, ka ir 1 iekārta A, 0 iekārtu B, 1 iekārta C, 5 komponenti X, 4 komponenti
+      Y un 3 komponenti Z.
+
+
+      Tagad Jums ir {A_machine} iekārtas A, {B_machine} iekārtas B un {C_machine} iekārtas C. Norādiet
+      iekārtu un komponenetu skaitu pēc noteikumu piemērošanas.
+
+      Piezīme: Noteikumus var izmantot ne vairāk kā {max_iterations} reizes. Ja noteikumus vairs nevar
+      piemērot vai sasniegts maksimālais izmantošanas skaits, apstājieties un norādiet pašreizējo iekārtu
+      un komponenetu skaitu.'
+    to: 'Ir viens demontāžas inženieris, kam ir vecas iekārtas A, B un C.
+
+      Viņš atklāja, ka var iegūt jaunus komponentus X, Y un Z, izmantojot šādus noteikumus:
+
+      1. Viena iekārta A var tikt sadalīta divos komponentos X un vienā komponentā Y.
+
+      2. Divas iekārtas B var tikt sadalītas vienā komponentā X.
+
+      3. Divas iekārtas C var tikt sadalītas vienā komponentā Y.
+
+      4. Viena iekārta B un viena iekārta C var tikt apvienotas vienā iekārtā A.
+
+      5. Viens komponents X un viens komponents Y var tikt apvienoti vienā komponentā Z.
+
+
+      Pie noteikta sākotnējā iekārtu skaita Jūsu uzdevums ir secīgi pārbaudīt noteikumus no 1. līdz 5.,
+      izmantojot pa vienam noteikumam katru reizi, līdz neviens noteikums vairs nav piemērojams vai līdz
+      kāds stāvoklis (iekārtu un komponentu skaits) atkārtojas.
+
+      Pēc katra noteikuma izmantošanas atjauniniet iekārtu un komponentu skaitu un pēc tam atkal sāciet
+      no 1. noteikuma.
+
+
+      Rezultātā jānorāda iekārtu un komponentu skaits šādā secībā: A B C X Y Z.
+
+      Piemēram, 1 0 1 5 4 3 nozīmē, ka ir 1 iekārta A, 0 iekārtas B, 1 iekārta C, 5 komponenti X, 4 komponenti
+      Y un 3 komponenti Z.
+
+
+      Tagad Jums ir {A_machine} iekārta/-as A, {B_machine} iekārta/-as B un {C_machine} iekārta/-as C.
+      Norādiet iekārtu un komponentu skaitu pēc noteikumu piemērošanas.
+
+      Piezīme: Noteikumus var izmantot ne vairāk kā {max_iterations} reizes. Ja noteikumus vairs nevar
+      piemērot vai sasniegts maksimālais izmantošanas skaits, apstājieties un norādiet pašreizējo iekārtu
+      un komponentu skaitu.'
+    reason: The phrase 'līdz kāds stāvoklis (iekārtu un komponenetu skaits) sākas atkārtot' is problematic.
+      The word 'sākas atkārtot' (starts to repeat) is unnatural and incorrect in this context; it should
+      be 'atkārtojas' (repeats) or 'sāk atkārtoties' to be grammatically correct. Additionally, 'komponenetu'
+      is a spelling error — it should be 'komponentu'. This error appears multiple times (e.g., 'komponenetu
+      skaits', 'komponenetu skaitu'). The misspelling undermines professionalism and clarity. Also, 'iekārtas
+      A, B un C' when referring to counts should agree in number and case; in examples like '2 iekārtas
+      A', it is correct, but the phrasing 'Jums ir {A_machine} iekārtas A' may fail to adjust grammatically
+      for all numbers (e.g., if {A_machine} is 1, it should be 'iekārta', not 'iekārtas'). The current
+      form uses plural 'iekārtas' regardless of number, which is incorrect in Latvian. This results in
+      ungrammatical examples when placeholders are replaced.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Ir viens demontāžas inženieris, kam ir vecas iekārtas A, B un C.
+
+      Viņš atklāja, ka var iegūt jaunus komponentus X, Y un Z, izmantojot šādus noteikumus:
+
+      1. Viena iekārta A var tikt sadalīta divos komponentos X un vienā komponentā Y.
+
+      2. Divas iekārtas B var tikt sadalītas vienā komponentā X.
+
+      3. Divas iekārtas C var tikt sadalītas vienā komponentā Y.
+
+      4. Viena iekārta B un viena iekārta C var tikt apvienotas vienā iekārtā A.
+
+      5. Viens komponents X un viens komponents Y var tikt apvienoti vienā komponentā Z.
+
+
+      Pie noteikta sākotnējā iekārtu skaita Jūsu uzdevums ir secīgi pārbaudīt noteikumus no 1. līdz 5.,
+      izmantojot pa vienam noteikumam katru reizi, līdz neviens noteikums vairs nav piemērojams vai līdz
+      kāds stāvoklis (iekārtu un komponentu skaits) atkārtojas.
+
+      Pēc katra noteikuma izmantošanas atjauniniet iekārtu un komponentu skaitu un pēc tam atkal sāciet
+      no 1. noteikuma.
+
+
+      Rezultātā jānorāda iekārtu un komponentu skaits šādā secībā: A B C X Y Z.
+
+      Piemēram, 1 0 1 5 4 3 nozīmē, ka ir 1 iekārta A, 0 iekārtas B, 1 iekārta C, 5 komponenti X, 4 komponenti
+      Y un 3 komponenti Z.
+
+
+      Tagad Jums ir {A_machine} iekārta/-as A, {B_machine} iekārta/-as B un {C_machine} iekārta/-as C.
+      Norādiet iekārtu un komponentu skaitu pēc noteikumu piemērošanas.
+
+      Piezīme: Noteikumus var izmantot ne vairāk kā {max_iterations} reizes. Ja noteikumus vairs nevar
+      piemērot vai sasniegts maksimālais izmantošanas skaits, apstājieties un norādiet pašreizējo iekārtu
+      un komponentu skaitu.'
+    to: 'Ir demontāžas inženieris, kam ir vecas iekārtas A, B un C.
+
+      Viņš atklāja, ka var iegūt jaunus detaļas X, Y un Z, izmantojot šādus noteikumus:
+
+      1. Viena iekārta A var tikt sadalīta divās detaļās X un vienā detaļā Y.
+
+      2. Divas iekārtas B var tikt sadalītas vienā detaļā X.
+
+      3. Divas iekārtas C var tikt sadalītas vienā detaļā Y.
+
+      4. Viena iekārta B un viena iekārta C var tikt apvienotas vienā iekārtā A.
+
+      5. Viena detaļa X un viena detaļa Y var tikt apvienotas vienā detaļā Z.
+
+
+      Sākotnēji Jums ir dotas iekārtas: {A_machine} iekārtas A, {B_machine} iekārtas B un {C_machine}
+      iekārtas C. Jūsu uzdevums ir secīgi piemērot noteikumus no 1. līdz 5., katru reizi izmantojot tikai
+      vienu noteikumu, ja to iespējams. Pēc katra noteikuma piemērošanas atjauniniet iekārtu un detaļu
+      skaitu un sāciet procesu no jauna, sākot ar 1. noteikumu. Šo procesu turpiniet, līdz neviens noteikums
+      vairs nav piemērojams vai līdz kāds stāvoklis (iekārtu un detaļu skaits) atkārtojas.
+
+
+      Rezultātā jānorāda iekārtu un detaļu skaits šādā secībā: A B C X Y Z.
+
+      Piemēram, 1 0 1 5 4 3 nozīmē, ka ir 1 iekārta A, 0 iekārtas B, 1 iekārta C, 5 detaļas X, 4 detaļas
+      Y un 3 detaļas Z.
+
+
+      Tagad Jums ir {A_machine} iekārtas A, {B_machine} iekārtas B un {C_machine} iekārtas C. Pēc noteikumu
+      piemērošanas norādiet iekārtu un detaļu skaitu.
+
+      Piezīme: Noteikumus drīkst izmantot ne vairāk kā {max_iterations} reizes. Ja noteikumus vairs nevar
+      piemērot vai sasniegts maksimālais izmantošanas skaits, apstājieties un norādiet pašreizējo iekārtu
+      un detaļu skaitu.'
+    reason: '"iekārta/-as" and "komponents/-i" with slash notation for plurals are unnatural in Latvian;
+      should use context-appropriate forms. In examples: "2 iekārta/-as A" is ungrammatical — should be
+      "2 iekārtas A" (nominative plural). Similarly, "0 iekārtas B" is correct, but construction "{number}
+      iekārta/-as" is not standard Latvian syntax. Also, "secīgi pārbaudīt noteikumus no 1. līdz 5." suggests
+      checking without applying, while English requires applying rules one by one in cycle; better phrasing
+      needed to convey active application and restart from rule 1. The phrase "izmantojot pa vienam noteikumam
+      katru reizi" is awkward and unclear; should clearly express cycling through rules 1–5 in order,
+      applying each if possible, restarting after each application. Back-translation shows minor divergence
+      in tone, but main issue is unnatural phrasing and grammatical inconsistency with number-word agreement.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Ir demontāžas inženieris, kam ir vecas iekārtas A, B un C.
+
+  Viņš atklāja, ka var iegūt jaunus detaļas X, Y un Z, izmantojot šādus noteikumus:
+
+  1. Viena iekārta A var tikt sadalīta divās detaļās X un vienā detaļā Y.
+
+  2. Divas iekārtas B var tikt sadalītas vienā detaļā X.
+
+  3. Divas iekārtas C var tikt sadalītas vienā detaļā Y.
+
+  4. Viena iekārta B un viena iekārta C var tikt apvienotas vienā iekārtā A.
+
+  5. Viena detaļa X un viena detaļa Y var tikt apvienotas vienā detaļā Z.
+
+
+  Sākotnēji Jums ir dotas iekārtas: {A_machine} iekārtas A, {B_machine} iekārtas B un {C_machine} iekārtas
+  C. Jūsu uzdevums ir secīgi piemērot noteikumus no 1. līdz 5., katru reizi izmantojot tikai vienu noteikumu,
+  ja to iespējams. Pēc katra noteikuma piemērošanas atjauniniet iekārtu un detaļu skaitu un sāciet procesu
+  no jauna, sākot ar 1. noteikumu. Šo procesu turpiniet, līdz neviens noteikums vairs nav piemērojams
+  vai līdz kāds stāvoklis (iekārtu un detaļu skaits) atkārtojas.
+
+
+  Rezultātā jānorāda iekārtu un detaļu skaits šādā secībā: A B C X Y Z.
+
+  Piemēram, 1 0 1 5 4 3 nozīmē, ka ir 1 iekārta A, 0 iekārtas B, 1 iekārta C, 5 detaļas X, 4 detaļas Y
+  un 3 detaļas Z.
+
+
+  Tagad Jums ir {A_machine} iekārtas A, {B_machine} iekārtas B un {C_machine} iekārtas C. Pēc noteikumu
+  piemērošanas norādiet iekārtu un detaļu skaitu.
+
+  Piezīme: Noteikumus drīkst izmantot ne vairāk kā {max_iterations} reizes. Ja noteikumus vairs nevar
+  piemērot vai sasniegts maksimālais izmantošanas skaits, apstājieties un norādiet pašreizējo iekārtu
+  un detaļu skaitu.'

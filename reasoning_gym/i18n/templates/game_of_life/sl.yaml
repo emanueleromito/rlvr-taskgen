@@ -1,0 +1,88 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    prompt_templates[0]: '''1 korakih'' and ''3 korakih'' show incorrect case agreement: the Slovenian
+      word for ''steps'' ({simulation_steps}) should be in the genitive plural when used with a number,
+      but ''korakih'' is the locative plural. The correct form should be ''korakov'' (e.g., ''po 1 koraku''
+      or better ''po {simulation_steps} korakih'' only if the number is plural; however, the construction
+      fails with singular numbers like 1). The phrase ''po {simulation_steps} korakih'' incorrectly uses
+      the locative case where the correct construction should depend on the number: for ''1'' it should
+      be ''po enem koraku'', for ''2'' ''po dveh korakih'', etc. This leads to ungrammatical examples
+      when placeholders are replaced. Additionally, ''Conwayeva igra življenja'' is less standard than
+      ''Conwayeva igra življenja'' but acceptable; however, the main issue is the numerical agreement
+      and case. The use of ''seznam seznamov'' instead of ''niz vrstic'' or direct reference to JSON is
+      slightly less natural in technical context, but the critical error is the grammatical inconsistency
+      with number placeholders.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[0]
+    from: 'Kako bo izgledala ta Conwayjeva igra življenja po {simulation_steps} korakih simulacije? Predpostavi
+      Moorejevo soseščino in toroidno topologijo. Odgovori kot tabelo tabel, ki predstavljajo vrstice
+      mreže od zgoraj navzdol v JSON obliki. (Prazna 3×3 mreža bi izgledala takole: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    to: 'Kako bo izgledala ta Conwayjeva igra življenja po {simulation_steps} koraku/korakih simulacije?
+      Predpostavi Moorejevo soseščino in toroidno topologijo. Odgovori kot tabelo tabel, ki predstavljajo
+      vrstice mreže od zgoraj navzdol v JSON obliki. (Prazna 3×3 mreža bi izgledala takole: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    reason: '''po {simulation_steps} korakih simulacije'' uses the plural ''korakih'' which is incorrect
+      when {simulation_steps} is 1; in Slovenian, the singular ''koraku'' should be used for 1, and the
+      form must adapt to number (e.g., ''1 korak'' vs. ''2 koraka'' vs. ''3 korake'' vs. ''5 korakov'').
+      The current draft does not handle Slovenian number agreement, making it ungrammatical in examples
+      with {simulation_steps}=1. The example with ''1 korakih'' is incorrect; it should be ''1 koraku''.
+      This affects grammaticality and naturalness.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[0]
+    from: 'Kako bo izgledala ta Conwayjeva igra življenja po {simulation_steps} koraku/korakih simulacije?
+      Predpostavi Moorejevo soseščino in toroidno topologijo. Odgovori kot tabelo tabel, ki predstavljajo
+      vrstice mreže od zgoraj navzdol v JSON obliki. (Prazna 3×3 mreža bi izgledala takole: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    to: 'Kako bo izgledala ta Conwayeva igra življenja po {simulation_steps} korakih simulacije? Predpostavi
+      Moorejevo soseščino in toroidno topologijo. Odgovori kot seznam seznamov, ki predstavljajo vrstice
+      mreže od zgoraj navzdol v JSON obliki. (Prazna 3×3 mreža bi izgledala takole: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    reason: The phrase 'koraku/korakih' is an incorrect and awkward plural form handling in Slovenian.
+      It attempts to cover both singular and plural (like 'step/steps') but does so unnaturally by concatenating
+      two case forms with a slash, which is not standard in Slovenian prose. This would not be used by
+      a native teacher; instead, an invariant form such as 'korakih' (always plural, even for one) is
+      typically used in such contexts to avoid inflection issues. Additionally, 'tabelo tabel' is a literal
+      translation of 'array of arrays' but 'tabelo tabel' sounds unnatural in Slovenian; the more natural
+      and technically accurate term would be 'seznam seznamov' or retain 'array of arrays' in English
+      if the context assumes JSON literacy. Furthermore, 'Conwayjeva igra življenja' is correct but less
+      standard than the commonly used 'Conwayeva igra življenja' (with 'e' instead of 'je'). The back-translation
+      shows minor deviations, but the core issue is naturalness and register.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+prompt_templates:
+- 'Kako bo izgledala ta Conwayeva igra življenja po {simulation_steps} korakih simulacije? Predpostavi
+  Moorejevo soseščino in toroidno topologijo. Odgovori kot seznam seznamov, ki predstavljajo vrstice mreže
+  od zgoraj navzdol v JSON obliki. (Prazna 3×3 mreža bi izgledala takole: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+  {board}.'

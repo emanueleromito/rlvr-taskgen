@@ -1,0 +1,232 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Hungarian draft uses ''rácsos térképen'' (grid map) which slightly alters
+      the neutral ''grid'' from the English source, adding an unnecessary connotation. More importantly,
+      the phrase ''a * jeltől a # jelig'' is repeated multiple times; while grammatically correct, it
+      is redundant and less natural in Hungarian. Native instructions would typically refer to ''a csillagtól
+      a kettőspontig'' or simply ''*-tól #-ig'' after defining the symbols, but here the over-explicit
+      ''jel'' (symbol) weakens fluency. Also, ''írd be'' (type in) is less appropriate than ''írd'' or
+      ''add meg'' in an answer context — ''írd be'' implies input into a system, not writing an answer.
+      Finally, ''Az eredmény egy olyan irányokból álló sorozat legyen'' is awkward and unnatural phrasing;
+      a more natural expression would be ''A válasz... legyen'' or ''A megoldás...''. These issues affect
+      naturalness and register, even if the meaning is mostly preserved.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Feladatod, hogy megtaláld a legrövidebb utat a kezdőponttól a célpontig egy rácsos térképen.
+
+
+      A rácsot mátrixként ábrázoljuk, a következő cellatípusokkal:
+
+      - *: a kiindulópontod
+
+      - #: a célpont
+
+      - O: szabad cella
+
+      - X: blokkolt cella
+
+
+      Tehát meg kell találnod a legrövidebb utat a * jelől a # jelig, csak szabad cellákon keresztül haladva.
+
+
+      Csak négy irányba léphetsz: up, down, left és right.
+
+
+      Ha nincs út a * és a # között, egyszerűen írd be: "infeasible" (idézőjelek nélkül).
+
+
+      Az eredmény egy olyan irányokból álló sorozat legyen, amely elvezet a * jeltől a # jelig, például:
+      right right down down up left
+
+
+      Most keresd meg a legrövidebb utat a * jeltől a # jelig a következő rácson:
+
+      {grid}
+
+      '
+    to: 'Feladatod, hogy megtaláld a legrövidebb utat a kezdőponttól a célpontig egy rácsos térképen.
+
+
+      A rácsot mátrixként ábrázoljuk, a következő cellatípusokkal:
+
+      - *: a kiindulópontod
+
+      - #: a célpont
+
+      - O: szabad cella
+
+      - X: blokkolt cella
+
+
+      Tehát meg kell találnod a legrövidebb utat a * jeltől a # jelig, csak szabad cellákon keresztül
+      haladva.
+
+
+      Csak négy irányba léphetsz: felfelé, lefelé, balra és jobbra. Az eredményben azonban az angol megfelelőket
+      kell használnod: "up", "down", "left" és "right".
+
+
+      Ha nincs út a * és a # között, egyszerűen írd be: "infeasible" (idézőjelek nélkül).
+
+
+      Az eredmény egy olyan irányokból álló sorozat legyen, amely elvezet a * jeltől a # jelig, például:
+      right right down down up left
+
+
+      Most keresd meg a legrövidebb utat a * jeltől a # jelig a következő rácson:
+
+      {grid}
+
+      '
+    reason: 'The Hungarian draft uses ''up, down, left és right'' in the sentence "Csak négy irányba léphetsz:
+      up, down, left és right." This mixes English direction words with Hungarian grammar ("és" meaning
+      ''and''). While the instruction correctly mandates the use of English words in the output, the surrounding
+      explanatory text should either fully translate the direction names into Hungarian or consistently
+      use English terms with proper context. Here, the mix is unnatural and confusing. It should be either
+      all Hungarian (e.g., "felfelé, lefelé, balra, jobbra") or the English words should be clearly marked
+      as reserved keywords, e.g., using code formatting or explicit phrasing like ''az angol szavakat
+      használd: up, down, left, right''. Since the task requires the solver to output English direction
+      words, the instruction must explicitly state that these specific English words must be used in the
+      answer — which it does later — but the current phrasing in the middle of Hungarian text without
+      clarification is awkward and potentially misleading. Additionally, in the example sentence "right
+      right down down up left", the English words are correctly used, but the surrounding Hungarian instruction
+      does not clearly justify why these are in English, risking confusion.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Feladatod, hogy megtaláld a legrövidebb utat a kezdőponttól a célpontig egy rácsos térképen.
+
+
+      A rácsot mátrixként ábrázoljuk, a következő cellatípusokkal:
+
+      - *: a kiindulópontod
+
+      - #: a célpont
+
+      - O: szabad cella
+
+      - X: blokkolt cella
+
+
+      Tehát meg kell találnod a legrövidebb utat a * jeltől a # jelig, csak szabad cellákon keresztül
+      haladva.
+
+
+      Csak négy irányba léphetsz: felfelé, lefelé, balra és jobbra. Az eredményben azonban az angol megfelelőket
+      kell használnod: "up", "down", "left" és "right".
+
+
+      Ha nincs út a * és a # között, egyszerűen írd be: "infeasible" (idézőjelek nélkül).
+
+
+      Az eredmény egy olyan irányokból álló sorozat legyen, amely elvezet a * jeltől a # jelig, például:
+      right right down down up left
+
+
+      Most keresd meg a legrövidebb utat a * jeltől a # jelig a következő rácson:
+
+      {grid}
+
+      '
+    to: 'Feladatod, hogy megtaláld a legrövidebb utat a kezdőponttól a célpontig egy rácsos térképen.
+
+
+      A rácsot mátrixként ábrázoljuk, a következő cellatípusokkal:
+
+      - *: a kiindulópontod
+
+      - #: a célpont
+
+      - O: szabad cella
+
+      - X: blokkolt cella
+
+
+      Tehát meg kell találnod a legrövidebb utat a * jeltől a # jelig, csak szabad cellákon keresztül
+      haladva.
+
+
+      Csak négy irányba léphetsz: up, down, left és right.
+
+
+      Ha nincs út a * és a # között, egyszerűen írd be: "infeasible" (idézőjelek nélkül).
+
+
+      Az eredmény egy olyan irányokból álló sorozat legyen, amely elvezet a * jeltől a # jelig, például:
+      right right down down up left
+
+
+      Most keresd meg a legrövidebb utat a * jeltől a # jelig a következő rácson:
+
+      {grid}
+
+      '
+    reason: 'The Hungarian draft adds an instruction that is not in the English source: ''Az eredményben
+      azonban az angol megfelelőket kell használnod: "up", "down", "left" és "right".'' This sentence
+      explicitly mandates the use of English direction words in the output, but the English source only
+      implies it by example. While the requirement to use English words is correct and necessary, the
+      source does not state it so explicitly — it just says ''write'' and gives an example. However, since
+      the task description requires that the English words be used and this must be clear to the solver,
+      stating it explicitly is acceptable and arguably improves clarity. Nevertheless, the phrase ''felfelé,
+      lefelé, balra és jobbra'' introduces Hungarian direction terms which are not in the English source
+      and may confuse the solver into thinking Hungarian words are acceptable. This creates a conflict:
+      the text first uses Hungarian direction words and then says to use English ones. This could mislead.
+      Therefore, it''s problematic because it introduces non-source vocabulary (Hungarian directions)
+      that are immediately contradicted, which is unnatural and potentially confusing. The draft should
+      avoid naming directions in Hungarian at all and just state the allowed moves in English, as per
+      scorer requirements.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Feladatod, hogy megtaláld a legrövidebb utat a kezdőponttól a célpontig egy rácsos
+  térképen.
+
+
+  A rácsot mátrixként ábrázoljuk, a következő cellatípusokkal:
+
+  - *: a kiindulópontod
+
+  - #: a célpont
+
+  - O: szabad cella
+
+  - X: blokkolt cella
+
+
+  Tehát meg kell találnod a legrövidebb utat a * jeltől a # jelig, csak szabad cellákon keresztül haladva.
+
+
+  Csak négy irányba léphetsz: up, down, left és right.
+
+
+  Ha nincs út a * és a # között, egyszerűen írd be: "infeasible" (idézőjelek nélkül).
+
+
+  Az eredmény egy olyan irányokból álló sorozat legyen, amely elvezet a * jeltől a # jelig, például: right
+  right down down up left
+
+
+  Most keresd meg a legrövidebb utat a * jeltől a # jelig a következő rácson:
+
+  {grid}
+
+  '

@@ -1,0 +1,136 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Ci sono nove tipi diversi di blocchi: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Un [A], un [B] e un [C] possono essere combinati per formare un {{A}}.
+
+      2. Un [A] e un [B] possono essere combinati per formare un {{C}}.
+
+      3. Un [B] e un [C] possono essere combinati per formare un {{B}}.
+
+      4. Due [C] possono essere combinati per formare un {{C}}.
+
+      5. Un {{A}} e un {{C}} possono essere combinati per formare un (A) e un (B).
+
+      6. Due {{B}} possono essere combinati per formare un (C).
+
+
+      Dato un certo numero di blocchi iniziali, il tuo compito è applicare ciclicamente le regole da 1
+      a 6 sopra elencate, sintetizzando nuovi blocchi finché non è più possibile applicare alcuna regola
+      o finché uno stato (conteggio di ciascun tipo di blocco) non si ripete.
+
+      Nel caso in cui uno stato si ripeta, la risposta è lo stato precedente alla ripetizione!
+
+
+      Il risultato deve essere il conteggio di ciascun tipo di blocco dopo aver applicato le regole nell''ordine
+      indicato.
+
+      Ad esempio, 1 0 3 0 2 0 0 0 1 significa che hai 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}},
+      0 (A), 0 (B), 1 (C).
+
+
+      Ora hai {A_square} blocchi [A], {B_square} blocchi [B] e {C_square} blocchi [C]. Fornisci il conteggio
+      di ciascun tipo di blocco dopo aver applicato le regole sopra descritte.
+
+      Nota: Applica le regole al massimo {max_iterations} volte. Se non è più possibile applicare le regole
+      o se hai raggiunto il numero massimo di iterazioni, fermati e fornisci i conteggi attuali.'
+    to: 'Ci sono nove tipi diversi di blocchi: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Un [A], un [B] e un [C] possono essere combinati per formare un {{A}}.
+
+      2. Un [A] e un [B] possono essere combinati per formare un {{C}}.
+
+      3. Un [B] e un [C] possono essere combinati per formare un {{B}}.
+
+      4. Due [C] possono essere combinati per formare un {{C}}.
+
+      5. Un {{A}} e un {{C}} possono essere combinati per formare un (A) e un (B).
+
+      6. Due {{B}} possono essere combinati per formare un (C).
+
+
+      Dato un certo numero di blocchi iniziali, il tuo compito è applicare ripetutamente le regole da
+      1 a 6 nell''ordine indicato, sintetizzando nuovi blocchi finché non è più possibile applicare alcuna
+      regola o finché uno stato (conteggio di ciascun tipo di blocco) non si ripete.
+
+      Nel caso in cui uno stato si ripeta, la risposta è lo stato precedente alla ripetizione!
+
+
+      Il risultato deve essere il conteggio di ciascun tipo di blocco dopo aver applicato le regole nell''ordine
+      indicato.
+
+      Ad esempio, 1 0 3 0 2 0 0 0 1 significa che hai 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}},
+      0 (A), 0 (B), 1 (C).
+
+
+      Ora hai {A_square} [A], {B_square} [B] e {C_square} [C]. Fornisci il conteggio di ciascun tipo di
+      blocco dopo aver applicato le regole sopra descritte.
+
+      Nota: Applica le regole al massimo {max_iterations} volte. Se non è più possibile applicare le regole
+      o se hai raggiunto il numero massimo di iterazioni, fermati e fornisci i conteggi attuali.'
+    reason: 'The Italian draft uses ''applicare ciclicamente'' which back-translates to ''cyclically apply'',
+      but the English source says ''cycle through the rules 1-6'', meaning to repeatedly apply them in
+      order until a stopping condition. While ''ciclicamente'' captures part of the meaning, it may be
+      ambiguous without context. More importantly, in the example, the phrase ''Ora hai 1 blocchi [A]''
+      is ungrammatical: ''blocchi'' is plural, so it should be ''1 blocco'' or use singular agreement.
+      The number ''1'' requires singular noun and article: it should be ''1 blocco [A], 2 blocchi [B],
+      3 blocchi [C]''. This agreement error makes the example incorrect and confusing. Therefore, despite
+      otherwise natural and accurate phrasing, the grammatical error in the placeholder substitution invalidates
+      correctness.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Ci sono nove tipi diversi di blocchi: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+  1. Un [A], un [B] e un [C] possono essere combinati per formare un {{A}}.
+
+  2. Un [A] e un [B] possono essere combinati per formare un {{C}}.
+
+  3. Un [B] e un [C] possono essere combinati per formare un {{B}}.
+
+  4. Due [C] possono essere combinati per formare un {{C}}.
+
+  5. Un {{A}} e un {{C}} possono essere combinati per formare un (A) e un (B).
+
+  6. Due {{B}} possono essere combinati per formare un (C).
+
+
+  Dato un certo numero di blocchi iniziali, il tuo compito è applicare ripetutamente le regole da 1 a
+  6 nell''ordine indicato, sintetizzando nuovi blocchi finché non è più possibile applicare alcuna regola
+  o finché uno stato (conteggio di ciascun tipo di blocco) non si ripete.
+
+  Nel caso in cui uno stato si ripeta, la risposta è lo stato precedente alla ripetizione!
+
+
+  Il risultato deve essere il conteggio di ciascun tipo di blocco dopo aver applicato le regole nell''ordine
+  indicato.
+
+  Ad esempio, 1 0 3 0 2 0 0 0 1 significa che hai 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}}, 0 (A),
+  0 (B), 1 (C).
+
+
+  Ora hai {A_square} [A], {B_square} [B] e {C_square} [C]. Fornisci il conteggio di ciascun tipo di blocco
+  dopo aver applicato le regole sopra descritte.
+
+  Nota: Applica le regole al massimo {max_iterations} volte. Se non è più possibile applicare le regole
+  o se hai raggiunto il numero massimo di iterazioni, fermati e fornisci i conteggi attuali.'

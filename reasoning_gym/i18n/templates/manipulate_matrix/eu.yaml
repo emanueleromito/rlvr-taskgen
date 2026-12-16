@@ -1,0 +1,91 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: op_cmirror, op_dmirror, op_hmirror, op_vmirror.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: op_hmirror
+    from: '- Ispilu-islatu matrizea horizontalean'
+    to: '- Ispilatu matrizea horizontalean'
+    reason: '''Ispilu-islatu'' is redundant and unnatural; ''ispilu'' and ''islatu'' both mean ''mirror'',
+      so using both together is like saying ''mirror-mirror''. Use ''ispilu-'' only once. The correct
+      and natural term would be ''ispilu-irudikatu'' or simply ''ispilatu''. ''Ispilu-islatu'' is not
+      idiomatic Basque.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: op_vmirror
+    from: '- Ispilu-islatu matrizea bertikalean'
+    to: '- Ispilatu matrizea bertikalean'
+    reason: 'Same issue as op_hmirror: ''Ispilu-islatu'' is redundant and unidiomatic. Should be corrected
+      for consistency and naturalness.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: op_dmirror
+    from: '- Ispilu-islatu matrizea diagonal nagusian zehar'
+    to: '- Ispilatu matrizea diagonal nagusian zehar'
+    reason: '''Ispilu-islatu'' is again redundant. Additionally, ''diagonal nagusian zehar'' is acceptable
+      but ''diagonalaren gainean'' or ''diagonal nagusia zeharka'' might be more natural. However, the
+      main issue remains the verb phrase.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: op_cmirror
+    from: '- Ispilu-islatu matrizea kontrako diagonalaren zehar'
+    to: '- Ispilatu matrizea kontra-diagonalaren gainean'
+    reason: '''Ispilu-islatu'' redundancy persists. Also, ''kontrako diagonalaren zehar'' is understandable
+      but ''kontra-diagonalaren gainean'' or ''bigarren diagonalaren zehar'' would be more standard. The
+      verb is the main problem.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: op_cmirror
+    from: '- Ispilatu matrizea kontra-diagonalaren gainean'
+    to: '- Ispilatu matrizea kontra-diagonalarekiko'
+    reason: '"kontra-diagonalaren gainean" uses ''gainean'' (on top of) which is not the correct preposition
+      for mirroring across a line; the correct and natural term should be similar to ''zehar'' (across)
+      as in op_dmirror. ''gainean'' implies being on top of, not reflecting along, so the meaning is inaccurate.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Ondorengo matrizea izanik:
+
+  {matrix}
+
+
+  Egin ondorengo eragiketak ordenan:
+
+  - Identitate-eraldaketa, hau da, aldaketarik ez
+
+  {operations}
+
+  '
+op_rotate: '- Biratu matrizea {degrees} gradu'
+op_hmirror: '- Ispilatu matrizea horizontalean'
+op_vmirror: '- Ispilatu matrizea bertikalean'
+op_dmirror: '- Ispilatu matrizea diagonal nagusian zehar'
+op_cmirror: '- Ispilatu matrizea kontra-diagonalarekiko'
+op_map: '- Ordeztu {a} zenbakia {b} zenbakiarekin'
+op_zero_divisible: '- Jarri zero balioa {k}-z zatigarriak diren elementuetan'
+op_crop: '- Ebaki matrizea {row_start}.etik {row_end}.era lerroetan eta {col_start}.etik {col_end}.era
+  zutabeetan (1etik hasita)'
+op_remove_row_n2: '- Kendu {n}. lerro bakoitza (1etik hasita)'
+op_remove_row_other: '- Kendu {n}. lerro bakoitza (1etik hasita)'
+op_remove_col_n2: '- Kendu {n}. zutabe bakoitza (1etik hasita)'
+op_remove_col_other: '- Kendu {n}. zutabe bakoitza (1etik hasita)'

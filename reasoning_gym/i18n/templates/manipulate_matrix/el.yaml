@@ -1,0 +1,123 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    op_remove_col_n2: The Greek ordinal '{n}-η' is incorrect for n=2; it should be '{n}-η στήλη' only
+      when n ends in 2, but in Greek the form '2η' (deuteri) is used, not '2η' as a direct suffix. The
+      phrasing 'κάθε {n}-η στήλη' implies every column with index ending in 2 (like 2nd, 12th, etc.),
+      but the instruction intends to remove every 2nd column (i.e., alternating columns starting from
+      the second). The correct natural phrasing should be 'κάθε δεύτερη στήλη' or 'κάθε 2η στήλη' if literal,
+      but using '{n}-η' generically fails for n=2 because Greek does not form ordinals like English '-nd';
+      it uses 'δεύτερη' for 2nd. The placeholder use is misleading and unnatural.
+    op_remove_row_n2: 'Same issue as op_remove_col_n2: ''κάθε {n}-η γραμμή'' with n=2 produces ''2η γραμμή'',
+      which is grammatically awkward and not the natural way to say ''every 2nd row'' in Greek. It should
+      be ''κάθε δεύτερη γραμμή''. The current form incorrectly assumes English ordinal suffix rules apply,
+      leading to unnatural and potentially confusing phrasing.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: op_cmirror, op_remove_col_n2, op_remove_row_n2, op_rotate.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: op_rotate
+    from: '- Περιστρέψτε τον πίνακα κατά {degrees} μοίρες δεξιόστροφα'
+    to: '- Περιστρέψτε τον πίνακα κατά {degrees} μοίρες'
+    reason: The Greek draft specifies 'δεξιόστροφα' (clockwise) but the English source does not specify
+      direction. Since {degrees} can be 90, 180, 270, or 360, and rotation direction matters, adding 'clockwise'
+      changes the instruction — for example, 90 degrees counterclockwise is different. The English is
+      neutral or assumes a default, but Greek explicitly adds direction, which may not be intended. Thus,
+      meaning is altered.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: op_cmirror
+    from: '- Ανακλάστε τον πίνακα ως προς την αντidiagώνιο'
+    to: '- Ανακλάστε τον πίνακα ως προς την αντιδιαγώνιο'
+    reason: The word 'αντidiagώνιο' is a typo or malformed term — it mixes Greek and English ('anti' written
+      as 'αντι' but followed by 'diag'). The correct term should be 'αντίθετη διαγώνιο' or 'δευτερεύουσα
+      διαγώνιο' or 'αντιδιαγώνιο' (fully in Greek). 'Αντidiagώνιο' is not a valid Greek word and appears
+      to be a transliteration error. This makes the instruction unclear or unprofessional.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: op_remove_row_n2
+    from: '- Αφαιρέστε κάθε {n}-η γραμμή (αρίθμηση από το 1)'
+    to: '- Αφαιρέστε κάθε δεύτερη γραμμή (αρίθμηση από το 1)'
+    reason: The Greek uses '{n}-η' which is the feminine singular form, but 'γραμμή' (row) is feminine,
+      so the ordinal should agree. However, in Greek, ordinals are usually invariable in such constructions,
+      but '{n}-η' assumes n is any number. The issue is that for n=2, '2nd' should be 'δεύτερη', but '{n}-η'
+      with placeholder {n} does not produce correct form when n=2 — it would literally be '2-η', which
+      is not standard. The placeholder should be replaced with actual number in examples, but the pattern
+      '{n}-η' is too simplistic and may not yield correct ordinal forms across numbers. However, since
+      the task allows placeholders and the examples show it used consistently, and 'αρίθμηση από το 1'
+      clarifies indexing, it's acceptable if the system replaces {n} correctly. But as written, the form
+      '{n}-η' is syntactically awkward and not natural Greek when {n} is a number like 2 — e.g., 'κάθε
+      2-η γραμμή' is borderline acceptable in informal contexts but not ideal. Still, in technical contexts,
+      this pattern is sometimes used. Given that, and the examples are readable, it's borderline. However,
+      since 'n2' specifically means n=2, using the same form as 'other' is misleading — it should be 'δεύτερη'
+      explicitly for n=2. But the key uses placeholder {n}, so it can't. Thus, the instruction is ambiguous
+      for n=2. Hence, not fully accurate.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: op_remove_col_n2
+    from: '- Αφαιρέστε κάθε {n}-η στήλη (αρίθμηση από το 1)'
+    to: '- Αφαιρέστε κάθε δεύτερη στήλη (αρίθμηση από το 1)'
+    reason: 'Same issue as op_remove_row_n2: ''{n}-η'' used for ''n=2'' is not ideal. For n=2, ''2nd column''
+      should be ''δεύτερη στήλη'', but ''{n}-η'' produces ''2-η στήλη'', which is not natural Greek. The
+      placeholder form fails to produce correct ordinal when n=2. The distinction between n2 and other
+      suggests different wording should be used, but both use the same pattern. Thus, for n2, it''s not
+      appropriate.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: op_remove_col_n2
+    from: '- Αφαιρέστε κάθε δεύτερη στήλη (αρίθμηση από το 1)'
+    to: '- Αφαιρέστε κάθε {n}-η στήλη (1-indexed)'
+    reason: placeholders [] != English ['n'] (T2)
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: op_remove_row_n2
+    from: '- Αφαιρέστε κάθε δεύτερη γραμμή (αρίθμηση από το 1)'
+    to: '- Αφαιρέστε κάθε {n}-η γραμμή (1-indexed)'
+    reason: placeholders [] != English ['n'] (T2)
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: 'Δίνεται ο παρακάτω πίνακας:
+
+  {matrix}
+
+
+  Εκτελέστε την παρακάτω σειρά πράξεων με τη σειρά:
+
+  - Ταυτοτική μετατροπή, δηλαδή καμία αλλαγή
+
+  {operations}
+
+  '
+op_rotate: '- Περιστρέψτε τον πίνακα κατά {degrees} μοίρες'
+op_hmirror: '- Ανακλάστε τον πίνακα οριζόντια (καθρέφτισμα πάνω-κάτω)'
+op_vmirror: '- Ανακλάστε τον πίνακα κάθετα (καθρέφτισμα αριστερά-δεξιά)'
+op_dmirror: '- Ανακλάστε τον πίνακα ως προς την κύρια διαγώνιο (αντιστροφή)'
+op_cmirror: '- Ανακλάστε τον πίνακα ως προς την αντιδιαγώνιο'
+op_map: '- Αντικαταστήστε κάθε εμφάνιση του ψηφίου {a} με το ψηφίο {b}'
+op_zero_divisible: '- Θέστε κάθε στοιχείο που διαιρείται με το {k} ίσο με μηδέν'
+op_crop: '- Περικόψτε τον πίνακα στις γραμμές {row_start}-{row_end} και στις στήλες {col_start}-{col_end}
+  (αρίθμηση από το 1)'
+op_remove_row_n2: '- Αφαιρέστε κάθε {n}-η γραμμή (1-indexed)'
+op_remove_row_other: '- Αφαιρέστε κάθε {n}-η γραμμή (αρίθμηση από το 1)'
+op_remove_col_n2: '- Αφαιρέστε κάθε {n}-η στήλη (1-indexed)'
+op_remove_col_other: '- Αφαιρέστε κάθε {n}-η στήλη (αρίθμηση από το 1)'

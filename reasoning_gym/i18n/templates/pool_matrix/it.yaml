@@ -1,0 +1,156 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '''pooling massimo o medio'' does not match the placeholder {pool_type} which is
+      either ''pool_type_average'' or ''pool_type_max''; the initial sentence uses a different phrasing
+      (''massimo o medio'') than the later instruction which uses ''{pool_type}'', creating inconsistency.
+      The placeholder {pool_type} will be replaced by a noun form (e.g., ''medio'', ''massimo''), but
+      in the first sentence, ''massimo o medio'' appears as adjectives without a noun, while in the command
+      it is used as ''pooling {pool_type}'', implying {pool_type} includes the noun or correct form. However,
+      the template assumes {pool_type} expands to a full noun phrase like ''massimo'' or ''medio'', so
+      the first sentence should not pre-expand both options. This causes a mismatch: the general instruction
+      names both types, but the final command uses a placeholder — yet in Italian, the structure ''pooling
+      massimo o medio'' sounds like a fixed phrase, while ''pooling {pool_type}'' expects insertion. The
+      correct approach would be to keep the first sentence generic (e.g., ''max o average pooling'') without
+      translating the types, or use placeholders consistently. Since the English says ''max/average'',
+      the Italian should not spell them out if {pool_type} is meant to carry the specific type later.
+      This redundancy and inconsistency makes the instruction confusing.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Il tuo compito è eseguire il pooling massimo/media sulla matrice data.
+
+      Il passo è uguale alla dimensione del kernel, il che significa che non c''è sovrapposizione tra
+      le regioni di pooling.
+
+
+      Il risultato deve essere una matrice nello stesso formato della matrice di input.
+
+      La matrice di output è più piccola di quella di input quando la dimensione del kernel è maggiore
+      di 1, e i suoi elementi possono essere numeri decimali.
+
+      Arrotonda gli elementi della matrice di output a 2 cifre decimali.
+
+
+      Esegui il pooling {pool_type} sulla seguente matrice con una dimensione del kernel pari a {pool_size}:
+
+      {matrix}
+
+      '
+    to: 'Il tuo compito è eseguire il pooling massimo/medio sulla matrice data.
+
+      Lo stride è uguale alla dimensione del kernel, il che significa che non c''è sovrapposizione tra
+      le regioni di pooling.
+
+
+      Il risultato deve essere una matrice nello stesso formato della matrice di input.
+
+      La matrice di output è più piccola di quella di input quando la dimensione del kernel è maggiore
+      di 1, e i suoi elementi possono essere numeri in virgola mobile.
+
+      Arrotonda gli elementi della matrice di output a 2 cifre decimali.
+
+
+      Esegui il {pool_type} sulla seguente matrice con una dimensione del kernel pari a {pool_size}:
+
+      {matrix}
+
+      '
+    reason: 'The phrase ''pooling massimo/media'' is incorrect because it mixes English ''pooling'' with
+      Italian ''massimo/media''. The correct and natural Italian would require translating ''pooling''
+      as well, e.g., ''pooling massimo'' → ''pooling massimo'' is not standard; better would be ''raggruppamento
+      massimo/media'' or ''pooling massimo/media'' only if ''pooling'' is accepted as a loanword. However,
+      the bigger issue is ''massimo/media'' — this combines masculine ''massimo'' and feminine ''media'',
+      creating a gender mismatch when used together. Since the noun ''pooling'' is masculine in Italian
+      when borrowed, both adjectives should be masculine: ''massimo/medio'' to agree. Hence, ''massimo/media''
+      is grammatically incorrect in this context.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Il tuo compito è eseguire il pooling massimo/medio sulla matrice data.
+
+      Lo stride è uguale alla dimensione del kernel, il che significa che non c''è sovrapposizione tra
+      le regioni di pooling.
+
+
+      Il risultato deve essere una matrice nello stesso formato della matrice di input.
+
+      La matrice di output è più piccola di quella di input quando la dimensione del kernel è maggiore
+      di 1, e i suoi elementi possono essere numeri in virgola mobile.
+
+      Arrotonda gli elementi della matrice di output a 2 cifre decimali.
+
+
+      Esegui il {pool_type} sulla seguente matrice con una dimensione del kernel pari a {pool_size}:
+
+      {matrix}
+
+      '
+    to: 'Il tuo compito è eseguire il pooling massimo o medio sulla matrice data.
+
+      Lo stride è uguale alla dimensione del kernel, il che significa che non c''è sovrapposizione tra
+      le regioni di pooling.
+
+
+      Il risultato deve essere una matrice nello stesso formato della matrice di input.
+
+      La matrice di output è più piccola di quella di input quando la dimensione del kernel è maggiore
+      di 1, e i suoi elementi possono essere numeri in virgola mobile.
+
+      Arrotonda gli elementi della matrice di output a 2 cifre decimali.
+
+
+      Esegui il pooling {pool_type} sulla seguente matrice con una dimensione del kernel pari a {pool_size}:
+
+      {matrix}
+
+      '
+    reason: The phrase 'pooling massimo/medio' is unnatural in Italian; it mixes English 'pooling' with
+      Italian adjectives, whereas the correct and natural phrasing would be 'pooling massimo o medio'
+      or better, fully translated as 'il massimo o la media'. Additionally, '{pool_type}' is replaced
+      by 'medio' or 'massimo', but in the sentence 'Esegui il {pool_type}', when filled, it becomes 'Esegui
+      il medio', which is grammatically incorrect because 'medio' is an adjective and requires a noun
+      (e.g., 'il pooling medio'). The correct form should include the noun 'pooling' after the article,
+      such as 'il pooling medio/massimo', to maintain agreement and clarity. The current form leads to
+      ungrammatical constructs in the examples.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Il tuo compito è eseguire il pooling massimo o medio sulla matrice data.
+
+  Lo stride è uguale alla dimensione del kernel, il che significa che non c''è sovrapposizione tra le
+  regioni di pooling.
+
+
+  Il risultato deve essere una matrice nello stesso formato della matrice di input.
+
+  La matrice di output è più piccola di quella di input quando la dimensione del kernel è maggiore di
+  1, e i suoi elementi possono essere numeri in virgola mobile.
+
+  Arrotonda gli elementi della matrice di output a 2 cifre decimali.
+
+
+  Esegui il pooling {pool_type} sulla seguente matrice con una dimensione del kernel pari a {pool_size}:
+
+  {matrix}
+
+  '
+pool_type_average: medio
+pool_type_max: massimo

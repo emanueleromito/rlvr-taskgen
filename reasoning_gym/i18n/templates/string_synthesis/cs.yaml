@@ -1,0 +1,209 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Existuje devět různých typů bloků: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Jeden [A], jeden [B] a jeden [C] lze zkombinovat a vytvořit jeden {{A}}.
+
+      2. Jeden [A] a jeden [B] lze zkombinovat a vytvořit jeden {{C}}.
+
+      3. Jeden [B] a jeden [C] lze zkombinovat a vytvořit jeden {{B}}.
+
+      4. Dva [C] lze zkombinovat a vytvořit jeden {{C}}.
+
+      5. Jeden {{A}} a jeden {{C}} lze zkombinovat a vytvořit jeden (A) a jeden (B).
+
+      6. Dva {{B}} lze zkombinovat a vytvořit jeden (C).
+
+
+      Máte-li určitý počet výchozích bloků, vaším úkolem je postupně aplikovat pravidla 1–6 uvedená výše
+      a vytvářet nové bloky, dokud nebude možné žádné pravidlo dále použít nebo dokud se neopakuje stav
+      (počty jednotlivých typů bloků).
+
+      Pokud se stav opakuje, odpovědí je stav před opakováním!
+
+
+      Výsledkem by měl být počet jednotlivých typů bloků po aplikaci výše uvedených pravidel v daném pořadí.
+
+      Například 1 0 3 0 2 0 0 0 1 znamená, že máte 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}}, 0 (A),
+      0 (B) a 1 (C).
+
+
+      Nyní máte {A_square} bloků [A], {B_square} bloků [B] a {C_square} bloků [C]. Uveďte počet jednotlivých
+      typů bloků po aplikaci výše uvedených pravidel.
+
+      Poznámka: Pravidla aplikujte maximálně {max_iterations}-krát. Pokud již nelze žádné pravidlo použít
+      nebo jste dosáhli maximálního počtu iterací, zastavte se a uveďte aktuální počty.'
+    to: 'Existuje devět různých typů bloků: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Jeden [A], jeden [B] a jeden [C] lze zkombinovat a vytvořit jeden {{A}}.
+
+      2. Jeden [A] a jeden [B] lze zkombinovat a vytvořit jeden {{C}}.
+
+      3. Jeden [B] a jeden [C] lze zkombinovat a vytvořit jeden {{B}}.
+
+      4. Dva [C] lze zkombinovat a vytvořit jeden {{C}}.
+
+      5. Jeden {{A}} a jeden {{C}} lze zkombinovat a vytvořit jeden (A) a jeden (B).
+
+      6. Dva {{B}} lze zkombinovat a vytvořit jeden (C).
+
+
+      Máte-li určitý počet výchozích bloků, vaším úkolem je postupně aplikovat pravidla 1–6 uvedená výše
+      a vytvářet nové bloky, dokud nebude možné žádné pravidlo dále použít nebo dokud se neopakuje stav
+      (počty jednotlivých typů bloků).
+
+      Pokud se stav opakuje, odpovědí je stav před opakováním!
+
+
+      Výsledkem by měl být počet jednotlivých typů bloků po aplikaci výše uvedených pravidel v daném pořadí.
+
+      Například 1 0 3 0 2 0 0 0 1 znamená, že máte 1 kus [A], 0 kusů [B], 3 kusy [C], 0 kusů {{A}}, 2
+      kusy {{B}}, 0 kusů {{C}}, 0 kusů (A), 0 kusů (B) a 1 kus (C).
+
+
+      Nyní máte {A_square} kusů [A], {B_square} kusů [B] a {C_square} kusů [C]. Uveďte počet jednotlivých
+      typů bloků po aplikaci výše uvedených pravidel.
+
+      Poznámka: Pravidla aplikujte maximálně {max_iterations}-krát. Pokud již nelze žádné pravidlo použít
+      nebo jste dosáhli maximálního počtu iterací, zastavte se a uveďte aktuální počty.'
+    reason: 'In the example, the phrase ''1 bloků [A]'' has incorrect grammatical form: ''1'' should trigger
+      the singular ''bloc'' (i.e., ''1 blok''), but ''bloků'' is genitive plural, which is incorrect after
+      ''1''. Similarly, ''2 bloků [B]'' and ''3 bloků [C]'' are incorrect: after 2 and 3, Czech requires
+      the plural accusative form ''bloky'' or more naturally in this context, rephrasing using ''ks''
+      or restructuring to avoid number-case mismatch. The correct forms should be ''1 blok'', ''2 bloky'',
+      ''3 bloky'' or better, ''1 kus [A]'', ''2 kusy [B]'', ''3 kusy [C]'' for clarity and agreement.
+      This error occurs in the Czech draft when placeholders are replaced, making the sentence ungrammatical.
+      The back-translation is accurate, but the Czech draft fails to handle number-case agreement properly
+      in examples.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Existuje devět různých typů bloků: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Jeden [A], jeden [B] a jeden [C] lze zkombinovat a vytvořit jeden {{A}}.
+
+      2. Jeden [A] a jeden [B] lze zkombinovat a vytvořit jeden {{C}}.
+
+      3. Jeden [B] a jeden [C] lze zkombinovat a vytvořit jeden {{B}}.
+
+      4. Dva [C] lze zkombinovat a vytvořit jeden {{C}}.
+
+      5. Jeden {{A}} a jeden {{C}} lze zkombinovat a vytvořit jeden (A) a jeden (B).
+
+      6. Dva {{B}} lze zkombinovat a vytvořit jeden (C).
+
+
+      Máte-li určitý počet výchozích bloků, vaším úkolem je postupně aplikovat pravidla 1–6 uvedená výše
+      a vytvářet nové bloky, dokud nebude možné žádné pravidlo dále použít nebo dokud se neopakuje stav
+      (počty jednotlivých typů bloků).
+
+      Pokud se stav opakuje, odpovědí je stav před opakováním!
+
+
+      Výsledkem by měl být počet jednotlivých typů bloků po aplikaci výše uvedených pravidel v daném pořadí.
+
+      Například 1 0 3 0 2 0 0 0 1 znamená, že máte 1 kus [A], 0 kusů [B], 3 kusy [C], 0 kusů {{A}}, 2
+      kusy {{B}}, 0 kusů {{C}}, 0 kusů (A), 0 kusů (B) a 1 kus (C).
+
+
+      Nyní máte {A_square} kusů [A], {B_square} kusů [B] a {C_square} kusů [C]. Uveďte počet jednotlivých
+      typů bloků po aplikaci výše uvedených pravidel.
+
+      Poznámka: Pravidla aplikujte maximálně {max_iterations}-krát. Pokud již nelze žádné pravidlo použít
+      nebo jste dosáhli maximálního počtu iterací, zastavte se a uveďte aktuální počty.'
+    to: 'Existuje devět různých typů bloků: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Jeden [A], jeden [B] a jeden [C] lze zkombinovat a vytvořit jeden {{A}}.
+
+      2. Jeden [A] a jeden [B] lze zkombinovat a vytvořit jeden {{C}}.
+
+      3. Jeden [B] a jeden [C] lze zkombinovat a vytvořit jeden {{B}}.
+
+      4. Dva [C] lze zkombinovat a vytvořit jeden {{C}}.
+
+      5. Jeden {{A}} a jeden {{C}} lze zkombinovat a vytvořit jeden (A) a jeden (B).
+
+      6. Dva {{B}} lze zkombinovat a vytvořit jeden (C).
+
+
+      Máte-li určitý počet výchozích bloků, vaším úkolem je postupně aplikovat pravidla 1–6 uvedená výše
+      a vytvářet nové bloky, dokud nebude možné žádné pravidlo dále použít nebo dokud se neopakuje stav
+      (počty jednotlivých typů bloků).
+
+      Pokud se stav opakuje, odpovědí je stav před opakováním!
+
+
+      Výsledkem by měl být počet jednotlivých typů bloků po aplikaci výše uvedených pravidel v daném pořadí.
+
+      Například 1 0 3 0 2 0 0 0 1 znamená, že máte 1 kus [A], 0 kusů [B], 3 kusy [C], 0 kusů {{A}}, 2
+      kusy {{B}}, 0 kusů {{C}}, 0 kusů (A), 0 kusů (B) a 1 kus (C).
+
+
+      Nyní máte {A_square} [A], {B_square} [B] a {C_square} [C]. Uveďte počet jednotlivých typů bloků
+      po aplikaci výše uvedených pravidel.
+
+      Poznámka: Pravidla aplikujte maximálně {max_iterations}-krát. Pokud již nelze žádné pravidlo použít
+      nebo jste dosáhli maximálního počtu iterací, zastavte se a uveďte aktuální počty.'
+    reason: '"{A_square} kusů [A], {B_square} kusů [B] a {C_square} kusů [C]" — the word "kusů" is used
+      for all numbers, but in Czech, the correct form of the noun and its quantifier depends on the number.
+      For example, with 1 it should be "kus", with 2 "kusu", and with 3 or more "kusy". Using "kusů" for
+      all values is grammatically incorrect and unnatural. This affects the examples as well, e.g., "1
+      kusů [A]" should be "1 kus [A]", "2 kusů [B]" should be "2 kusy [B]", etc. The current form breaks
+      grammatical agreement and would not be used by a native teacher.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Existuje devět různých typů bloků: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+  1. Jeden [A], jeden [B] a jeden [C] lze zkombinovat a vytvořit jeden {{A}}.
+
+  2. Jeden [A] a jeden [B] lze zkombinovat a vytvořit jeden {{C}}.
+
+  3. Jeden [B] a jeden [C] lze zkombinovat a vytvořit jeden {{B}}.
+
+  4. Dva [C] lze zkombinovat a vytvořit jeden {{C}}.
+
+  5. Jeden {{A}} a jeden {{C}} lze zkombinovat a vytvořit jeden (A) a jeden (B).
+
+  6. Dva {{B}} lze zkombinovat a vytvořit jeden (C).
+
+
+  Máte-li určitý počet výchozích bloků, vaším úkolem je postupně aplikovat pravidla 1–6 uvedená výše a
+  vytvářet nové bloky, dokud nebude možné žádné pravidlo dále použít nebo dokud se neopakuje stav (počty
+  jednotlivých typů bloků).
+
+  Pokud se stav opakuje, odpovědí je stav před opakováním!
+
+
+  Výsledkem by měl být počet jednotlivých typů bloků po aplikaci výše uvedených pravidel v daném pořadí.
+
+  Například 1 0 3 0 2 0 0 0 1 znamená, že máte 1 kus [A], 0 kusů [B], 3 kusy [C], 0 kusů {{A}}, 2 kusy
+  {{B}}, 0 kusů {{C}}, 0 kusů (A), 0 kusů (B) a 1 kus (C).
+
+
+  Nyní máte {A_square} [A], {B_square} [B] a {C_square} [C]. Uveďte počet jednotlivých typů bloků po aplikaci
+  výše uvedených pravidel.
+
+  Poznámka: Pravidla aplikujte maximálně {max_iterations}-krát. Pokud již nelze žádné pravidlo použít
+  nebo jste dosáhli maximálního počtu iterací, zastavte se a uveďte aktuální počty.'

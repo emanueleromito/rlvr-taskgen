@@ -1,0 +1,141 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Un enginyer de desmuntatge té màquines velles A, B i C.
+
+      Ha descobert que pot obtenir un lot de peces noves X, Y i Z aplicant les regles següents:
+
+      1. Una unitat de la màquina A es pot desmuntar en dues unitats de la peça X i una unitat de la peça
+      Y.
+
+      2. Dues unitats de la màquina B es poden desmuntar en una unitat de la peça X.
+
+      3. Dues unitats de la màquina C es poden desmuntar en una unitat de la peça Y.
+
+      4. Una unitat de la màquina B i una unitat de la màquina C es poden combinar per formar una unitat
+      de la màquina A.
+
+      5. Una unitat de la peça X i una unitat de la peça Y es poden combinar per formar una unitat de
+      la peça Z.
+
+
+      Donades unes quantitats inicials de màquines, la teva tasca és aplicar cíclicament les regles de
+      l''1 al 5, una per una, fins que cap més regla es pugui aplicar o fins que es repeteixi un estat
+      (les quantitats de cada tipus de màquina i peça).
+
+      Després d''aplicar una regla, has d''actualitzar les quantitats de cada màquina i peça i tornar
+      a començar el procés des de la regla 1.
+
+
+      El resultat ha de ser la quantitat de cada màquina i peça després d''aplicar exhaustivament les
+      regles en l''ordre següent: A B C X Y Z.
+
+      Per exemple, 1 0 1 5 4 3 significa que tens 1 màquina A, 0 màquines B, 1 màquina C, 5 peces X, 4
+      peces Y i 3 peces Z.
+
+
+      Ara tens {A_machine} màquina A, {B_machine} màquina B i {C_machine} màquina C. Proporciona la quantitat
+      de cada màquina i peça després d''aplicar les regles anteriors.
+
+      Nota: Aplica les regles com a màxim {max_iterations} vegades. Si no es poden aplicar més regles
+      o s''ha assolit el nombre màxim d''iteracions, atura''t i proporciona les quantitats actuals de
+      cada màquina i peça.'
+    to: 'Un enginyer de desmuntatge té màquines velles A, B i C. Ha descobert que pot obtenir un lot de
+      peces noves X, Y i Z aplicant les regles següents:
+
+      1. Una unitat de la màquina A es pot desmuntar en dues unitats de la peça X i una unitat de la peça
+      Y.
+
+      2. Dues unitats de la màquina B es poden desmuntar en una unitat de la peça X.
+
+      3. Dues unitats de la màquina C es poden desmuntar en una unitat de la peça Y.
+
+      4. Una unitat de la màquina B i una unitat de la màquina C es poden combinar per formar una unitat
+      de la màquina A.
+
+      5. Una unitat de la peça X i una unitat de la peça Y es poden combinar per formar una unitat de
+      la peça Z.
+
+
+      Donades unes quantitats inicials de màquines, la teva tasca és recórrer cíclicament les regles de
+      l''1 a la 5, aplicant-ne una cada vegada, fins que ja no es pugui aplicar cap més regla o fins que
+      es repeteixi un estat (les quantitats de cada tipus de màquina i peça). Després d''aplicar una regla,
+      has d''actualitzar les quantitats de cada màquina i peça i tornar a començar el procés des de la
+      regla 1.
+
+
+      El resultat ha de ser la quantitat de cada màquina i peça després d''aplicar exhaustivament les
+      regles en l''ordre següent: A B C X Y Z. Per exemple, 1 0 1 5 4 3 significa que tens 1 màquina A,
+      0 màquines B, 1 màquina C, 5 peces X, 4 peces Y i 3 peces Z.
+
+
+      Ara tens {A_machine} màquines A, {B_machine} màquines B i {C_machine} màquines C. Proporciona la
+      quantitat de cada màquina i peça després d''aplicar les regles anteriors.
+
+      Nota: Aplica les regles com a màxim {max_iterations} vegades. Si no es poden aplicar més regles
+      o s''ha assolit el nombre màxim d''iteracions, atura''t i proporciona les quantitats actuals de
+      cada màquina i peça.'
+    reason: The phrase 'aplicar cíclicament les regles de l'1 al 5, una per una' could be misinterpreted
+      as applying all rules in sequence until none apply, rather than restarting from rule 1 after each
+      single rule application. The original English specifies 'continuously cycle through the rules 1-5...
+      and then restart the process from rule 1' after each rule use, which is critical for correct interpretation.
+      The Catalan draft does not clearly convey this reset-to-rule-1 mechanism after each individual rule
+      application, risking misunderstanding. Additionally, in the example with placeholders replaced,
+      phrases like '2 màquina A, 0 màquina B i 3 màquina C' are ungrammatical—should be '2 màquines A,
+      0 màquines B i 3 màquines C' to agree in number; this affects naturalness and correctness.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Un enginyer de desmuntatge té màquines velles A, B i C. Ha descobert que pot obtenir
+  un lot de peces noves X, Y i Z aplicant les regles següents:
+
+  1. Una unitat de la màquina A es pot desmuntar en dues unitats de la peça X i una unitat de la peça
+  Y.
+
+  2. Dues unitats de la màquina B es poden desmuntar en una unitat de la peça X.
+
+  3. Dues unitats de la màquina C es poden desmuntar en una unitat de la peça Y.
+
+  4. Una unitat de la màquina B i una unitat de la màquina C es poden combinar per formar una unitat de
+  la màquina A.
+
+  5. Una unitat de la peça X i una unitat de la peça Y es poden combinar per formar una unitat de la peça
+  Z.
+
+
+  Donades unes quantitats inicials de màquines, la teva tasca és recórrer cíclicament les regles de l''1
+  a la 5, aplicant-ne una cada vegada, fins que ja no es pugui aplicar cap més regla o fins que es repeteixi
+  un estat (les quantitats de cada tipus de màquina i peça). Després d''aplicar una regla, has d''actualitzar
+  les quantitats de cada màquina i peça i tornar a començar el procés des de la regla 1.
+
+
+  El resultat ha de ser la quantitat de cada màquina i peça després d''aplicar exhaustivament les regles
+  en l''ordre següent: A B C X Y Z. Per exemple, 1 0 1 5 4 3 significa que tens 1 màquina A, 0 màquines
+  B, 1 màquina C, 5 peces X, 4 peces Y i 3 peces Z.
+
+
+  Ara tens {A_machine} màquines A, {B_machine} màquines B i {C_machine} màquines C. Proporciona la quantitat
+  de cada màquina i peça després d''aplicar les regles anteriors.
+
+  Nota: Aplica les regles com a màxim {max_iterations} vegades. Si no es poden aplicar més regles o s''ha
+  assolit el nombre màxim d''iteracions, atura''t i proporciona les quantitats actuals de cada màquina
+  i peça.'

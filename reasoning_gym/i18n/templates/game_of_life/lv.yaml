@@ -1,0 +1,88 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    prompt_templates[0]: The phrase 'šis Conway dzīvības spēles laukums' is unnatural and slightly inaccurate.
+      'Conway dzīvības spēles' is a direct transliteration and not the standard Latvian term; it should
+      be 'Conveja dzīvības spēle' or preferably 'Conveja dzīvības spēles laukums' for better fluency and
+      correctness. Additionally, 'simulācijas soļiem' uses the dative case correctly, but 'pēc {simulation_steps}
+      simulācijas soļiem' is ungrammatical — 'pēc' requires the instrumental case ('soļiem') but the construction
+      'pēc X soļiem' is not idiomatic in Latvian; it should be 'pēc X simulācijas soļu' (genitive case).
+      The correct form should be 'pēc {simulation_steps} simulācijas soļu'. This error appears in both
+      the template and examples, making them ungrammatical when instantiated. Also, 'masīvu masīvu' is
+      technically correct but awkward; 'masīvu masīvs' (singular) would be more natural, though 'masīvu
+      masīvs' is acceptable. However, the main issue is the case error with 'pēc' + genitive requirement.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[0]
+    from: 'Kā izskatīsies šī Conway dzīvības spēles laukuma konfigurācija pēc {simulation_steps} simulācijas
+      soļiem? Pieņem, ka tiek izmantots Mūra apkārtnes veids un toroidāla topoloģija. Atbildi formāta:
+      masīvs masīvos, kas attēlo rindas no augšas uz leju JSON formātā. (Tukšs 3×3 laukums izskatītos
+      šādi: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    to: 'Kā izskatīsies šī Conway dzīvības spēles laukuma konfigurācija pēc {simulation_steps} simulācijas
+      soļiem? Pieņem, ka tiek izmantots Mūra apkārtne un toroidāla topoloģija. Atbildi JSON formātā kā
+      masīvu no masīviem, kas attēlo rindas no augšas uz leju. (Tukšs 3×3 laukums izskatītos šādi: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    reason: '"simulācijas soļiem" uses the dative case, but after ''pēc'' (after) the genitive case is
+      required in Latvian; it should be ''simulācijas soļu'' instead. This grammatical error occurs in
+      both examples as well: ''pēc 1 simulācijas soļiem'' and ''pēc 3 simulācijas soļiem'' are incorrect.
+      The correct forms would be ''pēc 1 simulācijas soļa'' and ''pēc 3 simulācijas soļu''. Additionally,
+      ''Atbildi formāta'' is ungrammatical; it should be ''Atbildi formātā'' (in the format). The phrase
+      ''masīvs masīvos'' is awkward and unnatural; a more natural phrasing would be ''masīvu masīvs''
+      or ''masīvs no masīviem''. The back-translation shows that the meaning is mostly preserved, but
+      the Latvian is not natural or correct due to these issues.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[0]
+    from: 'Kā izskatīsies šī Conway dzīvības spēles laukuma konfigurācija pēc {simulation_steps} simulācijas
+      soļiem? Pieņem, ka tiek izmantots Mūra apkārtne un toroidāla topoloģija. Atbildi JSON formātā kā
+      masīvu no masīviem, kas attēlo rindas no augšas uz leju. (Tukšs 3×3 laukums izskatītos šādi: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    to: 'Kāds būs šis Conway dzīvības spēles laukums pēc {simulation_steps} simulācijas soļiem? Pieņem,
+      ka tiek izmantotas Mūra kaimiņattiecības un toroidāla topoloģija. Atbildi JSON formātā kā masīvu
+      masīvu, kas attēlo rindas no augšas uz leju. (Tukšs 3×3 laukums izskatītos šādi: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    reason: '"Mūra apkārtne" is incorrect; should be "Mūra kaimiņattiecības" or "Mūra apkārtnes modelis"
+      — "apkārtne" alone is not the standard term for Moore neighborhood in Latvian technical usage. Also,
+      "simulācijas soļiem" should be "simulācijas soļu" (genitive plural required after ''pēc''). The
+      example shows ''1 simulācijas soļiem'' which is grammatically incorrect — should be ''1 simulācijas
+      soli'' (accusative) or better rephrased as ''pēc {n} simulācijas soļiem'' with correct numeral agreement.
+      The phrase ''masīvu no masīviem'' is awkward; natural Latvian would use ''masīvu masīvs'' or ''masīvs,
+      kas sastāv no masīviem''. Additionally, ''laukuma konfigurācija'' is unnecessarily wordy; ''laukums''
+      alone suffices. The back-translation shows fidelity to meaning, but the Latvian draft is not natural
+      or grammatically correct in key parts.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+prompt_templates:
+- 'Kāds būs šis Conway dzīvības spēles laukums pēc {simulation_steps} simulācijas soļiem? Pieņem, ka tiek
+  izmantotas Mūra kaimiņattiecības un toroidāla topoloģija. Atbildi JSON formātā kā masīvu masīvu, kas
+  attēlo rindas no augšas uz leju. (Tukšs 3×3 laukums izskatītos šādi: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+  {board}.'

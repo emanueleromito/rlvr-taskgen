@@ -1,0 +1,211 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Slovenian draft changes the rule application logic: it says ''uporabiš prvo
+      pravilo, ki ga je mogoče uporabiti'' (apply the first rule that can be used), which implies checking
+      rules in order and stopping at the first applicable one. However, the English original requires
+      ''cycling through rules 1-5, exhausting one rule at a time'', meaning each rule must be applied
+      as many times as possible before moving to the next. This is a critical difference in procedure.
+      Also, ''največjega dovoljenega števila korakov'' (maximum allowed number of steps) is less precise
+      than ''maximum number of iterations'' in context, and ''korakov'' could be misinterpreted as rule
+      checks rather than rule applications. Furthermore, in the example, ''2 strojev A'' is incorrect
+      — it should be ''2 stroja A'' (nominative plural); similarly, ''0 strojev B'' is correct, but ''3
+      strojev C'' should be ''3 stroje C''. These are grammatical errors in number-case agreement.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Inženir za razstavljanje ima stare stroje A, B in C.
+
+      Ugotovil je, da lahko s pomočjo naslednjih pravil pridobi nove dele X, Y in Z:
+
+      1. En stroj A lahko razstavi na dva dela X in en del Y.
+
+      2. Dva stroja B lahko razstavi na en del X.
+
+      3. Dva stroja C lahko razstavi na en del Y.
+
+      4. En stroj B in en stroj C lahko združi v en stroj A.
+
+      5. En del X in en del Y lahko združi v en del Z.
+
+
+      Začenši z določeno začetno število strojev, moraš neprestano preverjati pravila od 1 do 5 po vrsti,
+      pri čemer vsakič uporabiš eno pravilo, če je mogoče, dokler več nobeno pravilo ni mogoče uporabiti
+      ali se stanje (števila posameznih strojev in delov) ne ponovi.
+
+      Po uporabi katerega koli pravila posodobiš števila strojev in delov ter nato ponovno začneš s pravilom
+      1.
+
+
+      Rezultat naj bo število posameznih strojev in delov po izčrpnem uporabi pravil v naslednjem vrstnem
+      redu: A B C X Y Z.
+
+      Na primer, 1 0 1 5 4 3 pomeni, da imaš 1 stroj A, 0 strojev B, 1 stroj C, 5 delov X, 4 dele Y in
+      3 dele Z.
+
+
+      Trenutno imaš {A_machine} stroj A, {B_machine} strojev B in {C_machine} strojev C. Navedi število
+      posameznih strojev in delov po uporabi zgoraj navedenih pravil.
+
+      Pozor: Pravila uporabi največ {max_iterations}-krat. Če pravila ni več mogoče uporabiti ali če dosežeš
+      največje število iteracij, ustavi se in navedi trenutna števila posameznih strojev in delov.'
+    to: 'Inženir za razstavljanje ima stare stroje A, B in C. Odkril je, da lahko s pomočjo naslednjih
+      pravil pridobi nove dele X, Y in Z:
+
+      1. En stroj A lahko razstavi na dva dela X in en del Y.
+
+      2. Dva stroja B lahko razstavi na en del X.
+
+      3. Dva stroja C lahko razstavi na en del Y.
+
+      4. En stroj B in en stroj C lahko združi v en stroj A.
+
+      5. En del X in en del Y lahko združi v en del Z.
+
+
+      Imaš določeno začetno število strojev. Naloga je, da ciklično preverjaš pravila od 1 do 5 po vrstnem
+      redu in vsakič uporabiš eno pravilo, če je to mogoče, dokler več nobeno pravilo ni mogoče uporabiti
+      ali dokler ne dosežeš največjega dovoljenega števila uporab ({max_iterations}). Po vsaki uporabi
+      katerega koli pravila posodobiš števila strojev in delov ter nato ponovno začneš s pravilom 1.
+
+
+      Rezultat naj bo število posameznih strojev in delov po izčrpni uporabi pravil v naslednjem vrstnem
+      redu: A B C X Y Z. Na primer, 1 0 1 5 4 3 pomeni, da imaš 1 stroj A, 0 strojev B, 1 stroj C, 5 delov
+      X, 4 dele Y in 3 dele Z.
+
+
+      Trenutno imaš {A_machine} stroj A, {B_machine} strojev B in {C_machine} strojev C. Navedi število
+      posameznih strojev in delov po uporabi zgoraj navedenih pravil. Uporabi pravila največ {max_iterations}-krat.
+      Če pravila ni več mogoče uporabiti ali če dosežeš največje število iteracij, ustavi se in navedi
+      trenutna števila posameznih strojev in delov.'
+    reason: The Slovenian draft uses 'nekonečno preverjati' (continuously check) but the original specifies
+      a finite limit of {max_iterations} iterations, which is critical. The phrase 'dokler več nobeno
+      pravilo ni mogoče uporabiti ali se stanje ... ne ponovi' incorrectly adds a stopping condition based
+      on state repetition not present in the English source, which only stops on no applicable rules or
+      reaching {max_iterations}. This changes the task logic. Additionally, 'nekonečno' (infinite) contradicts
+      the iteration limit. The example with numbers is grammatically correct but the instruction's meaning
+      is altered.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Inženir za razstavljanje ima stare stroje A, B in C. Odkril je, da lahko s pomočjo naslednjih
+      pravil pridobi nove dele X, Y in Z:
+
+      1. En stroj A lahko razstavi na dva dela X in en del Y.
+
+      2. Dva stroja B lahko razstavi na en del X.
+
+      3. Dva stroja C lahko razstavi na en del Y.
+
+      4. En stroj B in en stroj C lahko združi v en stroj A.
+
+      5. En del X in en del Y lahko združi v en del Z.
+
+
+      Imaš določeno začetno število strojev. Naloga je, da ciklično preverjaš pravila od 1 do 5 po vrstnem
+      redu in vsakič uporabiš eno pravilo, če je to mogoče, dokler več nobeno pravilo ni mogoče uporabiti
+      ali dokler ne dosežeš največjega dovoljenega števila uporab ({max_iterations}). Po vsaki uporabi
+      katerega koli pravila posodobiš števila strojev in delov ter nato ponovno začneš s pravilom 1.
+
+
+      Rezultat naj bo število posameznih strojev in delov po izčrpni uporabi pravil v naslednjem vrstnem
+      redu: A B C X Y Z. Na primer, 1 0 1 5 4 3 pomeni, da imaš 1 stroj A, 0 strojev B, 1 stroj C, 5 delov
+      X, 4 dele Y in 3 dele Z.
+
+
+      Trenutno imaš {A_machine} stroj A, {B_machine} strojev B in {C_machine} strojev C. Navedi število
+      posameznih strojev in delov po uporabi zgoraj navedenih pravil. Uporabi pravila največ {max_iterations}-krat.
+      Če pravila ni več mogoče uporabiti ali če dosežeš največje število iteracij, ustavi se in navedi
+      trenutna števila posameznih strojev in delov.'
+    to: 'Inženir za razstavljanje ima stare stroje A, B in C. Odkril je, da lahko s pomočjo naslednjih
+      pravil pridobi nove dele X, Y in Z:
+
+      1. En stroj A lahko razstavi na dva dela X in en del Y.
+
+      2. Dva stroja B lahko razstavi na en del X.
+
+      3. Dva stroja C lahko razstavi na en del Y.
+
+      4. En stroj B in en stroj C lahko združi v en stroj A.
+
+      5. En del X in en del Y lahko združi v en del Z.
+
+
+      Imaš določeno začetno število strojev. Naloga je, da po vrsti preizkusiš pravila od 1 do 5 in uporabiš
+      prvo pravilo, ki ga je mogoče uporabiti. Po vsaki uporabi katerega koli pravila posodobiš števila
+      strojev in delov ter nato ponovno začneš s preverjanjem od pravila 1. Ta postopek ponavljaš, dokler
+      več nobeno pravilo ni mogoče uporabiti ali dokler ne dosežeš največjega dovoljenega števila korakov
+      ({max_iterations}).
+
+
+      Rezultat naj bo število posameznih strojev in delov po izčrpni uporabi pravil v naslednjem vrstnem
+      redu: A B C X Y Z. Na primer, 1 0 1 5 4 3 pomeni, da imaš 1 stroj A, 0 strojev B, 1 stroj C, 5 delov
+      X, 4 dele Y in 3 dele Z.
+
+
+      Trenutno imaš {A_machine} strojev A, {B_machine} strojev B in {C_machine} strojev C. Navedi število
+      posameznih strojev in delov po uporabi zgoraj navedenih pravil. Uporabi pravila največ {max_iterations}
+      krat. Če pravila ni več mogoče uporabiti ali če dosežeš največje število korakov, ustavi se in navedi
+      trenutna števila posameznih strojev in delov.'
+    reason: 'The Slovenian draft uses ''ciklično preverjaš pravila od 1 do 5 po vrstnem redu in vsakič
+      uporabiš eno pravilo, če je to mogoče'', which suggests checking and possibly applying each rule
+      in sequence, but does not clearly convey the required behavior: to restart from rule 1 after each
+      rule application (even if intermediate rules could also be applied). The English original specifies
+      ''restart the process from rule 1'' after each rule use, which is critical for correct execution.
+      The Slovenian version risks being interpreted as a single pass through rules 1–5 per cycle, rather
+      than repeatedly cycling from rule 1 after every update. Additionally, ''največjega dovoljenega števila
+      uporab ({max_iterations})'' refers to ''number of applications'', but the original speaks of ''iterations'',
+      meaning full cycles or steps — this changes the meaning. The example phrase ''{max_iterations}-krat''
+      (e.g., ''1000-krat'') is grammatically awkward and unnatural in Slovenian; it should be ''največ
+      {max_iterations} krat'' without the hyphen. Also, ''imaš 2 stroj A'' in the example has incorrect
+      case agreement: should be ''2 stroja A'' (plural), but it''s written as singular ''stroj''. This
+      indicates a problem with placeholder integration affecting grammar.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Inženir za razstavljanje ima stare stroje A, B in C. Odkril je, da lahko s pomočjo
+  naslednjih pravil pridobi nove dele X, Y in Z:
+
+  1. En stroj A lahko razstavi na dva dela X in en del Y.
+
+  2. Dva stroja B lahko razstavi na en del X.
+
+  3. Dva stroja C lahko razstavi na en del Y.
+
+  4. En stroj B in en stroj C lahko združi v en stroj A.
+
+  5. En del X in en del Y lahko združi v en del Z.
+
+
+  Imaš določeno začetno število strojev. Naloga je, da po vrsti preizkusiš pravila od 1 do 5 in uporabiš
+  prvo pravilo, ki ga je mogoče uporabiti. Po vsaki uporabi katerega koli pravila posodobiš števila strojev
+  in delov ter nato ponovno začneš s preverjanjem od pravila 1. Ta postopek ponavljaš, dokler več nobeno
+  pravilo ni mogoče uporabiti ali dokler ne dosežeš največjega dovoljenega števila korakov ({max_iterations}).
+
+
+  Rezultat naj bo število posameznih strojev in delov po izčrpni uporabi pravil v naslednjem vrstnem redu:
+  A B C X Y Z. Na primer, 1 0 1 5 4 3 pomeni, da imaš 1 stroj A, 0 strojev B, 1 stroj C, 5 delov X, 4
+  dele Y in 3 dele Z.
+
+
+  Trenutno imaš {A_machine} strojev A, {B_machine} strojev B in {C_machine} strojev C. Navedi število
+  posameznih strojev in delov po uporabi zgoraj navedenih pravil. Uporabi pravila največ {max_iterations}
+  krat. Če pravila ni več mogoče uporabiti ali če dosežeš največje število korakov, ustavi se in navedi
+  trenutna števila posameznih strojev in delov.'

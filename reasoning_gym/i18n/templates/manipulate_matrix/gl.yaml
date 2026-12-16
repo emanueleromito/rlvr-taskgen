@@ -1,0 +1,147 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    op_remove_col_n2: The Galician draft uses '{n}-ésima' which corresponds to '{n}th' in general, but
+      the English source specifically uses '{n}-nd' (e.g., '2nd') implying the ordinal suffix depends
+      on n. For n=2, it should clearly mean 'segunda', but 'cada 2-ésima columna' is unnatural and incorrect
+      in Galician. The correct phrasing for 'every 2nd' should be 'cada 2ª columna' or 'cada segunda columna'.
+      The current form '{n}-ésima' does not correctly reflect the ordinal form required for '-nd' and
+      fails to adapt to the expected pattern in context.
+    op_remove_row_n2: 'Same issue as op_remove_col_n2: ''{n}-ésima fila'' is not appropriate for ''{n}-nd''.
+      When n=2, it should read ''cada 2ª fila'' or ''cada segunda fila'', not ''cada 2-ésima fila''. The
+      term ''{n}-ésima'' is overly literal and unnatural in this context, failing to reflect the correct
+      ordinal form for ''nd'' numbers in Galician.'
+    op_remove_row_other: 'The phrase ''cada fila número {n}'' means ''every row number {n}'', which incorrectly
+      suggests removing only the row with that number, not every {n}-th row in sequence. This changes
+      the meaning: it should mean removal of rows 1, 1+n, 1+2n, etc., but the current wording implies
+      removing just row {n}. The correct expression should be ''cada {n}-ésima fila'' or ''cada fila {n}-ésima''
+      to convey the periodic meaning.'
+    op_remove_col_other: 'Analogous to op_remove_row_other: ''cada columna número {n}'' means ''every
+      column number {n}'', which incorrectly implies removing only the column with that index, not every
+      {n}-th column in a repeating sequence. The correct phrasing should be ''cada {n}-ésima columna''
+      to preserve the intended meaning of periodic removal.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: op_remove_col_n2, op_remove_col_other, op_remove_row_n2, op_remove_row_other.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: op_remove_row_n2
+    from: '- Elimina cada {n}-a fila (1-indexado)'
+    to: '- Elimina cada segunda fila (1-indexado)'
+    reason: '"{n}-a fila" uses the feminine ordinal form, but when n=2, the correct ordinal in Galician
+      for ''second'' (2nd) in a masculine noun like ''fila'' (row) should be ''segunda'', not ''*dúa''
+      or a form that would result from ''{n}-a''. The placeholder ''{n}-a'' assumes a regular feminine
+      ordinal suffix, but in Galician, ordinals like ''segundo'' (masculine) are used with masculine nouns.
+      Since ''fila'' is feminine, ''segunda'' would be correct, but the pattern ''{n}-a'' may not produce
+      the correct word when n=2 (e.g., ''2-a'' should be ''segunda'', not ''dúa'' or ''doua''). The current
+      phrasing does not guarantee correct ordinal forms for n=2 and may lead to ungrammatical or unnatural
+      expressions.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: op_remove_row_other
+    from: '- Elimina cada {n}-a fila (1-indexado)'
+    to: '- Elimina cada {n}-ésima fila (1-indexado)'
+    reason: 'Same issue as op_remove_row_n2: ''{n}-a fila'' uses a feminine singular suffix ''-a'', but
+      the resulting ordinal must agree in gender with ''fila'' (feminine), and while ''{n}-a'' might work
+      for some values, it''s a placeholder pattern that doesn''t adapt to Galician''s irregular ordinals
+      (e.g., 1: primeira, 2: segunda, 3: terceira, etc.). The expression ''{n}-a'' is not a valid way
+      to generate correct ordinals in Galician; it would require actual word forms, not numeric placeholders
+      with suffixes. Thus, ''Elimina cada {n}-a fila'' is unnatural and grammatically incorrect when rendered
+      with actual numbers.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: op_remove_col_n2
+    from: '- Elimina cada {n}-a columna (1-indexado)'
+    to: '- Elimina cada segunda columna (1-indexado)'
+    reason: 'Same as op_remove_row_n2: ''{n}-a columna'' incorrectly assumes a regular feminine ordinal
+      form. For n=2, it should be ''segunda'', but ''{n}-a'' (e.g., ''2-a'') does not produce ''segunda''
+      and would result in an ungrammatical or artificial form. The pattern is not valid for generating
+      correct Galician ordinals.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: op_remove_col_other
+    from: '- Elimina cada {n}-a columna (1-indexado)'
+    to: '- Elimina cada {n}-ésima columna (1-indexado)'
+    reason: 'Same issue as op_remove_col_n2: ''{n}-a columna'' uses a syntactic placeholder that does
+      not produce correct or natural Galician ordinal numbers. The expression is grammatically invalid
+      when actual numbers are inserted, as Galician requires specific words like ''terceira'', ''cada'',
+      etc., not numeric stems with ''-a'' suffixes.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: op_remove_col_n2
+    from: '- Elimina cada segunda columna (1-indexado)'
+    to: '- Elimina cada {n}-ésima columna (1-indexado)'
+    reason: placeholders [] != English ['n'] (T2)
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: op_remove_row_n2
+    from: '- Elimina cada segunda fila (1-indexado)'
+    to: '- Elimina cada {n}-ésima fila (1-indexado)'
+    reason: placeholders [] != English ['n'] (T2)
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: op_remove_row_other
+    from: '- Elimina cada {n}-ésima fila (1-indexado)'
+    to: '- Elimina cada fila número {n} (1-indexado)'
+    reason: The term '{n}-ésima' may not be natural when {n} is replaced by a number; in Galician, ordinal
+      forms like 'segunda', 'terceira' are used, but '2-ésima' is not standard. The construction 'cada
+      {n}-ésima fila' is unnatural and not grammatically correct when instantiated, e.g., 'cada 3-ésima
+      fila' would be awkward. The correct phrasing should use a more natural expression like 'cada fila
+      {n}' or rephrase to avoid the hybrid ordinal.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: op_remove_col_other
+    from: '- Elimina cada {n}-ésima columna (1-indexado)'
+    to: '- Elimina cada columna número {n} (1-indexado)'
+    reason: 'Same issue as op_remove_row_other: ''cada {n}-ésima columna'' is unnatural and ungrammatical
+      when {n} is replaced by a number (e.g., ''4-ésima columna''). The hybrid form ''{n}-ésima'' is not
+      standard in Galician and would not be used by a native speaker or teacher. The structure fails the
+      example substitution test for naturalness and correctness.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 4
+question_template: 'Para a seguinte matriz:
+
+  {matrix}
+
+
+  Realiza a seguinte serie de operacións, por esta orde:
+
+  - Transformación identidade, é dicir, sen cambios
+
+  {operations}
+
+  '
+op_rotate: '- Xira a matriz {degrees} graos en sentido horario'
+op_hmirror: '- Reflicte a matriz horizontalmente (espexo superior-inferior)'
+op_vmirror: '- Reflicte a matriz verticalmente (espexo esquerda-dereita)'
+op_dmirror: '- Reflicte a matriz ao longo da diagonal principal (transposta)'
+op_cmirror: '- Reflicte a matriz ao longo da contradiagonal'
+op_map: '- Substitúe cada aparición de {a} por {b}'
+op_zero_divisible: '- Iguala a cero todos os elementos divisibles por {k}'
+op_crop: '- Recorta a matriz para manter as filas {row_start} a {row_end} e as columnas {col_start} a
+  {col_end} (1-indexado, extremos incluídos)'
+op_remove_row_n2: '- Elimina cada {n}-ésima fila (1-indexado)'
+op_remove_row_other: '- Elimina cada fila número {n} (1-indexado)'
+op_remove_col_n2: '- Elimina cada {n}-ésima columna (1-indexado)'
+op_remove_col_other: '- Elimina cada columna número {n} (1-indexado)'

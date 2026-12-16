@@ -1,0 +1,69 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Detta är ett rutnät för "Game of Life". Vi betraktar ett spel som avslutat när inga celler
+      är vid liv.
+
+      Kommer detta spel att avslutas senast efter {max_simulation_steps} steg? Anta en Moore-omgivning
+      och toroidisk topologi. Om spelet avslutas, svara ''True''. Om det inte avslutas, svara ''False''.
+
+
+      Startbräde:
+
+      {board}'
+    to: 'Detta är ett rutnät för "Game of Life". Ett spel anses avslutat när inga celler är vid liv.
+
+      Kommer detta spel att avslutas inom {max_simulation_steps} steg? Anta en Moore-omgivning och toroidisk
+      topologi. Om spelet avslutas, svara "True". Om det inte avslutas, svara "False".
+
+
+      Initialbräde:
+
+      {board}'
+    reason: 'The phrase ''betraktar ett spel som avslutat när inga celler är vid liv'' is incorrect because
+      ''avslutat'' (finished) is used as an adjective but should be ''avslutat'' as a past participle
+      agreeing with ''spel'' (neuter gender), which would require ''avslutat'' to be ''avslutat'' — that
+      part is technically correct in form, but the construction ''betraktar ... som avslutat'' is unnatural
+      and misleading. The correct and natural phrasing would be ''vi betraktar spelet som avslutat om
+      inga celler är vid liv'' or better ''ett spel anses avslutat när inga celler är vid liv''. The current
+      wording suggests that the game is considered finished *whenever* no cells are alive, but the structure
+      ''betraktar ... som avslutat när'' implies a one-time observation rather than a condition for termination.
+      Also, ''startbräde'' is acceptable but less standard than ''initialbräde'' or simply ''utgångsbräde'';
+      however, this is minor. The bigger issue is clarity and naturalness: ''avslutas'' later in the sentence
+      conflicts slightly with the earlier ''avslutat'', creating a slightly awkward repetition and possible
+      ambiguity. More importantly, ''senast efter {max_simulation_steps} steg'' means ''at most after'',
+      which is logically incorrect — it should be ''within {n} steps'' or ''by step {n}'', not ''after''.
+      ''Senast efter'' is unidiomatic and confusing. It should be ''inom {n} steg'' or ''senast vid steg
+      {n}''. This changes the meaning and could mislead the solver.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Detta är ett rutnät för "Game of Life". Ett spel anses avslutat när inga celler är
+  vid liv.
+
+  Kommer detta spel att avslutas inom {max_simulation_steps} steg? Anta en Moore-omgivning och toroidisk
+  topologi. Om spelet avslutas, svara "True". Om det inte avslutas, svara "False".
+
+
+  Initialbräde:
+
+  {board}'

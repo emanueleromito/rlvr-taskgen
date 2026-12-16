@@ -1,0 +1,128 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_template
+    from: 'Isibu r-regola komuni li tassocia grid tal-input ma’ grid tal-output, skont l-eżempji li ġejjin.
+
+
+      {eamples}
+
+      Hawn taħt hemm grid ta’ input tat-test. Ipprevedi l-grid tal-output li jikkorrispondi billi tapplika
+      r-regola li sibt.
+
+      It-tweġiba finali tiegħek għandha tkun biss il-grid tal-output stess fit-test.
+
+
+      Input:
+
+      {input_grid}
+
+      '
+    to: 'Isibu r-regola komuni li tassocia grid tal-input ma’ grid tal-output, skont l-eżempji li ġejjin.
+
+
+      {examples}
+
+      Hawn taħt hemm grid ta’ input tat-test. Ipprevedi l-grid tal-output li jikkorrispondi billi tapplika
+      r-regola li sibt.
+
+      It-tweġiba finali tiegħek għandha tkun biss il-grid tal-output stess.
+
+
+      Input:
+
+      {input_grid}
+
+      '
+    reason: placeholders ['eamples', 'input_grid'] != English ['examples', 'input_grid'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: prompt_template
+    from: 'Isibu r-regola komuni li tassocia grid tal-input ma’ grid tal-output, skont l-eżempji li ġejjin.
+
+
+      {examples}
+
+      Hawn taħt hemm grid ta’ input tat-test. Ipprevedi l-grid tal-output li jikkorrispondi billi tapplika
+      r-regola li sibt.
+
+      It-tweġiba finali tiegħek għandha tkun biss il-grid tal-output stess.
+
+
+      Input:
+
+      {input_grid}
+
+      '
+    to: 'Sib ir-regola komuni li tassocia grid tal-input ma’ grid tal-output, skont l-eżempji li ġejjin.
+
+
+      {examples}
+
+      Hawn taħt hemm grid ta’ input tat-test. Ipprevedi l-grid tal-output li jikkorrispondi billi tapplika
+      r-regola li sibt.
+
+      It-tweġiba finali tiegħek għandha tkun biss il-grid tal-output stess.
+
+
+      Input:
+
+      {input_grid}
+
+      '
+    reason: The Maltese draft uses 'Isibu' (Fill in) which implies completing something missing, while
+      the English original says 'Find', meaning to discover or identify. 'Isibu' changes the instruction's
+      meaning, suggesting the rule is partially given and needs completion, which is not the case. The
+      correct verb should be 'Sib' (Find). This affects the task understanding and is therefore incorrect.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_template: 'Sib ir-regola komuni li tassocia grid tal-input ma’ grid tal-output, skont l-eżempji
+  li ġejjin.
+
+
+  {examples}
+
+  Hawn taħt hemm grid ta’ input tat-test. Ipprevedi l-grid tal-output li jikkorrispondi billi tapplika
+  r-regola li sibt.
+
+  It-tweġiba finali tiegħek għandha tkun biss il-grid tal-output stess.
+
+
+  Input:
+
+  {input_grid}
+
+  '
+example_template: 'Eżempju {index}:
+
+
+  Input:
+
+  {input}
+
+  Output:
+
+  {output}
+
+
+  '

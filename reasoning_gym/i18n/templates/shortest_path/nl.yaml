@@ -1,0 +1,239 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Dutch draft incorrectly states ''up, down, left en right'' without translating
+      these words, but the instruction says ''Het antwoord moet deze Engelse woorden gebruiken'' which
+      adds information not present in the original English source. The original does not explicitly state
+      that the Dutch speaker must mention that the English words must be used; it only implies it by example
+      and context. This addition, while clarifying, changes the tone and adds a meta-instruction not in
+      the source, making it not fully equivalent. Furthermore, the phrase "Je mag alleen in vier richtingen
+      bewegen: up, down, left en right" mixes Dutch and English jarringly without clear typographic distinction,
+      which is unnatural in Dutch instructional text. A more natural version would either fully translate
+      the directions (which is not allowed) or clearly signal that the English words are to be used verbatim.
+      Since the task requires the English words in the output, the instruction should guide that without
+      adding explicit commentary not in the original. Thus, the instruction is not fully equivalent and
+      slightly unnatural in register.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Je taak is om de kortste route te vinden van het startpunt naar het eindpunt in een rooster.
+
+
+      Het rooster wordt weergegeven als een matrix met de volgende soorten cellen:
+
+      - *: je startpunt
+
+      - #: je eindpunt
+
+      - O: een vrij vakje
+
+      - X: een geblokkeerd vakje
+
+
+      Je moet dus de kortste route vinden van * naar #, waarbij je alleen door vrije vakjes mag bewegen.
+
+
+      Je mag alleen in vier richtingen bewegen: up, down, left en right.
+
+
+      Als er geen route mogelijk is van * naar #, schrijf je simpelweg "infeasible" (zonder aanhalingstekens).
+
+
+      Je antwoord moet een reeks richtingen zijn die van * naar # leidt, bijvoorbeeld: right right down
+      down up left
+
+
+      Vind nu de kortste route van * naar # in het volgende rooster:
+
+      {grid}
+
+      '
+    to: 'Je taak is om de kortste route van het startpunt naar het eindpunt in een rooster te vinden.
+
+
+      Het rooster wordt weergegeven als een matrix met de volgende soorten cellen:
+
+      - *: startpunt
+
+      - #: eindpunt
+
+      - O: vrij vakje
+
+      - X: geblokkeerd vakje
+
+
+      Vind de kortste route van * naar #, waarbij je alleen door vrije vakjes mag bewegen.
+
+
+      Je mag alleen in vier richtingen bewegen: up, down, left en right. Het antwoord moet deze Engelse
+      woorden gebruiken.
+
+
+      Als er geen route mogelijk is van * naar #, schrijf dan "infeasible" (zonder aanhalingstekens).
+
+
+      De uitvoer moet een reeks richtingen zijn die van * naar # leidt, bijvoorbeeld: right right down
+      down up left
+
+
+      Vind nu de kortste route van * naar # in het volgende rooster:
+
+      {grid}
+
+      '
+    reason: The Dutch draft uses 'up, down, left en right' in lowercase and mixes Dutch and English in
+      a way that could confuse the instruction's clarity. The English direction words (up, down, left,
+      right) must be clearly presented as required output terms, but in Dutch, the phrasing 'up, down,
+      left en right' reads unnaturally—'en' is Dutch for 'and', so it should be 'up, down, left, and right'
+      in English to match the required output format. The instruction should explicitly state that the
+      answer must use these English words, but instead it integrates them into a Dutch list without clarification.
+      This could mislead a student into thinking Dutch direction words are acceptable. Also, 'je moet
+      dus de kortste route vinden' slightly shifts focus from 'your task' to 'you must', which softens
+      the imperative. While understandable, it's less precise than the original. Furthermore, 'schrijf
+      je simpelweg "infeasible"' uses informal 'simpelweg' (simply) which is acceptable but slightly off-register
+      for a formal task prompt. The examples are grammatically correct but inherit the same issue with
+      direction terms.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Je taak is om de kortste route van het startpunt naar het eindpunt in een rooster te vinden.
+
+
+      Het rooster wordt weergegeven als een matrix met de volgende soorten cellen:
+
+      - *: startpunt
+
+      - #: eindpunt
+
+      - O: vrij vakje
+
+      - X: geblokkeerd vakje
+
+
+      Vind de kortste route van * naar #, waarbij je alleen door vrije vakjes mag bewegen.
+
+
+      Je mag alleen in vier richtingen bewegen: up, down, left en right. Het antwoord moet deze Engelse
+      woorden gebruiken.
+
+
+      Als er geen route mogelijk is van * naar #, schrijf dan "infeasible" (zonder aanhalingstekens).
+
+
+      De uitvoer moet een reeks richtingen zijn die van * naar # leidt, bijvoorbeeld: right right down
+      down up left
+
+
+      Vind nu de kortste route van * naar # in het volgende rooster:
+
+      {grid}
+
+      '
+    to: 'Je taak is om de kortste route te vinden van je startpunt naar het bestemmingspunt in een rooster.
+
+
+      Het rooster wordt weergegeven als een matrix met de volgende soorten cellen:
+
+      - *: je startpunt
+
+      - #: je bestemmingspunt
+
+      - O: een open cel
+
+      - X: een geblokkeerde cel
+
+
+      Je moet dus de kortste route vinden van * naar #, waarbij je alleen door open cellen mag bewegen.
+
+
+      Je mag alleen in vier richtingen bewegen: up, down, left en right. Het antwoord moet deze Engelse
+      woorden gebruiken.
+
+
+      Als er geen route mogelijk is van * naar #, schrijf dan "infeasible" (zonder aanhalingstekens).
+
+
+      De uitvoer moet een reeks richtingen zijn die van * naar # leidt, bijvoorbeeld: right right down
+      down up left
+
+
+      Vind de kortste route van * naar # in het volgende rooster:
+
+      {grid}
+
+      '
+    reason: 'The Dutch draft uses ''eindpunt'' for ''#'' but the English source and required legend use
+      ''#'' as ''destination point'', not ''endpoint''. While ''eindpunt'' is a reasonable translation,
+      the instruction must consistently refer to the symbol ''#'' using the exact same terminology as
+      in the legend, which is ''destination'' in English. However, more importantly, the draft says ''up,
+      down, left en right'' and correctly mandates the use of English words, but the phrasing "Je mag
+      alleen in vier richtingen bewegen: up, down, left en right. Het antwoord moet deze Engelse woorden
+      gebruiken." is redundant and slightly unnatural in Dutch. A more serious issue is that the Dutch
+      version omits the explicit statement that the * is the ''starting point'' in the legend — it just
+      says ''startpunt'', which is acceptable, but the English original specifies ''your starting point''
+      and ''your destination point'', and the Dutch version downgrades this to neutral ''startpunt'' and
+      ''eindpunt'', losing the personal pronoun ''your'' which is part of the original instruction''s
+      tone. However, the critical flaw is that the Dutch draft does not explicitly state that the characters
+      ''*'', ''#'', ''O'', ''X'' must be interpreted exactly as defined — it just lists them. But the
+      main functional issue is minor. The real problem is in the example insertion: the phrase "Vind nu
+      de kortste route..." uses "nu", which is not in the original and adds a temporal urgency not present
+      in the source. Also, the Dutch draft changes ''Therefore, you need to find...'' into ''Vind...'',
+      turning a declarative explanation into a direct command prematurely. This alters the tone and structure.
+      The phrase "vrije vakje" should be plural "vrije vakjes" to match ''cells''. Also, "vakje" is diminutive
+      and may sound overly informal in a technical context; "cel" would be more appropriate and standard.
+      Thus: unnatural word choice (''vakje''), number disagreement (''vakje'' instead of ''vakjes''),
+      and slight tone/register deviation.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Je taak is om de kortste route te vinden van je startpunt naar het bestemmingspunt
+  in een rooster.
+
+
+  Het rooster wordt weergegeven als een matrix met de volgende soorten cellen:
+
+  - *: je startpunt
+
+  - #: je bestemmingspunt
+
+  - O: een open cel
+
+  - X: een geblokkeerde cel
+
+
+  Je moet dus de kortste route vinden van * naar #, waarbij je alleen door open cellen mag bewegen.
+
+
+  Je mag alleen in vier richtingen bewegen: up, down, left en right. Het antwoord moet deze Engelse woorden
+  gebruiken.
+
+
+  Als er geen route mogelijk is van * naar #, schrijf dan "infeasible" (zonder aanhalingstekens).
+
+
+  De uitvoer moet een reeks richtingen zijn die van * naar # leidt, bijvoorbeeld: right right down down
+  up left
+
+
+  Vind de kortste route van * naar # in het volgende rooster:
+
+  {grid}
+
+  '

@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import re
 import string
 import sys
 from pathlib import Path
@@ -156,7 +157,8 @@ def compare(en, other, path: str, errs: list[str], warns: list[str], lang: str |
         for po in {frozenset(p) for p in pos}:
             if pe != po:
                 errs.append(f"{path}: placeholders {sorted(po)} != English {sorted(pe)} (T2)")
-        if other == en and sum(c.isalpha() for c in en) >= 8:
+        # letters outside {placeholders}: "{number}. {rule}" has no words, so identical is fine
+        if other == en and sum(c.isalpha() for c in re.sub(r"\{[^{}]*\}", "", en)) >= 8:
             warns.append(f"{path}: identical to English (T9?)")
 
 

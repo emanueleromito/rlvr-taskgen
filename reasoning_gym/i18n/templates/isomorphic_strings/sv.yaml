@@ -1,0 +1,77 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Två strängar är isomorfa om tecknen i den ena strängen kan bytas ut för att få den andra strängen.
+
+
+      Alla förekomster av ett tecken måste ersättas med ett annat tecken, samtidigt som tecknens ordning
+      bevaras.
+
+
+      Inget tecken får mappas till samma tecken som ett annat, men ett tecken får mappas till sig själv.
+
+
+      Returnera True om följande två strängar är isomorfa, annars False:
+
+      {s} {t}
+
+      '
+    to: 'Två strängar är isomorfa om tecknen i den ena strängen kan bytas ut för att få den andra strängen.
+
+
+      Alla förekomster av ett tecken måste ersättas med ett annat tecken, samtidigt som tecknens ordning
+      bevaras.
+
+
+      Två olika tecken får inte mappas till samma tecken, men ett tecken får mappas till sig själv.
+
+
+      Returnera True om följande två strängar är isomorfa, annars False:
+
+      {s} {t}
+
+      '
+    reason: '"Inget tecken får mappas till samma tecken som ett annat" is ambiguous and incorrectly worded.
+      It should express that no two characters may map to the same character (i.e., the mapping must be
+      injective). The current phrasing suggests that a character cannot map to the same target as another,
+      but it reads as if it''s forbidding mapping to a character that is identical to another character,
+      which is confusing. The correct meaning is lost. A better phrasing would be "två olika tecken får
+      inte mappas till samma tecken". The back-translation confirms the inaccuracy: "No character may
+      be mapped to the same character as another" does not convey the intended constraint.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Två strängar är isomorfa om tecknen i den ena strängen kan bytas ut för att få den
+  andra strängen.
+
+
+  Alla förekomster av ett tecken måste ersättas med ett annat tecken, samtidigt som tecknens ordning bevaras.
+
+
+  Två olika tecken får inte mappas till samma tecken, men ett tecken får mappas till sig själv.
+
+
+  Returnera True om följande två strängar är isomorfa, annars False:
+
+  {s} {t}
+
+  '

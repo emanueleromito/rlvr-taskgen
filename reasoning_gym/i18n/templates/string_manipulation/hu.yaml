@@ -1,0 +1,69 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rule_line_template: identical to English (T9?)
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Feladatod, hogy egy karakterláncot ismételten átalakíts egy szabályrendszer alapján,
+  amíg további átalakítás már nem végezhető, vagy egy állapot ismétlődik.
+
+
+  Értékeld ki a következő szabályokat sorrendben, és alkalmazd az első alkalmazható szabályt a karakterláncon:
+
+  {rules}
+
+
+  Miután alkalmaztál egy szabályt, ismételd meg a folyamatot az új karakterlánccal, amíg további átalakítás
+  már nem végezhető (azaz a karakterlánc nem változik), vagy egy állapot ismétlődik.
+
+  Ha egy állapot ismétlődik, a folyamat leáll, és az ismétlődő állapotot elvetjük (azaz nem tekintjük
+  végső válasznak), hanem az azt megelőző állapot lesz a végeredmény.
+
+
+  A kimeneted a szabályok alkalmazása után kapott végső átalakított karakterlánc legyen.
+
+
+  Alakítsd át a következő karakterláncot a fenti szabályok alapján:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Ha a karakterlánc előtagja 'ab', cseréld le 'ca'-ra.
+- Ha a karakterlánc utótagja 'ac', cseréld le 'cb'-re.
+- Ha a karakterlánc előtagja 'bc', töröld az első két karaktert, és fűzz hozzá 'aa'-t a végére.
+- Ha a karakterlánc utótagja 'bb', töröld az utolsó két karaktert.
+- Ha a karakterlánc előtagja 'cb', cseréld le 'aa'-ra, és töröld az utolsó karaktert.
+- Ha a karakterlánc előtagja 'ca', cseréld le 'bb'-re, és fűzz hozzá 'c'-t a végére.
+- Ha a karakterlánc utótagja 'cc', cseréld le 'b'-re, és told elé 'a'-t az elejére.
+- Ha a karakterlánc előtagja 'aa', töröld az első karaktert.
+- Ha a karakterlánc tartalmazza 'abc'-t, cseréld le az első előfordulást 'cab'-ra.
+- Ha a karakterlánc tartalmazza 'bca'-t, töröld az első előfordulást teljes egészében.
+- Ha a karakterlánc 'ba'-ra végződik, cseréld le 'ab'-re.
+- Ha a karakterlánc 'cc'-vel kezdődik, töröld az első két karaktert.
+- Ha a karakterlánc tartalmazza 'acb'-t, cseréld le az első előfordulást a fordítottjára ('bca').
+- Ha a karakterlánc 'ca'-ra végződik, töröld az utolsó karaktert.
+- Ha a karakterlánc 'bb'-vel kezdődik, töröld a második karaktert.
+- Ha a karakterlánc 'aa'-ra végződik, cseréld le 'cc'-re.
+- Ha a karakterlánc tartalmaz 'ca'-t (nem az elején), töröld az első előfordulást, amelyet az első karakter
+  után találsz.
+- Ha a karakterlánc páros számú 'b'-t tartalmaz (és legalább egy 'b' van benne), fűzz hozzá 'ab'-t a végére.
+- Ha a karakterlánc hossza nagyobb, mint 15, töröld a középső karaktert.
+- Ha a karakterlánc 'ac'-vel kezdődik, cseréld le az első két karaktert 'zz'-re.

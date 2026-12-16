@@ -1,0 +1,140 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    prompt_template: The Maltese word 'iddeċifra' implies decoding a hidden message or cipher, which adds
+      a connotation not present in the original 'find the common rule'. This shifts the task framing from
+      pattern recognition to code-breaking, altering the intended meaning. Additionally, 'tassocia' is
+      borrowed from Italian/French and feels unnatural in Maltese; a more natural phrasing would use 'ikkonverti'
+      or 'jitwalda'. The rest of the translation is grammatically correct and maintains structure, but
+      the key verb misrepresents the task.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_template
+    from: 'Isfad il-regola komuni li tikkonverti grid tal-input f''grid tal-output, skont l-eżempji li
+      ġejjin.
+
+
+      {eamples}
+
+      Hawn taħt hemm grid tal-input tat-test. Ipprova tippredixxi l-grid tal-output li jikkorrispondi
+      billi tapplika r-regola li sibt.
+
+      It-tweġiba finali tieġek għandha tkun biss il-grid tal-output stess.
+
+
+      Input:
+
+      {input_grid}
+
+      '
+    to: 'Isfad il-regola komuni li tikkonverti grid tal-input f''grid tal-output, skont l-eżempji li ġejjin.
+
+
+      {examples}
+
+      Hawn taħt hemm grid tal-input tat-test. Ipprova tippredixxi l-grid tal-output li jikkorrispondi
+      billi tapplika r-regola li sibt.
+
+      It-tweġiba finali tieġek għandha tkun biss il-grid tal-output stess.
+
+
+      Input:
+
+      {input_grid}
+
+      '
+    reason: placeholders ['eamples', 'input_grid'] != English ['examples', 'input_grid'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: prompt_template
+    from: 'Isfad il-regola komuni li tikkonverti grid tal-input f''grid tal-output, skont l-eżempji li
+      ġejjin.
+
+
+      {examples}
+
+      Hawn taħt hemm grid tal-input tat-test. Ipprova tippredixxi l-grid tal-output li jikkorrispondi
+      billi tapplika r-regola li sibt.
+
+      It-tweġiba finali tieġek għandha tkun biss il-grid tal-output stess.
+
+
+      Input:
+
+      {input_grid}
+
+      '
+    to: 'Iddeċifra r-regola komuni li tassocia grid tal-input ma’ grid tal-output, skont l-eżempji li
+      ġejjin.
+
+
+      {examples}
+
+      Hawn taħt hemm grid tal-input tat-test. Ipprova tippredixxi l-grid tal-output li jikkorrispondi
+      billi tapplika r-regola li sibt.
+
+      It-tweġiba finali għandha tkun biss il-grid tal-output.
+
+
+      Input:
+
+      {input_grid}
+
+      '
+    reason: The Maltese draft uses 'Isfad' (state/express) which implies merely describing the rule, while
+      the English original 'Find the common rule' requires discovering it. This changes the task from
+      discovery to reporting, altering the intended cognitive action. Additionally, 'tikkonverti grid
+      tal-input f'grid tal-output' is less precise than 'maps an input grid to an output grid' in the
+      original, and the phrase 'il-grid tal-output stess' in the final sentence is awkward and repetitive
+      ('il-grid...stess'). The example insertion is grammatically acceptable but does not resolve the
+      core issue of task misrepresentation.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+prompt_template: 'Iddeċifra r-regola komuni li tassocia grid tal-input ma’ grid tal-output, skont l-eżempji
+  li ġejjin.
+
+
+  {examples}
+
+  Hawn taħt hemm grid tal-input tat-test. Ipprova tippredixxi l-grid tal-output li jikkorrispondi billi
+  tapplika r-regola li sibt.
+
+  It-tweġiba finali għandha tkun biss il-grid tal-output.
+
+
+  Input:
+
+  {input_grid}
+
+  '
+example_template: 'Eżempju {index}:
+
+
+  Input:
+
+  {input}
+
+  Output:
+
+  {output}
+
+
+  '

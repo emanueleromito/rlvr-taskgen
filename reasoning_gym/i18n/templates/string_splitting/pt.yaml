@@ -1,0 +1,251 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Um engenheiro de desmontagem possui máquinas antigas A, B e C.
+
+      Ele descobriu que pode obter um lote de novas peças X, Y e Z aplicando as seguintes regras:
+
+      1. Uma unidade da máquina A pode ser desmontada em duas unidades da peça X e uma unidade da peça
+      Y.
+
+      2. Duas unidades da máquina B podem ser desmontadas em uma unidade da peça X.
+
+      3. Duas unidades da máquina C podem ser desmontadas em uma unidade da peça Y.
+
+      4. Uma unidade da máquina B e uma unidade da máquina C podem ser combinadas para formar uma unidade
+      da máquina A.
+
+      5. Uma unidade da peça X e uma unidade da peça Y podem ser combinadas para formar uma unidade da
+      peça Z.
+
+
+      Dado um número inicial de máquinas, sua tarefa é percorrer ciclicamente as regras de 1 a 5 acima,
+      aplicando uma regra de cada vez, até que nenhuma regra possa mais ser aplicada ou até que um estado
+      (quantidades de cada máquina e peça) se repita.
+
+      Após aplicar uma regra, atualize as quantidades de cada máquina e peça e reinicie o processo a partir
+      da regra 1.
+
+
+      O resultado deve ser a contagem de cada máquina e peça após a aplicação exaustiva das regras, na
+      seguinte ordem: A B C X Y Z.
+
+      Por exemplo, 1 0 1 5 4 3 significa que há 1 máquina A, 0 máquina B, 1 máquina C, 5 peças X, 4 peças
+      Y e 3 peças Z.
+
+
+      Agora, você tem {A_machine} máquina A, {B_machine} máquina B e {C_machine} máquina C. Forneça a
+      contagem de cada máquina e peça após aplicar as regras acima.
+
+      Observação: Aplique as regras no máximo {max_iterations} vezes. Se as regras não puderem mais ser
+      aplicadas ou se o número máximo de iterações for atingido, pare e forneça as quantidades atuais
+      de cada máquina e peça.'
+    to: 'Um engenheiro de desmontagem possui máquinas antigas A, B e C.
+
+      Ele descobriu que pode obter um lote de novas peças X, Y e Z aplicando as seguintes regras, sempre
+      na ordem indicada:
+
+      1. Uma unidade da máquina A pode ser desmontada em duas unidades da peça X e uma unidade da peça
+      Y.
+
+      2. Duas unidades da máquina B podem ser desmontadas em uma unidade da peça X.
+
+      3. Duas unidades da máquina C podem ser desmontadas em uma unidade da peça Y.
+
+      4. Uma unidade da máquina B e uma unidade da máquina C podem ser combinadas para formar uma unidade
+      da máquina A.
+
+      5. Uma unidade da peça X e uma unidade da peça Y podem ser combinadas para formar uma unidade da
+      peça Z.
+
+
+      Dado um número inicial de máquinas, sua tarefa é aplicar as regras de 1 a 5 repetidamente, sempre
+      começando pela regra 1 após cada aplicação de qualquer regra, até que nenhuma regra possa mais ser
+      aplicada ou até que um estado (quantidades de cada máquina e peça) se repita.
+
+      Após aplicar uma regra, atualize as quantidades de cada máquina e peça e reinicie a verificação
+      a partir da regra 1.
+
+
+      A saída deve ser a contagem de cada máquina e peça após a aplicação das regras, na seguinte ordem:
+      A B C X Y Z.
+
+      Por exemplo, 1 0 1 5 4 3 significa que há 1 máquina A, 0 máquinas B, 1 máquina C, 5 peças X, 4 peças
+      Y e 3 peças Z.
+
+
+      Agora, você tem {A_machine} máquinas A, {B_machine} máquinas B e {C_machine} máquinas C. Forneça
+      a contagem de cada máquina e peça após aplicar as regras acima.
+
+      Observação: Aplique as regras no máximo {max_iterations} vezes. Se as regras não puderem mais ser
+      aplicadas ou se o número máximo de iterações for atingido, pare e forneça as quantidades atuais
+      de cada máquina e peça.'
+    reason: 'The phrase ''percorrer ciclicamente as regras de 1 a 5 acima, aplicando uma regra de cada
+      vez'' is too vague and does not clearly convey the required behavior of cycling through rules 1
+      to 5 in order, restarting from rule 1 after each rule application, as specified in the English source.
+      The instruction should emphasize that after applying any rule, the process must restart from rule
+      1 — this is critical for correct interpretation. The current Portuguese wording suggests cycling
+      through the rules sequentially (1→2→3→4→5→1...), which could be misinterpreted as continuing to
+      rule 2 after rule 1, rather than always returning to rule 1 after each application. This changes
+      the algorithmic behavior and thus alters the task. Additionally, ''exaustivamente aplicadas'' is
+      used in the back-translation as ''exhaustive application'', but in Portuguese ''aplicação exaustiva''
+      may be misread as ''thorough'' rather than ''until no more rules apply''. The term ''exaustivamente''
+      is also misspelled in the Portuguese draft: ''exausting'' → ''exausting'' should be ''exhaustivamente''
+      or better rephrased to ''até que nenhuma regra possa mais ser aplicada''. Furthermore, in the example,
+      ''2 máquina A, 0 máquina B e 3 máquina C'' lacks proper agreement: it should be ''2 máquinas A,
+      0 máquinas B e 3 máquinas C'' — the noun should be plural when count > 1. This grammatical error
+      affects clarity and naturalness.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Um engenheiro de desmontagem possui máquinas antigas A, B e C.
+
+      Ele descobriu que pode obter um lote de novas peças X, Y e Z aplicando as seguintes regras, sempre
+      na ordem indicada:
+
+      1. Uma unidade da máquina A pode ser desmontada em duas unidades da peça X e uma unidade da peça
+      Y.
+
+      2. Duas unidades da máquina B podem ser desmontadas em uma unidade da peça X.
+
+      3. Duas unidades da máquina C podem ser desmontadas em uma unidade da peça Y.
+
+      4. Uma unidade da máquina B e uma unidade da máquina C podem ser combinadas para formar uma unidade
+      da máquina A.
+
+      5. Uma unidade da peça X e uma unidade da peça Y podem ser combinadas para formar uma unidade da
+      peça Z.
+
+
+      Dado um número inicial de máquinas, sua tarefa é aplicar as regras de 1 a 5 repetidamente, sempre
+      começando pela regra 1 após cada aplicação de qualquer regra, até que nenhuma regra possa mais ser
+      aplicada ou até que um estado (quantidades de cada máquina e peça) se repita.
+
+      Após aplicar uma regra, atualize as quantidades de cada máquina e peça e reinicie a verificação
+      a partir da regra 1.
+
+
+      A saída deve ser a contagem de cada máquina e peça após a aplicação das regras, na seguinte ordem:
+      A B C X Y Z.
+
+      Por exemplo, 1 0 1 5 4 3 significa que há 1 máquina A, 0 máquinas B, 1 máquina C, 5 peças X, 4 peças
+      Y e 3 peças Z.
+
+
+      Agora, você tem {A_machine} máquinas A, {B_machine} máquinas B e {C_machine} máquinas C. Forneça
+      a contagem de cada máquina e peça após aplicar as regras acima.
+
+      Observação: Aplique as regras no máximo {max_iterations} vezes. Se as regras não puderem mais ser
+      aplicadas ou se o número máximo de iterações for atingido, pare e forneça as quantidades atuais
+      de cada máquina e peça.'
+    to: 'Um engenheiro de desmontagem possui máquinas A, B e C.
+
+      Ele descobriu que pode obter um lote de novas peças X, Y e Z aplicando as seguintes regras:
+
+      1. Uma unidade da máquina A pode ser desmontada em duas unidades da peça X e uma unidade da peça
+      Y.
+
+      2. Duas unidades da máquina B podem ser desmontadas em uma unidade da peça X.
+
+      3. Duas unidades da máquina C podem ser desmontadas em uma unidade da peça Y.
+
+      4. Uma unidade da máquina B e uma unidade da máquina C podem ser combinadas para formar uma unidade
+      da máquina A.
+
+      5. Uma unidade da peça X e uma unidade da peça Y podem ser combinadas para formar uma unidade da
+      peça Z.
+
+
+      Dado um número inicial de máquinas, sua tarefa é percorrer ciclicamente as regras de 1 a 5, aplicando
+      uma regra por vez e reiniciando a partir da regra 1 após cada aplicação, até que nenhuma regra possa
+      mais ser aplicada ou até que um estado (quantidades de cada máquina e peça) se repita.
+
+      Após aplicar uma regra, atualize as quantidades de cada máquina e peça e reinicie o processo a partir
+      da regra 1.
+
+
+      A saída deve ser a contagem de cada máquina e peça após a aplicação exaustiva das regras, na seguinte
+      ordem: A B C X Y Z.
+
+      Por exemplo, 1 0 1 5 4 3 significa que há 1 máquina A, 0 máquinas B, 1 máquina C, 5 peças X, 4 peças
+      Y e 3 peças Z.
+
+
+      Agora, você tem {A_machine} máquinas A, {B_machine} máquinas B e {C_machine} máquinas C. Forneça
+      a contagem de cada máquina e peça após aplicar as regras acima.
+
+      Observação: Aplique as regras no máximo {max_iterations} vezes. Se as regras não puderem mais ser
+      aplicadas ou se o número máximo de iterações for atingido, pare e forneça as quantidades atuais
+      de cada máquina e peça.'
+    reason: The phrase 'sempre na ordem indicada' in the Portuguese draft inaccurately suggests that the
+      rules must be applied in a fixed sequential order without restarting from rule 1 after each application,
+      which contradicts the correct process described in the English source and back-translation. The
+      correct instruction is to cycle through rules 1–5, restarting from rule 1 after each rule application,
+      but the Portuguese wording obscures this priority mechanism. Additionally, 'reinicie a verificação
+      a partir da regra 1' is correct, but the earlier 'sempre na ordem indicada' creates confusion about
+      whether the rules are applied cyclically or in a strict one-pass sequence. This could mislead the
+      solver about rule priority. Also, 'máquinas antigas' (old machines) adds information not present
+      in the original and may be misleading. The example sentence with '2 máquinas A, 0 máquinas B e 3
+      máquinas C' is grammatically correct and agrees in number and article usage, so the issue is only
+      with meaning and clarity, not grammar.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Um engenheiro de desmontagem possui máquinas A, B e C.
+
+  Ele descobriu que pode obter um lote de novas peças X, Y e Z aplicando as seguintes regras:
+
+  1. Uma unidade da máquina A pode ser desmontada em duas unidades da peça X e uma unidade da peça Y.
+
+  2. Duas unidades da máquina B podem ser desmontadas em uma unidade da peça X.
+
+  3. Duas unidades da máquina C podem ser desmontadas em uma unidade da peça Y.
+
+  4. Uma unidade da máquina B e uma unidade da máquina C podem ser combinadas para formar uma unidade
+  da máquina A.
+
+  5. Uma unidade da peça X e uma unidade da peça Y podem ser combinadas para formar uma unidade da peça
+  Z.
+
+
+  Dado um número inicial de máquinas, sua tarefa é percorrer ciclicamente as regras de 1 a 5, aplicando
+  uma regra por vez e reiniciando a partir da regra 1 após cada aplicação, até que nenhuma regra possa
+  mais ser aplicada ou até que um estado (quantidades de cada máquina e peça) se repita.
+
+  Após aplicar uma regra, atualize as quantidades de cada máquina e peça e reinicie o processo a partir
+  da regra 1.
+
+
+  A saída deve ser a contagem de cada máquina e peça após a aplicação exaustiva das regras, na seguinte
+  ordem: A B C X Y Z.
+
+  Por exemplo, 1 0 1 5 4 3 significa que há 1 máquina A, 0 máquinas B, 1 máquina C, 5 peças X, 4 peças
+  Y e 3 peças Z.
+
+
+  Agora, você tem {A_machine} máquinas A, {B_machine} máquinas B e {C_machine} máquinas C. Forneça a contagem
+  de cada máquina e peça após aplicar as regras acima.
+
+  Observação: Aplique as regras no máximo {max_iterations} vezes. Se as regras não puderem mais ser aplicadas
+  ou se o número máximo de iterações for atingido, pare e forneça as quantidades atuais de cada máquina
+  e peça.'

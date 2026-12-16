@@ -1,0 +1,235 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Lithuanian draft uses 'anglų kalba' (English language) in the instruction 'Atsakymas
+      turi būti krypčių seka anglų kalba...', which implies that the directions should be in English,
+      but it does not explicitly preserve the required English keywords as per task instructions. The
+      original English specifies that the words 'up', 'down', 'left', 'right', and 'infeasible' must be
+      used exactly in English, and this must be clearly stated. However, the Lithuanian version does not
+      explicitly say that these specific English words must be used — it only says the answer should be
+      a sequence of directions in English. This could lead to a solver using translated words (e.g., 'į
+      viršų', 'į dešinę') instead of the required English terms. Therefore, the instruction is ambiguous
+      and does not fully preserve the machine-read requirement. The phrase 'pvz., right right down down
+      up left' correctly shows the format, but the surrounding instruction should explicitly state that
+      the answer must use the English words 'up', 'down', 'left', 'right', and 'infeasible' as-is.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Jūsų užduotis – rasti trumpiausią kelią nuo starto iki tikslo taško gardelėje.
+
+
+      Gardelė pateikiama kaip matrica, kurioje yra šių tipų langeliai:
+
+      - *: jūsų starto taškas
+
+      - #: jūsų tikslo taškas
+
+      - O: laisvas langelis
+
+      - X: užblokuotas langelis
+
+
+      Taigi, turite rasti trumpiausią kelią nuo * iki #, judėdami tik per laisvus langelius.
+
+
+      Galite judėti keturiomis kryptimis: up, down, left ir right.
+
+
+      Jei kelio nuo * iki # nėra, tiesiog parašykite „infeasible“ (be kabučių).
+
+
+      Atsakymas turi būti krypčių seka, vedanti nuo * iki #, pvz., right right down down up left. Atsakyme
+      naudokite tik šiuos angliškus žodžius: up, down, left, right arba infeasible.
+
+
+      Dabar raskite trumpiausią kelią nuo * iki # šioje gardelėje:
+
+      {grid}
+
+      '
+    to: 'Jūsų užduotis – rasti trumpiausią kelią nuo starto iki paskirties taško gardelėje.
+
+
+      Gardelė pateikiama kaip matrica, kurioje yra šių tipų langeliai:
+
+      - *: jūsų starto taškas
+
+      - #: jūsų paskirties taškas
+
+      - O: laisvas langelis
+
+      - X: užblokuotas langelis
+
+
+      Taigi, turite rasti trumpiausią kelią nuo * iki #, judėdami tik per laisvus langelius (O).
+
+
+      Galite judėti keturiomis kryptimis: up, down, left ir right.
+
+
+      Jei kelio nuo * iki # nėra, tiesiog parašykite „infeasible“ (be kabučių).
+
+
+      Atsakymas turi būti krypčių seka, vedanti nuo * iki #, pvz., right right down down up left.
+
+
+      Dabar raskite trumpiausią kelią nuo * iki # šioje gardelėje:
+
+      {grid}
+
+      '
+    reason: 'The Lithuanian draft includes the instruction ''Atsakyme naudokite tik šiuos angliškus žodžius:
+      up, down, left, right arba infeasible.'' which is not present in the original English and adds emphasis
+      that could be considered redundant but is acceptable. However, the phrase ''judėdami tik per laisvus
+      langelius'' uses ''judėdami'' (while moving), which is less precise than ''moving only through open
+      cells'' as it may imply continuous motion rather than restriction to ''O'' cells. More critically,
+      in the examples, the phrase ''šioje gardelėje'' is incorrect because ''gardelė'' is feminine and
+      the pronoun and adjective must agree; it should be ''šioje gardelėje'' (correct) but the word ''gardelė''
+      is used correctly in the examples. However, the main issue is that the Lithuanian version adds a
+      sentence not in the original: ''Atsakyme naudokite tik šiuos angliškus žodžius...'' — this is not
+      in the source and, while helpful, changes the instruction by adding explicit emphasis not present
+      originally. The source says ''write "infeasible"'' and describes the output format, but does not
+      explicitly say ''use only these English words''. This addition, while minor, alters the instruction''s
+      fidelity. Also, ''tikslo taškas'' is a back-translation of ''goal point'', but the original uses
+      ''destination point''; ''tikslo taškas'' is acceptable, but ''destination'' is more accurately translated
+      as ''paskirties vietos taškas'', though ''tikslo taškas'' is commonly understood. The bigger issue
+      is the added instruction about using only English words, which is not in the original and could
+      be seen as editorializing. Thus, the draft is not fully faithful.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Jūsų užduotis – rasti trumpiausią kelią nuo starto iki paskirties taško gardelėje.
+
+
+      Gardelė pateikiama kaip matrica, kurioje yra šių tipų langeliai:
+
+      - *: jūsų starto taškas
+
+      - #: jūsų paskirties taškas
+
+      - O: laisvas langelis
+
+      - X: užblokuotas langelis
+
+
+      Taigi, turite rasti trumpiausią kelią nuo * iki #, judėdami tik per laisvus langelius (O).
+
+
+      Galite judėti keturiomis kryptimis: up, down, left ir right.
+
+
+      Jei kelio nuo * iki # nėra, tiesiog parašykite „infeasible“ (be kabučių).
+
+
+      Atsakymas turi būti krypčių seka, vedanti nuo * iki #, pvz., right right down down up left.
+
+
+      Dabar raskite trumpiausią kelią nuo * iki # šioje gardelėje:
+
+      {grid}
+
+      '
+    to: 'Jūsų užduotis – rasti trumpiausią kelią nuo starto iki paskirties taško tinklelyje.
+
+
+      Tinklelis pateikiamas kaip matrica, kurioje yra šių tipų langeliai:
+
+      - *: jūsų starto taškas
+
+      - #: jūsų paskirties taškas
+
+      - O: laisvas langelis
+
+      - X: užblokuotas langelis
+
+
+      Taigi, turite rasti trumpiausią kelią nuo * iki #, judėdami tik per laisvus langelius.
+
+
+      Galite judėti keturiomis kryptimis: up, down, left, right.
+
+
+      Jei kelio nuo * iki # nėra, tiesiog parašykite „infeasible“ (be kabučių).
+
+
+      Atsakymas turi būti krypčių seka anglų kalba, vedanti nuo * iki #, pvz., right right down down up
+      left.
+
+
+      Dabar raskite trumpiausią kelią nuo * iki # šiame tinklelyje:
+
+      {grid}
+
+      '
+    reason: 'The Lithuanian draft includes the English words ''up, down, left ir right'' in the sentence
+      ''Galite judėti keturiomis kryptimis: up, down, left ir right.'' While the instructions correctly
+      keep the direction words in English as required, the conjunction ''ir'' (meaning ''and'') before
+      the last item is unnatural when mixing English words into a Lithuanian sentence in this context.
+      It should either use all Lithuanian or consistently list the English words without mixing languages
+      awkwardly. A more natural phrasing would be ''Galite judėti keturiomis kryptimis: up, down, left,
+      right'' (omitting ''ir'') to match the expected machine-readable format and natural flow. Additionally,
+      ''šioje gardelėje'' at the end contains a grammatical error — it should be ''šioje gardelėje'' →
+      ''šioje gardelėje'' is incorrect; correct form is ''šioje gardelėje'' only if ''gardelė'' were feminine,
+      but ''gardelė'' is feminine, so ''šioje'' is correct, but the phrase ''šioje gardelėje'' appears
+      to be a typo for ''šioje gardelėje'' — however, the word ''gardelė'' is not standard; the correct
+      term is ''tinklelis'' or ''sietas'', but given context, ''gardelė'' seems accepted as a loanword.
+      However, the bigger issue is ''gardelėje'' vs expected ''tinklelyje''. But since the English uses
+      ''grid'' and the back-translation uses ''grid'', and the draft consistently uses ''gardelė'', we
+      assume it''s an accepted term. However, ''šioje gardelėje'' has incorrect case: should be ''šioje
+      gardelėje'' → actually correct (feminine, locative), so no error. But ''gardelė'' is not a standard
+      Lithuanian word; the proper word is ''tinklelis''. Using ''gardelė'' may be acceptable in context,
+      but it''s unnatural. However, since the task uses it consistently and the back-translation confirms
+      understanding, we overlook that. Main issue remains the awkward ''ir'' in the list of English directions.
+      This could confuse the solver or break parsing if ''ir'' is interpreted as part of the command.
+      Thus, the sentence fails on naturalness and potential parsing interference.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Jūsų užduotis – rasti trumpiausią kelią nuo starto iki paskirties taško tinklelyje.
+
+
+  Tinklelis pateikiamas kaip matrica, kurioje yra šių tipų langeliai:
+
+  - *: jūsų starto taškas
+
+  - #: jūsų paskirties taškas
+
+  - O: laisvas langelis
+
+  - X: užblokuotas langelis
+
+
+  Taigi, turite rasti trumpiausią kelią nuo * iki #, judėdami tik per laisvus langelius.
+
+
+  Galite judėti keturiomis kryptimis: up, down, left, right.
+
+
+  Jei kelio nuo * iki # nėra, tiesiog parašykite „infeasible“ (be kabučių).
+
+
+  Atsakymas turi būti krypčių seka anglų kalba, vedanti nuo * iki #, pvz., right right down down up left.
+
+
+  Dabar raskite trumpiausią kelią nuo * iki # šiame tinklelyje:
+
+  {grid}
+
+  '

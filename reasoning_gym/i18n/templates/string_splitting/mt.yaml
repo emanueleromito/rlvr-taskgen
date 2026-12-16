@@ -1,0 +1,234 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'ċċikla sekwenzjalment minn regola 1 sa 5' incorrectly suggests cycling
+      through rules 1 to 5 in sequence and stopping at 5, rather than restarting from rule 1 after each
+      rule application, which contradicts the required priority logic. The correct instruction must emphasize
+      restarting from rule 1 after every rule use, not just cycling through 1–5 once. Additionally, 'tappplika
+      l-ewwel regola li tkun applikabbli kull darba' implies checking all rules each time for the first
+      applicable one, but the original task requires attempting rules in fixed order 1–5 repeatedly (i.e.,
+      priority by rule number, not 'first applicable' in a dynamic sense). This misrepresents the rule
+      application logic. Also, 'makkinarju żero B' is ungrammatical; it should be 'zero makkinarju B'
+      or 'ebda makkinarju B' to agree in number with the noun. The example '2 makkinari A, 0 makkinari
+      B, u 3 makkinari C' shows that 'makkinari' is plural, but 'makkinarju żero B' uses singular 'makkinarju'
+      with plural 'zero', violating Maltese number agreement.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Hemm inġinier li jitfgħa makinieri qadim A, B u C.
+
+      Hu sab li jista’ jikseb sett ta’ partijiet ġodda X, Y, Z permezz tar-regoli li ġejjin:
+
+      1. Waħda mill-makkinarju A tista’ tintfgħa f’żewġ partijiet X u parti waħda Y.
+
+      2. Żewġ unitajiet mill-makkinarju B jistgħu jintfgħu f’parti waħda X.
+
+      3. Żewġ unitajiet mill-makkinarju C jistgħu jintfgħu f’parti waħda Y.
+
+      4. Waħda mill-makkinarju B u waħda mill-makkinarju C jistgħu jingħaqdu f’makkinarju wieħed A.
+
+      5. Parti waħda X u parti waħda Y jistgħu jingħaqdu f’parti waħda Z.
+
+
+      B’numru ta’ makinieri inizjali, il-ħidma tiegħek hi li taqsam kontinwament ir-regoli 1 sa 5 hawn
+      fuq, waħda waħda, sakemm ma jkunx hemm regola li tista’ tintuża aktar, jew sakemm jinħoloq stat
+      (għadd ta’ kull makkinarju u parti) li diġà kien hemm.
+
+      Wara li tuża regola, agħti l-aġġornament għall-għadd ta’ kull makkinarju u parti, u mbagħad ibda
+      mill-ġdid mill-regola 1.
+
+
+      Ir-riżultat għandu jkun il-għadd ta’ kull makkinarju u parti wara li r-regoli jkunu applikati sa
+      fejn ma jistgħux ikunu applikati aktar, f’din l-ordni: A B C X Y Z.
+
+      Eżempju: 1 0 1 5 4 3 ifisser li għandek makkinarju 1 A, 0 B, 1 C, 5 parti X, 4 parti Y, u 3 parti
+      Z.
+
+
+      Issa għandek {A_machine} makkinarju A, {B_machine} makkinarju B, u {C_machine} makkinarju C. Agħti
+      l-għadd ta’ kull makkinarju u parti wara li tappplika r-regoli hawn fuq.
+
+      Nota: Applika r-regoli sa massimu ta’ {max_iterations} darbiet. Jekk ma jistgħux ikunu applikati
+      aktar, jew jekk tasal għall-għadd massimu ta’ iterazzjonijiet, waqaf u agħti l-għadd attwali ta’
+      kull makkinarju u parti.'
+    to: 'Hemm inġinier li jitfgħa makinieri qadim A, B u C. Hu sab li jista’ jikseb sett ta’ partijiet
+      ġodda X, Y, Z permezz tar-regoli li ġejjin:
+
+      1. Makkinarju wieħed A jista’ jitfgħa f’żewġ partijiet X u parti waħda Y.
+
+      2. Żewġ makkinari B jistgħu jitfgħu f’parti waħda X.
+
+      3. Żewġ makkinari C jistgħu jitfgħu f’parti waħda Y.
+
+      4. Makkinarju wieħed B u makkinarju wieħed C jistgħu jingħaqdu f’makkinarju wieħed A.
+
+      5. Parti waħda X u parti waħda Y jistgħu jingħaqdu f’parti waħda Z.
+
+
+      B’numru ta’ makinieri inizjali, il-ħidma tiegħek hi li tibda mill-regola 1 u taqbeż kontinwament
+      minn regola għall-oħra (1 sa 5), u tappplika kull regola li tista’ tintuża. Wara kull applikazzjoni
+      ta’ regola, aġġorna l-għadd ta’ kull makkinarju u parti, u ibda mill-ġdid mill-regola 1. Dan il-proċess
+      jibqa’ sakemm ma jkunx hemm regola li tista’ tintuża aktar, jew sakemm tasal għall-għadd massimu
+      ta’ {max_iterations} applikazzjonijiet.
+
+
+      Ir-riżultat għandu jkun il-għadd ta’ kull makkinarju u parti wara li r-regoli jkunu applikati sa
+      fejn ma jistgħux ikunu applikati aktar, f’din l-ordni: A B C X Y Z. Eżempju: 1 0 1 5 4 3 ifisser
+      li għandek makkinarju 1 A, 0 makkinari B, 1 makkinarju C, 5 partijiet X, 4 partijiet Y, u 3 partijiet
+      Z.
+
+
+      Issa għandek {A_machine} makkinarju A, {B_machine} makkinari B, u {C_machine} makkinari C. Agħti
+      l-għadd ta’ kull makkinarju u parti wara li tappplika r-regoli hawn fuq.
+
+      Nota: Applika r-regoli sa massimu ta’ {max_iterations} darbiet. Jekk ma jkunx hemm regola li tista’
+      tintuża aktar, jew jekk tasal għall-għadd massimu ta’ iterazzjonijiet, waqaf u agħti l-għadd attwali
+      ta’ kull makkinarju u parti.'
+    reason: 'The phrase ''taqsam kontinwament ir-regoli 1 sa 5 hawn fuq, waħda waħda'' (back-translation:
+      ''repeatedly apply the rules 1 to 5 above, one by one'') inaccurately renders the original instruction.
+      The original requires cycling through rules 1-5 in order, applying each if possible, and restarting
+      from rule 1 after each application — not exhausting one rule at a time as implied by ''waħda waħda''
+      which may suggest completing one rule entirely before moving to the next. This misrepresents the
+      rule priority mechanism. Additionally, ''sakemm jinħoloq stat ... li diġà kien hemm'' (until a state
+      that already occurred is created) adds a repetition condition not present in the original English,
+      which only stops at inapplicable rules or iteration limit. This introduces an incorrect stopping
+      condition. Also, ''makkinarju'' is used as a countable noun (e.g., ''2 makkinarju A''), but in Maltese,
+      ''makkinarju'' should agree in number; it should be ''makkinari'' for plural, making ''2 makkinarju
+      A'' ungrammatical. The example with ''2 makkinarju A'' violates noun-number agreement, making it
+      incorrect in Maltese.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Hemm inġinier li jitfgħa makinieri qadim A, B u C. Hu sab li jista’ jikseb sett ta’ partijiet
+      ġodda X, Y, Z permezz tar-regoli li ġejjin:
+
+      1. Makkinarju wieħed A jista’ jitfgħa f’żewġ partijiet X u parti waħda Y.
+
+      2. Żewġ makkinari B jistgħu jitfgħu f’parti waħda X.
+
+      3. Żewġ makkinari C jistgħu jitfgħu f’parti waħda Y.
+
+      4. Makkinarju wieħed B u makkinarju wieħed C jistgħu jingħaqdu f’makkinarju wieħed A.
+
+      5. Parti waħda X u parti waħda Y jistgħu jingħaqdu f’parti waħda Z.
+
+
+      B’numru ta’ makinieri inizjali, il-ħidma tiegħek hi li tibda mill-regola 1 u taqbeż kontinwament
+      minn regola għall-oħra (1 sa 5), u tappplika kull regola li tista’ tintuża. Wara kull applikazzjoni
+      ta’ regola, aġġorna l-għadd ta’ kull makkinarju u parti, u ibda mill-ġdid mill-regola 1. Dan il-proċess
+      jibqa’ sakemm ma jkunx hemm regola li tista’ tintuża aktar, jew sakemm tasal għall-għadd massimu
+      ta’ {max_iterations} applikazzjonijiet.
+
+
+      Ir-riżultat għandu jkun il-għadd ta’ kull makkinarju u parti wara li r-regoli jkunu applikati sa
+      fejn ma jistgħux ikunu applikati aktar, f’din l-ordni: A B C X Y Z. Eżempju: 1 0 1 5 4 3 ifisser
+      li għandek makkinarju 1 A, 0 makkinari B, 1 makkinarju C, 5 partijiet X, 4 partijiet Y, u 3 partijiet
+      Z.
+
+
+      Issa għandek {A_machine} makkinarju A, {B_machine} makkinari B, u {C_machine} makkinari C. Agħti
+      l-għadd ta’ kull makkinarju u parti wara li tappplika r-regoli hawn fuq.
+
+      Nota: Applika r-regoli sa massimu ta’ {max_iterations} darbiet. Jekk ma jkunx hemm regola li tista’
+      tintuża aktar, jew jekk tasal għall-għadd massimu ta’ iterazzjonijiet, waqaf u agħti l-għadd attwali
+      ta’ kull makkinarju u parti.'
+    to: 'Hemm inġinier li jitfgħa makinieri qadim A, B u C. Huwa sab li jista’ jikseb sett ta’ partijiet
+      ġodda X, Y, Z permezz tar-regoli li ġejjin:
+
+      1. Makkinarju wieħed A jista’ jitfgħa f’żewġ partijiet X u parti waħda Y.
+
+      2. Żewġ makkinari B jistgħu jitfgħu f’parti waħda X.
+
+      3. Żewġ makkinari C jistgħu jitfgħu f’parti waħda Y.
+
+      4. Makkinarju wieħed B u makkinarju wieħed C jistgħu jingħaqdu f’makkinarju wieħed A.
+
+      5. Parti waħda X u parti waħda Y jistgħu jingħaqdu f’parti waħda Z.
+
+
+      B’numru ta’ makinieri inizjali, il-ħidma tiegħek hi li tibda mill-regola 1 u **ċċikla sekwenzjalment**
+      minn regola 1 sa 5, u **tappplika l-ewwel regola li tkun applikabbli** kull darba. Wara kull applikazzjoni
+      ta’ regola, aġġorna l-għadd ta’ kull makkinarju u parti, u ibda mill-ġdid mill-regola 1. Dan il-proċess
+      jibqa’ sakemm ma jkunx hemm regola applikabbli, jew sakemm tasal għall-għadd massimu ta’ {max_iterations}
+      applikazzjonijiet tar-regoli.
+
+
+      Ir-riżultat għandu jkun il-għadd ta’ kull makkinarju u parti wara li r-regoli jkunu applikati sa
+      fejn ma jistgħux ikunu applikati aktar, f’din l-ordni: A B C X Y Z. Eżempju: 1 0 1 5 4 3 ifisser
+      li għandek **makkinarju wieħed A**, **makkinarju żero B**, **makkinarju wieħed C**, **ħames partijiet
+      X**, **erbgħa partijiet Y**, u **tliet partijiet Z**.
+
+
+      Issa għandek {A_machine} makkinari A, {B_machine} makkinari B, u {C_machine} makkinari C. Agħti
+      l-għadd ta’ kull makkinarju u parti wara li tappplika r-regoli hawn fuq.
+
+      Nota: Applika r-regoli sa massimu ta’ {max_iterations} darbiet. Jekk ma jkunx hemm regola applikabbli
+      aktar, jew jekk tasal għall-għadd massimu ta’ applikazzjonijiet, waqaf u agħti l-għadd attwali ta’
+      kull makkinarju u parti.'
+    reason: 'The phrase ''taqbeż kontinwament minn regola għall-oħra (1 sa 5)'' translates back as ''continuously
+      cycle through rules in order (1 to 5)'', but ''taqbeż'' means ''skip'' or ''jump over'', which is
+      incorrect in this context. The intended meaning is to ''apply rules in sequence, restarting from
+      rule 1 after each application'', not to skip them. This creates a serious misunderstanding. The
+      correct term should be something like ''applika r-regoli sekwenzjalment'' or ''ċċikla minn regola
+      1 sal-5''. Additionally, ''applika kull regola li tista’ tintuża'' suggests applying all applicable
+      rules in one pass, but the original requires cycling through rules 1 to 5 one at a time and only
+      applying the first applicable rule each time — the priority order and single application per cycle
+      is lost. The phrase ''sakemm tasal għall-għadd massimu ta’ {max_iterations} applikazzjonijiet''
+      incorrectly frames the iteration limit as a count of total rule applications, while the original
+      allows up to {max_iterations} total rule uses (each use counts), which is correct, but the surrounding
+      logic is compromised by the earlier error. The example with ''2 makkinarju A'' shows incorrect agreement:
+      ''makkinarju'' is singular, but ''2'' requires plural ''makkinari''. It should be ''2 makkinari
+      A''. This grammatical error affects clarity.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Hemm inġinier li jitfgħa makinieri qadim A, B u C. Huwa sab li jista’ jikseb sett
+  ta’ partijiet ġodda X, Y, Z permezz tar-regoli li ġejjin:
+
+  1. Makkinarju wieħed A jista’ jitfgħa f’żewġ partijiet X u parti waħda Y.
+
+  2. Żewġ makkinari B jistgħu jitfgħu f’parti waħda X.
+
+  3. Żewġ makkinari C jistgħu jitfgħu f’parti waħda Y.
+
+  4. Makkinarju wieħed B u makkinarju wieħed C jistgħu jingħaqdu f’makkinarju wieħed A.
+
+  5. Parti waħda X u parti waħda Y jistgħu jingħaqdu f’parti waħda Z.
+
+
+  B’numru ta’ makinieri inizjali, il-ħidma tiegħek hi li tibda mill-regola 1 u **ċċikla sekwenzjalment**
+  minn regola 1 sa 5, u **tappplika l-ewwel regola li tkun applikabbli** kull darba. Wara kull applikazzjoni
+  ta’ regola, aġġorna l-għadd ta’ kull makkinarju u parti, u ibda mill-ġdid mill-regola 1. Dan il-proċess
+  jibqa’ sakemm ma jkunx hemm regola applikabbli, jew sakemm tasal għall-għadd massimu ta’ {max_iterations}
+  applikazzjonijiet tar-regoli.
+
+
+  Ir-riżultat għandu jkun il-għadd ta’ kull makkinarju u parti wara li r-regoli jkunu applikati sa fejn
+  ma jistgħux ikunu applikati aktar, f’din l-ordni: A B C X Y Z. Eżempju: 1 0 1 5 4 3 ifisser li għandek
+  **makkinarju wieħed A**, **makkinarju żero B**, **makkinarju wieħed C**, **ħames partijiet X**, **erbgħa
+  partijiet Y**, u **tliet partijiet Z**.
+
+
+  Issa għandek {A_machine} makkinari A, {B_machine} makkinari B, u {C_machine} makkinari C. Agħti l-għadd
+  ta’ kull makkinarju u parti wara li tappplika r-regoli hawn fuq.
+
+  Nota: Applika r-regoli sa massimu ta’ {max_iterations} darbiet. Jekk ma jkunx hemm regola applikabbli
+  aktar, jew jekk tasal għall-għadd massimu ta’ applikazzjonijiet, waqaf u agħti l-għadd attwali ta’ kull
+  makkinarju u parti.'

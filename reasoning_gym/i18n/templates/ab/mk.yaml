@@ -1,0 +1,145 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: "A::B е систем со 4 токени: `A#`, `#A`, `B#` и `#B`.\n\nA::B програмата е низа од токени. Пример:\n\
+      \n    B# A# #B #A B#\n\nЗа да *извршиме* програма, треба да ги препишуваме соседни токени, користејќи\
+      \ ги правилата:\n\n    A# #A ... се препишува во ... ништо\n    A# #B ... се препишува во ... #B\
+      \ A#\n    B# #A ... се препишува во ... #A B#\n    B# #B ... се препишува во ... ништо\n\nСо други\
+      \ зборови, секогаш кога два соседни токени имаат свртени '#' еден кон друг,\nтие мора да се препишат\
+      \ според соодветното правило.\n\nСега, разгледајте ја следната програма:\n\n{program}\n\nВратете\
+      \ ја крајната состојба на програмата.\n"
+    to: "A::B е систем со 4 токени: `A#`, `#A`, `B#` и `#B`.\n\nA::B програмата е низа од токени. Пример:\n\
+      \n    B# A# #B #A B#\n\nЗа да *пресметаме* програма, треба да ги препишуваме соседни токени, користејќи\
+      \ ги правилата:\n\n    A# #A ... се препишува во ... празно\n    A# #B ... се препишува во ... #B\
+      \ A#\n    B# #A ... се препишува во ... #A B#\n    B# #B ... се препишува во ... празно\n\nСо други\
+      \ зборови, секогаш кога два соседни токени имаат '#' свртени еден кон друг,\nтие мора да се препишат\
+      \ според соодветното правило.\n\nСега, разгледајте ја следната програма:\n\n{program}\n\nВратете\
+      \ ја крајната состојба на програмата."
+    reason: 'The phrase ''свртени ''\''''#\'''' еден кон друг'' (back-translated as ''reversed ''#'' facing
+      each other'') inaccurately renders the original ''have their \"#\" facing each-other'', which describes
+      the visual orientation of the # symbols in the tokens. The word ''свртени'' (reversed/turned) is
+      misleading and not natural in this technical context; ''направени кон'' or ''повртени кон'' would
+      be more accurate. Additionally, ''извршиме'' (*execute*) is a back-translation mismatch from the
+      original ''compute''; while not strictly wrong, ''извршиме'' slightly shifts the meaning away from
+      the technical ''compute'' as used in formal systems. The instruction should preserve the nuance
+      of step-by-step rewriting, not execution of commands. Furthermore, ''ништо'' for ''nothing'' is
+      acceptable, but in formal systems contexts, ''празно'' (empty) might be more precise—though this
+      is minor. The main issue is the unnatural and slightly incorrect description of the token alignment.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: "A::B е систем со 4 токени: `A#`, `#A`, `B#` и `#B`.\n\nA::B програмата е низа од токени. Пример:\n\
+      \n    B# A# #B #A B#\n\nЗа да *пресметаме* програма, треба да ги препишуваме соседни токени, користејќи\
+      \ ги правилата:\n\n    A# #A ... се препишува во ... празно\n    A# #B ... се препишува во ... #B\
+      \ A#\n    B# #A ... се препишува во ... #A B#\n    B# #B ... се препишува во ... празно\n\nСо други\
+      \ зборови, секогаш кога два соседни токени имаат '#' свртени еден кон друг,\nтие мора да се препишат\
+      \ според соодветното правило.\n\nСега, разгледајте ја следната програма:\n\n{program}\n\nВратете\
+      \ ја крајната состојба на програмата."
+    to: "A::B е систем со 4 токени: `A#`, `#A`, `B#` и `#B`.\n\nA::B програмата е низа од токени. Пример:\n\
+      \n    B# A# #B #A B#\n\nЗа да *пресметаме* програма, треба да ги препишуваме соседни токени, користејќи\
+      \ ги правилата:\n\n    A# #A ... се препишува во ... ништо\n    A# #B ... се препишува во ... #B\
+      \ A#\n    B# #A ... се препишува во ... #A B#\n    B# #B ... се препишува во ... ништо\n\nСо други\
+      \ зборови, секогаш кога два соседни токени имаат '#' свртени еден кон друг,\nтие мора да се препишат\
+      \ според соодветното правило.\n\nСега, разгледајте ја следната програма:\n\n{program}\n\nВратете\
+      \ ја крајната состојба на програмата."
+    reason: '''низа од токени'' is less precise than ''sequence of tokens'' and could imply a less structured
+      string; however, the main issue is ''празно'' which translates to ''empty'' but in the context of
+      a program state, ''nothing'' should be rendered as ''ништо'' to match the intended meaning of removal.
+      ''празно'' refers more to an empty space or void, while ''ништо'' means ''nothing'' as in absence
+      of value, which better matches the computational context. The back-translation uses ''empty'', but
+      the original specifies ''nothing'', and the expected output is an empty string, so ''ништо'' would
+      be more accurate and consistent with the task logic.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: "A::B е систем со 4 токени: `A#`, `#A`, `B#` и `#B`.\n\nA::B програмата е низа од токени. Пример:\n\
+      \n    B# A# #B #A B#\n\nЗа да *извршиме* програма, треба да ги препишуваме соседни токени, користејќи\
+      \ ги правилата:\n\n    A# #A ... се препишува во ... ништо\n    A# #B ... се препишува во ... #B\
+      \ A#\n    B# #A ... се препишува во ... #A B#\n    B# #B ... се препишува во ... ништо\n\nСо други\
+      \ зборови, секогаш кога два соседни токени имаат свртени '#' еден кон друг,\nтие мора да се препишат\
+      \ според соодветното правило.\n\nСега, разгледајте ја следната програма:\n\n{program}\n\nВратете\
+      \ ја крајната состојба на програмата.\n"
+    to: "A::B е систем со 4 токени: `A#`, `#A`, `B#` и `#B`.\n\nA::B програмата е низа од токени. Пример:\n\
+      \n    B# A# #B #A B#\n\nЗа да *пресметаме* програма, треба да ги препишуваме соседни токени, користејќи\
+      \ ги правилата:\n\n    A# #A ... се препишува во ... празно\n    A# #B ... се препишува во ... #B\
+      \ A#\n    B# #A ... се препишува во ... #A B#\n    B# #B ... се препишува во ... празно\n\nСо други\
+      \ зборови, секогаш кога два соседни токени имаат '#' свртени еден кон друг,\nтие мора да се препишат\
+      \ според соодветното правило.\n\nСега, разгледајте ја следната програма:\n\n{program}\n\nВратете\
+      \ ја крајната состојба на програмата."
+    reason: 'The phrase ''свртени ''\''''#\'''' еден кон друг'' (back-translated as ''reversed ''#'' facing
+      each other'') inaccurately renders the original ''have their \"#\" facing each-other'', which describes
+      the visual orientation of the # symbols in the tokens. The word ''свртени'' (reversed/turned) is
+      misleading and not natural in this technical context; ''направени кон'' or ''повртени кон'' would
+      be more accurate. Additionally, ''извршиме'' (*execute*) is a back-translation mismatch from the
+      original ''compute''; while not strictly wrong, ''извршиме'' slightly shifts the meaning away from
+      the technical ''compute'' as used in formal systems. The instruction should preserve the nuance
+      of step-by-step rewriting, not execution of commands. Furthermore, ''ништо'' for ''nothing'' is
+      acceptable, but in formal systems contexts, ''празно'' (empty) might be more precise—though this
+      is minor. The main issue is the unnatural and slightly incorrect description of the token alignment.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: "A::B е систем со 4 токени: `A#`, `#A`, `B#` и `#B`.\n\nA::B програмата е низа од токени. Пример:\n\
+      \n    B# A# #B #A B#\n\nЗа да *пресметаме* програма, треба да ги препишуваме соседни токени, користејќи\
+      \ ги правилата:\n\n    A# #A ... се препишува во ... празно\n    A# #B ... се препишува во ... #B\
+      \ A#\n    B# #A ... се препишува во ... #A B#\n    B# #B ... се препишува во ... празно\n\nСо други\
+      \ зборови, секогаш кога два соседни токени имаат '#' свртени еден кон друг,\nтие мора да се препишат\
+      \ според соодветното правило.\n\nСега, разгледајте ја следната програма:\n\n{program}\n\nВратете\
+      \ ја крајната состојба на програмата."
+    to: "A::B е систем со 4 токени: `A#`, `#A`, `B#` и `#B`.\n\nA::B програмата е низа од токени. Пример:\n\
+      \n    B# A# #B #A B#\n\nЗа да *пресметаме* програма, треба да ги препишуваме соседни токени, користејќи\
+      \ ги правилата:\n\n    A# #A ... се препишува во ... ништо\n    A# #B ... се препишува во ... #B\
+      \ A#\n    B# #A ... се препишува во ... #A B#\n    B# #B ... се препишува во ... ништо\n\nСо други\
+      \ зборови, секогаш кога два соседни токени имаат '#' свртени еден кон друг,\nтие мора да се препишат\
+      \ според соодветното правило.\n\nСега, разгледајте ја следната програма:\n\n{program}\n\nВратете\
+      \ ја крајната состојба на програмата."
+    reason: '''низа од токени'' is less precise than ''sequence of tokens'' and could imply a less structured
+      string; however, the main issue is ''празно'' which translates to ''empty'' but in the context of
+      a program state, ''nothing'' should be rendered as ''ништо'' to match the intended meaning of removal.
+      ''празно'' refers more to an empty space or void, while ''ништо'' means ''nothing'' as in absence
+      of value, which better matches the computational context. The back-translation uses ''empty'', but
+      the original specifies ''nothing'', and the expected output is an empty string, so ''ништо'' would
+      be more accurate and consistent with the task logic.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: "A::B е систем со 4 токени: `A#`, `#A`, `B#` и `#B`.\n\nA::B програмата е низа од токени.\
+  \ Пример:\n\n    B# A# #B #A B#\n\nЗа да *пресметаме* програма, треба да ги препишуваме соседни токени,\
+  \ користејќи ги правилата:\n\n    A# #A ... се препишува во ... ништо\n    A# #B ... се препишува во\
+  \ ... #B A#\n    B# #A ... се препишува во ... #A B#\n    B# #B ... се препишува во ... ништо\n\nСо\
+  \ други зборови, секогаш кога два соседни токени имаат '#' свртени еден кон друг,\nтие мора да се препишат\
+  \ според соодветното правило.\n\nСега, разгледајте ја следната програма:\n\n{program}\n\nВратете ја\
+  \ крајната состојба на програмата."

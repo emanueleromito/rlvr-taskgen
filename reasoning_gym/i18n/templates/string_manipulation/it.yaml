@@ -1,0 +1,83 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rule_line_template: identical to English (T9?)
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rule_line_template
+    from: '{number}. {rule}'
+    to: '{numero}. {rule}'
+    reason: identical to English (T9?)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rule_line_template
+    from: '{numero}. {rule}'
+    to: '{number}. {rule}'
+    reason: placeholders ['numero', 'rule'] != English ['number', 'rule'] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Il tuo compito è trasformare ripetutamente una stringa seguendo un insieme di regole
+  finché non è più possibile applicare alcuna trasformazione o finché uno stato si ripete.
+
+
+  Valuta le seguenti regole in ordine e applica la prima regola applicabile alla stringa:
+
+  {rules}
+
+
+  Una volta applicata una regola, ripeti il procedimento con la nuova stringa finché non è più possibile
+  effettuare trasformazioni (cioè finché la stringa non cambia) o finché uno stato non si ripete.
+
+  Se uno stato si ripete, il processo viene interrotto e lo stato ripetuto viene scartato (cioè non è
+  considerato come risposta finale), mentre lo stato precedente a quello ripetuto è considerato come risposta
+  finale.
+
+
+  Il tuo output deve essere la stringa finale ottenuta dopo aver applicato tutte le regole.
+
+
+  Trasforma la seguente stringa secondo l’elenco di regole sopra indicato:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Se la stringa inizia con il prefisso 'ab', sostituiscilo con 'ca'.
+- Se la stringa termina con il suffisso 'ac', sostituiscilo con 'cb'.
+- Se la stringa inizia con il prefisso 'bc', elimina i primi due caratteri e aggiungi 'aa' alla fine.
+- Se la stringa termina con il suffisso 'bb', elimina gli ultimi due caratteri.
+- Se la stringa inizia con il prefisso 'cb', sostituiscilo con 'aa' ed elimina l’ultimo carattere.
+- Se la stringa inizia con il prefisso 'ca', sostituiscilo con 'bb' e aggiungi 'c' alla fine.
+- Se la stringa termina con il suffisso 'cc', sostituiscilo con 'b' e aggiungi 'a' all’inizio.
+- Se la stringa inizia con 'aa', rimuovi il primo carattere.
+- Se la stringa contiene 'abc', sostituisci la prima occorrenza con 'cab'.
+- Se la stringa contiene 'bca', elimina completamente la prima occorrenza.
+- Se la stringa termina con 'ba', sostituiscilo con 'ab'.
+- Se la stringa inizia con 'cc', rimuovi i primi due caratteri.
+- Se la stringa contiene 'acb', sostituisci la prima occorrenza con la sua inversa ('bca').
+- Se la stringa termina con 'ca', rimuovi l’ultimo carattere.
+- Se la stringa inizia con 'bb', rimuovi il secondo carattere.
+- Se la stringa termina con 'aa', sostituiscilo con 'cc'.
+- Se la stringa contiene 'ca' (non all’inizio), rimuovi la prima occorrenza trovata dopo il primo carattere.
+- Se la stringa contiene un numero pari di 'b' (e almeno una 'b'), aggiungi 'ab' alla fine.
+- Se la lunghezza della stringa è maggiore di 15, rimuovi il carattere centrale.
+- Se la stringa inizia con 'ac', sostituisci i primi due caratteri con 'zz'.

@@ -1,0 +1,92 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    prompt_templates[1]: '"dintiúil" is incorrect here; the Irish draft uses "an t-aschur dintiúil" (the
+      numerical output), but the original English asks for the "exact output", which may be a number,
+      letter, or string. The word "dintiúil" (numerical) wrongly restricts the output type, changing the
+      meaning. The examples confirm this error, as the expected output could be a character (e.g., ASCII
+      character from BF program), not necessarily a number. The correct phrasing should be something like
+      "an t-aschur cruinn" or "an t-aschur díreach", but not "dintiúil".'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_templates[1]
+    from: 'Bí ag breathnú ar an gcód BF (Brainf*ck) seo a leanas. Cad a aschuirfeadh sé?
+
+
+      {bf_program}
+
+
+      Tabhair an t-aschur cruinn amháin.'
+    to: 'Breathnaigh ar an gcód BF (Brainf*ck) seo a leanas. Cad é an t-aschur a tháirgfidh sé?
+
+
+      {bf_program}
+
+
+      Tabhair an t-aschur cruinn, le do thoil, agus gan aon rud eile.'
+    reason: '''Bí ag breathnú ar'' has an imperative meaning but is grammatically a continuous form; the
+      more natural and direct instruction in Irish would use ''Breathnaigh ar'' for ''Consider'' or ''Look
+      at''. Additionally, ''aschuirfeadh sé'' (conditional) does not match the certainty implied in the
+      original ''it output''; it should be a factual form like ''a aschuireann'' or rephrased to match
+      the neutral tone. The phrase ''Tabhair an t-aschur cruinn amháin'' is imperative and acceptable,
+      but ''Tabhair'' alone is abrupt; better with ''le do thoil'' or structured as a full sentence for
+      natural flow.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: prompt_templates[1]
+    from: 'Breathnaigh ar an gcód BF (Brainf*ck) seo a leanas. Cad é an t-aschur a tháirgfidh sé?
+
+
+      {bf_program}
+
+
+      Tabhair an t-aschur cruinn, le do thoil, agus gan aon rud eile.'
+    to: 'Breathnaigh ar an gcód BF (Brainf*ck) seo a leanas. Cad é an t-aschur a tháirgfidh sé?
+
+
+      {bf_program}
+
+
+      Tabhair an t-aschur dintiúil amháin.'
+    reason: The phrase 'Tabhair an t-aschur cruinn, le do thoil, agus gan aon rud eile' includes 'le do
+      thoil' (please), which adds a polite request not present in the original and slightly changes the
+      register. While not incorrect, the original English is direct and imperative ('Provide only...'),
+      so the Irish should match this tone. Additionally, 'cruinn' (accurate/precise) is not the best translation
+      of 'exact'; 'dintiúil' or 'foirfe' would be better for 'exact output'. The phrase 'gan aon rud eile'
+      is acceptable, but 'cruinn' misrepresents the intended meaning of 'exact'. Thus, the instruction
+      is slightly altered in tone and precision.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+prompt_templates:
+- 'Seo ríomhchlár BF (Brainf*ck). Cad é an aschur?
+
+
+  {bf_program}
+
+
+  Freagair leis an aschur cruinn amháin.'
+- 'Breathnaigh ar an gcód BF (Brainf*ck) seo a leanas. Cad é an t-aschur a tháirgfidh sé?
+
+
+  {bf_program}
+
+
+  Tabhair an t-aschur dintiúil amháin.'

@@ -1,0 +1,68 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rule_line_template: identical to English (T9?)
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Sinu ülesanne on muuta sõne korduvalt etteantud reeglite järgi, kuni edasisi muudatusi
+  ei saa teha või kuni mingi olek kordub.
+
+
+  Hinda järgmisi reegleid järjest ning rakenda esimest rakenduvat reeglit sõnele:
+
+  {rules}
+
+
+  Kui oled reegli rakendanud, korda protsessi uue sõnega, kuni edasisi muudatusi ei saa teha (st sõne
+  ei muutu) või kuni mingi olek kordub.
+
+  Kui olek kordub, lõpetatakse protsess ning korduv olek jäetakse arvestamata (st seda ei loeta lõplikuks
+  vastuseks), lõplikuks vastuseks loetakse olek enne korduvat olekut.
+
+
+  Sinu väljund peaks olema lõplikult muundatud sõne pärast kõigi reeglite rakendamist.
+
+
+  Muuda järgmist sõne ülaltoodud reeglite järgi:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Kui sõne algab prefiksiga 'ab', asenda see 'ca'-ga.
+- Kui sõne lõpeb sufiksiga 'ac', asenda see 'cb'-ga.
+- Kui sõne algab prefiksiga 'bc', kustuta esimesed kaks märki ja lisa lõppu 'aa'.
+- Kui sõne lõpeb sufiksiga 'bb', kustuta viimased kaks märki.
+- Kui sõne algab prefiksiga 'cb', asenda see 'aa'-ga ja kustuta viimane märk.
+- Kui sõne algab prefiksiga 'ca', asenda see 'bb'-ga ja lisa lõppu 'c'.
+- Kui sõne lõpeb sufiksiga 'cc', asenda see 'b'-ga ja lisa algusesse 'a'.
+- Kui sõne algab prefiksiga 'aa', kustuta esimene märk.
+- Kui sõnes esineb 'abc', asenda selle esimene esinemine 'cab'-iga.
+- Kui sõnes esineb 'bca', kustuta selle esimene esinemine täielikult.
+- Kui sõne lõpeb 'ba'-ga, asenda see 'ab'-ga.
+- Kui sõne algab 'cc'-ga, kustuta esimesed kaks märki.
+- Kui sõnes esineb 'acb', asenda selle esimene esinemine vastupidiseks ('bca').
+- Kui sõne lõpeb 'ca'-ga, kustuta viimane märk.
+- Kui sõne algab 'bb'-ga, kustuta teine märk.
+- Kui sõne lõpeb 'aa'-ga, asenda see 'cc'-ga.
+- Kui sõnes esineb 'ca' (mitte alguses), kustuta esimene esinemine pärast esimest märki.
+- Kui sõnes on paarisarv 'b'-sid (ja vähemalt üks 'b'), lisa lõppu 'ab'.
+- Kui sõne pikkus on üle 15, kustuta keskmine märk.
+- Kui sõne algab 'ac'-ga, asenda esimesed kaks märki 'zz'-ga.

@@ -1,0 +1,124 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    prompt_template: The term 'tilvísunarökfræði' is an incorrect translation of 'inductive reasoning'.
+      'Tilvísun' means 'reference' or 'citation', so 'tilvísunarökfræði' suggests 'reference logic' or
+      'reasoning by reference', which is not the same as inductive reasoning. The correct term should
+      be 'aðdráttarökfræði' or 'tilraunarökfræði', which are standard translations for 'inductive reasoning'.
+      This error changes the meaning of the task and misleads the solver about the type of reasoning expected.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_template
+    from: 'Þú ert sérfræðingur í aðleiðslurökfræði. Búðu til úttak sem samsvarar gefnu inntaki.
+
+      Úttakið er myndað með því að beita sömu reglu og breytir inntaki í úttak í gefnum dæmum. Svarið
+      á að vera listi yfir stak/stök.
+
+      Dæmi:
+
+      {examples}
+
+
+      Inntak: {input}
+
+      Úttak:
+
+      '
+    to: 'Þú ert sérfræðingur í tilraunarökfræði. Búðu til úttak sem samsvarar gefnu inntaki.
+
+      Úttakið er myndað með því að beita sömu reglu og breytir inntaki í úttak í gefnum dæmum. Svarið
+      á að vera listi yfir stak/stök.
+
+      Dæmi:
+
+      {examples}
+
+
+      Inntak: {input}
+
+      Úttak:
+
+      '
+    reason: '''aðleiðslurökfræði'' is a mistranslation of ''inductive reasoning''; the correct term in
+      Icelandic for ''inductive reasoning'' is ''tilraunarökfræði'' or ''upplýst rökfræði''. ''Aðleiðslurökfræði''
+      literally means ''deductive reasoning'', which is the opposite of inductive reasoning. This changes
+      the meaning of the task and would mislead the solver.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: prompt_template
+    from: 'Þú ert sérfræðingur í tilraunarökfræði. Búðu til úttak sem samsvarar gefnu inntaki.
+
+      Úttakið er myndað með því að beita sömu reglu og breytir inntaki í úttak í gefnum dæmum. Svarið
+      á að vera listi yfir stak/stök.
+
+      Dæmi:
+
+      {examples}
+
+
+      Inntak: {input}
+
+      Úttak:
+
+      '
+    to: 'Þú ert sérfræðingur í tilvísunarökfræði. Búðu til úttak sem samsvarar gefnu inntaki.
+
+      Úttakið er myndað með því að beita sömu reglu og breytir inntaki í úttak í gefnum dæmum. Svarið
+      á að vera listi yfir einn eða fleiri hluti.
+
+      Dæmi:
+
+      {examples}
+
+
+      Inntak: {input}
+
+      Úttak:
+
+      '
+    reason: '"tilraunarökfræði" is a mistranslation of "inductive reasoning"; the correct term should
+      be "tilvísunarökfræði" or "aðferðarökfræði", whereas "tilraunarökfræði" suggests ''experimental
+      logic'', which changes the meaning. Also, "stak/stök" is awkward and unnatural; it should be "einn
+      eða fleiri hlutir" or simply "hluti" to match natural Icelandic academic phrasing. The phrase "listi
+      yfir stak/stök" does not read naturally in Icelandic and fails to clearly convey "a list of element/elements"
+      in a way a teacher would write.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+prompt_template: 'Þú ert sérfræðingur í tilvísunarökfræði. Búðu til úttak sem samsvarar gefnu inntaki.
+
+  Úttakið er myndað með því að beita sömu reglu og breytir inntaki í úttak í gefnum dæmum. Svarið á að
+  vera listi yfir einn eða fleiri hluti.
+
+  Dæmi:
+
+  {examples}
+
+
+  Inntak: {input}
+
+  Úttak:
+
+  '
+example_template: 'Inntak {index}: {input}
+
+  Úttak {index}: {output}
+
+  '

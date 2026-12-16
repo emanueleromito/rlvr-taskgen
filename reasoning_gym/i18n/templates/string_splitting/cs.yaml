@@ -1,0 +1,128 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Inženýr zabývající se demontáží má staré stroje A, B a C.
+
+      Zjistil, že může získat nové díly X, Y, Z podle následujících pravidel:
+
+      1. Jedna jednotka stroje A se může rozložit na dvě jednotky dílu X a jednu jednotku dílu Y.
+
+      2. Dvě jednotky stroje B se mohou rozložit na jednu jednotku dílu X.
+
+      3. Dvě jednotky stroje C se mohou rozložit na jednu jednotku dílu Y.
+
+      4. Jedna jednotka stroje B a jedna jednotka stroje C se mohou spojit do jedné jednotky stroje A.
+
+      5. Jedna jednotka dílu X a jedna jednotka dílu Y se mohou spojit do jedné jednotky dílu Z.
+
+
+      Máte-li určitý počet počátečních strojů, vaším úkolem je postupně procházet pravidla 1–5, vždy použít
+      jedno pravidlo, dokud již nelze žádné pravidlo aplikovat nebo dokud se nezačne opakovat stav (počty
+      jednotlivých strojů a dílů).
+
+      Po použití pravidla aktualizujte počty strojů a dílů a poté znovu začněte od pravidla 1.
+
+
+      Výstupem by měl být počet jednotlivých strojů a dílů po vyčerpání všech možných aplikací pravidel
+      v tomto pořadí: A B C X Y Z.
+
+      Například 1 0 1 5 4 3 znamená, že máte 1 stroj A, 0 strojů B, 1 stroj C, 5 dílů X, 4 díly Y a 3
+      díly Z.
+
+
+      Nyní máte {A_machine} strojů A, {B_machine} strojů B a {C_machine} strojů C. Uveďte počty jednotlivých
+      strojů a dílů po aplikaci výše uvedených pravidel.
+
+      Poznámka: Aplikujte pravidla maximálně {max_iterations}-krát. Pokud již nelze pravidla použít nebo
+      jste dosáhli maximálního počtu iterací, zastavte se a uveďte aktuální počty strojů a dílů.'
+    to: 'Inženýr zabývající se demontáží má staré stroje A, B a C. Zjistil, že může získat nové díly X,
+      Y, Z podle následujících pravidel:
+
+      1. Jedna jednotka stroje A se může rozložit na dvě jednotky dílu X a jednu jednotku dílu Y.
+
+      2. Dvě jednotky stroje B se mohou rozložit na jednu jednotku dílu X.
+
+      3. Dvě jednotky stroje C se mohou rozložit na jednu jednotku dílu Y.
+
+      4. Jedna jednotka stroje B a jedna jednotka stroje C se mohou spojit do jedné jednotky stroje A.
+
+      5. Jedna jednotka dílu X a jedna jednotka dílu Y se mohou spojit do jedné jednotky dílu Z.
+
+
+      Máte-li daný počet počátečních strojů, vaším úkolem je opakovaně procházet pravidla 1 až 5 v uvedeném
+      pořadí. Po každém použití pravidla aktualizujte počty strojů a dílů a ihned znovu začněte od pravidla
+      1. Tento proces opakujte, dokud již nelze žádné pravidlo aplikovat nebo dokud se nezačne opakovat
+      stav (počty jednotlivých strojů a dílů).
+
+
+      Výstupem by měl být počet jednotlivých strojů a dílů po vyčerpání všech možných aplikací pravidel
+      v tomto pořadí: A B C X Y Z. Například zápis 1 0 1 5 4 3 znamená, že máte 1 stroj A, 0 strojů B,
+      1 stroj C, 5 dílů X, 4 díly Y a 3 díly Z.
+
+
+      Nyní máte {A_machine} strojů A, {B_machine} strojů B a {C_machine} strojů C. Uveďte počty jednotlivých
+      strojů a dílů po aplikaci výše uvedených pravidel.
+
+      Poznámka: Aplikujte pravidla maximálně {max_iterations}-krát. Pokud již nelze pravidla použít nebo
+      jste dosáhli maximálního počtu iterací, zastavte se a uveďte aktuální počty strojů a dílů.'
+    reason: '"postupně procházet pravidla 1–5, vždy použít jedno pravidlo" is ambiguous and does not clearly
+      convey the required cycle-through-1-to-5-and-restart-from-1 behavior. The English source specifies
+      to ''continuously cycle through the rules 1-5... and restart the process from rule 1'' after each
+      rule application, which is a precise algorithmic loop. The Czech draft''s phrasing could be interpreted
+      as applying each rule once in sequence without restarting from rule 1 after a rule is used, which
+      changes the meaning. Additionally, in the example with values, ''2 strojů A'' is incorrect—should
+      be ''2 stroje A'' (genitive plural after a number greater than 1); similarly ''0 strojů B'' is correct,
+      but ''3 strojů C'' should be ''3 stroje C''. These case errors make the text ungrammatical when
+      placeholders are replaced, violating Czech morphology rules.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Inženýr zabývající se demontáží má staré stroje A, B a C. Zjistil, že může získat
+  nové díly X, Y, Z podle následujících pravidel:
+
+  1. Jedna jednotka stroje A se může rozložit na dvě jednotky dílu X a jednu jednotku dílu Y.
+
+  2. Dvě jednotky stroje B se mohou rozložit na jednu jednotku dílu X.
+
+  3. Dvě jednotky stroje C se mohou rozložit na jednu jednotku dílu Y.
+
+  4. Jedna jednotka stroje B a jedna jednotka stroje C se mohou spojit do jedné jednotky stroje A.
+
+  5. Jedna jednotka dílu X a jedna jednotka dílu Y se mohou spojit do jedné jednotky dílu Z.
+
+
+  Máte-li daný počet počátečních strojů, vaším úkolem je opakovaně procházet pravidla 1 až 5 v uvedeném
+  pořadí. Po každém použití pravidla aktualizujte počty strojů a dílů a ihned znovu začněte od pravidla
+  1. Tento proces opakujte, dokud již nelze žádné pravidlo aplikovat nebo dokud se nezačne opakovat stav
+  (počty jednotlivých strojů a dílů).
+
+
+  Výstupem by měl být počet jednotlivých strojů a dílů po vyčerpání všech možných aplikací pravidel v
+  tomto pořadí: A B C X Y Z. Například zápis 1 0 1 5 4 3 znamená, že máte 1 stroj A, 0 strojů B, 1 stroj
+  C, 5 dílů X, 4 díly Y a 3 díly Z.
+
+
+  Nyní máte {A_machine} strojů A, {B_machine} strojů B a {C_machine} strojů C. Uveďte počty jednotlivých
+  strojů a dílů po aplikaci výše uvedených pravidel.
+
+  Poznámka: Aplikujte pravidla maximálně {max_iterations}-krát. Pokud již nelze pravidla použít nebo jste
+  dosáhli maximálního počtu iterací, zastavte se a uveďte aktuální počty strojů a dílů.'

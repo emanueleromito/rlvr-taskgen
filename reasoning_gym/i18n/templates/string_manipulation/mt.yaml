@@ -1,0 +1,193 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rule_line_template: identical to English (T9?)
+    question_template: '''jirrifjuta'' is used to translate ''repeated'', but ''jirrifjuta'' means ''is
+      rejected'' or ''is refused'', not ''repeats'' or ''is repeated''. This is a critical error in meaning.
+      The correct term should be ''jirripeti'' or ''jekk jirripeti''. The back-translation shows ''is
+      rejected'', which confirms the mistranslation. This changes the logic of the task, as termination
+      should occur on state repetition, not rejection. Additionally, ''l-istat li kien ġie ripet'' uses
+      passive ''ripet'' inconsistently with the verb form expected in Maltese; it should be ''jirripeti''
+      or ''repetut''. The phrase ''ma jitqiesx fil-risultat finali'' is also slightly unnatural; ''ma
+      jikkunsidrax bħala t-tweġiba finali'' would be more natural. The example sentence inherits this
+      error, making the entire instruction misleading.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Il-ħolm tiegħek hu li tibdel stringa repetutament skont sett ta’ regoli sakemm ma jkunx hemm
+      aktar bidliet possibbli, jew sakemm jinħoloq stat repetut.
+
+
+      Evalwa r-regoli fil-lista skont l-ordni, u applika l-ewwel regola applikabbli għall-stringa:
+
+      {rules}
+
+
+      Sas-sitwazzjoni ġdida, ittrattaha l-istess mod sakemm ma jkunx hemm aktar bidliet possibbli (jiġifieri,
+      l-stringa ma tibdilx), jew sakemm jinħoloq stat repetut.
+
+      Jekk stat jinħoloq repetut, il-proċess jiġi mwaqqaf, u l-istat repetut ma jitqiesx (jiġifieri, ma
+      jkunx parti mill-rispons finali), u l-istat qabel dak repetut huwa li jitqies bħala r-rispons finali.
+
+
+      L-output tiegħek għandu jkun l-aħħar stringa trasformata wara li jkunu applikati r-regoli kollha.
+
+
+      Ibdel il-stringa li ġejja skont dawn ir-regoli:
+
+      {string}
+
+      '
+    to: 'Il-kompitu tiegħek huwa li tibdel stringa repetutament skont sett ta’ regoli sakemm ma jibqgħux
+      ikunu applikabbli aktar bidliet, jew sakemm l-istat tirrifjuta.
+
+
+      Evalwa r-regoli fil-lista skont l-ordni, u applika l-ewwel regola li tappjana għall-stringa:
+
+      {rules}
+
+
+      Wara li tappjana regola, ibda mill-ġdid il-proċess bl-istringa ġdida sakemm ma jibqgħux ikunu applikabbli
+      aktar bidliet (jiġifieri, l-stringa ma tibdilx), jew sakemm l-istat tirrifjuta.
+
+      Jekk l-istat tirrifjuta, il-proċess jiġi mwaqqaf, u l-istat li kien repetut ma jitqiesx fil-risultat
+      finali. Minflok, l-istat li kien qabel dak repetut huwa li jitqies bħala r-rispons finali.
+
+
+      L-output tiegħek għandu jkun l-aħħar stringa trasformata wara li jkunu applikati r-regoli kollha.
+
+
+      Ibdel il-stringa li ġejja skont dawn ir-regoli:
+
+      {string}'
+    reason: The phrase 'Il-ħolm tiegħek hu' (Your dream is) is inappropriate and misleading; it should
+      be 'Il-kompit tiegħek hu' (Your task is) or similar. This changes the register and meaning significantly,
+      making it sound like a fantasy rather than an instruction. Also, 'sas-sitwazzjoni ġdida' (for the
+      new situation) is an unnatural translation of 'Once you have applied a rule, repeat the process';
+      it should refer to the new string, not a 'situation'. The back-translation confirms this misrepresentation.
+      The phrase 'stat repetut' is repeated correctly but 'jinħoloq stat repetut' (a repeated state is
+      created) is less precise than 'jirrifjuta' (repeats) and may imply creation rather than detection
+      of repetition. Furthermore, 'ma jitqiesx' is used twice in close proximity and sounds repetitive;
+      stylistically poor. The instruction about discarding the repeated state and taking the prior one
+      is clear, but the phrasing is awkward. Overall, meaning is mostly preserved but register and naturalness
+      suffer.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Il-kompitu tiegħek huwa li tibdel stringa repetutament skont sett ta’ regoli sakemm ma jibqgħux
+      ikunu applikabbli aktar bidliet, jew sakemm l-istat tirrifjuta.
+
+
+      Evalwa r-regoli fil-lista skont l-ordni, u applika l-ewwel regola li tappjana għall-stringa:
+
+      {rules}
+
+
+      Wara li tappjana regola, ibda mill-ġdid il-proċess bl-istringa ġdida sakemm ma jibqgħux ikunu applikabbli
+      aktar bidliet (jiġifieri, l-stringa ma tibdilx), jew sakemm l-istat tirrifjuta.
+
+      Jekk l-istat tirrifjuta, il-proċess jiġi mwaqqaf, u l-istat li kien repetut ma jitqiesx fil-risultat
+      finali. Minflok, l-istat li kien qabel dak repetut huwa li jitqies bħala r-rispons finali.
+
+
+      L-output tiegħek għandu jkun l-aħħar stringa trasformata wara li jkunu applikati r-regoli kollha.
+
+
+      Ibdel il-stringa li ġejja skont dawn ir-regoli:
+
+      {string}'
+    to: 'Il-ħidma tiegħek hi li tibdel stringa repetutament skont sett ta’ regoli sakemm ma jkunx possibbli
+      applikar aktar bidliet, jew sakemm l-istat jirrifjuta.
+
+
+      Evalwa r-regoli skont l-ordni mogħtija, u applika l-ewwel regola li tappjana għall-stringa:
+
+      {rules}
+
+
+      Wara li tappjana regola, ibda mill-ġdid il-proċess bl-istringa ġdida sakemm ma jkunx possibbli applikar
+      aktar bidliet (jiġifieri, l-stringa ma tibdilx), jew sakemm l-istat jirrifjuta.
+
+      Jekk l-istat jirrifjuta, il-proċess jiġi mwaqqaf, u l-istat li kien ġie ripet ma jitqiesx fil-risultat
+      finali. Minflok, l-istat li kien qabel dak ripet huwa li jitqies bħala r-riżultat finali.
+
+
+      L-output tiegħek għandu jkun l-aħħar stringa trasformata wara li jkunu applikati r-regoli kollha.
+
+
+      Ibdel il-stringa li ġejja skont dawn ir-regoli:
+
+      {string}'
+    reason: '''tirrifjuta'' is incorrectly used for ''repeats'' or ''is repeated'' — the Maltese word
+      ''tirrifjuta'' means ''is rejected'' or ''refuses'', which distorts the meaning of ''a state is
+      repeated''. This leads to a significant misunderstanding of the termination condition. The correct
+      concept should be ''jirrifjuta'' (repeats) or ''jikkarika'' (reoccurs), not ''tirrifjuta'' (refuses/rejects).
+      Additionally, ''ma jitqiesx fil-risultat finali'' and ''jitqies bħala r-rispons finali'' use ''rispons''
+      (response) instead of ''risultat'' or ''istat'', which is inconsistent and unnatural in this technical
+      context. The phrase ''l-istat li kien qabel dak repetut'' mixes Maltese and English (''repetut'')
+      and should be fully Maltese, e.g., ''li kien ripetut''. The back-translation confirms the error:
+      ''rejected'' instead of ''repeated''. This changes the logic of the task.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: 'Il-ħidma tiegħek hi li tibdel stringa repetutament skont sett ta’ regoli sakemm ma
+  jkunx possibbli applikar aktar bidliet, jew sakemm l-istat jirrifjuta.
+
+
+  Evalwa r-regoli skont l-ordni mogħtija, u applika l-ewwel regola li tappjana għall-stringa:
+
+  {rules}
+
+
+  Wara li tappjana regola, ibda mill-ġdid il-proċess bl-istringa ġdida sakemm ma jkunx possibbli applikar
+  aktar bidliet (jiġifieri, l-stringa ma tibdilx), jew sakemm l-istat jirrifjuta.
+
+  Jekk l-istat jirrifjuta, il-proċess jiġi mwaqqaf, u l-istat li kien ġie ripet ma jitqiesx fil-risultat
+  finali. Minflok, l-istat li kien qabel dak ripet huwa li jitqies bħala r-riżultat finali.
+
+
+  L-output tiegħek għandu jkun l-aħħar stringa trasformata wara li jkunu applikati r-regoli kollha.
+
+
+  Ibdel il-stringa li ġejja skont dawn ir-regoli:
+
+  {string}'
+rule_line_template: '{number}. {rule}'
+rules:
+- Jekk il-prefiss tal-stringa huwa 'ab', ibdelu b'ca'.
+- Jekk is-suffiss tal-stringa huwa 'ac', ibdelu b'cb'.
+- Jekk il-prefiss tal-stringa huwa 'bc', neħħi l-ewwel żewġ karattri u żid 'aa' fl-aħħar.
+- Jekk is-suffiss tal-stringa huwa 'bb', neħħi l-aħħar żewġ karattri.
+- Jekk il-prefiss tal-stringa huwa 'cb', ibdelu b'aa' u neħħi l-aħħar karattru.
+- Jekk il-prefiss tal-stringa huwa 'ca', ibdelu b'bb' u żid 'c' fl-aħħar.
+- Jekk is-suffiss tal-stringa huwa 'cc', ibdelu b'b' u żid 'a' fil-bidu.
+- Jekk il-prefiss tal-stringa huwa 'aa', neħħi l-ewwel karattru.
+- Jekk il-stringa fih 'abc', ibdel l-ewwel okkorrenza b'cab'.
+- Jekk il-stringa fih 'bca', neħħi l-ewwel okkorrenza kollha.
+- Jekk il-stringa tispiċċa b'ba', ibdelha b'ab'.
+- Jekk il-stringa tibda b'cc', neħħi l-ewwel żewġ karattri.
+- Jekk il-stringa fih 'acb', ibdel l-ewwel okkorrenza bil-maqlub tagħha ('bca').
+- Jekk il-stringa tispiċċa b'ca', neħħi l-aħħar karattru.
+- Jekk il-stringa tibda b'bb', neħħi t-tieni karattru.
+- Jekk il-stringa tispiċċa b'aa', ibdelha b'cc'.
+- Jekk il-stringa fih 'ca' (mhux fil-bidu), neħħi l-ewwel okkorrenza li ssib wara l-ewwel karattru.
+- Jekk il-stringa fih numru pari ta' b's (u mill-inqas b wieħed), żid 'ab' fl-aħħar.
+- Jekk it-tul tal-stringa huwa akbar minn 15, neħħi l-karattru fil-nofs.
+- Jekk il-stringa tibda b'ac', ibdel l-ewwel żewġ karattri b'zz'.

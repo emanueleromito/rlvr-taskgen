@@ -1,0 +1,103 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: pool_type_average, pool_type_max, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Ваше завдання — виконати операцію максимум/середнього пулінгу над заданою матрицею.
+
+      Крок дорівнює розміру ядра, тобто області пулінгу не перекриваються.
+
+
+      Результат має бути поданий у вигляді матриці того ж формату, що й вхідна.
+
+      Якщо розмір ядра більший за 1, вихідна матриця буде меншою за вхідну, а її елементи можуть бути
+      дробовими числами.
+
+      Значення елементів вихідної матриці округліть до 2 знаків після коми.
+
+
+      Виконайте {pool_type} пулінг над такою матрицею з розміром ядра {pool_size}:
+
+      {matrix}
+
+      '
+    to: 'Ваше завдання — виконати операцію максимального/середнього пулінгу над заданою матрицею.
+
+      Крок дорівнює розміру ядра, тобто області пулінгу не перекриваються.
+
+
+      Результат має бути поданий у вигляді матриці того ж формату, що й вхідна.
+
+      Якщо розмір ядра більший за 1, вихідна матриця буде меншою за вхідну, а її елементи можуть бути
+      дробовими числами.
+
+      Значення елементів вихідної матриці округліть до 2 знаків після коми.
+
+
+      Виконайте {pool_type} пулінг над такою матрицею з розміром ядра {pool_size}:
+
+      {matrix}
+
+      '
+    reason: In the phrase '{pool_type} пулінг', the form 'середнього' (genitive) does not agree with 'пулінг'
+      (nominative masculine); should be 'середній' to match gender, number and case. Similarly, 'максимум
+      пулінг' uses a masculine noun 'максимум' as an attributive modifier, but 'пулінг' is masculine,
+      so it should be 'максимальний пулінг' for correct adjectival form. The current forms result in grammatically
+      incorrect noun phrases in Ukrainian.
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: pool_type_average
+    from: середнього
+    to: середній
+    reason: 'The word ''середнього'' is in genitive case, but here it needs to be an adjective in nominative
+      singular masculine form to modify ''пулінг'': should be ''середній''. ''Середнього'' alone is incorrect
+      and sounds unnatural in this context.'
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: pool_type_max
+    from: максимум
+    to: максимальний
+    reason: The word 'максимум' is a noun, but it should be the adjective 'максимальний' to correctly
+      modify 'пулінг'. Using 'максимум пулінг' is unnatural and grammatically incorrect in Ukrainian.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Ваше завдання — виконати операцію максимального/середнього пулінгу над заданою матрицею.
+
+  Крок дорівнює розміру ядра, тобто області пулінгу не перекриваються.
+
+
+  Результат має бути поданий у вигляді матриці того ж формату, що й вхідна.
+
+  Якщо розмір ядра більший за 1, вихідна матриця буде меншою за вхідну, а її елементи можуть бути дробовими
+  числами.
+
+  Значення елементів вихідної матриці округліть до 2 знаків після коми.
+
+
+  Виконайте {pool_type} пулінг над такою матрицею з розміром ядра {pool_size}:
+
+  {matrix}
+
+  '
+pool_type_average: середній
+pool_type_max: максимальний

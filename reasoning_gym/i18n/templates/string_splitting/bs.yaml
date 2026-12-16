@@ -1,0 +1,232 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Bosnian draft uses ''ciklički primjenjujete pravila od 1 do 5, jedno po jedno,
+      redom'' which implies a cyclic application, but it fails to clearly convey the required priority
+      order: after applying any rule, restart checking from rule 1. The back-translation shows ''immediately
+      restart checking from rule 1'', which is critical, but the Bosnian version says only ''ponovo započnite
+      provjeru od pravila 1'' — this appears only once in the description and may be missed as a repeated
+      action after every rule application. The instruction should emphasize that after *each* rule application,
+      the checking restarts from rule 1, not just once. Additionally, in the example, ''2 mašina A'' is
+      incorrect — it should be ''2 mašine A'' to match plural agreement; similarly, ''0 mašina B'' is
+      correct, but the pattern must hold for all. The phrase ''mašina A'' with plural numbers violates
+      grammatical case agreement in Bosnian, making it unnatural. Thus, the draft is both slightly ambiguous
+      in rule priority and ungrammatical in number-case agreement when placeholders are replaced.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Inženjer za demontažu ima stare mašine A, B i C.
+
+      Otkrio je da može dobiti seriju novih dijelova X, Y, Z primjenom sljedećih pravila:
+
+      1. Jedna jedinica mašine A može se demontirati u dvije jedinice dijela X i jednu jedinicu dijela
+      Y.
+
+      2. Dvije jedinice mašine B mogu se demontirati u jednu jedinicu dijela X.
+
+      3. Dvije jedinice mašine C mogu se demontirati u jednu jedinicu dijela Y.
+
+      4. Jedna jedinica mašine B i jedna jedinica mašine C mogu se spojiti u jednu jedinicu mašine A.
+
+      5. Jedna jedinica dijela X i jedna jedinica dijela Y mogu se spojiti u jednu jedinicu dijela Z.
+
+
+      Za dati početni broj mašina, vaš zadatak je da kontinuirano prolazite kroz pravila 1-5 navedena
+      iznad, primjenjujući po jedno pravilo odjednom, sve dok se više nijedno pravilo ne može primijeniti
+      ili dok se ne ponovi neko stanje (broj mašina i dijelova).
+
+      Nakon što primijenite neko pravilo, ažurirajte broj mašina i dijelova, a zatim ponovo započnite
+      proces od pravila 1.
+
+
+      Rezultat treba biti broj mašina i dijelova nakon što su sva pravila iscrpljena, navedenih ovim redom:
+      A B C X Y Z.
+
+      Na primjer, 1 0 1 5 4 3 znači da imate 1 mašinu A, 0 mašina B, 1 mašinu C, 5 dijelova X, 4 dijela
+      Y i 3 dijela Z.
+
+
+      Sada imate {A_machine} mašina A, {B_machine} mašina B i {C_machine} mašina C. Navedite broj mašina
+      i dijelova nakon primjene navedenih pravila.
+
+      Napomena: Primijenite pravila najviše {max_iterations} puta. Ako se pravila više ne mogu primijeniti
+      ili ste dostigli maksimalan broj iteracija, zaustavite se i navedite trenutni broj mašina i dijelova.'
+    to: 'Inženjer za demontažu ima stare mašine A, B i C.
+
+      Otkrio je da može dobiti nove dijelove X, Y i Z primjenom sljedećih pravila:
+
+      1. Jedna mašina A može se demontirati u dva dijela X i jedan dio Y.
+
+      2. Dvije mašine B mogu se demontirati u jedan dio X.
+
+      3. Dvije mašine C mogu se demontirati u jedan dio Y.
+
+      4. Jedna mašina B i jedna mašina C mogu se spojiti u jednu mašinu A.
+
+      5. Jedan dio X i jedan dio Y mogu se spojiti u jedan dio Z.
+
+
+      Za dati početni broj mašina, vaš zadatak je da primjenjujete pravila redom od 1 do 5, jedno po jedno,
+      i nakon svake primjene ažurirate broj mašina i dijelova, te ponovo započnete od pravila 1. Ovaj
+      proces ponavljate sve dok se više nijedno pravilo ne može primijeniti ili dok ne dostignete maksimalan
+      broj iteracija.
+
+
+      Rezultat treba biti broj mašina i dijelova nakon što su sva pravila iscrpljena, navedenih ovim redom:
+      A B C X Y Z.
+
+      Na primjer, 1 0 1 5 4 3 znači da imate 1 mašinu A, 0 mašina B, 1 mašinu C, 5 dijelova X, 4 dijela
+      Y i 3 dijela Z.
+
+
+      Sada imate {A_machine} mašina A, {B_machine} mašina B i {C_machine} mašina C. Navedite broj mašina
+      i dijelova nakon primjene navedenih pravila.
+
+      Napomena: Primijenite pravila najviše {max_iterations} puta. Ako se pravila više ne mogu primijeniti
+      ili dostignete maksimalan broj iteracija, zaustavite se i navedite trenutni broj mašina i dijelova.'
+    reason: 'The phrase ''kontinuirano prolazite kroz pravila 1-5 navedena iznad, primjenjujući po jedno
+      pravilo odjednom'' is ambiguous about rule priority: it does not clearly convey that after applying
+      any rule, the process must restart from rule 1 (not continue to the next rule). The English original
+      and required logic specify cycling through rules 1-5 with restart from 1 after each application,
+      which is critical for correct interpretation. The current Bosnian wording may lead the solver to
+      interpret it as sequential scanning (like 1,2,3,4,5,1,2...) without resetting, which changes the
+      algorithm. Additionally, ''sve dok se više nijedno pravilo ne može primijeniti ili dok se ne ponovi
+      neko stanje'' introduces a repetition condition not aligned with the original instruction — the
+      original says to stop if a state repeats *or* max iterations reached, but the primary stopping condition
+      is exhaustion of rules or max iterations, not state repetition as a cycle detector. The example
+      back-translation and original English do not treat state repetition as a core stopping condition,
+      making this addition incorrect. Furthermore, in the example with numbers, ''2 mašina A, 0 mašina
+      B i 3 mašina C'' has incorrect case agreement: ''mašina'' should be in genitive plural after numbers
+      greater than 1, but the noun ''A'' is singular — correct form would require ''mašine'' (feminine
+      plural) for A, B, C if treated as feminine nouns. However, ''mašina A'' is often treated as feminine
+      singular, so ''2 mašine A'' is correct, but ''2 mašina A'' is incorrect — it should be ''2 mašine
+      A''. The draft uses ''mašina'' (incorrect) instead of ''mašine'' (correct) for plural count. This
+      grammatical error appears in the example and undermines clarity.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Inženjer za demontažu ima stare mašine A, B i C.
+
+      Otkrio je da može dobiti nove dijelove X, Y i Z primjenom sljedećih pravila:
+
+      1. Jedna mašina A može se demontirati u dva dijela X i jedan dio Y.
+
+      2. Dvije mašine B mogu se demontirati u jedan dio X.
+
+      3. Dvije mašine C mogu se demontirati u jedan dio Y.
+
+      4. Jedna mašina B i jedna mašina C mogu se spojiti u jednu mašinu A.
+
+      5. Jedan dio X i jedan dio Y mogu se spojiti u jedan dio Z.
+
+
+      Za dati početni broj mašina, vaš zadatak je da primjenjujete pravila redom od 1 do 5, jedno po jedno,
+      i nakon svake primjene ažurirate broj mašina i dijelova, te ponovo započnete od pravila 1. Ovaj
+      proces ponavljate sve dok se više nijedno pravilo ne može primijeniti ili dok ne dostignete maksimalan
+      broj iteracija.
+
+
+      Rezultat treba biti broj mašina i dijelova nakon što su sva pravila iscrpljena, navedenih ovim redom:
+      A B C X Y Z.
+
+      Na primjer, 1 0 1 5 4 3 znači da imate 1 mašinu A, 0 mašina B, 1 mašinu C, 5 dijelova X, 4 dijela
+      Y i 3 dijela Z.
+
+
+      Sada imate {A_machine} mašina A, {B_machine} mašina B i {C_machine} mašina C. Navedite broj mašina
+      i dijelova nakon primjene navedenih pravila.
+
+      Napomena: Primijenite pravila najviše {max_iterations} puta. Ako se pravila više ne mogu primijeniti
+      ili dostignete maksimalan broj iteracija, zaustavite se i navedite trenutni broj mašina i dijelova.'
+    to: 'Inženjer za demontažu ima stare mašine A, B i C. Otkrio je da može dobiti nove dijelove X, Y
+      i Z primjenom sljedećih pravila:
+
+      1. Jedna mašina A može se demontirati u dva dijela X i jedan dio Y.
+
+      2. Dvije mašine B mogu se demontirati u jedan dio X.
+
+      3. Dvije mašine C mogu se demontirati u jedan dio Y.
+
+      4. Jedna mašina B i jedna mašina C mogu se spojiti u jednu mašinu A.
+
+      5. Jedan dio X i jedan dio Y mogu se spojiti u jedan dio Z.
+
+
+      Za dati početni broj mašina, vaš zadatak je da ciklički primjenjujete pravila od 1 do 5, jedno po
+      jedno, redom. Nakon svake primjene pravila, ažurirajte broj mašina i dijelova, te odmah ponovo započnite
+      provjeru od pravila 1. Ovaj proces ponavljate sve dok se nijedno pravilo više ne može primijeniti
+      ili dok ne dostignete maksimalan broj iteracija.
+
+
+      Rezultat treba biti broj mašina i dijelova nakon završetka procesa, navedenih ovim redom: A B C
+      X Y Z. Na primjer, 1 0 1 5 4 3 znači da imate 1 mašinu A, 0 mašina B, 1 mašinu C, 5 dijelova X,
+      4 dijela Y i 3 dijela Z.
+
+
+      Sada imate {A_machine} mašina A, {B_machine} mašina B i {C_machine} mašina C. Navedite broj mašina
+      i dijelova nakon primjene navedenih pravila.
+
+      Napomena: Primijenite pravila najviše {max_iterations} puta. Ako se nijedno pravilo više ne može
+      primijeniti ili dostignete maksimalan broj iteracija, zaustavite se i navedite trenutni broj mašina
+      i dijelova.'
+    reason: 'The phrase ''iscrpljena'' (exhausted) in ''nakon što su sva pravila iscrpljena'' is misleading
+      and does not match the original meaning. The original English says to cycle through rules 1-5, applying
+      them one at a time and restarting from rule 1 after each application or update, until no rule applies
+      or max iterations reached. ''Sva pravila iscrpljena'' suggests all rules must be fully exhausted
+      simultaneously, which distorts the intended iterative, cyclic process. Additionally, ''primjenjujete
+      pravila redom od 1 do 5, jedno po jedno, ... te ponovo započnete od pravila 1'' creates confusion:
+      it implies going from 1 to 5 sequentially without restarts mid-sequence, but the correct logic requires
+      checking from rule 1 again immediately after any rule is applied. The back-translation confirms
+      this misinterpretation. The instruction should emphasize cycling through rules 1 to 5 repeatedly,
+      always restarting from rule 1 after each application, not processing them in batches. This affects
+      task understanding and would lead to incorrect behavior by the solver.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Inženjer za demontažu ima stare mašine A, B i C. Otkrio je da može dobiti nove dijelove
+  X, Y i Z primjenom sljedećih pravila:
+
+  1. Jedna mašina A može se demontirati u dva dijela X i jedan dio Y.
+
+  2. Dvije mašine B mogu se demontirati u jedan dio X.
+
+  3. Dvije mašine C mogu se demontirati u jedan dio Y.
+
+  4. Jedna mašina B i jedna mašina C mogu se spojiti u jednu mašinu A.
+
+  5. Jedan dio X i jedan dio Y mogu se spojiti u jedan dio Z.
+
+
+  Za dati početni broj mašina, vaš zadatak je da ciklički primjenjujete pravila od 1 do 5, jedno po jedno,
+  redom. Nakon svake primjene pravila, ažurirajte broj mašina i dijelova, te odmah ponovo započnite provjeru
+  od pravila 1. Ovaj proces ponavljate sve dok se nijedno pravilo više ne može primijeniti ili dok ne
+  dostignete maksimalan broj iteracija.
+
+
+  Rezultat treba biti broj mašina i dijelova nakon završetka procesa, navedenih ovim redom: A B C X Y
+  Z. Na primjer, 1 0 1 5 4 3 znači da imate 1 mašinu A, 0 mašina B, 1 mašinu C, 5 dijelova X, 4 dijela
+  Y i 3 dijela Z.
+
+
+  Sada imate {A_machine} mašina A, {B_machine} mašina B i {C_machine} mašina C. Navedite broj mašina i
+  dijelova nakon primjene navedenih pravila.
+
+  Napomena: Primijenite pravila najviše {max_iterations} puta. Ako se nijedno pravilo više ne može primijeniti
+  ili dostignete maksimalan broj iteracija, zaustavite se i navedite trenutni broj mašina i dijelova.'

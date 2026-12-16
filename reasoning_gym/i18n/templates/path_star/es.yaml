@@ -1,0 +1,185 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Spanish draft uses 'nodo de destino' for 'goal node', but the English source
+      and example use 'goal node'. While 'destino' is understandable, in technical/pathfinding contexts
+      'goal' is often kept as 'meta' or specified as 'nodo objetivo' to avoid ambiguity. More critically,
+      the draft says 'después de una barra \'/'', but the original specifies 'a slash \'/\
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: '
+
+      Encuentra un camino desde el nodo de inicio hasta el nodo de destino en el siguiente grafo en forma
+      de estrella.
+
+      Responde únicamente con la secuencia de etiquetas de los nodos del camino, incluyendo el nodo de
+      inicio y el de destino.
+
+      Separa las etiquetas de los nodos con un solo espacio.
+
+
+      El grafo se representa como una lista de aristas, donde cada arista está definida por dos etiquetas
+      de nodos.
+
+      Las aristas están separadas por una barra vertical ''|''. A continuación, se especifican el nodo
+      de inicio y el de destino después de una barra ''/''.
+
+
+      Ejemplo:
+
+      |1 2|1 3|2 4|3 5/1 5 = 1 3 5
+
+
+      Resuelve la siguiente tarea:
+
+      {task}
+
+      '
+    to: '
+
+      Encuentra un camino desde el nodo de inicio hasta el nodo de destino en el siguiente grafo tipo
+      "path-star" (un nodo central con varios caminos que irradian desde él).
+
+      Responde únicamente con la secuencia de etiquetas de los nodos del camino, incluyendo el nodo de
+      inicio y el de destino.
+
+      Separa las etiquetas de los nodos con un solo espacio.
+
+
+      El grafo se representa como una lista de aristas, donde cada arista está definida por dos etiquetas
+      de nodos.
+
+      Las aristas están separadas por una barra vertical ''|''. Luego, se especifican el nodo de inicio
+      y el de destino después de una barra ''/''.
+
+
+      Ejemplo:
+
+      |1 2|1 3|2 4|3 5/1 5 = 1 3 5
+
+
+      Resuelve la siguiente tarea:
+
+      {task}
+
+      '
+    reason: '"grafo en forma de estrella" incorrectly translates "path-star graph" as a generic ''star-shaped
+      graph'', which changes the meaning. The original specifies a ''path-star'' graph (a center node
+      with several paths radiating), not just any star-shaped structure. The Spanish draft misrepresents
+      the graph type, potentially misleading the solver about the topology. Additionally, ''a continuación''
+      (''subsequently'') is less precise than ''then'' in sequence description, slightly altering the
+      instructional clarity.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: '
+
+      Encuentra un camino desde el nodo de inicio hasta el nodo de destino en el siguiente grafo tipo
+      "path-star" (un nodo central con varios caminos que irradian desde él).
+
+      Responde únicamente con la secuencia de etiquetas de los nodos del camino, incluyendo el nodo de
+      inicio y el de destino.
+
+      Separa las etiquetas de los nodos con un solo espacio.
+
+
+      El grafo se representa como una lista de aristas, donde cada arista está definida por dos etiquetas
+      de nodos.
+
+      Las aristas están separadas por una barra vertical ''|''. Luego, se especifican el nodo de inicio
+      y el de destino después de una barra ''/''.
+
+
+      Ejemplo:
+
+      |1 2|1 3|2 4|3 5/1 5 = 1 3 5
+
+
+      Resuelve la siguiente tarea:
+
+      {task}
+
+      '
+    to: '
+
+      Encuentra un camino desde el nodo de inicio hasta el nodo de destino en el siguiente grafo.
+
+      Responde únicamente con la secuencia de etiquetas de los nodos del camino, incluyendo el nodo de
+      inicio y el de destino.
+
+      Separa las etiquetas de los nodos con un solo espacio.
+
+
+      El grafo se representa como una lista de aristas, donde cada arista está definida por dos etiquetas
+      de nodos.
+
+      Las aristas están separadas por una barra vertical ''|''. Luego, se especifican el nodo de inicio
+      y el de destino después de una barra ''/''.
+
+
+      Ejemplo:
+
+      |1 2|1 3|2 4|3 5/1 5 = 1 3 5
+
+
+      Resuelve la siguiente tarea:
+
+      {task}
+
+      '
+    reason: The Spanish draft adds the phrase "tipo \"path-star\" (un nodo central con varios caminos
+      que irradian desde él)" which is not in the English source. The English source does not describe
+      the graph as a 'path-star' or provide that definition, so this addition introduces information not
+      present in the original, potentially changing the student's understanding of the task. Additionally,
+      the back-translation confirms this detail was added, meaning the instruction is no longer equivalent.
+      The examples also inherit this inaccuracy, making them misleading. Thus, the Spanish version does
+      not match the English source exactly in task description, violating the requirement to preserve
+      the same instruction.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Encuentra un camino desde el nodo de inicio hasta el nodo de destino en el siguiente grafo.
+
+  Responde únicamente con la secuencia de etiquetas de los nodos del camino, incluyendo el nodo de inicio
+  y el de destino.
+
+  Separa las etiquetas de los nodos con un solo espacio.
+
+
+  El grafo se representa como una lista de aristas, donde cada arista está definida por dos etiquetas
+  de nodos.
+
+  Las aristas están separadas por una barra vertical ''|''. Luego, se especifican el nodo de inicio y
+  el de destino después de una barra ''/''.
+
+
+  Ejemplo:
+
+  |1 2|1 3|2 4|3 5/1 5 = 1 3 5
+
+
+  Resuelve la siguiente tarea:
+
+  {task}
+
+  '

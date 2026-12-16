@@ -1,0 +1,96 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: example_template, prompt_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: example_template
+    from: 'Input {index}: {input}
+
+      Output {index}: {output}
+
+      '
+    to: 'Daħħal {index}: {input}
+
+      Uħud {index}: {output}
+
+      '
+    reason: identical to English (T9?)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_template
+    from: 'Int qed nagħmlu użu ta’ raġunament induttiv. Oħloq l-output li jikkorrispondi għall-input mogħti.
+
+      L-output jinġenera billi japplika l-istess regola li tqabbil l-input ma’ l-output fl-eżempji provduti.
+      It-tweġiba tiegħek għandha tkun lista ta’ element/i
+
+      Eżempji:
+
+      {examples}
+
+
+      Input: {input}
+
+      Output:
+
+      '
+    to: 'Int espertu/a fir-raġunament induttiv. Oħloq output li jikkorrispondi mad-daħħal mogħti.
+
+      L-output jinġenera billi japplika l-istess regola li tqabbil id-daħħal mal-output fl-eżempji provduti.
+      It-tweġiba tiegħek għandha tkun f’forma ta’ lista ta’ element/i.
+
+      Eżempji:
+
+      {examples}
+
+
+      Daħħal: {input}
+
+      Uħud:
+
+      '
+    reason: The Maltese draft starts with 'Int qed nagħmlu użu ta’ raġunament induttiv' which back-translates
+      to 'I am currently using inductive reasoning', but the English source says 'You are an expert at
+      inductive reasoning'. This is a mismatch in both subject (I vs you) and meaning (current action
+      vs identity/expertise). The rest of the translation is generally accurate and natural, but this
+      opening phrase fundamentally misrepresents the instruction and assigns the wrong role to the solver.
+      It should address the solver ('You') not refer to the speaker ('I').
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_template: 'Int espertu/a fir-raġunament induttiv. Oħloq output li jikkorrispondi mad-daħħal mogħti.
+
+  L-output jinġenera billi japplika l-istess regola li tqabbil id-daħħal mal-output fl-eżempji provduti.
+  It-tweġiba tiegħek għandha tkun f’forma ta’ lista ta’ element/i.
+
+  Eżempji:
+
+  {examples}
+
+
+  Daħħal: {input}
+
+  Uħud:
+
+  '
+example_template: 'Daħħal {index}: {input}
+
+  Uħud {index}: {output}
+
+  '

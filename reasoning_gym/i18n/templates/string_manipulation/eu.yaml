@@ -1,0 +1,84 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rule_line_template: identical to English (T9?)
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rule_line_template
+    from: '{number}. {rule}'
+    to: '{zenbakia}. {rule}'
+    reason: identical to English (T9?)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rule_line_template
+    from: '{zenbakia}. {rule}'
+    to: '{number}. {rule}'
+    reason: placeholders ['rule', 'zenbakia'] != English ['number', 'rule'] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Zure lana da karaktere-kate bat arau multzo baten arabera behin eta berriz eraldatzea,
+  harik eta ezin baita gehiago eraldatu edo egoera bat errepikatu arte.
+
+
+  Ebaluatu ondorengo arauak ordenan, eta aplikatu lehenengo arau egokia karaktere-kateari:
+
+  {rules}
+
+
+  Behin arau bat aplikatu duzunean, prozesua errepikatu karaktere-kate berriarekin, harik eta ezin baita
+  gehiago eraldatu (hau da, karaktere-katea ez da aldatzen) edo egoera bat errepikatu arte.
+
+  Egoera bat errepikatzen bada, prozesua amaitzen da, eta errepikatutako egoera baztertu egiten da (hau
+  da, ez da azken erantzuntzat hartzen), eta errepikatutako egoera baino lehenagokoa hartzen da azken
+  erantzuntzat.
+
+
+  Zure irteera azken karaktere-kate eraldatua izan behar da, arau guztiak aplikatu ondoren.
+
+
+  Eraldatu ondorengo karaktere-katea aurreko arauen zerrendaren arabera:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Karaktere-katearen aurrizkia 'ab' bada, ordezkatu 'ca'-rekin.
+- Karaktere-katearen atzizkia 'ac' bada, ordezkatu 'cb'-rekin.
+- Karaktere-katearen aurrizkia 'bc' bada, ezabatu lehenengo bi karaktereak eta gehitu 'aa' amaieran.
+- Karaktere-katearen atzizkia 'bb' bada, ezabatu azken bi karaktereak.
+- Karaktere-katearen aurrizkia 'cb' bada, ordezkatu 'aa'-rekin eta ezabatu azken karakterea.
+- Karaktere-katearen aurrizkia 'ca' bada, ordezkatu 'bb'-rekin eta gehitu 'c' amaieran.
+- Karaktere-katearen atzizkia 'cc' bada, ordezkatu 'b'-rekin eta gehitu 'a' hasieran.
+- Karaktere-katearen aurrizkia 'aa' bada, ezabatu lehenengo karakterea.
+- Karaktere-kateak 'abc' badu, ordezkatu lehenengo agerpena 'cab'-rekin.
+- Karaktere-kateak 'bca' badu, ezabatu lehenengo agerpena osorik.
+- Karaktere-katea 'ba'-rekin amaitzen bada, ordezkatu 'ab'-rekin.
+- Karaktere-katea 'cc'-rekin hasten bada, ezabatu lehenengo bi karaktereak.
+- Karaktere-kateak 'acb' badu, ordezkatu lehenengo agerpena bere alderantzizkoarekin ('bca').
+- Karaktere-katea 'ca'-rekin amaitzen bada, ezabatu azken karakterea.
+- Karaktere-katea 'bb'-rekin hasten bada, ezabatu bigarren karakterea.
+- Karaktere-katea 'aa'-rekin amaitzen bada, ordezkatu 'cc'-rekin.
+- Karaktere-kateak 'ca' badu (hasieran ez), ezabatu lehenengo agerpena, lehenengo karakterearen ondoren
+  aurkitzen dena.
+- Karaktere-kateak 'b' kopuru bikoitia badu (eta gutxienez 'b' bat), gehitu 'ab' amaieran.
+- Karaktere-katearen luzera 15 baino handiagoa bada, ezabatu erdiko karakterea.
+- Karaktere-katea 'ac'-rekin hasten bada, ordezkatu lehenengo bi karaktereak 'zz'-rekin.

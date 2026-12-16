@@ -1,0 +1,77 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    prompt_templates[0]: '''Simulationsschritten'' should be ''Simulationsschritt**en**'' (plural) when
+      {simulation_steps} is 1, but the example shows ''1 Simulationsschritten'' which is grammatically
+      incorrect. The correct form for singular would be ''einem Simulationsschritt'' or rephrasing to
+      avoid inflection issues. The current draft incorrectly uses plural inflection for singular number
+      in the example, making it ungrammatical in German.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[0]
+    from: 'Wie sieht dieses Game of Life-Brett nach {simulation_steps} Simulationsschritten aus? Gehen
+      Sie von einer Moore-Nachbarschaft und einer toroidalen Topologie aus. Antworten Sie als Array von
+      Arrays, das die Zeilen des Gitters von oben nach unten im JSON-Format darstellt. (Ein leeres 3×3-Gitter
+      sähe so aus: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    to: 'Wie sieht dieses Game of Life-Brett nach {simulation_steps} Simulationsschritt{simulation_steps|en|en}
+      aus? Gehen Sie von einer Moore-Nachbarschaft und einer toroidalen Topologie aus. Antworten Sie als
+      Array von Arrays, das die Zeilen des Gitters von oben nach unten im JSON-Format darstellt. (Ein
+      leeres 3×3-Gitter sähe so aus: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    reason: '''Simulationsschritten'' should be ''Simulationsschritt'' when {simulation_steps} is 1, but
+      the draft uses the plural form which makes the example with ''1 Simulationsschritten'' ungrammatical
+      in German. The correct form must adjust for singular/plural ("einem Simulationsschritt" vs "mehreren
+      Simulationsschritten"). The current version fails to account for German number agreement, making
+      the sentence unnatural in the first example.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[0]
+    from: 'Wie sieht dieses Game of Life-Brett nach {simulation_steps} Simulationsschritt{simulation_steps|en|en}
+      aus? Gehen Sie von einer Moore-Nachbarschaft und einer toroidalen Topologie aus. Antworten Sie als
+      Array von Arrays, das die Zeilen des Gitters von oben nach unten im JSON-Format darstellt. (Ein
+      leeres 3×3-Gitter sähe so aus: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    to: 'Wie sieht dieses Game-of-Life-Brett nach {simulation_steps} Simulationsschritten aus? Gehen Sie
+      von einer Moore-Nachbarschaft und einer toroidalen Topologie aus. Antworten Sie mit einem Array
+      von Arrays, das die Zeilen des Gitters von oben nach unten im JSON-Format darstellt. (Ein leeres
+      3×3-Gitter sähe so aus: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    reason: placeholders ['board', 'simulation_steps', 'simulation_steps|en|en'] != English ['board',
+      'simulation_steps'] (T2)
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+prompt_templates:
+- 'Wie sieht dieses Game-of-Life-Brett nach {simulation_steps} Simulationsschritten aus? Gehen Sie von
+  einer Moore-Nachbarschaft und einer toroidalen Topologie aus. Antworten Sie mit einem Array von Arrays,
+  das die Zeilen des Gitters von oben nach unten im JSON-Format darstellt. (Ein leeres 3×3-Gitter sähe
+  so aus: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+  {board}.'

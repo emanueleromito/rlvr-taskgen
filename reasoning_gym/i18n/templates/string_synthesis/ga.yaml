@@ -1,0 +1,243 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Irish draft uses ''déanfaidh tú'' (you will do) which implies a future action
+      rather than instructing the solver what to do; the correct imperative or infinitive form should
+      be used for task instructions. Also, ''ag cruthú blocanna nua go dtí nach féidir a thuilleadh rialacha
+      a chur i bhfeidhm'' is awkward and less precise than the English ''cycle through the rules... until
+      no more rules can be applied''; the phrase ''go dtí nach féidir...'' can mean ''until it is not
+      possible'', but the construction is unclear about whether cycling stops when no rules are applicable.
+      Furthermore, ''déanfaidh tú na rialacha 1-6 a leanúint san ord sin'' misrepresents the task: the
+      solver is not to ''follow'' the rules in sequence as a checklist, but to repeatedly apply them in
+      order until no further progress can be made — ''a leanúint'' (to follow) is too passive. The back-translation
+      reveals a mismatch in modality and instruction clarity. Additionally, in the example, ''{A}'', ''{B}'',
+      ''{C}'' appear without doubling braces as ''{{A}}'', ''{{B}}'', ''{{C}}'', which contradicts the
+      requirement to keep literal braces doubled. This suggests a failure in template substitution handling.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Tá naoi gcineál blocanna éagsúla ann: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C)
+
+      1. Is féidir bloc amháin [A], bloc amháin [B] agus bloc amháin [C] a chumasc chun {{A}} amháin a
+      chruthú.
+
+      2. Is féidir bloc amháin [A] agus bloc amháin [B] a chumasc chun {{C}} amháin a chruthú.
+
+      3. Is féidir bloc amháin [B] agus bloc amháin [C] a chumasc chun {{B}} amháin a chruthú.
+
+      4. Is féidir dhá [C] a chumasc chun {{C}} amháin a chruthú.
+
+      5. Is féidir {{A}} amháin agus {{C}} amháin a chumasc chun (A) amháin agus (B) amháin a chruthú.
+
+      6. Is féidir dhá {{B}} a chumasc chun (C) amháin a chruthú.
+
+
+      Ag tosú le líon áirithe blocanna tosaigh, caithfidh tú dul trí na rialacha 1-6 thuas, ag sintéisiú
+      blocanna nua go dtí nach féidir a thuilleadh rialacha a chur i bhfeidhm, nó go dtí go ndéantar staid
+      (líon na gcineál blocanna) a athdhéanamh.
+
+      Má athdhéantar staid, is é an freagra an staid roimh an athdhéanamh!
+
+
+      Ba chóir go mbeadh an t-ásc mar líon na gcineál blocanna tar éis na rialacha a chur i bhfeidhm san
+      ord a liostaítear thuas.
+
+      Mar shampla, ciallaíonn 1 0 3 0 2 0 0 0 1 go bhfuil 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}},
+      0 (A), 0 (B), 1 (C) agat.
+
+
+      Anois, tá {A_square} [A], {B_square} [B], agus {C_square} [C] agat. Tabhair líon na gcineál blocanna
+      tar éis na rialacha thuas a chur i bhfeidhm.
+
+      Nóta: Cuir na rialacha i bhfeidhm uair amháin in aghaidh gach ciorcad, suas le {max_iterations}
+      uair. Má thagann tú ar phointe nach féidir a thuilleadh rialacha a chur i bhfeidhm, nó má shroicheann
+      tú an líon uasta ciorcad, stop agus tabhair na lionta reatha.'
+    to: 'Tá naoi gcineál blocanna éagsúla ann: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C)
+
+      1. Is féidir bloc amháin [A], bloc amháin [B] agus bloc amháin [C] a chumasc chun {{A}} amháin a
+      chruthú.
+
+      2. Is féidir bloc amháin [A] agus bloc amháin [B] a chumasc chun {{C}} amháin a chruthú.
+
+      3. Is féidir bloc amháin [B] agus bloc amháin [C] a chumasc chun {{B}} amháin a chruthú.
+
+      4. Is féidir dhá [C] a chumasc chun {{C}} amháin a chruthú.
+
+      5. Is féidir {{A}} amháin agus {{C}} amháin a chumasc chun (A) amháin agus (B) amháin a chruthú.
+
+      6. Is féidir dhá {{B}} a chumasc chun (C) amháin a chruthú.
+
+
+      Ag tosú le líon áirithe blocanna tosaigh, caithfidh tú dul trí na rialacha 1-6 thuas, ag sintéisiú
+      blocanna nua go dtí nach féidir a thuilleadh rialacha a chur i bhfeidhm, nó go ndéantar staid (líon
+      na gcineál blocanna) a athdhéanamh.
+
+      Má athdhéantar staid, is é an freagra an staid roimh an athdhéanamh!
+
+
+      Ba chóir go mbeadh an t-ásc mar líon na gcineál blocanna tar éis na rialacha a chur i bhfeidhm san
+      ord a liostaítear thuas.
+
+      Mar shampla, ciallaíonn 1 0 3 0 2 0 0 0 1 go bhfuil 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}},
+      0 (A), 0 (B), 1 (C) agat.
+
+
+      Anois, tá {A_square} [A], {B_square} [B], agus {C_square} [C] agat. Tabhair líon na gcineál blocanna
+      tar éis na rialacha thuas a chur i bhfeidhm.
+
+      Nóta: Cuir na rialacha i bhfeidhm i gcomhréir leis an ord thuas suas le {max_iterations} uair san
+      iomlán. Má thagann tú ar phointe nach féidir a thuilleadh rialacha a chur i bhfeidhm, nó má shroicheann
+      tú an líon uasta iomlán cur i bhfeidhm, stop agus tabhair na lionta reatha.'
+    reason: The phrase 'ciorcad' (cycle) in the note is problematic. The original English says 'Apply
+      the rules at most {max_iterations} times', meaning apply the entire list of rules up to {max_iterations}
+      times, not 'once per cycle'. The Irish draft incorrectly introduces the concept of a 'cycle' and
+      says 'uair amháin in aghaidh gach ciorcad' (once per cycle), which changes the meaning. The solver
+      might interpret this as applying only one rule per cycle, or rotating through rules in a way not
+      specified in the original. The correct instruction is to repeatedly apply the rules in order (1
+      to 6) as long as any can be applied, up to {max_iterations} total applications of rules — not one
+      application per cycle. This misrepresentation alters the algorithmic meaning. Additionally, 'ciorcad'
+      is not standard in this context and sounds unnatural in Irish technical usage here.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Tá naoi gcineál blocanna éagsúla ann: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C)
+
+      1. Is féidir bloc amháin [A], bloc amháin [B] agus bloc amháin [C] a chumasc chun {{A}} amháin a
+      chruthú.
+
+      2. Is féidir bloc amháin [A] agus bloc amháin [B] a chumasc chun {{C}} amháin a chruthú.
+
+      3. Is féidir bloc amháin [B] agus bloc amháin [C] a chumasc chun {{B}} amháin a chruthú.
+
+      4. Is féidir dhá [C] a chumasc chun {{C}} amháin a chruthú.
+
+      5. Is féidir {{A}} amháin agus {{C}} amháin a chumasc chun (A) amháin agus (B) amháin a chruthú.
+
+      6. Is féidir dhá {{B}} a chumasc chun (C) amháin a chruthú.
+
+
+      Ag tosú le líon áirithe blocanna tosaigh, caithfidh tú dul trí na rialacha 1-6 thuas, ag sintéisiú
+      blocanna nua go dtí nach féidir a thuilleadh rialacha a chur i bhfeidhm, nó go ndéantar staid (líon
+      na gcineál blocanna) a athdhéanamh.
+
+      Má athdhéantar staid, is é an freagra an staid roimh an athdhéanamh!
+
+
+      Ba chóir go mbeadh an t-ásc mar líon na gcineál blocanna tar éis na rialacha a chur i bhfeidhm san
+      ord a liostaítear thuas.
+
+      Mar shampla, ciallaíonn 1 0 3 0 2 0 0 0 1 go bhfuil 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}},
+      0 (A), 0 (B), 1 (C) agat.
+
+
+      Anois, tá {A_square} [A], {B_square} [B], agus {C_square} [C] agat. Tabhair líon na gcineál blocanna
+      tar éis na rialacha thuas a chur i bhfeidhm.
+
+      Nóta: Cuir na rialacha i bhfeidhm i gcomhréir leis an ord thuas suas le {max_iterations} uair san
+      iomlán. Má thagann tú ar phointe nach féidir a thuilleadh rialacha a chur i bhfeidhm, nó má shroicheann
+      tú an líon uasta iomlán cur i bhfeidhm, stop agus tabhair na lionta reatha.'
+    to: 'Tá naoi gcineál blocanna éagsúla ann: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+      1. Is féidir bloc amháin [A], bloc amháin [B] agus bloc amháin [C] a chur le chéile chun {{A}} amháin
+      a chruthú.
+
+      2. Is féidir bloc amháin [A] agus bloc amháin [B] a chur le chéile chun {{C}} amháin a chruthú.
+
+      3. Is féidir bloc amháin [B] agus bloc amháin [C] a chur le chéile chun {{B}} amháin a chruthú.
+
+      4. Is féidir dhá [C] a chur le chéile chun {{C}} amháin a chruthú.
+
+      5. Is féidir {{A}} amháin agus {{C}} amháin a chur le chéile chun (A) amháin agus (B) amháin a chruthú.
+
+      6. Is féidir dhá {{B}} a chur le chéile chun (C) amháin a chruthú.
+
+
+      Ag tosú leis an líon tosaigh de bhlocanna, déanfaidh tú na rialacha 1-6 a leanúint san ord sin,
+      ag cruthú blocanna nua go dtí nach féidir a thuilleadh rialacha a chur i bhfeidhm, nó go dtagann
+      staid (líon na gcineál blocanna) ar ais arís.
+
+      Má thagann staid ar ais, is é an freagra an staid roimhe sin!
+
+
+      Ba chóir go mbeadh na torthaí mar líon na gcineál blocanna tar éis na rialacha a chur i bhfeidhm
+      san ord thuas.
+
+      Mar shampla, ciallaíonn ''1 0 3 0 2 0 0 0 1'' go bhfuil 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0
+      {{C}}, 0 (A), 0 (B) agus 1 (C) ann.
+
+
+      Anois, tá {A_square} [A], {B_square} [B] agus {C_square} [C] agat. Tabhair líon na gcineál blocanna
+      tar éis na rialacha thuas a chur i bhfeidhm.
+
+      Nóta: Cuir na rialacha i bhfeidhm uair amháin i ndiaidh a chéile, i gcomhréir leis an ord thuas,
+      suas le {max_iterations} uair san iomlán. Má shroicheann tú an líon uasta iomlán nó má thagann tú
+      ar phointe nach féidir a thuilleadh rialacha a chur i bhfeidhm, stop agus tabhair na lionta reatha.'
+    reason: The Irish draft uses 'sintéisiú' (synthesis) which is a loanword and uncommon in everyday
+      Irish; a more natural term like 'cruthú' or 'cumasc' would be better. Also, 'athdhéanamh' (repetition)
+      in 'Má athdhéantar staid' is awkward and less clear than 'ma tá staid ag atáil arís'. The phrase
+      'caithfidh tú dul trí na rialacha' is unnatural; 'bheadh ort imeacht tríd na rialacha' or 'déanann
+      tú iarmhór na rialacha' would be more idiomatic. Furthermore, 'Ba chóir go mbeadh an t-ásc' is an
+      incorrect use of 'ásc' (which means 'net') for 'output'; 'torthaí' or 'freagra' would be correct.
+      The example phrase 'ciallaíonn 1 0 3 0 2 0 0 0 1 go bhfuil...' is grammatically correct with the
+      placeholders, but 'agat' is repeated excessively, making it stylistically poor. The instruction
+      'Cuir na rialacha i bhfeidhm i gcomhréir leis an ord thuas suas le {max_iterations} uair san iomlán'
+      is unclear — 'suas le' can mean 'up to', but the phrasing is ambiguous about whether it's total
+      applications or per rule. The English specifies 'at most {max_iterations} times', but the Irish
+      could be misinterpreted as applying each rule up to that number. Thus, the meaning is not fully
+      preserved and the register is too formal and unnatural for a typical teacher's prompt.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Tá naoi gcineál blocanna éagsúla ann: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C).
+
+  1. Is féidir bloc amháin [A], bloc amháin [B] agus bloc amháin [C] a chur le chéile chun {{A}} amháin
+  a chruthú.
+
+  2. Is féidir bloc amháin [A] agus bloc amháin [B] a chur le chéile chun {{C}} amháin a chruthú.
+
+  3. Is féidir bloc amháin [B] agus bloc amháin [C] a chur le chéile chun {{B}} amháin a chruthú.
+
+  4. Is féidir dhá [C] a chur le chéile chun {{C}} amháin a chruthú.
+
+  5. Is féidir {{A}} amháin agus {{C}} amháin a chur le chéile chun (A) amháin agus (B) amháin a chruthú.
+
+  6. Is féidir dhá {{B}} a chur le chéile chun (C) amháin a chruthú.
+
+
+  Ag tosú leis an líon tosaigh de bhlocanna, déanfaidh tú na rialacha 1-6 a leanúint san ord sin, ag cruthú
+  blocanna nua go dtí nach féidir a thuilleadh rialacha a chur i bhfeidhm, nó go dtagann staid (líon na
+  gcineál blocanna) ar ais arís.
+
+  Má thagann staid ar ais, is é an freagra an staid roimhe sin!
+
+
+  Ba chóir go mbeadh na torthaí mar líon na gcineál blocanna tar éis na rialacha a chur i bhfeidhm san
+  ord thuas.
+
+  Mar shampla, ciallaíonn ''1 0 3 0 2 0 0 0 1'' go bhfuil 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}},
+  0 (A), 0 (B) agus 1 (C) ann.
+
+
+  Anois, tá {A_square} [A], {B_square} [B] agus {C_square} [C] agat. Tabhair líon na gcineál blocanna
+  tar éis na rialacha thuas a chur i bhfeidhm.
+
+  Nóta: Cuir na rialacha i bhfeidhm uair amháin i ndiaidh a chéile, i gcomhréir leis an ord thuas, suas
+  le {max_iterations} uair san iomlán. Má shroicheann tú an líon uasta iomlán nó má thagann tú ar phointe
+  nach féidir a thuilleadh rialacha a chur i bhfeidhm, stop agus tabhair na lionta reatha.'

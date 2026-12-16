@@ -1,0 +1,79 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_template
+    from: 'Es un experto en razoamento indutivo. Xera unha saída que corresponda ao dato de entrada proporcionado.
+
+      A saída obtense aplicando a mesma regra que relaciona a entrada coa saída nos exemplos dados. A
+      túa resposta debe ser unha lista de elemento/s.
+
+      Exemplos:
+
+      {examples}
+
+
+      Entrada: {input}
+
+      Saída:
+
+      '
+    to: 'Es un experto en razoamento indutivo. Xera unha saída que corresponda á entrada proporcionada.
+
+      A saída obtense aplicando a mesma regra que relaciona a entrada coa saída nos exemplos dados. A
+      túa resposta debe ser unha lista de elementos.
+
+      Exemplos:
+
+      {examples}
+
+
+      Entrada: {input}
+
+      Saída:
+
+      '
+    reason: The phrase 'lista de elemento/s' is unnatural and ungrammatical in Galician. It should be
+      'unha lista de elementos' (plural) or 'unha lista con elementos'. The slash notation 'elemento/s'
+      is not standard in formal or instructional Galician writing and sounds awkward. Additionally, 'dato
+      de entrada' is less common than simply 'entrada' in this context, making it slightly unnatural.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_template: 'Es un experto en razoamento indutivo. Xera unha saída que corresponda á entrada proporcionada.
+
+  A saída obtense aplicando a mesma regra que relaciona a entrada coa saída nos exemplos dados. A túa
+  resposta debe ser unha lista de elementos.
+
+  Exemplos:
+
+  {examples}
+
+
+  Entrada: {input}
+
+  Saída:
+
+  '
+example_template: 'Entrada {index}: {input}
+
+  Saída {index}: {output}
+
+  '

@@ -1,0 +1,246 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Bulgarian draft incorrectly states 'като след всяко успешно прилагане на правило
+      ... започвате отново от правило 1' which implies restarting from rule 1 only after a successful
+      application, but the original English requires cycling through rules 1-5 in order, restarting from
+      rule 1 after *each* rule application (successful or not in the sense of continuing the cycle). However,
+      more critically, the phrase 'докато не може да се приложи нито едно правило или докато не достигнете
+      максималния брой итерации' suggests checking for no applicable rules only at the end of the cycle,
+      while the original task requires cycling through rules 1 to 5 repeatedly, trying each in turn, and
+      only stopping when a full cycle from 1 to 5 produces no change. The Bulgarian version risks being
+      interpreted as applying rules only once per cycle without strict cycling priority, which changes
+      the algorithm. Also, 'максимален брой итерации' refers to rule applications, not cycles, but the
+      phrasing may confuse whether an 'итерация' is a single rule attempt or a full cycle. The original
+      specifies 'Apply the rules at most {max_iterations} times', meaning each individual rule application
+      counts. The Bulgarian does not clearly convey that each rule check is an iteration. Furthermore,
+      in the example, '2 машини A, 0 машини B и 3 машини C' uses plural forms correctly, but the instruction's
+      logic flaw remains. Thus, although the wording is natural Bulgarian, the task meaning is altered.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Има един инженер по демонтиране, който разполага със стари машини A, B и C.
+
+      Той открил, че може да получи партида нови части X, Y, Z чрез следните правила:
+
+      1. Една бройка машина A може да се демонтира на две бройки част X и една бройка част Y.
+
+      2. Две бройки машина B могат да се демонтират на една бройка част X.
+
+      3. Две бройки машина C могат да се демонтират на една бройка част Y.
+
+      4. Една бройка машина B и една бройка машина C могат да се комбинират в една бройка машина A.
+
+      5. Една бройка част X и една бройка част Y могат да се комбинират в една бройка част Z.
+
+
+      При зададен начален брой машини вашата задача е да прилагате последователно правилата от 1 до 5,
+      като изчерпвате по едно правило наведнъж, докато не може да се приложи повече нито едно правило
+      или докато не се повтори някакво състояние (брой на всяка машина и част).
+
+      След като приложите дадено правило, трябва да актуализирате броя на всяка машина и част, след което
+      да започнете отново от правило 1.
+
+
+      Резултатът трябва да бъде броят на всяка машина и част след изчерпателно прилагане на правилата
+      в следния ред: A B C X Y Z.
+
+      Например 1 0 1 5 4 3 означава, че имате 1 машина A, 0 машини B, 1 машина C, 5 части X, 4 части Y
+      и 3 части Z.
+
+
+      Сега разполагате с {A_machine} машини A, {B_machine} машини B и {C_machine} машини C. Посочете броя
+      на всяка машина и част след прилагане на горните правила.
+
+      Забележка: Прилагайте правилата най-много {max_iterations} пъти. Ако правилата не могат да се приложат
+      повече или сте достигнали максималния брой итерации, спрете и посочете текущия брой на всяка машина
+      и част.'
+    to: 'Има инженер по демонтаж, който разполага със стари машини A, B и C.
+
+      Той е установил, че може да получи нови части X, Y и Z чрез следните правила:
+
+      1. Една единица машина A може да се демонтира на две единици част X и една единица част Y.
+
+      2. Две единици машина B могат да се демонтират на една единица част X.
+
+      3. Две единици машина C могат да се демонтират на една единица част Y.
+
+      4. Една единица машина B и една единица машина C могат да се комбинират в една единица машина A.
+
+      5. Една единица част X и една единица част Y могат да се комбинират в една единица част Z.
+
+
+      При зададен начален брой машини вашата задача е да прилагате правилата от 1 до 5 последователно,
+      като проверявате всяко правило поред и го прилагате, ако е възможно. След всяко успешно прилагане
+      на правило актуализирайте броя на машините и частите и започнете отново от правило 1. Продължете,
+      докато не може да се приложи нито едно правило или докато не се повтори някакво състояние (брой
+      на всяка машина и част).
+
+
+      Резултатът трябва да бъде броят на всяка машина и част след приключване на процеса в следния ред:
+      A B C X Y Z.
+
+      Например 1 0 1 5 4 3 означава, че имате 1 машина A, 0 машини B, 1 машина C, 5 части X, 4 части Y
+      и 3 части Z.
+
+
+      Сега разполагате с {A_machine} машини A, {B_machine} машини B и {C_machine} машини C. Напишете броя
+      на всяка машина и част след прилагане на горните правила.
+
+      Забележка: Прилагайте правилата най-много {max_iterations} пъти. Ако не може да се приложи нито
+      едно правило или сте достигнали максималния брой итерации, спрете и посочете текущия брой на всяка
+      машина и част.'
+    reason: 'The phrase ''като изчерпвате по едно правило наведнъж'' is problematic. The word ''изчерпвате''
+      (exhaust) does not clearly convey the intended meaning of ''apply rules in order, one at a time,
+      cycling from 1 to 5''. It suggests completing or using up a rule entirely, which is misleading.
+      The correct procedure is to attempt each rule in sequence (1 to 5), apply it if possible, then restart
+      from rule 1 — not to ''exhaust'' a rule. This could confuse the solver about the rule application
+      order. Additionally, ''бройки'' is unnatural and overly repetitive; ''единици'' or no unit word
+      would be more natural in Bulgarian. Also, in the example, ''2 машини A, 0 машини B и 3 машини C''
+      shows number-noun agreement issues: ''машини'' is plural, but with ''2'' and ''3'' it''s acceptable;
+      however, ''0 машини B'' is correct, but the phrasing feels awkward due to the earlier use of ''бройки''.
+      The phrase ''посочете'' is acceptable but ''дайте'' or ''напишете'' would be more natural in task
+      prompts. The back-translation is accurate, but the Bulgarian version uses an unnatural register
+      and slightly incorrect semantics in key parts.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Има инженер по демонтаж, който разполага със стари машини A, B и C.
+
+      Той е установил, че може да получи нови части X, Y и Z чрез следните правила:
+
+      1. Една единица машина A може да се демонтира на две единици част X и една единица част Y.
+
+      2. Две единици машина B могат да се демонтират на една единица част X.
+
+      3. Две единици машина C могат да се демонтират на една единица част Y.
+
+      4. Една единица машина B и една единица машина C могат да се комбинират в една единица машина A.
+
+      5. Една единица част X и една единица част Y могат да се комбинират в една единица част Z.
+
+
+      При зададен начален брой машини вашата задача е да прилагате правилата от 1 до 5 последователно,
+      като проверявате всяко правило поред и го прилагате, ако е възможно. След всяко успешно прилагане
+      на правило актуализирайте броя на машините и частите и започнете отново от правило 1. Продължете,
+      докато не може да се приложи нито едно правило или докато не се повтори някакво състояние (брой
+      на всяка машина и част).
+
+
+      Резултатът трябва да бъде броят на всяка машина и част след приключване на процеса в следния ред:
+      A B C X Y Z.
+
+      Например 1 0 1 5 4 3 означава, че имате 1 машина A, 0 машини B, 1 машина C, 5 части X, 4 части Y
+      и 3 части Z.
+
+
+      Сега разполагате с {A_machine} машини A, {B_machine} машини B и {C_machine} машини C. Напишете броя
+      на всяка машина и част след прилагане на горните правила.
+
+      Забележка: Прилагайте правилата най-много {max_iterations} пъти. Ако не може да се приложи нито
+      едно правило или сте достигнали максималния брой итерации, спрете и посочете текущия брой на всяка
+      машина и част.'
+    to: 'Има инженер по демонтаж, който разполага със стари машини A, B и C.
+
+      Той е открил, че може да получи нови части X, Y и Z чрез следните правила:
+
+      1. Една единица от машина A може да се демонтира на две единици от част X и една единица от част
+      Y.
+
+      2. Две единици от машина B могат да се демонтират на една единица от част X.
+
+      3. Две единици от машина C могат да се демонтират на една единица от част Y.
+
+      4. Една единица от машина B и една единица от машина C могат да се комбинират в една единица от
+      машина A.
+
+      5. Една единица от част X и една единица от част Y могат да се комбинират в една единица от част
+      Z.
+
+
+      При зададен начален брой машини вашата задача е да прилагате правилата в реда от 1 до 5, като след
+      всяко успешно прилагане на правило актуализирате броя на машините и частите и започвате отново от
+      правило 1. Процесът продължава, докато не може да се приложи нито едно правило или докато не достигнете
+      максималния брой итерации.
+
+
+      Резултатът трябва да бъде броят на всяка машина и част след приключване на процеса в следния ред:
+      A B C X Y Z.
+
+      Например, резултатът 1 0 1 5 4 3 означава, че имате 1 машина A, 0 машини B, 1 машина C, 5 части
+      X, 4 части Y и 3 части Z.
+
+
+      Сега разполагате с {A_machine} машини A, {B_machine} машини B и {C_machine} машини C. Посочете броя
+      на всяка машина и част след прилагане на горните правила.
+
+      Забележка: Прилагайте правилата най-много {max_iterations} пъти. Ако не може да се приложи нито
+      едно правило или сте достигнали максималния брой итерации, спрете и посочете текущия брой на всяка
+      машина и част.'
+    reason: '"последователно, като проверявате всяко правило поред и го прилагате, ако е възможно" - this
+      suggests checking rules in sequence and applying each if possible in a single pass, but the original
+      English requires cycling through rules 1-5 one at a time, restarting from rule 1 after each application.
+      The Bulgarian draft fails to clearly convey the required priority order: after each rule application,
+      the process must restart from rule 1, not continue with the next rule. This changes the algorithmic
+      logic. Also, "докато не се повтори някакво състояние" introduces a stopping condition (repeated
+      state) not mentioned in the note about {max_iterations}, creating ambiguity. The original specifies
+      stopping on max iterations, but the translation presents state repetition as an independent stopping
+      condition, which may conflict with the intended logic. Furthermore, in the example, "машини A",
+      "машини B", "машини C" are correct in plural, but the phrasing "разполагате с 2 машини A" lacks
+      proper case agreement — it should be "машини от тип A" or similar for clarity and naturalness, though
+      this is minor. The core issue is the misrepresentation of rule application order and stopping conditions.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Има инженер по демонтаж, който разполага със стари машини A, B и C.
+
+  Той е открил, че може да получи нови части X, Y и Z чрез следните правила:
+
+  1. Една единица от машина A може да се демонтира на две единици от част X и една единица от част Y.
+
+  2. Две единици от машина B могат да се демонтират на една единица от част X.
+
+  3. Две единици от машина C могат да се демонтират на една единица от част Y.
+
+  4. Една единица от машина B и една единица от машина C могат да се комбинират в една единица от машина
+  A.
+
+  5. Една единица от част X и една единица от част Y могат да се комбинират в една единица от част Z.
+
+
+  При зададен начален брой машини вашата задача е да прилагате правилата в реда от 1 до 5, като след всяко
+  успешно прилагане на правило актуализирате броя на машините и частите и започвате отново от правило
+  1. Процесът продължава, докато не може да се приложи нито едно правило или докато не достигнете максималния
+  брой итерации.
+
+
+  Резултатът трябва да бъде броят на всяка машина и част след приключване на процеса в следния ред: A
+  B C X Y Z.
+
+  Например, резултатът 1 0 1 5 4 3 означава, че имате 1 машина A, 0 машини B, 1 машина C, 5 части X, 4
+  части Y и 3 части Z.
+
+
+  Сега разполагате с {A_machine} машини A, {B_machine} машини B и {C_machine} машини C. Посочете броя
+  на всяка машина и част след прилагане на горните правила.
+
+  Забележка: Прилагайте правилата най-много {max_iterations} пъти. Ако не може да се приложи нито едно
+  правило или сте достигнали максималния брой итерации, спрете и посочете текущия брой на всяка машина
+  и част.'

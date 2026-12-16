@@ -143,7 +143,7 @@ def main() -> int:
     draft = json.loads(text)
     errs: list[str] = []
     warns: list[str] = []
-    compare(body_en, draft, a.lang, errs, warns)
+    compare(body_en, draft, a.lang, errs, warns, a.lang)
     print(f"served: model={resp.get('model')} provider={resp.get('provider')} "
           f"tokens={resp.get('usage', {}).get('total_tokens')} cost={resp.get('usage', {}).get('cost')}")
     for w in warns:

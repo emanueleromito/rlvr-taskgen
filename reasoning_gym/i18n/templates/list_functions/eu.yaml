@@ -1,0 +1,83 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_template
+    from: 'Aditua zara arrazoibide induktiboan. Sortu emandako sarrerari dagokion irteera.
+
+      Irteera sarreratik irteerara doazen adibideetan aplikatutako arau beraren bidez sortzen da. Zure
+      erantzuna elementu/elementuen zerrenda izan behar da.
+
+      Adibideak:
+
+      {examples}
+
+
+      Sarrera: {input}
+
+      Irteera:
+
+      '
+    to: 'Arrazoibide induktiboan aditua zara. Sortu emandako sarrerari dagokion irteera.
+
+      Irteera adibideetan sarreratik irteerara aplikatutako arau beraren bidez lortzen da. Zure erantzuna
+      elementuen zerrenda izan behar da.
+
+      Adibideak:
+
+      {examples}
+
+
+      Sarrera: {input}
+
+      Irteera:
+
+      '
+    reason: The phrase 'Aditua zara arrazoibide induktiboan' is unnatural Basque; 'aditua zara' is an
+      awkward translation of 'you are an expert'. A more natural phrasing would be 'Arrazoibide induktiboan
+      aditu gabea zara' or better rephrased entirely. Also, 'sarrera' and 'irteera' are acceptable technical
+      terms but sound overly literal and mechanical; 'sarrera' for 'input' and 'irteera' for 'output'
+      are understandable but not idiomatic in this context. Native Basque technical usage might prefer
+      'sarrera/irteera' in computing contexts, but here the phrasing feels stilted. Furthermore, 'elementu/elementuen
+      zerrenda' is grammatically inconsistent (mixing singular and plural forms) and should be 'elementuen
+      zerrenda' (list of elements).
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_template: 'Arrazoibide induktiboan aditua zara. Sortu emandako sarrerari dagokion irteera.
+
+  Irteera adibideetan sarreratik irteerara aplikatutako arau beraren bidez lortzen da. Zure erantzuna
+  elementuen zerrenda izan behar da.
+
+  Adibideak:
+
+  {examples}
+
+
+  Sarrera: {input}
+
+  Irteera:
+
+  '
+example_template: 'Sarrera {index}: {input}
+
+  Irteera {index}: {output}
+
+  '

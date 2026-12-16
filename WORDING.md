@@ -21,6 +21,13 @@ For one task and a list of languages, each language is handled on its own:
    slots filled by another template string (e.g. `base_conversion` base names); a plain English
    value there makes the judge flag "English word in the sentence". It answers `ok` or a reason: the instruction changed, something was
    added or lost, or the wording is unnatural.
+
+   **Plurals (v2.3).** The draft and repair prompts explain ICU plural blocks
+   (`{n, plural, one {# …} other {…}}`, see I18N.md T3) and list the language's CLDR categories
+   and the required ones. Steps 2 and 6 check the block keys against that language
+   (`compare(..., lang)`), and examples are rendered through `PluralStr`, so the judge sees the
+   branch chosen for each sample value. Templates written before v2.3 have no blocks; re-drafting
+   them changes the prompt, so the cache does not reuse old calls.
 5. **Repair.** Flagged strings are re-drafted with the judge's reason. Only those strings go
    back through steps 2-4. At most `--rounds` rounds (default 2).
 6. **Write** `reasoning_gym/i18n/templates/<task>/<lang>.yaml`, unless the final draft still

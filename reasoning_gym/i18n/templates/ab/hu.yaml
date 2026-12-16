@@ -1,0 +1,146 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: "Az A::B egy olyan rendszer, amely 4 tokenből áll: `A#`, `#A`, `B#` és `#B`.\n\nEgy A::B program\
+      \ tokenek sorozata. Példa:\n\n    B# A# #B #A B#\n\nA program *végrehajtásához* szomszédos tokeneket\
+      \ kell átírnunk a következő szabályok szerint:\n\n    A# #A ... eltűnik\n    A# #B ... #B A#-ra\
+      \ cserélődik\n    B# #A ... #A B#-ra cserélődik\n    B# #B ... eltűnik\n\nMás szóval, amikor két\
+      \ szomszédos token egymás felé fordítja a '#' jelét,\nakkor azokat a megfelelő szabály szerint át\
+      \ kell írni.\n\nMost tekintsük az alábbi programot:\n\n{program}\n\nAdd meg a program végső állapotát.\n"
+    to: "Az A::B egy olyan rendszer, amely 4 tokenből áll: `A#`, `#A`, `B#` és `#B`.\n\nEgy A::B program\
+      \ tokenek sorozata. Példa:\n\n    B# A# #B #A B#\n\nA program *kiszámításához* szomszédos tokeneket\
+      \ kell átírni a következő szabályok szerint:\n\n    A# #A ... semmivé válik\n    A# #B ... #B A#-ra\
+      \ íródik át\n    B# #A ... #A B#-ra íródik át\n    B# #B ... semmivé válik\n\nMás szóval, amikor\
+      \ két szomszédos token egymás felé fordítja a '#' jelét,\nakkor azokat a megfelelő szabály szerint\
+      \ újra kell írni.\n\nMost tekintsük az alábbi programot:\n\n{program}\n\nAdd meg a program végső\
+      \ állapotát a kiszámítás után."
+    reason: '"végrehajtásához" translates to ''to execute'' rather than ''to compute'', which changes
+      the technical nuance; ''compute'' is more accurate in this formal rewriting context. Also, ''eltűnik''
+      for ''becomes ... nothing'' is acceptable but slightly less precise than explicitly stating ''becomes
+      nothing''; however, the main issue is ''cserélődik'' (is replaced) implying a simple substitution
+      rather than a rule-based transformation emphasized by ''rewrite''. The phrase ''#B A#-ra cserélődik''
+      and ''#A B#-ra cserélődik'' is grammatically correct in examples, but ''cserélődik'' leans toward
+      passive voice and may obscure the active rewriting process. The instruction should better reflect
+      that rules are applied iteratively until no more can be applied, which ''végrehajtásához'' and ''cserélődik''
+      do not fully convey. Furthermore, ''Add meg'' is imperative and acceptable, but the overall register
+      slightly deviates from the precise, formal tone of the original.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: "Az A::B egy olyan rendszer, amely 4 tokenből áll: `A#`, `#A`, `B#` és `#B`.\n\nEgy A::B program\
+      \ tokenek sorozata. Példa:\n\n    B# A# #B #A B#\n\nA program *kiszámításához* szomszédos tokeneket\
+      \ kell átírni a következő szabályok szerint:\n\n    A# #A ... semmivé válik\n    A# #B ... #B A#-ra\
+      \ íródik át\n    B# #A ... #A B#-ra íródik át\n    B# #B ... semmivé válik\n\nMás szóval, amikor\
+      \ két szomszédos token egymás felé fordítja a '#' jelét,\nakkor azokat a megfelelő szabály szerint\
+      \ újra kell írni.\n\nMost tekintsük az alábbi programot:\n\n{program}\n\nAdd meg a program végső\
+      \ állapotát a kiszámítás után."
+    to: "Az A::B egy olyan rendszer, amely 4 tokenből áll: `A#`, `#A`, `B#` és `#B`.\n\nEgy A::B program\
+      \ tokenek sorozata. Példa:\n\n    B# A# #B #A B#\n\nA program *kiszámításához* szomszédos tokeneket\
+      \ kell átírni a következő szabályok szerint:\n\n    A# #A ... eltűnik\n    A# #B ... #B A#-ra változik\n\
+      \    B# #A ... #A B#-ra változik\n    B# #B ... eltűnik\n\nMás szóval, ha két szomszédos token egymás\
+      \ felé fordítja a '#' jelét, akkor azokat a megfelelő szabály szerint át kell írni.\n\nMost tekintsük\
+      \ az alábbi programot:\n\n{program}\n\nAdd meg a program végső állapotát."
+    reason: 'The phrase ''semmivé válik'' is used to translate ''becomes ... nothing'', but ''semmivé''
+      is archaic and overly poetic in Hungarian; the more natural and commonly used term in technical
+      or instructional contexts would be ''semmit sem lesz'' or ''eltűnik''. Additionally, ''#B A#-ra
+      íródik át'' and ''#A B#-ra íródik át'' use the passive voice with ''íródik át'', which is unnecessarily
+      wordy and slightly unnatural in this context; a simpler and more direct ''átíródik'' or ''változik''
+      would be better. While the meaning is mostly preserved, the phrasing is not as natural as a teacher
+      would write it, and the register is slightly off due to the archaic ''semmivé''. Furthermore, in
+      the examples, the sentence ''Add meg a program végső állapotát a kiszámítás után.'' is grammatically
+      correct but redundant: ''a kiszámítás után'' is implied and could be omitted for conciseness. However,
+      the main issue is the unnatural translation of ''becomes nothing'' as ''semmivé válik''.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: "Az A::B egy olyan rendszer, amely 4 tokenből áll: `A#`, `#A`, `B#` és `#B`.\n\nEgy A::B program\
+      \ tokenek sorozata. Példa:\n\n    B# A# #B #A B#\n\nA program *végrehajtásához* szomszédos tokeneket\
+      \ kell átírnunk a következő szabályok szerint:\n\n    A# #A ... eltűnik\n    A# #B ... #B A#-ra\
+      \ cserélődik\n    B# #A ... #A B#-ra cserélődik\n    B# #B ... eltűnik\n\nMás szóval, amikor két\
+      \ szomszédos token egymás felé fordítja a '#' jelét,\nakkor azokat a megfelelő szabály szerint át\
+      \ kell írni.\n\nMost tekintsük az alábbi programot:\n\n{program}\n\nAdd meg a program végső állapotát.\n"
+    to: "Az A::B egy olyan rendszer, amely 4 tokenből áll: `A#`, `#A`, `B#` és `#B`.\n\nEgy A::B program\
+      \ tokenek sorozata. Példa:\n\n    B# A# #B #A B#\n\nA program *kiszámításához* szomszédos tokeneket\
+      \ kell átírni a következő szabályok szerint:\n\n    A# #A ... semmivé válik\n    A# #B ... #B A#-ra\
+      \ íródik át\n    B# #A ... #A B#-ra íródik át\n    B# #B ... semmivé válik\n\nMás szóval, amikor\
+      \ két szomszédos token egymás felé fordítja a '#' jelét,\nakkor azokat a megfelelő szabály szerint\
+      \ újra kell írni.\n\nMost tekintsük az alábbi programot:\n\n{program}\n\nAdd meg a program végső\
+      \ állapotát a kiszámítás után."
+    reason: '"végrehajtásához" translates to ''to execute'' rather than ''to compute'', which changes
+      the technical nuance; ''compute'' is more accurate in this formal rewriting context. Also, ''eltűnik''
+      for ''becomes ... nothing'' is acceptable but slightly less precise than explicitly stating ''becomes
+      nothing''; however, the main issue is ''cserélődik'' (is replaced) implying a simple substitution
+      rather than a rule-based transformation emphasized by ''rewrite''. The phrase ''#B A#-ra cserélődik''
+      and ''#A B#-ra cserélődik'' is grammatically correct in examples, but ''cserélődik'' leans toward
+      passive voice and may obscure the active rewriting process. The instruction should better reflect
+      that rules are applied iteratively until no more can be applied, which ''végrehajtásához'' and ''cserélődik''
+      do not fully convey. Furthermore, ''Add meg'' is imperative and acceptable, but the overall register
+      slightly deviates from the precise, formal tone of the original.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: "Az A::B egy olyan rendszer, amely 4 tokenből áll: `A#`, `#A`, `B#` és `#B`.\n\nEgy A::B program\
+      \ tokenek sorozata. Példa:\n\n    B# A# #B #A B#\n\nA program *kiszámításához* szomszédos tokeneket\
+      \ kell átírni a következő szabályok szerint:\n\n    A# #A ... semmivé válik\n    A# #B ... #B A#-ra\
+      \ íródik át\n    B# #A ... #A B#-ra íródik át\n    B# #B ... semmivé válik\n\nMás szóval, amikor\
+      \ két szomszédos token egymás felé fordítja a '#' jelét,\nakkor azokat a megfelelő szabály szerint\
+      \ újra kell írni.\n\nMost tekintsük az alábbi programot:\n\n{program}\n\nAdd meg a program végső\
+      \ állapotát a kiszámítás után."
+    to: "Az A::B egy olyan rendszer, amely 4 tokenből áll: `A#`, `#A`, `B#` és `#B`.\n\nEgy A::B program\
+      \ tokenek sorozata. Példa:\n\n    B# A# #B #A B#\n\nA program *kiszámításához* szomszédos tokeneket\
+      \ kell átírni a következő szabályok szerint:\n\n    A# #A ... eltűnik\n    A# #B ... #B A#-ra változik\n\
+      \    B# #A ... #A B#-ra változik\n    B# #B ... eltűnik\n\nMás szóval, ha két szomszédos token egymás\
+      \ felé fordítja a '#' jelét, akkor azokat a megfelelő szabály szerint át kell írni.\n\nMost tekintsük\
+      \ az alábbi programot:\n\n{program}\n\nAdd meg a program végső állapotát."
+    reason: 'The phrase ''semmivé válik'' is used to translate ''becomes ... nothing'', but ''semmivé''
+      is archaic and overly poetic in Hungarian; the more natural and commonly used term in technical
+      or instructional contexts would be ''semmit sem lesz'' or ''eltűnik''. Additionally, ''#B A#-ra
+      íródik át'' and ''#A B#-ra íródik át'' use the passive voice with ''íródik át'', which is unnecessarily
+      wordy and slightly unnatural in this context; a simpler and more direct ''átíródik'' or ''változik''
+      would be better. While the meaning is mostly preserved, the phrasing is not as natural as a teacher
+      would write it, and the register is slightly off due to the archaic ''semmivé''. Furthermore, in
+      the examples, the sentence ''Add meg a program végső állapotát a kiszámítás után.'' is grammatically
+      correct but redundant: ''a kiszámítás után'' is implied and could be omitted for conciseness. However,
+      the main issue is the unnatural translation of ''becomes nothing'' as ''semmivé válik''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: "Az A::B egy olyan rendszer, amely 4 tokenből áll: `A#`, `#A`, `B#` és `#B`.\n\nEgy\
+  \ A::B program tokenek sorozata. Példa:\n\n    B# A# #B #A B#\n\nA program *kiszámításához* szomszédos\
+  \ tokeneket kell átírni a következő szabályok szerint:\n\n    A# #A ... eltűnik\n    A# #B ... #B A#-ra\
+  \ változik\n    B# #A ... #A B#-ra változik\n    B# #B ... eltűnik\n\nMás szóval, ha két szomszédos\
+  \ token egymás felé fordítja a '#' jelét, akkor azokat a megfelelő szabály szerint át kell írni.\n\n\
+  Most tekintsük az alábbi programot:\n\n{program}\n\nAdd meg a program végső állapotát."

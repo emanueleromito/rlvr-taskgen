@@ -1,0 +1,123 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Tveir strengir eru samsvarandi ef hægt er að skipta út stöfunum í öðrum strengnum til að fá
+      hinn.
+
+
+      Allar tilvik af staf verða að vera skipt út fyrir annan staf með því að halda röð stafanna óbreyttri.
+
+
+      Engir tveir mismunandi stafir mega vísa til sama stafs, en stafur má vísa til sín sjálfs.
+
+
+      Skilaðu True ef eftirfarandi tveir strengir eru samsvarandi, annars False:
+
+      {s} {t}
+
+      '
+    to: 'Tveir strengir eru isómórfir ef hægt er að leysa annan strenginn af hinum með því að skipta út
+      stöfum.
+
+
+      Allar tilvikir af ákveðnum staf verða að vera skipt út fyrir einn og sama staf, með því að halda
+      upprunalegri röð stafanna óbreyttri.
+
+
+      Engir tveir mismunandi stafir mega vísa til sama stafs, en stafur má vísa til sín sjálfs.
+
+
+      Skilaðu True ef eftirfarandi tveir strengir eru isómórfir, annars False:
+
+      {s} {t}
+
+      '
+    reason: The term 'samsvarandi' is not a standard or natural translation of 'isomorphic' in this context
+      and may confuse students; 'isomorphic' should ideally be preserved or translated more precisely
+      as 'isómórf' or explained clearly. Additionally, 'öðrum strengnum' (the other string) introduces
+      ambiguity because it implies one specific direction, whereas the original English allows for either
+      string to be transformed into the other. The phrase 'til að fá hinn' ('to get the other') also reinforces
+      this potentially misleading directionality. The back-translation confirms a slight shift in meaning.
+      Furthermore, 'Allar tilvik af staf' is unnatural Icelandic; the correct and natural phrasing would
+      be 'Allar tilvikir af ákveðnum staf' or similar, with proper agreement. The examples show no grammatical
+      errors but inherit the above issues.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Tveir strengir eru isómórfir ef hægt er að leysa annan strenginn af hinum með því að skipta
+      út stöfum.
+
+
+      Allar tilvikir af ákveðnum staf verða að vera skipt út fyrir einn og sama staf, með því að halda
+      upprunalegri röð stafanna óbreyttri.
+
+
+      Engir tveir mismunandi stafir mega vísa til sama stafs, en stafur má vísa til sín sjálfs.
+
+
+      Skilaðu True ef eftirfarandi tveir strengir eru isómórfir, annars False:
+
+      {s} {t}
+
+      '
+    to: 'Tveir strengir eru isómórfir ef hægt er að skipta út stöfum í einum streng til að fá hinn strenginn.
+
+
+      Allar tilvikir af ákveðnum staf verða að skipta út fyrir einn og sama staf, með því að halda upprunalegri
+      röð stafanna óbreyttri.
+
+
+      Engir tveir mismunandi stafir mega vísa til sama stafs, en stafur má vísa til sín sjálfs.
+
+
+      Skilaðu True ef eftirfarandi tveir strengir eru isómórfir, annars False:
+
+      {s} {t}
+
+      '
+    reason: '"leysa annan strenginn af hinum" means ''derive one string from the other'', but the original
+      English says ''can be replaced to get the second string'', which is about character substitution,
+      not derivation. The phrase ''leysa af'' is misleading and does not convey the idea of character
+      mapping or replacement accurately. A better phrasing would use ''skipta út stöfum í einum strengi
+      til að fá annan streng'' or similar. Also, ''verða að vera skipt út'' is redundant and unnatural;
+      ''verða að'' already implies obligation, so ''verða að skipta út'' would be sufficient. The phrase
+      ''verða að vera skipt út'' is unidiomatic and awkward in Icelandic.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Tveir strengir eru isómórfir ef hægt er að skipta út stöfum í einum streng til að
+  fá hinn strenginn.
+
+
+  Allar tilvikir af ákveðnum staf verða að skipta út fyrir einn og sama staf, með því að halda upprunalegri
+  röð stafanna óbreyttri.
+
+
+  Engir tveir mismunandi stafir mega vísa til sama stafs, en stafur má vísa til sín sjálfs.
+
+
+  Skilaðu True ef eftirfarandi tveir strengir eru isómórfir, annars False:
+
+  {s} {t}
+
+  '

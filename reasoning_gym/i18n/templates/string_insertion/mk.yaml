@@ -1,0 +1,100 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Даден е стринг составен од знаците А, Б, В, Г и Д. Ваша задача е да внесете знак според следниот
+      шаблон:
+
+      1. Ако во стрингот се наоѓа подстрингот АБВГ, по тој подстринг внесете го знакот А.
+
+      2. Ако во стрингот се наоѓа подстрингот БВГД, по тој подстринг внесете го знакот Б.
+
+      3. Ако во стрингот се наоѓа подстрингот ВГДА, по тој подстринг внесете го знакот В.
+
+      4. Ако во стрингот се наоѓа подстрингот ГДАБ, по тој подстринг внесете го знакот Г.
+
+      5. Ако во стрингот се наоѓа подстрингот ДАБВ, по тој подстринг внесете го знакот Д.
+
+
+      Откако ќе внесете знак, треба да го прескокнете подстрингот и внесениот знак и да продолжите со
+      пребарувањето од следниот знак.
+
+
+      Вашиот излез треба да биде стрингот изменет според дадениот шаблон.
+
+
+      За следниот стринг, дајте го одговорот по извршените внесувања според шаблонот: {string}
+
+      '
+    to: 'Даден е стринг составен од знаците A, B, C, D и E. Ваша задача е да внесете знак според следниот
+      шаблон:
+
+      1. Ако во стрингот се наоѓа подстрингот ABCD, по тој подстринг внесете го знакот A.
+
+      2. Ако во стрингот се наоѓа подстрингот BCDE, по тој подстринг внесете го знакот B.
+
+      3. Ако во стрингот се наоѓа подстрингот CDEA, по тој подстринг внесете го знакот C.
+
+      4. Ако во стрингот се наоѓа подстрингот DEAB, по тој подстринг внесете го знакот D.
+
+      5. Ако во стрингот се наоѓа подстрингот EABC, по тој подстринг внесете го знакот E.
+
+
+      Откако ќе внесете знак, треба да го прескокнете подстрингот и внесениот знак и да продолжите со
+      пребарувањето од следниот знак.
+
+
+      Вашиот излез треба да биде стрингот изменет според дадениот шаблон.
+
+
+      За следниот стринг, дајте го одговорот по извршените внесувања според шаблонот: {string}'
+    reason: 'The Macedonian draft uses ''знак'' (character) inconsistently: in the English source, ''character''
+      refers to the letters A-E, but in rule 3, the draft says ''внесете го знакот В'' where ''В'' is
+      both a label and a character. More critically, the back-translation shows that ''E'' from the original
+      is rendered as ''Д'' in rule 5 (ДАБВ instead of ЕАБВ), and the pattern substrings are incorrectly
+      mapped: EABC should remain EABC, but is translated as ДАБВ. This changes the actual data and breaks
+      the task logic. The characters A-E must be preserved as A, B, C, D, E, not transliterated to А,
+      Б, В, Г, Д. The instruction is therefore not equivalent and would lead to incorrect solver behavior.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Даден е стринг составен од знаците A, B, C, D и E. Ваша задача е да внесете знак според
+  следниот шаблон:
+
+  1. Ако во стрингот се наоѓа подстрингот ABCD, по тој подстринг внесете го знакот A.
+
+  2. Ако во стрингот се наоѓа подстрингот BCDE, по тој подстринг внесете го знакот B.
+
+  3. Ако во стрингот се наоѓа подстрингот CDEA, по тој подстринг внесете го знакот C.
+
+  4. Ако во стрингот се наоѓа подстрингот DEAB, по тој подстринг внесете го знакот D.
+
+  5. Ако во стрингот се наоѓа подстрингот EABC, по тој подстринг внесете го знакот E.
+
+
+  Откако ќе внесете знак, треба да го прескокнете подстрингот и внесениот знак и да продолжите со пребарувањето
+  од следниот знак.
+
+
+  Вашиот излез треба да биде стрингот изменет според дадениот шаблон.
+
+
+  За следниот стринг, дајте го одговорот по извршените внесувања според шаблонот: {string}'

@@ -1,0 +1,87 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[0], prompt_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_templates[0]
+    from: 'Tämä on BF- (Brainf*ck-) tietokoneohjelma. Mikä on ohjelman tuloste?
+
+
+      {bf_program}
+
+
+      Vastaa ainoastaan ohjelman tarkalla tulosteella.'
+    to: 'Tämä on BF (Brainf*ck) -tietokoneohjelma. Mikä on ohjelman tuloste?
+
+
+      {bf_program}
+
+
+      Vastaa ainoastaan ohjelman tarkalla tulosteella.'
+    reason: '"BF- (Brainf*ck-)" has an incorrect hyphen placement; it should not be attached to the parentheses.
+      The correct form is "BF (Brainf*ck)" as in the original. The current form "BF- (Brainf*ck-)" is
+      unnatural and may confuse the reader due to the misplaced hyphens. Also, ''tarkalla tulosteella''
+      is incorrect: ''tarkalla'' is an adjective meaning ''precise'', but here it should be a noun phrase
+      ''tarkka tuloste'' (exact output); using ''tarkalla tulosteella'' (with adessive case) implies ''with
+      the precise output'', which is not the intended instruction. The correct phrasing should be ''Vastaa
+      ainoastaan ohjelman tarkka tuloste.'' or imperatively ''Vastaa ainoastaan tarkalla tulosteella.''
+      would require restructuring to avoid case error.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_templates[1]
+    from: 'Tarkastele seuraavaa BF- (Brainf*ck-) koodia. Mitä se tulostaa?
+
+
+      {bf_program}
+
+
+      Anna ainoastaan koodin tarkka tuloste.'
+    to: 'Tarkastele seuraavaa BF (Brainf*ck) -koodia. Mitä se tulostaa?
+
+
+      {bf_program}
+
+
+      Anna vastauksena ainoastaan koodin tarkka tuloste.'
+    reason: 'Same issues as in [0]: ''BF- (Brainf*ck-)'' has incorrect hyphenation. Also, ''Anna ainoastaan
+      koodin tarkka tuloste.'' is ungrammatical: it mixes imperative ''Anna'' (Give) with a noun phrase
+      ''koodin tarkka tuloste'' (the code''s exact output), creating a sentence that means ''Give only
+      the code''s exact output'' but structured as a noun phrase instead of imperative with correct case.
+      It should be ''Anna vastauksena ainoastaan koodin tarkka tuloste.'' or better ''Vastaa ainoastaan
+      koodin tarkalla tulosteella.'' to match the imperative structure. The current form is not natural
+      Finnish and fails to correctly convey the instruction due to case and syntactic issues.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_templates:
+- 'Tämä on BF (Brainf*ck) -tietokoneohjelma. Mikä on ohjelman tuloste?
+
+
+  {bf_program}
+
+
+  Vastaa ainoastaan ohjelman tarkalla tulosteella.'
+- 'Tarkastele seuraavaa BF (Brainf*ck) -koodia. Mitä se tulostaa?
+
+
+  {bf_program}
+
+
+  Anna vastauksena ainoastaan koodin tarkka tuloste.'

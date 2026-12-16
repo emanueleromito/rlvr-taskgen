@@ -1,0 +1,72 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: test_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: test_template
+    from: 'Di seguito è riportata una griglia di input di prova. Prevedi la corrispondente griglia di
+      output applicando la regola che hai individuato. Spiega dettagliatamente come hai dedotto la regola
+      e il processo logico seguito prima di fornire la risposta. La risposta finale deve essere solo la
+      griglia di output di prova.
+
+
+      Input:
+
+      {input}'
+    to: 'Di seguito è riportata una griglia di input di prova. Prevedi la corrispondente griglia di output
+      applicando la regola che hai individuato. Spiega dettagliatamente come hai dedotto la regola e il
+      processo logico seguito prima di fornire la risposta. La risposta finale deve essere solo la griglia
+      di output.
+
+
+      Input:
+
+      {input}'
+    reason: The phrase 'la griglia di output di prova' in 'La risposta finale deve essere solo la griglia
+      di output di prova.' incorrectly adds 'di prova' (test), implying the output is also a 'test output
+      grid'. However, the English original says 'the test output grid itself', meaning the output corresponding
+      to the test input — not that the output is 'a test'. The Italian should simply say 'la griglia di
+      output' to match the meaning. The addition of 'di prova' introduces confusion and could mislead
+      the solver into thinking the output is labeled as 'test', which is not the case. The correct phrasing
+      should be 'solo la griglia di output'.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+intro: 'Individua la regola comune che trasforma una griglia di input in una griglia di output, basandoti
+  sugli esempi seguenti.
+
+
+  '
+example_template: 'Esempio {index}:
+
+  Input:  {input}
+
+  Output: {output}
+
+
+  '
+test_template: 'Di seguito è riportata una griglia di input di prova. Prevedi la corrispondente griglia
+  di output applicando la regola che hai individuato. Spiega dettagliatamente come hai dedotto la regola
+  e il processo logico seguito prima di fornire la risposta. La risposta finale deve essere solo la griglia
+  di output.
+
+
+  Input:
+
+  {input}'

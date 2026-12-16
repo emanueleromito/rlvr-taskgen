@@ -1,0 +1,144 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rule_line_template: identical to English (T9?)
+    rules[10]: '''nahraďte to za ''ab'''' is incorrect; ''to'' does not refer correctly to the suffix
+      ''ba''. In Czech, when replacing a specific substring, especially at the end, the correct object
+      should be ''ji'' (feminine for ''koncovku'') or the construction should be rephrased. The phrase
+      ''nahraďte to'' is vague and ungrammatical in this context. Should be e.g. ''nahraďte ji za ''ab''''
+      to match the precision of the English and the structure of rules[1].'
+    rules[15]: '''nahraďte to za ''cc'''' suffers from the same issue as rules[10]: ''to'' is a vague
+      pronoun and does not correctly refer to the suffix ''aa''. It should be ''ji'' (feminine accusative
+      for ''koncovku'') for grammatical correctness and clarity. The phrase ''nahraďte to'' is unidiomatic
+      and ambiguous in Czech. Correct form: ''nahraďte ji za ''cc''''.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: rules[10], rules[15], rules[1], rules[6].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[1]
+    from: Pokud řetězec končí na 'ac', nahraďte tento sufix za 'cb'.
+    to: Pokud je suffix řetězce 'ac', nahraďte ho za 'cb'.
+    reason: '''sufix'' is a misspelling of ''suffix'' (should be ''suffix'' in Czech: ''sufix'' → ''suffix'')'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[6]
+    from: Pokud řetězec končí na 'cc', nahraďte tento sufix za 'b' a na začátek připojte 'a'.
+    to: Pokud je suffix řetězce 'cc', nahraďte ho za 'b' a na začátek připojte 'a'.
+    reason: '''sufix'' is a misspelling of ''suffix'' (should be ''suffix'' in Czech: ''sufix'' → ''suffix'')'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[10]
+    from: Pokud řetězec končí na 'ba', nahraďte tento sufix za 'ab'.
+    to: Pokud řetězec končí na 'ba', nahraďte tento suffix za 'ab'.
+    reason: '''sufix'' is a misspelling of ''suffix'' (should be ''suffix'' in Czech: ''sufix'' → ''suffix'')'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[15]
+    from: Pokud řetězec končí na 'aa', nahraďte tento sufix za 'cc'.
+    to: Pokud řetězec končí na 'aa', nahraďte tento suffix za 'cc'.
+    reason: '''sufix'' is a misspelling of ''suffix'' (should be ''suffix'' in Czech: ''sufix'' → ''suffix'')'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rules[1]
+    from: Pokud je suffix řetězce 'ac', nahraďte ho za 'cb'.
+    to: Pokud je koncovka řetězce 'ac', nahraďte ji za 'cb'.
+    reason: The word 'suffix' is used as a loanword in Czech, but in this context it sounds unnatural
+      and unidiomatic. Native Czech would use 'koncovka' or 'přípona' instead. Furthermore, 'suffix' might
+      not be widely understood in a general educational context. The phrase 'suffix řetězce' is not natural
+      Czech syntax.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rules[6]
+    from: Pokud je suffix řetězce 'cc', nahraďte ho za 'b' a na začátek připojte 'a'.
+    to: Pokud je koncovka řetězce 'cc', nahraďte ji za 'b' a na začátek vložte 'a'.
+    reason: 'Same issue as rules[1]: ''suffix'' is an unnatural loanword. Additionally, ''připojte'' means
+      ''attach'' or ''append'', but the correct verb for prepending to the start should be ''přidejte
+      na začátek'' or ''vložte na začátek''. ''Připojte'' suggests concatenation at the end, which contradicts
+      the intended meaning.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rules[10]
+    from: Pokud řetězec končí na 'ba', nahraďte tento suffix za 'ab'.
+    to: Pokud řetězec končí na 'ba', nahraďte to za 'ab'.
+    reason: Mixes 'končí na' (natural Czech) with 'suffix' (unnatural loanword) in the same sentence.
+      This is inconsistent and confusing. If 'končí na' is used, then 'tento suffix' should be replaced
+      with 'to' or 'poslední dva znaky' to avoid mixing registers. The phrase 'nahraďte tento suffix za'
+      is awkward and unidiomatic.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rules[15]
+    from: Pokud řetězec končí na 'aa', nahraďte tento suffix za 'cc'.
+    to: Pokud řetězec končí na 'aa', nahraďte to za 'cc'.
+    reason: 'Same issue as rules[10]: uses ''končí na'' correctly but then unnecessarily introduces ''tento
+      suffix'', mixing natural and unnatural terminology. The instruction should be consistent and avoid
+      loanwords like ''suffix'' when a plain Czech alternative exists.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 3
+question_template: 'Vaším úkolem je opakovaně transformovat řetězec podle daných pravidel, dokud nelze
+  provést žádnou další změnu nebo dokud se nezačne opakovat některý stav.
+
+
+  Postupujte podle pravidel v uvedeném pořadí a aplikujte první použitelné pravidlo na řetězec:
+
+  {rules}
+
+
+  Jakmile použijete některé pravidlo, opakujte celý proces s novým řetězcem, dokud nelze provést žádnou
+  další změnu (tj. řetězec se již nemění) nebo dokud se nezačne opakovat některý stav.
+
+  Pokud se některý stav opakuje, proces se ukončí, opakovaný stav se vyřadí (tj. není považován za konečný
+  výsledek) a za konečný výsledek se považuje stav před opakováním.
+
+
+  Vaším výstupem by měl být konečný transformovaný řetězec po aplikaci všech pravidel.
+
+
+  Transformujte následující řetězec podle výše uvedených pravidel:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Pokud řetězec začíná na 'ab', nahraďte tento prefix za 'ca'.
+- Pokud je koncovka řetězce 'ac', nahraďte ji za 'cb'.
+- Pokud řetězec začíná na 'bc', odstraňte první dva znaky a na konec připojte 'aa'.
+- Pokud řetězec končí na 'bb', odstraňte poslední dva znaky.
+- Pokud řetězec začíná na 'cb', nahraďte tento prefix za 'aa' a odstraňte poslední znak.
+- Pokud řetězec začíná na 'ca', nahraďte tento prefix za 'bb' a na konec připojte 'c'.
+- Pokud je koncovka řetězce 'cc', nahraďte ji za 'b' a na začátek vložte 'a'.
+- Pokud řetězec začíná na 'aa', odstraňte první znak.
+- Pokud řetězec obsahuje 'abc', nahraďte první výskyt za 'cab'.
+- Pokud řetězec obsahuje 'bca', odstraňte první výskyt úplně.
+- Pokud řetězec končí na 'ba', nahraďte to za 'ab'.
+- Pokud řetězec začíná na 'cc', odstraňte první dva znaky.
+- Pokud řetězec obsahuje 'acb', nahraďte první výskyt jeho obrácenou verzí ('bca').
+- Pokud řetězec končí na 'ca', odstraňte poslední znak.
+- Pokud řetězec začíná na 'bb', odstraňte druhý znak.
+- Pokud řetězec končí na 'aa', nahraďte to za 'cc'.
+- Pokud řetězec obsahuje 'ca' (nikoli na začátku), odstraňte první výskyt nalezený za prvním znakem.
+- Pokud řetězec obsahuje sudý počet 'b' (a alespoň jedno 'b'), připojte na konec 'ab'.
+- Pokud je délka řetězce větší než 15, odstraňte prostřední znak.
+- Pokud řetězec začíná na 'ac', nahraďte první dva znaky za 'zz'.

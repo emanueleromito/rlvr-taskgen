@@ -1,0 +1,81 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    prompt_templates[0]: '"1 pasos" in the example shows number agreement error: ''pasos'' is plural,
+      so it should be ''1 paso'' to match singular. The draft uses ''{simulation_steps} pasos'', which
+      will produce ungrammatical output when the value is 1. This makes the sentence unnatural in Galician.
+      The rest of the translation is accurate and natural, but this flaw affects correctness in real usage.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: prompt_templates[0]
+    from: 'Como quedará este taboleiro do Xogo da Vida despois de {simulation_steps} pasos de simulación?
+      Supón unha veciñanza de Moore e unha topoloxía con envolvemento. Responde como un array de arrays
+      que representen as filas do taboleiro de arriba cara abaixo en formato JSON. (Un taboleiro baleiro
+      de 3x3 tería este aspecto: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    to: 'Como quedará este taboleiro do Xogo da Vida despois de {simulation_steps} paso(s) de simulación?
+      Supón unha veciñanza de Moore e unha topoloxía con envolvemento. Responde como un array de arrays
+      que representen as filas do taboleiro de arriba cara abaixo en formato JSON. (Un taboleiro baleiro
+      de 3x3 tería este aspecto: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    reason: '"1 pasos" in the example shows number agreement error: ''pasos'' is plural, so it should
+      be ''1 paso'' to match singular. The draft uses ''{simulation_steps} pasos'', which will produce
+      ungrammatical output when the value is 1. This makes the sentence unnatural in Galician. The rest
+      of the translation is accurate and natural, but this flaw affects correctness in real usage.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: prompt_templates[0]
+    from: 'Como quedará este taboleiro do Xogo da Vida despois de {simulation_steps} paso(s) de simulación?
+      Supón unha veciñanza de Moore e unha topoloxía con envolvemento. Responde como un array de arrays
+      que representen as filas do taboleiro de arriba cara abaixo en formato JSON. (Un taboleiro baleiro
+      de 3x3 tería este aspecto: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    to: 'Como quedará este taboleiro do Xogo da Vida despois de {simulation_steps} pasos de simulación?
+      Supón unha veciñanza de Moore e unha topoloxía con envolvemento. Responde como un array de arrays
+      que representen as filas do taboleiro de arriba cara abaixo en formato JSON. (Un taboleiro baleiro
+      de 3x3 tería este aspecto: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    reason: The phrase '{simulation_steps} paso(s)' is unnatural and ungrammatical in Galician. The placeholder
+      should adapt to singular or plural (e.g., '1 paso', '3 pasos'), but 'paso(s)' with parentheses is
+      not standard in Galician orthography or style. It reads as a literal translation from English and
+      would not be used by a native Galician speaker. Instead, a more natural phrasing would use plural
+      with contextually understood number (e.g., 'despois de {simulation_steps} pasos de simulación'),
+      which remains grammatical regardless of number. The use of 'array' instead of 'lista' or 'táboa'
+      is acceptable in technical contexts, but 'array de arrays' is awkward; however, it is common in
+      programming contexts, so this is forgivable. The rest of the translation is accurate and natural.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+prompt_templates:
+- 'Como quedará este taboleiro do Xogo da Vida despois de {simulation_steps} pasos de simulación? Supón
+  unha veciñanza de Moore e unha topoloxía con envolvemento. Responde como un array de arrays que representen
+  as filas do taboleiro de arriba cara abaixo en formato JSON. (Un taboleiro baleiro de 3x3 tería este
+  aspecto: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+  {board}.'

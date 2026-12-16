@@ -1,0 +1,125 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"Agħti" at the start is imperative and conflicts with the later "Issa, iddetermina"
+      which also means ''determine now''. This creates a mixed directive: the English asks to ''return''
+      the number (neutral), but the Maltese starts with ''Give'' (imperative) and then later says ''determine''.
+      The repetition of the same instruction with different verbs (Agħti... and Iddetermina) is redundant
+      and confusing. Also, ''issemmew'' (let''s call) is an unnatural phrasing for defining a term; ''istring
+      alternanti jingwadra meta...'' or ''istring alternanti huwa dawk li...'' would be more natural.
+      The phrase ''ma jkunx hemm żewġ karattri ġenb ġenb li huma ugwali'' is understandable but slightly
+      awkward; better: ''jekk l-ebda żewġ karattri konsekuttivi huma differenti''. Furthermore, ''tista’
+      tibdel'' introduces a modal (you can swap) which is not in the original imperative instruction tone.
+      The overall register is inconsistent: part is descriptive, part is command. The example strings
+      are correctly inserted and grammatical, but the structural issues remain.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Tibgħat l-aqwa numru ta’ swaps ta’ karattri biex tirendi string binarju alternanti, jew -1
+      jekk dan ma jkunx possibbli.
+
+
+      Tissejjaħ string alternanti meta ebda żewġ karattri ġenb ġenb ma jkunux ugwali. Per eżempju, l-istringijiet
+      "010" u "1010" huma alternanti, filwaqt li l-istring "0100" mhux alternanti.
+
+
+      Tista’ tivvjaġġa kwalunkwe żewġ karattri, anke jekk ma jkunux ġenb xulxin.
+
+
+      Issa, iddetermina l-aqwa numru ta’ swaps biex tirendi l-istring binarju li ġej alternanti: {string}
+
+      '
+    to: 'Oħroġ in-numru minimu ta’ swaps ta’ karattri biex tirendi string binarju alternanti, jew -1 jekk
+      dan ma jkunx possibbli.
+
+
+      Tissejjaħ string alternanti meta ebda żewġ karattri ġenb ġenb ma jkunux ugwali. Per eżempju, is-stringijiet
+      "010" u "1010" huma alternanti, filwaqt li s-string "0100" mhux alternanti.
+
+
+      Tista’ tivvjaġġa kwalunkwe żewġ karattri, anke jekk ma jkunux ġenb xulxin.
+
+
+      Issa, iddetermina n-numru minimu ta’ swaps biex tirendi s-string binarju li ġej alternanti: {string}
+
+      '
+    reason: 'The phrase ''Tibgħat'' means ''Send'' in Maltese, which is incorrect in this context; the
+      correct imperative should be ''Ibgħat'' (if formal) or ''Oħroġ'' (Produce/Return) to match ''return''
+      in programming tasks. Additionally, ''l-aqwa numru ta’ swaps'' translates to ''the best number of
+      swaps'', which is misleading; it should be ''il-minimu numru ta’ swaps'' or ''an-numru minimu ta’
+      swaps'' to reflect ''minimum number''. The back-translation confirms this error: ''best number''
+      instead of ''minimum number''. This changes the meaning of the task. Furthermore, ''istring'' and
+      ''istringijiet'' are unnatural loan adaptations; the more natural Maltese terms would be ''string''
+      (retained as is, commonly accepted) or ''mudell'' or simply using the English word in quotes. However,
+      the bigger issue is the incorrect ''best'' instead of ''minimum'', which affects task accuracy.'
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Oħroġ in-numru minimu ta’ swaps ta’ karattri biex tirendi string binarju alternanti, jew -1
+      jekk dan ma jkunx possibbli.
+
+
+      Tissejjaħ string alternanti meta ebda żewġ karattri ġenb ġenb ma jkunux ugwali. Per eżempju, is-stringijiet
+      "010" u "1010" huma alternanti, filwaqt li s-string "0100" mhux alternanti.
+
+
+      Tista’ tivvjaġġa kwalunkwe żewġ karattri, anke jekk ma jkunux ġenb xulxin.
+
+
+      Issa, iddetermina n-numru minimu ta’ swaps biex tirendi s-string binarju li ġej alternanti: {string}
+
+      '
+    to: 'Agħti l-għadd ta’ bdliet minimu ta’ karattri meħtieġa biex is-string binarju {string} jiġi alternanti,
+      jew -1 jekk ma jkunx possibbli.
+
+
+      Isemmew string alternanti meta ma jkunux hemm żewġ karattri ġenb ġenb li huma ugwali. Per eżempju,
+      is-stringijiet "010" u "1010" huma alternanti, filwaqt li "0100" mhux alternanti.
+
+
+      Tista’ tibdel kwalunkwe żewġ karattri, anke jekk ma jkunux ġenb xulxin.
+
+
+      Issa, iddetermina l-għadd minimu ta’ bdliet meħtieġa biex is-string binarju {string} jiġi alternanti.'
+    reason: 'The term ''swaps ta'' karattri'' is unnatural and not standard Maltese phrasing; ''swaps''
+      is used as an English loanword without proper Maltese translation or adaptation. The natural Maltese
+      equivalent would be ''bdliet'' or ''scambji'', but ''swaps'' here feels like a direct, unassimilated
+      borrowing. Additionally, ''tirendi'' is a misspelling of ''tirrendi'' (from ''render''), making
+      the sentence ungrammatical. Also, ''s-stringijiet'' and ''s-string'' show inconsistent and incorrect
+      Maltese pluralization and article usage: the correct form should be ''is-stringijiet'' and ''is-string''
+      (with ''is-'' as the definite article), but even then, ''string'' is an English loanword used without
+      Maltese adaptation. While loanwords are common, their integration must follow Maltese orthographic
+      and grammatical rules, which is not fully respected here. The examples confirm that when {string}
+      is replaced, the sentence structure remains awkward due to these issues.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Agħti l-għadd ta’ bdliet minimu ta’ karattri meħtieġa biex is-string binarju {string}
+  jiġi alternanti, jew -1 jekk ma jkunx possibbli.
+
+
+  Isemmew string alternanti meta ma jkunux hemm żewġ karattri ġenb ġenb li huma ugwali. Per eżempju, is-stringijiet
+  "010" u "1010" huma alternanti, filwaqt li "0100" mhux alternanti.
+
+
+  Tista’ tibdel kwalunkwe żewġ karattri, anke jekk ma jkunux ġenb xulxin.
+
+
+  Issa, iddetermina l-għadd minimu ta’ bdliet meħtieġa biex is-string binarju {string} jiġi alternanti.'

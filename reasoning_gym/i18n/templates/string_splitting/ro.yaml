@@ -1,0 +1,237 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''epuizând câte o regulă la fiecare pas'' is problematic. The word
+      ''epuizând'' (exhausting) is unnatural and misleading in this context; it suggests completing or
+      using up a rule entirely, which does not align with the intended meaning of ''applying rules in
+      order, one at a time, and cycling through them''. The correct idea is to attempt each rule in sequence
+      until one applies, then restart from rule 1 — not to ''exhaust'' a rule. A better phrasing would
+      be ''încearcă regulile pe rând'' or ''aplică regulile în ordine, una câte una''. Additionally, in
+      the example with placeholders replaced, the noun-adjective agreement is incorrect: ''2 mașină A,
+      0 mașină B și 3 mașină C'' — it should be ''2 mașini A, 0 mașini B și 3 mașini C'' (plural) or with
+      singular agreement if count is one. The current form mixes singular ''mașină'' with plural counts,
+      which is grammatically incorrect.'
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Un inginer care demontează mașini vechi are la dispoziție mașini de tip A, B și C.
+
+      El a descoperit că poate obține un lot de piese noi X, Y, Z aplicând următoarele reguli:
+
+      1. O unitate a mașinii A poate fi demontată în două unități ale piesei X și o unitate a piesei Y.
+
+      2. Două unități ale mașinii B pot fi demontate într-o unitate a piesei X.
+
+      3. Două unități ale mașinii C pot fi demontate într-o unitate a piesei Y.
+
+      4. O unitate a mașinii B și o unitate a mașinii C pot fi combinate pentru a obține o unitate a mașinii
+      A.
+
+      5. O unitate a piesei X și o unitate a piesei Y pot fi combinate pentru a obține o unitate a piesei
+      Z.
+
+
+      Având un anumit număr de mașini inițiale, sarcina ta este să aplici regulile 1-5 în ordine ciclică,
+      epuizând câte o regulă pe rând, până când nu mai poate fi aplicată nicio regulă sau până când se
+      repetă o stare (numărul de mașini și piese de fiecare tip).
+
+      După ce aplici o regulă, actualizează numărul de mașini și piese corespunzător, apoi reia procesul
+      de la regula 1.
+
+
+      Rezultatul trebuie să fie numărul de mașini și piese de fiecare tip, după aplicarea exhaustivă a
+      regulilor, în următoarea ordine: A B C X Y Z.
+
+      De exemplu, 1 0 1 5 4 3 înseamnă că ai 1 mașină A, 0 mașini B, 1 mașină C, 5 piese X, 4 piese Y
+      și 3 piese Z.
+
+
+      Acum ai {A_machine} mașină A, {B_machine} mașini B și {C_machine} mașini C. Furnizează numărul de
+      mașini și piese de fiecare tip după aplicarea regulilor de mai sus.
+
+      Atenție: Aplică regulile de cel mult {max_iterations} ori. Dacă regulile nu mai pot fi aplicate
+      sau ai atins numărul maxim de iterații, oprește-te și furnizează numărul curent de mașini și piese
+      de fiecare tip.'
+    to: 'Un inginer care demontează mașini vechi are la dispoziție mașini de tip A, B și C.
+
+      El a descoperit că poate obține un lot de piese noi X, Y, Z aplicând următoarele reguli:
+
+      1. O unitate a mașinii A poate fi demontată în două unități ale piesei X și o unitate a piesei Y.
+
+      2. Două unități ale mașinii B pot fi demontate într-o unitate a piesei X.
+
+      3. Două unități ale mașinii C pot fi demontate într-o unitate a piesei Y.
+
+      4. O unitate a mașinii B și o unitate a mașinii C pot fi combinate pentru a obține o unitate a mașinii
+      A.
+
+      5. O unitate a piesei X și o unitate a piesei Y pot fi combinate pentru a obține o unitate a piesei
+      Z.
+
+
+      Având un anumit număr de mașini inițiale, sarcina ta este să aplici regulile 1-5 în ordine ciclică,
+      verificând pe rând dacă fiecare regulă poate fi aplicată. Dacă o regulă poate fi aplicată, aplic-o
+      o singură dată, actualizează numărul de mașini și piese, apoi reia procesul de la regula 1. Continuă
+      acest proces până când nicio regulă nu mai poate fi aplicată sau până când se repetă o stare (numărul
+      de mașini și piese de fiecare tip).
+
+
+      Rezultatul trebuie să fie numărul de mașini și piese de fiecare tip, după aplicarea regulilor, în
+      următoarea ordine: A B C X Y Z.
+
+      De exemplu, 1 0 1 5 4 3 înseamnă că ai 1 mașină A, 0 mașini B, 1 mașină C, 5 piese X, 4 piese Y
+      și 3 piese Z.
+
+
+      Acum ai {A_machine} mașină{plural_A} A, {B_machine} mașină{plural_B} B și {C_machine} mașină{plural_C}
+      C. Furnizează numărul de mașini și piese de fiecare tip după aplicarea regulilor de mai sus.
+
+      Atenție: Aplică regulile de cel mult {max_iterations} ori. Dacă regulile nu mai pot fi aplicate
+      sau ai atins numărul maxim de iterații, oprește-te și furnizează numărul curent de mașini și piese
+      de fiecare tip.'
+    reason: The phrase 'epuizând câte o regulă pe rând' is problematic because 'epuizând' (exhausting)
+      does not clearly convey the intended meaning of 'applying rules in order until no longer applicable'
+      and may confuse the solver. The correct instruction is to cycle through rules 1-5 in order, trying
+      each one in turn (restarting from rule 1 after each application), not to 'exhaust' a rule in the
+      sense of applying it repeatedly until it can't be used anymore. The English original says 'continuously
+      cycle through the rules 1-5... exhausting one rule at a time', which is ambiguous but clarified
+      by 'restart the process from rule 1 after you make use of a rule'. The Romanian draft misrepresents
+      this logic by implying that each rule must be applied as many times as possible before moving on,
+      which contradicts the required behavior. Additionally, in the example with '2 mașină A', the noun
+      'mașină' should be 'mașini' to agree with the plural count '2', so the grammar fails in context.
+      The phrase '{A_machine} mașină A' is ungrammatical when {A_machine} > 1; it should adjust for number
+      agreement.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Un inginer care demontează mașini vechi are la dispoziție mașini de tip A, B și C.
+
+      El a descoperit că poate obține un lot de piese noi X, Y, Z aplicând următoarele reguli:
+
+      1. O unitate a mașinii A poate fi demontată în două unități ale piesei X și o unitate a piesei Y.
+
+      2. Două unități ale mașinii B pot fi demontate într-o unitate a piesei X.
+
+      3. Două unități ale mașinii C pot fi demontate într-o unitate a piesei Y.
+
+      4. O unitate a mașinii B și o unitate a mașinii C pot fi combinate pentru a obține o unitate a mașinii
+      A.
+
+      5. O unitate a piesei X și o unitate a piesei Y pot fi combinate pentru a obține o unitate a piesei
+      Z.
+
+
+      Având un anumit număr de mașini inițiale, sarcina ta este să aplici regulile 1-5 în ordine ciclică,
+      verificând pe rând dacă fiecare regulă poate fi aplicată. Dacă o regulă poate fi aplicată, aplic-o
+      o singură dată, actualizează numărul de mașini și piese, apoi reia procesul de la regula 1. Continuă
+      acest proces până când nicio regulă nu mai poate fi aplicată sau până când se repetă o stare (numărul
+      de mașini și piese de fiecare tip).
+
+
+      Rezultatul trebuie să fie numărul de mașini și piese de fiecare tip, după aplicarea regulilor, în
+      următoarea ordine: A B C X Y Z.
+
+      De exemplu, 1 0 1 5 4 3 înseamnă că ai 1 mașină A, 0 mașini B, 1 mașină C, 5 piese X, 4 piese Y
+      și 3 piese Z.
+
+
+      Acum ai {A_machine} mașină{plural_A} A, {B_machine} mașină{plural_B} B și {C_machine} mașină{plural_C}
+      C. Furnizează numărul de mașini și piese de fiecare tip după aplicarea regulilor de mai sus.
+
+      Atenție: Aplică regulile de cel mult {max_iterations} ori. Dacă regulile nu mai pot fi aplicate
+      sau ai atins numărul maxim de iterații, oprește-te și furnizează numărul curent de mașini și piese
+      de fiecare tip.'
+    to: 'Un inginer care demontează mașini vechi are la dispoziție mașini de tip A, B și C.
+
+      El a descoperit că poate obține un lot de piese noi X, Y, Z aplicând următoarele reguli:
+
+      1. O unitate a mașinii A poate fi demontată în două unități ale piesei X și o unitate a piesei Y.
+
+      2. Două unități ale mașinii B pot fi demontate într-o unitate a piesei X.
+
+      3. Două unități ale mașinii C pot fi demontate într-o unitate a piesei Y.
+
+      4. O unitate a mașinii B și o unitate a mașinii C pot fi combinate pentru a obține o unitate a mașinii
+      A.
+
+      5. O unitate a piesei X și o unitate a piesei Y pot fi combinate pentru a obține o unitate a piesei
+      Z.
+
+
+      Având un anumit număr de mașini inițiale, sarcina ta este să aplici regulile 1-5 în ordine ciclică,
+      epuizând câte o regulă la fiecare pas, până când nicio regulă nu mai poate fi aplicată sau până
+      când se repetă o stare (numărul de mașini și piese de fiecare tip). După aplicarea unei reguli,
+      actualizează numărul de mașini și piese, apoi reia procesul de la regula 1.
+
+
+      Rezultatul trebuie să fie numărul de mașini și piese de fiecare tip, după aplicarea exhaustivă a
+      regulilor, în următoarea ordine: A B C X Y Z.
+
+      De exemplu, 1 0 1 5 4 3 înseamnă că ai 1 mașină A, 0 mașini B, 1 mașină C, 5 piese X, 4 piese Y
+      și 3 piese Z.
+
+
+      Acum ai {A_machine} mașină A, {B_machine} mașină B și {C_machine} mașină C. Furnizează numărul de
+      mașini și piese de fiecare tip după aplicarea regulilor de mai sus.
+
+      Atenție: Aplică regulile de cel mult {max_iterations} ori. Dacă regulile nu mai pot fi aplicate
+      sau ai atins numărul maxim de iterații, oprește-te și furnizează numărul curent de mașini și piese
+      de fiecare tip.'
+    reason: placeholders ['A_machine', 'B_machine', 'C_machine', 'max_iterations', 'plural_A', 'plural_B',
+      'plural_C'] != English ['A_machine', 'B_machine', 'C_machine', 'max_iterations'] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Un inginer care demontează mașini vechi are la dispoziție mașini de tip A, B și C.
+
+  El a descoperit că poate obține un lot de piese noi X, Y, Z aplicând următoarele reguli:
+
+  1. O unitate a mașinii A poate fi demontată în două unități ale piesei X și o unitate a piesei Y.
+
+  2. Două unități ale mașinii B pot fi demontate într-o unitate a piesei X.
+
+  3. Două unități ale mașinii C pot fi demontate într-o unitate a piesei Y.
+
+  4. O unitate a mașinii B și o unitate a mașinii C pot fi combinate pentru a obține o unitate a mașinii
+  A.
+
+  5. O unitate a piesei X și o unitate a piesei Y pot fi combinate pentru a obține o unitate a piesei
+  Z.
+
+
+  Având un anumit număr de mașini inițiale, sarcina ta este să aplici regulile 1-5 în ordine ciclică,
+  epuizând câte o regulă la fiecare pas, până când nicio regulă nu mai poate fi aplicată sau până când
+  se repetă o stare (numărul de mașini și piese de fiecare tip). După aplicarea unei reguli, actualizează
+  numărul de mașini și piese, apoi reia procesul de la regula 1.
+
+
+  Rezultatul trebuie să fie numărul de mașini și piese de fiecare tip, după aplicarea exhaustivă a regulilor,
+  în următoarea ordine: A B C X Y Z.
+
+  De exemplu, 1 0 1 5 4 3 înseamnă că ai 1 mașină A, 0 mașini B, 1 mașină C, 5 piese X, 4 piese Y și 3
+  piese Z.
+
+
+  Acum ai {A_machine} mașină A, {B_machine} mașină B și {C_machine} mașină C. Furnizează numărul de mașini
+  și piese de fiecare tip după aplicarea regulilor de mai sus.
+
+  Atenție: Aplică regulile de cel mult {max_iterations} ori. Dacă regulile nu mai pot fi aplicate sau
+  ai atins numărul maxim de iterații, oprește-te și furnizează numărul curent de mașini și piese de fiecare
+  tip.'

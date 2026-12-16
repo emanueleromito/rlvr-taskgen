@@ -1,0 +1,249 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'esaurendo una regola alla volta' is problematic because 'esaurendo'
+      (exhausting) does not clearly convey the intended meaning of 'applying rules in order until no longer
+      applicable'. In context, it could be misinterpreted as 'using up' rules rather than systematically
+      cycling through them. The correct instruction is to cycle through rules 1-5 in order, applying each
+      if possible, restarting from rule 1 after each application — but 'esaurendo' fails to communicate
+      this cycling mechanism clearly. Additionally, 'esaurendo una regola alla volta' is not idiomatic
+      in this context and may confuse the solver about the rule priority and iteration process. The back-translation
+      shows 'exhausting one rule at a time', which is not standard phrasing and confirms the unnaturalness.
+      The rest of the translation is accurate and natural, but this key phrase distorts the procedural
+      logic.
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Un ingegnere specializzato nello smantellamento dispone di vecchie macchine A, B e C.
+
+      Ha scoperto che può ottenere un lotto di nuovi componenti X, Y, Z applicando le seguenti regole:
+
+      1. Una unità della macchina A può essere smontata in due unità del componente X e una unità del
+      componente Y.
+
+      2. Due unità della macchina B possono essere smontate in una unità del componente X.
+
+      3. Due unità della macchina C possono essere smontate in una unità del componente Y.
+
+      4. Una unità della macchina B e una unità della macchina C possono essere combinate per formare
+      una unità della macchina A.
+
+      5. Una unità del componente X e una unità del componente Y possono essere combinate per formare
+      una unità del componente Z.
+
+
+      Dato un certo numero iniziale di macchine, il tuo compito è applicare ciclicamente le regole da
+      1 a 5, esaurendone una alla volta, finché non è più possibile applicare alcuna regola o finché non
+      si ripete uno stato (ovvero i conteggi di ciascun tipo di macchina e componente).
+
+      Dopo aver applicato una regola, aggiorna i conteggi di ciascuna macchina e componente e ricomincia
+      il processo dalla regola 1.
+
+
+      Il risultato finale deve essere il conteggio di ciascuna macchina e componente nell''ordine seguente:
+      A B C X Y Z.
+
+      Ad esempio, 1 0 1 5 4 3 significa che hai 1 macchina A, 0 macchine B, 1 macchina C, 5 componenti
+      X, 4 componenti Y e 3 componenti Z.
+
+
+      Ora hai {A_machine} macchina A, {B_machine} macchine B e {C_machine} macchine C. Fornisci il conteggio
+      di ciascuna macchina e componente dopo aver applicato le regole sopra descritte.
+
+      Nota: Applica le regole al massimo {max_iterations} volte. Se non è più possibile applicare alcuna
+      regola o se hai raggiunto il numero massimo di iterazioni, interrompi il processo e fornisci i conteggi
+      attuali di ciascuna macchina e componente.'
+    to: 'Un ingegnere specializzato nello smantellamento dispone di vecchie macchine A, B e C.
+
+      Ha scoperto che può ottenere un lotto di nuovi componenti X, Y, Z applicando le seguenti regole:
+
+      1. Una unità della macchina A può essere smontata in due unità del componente X e una unità del
+      componente Y.
+
+      2. Due unità della macchina B possono essere smontate in una unità del componente X.
+
+      3. Due unità della macchina C possono essere smontate in una unità del componente Y.
+
+      4. Una unità della macchina B e una unità della macchina C possono essere combinate per formare
+      una unità della macchina A.
+
+      5. Una unità del componente X e una unità del componente Y possono essere combinate per formare
+      una unità del componente Z.
+
+
+      Dato un certo numero iniziale di macchine, il tuo compito è applicare ciclicamente le regole da
+      1 a 5, verificando in ordine se ciascuna può essere applicata. Ogni volta che una regola viene applicata,
+      aggiorna i conteggi delle macchine e dei componenti e ricomincia il ciclo dalla regola 1. Continua
+      finché non è più possibile applicare alcuna regola o finché uno stato (ovvero i conteggi di ciascun
+      tipo di macchina e componente) si ripete.
+
+
+      Il risultato finale deve essere il conteggio di ciascuna macchina e componente nell''ordine seguente:
+      A B C X Y Z.
+
+      Ad esempio, 1 0 1 5 4 3 significa che hai 1 macchina A, 0 macchine B, 1 macchina C, 5 componenti
+      X, 4 componenti Y e 3 componenti Z.
+
+
+      Ora hai {A_machine} macchina A, {B_machine} macchine B e {C_machine} macchine C. Fornisci il conteggio
+      di ciascuna macchina e componente dopo aver applicato le regole sopra descritte.
+
+      Nota: Applica le regole al massimo {max_iterations} volte. Se non è più possibile applicare alcuna
+      regola o se hai raggiunto il numero massimo di iterazioni, interrompi il processo e fornisci i conteggi
+      attuali di ciascuna macchina e componente.'
+    reason: The phrase 'esaurendone una alla volta' is problematic because it suggests that each rule
+      must be applied until it can no longer be applied before moving to the next, which contradicts the
+      intended meaning of cycling through rules 1-5 in order, applying each only once per cycle before
+      restarting from rule 1. The correct instruction is to 'cycle through rules 1-5, applying each in
+      turn and returning to rule 1 after any rule is used', not to exhaust each rule completely. This
+      misrepresents the rule application logic. Additionally, 'esaurendone una alla volta' is ambiguous
+      and not standard phrasing in Italian for this context, making it unnatural and misleading.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Un ingegnere specializzato nello smantellamento dispone di vecchie macchine A, B e C.
+
+      Ha scoperto che può ottenere un lotto di nuovi componenti X, Y, Z applicando le seguenti regole:
+
+      1. Una unità della macchina A può essere smontata in due unità del componente X e una unità del
+      componente Y.
+
+      2. Due unità della macchina B possono essere smontate in una unità del componente X.
+
+      3. Due unità della macchina C possono essere smontate in una unità del componente Y.
+
+      4. Una unità della macchina B e una unità della macchina C possono essere combinate per formare
+      una unità della macchina A.
+
+      5. Una unità del componente X e una unità del componente Y possono essere combinate per formare
+      una unità del componente Z.
+
+
+      Dato un certo numero iniziale di macchine, il tuo compito è applicare ciclicamente le regole da
+      1 a 5, verificando in ordine se ciascuna può essere applicata. Ogni volta che una regola viene applicata,
+      aggiorna i conteggi delle macchine e dei componenti e ricomincia il ciclo dalla regola 1. Continua
+      finché non è più possibile applicare alcuna regola o finché uno stato (ovvero i conteggi di ciascun
+      tipo di macchina e componente) si ripete.
+
+
+      Il risultato finale deve essere il conteggio di ciascuna macchina e componente nell''ordine seguente:
+      A B C X Y Z.
+
+      Ad esempio, 1 0 1 5 4 3 significa che hai 1 macchina A, 0 macchine B, 1 macchina C, 5 componenti
+      X, 4 componenti Y e 3 componenti Z.
+
+
+      Ora hai {A_machine} macchina A, {B_machine} macchine B e {C_machine} macchine C. Fornisci il conteggio
+      di ciascuna macchina e componente dopo aver applicato le regole sopra descritte.
+
+      Nota: Applica le regole al massimo {max_iterations} volte. Se non è più possibile applicare alcuna
+      regola o se hai raggiunto il numero massimo di iterazioni, interrompi il processo e fornisci i conteggi
+      attuali di ciascuna macchina e componente.'
+    to: 'Un ingegnere specializzato nello smantellamento dispone di vecchie macchine A, B e C.
+
+      Ha scoperto che può ottenere un lotto di nuovi componenti X, Y, Z applicando le seguenti regole:
+
+      1. Una unità della macchina A può essere smontata in due unità del componente X e una unità del
+      componente Y.
+
+      2. Due unità della macchina B possono essere smontate in una unità del componente X.
+
+      3. Due unità della macchina C possono essere smontate in una unità del componente Y.
+
+      4. Una unità della macchina B e una unità della macchina C possono essere combinate per formare
+      una unità della macchina A.
+
+      5. Una unità del componente X e una unità del componente Y possono essere combinate per formare
+      una unità del componente Z.
+
+
+      Dato un certo numero iniziale di macchine, il tuo compito è applicare ciclicamente le regole da
+      1 a 5, esaurendo una regola alla volta. Ogni volta che una regola viene applicata, aggiorna i conteggi
+      delle macchine e dei componenti e ricomincia il ciclo dalla regola 1. Continua finché non è più
+      possibile applicare alcuna regola o finché uno stato (ovvero i conteggi di ciascun tipo di macchina
+      e componente) si ripete.
+
+
+      Il risultato finale deve essere il conteggio di ciascuna macchina e componente nell''ordine seguente:
+      A B C X Y Z.
+
+      Ad esempio, 1 0 1 5 4 3 significa che hai 1 macchina A, 0 macchine B, 1 macchina C, 5 componenti
+      X, 4 componenti Y e 3 componenti Z.
+
+
+      Ora hai {A_machine} macchine A, {B_machine} macchine B e {C_machine} macchine C. Fornisci il conteggio
+      di ciascuna macchina e componente dopo aver applicato le regole sopra descritte.
+
+      Nota: Applica le regole al massimo {max_iterations} volte. Se non è più possibile applicare alcuna
+      regola o se hai raggiunto il numero massimo di iterazioni, interrompi il processo e fornisci i conteggi
+      attuali di ciascuna macchina e componente.'
+    reason: The phrase 'verificando in ordine se ciascuna può essere applicata' in the Italian draft implies
+      checking whether each rule can be applied in sequence, but does not clearly convey the required
+      behavior of 'exhausting one rule at a time' and restarting from rule 1 after each application, as
+      specified in the English source. The English source emphasizes cycling through rules 1-5 and restarting
+      from rule 1 after every rule application, which is critical for correct interpretation. The Italian
+      version instead suggests a cyclic check for applicability without clearly requiring that once a
+      rule is applied, the cycle must restart from rule 1 — this could lead to a different interpretation
+      (e.g., continuing to rule 2, 3, etc., without restart). Additionally, in the example, '2 macchina
+      A' is ungrammatical; it should be '2 macchine A' to agree in number. The plural 'macchine' is correctly
+      used later in the same sentence ('0 macchine B'), making the singular 'macchina A' inconsistent
+      and incorrect.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Un ingegnere specializzato nello smantellamento dispone di vecchie macchine A, B e
+  C.
+
+  Ha scoperto che può ottenere un lotto di nuovi componenti X, Y, Z applicando le seguenti regole:
+
+  1. Una unità della macchina A può essere smontata in due unità del componente X e una unità del componente
+  Y.
+
+  2. Due unità della macchina B possono essere smontate in una unità del componente X.
+
+  3. Due unità della macchina C possono essere smontate in una unità del componente Y.
+
+  4. Una unità della macchina B e una unità della macchina C possono essere combinate per formare una
+  unità della macchina A.
+
+  5. Una unità del componente X e una unità del componente Y possono essere combinate per formare una
+  unità del componente Z.
+
+
+  Dato un certo numero iniziale di macchine, il tuo compito è applicare ciclicamente le regole da 1 a
+  5, esaurendo una regola alla volta. Ogni volta che una regola viene applicata, aggiorna i conteggi delle
+  macchine e dei componenti e ricomincia il ciclo dalla regola 1. Continua finché non è più possibile
+  applicare alcuna regola o finché uno stato (ovvero i conteggi di ciascun tipo di macchina e componente)
+  si ripete.
+
+
+  Il risultato finale deve essere il conteggio di ciascuna macchina e componente nell''ordine seguente:
+  A B C X Y Z.
+
+  Ad esempio, 1 0 1 5 4 3 significa che hai 1 macchina A, 0 macchine B, 1 macchina C, 5 componenti X,
+  4 componenti Y e 3 componenti Z.
+
+
+  Ora hai {A_machine} macchine A, {B_machine} macchine B e {C_machine} macchine C. Fornisci il conteggio
+  di ciascuna macchina e componente dopo aver applicato le regole sopra descritte.
+
+  Nota: Applica le regole al massimo {max_iterations} volte. Se non è più possibile applicare alcuna regola
+  o se hai raggiunto il numero massimo di iterazioni, interrompi il processo e fornisci i conteggi attuali
+  di ciascuna macchina e componente.'

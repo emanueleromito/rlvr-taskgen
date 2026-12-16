@@ -1,0 +1,53 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Dokuz farklı blok türü vardır: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C)
+
+  1. Bir [A], bir [B] ve bir [C] birleştirilerek bir {{A}} oluşturulabilir.
+
+  2. Bir [A] ve bir [B] birleştirilerek bir {{C}} oluşturulabilir.
+
+  3. Bir [B] ve bir [C] birleştirilerek bir {{B}} oluşturulabilir.
+
+  4. İki [C] birleştirilerek bir {{C}} oluşturulabilir.
+
+  5. Bir {{A}} ve bir {{C}} birleştirilerek bir (A) ve bir (B) oluşturulabilir.
+
+  6. İki {{B}} birleştirilerek bir (C) oluşturulabilir.
+
+
+  Belirli sayıda başlangıç blokları verildiğinde, yukarıdaki 1-6 numaralı kuralları sırasıyla uygulayarak
+  yeni bloklar sentezlemeniz gerekmektedir. Kurallar artık uygulanamaz hale gelene veya bir durum (her
+  blok türünün sayısı) tekrarlanıncaya kadar devam edin.
+
+  Eğer bir durum tekrarlanırsa, cevap tekrarlanmadan önceki durumdur!
+
+
+  Çıktı, yukarıda listelenen sırayla kurallar uygulandıktan sonra her blok türünün sayısı olmalıdır.
+
+  Örneğin 1 0 3 0 2 0 0 0 1, 1 [A] 0 [B] 3 [C] 0 {{A}} 2 {{B}} 0 {{C}} 0 (A) 0 (B) 1 (C) anlamına gelir.
+
+
+  Şimdi elinizde {A_square} [A], {B_square} [B] ve {C_square} [C] blokları bulunmaktadır. Yukarıdaki kuralları
+  uyguladıktan sonra her blok türünün sayısını verin.
+
+  Not: Kuralları en fazla {max_iterations} kez uygulayın. Kurallar artık uygulanamaz hale gelirse veya
+  maksimum tekrar sayısına ulaşırsanız durun ve mevcut sayıları verin.'

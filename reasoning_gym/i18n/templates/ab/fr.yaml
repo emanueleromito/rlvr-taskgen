@@ -1,0 +1,92 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: "Le système A::B utilise 4 jetons : `A#`, `#A`, `B#` et `#B`.\n\nUn programme A::B est une suite\
+      \ de jetons. Exemple :\n\n    B# A# #B #A B#\n\nPour *exécuter* un programme, on réécrit les jetons\
+      \ voisins selon les règles suivantes :\n\n    A# #A ... s'efface ... rien\n    A# #B ... devient\
+      \ ... #B A#\n    B# #A ... devient ... #A B#\n    B# #B ... s'efface ... rien\n\nAutrement dit,\
+      \ dès que deux jetons voisins ont leur '#' en vis-à-vis,\non les réécrit selon la règle correspondante.\n\
+      \nVoici le programme à considérer :\n\n{program}\n\nDonnez l'état final du programme.\n"
+    to: "Le système A::B utilise 4 jetons : `A#`, `#A`, `B#` et `#B`.\n\nUn programme A::B est une séquence\
+      \ de jetons. Exemple :\n\n    B# A# #B #A B#\n\nPour *calculer* un programme, on réécrit les jetons\
+      \ voisins en appliquant les règles suivantes :\n\n    A# #A ... devient ... rien\n    A# #B ...\
+      \ devient ... #B A#\n    B# #A ... devient ... #A B#\n    B# #B ... devient ... rien\n\nEn d'autres\
+      \ termes, dès que deux jetons voisins ont leur '#' face à face, on les réécrit selon la règle correspondante.\n\
+      \nVoici le programme à considérer :\n\n{program}\n\nRetournez l'état final du programme."
+    reason: '''s''efface ... rien'' and ''devient ... #B A#'' are inconsistent in structure and wording
+      compared to the original. The original uses ''becomes'' and ''nothing'' in a parallel structure
+      across all rules. The French draft uses ''s''efface'' (disappears) for two rules and ''devient''
+      (becomes) for the others, which breaks the parallelism. Additionally, ''rien'' (nothing) is not
+      the standard way to express ''nothing'' in this technical context — ''aucun jeton'' or simply leaving
+      it blank would be clearer. The phrase ''en vis-à-vis'' is acceptable but slightly less precise than
+      ''facing each-other'' in the context of directional tokens. The back-translation shows ''disappears''
+      and ''nothing'', which do not match the original''s consistent ''becomes ... nothing''. This could
+      confuse students about whether the meaning is deletion or transformation. The instruction ''Donnez
+      l''état final'' is acceptable, but the overall rule presentation lacks the clarity and consistency
+      of the English original.'
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: "Le système A::B utilise 4 jetons : `A#`, `#A`, `B#` et `#B`.\n\nUn programme A::B est une suite\
+      \ de jetons. Exemple :\n\n    B# A# #B #A B#\n\nPour *exécuter* un programme, on réécrit les jetons\
+      \ voisins selon les règles suivantes :\n\n    A# #A ... s'efface ... rien\n    A# #B ... devient\
+      \ ... #B A#\n    B# #A ... devient ... #A B#\n    B# #B ... s'efface ... rien\n\nAutrement dit,\
+      \ dès que deux jetons voisins ont leur '#' en vis-à-vis,\non les réécrit selon la règle correspondante.\n\
+      \nVoici le programme à considérer :\n\n{program}\n\nDonnez l'état final du programme.\n"
+    to: "Le système A::B utilise 4 jetons : `A#`, `#A`, `B#` et `#B`.\n\nUn programme A::B est une séquence\
+      \ de jetons. Exemple :\n\n    B# A# #B #A B#\n\nPour *calculer* un programme, on réécrit les jetons\
+      \ voisins en appliquant les règles suivantes :\n\n    A# #A ... devient ... rien\n    A# #B ...\
+      \ devient ... #B A#\n    B# #A ... devient ... #A B#\n    B# #B ... devient ... rien\n\nEn d'autres\
+      \ termes, dès que deux jetons voisins ont leur '#' face à face, on les réécrit selon la règle correspondante.\n\
+      \nVoici le programme à considérer :\n\n{program}\n\nRetournez l'état final du programme."
+    reason: '''s''efface ... rien'' and ''devient ... #B A#'' are inconsistent in structure and wording
+      compared to the original. The original uses ''becomes'' and ''nothing'' in a parallel structure
+      across all rules. The French draft uses ''s''efface'' (disappears) for two rules and ''devient''
+      (becomes) for the others, which breaks the parallelism. Additionally, ''rien'' (nothing) is not
+      the standard way to express ''nothing'' in this technical context — ''aucun jeton'' or simply leaving
+      it blank would be clearer. The phrase ''en vis-à-vis'' is acceptable but slightly less precise than
+      ''facing each-other'' in the context of directional tokens. The back-translation shows ''disappears''
+      and ''nothing'', which do not match the original''s consistent ''becomes ... nothing''. This could
+      confuse students about whether the meaning is deletion or transformation. The instruction ''Donnez
+      l''état final'' is acceptable, but the overall rule presentation lacks the clarity and consistency
+      of the English original.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: "Le système A::B utilise 4 jetons : `A#`, `#A`, `B#` et `#B`.\n\nUn programme A::B\
+  \ est une séquence de jetons. Exemple :\n\n    B# A# #B #A B#\n\nPour *calculer* un programme, on réécrit\
+  \ les jetons voisins en appliquant les règles suivantes :\n\n    A# #A ... devient ... rien\n    A#\
+  \ #B ... devient ... #B A#\n    B# #A ... devient ... #A B#\n    B# #B ... devient ... rien\n\nEn d'autres\
+  \ termes, dès que deux jetons voisins ont leur '#' face à face, on les réécrit selon la règle correspondante.\n\
+  \nVoici le programme à considérer :\n\n{program}\n\nRetournez l'état final du programme."

@@ -1,0 +1,122 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-15
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-15'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-15
+    harness: wording_harness v2.2
+  - event: repair
+    date: '2026-12-15'
+    round: 1
+    path: question_template
+    from: 'Jums dots šāds {rows} x {cols} binārais matrica:
+
+      {grid}
+
+
+      Sala ir 1 ciparu (kas apzīmē sauszemi) kopa, kas savienota četros virzienos (horizontāli vai vertikāli).
+
+      Var pieņemt, ka matricas visi četri malējie elementi ir ūdens.
+
+
+      Salas platība ir šajā salā esošo šūnu ar vērtību 1 skaits.
+
+
+      Atgrieziet lielāko salas platību dotajā matricā. Ja salu nav, atgrieziet 0.
+
+      '
+    to: 'Jums dots šāds {rows} x {cols} binārais rindu masīvs:
+
+      {grid}
+
+
+      Sala ir vieninieku grupa, kas savienota horizontāli vai vertikāli.
+
+      Var pieņemt, ka visas matricas malas ir ūdens.
+
+
+      Salas platība ir šajā salā esošo šūnu ar vērtību 1 skaits.
+
+
+      Atgrieziet lielāko salas platību dotajā masīvā. Ja salu nav, atgrieziet 0.
+
+      '
+    reason: The word 'matrica' should be 'matrica' in feminine form but is used with masculine agreement;
+      however, the main error is 'malējie elementi' which incorrectly translates 'edges' — it should be
+      'malas' (sides/edges), not 'elements on the edges'. Also 'četros virzienos' is slightly unnatural;
+      better would be 'horizontāli un vertikāli savienotas'. Furthermore, '1 ciparu kopa' is awkward —
+      'vieninieku grupa' is more natural in Latvian for 'group of 1s'. The phrase 'matricas visi četri
+      malējie elementi ir ūdens' falsely implies that only the corner elements are water, not the entire
+      boundary. The original says 'all four edges... are surrounded by water', so it should state that
+      the entire perimeter is water. Thus, the meaning is distorted.
+  - event: repair
+    date: '2026-12-15'
+    round: 2
+    path: question_template
+    from: 'Jums dots šāds {rows} x {cols} binārais rindu masīvs:
+
+      {grid}
+
+
+      Sala ir vieninieku grupa, kas savienota horizontāli vai vertikāli.
+
+      Var pieņemt, ka visas matricas malas ir ūdens.
+
+
+      Salas platība ir šajā salā esošo šūnu ar vērtību 1 skaits.
+
+
+      Atgrieziet lielāko salas platību dotajā masīvā. Ja salu nav, atgrieziet 0.
+
+      '
+    to: 'Jums dots šāds {rows} x {cols} binārās matricas režģis:
+
+      {grid}
+
+
+      Sala ir vieninieku (zemes) grupa, kas savienota četrās virzienos (horizontāli vai vertikāli).
+
+      Var pieņemt, ka visas matricas malas ir ūdens.
+
+
+      Salas platība ir šajā salā esošo šūnu ar vērtību 1 skaits.
+
+
+      Atgrieziet lielāko salas platību dotajā matricas režģī. Ja salu nav, atgrieziet 0.
+
+      '
+    reason: The Latvian draft uses 'rindu masīvs' which is an incorrect translation of 'matrix' in this
+      context; the correct term should be 'matrica'. The phrase 'binārais rindu masīvs' sounds unnatural
+      and technically inaccurate in Latvian for a 2D grid — 'rindu masīvs' suggests a 1D array of rows,
+      not a matrix. The correct and natural term would be 'binārā matrica'. This affects clarity and register,
+      making it sound unprofessional and potentially confusing for a student.
+  - event: model_check
+    date: '2026-12-15'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Jums dots šāds {rows} x {cols} binārās matricas režģis:
+
+  {grid}
+
+
+  Sala ir vieninieku (zemes) grupa, kas savienota četrās virzienos (horizontāli vai vertikāli).
+
+  Var pieņemt, ka visas matricas malas ir ūdens.
+
+
+  Salas platība ir šajā salā esošo šūnu ar vērtību 1 skaits.
+
+
+  Atgrieziet lielāko salas platību dotajā matricas režģī. Ja salu nav, atgrieziet 0.
+
+  '

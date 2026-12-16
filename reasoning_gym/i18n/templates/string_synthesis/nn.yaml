@@ -1,0 +1,55 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.2 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.2
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.2
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Det finst ni ulike blokktypar: [A] [B] [C] {{A}} {{B}} {{C}} (A) (B) (C)
+
+  1. Ein [A], ein [B] og ein [C] kan setjast saman til ein {{A}}.
+
+  2. Ein [A] og ein [B] kan setjast saman til ein {{C}}.
+
+  3. Ein [B] og ein [C] kan setjast saman til ein {{B}}.
+
+  4. To [C] kan setjast saman til ein {{C}}.
+
+  5. Ein {{A}} og ein {{C}} kan setjast saman til ein (A) og ein (B).
+
+  6. To {{B}} kan setjast saman til ein (C).
+
+
+  Gjeve eit visst tal på startblokker, skal du gå gjennom reglane 1–6 ovanfor og setje saman nye blokker
+  til det ikkje er fleire reglar som kan brukast, eller til ein tilstand (tal på kvar blokktype) blir
+  gjenteken.
+
+  Dersom ein tilstand blir gjenteken, er svaret tilstanden før gjentakinga!
+
+
+  Resultatet skal vere talet på kvar blokktype etter at reglane er brukte i den rekkjefølgja dei er oppførte
+  ovanfor.
+
+  Til dømes tyder 1 0 3 0 2 0 0 0 1 at du har 1 [A], 0 [B], 3 [C], 0 {{A}}, 2 {{B}}, 0 {{C}}, 0 (A), 0
+  (B) og 1 (C).
+
+
+  No har du {A_square} [A], {B_square} [B] og {C_square} [C]. Gje talet på kvar blokktype etter at reglane
+  ovanfor er brukte.
+
+  Merk: Bruk reglane høgst {max_iterations} gonger. Viss reglane ikkje kan brukast vidare, eller viss
+  du har nådd det maksimale talet på iterasjonar, stoppar du og gjev dei noverande tala.'
