@@ -29,7 +29,7 @@ IGNORE_META = {"language"}
 # They must still be present in both; only their text is not compared.
 WORDING_META = {"manipulate_matrix": {"instruction"}, "string_manipulation": {"selected_rules"}}
 # T6 tasks: non-English items draw words from reasoning_gym/data/words/<lang>.txt.
-WORD_TASKS = {"spell_backward", "letter_counting", "word_sequence_reversal", "word_sorting", "letter_jumble", "group_anagrams", "word_ladder"}
+WORD_TASKS = {"caesar_cipher", "spell_backward", "letter_counting", "word_sequence_reversal", "word_sorting", "letter_jumble", "group_anagrams", "word_ladder"}
 
 
 def _shape(v):

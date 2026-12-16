@@ -3,6 +3,7 @@
 No non-English templates are drafted yet, so the tests copy en.yaml under another language
 code in a temp template root: the wording stays English, the words come from the list.
 """
+import re
 import shutil
 import unicodedata
 
@@ -126,3 +127,33 @@ def test_color_cube_colors(tmp_path, monkeypatch):
         assert b["answer"] == f"COL-{a['answer']}"
         assert b["metadata"] == a["metadata"]
         assert it.score_answer(b["answer"].upper(), b) == 1.0
+
+
+def test_caesar_cipher_az_only(tmp_path, monkeypatch):
+    def edit(d):
+        d["question_template"] = "CAESAR-MARKER {cipher_text} END"
+
+    _fake_lang(tmp_path, monkeypatch, "caesar_cipher", edit)
+    en = reasoning_gym.create_dataset("caesar_cipher", size=30, seed=42)
+    it = reasoning_gym.create_dataset("caesar_cipher", size=30, seed=42, language="it")
+    for a, b in zip(en, it):
+        m = b["metadata"]
+        assert set(m) == set(a["metadata"])
+        assert re.fullmatch("[A-Z]+( [A-Z]+)*", b["answer"])
+        assert m["cipher_text"] == it._caesar_encrypt(b["answer"], m["rotation"])
+        assert m["num_words"] == len(b["answer"].split())
+        assert b["question"] == f"CAESAR-MARKER {m['cipher_text']} END"
+        assert it.score_answer(b["answer"], b) == 1.0
+
+
+def test_caesar_cipher_refuses_other_scripts(tmp_path, monkeypatch):
+    import yaml
+
+    root = tmp_path / "tpl"
+    shutil.copytree(i18n.TEMPLATES_DIR / "caesar_cipher", root / "caesar_cipher")
+    (root / "caesar_cipher" / "uk.yaml").write_text(
+        (root / "caesar_cipher" / "en.yaml").read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    monkeypatch.setattr(i18n, "TEMPLATES_DIR", root)
+    with pytest.raises(ValueError):
+        reasoning_gym.create_dataset("caesar_cipher", size=5, seed=42, language="uk")

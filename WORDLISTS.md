@@ -31,15 +31,41 @@ Per task, non-English path:
   `c67bf56b…`; all languages 50/50 gold answers score 1.0 at lengths 3, 4, 5.
 - Answers are compared after NFC; Greek final sigma: `ς` and `σ` both accepted in spell_backward.
 - Not converted: **figlet_font** (pyfiglet draws ASCII only), **sentence_reordering** (needs a
-  licensed sentence source), **caesar_cipher** (alphabet choice open).
+  licensed sentence source). caesar_cipher converted 2026-12-16 (see below).
+
+## Decided 2026-12-16 (user)
+
+- **caesar_cipher: A-Z shift only.** Non-English plain text is a random sequence of words from
+  the language list, keeping only words written in a-z, so every letter is shifted. Not offered
+  for bg, el, mk, uk (lists have no a-z words: other scripts) nor ga, mt, nn (no list).
+  a-z words per list: from 34% (cs) to 100% (eu); bg, el, mk, uk 0.
+- **ga, mt, nn: skipped for the list-based tasks for now.** No list found (see SOURCES.md);
+  those three languages get no W6 list tasks. color_cube_rotation and acre need no list and
+  stay open to all 35.
+- **Names and offensive words: kept.** The lists are not filtered; prompts may show personal
+  names, brand names or offensive words.
 
 ## Still open
 
-1. Sentence source for sentence_reordering (Tatoeba or UD; licence not yet read at the primary file).
-2. caesar_cipher: shift over A-Z only, or over each language's alphabet.
-3. ga, mt, nn: leave W6 unsupported, or look for more sources.
-4. No name filter and no offensive-word filter yet.
-5. Upstream English files (`words3to10.txt`, `words.csv`, `anagrams.jsonl`) still have no recorded source or licence.
+1. Sentence source for sentence_reordering. Tatoeba read 2026-12-16 (downloads page and terms
+   of use): sentences are CC BY 2.0 FR by default, part also CC0 (separate per-language CC0
+   files, not for every language); attribution = the author's username (detailed export has a
+   Username column, no licence column); no rule found on machine-translated or AI-written
+   sentences (FAQ and guidelines not read). Counts on the stats page (no date shown) range from
+   699 (mt), 1,760 (bs), 2,636 (sq), 3,103 (ga), 3,618 (sl) to 997,623 (it). Not adopted.
+2. Upstream English files (`words3to10.txt`, `words.csv`, `anagrams.jsonl`) still have no
+   recorded source or licence.
+
+## acre and GPL-3.0 (read 2026-12-16)
+
+Upstream `reasoning_gym/induction/acre/` says "Culled and Adapted from
+https://github.com/WellyZhang/ACRE, Licensed under GPL-3.0". That repo's LICENSE is GPL-3.0
+and its README has no separate licence for code or data. Its `src/dataset/blicket.py` and
+`const.py` have the same classes (BlicketView, BlicketQuestion, OnOffOff, OnOnOff, serialize),
+the same constant names and values, and its `src/render/data/all.json` the same 8 colours x
+2 materials x 3 shapes = 48 objects. So the acre code is GPL-3.0-derived code inside an
+Apache-2.0 repo. Not settled: whether the generated prompts carry any GPL obligation (not
+legal advice; not read in the GPL FAQ). The task stays converted; drafting waits for the user.
 
 ## What upstream uses (`reasoning_gym/data/`)
 

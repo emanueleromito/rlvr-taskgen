@@ -14,11 +14,11 @@ Levels: `·` no file, `1` model draft flagged, `2` model check pass (same-model 
 | W3 | nothing new (games and puzzles) | 20 | 20 | 699 | 146 | 0 | 553 | 0 |
 | W4 | nothing new (grids, graphs, symbol strings) | 29 | 29 | 1013 | 182 | 0 | 831 | 0 |
 | W5 | number format policy per language (T4) | 12 | 12 | 0 | 0 | 0 | 0 | 0 |
-| W6 | word lists per language (T6) | 12 | 9 | 0 | 0 | 0 | 0 | 0 |
+| W6 | word lists per language (T6) | 12 | 10 | 0 | 0 | 0 | 0 | 0 |
 | W7 | T4 plus a math notation policy (algebra, calculus) | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
 | W8 | name lists and grammar-aware templates (prose, stories, logic text) | 14 | 12 | 0 | 0 | 0 | 0 | 0 |
 | W9 | not translated | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **all** | | 106 | 98 | | | | | |
+| **all** | | 106 | 99 | | | | | |
 
 ## Converted tasks by language
 
@@ -37,6 +37,7 @@ Levels: `·` no file, `1` model draft flagged, `2` model check pass (same-model 
 | binary_matrix | W4 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | bitwise_arithmetic | W2 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 1 | 1 | 3 | 1 | 3 | 3 | 1 | 1 | 3 | 1 | 1 | 1 | 1 | 1 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 |
 | boxnet | W8 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| caesar_cipher | W6 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | calendar_arithmetic | W5 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | chain_sum | W2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | circuit_logic | W3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 1 | 3 | 3 | 3 | 1 | 3 | 1 | 3 | 1 | 3 | 3 | 1 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 1 | 1 | 3 | 3 | 3 | 3 | 3 | 3 |
@@ -125,7 +126,7 @@ Levels: `·` no file, `1` model draft flagged, `2` model check pass (same-model 
 
 ## Planned, not converted yet
 
-- **W6** (3): `sentence_reordering`, `caesar_cipher`, `figlet_font`
+- **W6** (2): `sentence_reordering`, `figlet_font`
 - **W8** (2): `gsm_symbolic`, `zebra_puzzles`
 - **W9** (3): `codeio`, `composite`, `number_sequence`
 
@@ -137,7 +138,7 @@ Levels: `·` no file, `1` model draft flagged, `2` model check pass (same-model 
 - `color_cube_rotation` (W6): answer is the colour word from the template's colors list (16 base forms)
 - `figlet_font` (W6): stays English for now: pyfiglet fonts draw ASCII only; option: A-Z-only words for Latin-script languages
 - `sentence_reordering` (W6): open: needs a licensed sentence source per language (e.g. Tatoeba; licence not yet read)
-- `caesar_cipher` (W6): open: shift over A-Z only or over each language's alphabet
+- `caesar_cipher` (W6): A-Z shift only (decided 2026-12-16): plain text = random a-z words from the list; not for bg, el, mk, uk (no a-z words) nor ga, mt, nn (no list)
 - `group_anagrams` (W6): non-English: anagram groups built from the language word list (groups of 2+)
 - `boxnet` (W8): colour names inside the action format move(box_color, ...)
 - `zebra_puzzles` (W8): cannot run on this Windows machine (pycosat)
