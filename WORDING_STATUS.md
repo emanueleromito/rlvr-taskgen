@@ -11,20 +11,21 @@ Levels: `·` no file, `1` model draft flagged, `2` model check pass (same-model 
 |---|---|---|---|---|---|---|---|---|
 | W1 | nothing new | 1 | 1 | 35 | 15 | 0 | 19 | 1 |
 | W2 | nothing new (integer arithmetic) | 10 | 10 | 350 | 56 | 0 | 294 | 0 |
-| W3 | nothing new (games and puzzles) | 20 | 20 | 693 | 146 | 0 | 547 | 0 |
-| W4 | nothing new (grids, graphs, symbol strings) | 29 | 29 | 985 | 177 | 0 | 808 | 0 |
+| W3 | nothing new (games and puzzles) | 20 | 20 | 699 | 146 | 0 | 553 | 0 |
+| W4 | nothing new (grids, graphs, symbol strings) | 29 | 29 | 1013 | 182 | 0 | 831 | 0 |
 | W5 | number format policy per language (T4) | 12 | 12 | 0 | 0 | 0 | 0 | 0 |
-| W6 | word lists per language (T6) | 12 | 0 | 0 | 0 | 0 | 0 | 0 |
+| W6 | word lists per language (T6) | 12 | 9 | 0 | 0 | 0 | 0 | 0 |
 | W7 | T4 plus a math notation policy (algebra, calculus) | 5 | 5 | 0 | 0 | 0 | 0 | 0 |
 | W8 | name lists and grammar-aware templates (prose, stories, logic text) | 14 | 12 | 0 | 0 | 0 | 0 | 0 |
 | W9 | not translated | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **all** | | 106 | 89 | | | | | |
+| **all** | | 106 | 98 | | | | | |
 
 ## Converted tasks by language
 
 | Task | Wave | bg | bs | ca | cs | da | de | el | es | et | eu | fi | fr | ga | gl | hr | hu | is | it | lt | lv | mk | mt | nb | nl | nn | pl | pt | ro | sk | sl | sq | sr | sv | tr | uk |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ab | W4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 1 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 1 | 3 | 3 | 3 | 3 |
+| acre | W6 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | advanced_geometry | W5 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | aiw | W8 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | arc_1d | W4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
@@ -40,6 +41,7 @@ Levels: `·` no file, `1` model draft flagged, `2` model check pass (same-model 
 | chain_sum | W2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | circuit_logic | W3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 1 | 3 | 3 | 3 | 1 | 3 | 1 | 3 | 1 | 3 | 3 | 1 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 1 | 1 | 3 | 3 | 3 | 3 | 3 | 3 |
 | coin_flip | W5 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| color_cube_rotation | W6 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | complex_arithmetic | W5 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | count_bits | W2 | 3 | 3 | 3 | 3 | 1 | 3 | 1 | 3 | 1 | 1 | 3 | 3 | 1 | 1 | 3 | 3 | 1 | 3 | 1 | 1 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 1 | 3 | 3 |
 | count_primes | W2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
@@ -53,10 +55,11 @@ Levels: `·` no file, `1` model draft flagged, `2` model check pass (same-model 
 | family_relationships | W8 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | fraction_simplification | W2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | futoshiki | W3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 1 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 |
-| game_of_life | W4 | 1 | 3 | 3 | 1 | 3 | 1 | 1 | 3 | 3 | 3 | 3 | · | 1 | 1 | 3 | 3 | 1 | 1 | 1 | 1 | 1 | 1 | 3 | 1 | 3 | 1 | · | 1 | 1 | 1 | 1 | 3 | 3 | 3 | 1 |
+| game_of_life | W4 | 1 | 3 | 3 | 1 | 3 | 1 | 1 | 3 | 3 | 3 | 3 | 3 | 1 | 1 | 3 | 3 | 1 | 1 | 1 | 1 | 1 | 1 | 3 | 1 | 3 | 1 | 1 | 1 | 1 | 1 | 1 | 3 | 3 | 3 | 1 |
 | game_of_life_halting | W4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | gcd | W2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | graph_color | W4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+| group_anagrams | W6 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | intermediate_integration | W7 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | isomorphic_strings | W4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | jugs | W3 | 3 | 3 | 3 | 1 | 3 | 1 | 3 | 1 | 1 | 1 | 3 | 3 | 1 | 3 | 1 | 1 | 1 | 1 | 1 | 1 | 3 | 1 | 1 | 3 | 3 | 3 | 3 | 1 | 1 | 3 | 1 | 3 | 3 | 1 | 1 |
@@ -66,13 +69,15 @@ Levels: `·` no file, `1` model draft flagged, `2` model check pass (same-model 
 | largest_island | W4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | lcm | W2 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | leg_counting | W8 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| letter_counting | W6 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| letter_jumble | W6 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | list_functions | W4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | mahjong_puzzle | W8 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| manipulate_matrix | W4 | 1 | 1 | 1 | 3 | 1 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 1 | 3 | 1 | 3 | 3 | 3 | 1 | 3 | 3 | 1 | 1 | 3 | · | · | · | 3 | 1 | · | 3 | 1 |
+| manipulate_matrix | W4 | 1 | 1 | 1 | 3 | 1 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 1 | 3 | 1 | 3 | 3 | 3 | 1 | 3 | 3 | 1 | 1 | 3 | · | · | 1 | 3 | 1 | 1 | 3 | 1 |
 | maze | W3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | mini_sudoku | W3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 |
 | modulo_grid | W4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
-| n_queens | W3 | 3 | 3 | 1 | 1 | · | 1 | 1 | 1 | 3 | 3 | 3 | 1 | 1 | 1 | 1 | 3 | · | 3 | 1 | 1 | 3 | 3 | · | 1 | · | 1 | 1 | 1 | 1 | 1 | 1 | 3 | 1 | 3 | 1 |
+| n_queens | W3 | 3 | 3 | 1 | 1 | 3 | 1 | 1 | 1 | 3 | 3 | 3 | 1 | 1 | 1 | 1 | 3 | 3 | 3 | 1 | 1 | 3 | 3 | 3 | 1 | 3 | 1 | 1 | 1 | 1 | 1 | 1 | 3 | 1 | 3 | 1 |
 | needle_haystack | W8 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | number_filtering | W5 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | number_format | W5 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
@@ -89,7 +94,7 @@ Levels: `·` no file, `1` model draft flagged, `2` model check pass (same-model 
 | propositional_logic | W3 | 1 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 1 | 3 | 1 | 1 | 1 | 3 | 3 | 3 | 1 | 3 | 3 | 1 | 3 | 3 | 3 | 1 | 3 | 1 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 |
 | puzzle24 | W3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | quantum_lock | W8 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| ransom_note | W4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | · | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 1 | 3 | 3 | 3 | 3 | 3 | 3 |
+| ransom_note | W4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 1 | 3 | 3 | 3 | 3 | 3 | 3 |
 | rearc | W4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | rectangle_count | W4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | rotate_matrix | W4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
@@ -97,35 +102,43 @@ Levels: `·` no file, `1` model draft flagged, `2` model check pass (same-model 
 | rubiks_cube | W3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 |
 | rush_hour | W3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | self_reference | W8 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| shortest_path | W4 | 3 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | · | 1 | 1 | 3 | 1 | 3 | 1 | 1 | 1 | 1 | 1 | 3 | 1 | 3 | 1 | 1 |
+| shortest_path | W4 | 3 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 3 | 1 | 1 | 3 | 1 | 3 | 1 | 1 | 1 | 1 | 1 | 3 | 1 | 3 | 1 | 1 |
 | simple_equations | W7 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | simple_geometry | W5 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | simple_integration | W7 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | sokoban | W3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+| spell_backward | W6 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | spiral_matrix | W4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | string_insertion | W4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
-| string_manipulation | W4 | 1 | · | · | 1 | · | 1 | · | · | 1 | 1 | · | 1 | · | · | 1 | 1 | · | 1 | · | · | · | 1 | · | 1 | 1 | · | · | · | · | · | · | · | 1 | · | 1 |
-| string_splitting | W4 | 1 | 1 | 3 | 3 | 3 | 1 | 1 | 3 | 3 | 1 | 1 | 3 | 1 | 1 | 1 | 3 | 1 | 1 | 1 | 1 | 1 | 1 | 3 | 1 | · | 1 | 3 | 1 | 3 | 1 | 3 | 1 | 3 | 1 | 3 |
+| string_manipulation | W4 | 1 | 3 | 3 | 1 | 3 | 1 | 3 | 3 | 1 | 1 | 3 | 1 | 1 | 3 | 1 | 1 | 3 | 1 | 3 | 3 | 3 | 1 | 3 | 1 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 1 |
+| string_splitting | W4 | 1 | 1 | 3 | 3 | 3 | 1 | 1 | 3 | 3 | 1 | 1 | 3 | 1 | 1 | 1 | 3 | 1 | 1 | 1 | 1 | 1 | 1 | 3 | 1 | 1 | 1 | 3 | 1 | 3 | 1 | 3 | 1 | 3 | 1 | 3 |
 | string_synthesis | W4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 |
 | sudoku | W3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 1 | 3 | 3 | 3 | 3 |
 | survo | W3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
 | syllogism | W8 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | time_intervals | W5 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
-| tower_of_hanoi | W3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 1 | 3 | 1 | 3 | 3 | · | 1 | 1 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 |
-| tsumego | W3 | 3 | 3 | 1 | 3 | 3 | 3 | 1 | 3 | 1 | 1 | 3 | 1 | 1 | 1 | 3 | 1 | 3 | 1 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | · | 1 | 3 | 1 | 3 |
+| tower_of_hanoi | W3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 1 | 3 | 1 | 3 | 3 | 3 | 1 | 1 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 |
+| tsumego | W3 | 3 | 3 | 1 | 3 | 3 | 3 | 1 | 3 | 1 | 1 | 3 | 1 | 1 | 1 | 3 | 1 | 3 | 1 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 1 | 3 | 3 | 3 | 3 | 3 | 1 | 3 | 1 | 3 |
+| word_ladder | W6 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| word_sequence_reversal | W6 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| word_sorting | W6 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 
 ## Planned, not converted yet
 
-- **W6** (12): `letter_counting`, `spell_backward`, `word_sorting`, `sentence_reordering`, `group_anagrams`, `letter_jumble`, `caesar_cipher`, `word_sequence_reversal`, `figlet_font`, `word_ladder`, `color_cube_rotation`, `acre`
+- **W6** (3): `sentence_reordering`, `caesar_cipher`, `figlet_font`
 - **W8** (2): `gsm_symbolic`, `zebra_puzzles`
 - **W9** (3): `codeio`, `composite`, `number_sequence`
 
 ## Notes
 
 - `power_function` (W5): moved from W2: decimal bases and e notation need the number policy (T4)
-- `word_ladder` (W6): answers come from an English dictionary; may need a per-language word graph or stay English
-- `acre` (W6): objects described by English colour, material and shape words
-- `color_cube_rotation` (W6): answer is a colour name
+- `word_ladder` (W6): non-English: words of length 3-5 from the language list, pairs drawn from the largest connected component; upper-case answers (Turkish dotted I handled)
+- `acre` (W6): GPL-3.0-adapted upstream code (header in acre.py); labels and 48 object phrases are template keys; non-English scoring is exact (no partial credit)
+- `color_cube_rotation` (W6): answer is the colour word from the template's colors list (16 base forms)
+- `figlet_font` (W6): stays English for now: pyfiglet fonts draw ASCII only; option: A-Z-only words for Latin-script languages
+- `sentence_reordering` (W6): open: needs a licensed sentence source per language (e.g. Tatoeba; licence not yet read)
+- `caesar_cipher` (W6): open: shift over A-Z only or over each language's alphabet
+- `group_anagrams` (W6): non-English: anagram groups built from the language word list (groups of 2+)
 - `boxnet` (W8): colour names inside the action format move(box_color, ...)
 - `zebra_puzzles` (W8): cannot run on this Windows machine (pycosat)
 - `codeio` (W9): not deterministic upstream (same seed, different output)

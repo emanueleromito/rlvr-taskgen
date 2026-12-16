@@ -8,6 +8,8 @@ from typing import Any, Optional
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..data import read_data_file
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
+from ..i18n.words import load_words, nfc
 
 DATASET_NAME = "spell_backward"
 
@@ -21,9 +23,11 @@ class SpellBackwardConfig:
     seed: Optional[int] = None
     data_file: str = "words3to10.txt"
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE  # non-English: words from data/words/<language>.txt, data_file ignored
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_word_len > 0, "min_word_len must be positive"
         assert self.max_word_len >= self.min_word_len, "max_word_len must be >= min_word_len"
 
@@ -34,8 +38,12 @@ class SpellBackwardDataset(ProceduralDataset):
     def __init__(self, config: SpellBackwardConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
 
+        self.templates = load_templates(DATASET_NAME, config.language)
         # Load and preprocess text
-        text = read_data_file(self.config.data_file)
+        if config.language == DEFAULT_LANGUAGE:
+            text = read_data_file(self.config.data_file)
+        else:  # T6: the word is part of the problem, so it comes from the language's own list
+            text = "\n".join(load_words(config.language))
         self.words = [
             word.strip()
             for word in text.splitlines()
@@ -51,7 +59,7 @@ class SpellBackwardDataset(ProceduralDataset):
         answer = word[::-1]
 
         return {
-            "question": f"Spell this word backward (example: sun -> nus): {word}",
+            "question": self.templates["question_template"].format(word=word),
             "answer": answer,
             "metadata": {
                 "source_dataset": DATASET_NAME,
@@ -71,6 +79,12 @@ class SpellBackwardDataset(ProceduralDataset):
             try:
                 expected_answer = expected_answer.lower()
                 answer = answer.lower()
+                if self.config.language != DEFAULT_LANGUAGE:
+                    # T8: compare in NFC; Greek: reversing moves final sigma to the front, so
+                    # sigma forms are treated as one letter
+                    expected_answer, answer = nfc(expected_answer), nfc(answer)
+                    if self.config.language == "el":
+                        expected_answer, answer = expected_answer.replace("ς", "σ"), answer.replace("ς", "σ")
                 if expected_answer == answer:
                     return 1.0
                 else:

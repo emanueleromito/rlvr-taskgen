@@ -3,7 +3,9 @@
 
 For each converted task and each language that has a template file:
   - same seed and index => metadata equal to English, ignoring the key "language"   (contract 2, T1)
-    and the text (not the presence) of keys listed in WORDING_META for that task
+    and the text (not the presence) of keys listed in WORDING_META for that task;
+    for WORD_TASKS (T6: the words are the problem) only the shape of the metadata is compared
+    (same keys at every depth, same value types), since the words come from each language's list
   - the gold answer scores 1.0 with the task's own scorer, in every language        (contract 3, T4/T5)
   - the question differs from the English one                                       (T9)
 
@@ -26,6 +28,16 @@ IGNORE_META = {"language"}
 # Metadata keys (at any depth) that upstream fills with prompt wording, so they are translated.
 # They must still be present in both; only their text is not compared.
 WORDING_META = {"manipulate_matrix": {"instruction"}, "string_manipulation": {"selected_rules"}}
+# T6 tasks: non-English items draw words from reasoning_gym/data/words/<lang>.txt.
+WORD_TASKS = {"spell_backward", "letter_counting", "word_sequence_reversal", "word_sorting", "letter_jumble", "group_anagrams", "word_ladder"}
+
+
+def _shape(v):
+    if isinstance(v, dict):
+        return {k: _shape(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [type(v).__name__] + sorted({json.dumps(_shape(x), sort_keys=True) for x in v})
+    return type(v).__name__
 
 
 def _strip(v, keys):
@@ -39,6 +51,8 @@ def _strip(v, keys):
 def norm(meta, task: str = "") -> str:
     meta = {k: v for k, v in (meta or {}).items() if k not in IGNORE_META}
     meta = _strip(meta, WORDING_META.get(task, set()))
+    if task in WORD_TASKS:
+        meta = _shape(meta)
     return json.dumps(meta, sort_keys=True, ensure_ascii=False, default=repr)
 
 

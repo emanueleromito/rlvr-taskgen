@@ -8,13 +8,8 @@ from typing import Optional
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..data import read_data_file
 from ..factory import ProceduralDataset, register_dataset
-
-QUESTION_TEMPLATE = """Solve the following problem.
-
-Provide you answer as a comma-separated list of words with a space after the comma.
-
-Reverse this list of words: {words}
-"""
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
+from ..i18n.words import load_words
 
 
 DATASET_NAME = "word_sequence_reversal"
@@ -28,9 +23,11 @@ class WordSequenceReversalConfig:
     max_words: int = 8  # Maximum words in list
     seed: Optional[int] = None
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE  # non-English: words from data/words/<language>.txt (T6)
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_words > 0, "min_words must be positive"
         assert self.max_words >= self.min_words, "max_words must be >= min_words"
 
@@ -41,10 +38,14 @@ class WordSequenceReversalDataset(ProceduralDataset):
     def __init__(self, config: WordSequenceReversalConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
 
-        # Load and preprocess text
-        text = read_data_file("in_the_year_2889.txt")
-        # Extract words and clean them to contain only alphanumeric characters
-        self.words = [word for word in re.findall(r"\b\w+\b", text) if word.isalnum()]
+        self.templates = load_templates(DATASET_NAME, config.language)
+        if config.language == DEFAULT_LANGUAGE:
+            # Load and preprocess text
+            text = read_data_file("in_the_year_2889.txt")
+            # Extract words and clean them to contain only alphanumeric characters
+            self.words = [word for word in re.findall(r"\b\w+\b", text) if word.isalnum()]
+        else:
+            self.words = list(load_words(config.language))
 
     def __getitem__(self, idx: int) -> dict:
         """Generate a single word reversal task"""
@@ -63,7 +64,7 @@ class WordSequenceReversalDataset(ProceduralDataset):
         answer = ", ".join(reversed(words))
 
         return {
-            "question": f"{QUESTION_TEMPLATE.format(words=words_str)}",
+            "question": self.templates["question_template"].format(words=words_str),
             "answer": answer,
             "metadata": {
                 "source_dataset": DATASET_NAME,

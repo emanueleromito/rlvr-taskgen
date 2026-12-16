@@ -1,6 +1,6 @@
-# Number policy (proposal, W5 / T4)
+# Number policy (W5 / T4)
 
-Status: **proposal, not decided.** Applies to tasks that show or expect decimals, large numbers,
+Status: **level 1 decided 2026-12-16** (user). Answer normalisation is still open. Applies to tasks that show or expect decimals, large numbers,
 negative numbers, dates or times (wave W5 in `rlvr_tools/wording_waves.yaml`, and W7 notation).
 
 ## The problem
@@ -23,7 +23,7 @@ languages may write `−5`.
 
 ## Levels
 
-**Level 1 (recommended for now): numbers stay in upstream notation.**
+**Level 1 (decided 2026-12-16): numbers stay in upstream notation.**
 - Problem text: every number exactly as upstream prints it (`3.75`, `-12`). Formatting stays in Python.
 - Instruction: each non-English template says explicitly that the answer uses a decimal point and
   no thousands separators (task notes in `rlvr_tools/wording_tasks/<task>.yaml` tell the drafter).
@@ -55,7 +55,7 @@ languages may write `−5`.
 | calendar_arithmetic | weekday/month names: some answers are English weekday words (T5) | answer words stay English, instruction says so; shown names may become template keys |
 | W7 algebra | expressions, `**`, `C`, variable names | notation stays as upstream in every language |
 
-## Decision needed
+## Decisions
 
-1. Level 1 now, level 2 later (recommended), or level 2 from the start.
-2. Whether to add answer normalisation (U+2212, NBSP) to the scorers of W5 tasks.
+1. Done (2026-12-16): level 1 now. Level 2 can come later, as its own change with per-language scorer tests.
+2. Open: whether to add answer normalisation (U+2212, NBSP) to the scorers of W5 tasks.

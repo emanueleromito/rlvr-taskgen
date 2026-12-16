@@ -1,7 +1,45 @@
-# Word lists for W6 (survey, not decided)
+# Word lists for W6
 
-Status: **survey only. Nothing downloaded, and no licence has been re-read at its primary file yet.**
+Status: **CC BY-SA 4.0 word lists accepted 2026-12-16 (user), documented in
+`reasoning_gym/data/words/SOURCES.md`.** Built and used; see "What is built" below. The survey
+that led there follows it.
 W6 tasks need a word list or sentences per language (T6: the words are part of the problem).
+
+## What is built (2026-12-16)
+
+- `reasoning_gym/data/words/<lang>.txt`: 20,000 words per language, most frequent first, for 32
+  release languages: wordfreq 3.1.1 for 25, Hermit Dave FrequencyWords (commit `525f9b56`) for
+  bs hr sr et eu gl sq. Built by `rlvr_tools/build_wordlists.py` (filters in the script;
+  summary SHA-256 `9a9f70d2…`). Credits and licence: `reasoning_gym/data/words/SOURCES.md`.
+- **ga, mt, nn have no list**: the word tasks raise `ValueError` there and get no templates.
+- `reasoning_gym/i18n/words.py`: `has_words`, `load_words`, `nfc`.
+- English keeps the upstream data files unchanged (identity holds).
+
+Converted (English templates, non-English path uses the lists): spell_backward, letter_counting,
+word_sequence_reversal, word_sorting, letter_jumble, group_anagrams, word_ladder; also
+color_cube_rotation and acre (colour/object words are template keys, no list needed).
+
+Per task, non-English path:
+- **group_anagrams**: anagram groups (2+ words with the same sorted letters) from the list.
+  Groups per language from 398 (sk) to 1459 (sr); English upstream has 30177.
+- **word_ladder**: words of length 3-5 whose upper-case form keeps its length (drops `ß`
+  words); alphabet = the letters of the list; start/end pairs drawn from the largest connected
+  component of each length (without this, length 5 ran out of pairs in cs el hu pl sk uk). The
+  scorer still accepts any valid word of the list. Turkish upper case maps i→İ, ı→I.
+  Length-5 pair sets range from 147 (cs) to 2279 (is) words; mean chains at length 5 are
+  9.6-18.4 vs 9.5 in English. Source: `rlvr_tools/probe_word_tasks.py --seed 42`, SHA-256
+  `c67bf56b…`; all languages 50/50 gold answers score 1.0 at lengths 3, 4, 5.
+- Answers are compared after NFC; Greek final sigma: `ς` and `σ` both accepted in spell_backward.
+- Not converted: **figlet_font** (pyfiglet draws ASCII only), **sentence_reordering** (needs a
+  licensed sentence source), **caesar_cipher** (alphabet choice open).
+
+## Still open
+
+1. Sentence source for sentence_reordering (Tatoeba or UD; licence not yet read at the primary file).
+2. caesar_cipher: shift over A-Z only, or over each language's alphabet.
+3. ga, mt, nn: leave W6 unsupported, or look for more sources.
+4. No name filter and no offensive-word filter yet.
+5. Upstream English files (`words3to10.txt`, `words.csv`, `anagrams.jsonl`) still have no recorded source or licence.
 
 ## What upstream uses (`reasoning_gym/data/`)
 
@@ -39,7 +77,7 @@ unspecified licence" rule this is an open point even for English.
 - Colours: a short per-language list reviewed by native speakers (Claude must not write it, T11).
 - word_ladder needs a same-length word graph per language. Feasibility is not checked.
 
-## Decisions needed
+## Decisions (survey time)
 
-1. Is CC BY-SA word data acceptable for the project? (It must be flagged per the hard rules.)
-2. ga, mt, nn: leave W6 unsupported there, or look for more sources.
+1. CC BY-SA word data: accepted 2026-12-16, documented.
+2. ga, mt, nn: still open (above).

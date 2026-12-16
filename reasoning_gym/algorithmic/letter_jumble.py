@@ -9,17 +9,8 @@ from reasoning_gym.data import read_data_file
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
-
-QUESTION_TEMPLATE = """Your task is to unsramble words in a sentence.
-
-For each word in a sentence, the letter may have been randomly shuffled. Your task is to unscramble the words.
-
-The order of the words in the sentence is preserved. Moreover, the style of the sentence is preserved (i.e. punctuation, capitalization, new lines, etc.).
-
-Your output should be a sentence with the words unscrambled.
-
-Now, unscramble these words: {words}
-"""
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
+from ..i18n.words import load_words
 
 
 DATASET_NAME = "letter_jumble"
@@ -38,9 +29,11 @@ class LetterJumbleConfig:
     consecutive_words: bool = True  # Whether to select consecutive words from text
     seed: Optional[int] = None
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE  # non-English: words from data/words/<language>.txt (T6)
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_word_len > 0, "min_word_len must be positive"
         assert self.max_word_len >= self.min_word_len, "max_word_len must be >= min_word_len"
         assert self.min_words > 0, "min_words must be positive"
@@ -58,13 +51,16 @@ class LetterJumbleDataset(ProceduralDataset):
     def __init__(self, config: LetterJumbleConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
 
-        # Load and preprocess text
-        text = read_data_file("in_the_year_2889.txt")
+        self.templates = load_templates(DATASET_NAME, config.language)
+        if config.language == DEFAULT_LANGUAGE:
+            # Load and preprocess text
+            text = read_data_file("in_the_year_2889.txt")
+            source = re.findall(r"\b\w+\b", text)
+        else:  # no running text per language yet: the frequency-ordered word list
+            source = load_words(config.language)
         # Extract words and filter by length
         self.words = [
-            word
-            for word in re.findall(r"\b\w+\b", text)
-            if self.config.min_word_len <= len(word) <= self.config.max_word_len and word.isalpha()
+            word for word in source if self.config.min_word_len <= len(word) <= self.config.max_word_len and word.isalpha()
         ]
 
     def _scramble_word(self, word: str, corruption_level: float, rng: Random) -> str:
@@ -104,7 +100,7 @@ class LetterJumbleDataset(ProceduralDataset):
         scrambled_words = [self._scramble_word(word, corruption_level, rng) for word in selected_words]
 
         return {
-            "question": QUESTION_TEMPLATE.format(words=" ".join(scrambled_words)),
+            "question": self.templates["question_template"].format(words=" ".join(scrambled_words)),
             "answer": " ".join(selected_words),
             "metadata": {
                 "source_dataset": DATASET_NAME,

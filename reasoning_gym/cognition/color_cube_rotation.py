@@ -4,6 +4,8 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
+from ..i18n.words import nfc
 from ..utils import StrEnum
 
 
@@ -98,9 +100,11 @@ class ColorCubeRotationConfig:
     max_rotations: int = 3
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_rotations > 0, "min_rotations must be positive"
         assert self.max_rotations >= self.min_rotations, "max_rotations must be >= min_rotations"
 
@@ -110,6 +114,7 @@ class ColorCubeRotationDataset(ProceduralDataset):
 
     def __init__(self, config: ColorCubeRotationConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict:
         rng = random.Random(self.seed + idx)
@@ -138,7 +143,7 @@ class ColorCubeRotationDataset(ProceduralDataset):
 
         return {
             "question": story,
-            "answer": cube.colors[target_side].value,
+            "answer": self.templates["colors"][cube.colors[target_side].value],
             "metadata": {
                 "source_dataset": DATASET_NAME,
                 "source_index": idx,
@@ -175,26 +180,21 @@ class ColorCubeRotationDataset(ProceduralDataset):
     ) -> str:
         """Generate story describing cube state and rotations"""
         # Describe initial state
-        story_parts = ["A cube has:"]
+        t = self.templates
+        story_parts = [t["intro"]]
         for side in Side:
-            story_parts.append(f"- a {initial_state[side].value} {side.value} side")
+            story_parts.append(t["side_line"].format(color=t["colors"][initial_state[side].value], side=t["sides"][side.value]))
 
         # Describe rotations
-        rotation_templates = [
-            "The cube is rotated so that the side which was before at the {side} is now at the top.",
-            "Then the cube is rotated to bring the {side} side to the top.",
-            "After that the cube is turned to make the {side} face the top.",
-            "Now the cube is rotated to place its {side} side at the top.",
-            "Next, the {side} side is rotated to become the top face.",
-        ]
+        rotation_templates = t["rotations"]  # [0] first rotation, then rng.choice of the other 4
 
         for i, from_side in enumerate(rotations):
             template = rotation_templates[0] if i == 0 else rng.choice(rotation_templates[1:])
-            story_parts.append(f"\n{template.format(side=from_side.value)}")
+            story_parts.append(f"\n{template.format(side=t['sides'][from_side.value])}")
 
         # Ask question
-        story_parts.append(f"\nWhat is now the color of the {target_side.value} side of the cube?")
-        story_parts.append(f"Provide only the color as your final answer.")
+        story_parts.append(f"\n{t['question'].format(side=t['sides'][target_side.value])}")
+        story_parts.append(t["answer_instruction"])
 
         return "\n".join(story_parts)
 
@@ -202,8 +202,10 @@ class ColorCubeRotationDataset(ProceduralDataset):
         reward = 0.0
         if answer is not None:
             try:
-                answer_formatted = answer.strip().lower()
-                solved = answer_formatted == entry["answer"].strip().lower()
+                if self.config.language == DEFAULT_LANGUAGE:
+                    solved = answer.strip().lower() == entry["answer"].strip().lower()
+                else:
+                    solved = nfc(answer).strip().casefold() == nfc(entry["answer"]).strip().casefold()
                 if solved:
                     reward = 1.0
                 else:

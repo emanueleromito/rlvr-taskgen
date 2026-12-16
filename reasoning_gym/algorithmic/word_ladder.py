@@ -8,10 +8,17 @@ from typing import Any, Optional
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..data import get_data_file_path
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
+from ..i18n.words import load_words, nfc
 
-QUESTION_TEMPLATE = """Transform the word ladder '{start}' to '{end}' by changing one letter at a time.
-Provide your answer as a comma-separated sequence of uppercase letters without spaces.
-Each step must be a valid English word."""
+ASCII_UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+
+def upper(word: str, language: str) -> str:
+    """Upper case as the language writes it (Turkish dotted/dotless i)."""
+    if language == "tr":
+        word = word.replace("i", "\u0130").replace("\u0131", "I")
+    return word.upper()
 
 
 DATASET_NAME = "word_ladder"
@@ -27,9 +34,11 @@ class WordLadderConfig:
     max_chain_length: int = -1  # Set to -1 for shortest path or a max
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE  # non-English: words from data/words/<language>.txt (T6)
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_word_length >= 3, "min_word_length must be >= 3"
         assert self.max_word_length >= self.min_word_length, "max_word_length must be >= min_word_length"
         assert self.max_word_length <= 5, "max_word_length must be <= 5"
@@ -73,14 +82,28 @@ class WordLadderDataset(ProceduralDataset):
         self.word_graphs = {}
         self._vocabulary = None  # A large list of dictionary words to validate words against
 
-        # Load words from CSV
-        self.word_sets = self._load_words_from_csv(
-            min_length=self.config.min_word_length, max_length=self.config.max_word_length
-        )
+        self.templates = load_templates(DATASET_NAME, config.language)
+        self._alphabet = ASCII_UPPER
+        if config.language == DEFAULT_LANGUAGE:
+            # Load words from CSV
+            self.word_sets = self._load_words_from_csv(
+                min_length=self.config.min_word_length, max_length=self.config.max_word_length
+            )
+        else:  # T6: the language's own words; letters are those the words use
+            self.word_sets = self._load_words_from_list(
+                config.language, min_length=self.config.min_word_length, max_length=self.config.max_word_length
+            )
+            self._alphabet = "".join(sorted({c for ws in self.word_sets.values() for w in ws for c in w}))
 
         # Precompute word graphs for all lengths
         for length in range(self.config.min_word_length, self.config.max_word_length + 1):
             self.word_graphs[length] = self._build_word_graph(length)
+        # Start/end pairs: English draws from all words (upstream). Other lists are sparser, so random
+        # pairs are often unconnected and the dataset ran out; they draw from the largest connected group.
+        self._pair_sets = dict(self.word_sets)
+        if config.language != DEFAULT_LANGUAGE:
+            for length, graph in self.word_graphs.items():
+                self._pair_sets[length] = self._largest_component(graph)
 
         config.validate()
         super().__init__(config=config, seed=config.seed, size=config.size)
@@ -121,6 +144,37 @@ class WordLadderDataset(ProceduralDataset):
 
         return word_sets
 
+    @staticmethod
+    def _load_words_from_list(language: str, min_length: int = 3, max_length: int = 5) -> dict[int, set[str]]:
+        """Upper-cased words of the language's list, by length. Words whose length changes in upper case (ß) are left out."""
+        assert 3 <= min_length <= max_length <= 5, "Word length must be between 3 and 5 inclusive"
+        word_sets = {}
+        for word in load_words(language):
+            up = upper(word, language)
+            if min_length <= len(word) <= max_length and len(up) == len(word):
+                word_sets.setdefault(len(word), set()).add(up)
+        for length in range(min_length, max_length + 1):
+            if not word_sets.get(length):
+                raise ValueError(f"No valid words found for length {length}")
+        return word_sets
+
+    @staticmethod
+    def _largest_component(graph: dict[str, set[str]]) -> set[str]:
+        best, seen = set(), set()
+        for word in sorted(graph):
+            if word in seen:
+                continue
+            comp, queue = {word}, deque([word])
+            while queue:
+                for n in graph[queue.popleft()]:
+                    if n not in comp:
+                        comp.add(n)
+                        queue.append(n)
+            seen |= comp
+            if len(comp) > len(best):
+                best = comp
+        return best
+
     def _get_neighbors(self, word: str, word_set: set[str]) -> set[str]:
         """Get neighbors from either precomputed graph or by computing on demand"""
         # Try precomputed graph first
@@ -130,7 +184,7 @@ class WordLadderDataset(ProceduralDataset):
         # Fall back to computing neighbors directly for custom word sets
         neighbors = set()
         for i in range(len(word)):
-            for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+            for c in self._alphabet:
                 neighbor = word[:i] + c + word[i + 1 :]
                 if neighbor != word and neighbor in word_set:
                     neighbors.add(neighbor)
@@ -150,7 +204,7 @@ class WordLadderDataset(ProceduralDataset):
         for word in word_set:
             neighbors = set()
             for i in range(word_length):
-                for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+                for c in self._alphabet:
                     neighbor = word[:i] + c + word[i + 1 :]
                     if neighbor != word and neighbor in word_set:
                         neighbors.add(neighbor)
@@ -188,7 +242,7 @@ class WordLadderDataset(ProceduralDataset):
     def _generate_word_pair(self, rng: Random, length: int) -> tuple[str, str, list[str]]:
         """Simplified word pair generation"""
         word_set = self.word_sets[length]
-        words_list = sorted(word_set)
+        words_list = sorted(self._pair_sets[length])
         max_attempts = 100
 
         for _ in range(max_attempts):
@@ -219,7 +273,7 @@ class WordLadderDataset(ProceduralDataset):
             raise IndexError(f"Dataset exhausted at index {idx}. {str(e)}")
 
         return {
-            "question": QUESTION_TEMPLATE.format(start=start, end=end),
+            "question": self.templates["question_template"].format(start=start, end=end),
             "answer": ",".join(path),
             "metadata": {
                 "source_dataset": DATASET_NAME,
@@ -238,7 +292,10 @@ class WordLadderDataset(ProceduralDataset):
         if not isinstance(answer, str):
             return 0.0
 
-        answer_words = tuple(s.strip() for s in answer.upper().split(","))
+        if self.config.language == DEFAULT_LANGUAGE:
+            answer_words = tuple(s.strip() for s in answer.upper().split(","))
+        else:
+            answer_words = tuple(upper(nfc(s.strip()), self.config.language) for s in answer.split(","))
 
         metadata = entry["metadata"]
         start_word = metadata["start_word"]

@@ -15,16 +15,8 @@ from typing import Any, Optional
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..data import get_data_file_path
 from ..factory import ProceduralDataset, register_dataset
-
-QUESTION_TEMPLATE = """An anagram is a word formed by rearranging the letters of a different word, using all the original letters exactly once.
-
-Your job is to group the anagrams together. You can return the answer in any order.
-
-The output is a list of lists of strings, where each outer list contains a group of anagrams, e.g. [["eat", "tea"], ["tan", "nat"]].
-
-Group the following list of words into anagrams:
-{words}
-"""
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
+from ..i18n.words import load_words, nfc
 
 DATASET_NAME = "group_anagrams"
 
@@ -40,9 +32,11 @@ class GroupAnagramsConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE  # non-English: anagram groups from data/words/<language>.txt (T6)
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 2 <= self.min_anagram_groups <= self.max_anagram_groups, "Invalid number of anagram groups"
         assert 2 <= self.min_words_per_group <= self.max_words_per_group, "Invalid number of words per group"
 
@@ -52,8 +46,15 @@ class GroupAnagramsDataset(ProceduralDataset):
 
     def __init__(self, config: GroupAnagramsConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
-        with get_data_file_path("anagrams.jsonl").open() as f:
-            self.anagrams = [json.loads(line)["words"] for line in f]
+        self.templates = load_templates(DATASET_NAME, config.language)
+        if config.language == DEFAULT_LANGUAGE:
+            with get_data_file_path("anagrams.jsonl").open() as f:
+                self.anagrams = [json.loads(line)["words"] for line in f]
+        else:  # T6: groups of the language's own words with the same letters, in frequency order
+            groups = defaultdict(list)
+            for word in load_words(config.language):
+                groups["".join(sorted(word))].append(word)
+            self.anagrams = [g for g in groups.values() if len(g) >= 2]
 
     def _get_anagram_words(self, rng: Random, num_groups: int) -> list[str]:
         """Generate a list of words with anagrams"""
@@ -72,6 +73,8 @@ class GroupAnagramsDataset(ProceduralDataset):
         """Group anagrams together"""
 
         def _codify(word):
+            if self.config.language != DEFAULT_LANGUAGE:  # letters outside a-z
+                return "".join(sorted(word))
             code = [0] * 26
             for c in word:
                 code[ord(c) - ord("a")] += 1
@@ -91,6 +94,8 @@ class GroupAnagramsDataset(ProceduralDataset):
         if answer is not None:
             try:
                 answer = json.loads(answer)
+                if self.config.language != DEFAULT_LANGUAGE:
+                    answer = [[nfc(w) for w in group] for group in answer]
                 oracle = entry["metadata"]["solution"]
                 answer_str = json.dumps(self._sort_nested_list(answer))
                 oracle_str = json.dumps(self._sort_nested_list(oracle))
@@ -114,7 +119,7 @@ class GroupAnagramsDataset(ProceduralDataset):
         answer_str = json.dumps(answer)
 
         return {
-            "question": QUESTION_TEMPLATE.format(words=json.dumps(words)),
+            "question": self.templates["question_template"].format(words=json.dumps(words)),
             "answer": answer_str,
             "metadata": {
                 "source_dataset": DATASET_NAME,

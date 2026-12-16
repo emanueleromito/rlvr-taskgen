@@ -8,6 +8,8 @@ from typing import Any, Optional
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..data import read_data_file
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
+from ..i18n.words import load_words
 from ..utils import StrEnum
 
 
@@ -19,13 +21,6 @@ class TextTransformation(StrEnum):
     ORIGINAL = "original"
     RANDOMCASE = "randomcase"
 
-
-QUESTION_TEMPLATE = """Your task is to sort words in ascending or descending order using ASCII/Unicode ordering.
-
-Your output should be a comma-separated list of words, e.g. word_1, word_2, word_3
-
-Now, sort these words in {direction} order (using ASCII/Unicode ordering) and return them as a comma-separated list: {words}
-"""
 
 DATASET_NAME = "word_sorting"
 
@@ -41,9 +36,11 @@ class WordSortingConfig:
     transformation: TextTransformation = TextTransformation.ORIGINAL
     seed: Optional[int] = None
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE  # non-English: words from data/words/<language>.txt (T6)
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_words > 0, "min_words must be positive"
         assert self.min_words <= self.max_words, "max_words must be >= min_words"
         assert self.min_word_length > 0, "min_word_length must be positive"
@@ -57,15 +54,16 @@ class WordSortingDataset(ProceduralDataset):
     def __init__(self, config: WordSortingConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
 
-        # Load and preprocess text
-        text = read_data_file("in_the_year_2889.txt")
+        self.templates = load_templates(DATASET_NAME, config.language)
+        if config.language == DEFAULT_LANGUAGE:
+            # Load and preprocess text
+            text = read_data_file("in_the_year_2889.txt")
+            source = re.findall(r"\b\w+\b", text)
+        else:
+            source = load_words(config.language)
         # Extract unique words within length constraints
         self.words = sorted(
-            set(
-                word
-                for word in re.findall(r"\b\w+\b", text)
-                if self.config.min_word_length <= len(word) <= self.config.max_word_length
-            )
+            set(word for word in source if self.config.min_word_length <= len(word) <= self.config.max_word_length)
         )
 
     def _transform_word(self, word: str, rng: Random) -> str:
@@ -105,7 +103,9 @@ class WordSortingDataset(ProceduralDataset):
         answer = asc_words if is_ascending else desc_words
 
         return {
-            "question": QUESTION_TEMPLATE.format(direction=direction, words=", ".join(transformed_words)),
+            "question": self.templates["question_template"].format(
+                direction=self.templates["directions"][direction], words=", ".join(transformed_words)
+            ),
             "answer": ", ".join(answer),
             "metadata": {
                 "source_dataset": DATASET_NAME,

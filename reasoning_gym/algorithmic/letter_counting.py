@@ -9,6 +9,8 @@ from reasoning_gym.data import read_data_file
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
+from ..i18n.words import load_words
 
 DATASET_NAME = "letter_counting"
 
@@ -21,9 +23,11 @@ class LetterCountingConfig:
     max_words: int = 15  # Maximum words in span
     seed: Optional[int] = None
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE  # non-English: words from data/words/<language>.txt (T6)
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_words > 0, "min_words must be positive"
         assert self.max_words >= self.min_words, "max_words must be >= min_words"
 
@@ -34,10 +38,14 @@ class LetterCountingDataset(ProceduralDataset):
     def __init__(self, config: LetterCountingConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
 
-        # Load and preprocess text
-        text = read_data_file("in_the_year_2889.txt")
-        # Extract words and clean them to contain only alphanumeric characters
-        self.words = [word for word in re.findall(r"\b\w+\b", text) if word.isalnum()]
+        self.templates = load_templates(DATASET_NAME, config.language)
+        if config.language == DEFAULT_LANGUAGE:
+            # Load and preprocess text
+            text = read_data_file("in_the_year_2889.txt")
+            # Extract words and clean them to contain only alphanumeric characters
+            self.words = [word for word in re.findall(r"\b\w+\b", text) if word.isalnum()]
+        else:  # no running text per language yet: spans of the frequency-ordered word list
+            self.words = list(load_words(config.language))
 
     def __getitem__(self, idx: int) -> dict:
         """Generate a single letter counting task"""
@@ -63,7 +71,7 @@ class LetterCountingDataset(ProceduralDataset):
         count = sum(word.lower().count(target_letter) for word in span)
 
         return {
-            "question": f'How many times does the letter "{target_letter}" appear in the text: "{" ".join(span)}"?',
+            "question": self.templates["question_template"].format(letter=target_letter, text=" ".join(span)),
             "answer": str(count),
             "metadata": {
                 "source_dataset": DATASET_NAME,
