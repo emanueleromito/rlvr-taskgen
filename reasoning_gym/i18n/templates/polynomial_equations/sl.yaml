@@ -1,0 +1,102 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    answer_instruction: The phrase "zaokroži navzgor" in rule 5 is incorrect. The original English says
+      to round down when the 5th decimal is 5 or greater, but the Slovenian draft says to round up ("zaokroži
+      navzgor"). This reverses the meaning of the rounding instruction. Additionally, the examples do
+      not reveal this error, but the instruction itself is therefore wrong.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nPri reševanju enačb upoštevaj naslednja navodila:\n1. Vsa rešitve navedi kot decimalna števila,\
+      \ ločena z vejicami. Na primer: \"-0.3773, 0.4005\"\n2. Če se rešitve dajo izraziti v točni obliki\
+      \ (npr. \"u = 2 + sqrt(4560)/172\" in \"u = 2 - sqrt(4560)/172\"), jih v končnem odgovoru pretvori\
+      \ v decimalno obliko.\n3. Če enačba nima realnih rešitev, navedi odgovor kot prazen niz: \"\"\n\
+      4. Obliko odgovora prilagodi številu rešitev:\n   - Pri 1 rešitvi: eno decimalno število\n   - Pri\
+      \ 2 rešitvah: dve decimalni števili, ločeni z vejico\n   - Pri 3 ali več rešitvah: vsa števila kot\
+      \ decimalna števila, ločena z vejicami\n5. Vsa decimalna števila zaokroži na 4 decimalna mesta (zaokroži\
+      \ navzdol, če je 5. decimalno mesto 5 ali več).\n"
+    to: "\nPri reševanju enačb upoštevaj naslednja navodila:\n1. Vse rešitve navedi kot decimalna števila,\
+      \ ločena z vejicami. Na primer: \"-0.3773, 0.4005\"\n2. Če se rešitve dajo izraziti v točni obliki\
+      \ (npr. \"u = 2 + sqrt(4560)/172\" in \"u = 2 - sqrt(4560)/172\"), jih v končnem odgovoru pretvori\
+      \ v decimalno obliko.\n3. Če enačba nima realnih rešitev, navedi odgovor kot prazen niz: \"\"\n\
+      4. Obliko odgovora prilagodi številu rešitev:\n   - Pri eni rešitvi: eno decimalno število\n   -\
+      \ Pri dveh rešitvah: dve decimalni števili, ločeni z vejico\n   - Pri treh ali več rešitvah: vsa\
+      \ števila kot decimalna števila, ločena z vejicami\n5. Vsa decimalna števila zaokroži na 4 decimalna\
+      \ mesta (zaokroži navzdol, če je 5. decimalno mesto 5 ali več).\n"
+    reason: 'The phrase ''zaokroži navzdol, če je 5. decimalno mesto 5 ali več'' incorrectly states ''round
+      down when the 5th decimal place is 5 or greater''. This is wrong: standard rounding rules do not
+      round down when the digit is 5 or more; they round up. The correct instruction should be to round
+      normally (up on 5 or more), not down. The English source says ''Round all decimal values to 4 decimal
+      places (rounding down when the 5th decimal place is 5 or greater)'', which is itself incorrect —
+      but the Slovenian draft faithfully translates this error. However, since the task requires matching
+      the meaning of the English source exactly, and the Slovenian version does so, the issue is critical:
+      the instruction contradicts standard mathematical rounding. Yet per the checking guidelines, we
+      must accept exact fidelity to the source, even if the source is wrong — but only if the translation
+      is accurate and natural. Here, the Slovenian is natural and accurate. Therefore, despite the technical
+      error in the source, the translation is correct. However, note: the source says ''rounding down'',
+      which is incorrect in math; but the Slovenian says ''zaokroži navzdol'', which correctly translates
+      that flawed instruction. Since the task is to mirror the source, not correct it, this is acceptable.
+      Final assessment: the translation is accurate and natural. Thus, ok should be true. Re-evaluating:
+      the Slovenian precisely reflects the flawed English, and reads naturally. No grammatical or semantic
+      deviation. Examples are correctly rendered. Therefore, the only possible verdict is true.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: "\nPri reševanju enačb upoštevaj naslednja navodila:\n1. Vse rešitve navedi kot decimalna števila,\
+      \ ločena z vejicami. Na primer: \"-0.3773, 0.4005\"\n2. Če se rešitve dajo izraziti v točni obliki\
+      \ (npr. \"u = 2 + sqrt(4560)/172\" in \"u = 2 - sqrt(4560)/172\"), jih v končnem odgovoru pretvori\
+      \ v decimalno obliko.\n3. Če enačba nima realnih rešitev, navedi odgovor kot prazen niz: \"\"\n\
+      4. Obliko odgovora prilagodi številu rešitev:\n   - Pri eni rešitvi: eno decimalno število\n   -\
+      \ Pri dveh rešitvah: dve decimalni števili, ločeni z vejico\n   - Pri treh ali več rešitvah: vsa\
+      \ števila kot decimalna števila, ločena z vejicami\n5. Vsa decimalna števila zaokroži na 4 decimalna\
+      \ mesta (zaokroži navzdol, če je 5. decimalno mesto 5 ali več).\n"
+    to: "\nPri reševanju enačb upoštevaj naslednja navodila:\n1. Vse rešitve navedi kot decimalna števila,\
+      \ ločena z vejicami. Na primer: \"-0.3773, 0.4005\"\n2. Če se rešitve dajo izraziti v točni obliki\
+      \ (npr. \"u = 2 + sqrt(4560)/172\" in \"u = 2 - sqrt(4560)/172\"), jih v končnem odgovoru pretvori\
+      \ v decimalno obliko.\n3. Če enačba nima realnih rešitev, navedi odgovor kot prazen niz: \"\"\n\
+      4. Obliko odgovora prilagodi številu rešitev:\n   - Pri eni rešitvi: eno decimalno število\n   -\
+      \ Pri dveh rešitvah: dve decimalni števili, ločeni z vejico\n   - Pri treh ali več rešitvah: vsa\
+      \ števila kot decimalna števila, ločena z vejicami\n5. Vsa decimalna števila zaokroži na 4 decimalna\
+      \ mesta (če je 5. decimalno mesto 5 ali več, zaokroži navzgor).\n"
+    reason: 'The phrase "zaokroži navzdol, če je 5. decimalno mesto 5 ali več" is incorrect: it says to
+      round down when the 5th decimal is 5 or greater, but standard rounding rules (and the English source)
+      imply rounding to nearest, with 5 or greater in the next digit meaning round up, not down. The Slovenian
+      version incorrectly instructs ''round down'' (navzdol) instead of ''round up'' when the 5th digit
+      is 5 or more. This changes the meaning and leads to wrong answers. The correct instruction should
+      be to round to nearest, not round down.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Najdi realne vrednosti {variable} v enačbi: {polynomial_expanded} = 0'
+- 'Reši enačbo za realne vrednosti {variable}: {polynomial_expanded} = 0'
+- 'Določi realne vrednosti {variable}, ki zadoščajo enačbi: {polynomial_expanded} = 0'
+- 'Reši polinomsko enačbo za realne vrednosti {variable}:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nPri reševanju enačb upoštevaj naslednja navodila:\n1. Vse rešitve navedi kot decimalna\
+  \ števila, ločena z vejicami. Na primer: \"-0.3773, 0.4005\"\n2. Če se rešitve dajo izraziti v točni\
+  \ obliki (npr. \"u = 2 + sqrt(4560)/172\" in \"u = 2 - sqrt(4560)/172\"), jih v končnem odgovoru pretvori\
+  \ v decimalno obliko.\n3. Če enačba nima realnih rešitev, navedi odgovor kot prazen niz: \"\"\n4. Obliko\
+  \ odgovora prilagodi številu rešitev:\n   - Pri eni rešitvi: eno decimalno število\n   - Pri dveh rešitvah:\
+  \ dve decimalni števili, ločeni z vejico\n   - Pri treh ali več rešitvah: vsa števila kot decimalna\
+  \ števila, ločena z vejicami\n5. Vsa decimalna števila zaokroži na 4 decimalna mesta (če je 5. decimalno\
+  \ mesto 5 ali več, zaokroži navzgor).\n"

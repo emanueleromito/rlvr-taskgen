@@ -1,0 +1,173 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: 'The phrase ''valo vaihtuu punaisen ja vihreän välillä joka kerta, kun painat
+      nappia'' inaccurately translates the toggle behavior: it suggests the light changes between red
+      and green on every press, but not necessarily that it toggles (i.e., switches state each time).
+      The original specifies a toggle (alternating states), while ''vaihtuu ... välillä'' implies oscillation
+      without clearly conveying a state flip. A better phrasing would use ''vaihtaa tilaa'' or ''vaihtuu
+      punaisesta vihreksi tai vihreästä punaiseksi''. Also, ''nappijono'' is understandable but slightly
+      technical; ''painikkeiden painamisjärjestys'' or ''nappien painamisjono'' would be more natural.
+      However, the main issue is the imprecise description of the toggle mechanism.'
+    state_any: The translation 'kaikissa väreissä' (in all colors) does not match the intended meaning
+      of 'any' as a state option. In context, 'any' means the button works regardless of the light state
+      (i.e., in either red or green), not that it works in a composite of colors. The phrase 'kaikissa
+      väreissä' could mislead the solver into thinking the light must be in a mixed-color state. The correct
+      and natural Finnish equivalent in this context would be 'missä tahansa valotilassa' or simply 'kaikissa
+      tiloissa', but especially 'missä vain' to match the permissive modal sense of 'any'. Furthermore,
+      consistency with color terms is maintained (punainen/vihreä), but the expression 'väreissä' introduces
+      an unnecessary focus on color rather than state.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], state_any.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Edessäsi on nappeja, valo ja luku. Valo vaihtuu punaisesta vihreäksi ja takaisin aina, kun
+      painat nappia. Jokainen nappi suorittaa luvulle matemaattisen operaation, mutta operaatio voi riippua
+      valon tilasta.
+
+      Sinun tulee painaa lyhin oikea nappijono, jolla saavutat tavoiteluvun. Vastauksesi tulee olla nappien
+      kirjainten jono, eroteltuna ''→''-merkillä, esimerkiksi: A → B → C
+
+
+      Alkuarvo: {initial_value} ({initial_state})
+
+      Tavoite: {target_value}
+
+      Napit:
+
+      {buttons}'
+    to: 'Edessäsi on nappeja, valo ja luku. Valo vaihtaa tilaansa (punainen/vihreä) joka kerta, kun painat
+      nappia. Jokainen nappi suorittaa luvulle matemaattisen operaation, mutta operaatio voi riippua valon
+      tilasta.
+
+      Sinun tulee painaa lyhin mahdollinen painallusjono, jolla saavutat tavoitearvon. Vastauksesi tulee
+      olla nappien kirjainten jono, eroteltuna ''→''-merkillä, esimerkiksi: A → B → C
+
+
+      Alkuarvo: {initial_value} ({initial_state})
+
+      Tavoite: {target_value}
+
+      Napit:
+
+      {buttons}'
+    reason: 'The phrase ''valo vaihtuu punaisesta vihreäksi ja takaisin'' implies the light alternates
+      in a fixed cycle, but the original English says the light toggles on every press, which is state-based,
+      not color-based. The Finnish version should emphasize that the light toggles state (not color) on
+      each press. Also, ''lyhin oikea nappijono'' is unnatural; ''oikea'' is vague and ''nappijono'' is
+      not idiomatic. Better: ''lyhin mahdollinen painallusjono'' or ''oikea painallusjono''. The instruction
+      also uses ''tavoiteluvun'' which is acceptable, but ''tavoitearvo'' would be more consistent with
+      ''target value''. However, the main issue is the misrepresentation of the toggle mechanism.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_any
+    from: mikä tahansa
+    to: kaikissa valotiloissa
+    reason: '''mikä tahansa'' is too vague and does not match the technical meaning of ''any state''.
+      In context, it should be ''kaikissa tiloissa'' or ''missä tahansa valotilassa''. ''Mikä tahansa''
+      suggests ''whichever'' or ''whatever'', which is ambiguous and less precise. The correct register
+      should be consistent with state descriptions like ''punainen'' and ''vihreä'', so a prepositional
+      phrase like ''millä tahansa valotilalla'' or better, ''kaikissa valotiloissa'' is needed.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Edessäsi on nappeja, valo ja luku. Valo vaihtaa tilaansa (punainen/vihreä) joka kerta, kun
+      painat nappia. Jokainen nappi suorittaa luvulle matemaattisen operaation, mutta operaatio voi riippua
+      valon tilasta.
+
+      Sinun tulee painaa lyhin mahdollinen painallusjono, jolla saavutat tavoitearvon. Vastauksesi tulee
+      olla nappien kirjainten jono, eroteltuna ''→''-merkillä, esimerkiksi: A → B → C
+
+
+      Alkuarvo: {initial_value} ({initial_state})
+
+      Tavoite: {target_value}
+
+      Napit:
+
+      {buttons}'
+    to: 'Edessäsi on nappeja, valo ja luku. Valo vaihtuu punaisen ja vihreän välillä joka kerta, kun painat
+      nappia. Jokainen nappi suorittaa luvulle matemaattisen operaation, mutta operaatio voi riippua valon
+      väristä.
+
+      Sinun tulee painaa lyhin oikea nappijono, jolla luku muuttuu tavoitearvoksi. Vastauksesi tulee olla
+      nappien kirjainten jono, eroteltuna ''→''-merkillä, esimerkiksi: A → B → C
+
+
+      Alkuarvo: {initial_value} ({initial_state})
+
+      Tavoite: {target_value}
+
+      Napit:
+
+      {buttons}'
+    reason: 'The phrase ''vaihtaa tilaansa (punainen/vihreä)'' implies the light changes state to an explicit
+      color, but the original English says ''toggles between red and green'', which is a specific alternating
+      behavior. The Finnish version does not clearly convey the toggle mechanism — it only states that
+      the state changes, not that it alternates predictably between two states. This could lead to misunderstanding.
+      Additionally, ''painallusjono'' is unnatural; ''painikkeiden painamisjono'' or simply ''nappien
+      järjestys'' would be more natural. The phrase ''lyhin mahdollinen painallusjono, jolla saavutat
+      tavoitearvon'' inaccurately suggests the sequence itself achieves the target, rather than the operations
+      changing the number — minor but slightly misleading. Also, ''tavoitearvon'' appears in the example
+      text, but the placeholder {target_value} is just a number, so this creates a case-agreement issue:
+      ''saavutat tavoitearvon'' expects a noun in partitive singular, but the inserted number is not declined,
+      making the sentence ungrammatical in Finnish (e.g., ''saavutat tavoitearvon 16'' is incorrect; should
+      be ''arvo 16'' or rephrased).'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: state_any
+    from: kaikissa valotiloissa
+    to: kaikissa väreissä
+    reason: '''kaikissa valotiloissa'' is grammatically correct and accurately translated, but it is unnecessarily
+      long and formal compared to the source ''any''. In context, a more natural and concise Finnish equivalent
+      like ''missä tahansa tilassa'' or simply ''kaikissa tiloissa'' would be better. However, the main
+      issue is consistency: the color words in {initial_state} are ''punainen'' and ''vihreä'', but ''valotiloissa''
+      uses ''valo'' + ''tila'', while the state_any description avoids using the same root ''tila''. This
+      creates a terminology mismatch. For consistency, if the states are called ''punainen'' and ''vihreä'',
+      then ''any'' should be expressed as ''missä tahansa värissä'' or ''kaikissa väreissä'' to match
+      the color-based terminology, not ''valotiloissa'' (light states), which shifts to a more abstract
+      term. Thus, the terminology is inconsistent with the color words used elsewhere.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_templates:
+- 'Edessäsi on nappeja, valo ja luku. Valo vaihtuu punaisen ja vihreän välillä joka kerta, kun painat
+  nappia. Jokainen nappi suorittaa luvulle matemaattisen operaation, mutta operaatio voi riippua valon
+  väristä.
+
+  Sinun tulee painaa lyhin oikea nappijono, jolla luku muuttuu tavoitearvoksi. Vastauksesi tulee olla
+  nappien kirjainten jono, eroteltuna ''→''-merkillä, esimerkiksi: A → B → C
+
+
+  Alkuarvo: {initial_value} ({initial_state})
+
+  Tavoite: {target_value}
+
+  Napit:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (kun {state})'
+operation_add: Lisää
+operation_subtract: Vähennä
+operation_multiply: Kerro
+state_red: punainen
+state_green: vihreä
+state_any: kaikissa väreissä

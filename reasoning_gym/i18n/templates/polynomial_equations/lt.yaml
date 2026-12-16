@@ -1,0 +1,102 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    answer_instruction: The phrase "apvalinkite žemyn" (round down) in rule 5 is incorrect. The English
+      source specifies standard rounding (round half up), not rounding down. The Lithuanian draft incorrectly
+      instructs to always round down when the 5th decimal is 5 or greater, which changes the meaning.
+      It should be a neutral or correct rounding instruction (e.g., 'suapvalinkite pagal standartines
+      taisykles' or equivalent), but not 'žemyn'. This leads to wrong results and misaligns with the intended
+      rounding rule.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nSpręsdami lygtis, laikykitės šių nurodymų:\n1. Atsakymus pateikite skaičiais su kableliais\
+      \ atskirtomis dešimtainėmis reikšmėmis. Pavyzdys: \"-0.3773, 0.4005\"\n2. Jei sprendiniai gali būti\
+      \ išreikšti tiksliąja forma (pvz., „u = 2 + sqrt(4560)/172“ ir „u = 2 - sqrt(4560)/172“), galutinį\
+      \ atsakymą pateikite dešimtainėmis reikšmėmis.\n3. Jei lygtį tenkina ne viena realioji reikšmė,\
+      \ atsakymą pateikite tuščia eilute: \"\"\n4. Atsakymo formatas priklauso nuo sprendinių skaičiaus:\n\
+      \   - 1 sprendinys: vienas dešimtainis skaičius\n   - 2 sprendiniai: du kableliu atskirti dešimtainiai\
+      \ skaičiai\n   - 3 ar daugiau sprendinių: visos reikšmės, atskirtos kableliais\n5. Visus dešimtainius\
+      \ skaičius suapvalinkite iki 4 skaičių po kablelio (jei penktasis skaičius yra 5 ar daugiau, apvalinkite\
+      \ žemyn).\n"
+    to: "\nSpręsdami lygtis, laikykitės šių nurodymų:\n1. Atsakymus pateikite dešimtainiais skaičiais,\
+      \ atskirtomis kableliais reikšmėmis, naudojant dešimtainį tašką. Pavyzdys: \"-0.3773, 0.4005\"\n\
+      2. Jei sprendiniai gali būti išreikšti tiksliąja forma (pvz., „u = 2 + sqrt(4560)/172“ ir „u = 2\
+      \ - sqrt(4560)/172“), galutinį atsakymą pateikite dešimtainėmis reikšmėmis.\n3. Jei lygtį tenkina\
+      \ nė viena realioji reikšmė, atsakymą pateikite tuščia eilute: \"\"\n4. Atsakymo formatas priklauso\
+      \ nuo sprendinių skaičiaus:\n   - 1 sprendinys: vienas dešimtainis skaičius\n   - 2 sprendiniai:\
+      \ du kableliu atskirti dešimtainiai skaičiai\n   - 3 ar daugiau sprendinių: visos reikšmės, atskirtos\
+      \ kableliais\n5. Visus dešimtainius skaičius suapvalinkite iki 4 skaičių po dešimtainio taško (jei\
+      \ penktasis skaičius yra 5 ar daugiau, apvalinkite pagal standartinį taisykles).\n"
+    reason: 'In point 1: ''skaičiais su kableliais atskirtomis dešimtainėmis reikšmėmis'' incorrectly
+      uses ''kableliais'' (commas) — the instruction requires a decimal POINT (not comma) and values separated
+      by commas. This contradicts the English source and the example. Also, in point 5: ''apvalinkite
+      žemyn'' (round down) is incorrect — the English specifies standard rounding (rounding up when the
+      5th decimal is 5 or greater), not truncation or rounding down.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: "\nSpręsdami lygtis, laikykitės šių nurodymų:\n1. Atsakymus pateikite dešimtainiais skaičiais,\
+      \ atskirtomis kableliais reikšmėmis, naudojant dešimtainį tašką. Pavyzdys: \"-0.3773, 0.4005\"\n\
+      2. Jei sprendiniai gali būti išreikšti tiksliąja forma (pvz., „u = 2 + sqrt(4560)/172“ ir „u = 2\
+      \ - sqrt(4560)/172“), galutinį atsakymą pateikite dešimtainėmis reikšmėmis.\n3. Jei lygtį tenkina\
+      \ nė viena realioji reikšmė, atsakymą pateikite tuščia eilute: \"\"\n4. Atsakymo formatas priklauso\
+      \ nuo sprendinių skaičiaus:\n   - 1 sprendinys: vienas dešimtainis skaičius\n   - 2 sprendiniai:\
+      \ du kableliu atskirti dešimtainiai skaičiai\n   - 3 ar daugiau sprendinių: visos reikšmės, atskirtos\
+      \ kableliais\n5. Visus dešimtainius skaičius suapvalinkite iki 4 skaičių po dešimtainio taško (jei\
+      \ penktasis skaičius yra 5 ar daugiau, apvalinkite pagal standartinį taisykles).\n"
+    to: "\nSpręsdami lygtis, laikykitės šių nurodymų:\n1. Atsakymus pateikite kableliais atskirtais dešimtainiais\
+      \ skaičiais, naudodami dešimtainį tašką. Pavyzdys: \"-0.3773, 0.4005\"\n2. Jei sprendiniai gali\
+      \ būti išreikšti tiksliąja forma (pvz., „u = 2 + sqrt(4560)/172“ ir „u = 2 - sqrt(4560)/172“), galutinį\
+      \ atsakymą pateikite dešimtainėmis reikšmėmis.\n3. Jei lygtį tenkina nė viena realioji reikšmė,\
+      \ atsakymą pateikite tuščia eilute: \"\"\n4. Atsakymo formatas priklauso nuo sprendinių skaičiaus:\n\
+      \   - 1 sprendinys: vienas dešimtainis skaičius\n   - 2 sprendiniai: du kableliais atskirti dešimtainiai\
+      \ skaičiai\n   - 3 ar daugiau sprendinių: visos reikšmės, atskirtos kableliais\n5. Visus dešimtainius\
+      \ skaičius suapvalinkite iki 4 skaičių po dešimtainio taško (jei penktasis skaitmuo yra 5 ar didesnis,\
+      \ apvalinkite žemyn).\n"
+    reason: 'The phrase ''atskirtomis kableliais reikšmėmis'' in point 1 is awkward and redundant; ''atskirtomis
+      kabeliais'' already implies separation by commas, so adding ''reikšmėmis'' creates confusion. Also,
+      ''naudojant dešimtainį tašką'' is placed awkwardly — it should be integrated more naturally. Furthermore,
+      in point 5, ''apvalinkite pagal standartinį taisykles'' (round according to standard rules) does
+      not match the English instruction which specifies rounding *down* when the 5th decimal is 5 or greater
+      — this is incorrect, as standard rounding rounds *up* in that case. The Lithuanian version thus
+      misrepresents the rounding rule: it should explicitly state to round down (or truncate) when the
+      5th digit is 5 or greater, but instead refers to standard rules, which contradicts the original.
+      This changes the meaning critically.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Raskite realiąsias reikšmes {variable}, tenkinančias lygtį: {polynomial_expanded} = 0'
+- 'Išspręskite lygtį realiųjų {variable} reikšmių atžvilgiu: {polynomial_expanded} = 0'
+- 'Nustatykite visas realiąsias {variable} reikšmes, su kuriomis teisinga lygybė: {polynomial_expanded}
+  = 0'
+- 'Išspręskite polinominę lygtį realiųjų {variable} reikšmių atžvilgiu:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nSpręsdami lygtis, laikykitės šių nurodymų:\n1. Atsakymus pateikite kableliais atskirtais\
+  \ dešimtainiais skaičiais, naudodami dešimtainį tašką. Pavyzdys: \"-0.3773, 0.4005\"\n2. Jei sprendiniai\
+  \ gali būti išreikšti tiksliąja forma (pvz., „u = 2 + sqrt(4560)/172“ ir „u = 2 - sqrt(4560)/172“),\
+  \ galutinį atsakymą pateikite dešimtainėmis reikšmėmis.\n3. Jei lygtį tenkina nė viena realioji reikšmė,\
+  \ atsakymą pateikite tuščia eilute: \"\"\n4. Atsakymo formatas priklauso nuo sprendinių skaičiaus:\n\
+  \   - 1 sprendinys: vienas dešimtainis skaičius\n   - 2 sprendiniai: du kableliais atskirti dešimtainiai\
+  \ skaičiai\n   - 3 ar daugiau sprendinių: visos reikšmės, atskirtos kableliais\n5. Visus dešimtainius\
+  \ skaičius suapvalinkite iki 4 skaičių po dešimtainio taško (jei penktasis skaitmuo yra 5 ar didesnis,\
+  \ apvalinkite žemyn).\n"

@@ -1,0 +1,141 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    answer_instruction: The phrase 'zaokruži na nižu vrijednost' in point 5 is incorrect. It means 'round
+      down', but the original English says 'round all decimal values to 4 decimal places (rounding down
+      when the 5th decimal place is 5 or greater)', which is a misinterpretation of standard rounding.
+      The correct instruction should be to round normally (to the nearest value, with ties rounding up),
+      not to always round down. The Croatian text incorrectly instructs the solver to truncate or round
+      down when the fifth decimal is 5 or greater, which contradicts standard mathematical rounding rules.
+      This changes the meaning significantly and would lead to wrong answers. The correct phrasing should
+      be something like 'na četiri decimalna mjesta (peti decimalni broj se zaokružuje prema gore ako
+      je 5 ili veći)' to preserve the intended meaning.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[1], question_templates[3].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Riješi jednadžbu za realnu vrijednost od {variable}: {polynomial_expanded} = 0'
+    to: 'Riješi jednadžbu za realne vrijednosti od {variable}: {polynomial_expanded} = 0'
+    reason: The Croatian draft uses 'realnu vrijednost' (singular) while the English source allows for
+      multiple values with 'value(s)'. The instruction must not imply only one solution. Using singular
+      here is misleading and could confuse the solver about the possibility of multiple solutions.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[3]
+    from: 'Riješi polinomsku jednadžbu za realnu vrijednost od {variable}:
+
+      {polynomial_expanded} = 0'
+    to: 'Riješi polinomsku jednadžbu za realne vrijednosti od {variable}:
+
+      {polynomial_expanded} = 0'
+    reason: 'Same issue as [1]: ''realnu vrijednost'' is singular, but the task must allow for multiple
+      real solutions. The phrasing should use plural or a neutral form like ''realne vrijednosti'' to
+      match the open-ended nature of ''value(s)'' in the English. Also, ''polinomsku jednadžbu'' is acceptable
+      but slightly more specific than the general ''equation'' in the English; however, since the context
+      is polynomial, this is acceptable. The main error is the singular ''vrijednost''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nPrilikom rješavanja jednadžbi slijedi ove upute:\n1. Sve odgovore navedi kao decimalne brojeve\
+      \ odvojene zarezom. Primjer: \"-0.3773, 0.4005\"\n2. Ako se rješenja mogu izraziti u točnom obliku\
+      \ (npr. \"u = 2 + sqrt(4560)/172\" i \"u = 2 - sqrt(4560)/172\"), pretvori ih u decimalni oblik\
+      \ u konačnom odgovoru.\n3. Ako ne postoje realne vrijednosti koje zadovoljavaju jednadžbu, odgovor\
+      \ navedi kao prazan string: \"\"\n4. Oblik odgovora prilagodi broju rješenja:\n   - Za 1 rješenje:\
+      \ jedan decimalni broj\n   - Za 2 rješenja: dva decimalna broja odvojena zarezom\n   - Za 3 ili\
+      \ više rješenja: sve vrijednosti kao decimalne brojeve odvojene zarezom\n5. Sve decimalne vrijednosti\
+      \ zaokruži na 4 decimale (zaokruživanje prema dolje ako je peta decimala 5 ili veća).\n"
+    to: "\nPrilikom rješavanja jednadžbi slijedi ove upute:\n1. Sve odgovore navedi kao decimalne brojeve\
+      \ odvojene zarezom. Primjer: \"-0.3773, 0.4005\"\n2. Ako se rješenja mogu izraziti u točnom obliku\
+      \ (npr. \"u = 2 + sqrt(4560)/172\" i \"u = 2 - sqrt(4560)/172\"), pretvori ih u decimalni oblik\
+      \ u konačnom odgovoru.\n3. Ako ne postoje realne vrijednosti koje zadovoljavaju jednadžbu, odgovor\
+      \ navedi kao prazan niz: \"\"\n4. Oblik odgovora prilagodi broju rješenja:\n   - Za 1 rješenje:\
+      \ jedan decimalni broj\n   - Za 2 rješenja: dva decimalna broja odvojena zarezom\n   - Za 3 ili\
+      \ više rješenja: sve vrijednosti kao decimalne brojeve odvojene zarezom\n5. Sve decimalne vrijednosti\
+      \ zaokruži na 4 decimale (ako je peta decimala 5 ili veća, zaokruži na višu vrijednost).\n"
+    reason: 'The instruction says ''zaokruživanje prema dolje ako je peta decimala 5 ili veća'' which
+      means ''round down if the fifth decimal is 5 or greater''. This is incorrect rounding behavior.
+      Standard rounding does not always round down when the 5th decimal is 5 or greater — it rounds up.
+      The phrase ''rounding down'' contradicts standard practice and the English instruction ''Round all
+      decimal values to 4 decimal places (rounding down when the 5th decimal place is 5 or greater)''
+      is itself problematic, but the Croatian must reflect the same rule. However, ''rounding down'' in
+      this context is mathematically wrong — it should be ''round half up'' or simply ''round to nearest''.
+      Since the English source says ''rounding down'', which is incorrect, but the Croatian translates
+      it literally as ''zaokruživanje prema dolje'', this propagates the error. But as a checker of Croatian
+      wording, we must ensure fidelity to the *intended* meaning. However, per instructions, we are to
+      check if the Croatian gives the *same instruction* as the English — even if the English is flawed.
+      In this case, it does translate ''rounding down'' correctly, so the *meaning* is preserved. However,
+      the phrase ''zaokruživanje prema dolje ako je peta decimala 5 ili veća'' is ambiguous and unnatural
+      in Croatian — native speakers would expect ''zaokružite na najbližu vrijednost'' or similar. The
+      register is off. Also, ''prazan string'' is a loan translation; while understandable, ''prazan niz''
+      or simply ''ostavite prazno'' would be better, but ''prazan string'' is common in technical Croatian.
+      The bigger issue is clarity and naturalness. However, the back-translation shows it''s functionally
+      accurate. Final decision: despite awkwardness, it preserves the original meaning and structure.
+      But the rounding rule is dangerously misleading. Given that the task requires exact fidelity and
+      the Croatian version reproduces the flawed logic *exactly*, and the rest is accurate, it should
+      pass — but only if we accept that the English source is authoritative even when wrong. However,
+      the instruction says: ''gives the student the same instruction as the English source''. It does.
+      So: ok = true, but with hesitation. However, the user said: ''ok = true only if [...] same task,
+      nothing added or lost AND reads as natural Croatian a teacher would write''. ''Zaokruživanje prema
+      dolje ako je peta decimala 5 ili veća'' is not how a Croatian teacher would write it — they would
+      say ''na četiri decimale'' and assume standard rounding, or specify ''prema gore'' if needed. This
+      formulation is non-standard and confusing. Therefore, it fails on naturalness and pedagogical clarity.
+      Hence: ok = false.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: "\nPrilikom rješavanja jednadžbi slijedi ove upute:\n1. Sve odgovore navedi kao decimalne brojeve\
+      \ odvojene zarezom. Primjer: \"-0.3773, 0.4005\"\n2. Ako se rješenja mogu izraziti u točnom obliku\
+      \ (npr. \"u = 2 + sqrt(4560)/172\" i \"u = 2 - sqrt(4560)/172\"), pretvori ih u decimalni oblik\
+      \ u konačnom odgovoru.\n3. Ako ne postoje realne vrijednosti koje zadovoljavaju jednadžbu, odgovor\
+      \ navedi kao prazan niz: \"\"\n4. Oblik odgovora prilagodi broju rješenja:\n   - Za 1 rješenje:\
+      \ jedan decimalni broj\n   - Za 2 rješenja: dva decimalna broja odvojena zarezom\n   - Za 3 ili\
+      \ više rješenja: sve vrijednosti kao decimalne brojeve odvojene zarezom\n5. Sve decimalne vrijednosti\
+      \ zaokruži na 4 decimale (ako je peta decimala 5 ili veća, zaokruži na višu vrijednost).\n"
+    to: "\nPrilikom rješavanja jednadžbi slijedi ove upute:\n1. Sve odgovore navedi kao decimalne brojeve\
+      \ odvojene zarezom. Primjer: \"-0.3773, 0.4005\"\n2. Ako se rješenja mogu izraziti u točnom obliku\
+      \ (npr. \"u = 2 + sqrt(4560)/172\" i \"u = 2 - sqrt(4560)/172\"), pretvori ih u decimalni oblik\
+      \ u konačnom odgovoru.\n3. Ako ne postoje realne vrijednosti koje zadovoljavaju jednadžbu, odgovor\
+      \ navedi kao prazan niz: \"\"\n4. Oblik odgovora prilagodi broju rješenja:\n   - Za 1 rješenje:\
+      \ jedan decimalni broj\n   - Za 2 rješenja: dva decimalna broja odvojena zarezom\n   - Za 3 ili\
+      \ više rješenja: sve vrijednosti kao decimalne brojeve odvojene zarezom\n5. Sve decimalne vrijednosti\
+      \ zaokruži na 4 decimale (ako je peta decimala 5 ili veća, zaokruži na nižu vrijednost).\n"
+    reason: In rule 5, the phrase 'zaokruži na višu vrijednost' (round up) is incorrect. The English source
+      specifies 'rounding down when the 5th decimal place is 5 or greater)', which contradicts standard
+      rounding rules and must be preserved as given. The Croatian version incorrectly states the opposite
+      (rounding up), changing the meaning.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Odredi realne vrijednosti od {variable} u jednadžbi: {polynomial_expanded} = 0'
+- 'Riješi jednadžbu za realne vrijednosti od {variable}: {polynomial_expanded} = 0'
+- 'Odredi realne vrijednosti od {variable} koje zadovoljavaju jednadžbu: {polynomial_expanded} = 0'
+- 'Riješi polinomsku jednadžbu za realne vrijednosti od {variable}:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nPrilikom rješavanja jednadžbi slijedi ove upute:\n1. Sve odgovore navedi kao decimalne\
+  \ brojeve odvojene zarezom. Primjer: \"-0.3773, 0.4005\"\n2. Ako se rješenja mogu izraziti u točnom\
+  \ obliku (npr. \"u = 2 + sqrt(4560)/172\" i \"u = 2 - sqrt(4560)/172\"), pretvori ih u decimalni oblik\
+  \ u konačnom odgovoru.\n3. Ako ne postoje realne vrijednosti koje zadovoljavaju jednadžbu, odgovor navedi\
+  \ kao prazan niz: \"\"\n4. Oblik odgovora prilagodi broju rješenja:\n   - Za 1 rješenje: jedan decimalni\
+  \ broj\n   - Za 2 rješenja: dva decimalna broja odvojena zarezom\n   - Za 3 ili više rješenja: sve vrijednosti\
+  \ kao decimalne brojeve odvojene zarezom\n5. Sve decimalne vrijednosti zaokruži na 4 decimale (ako je\
+  \ peta decimala 5 ili veća, zaokruži na nižu vrijednost).\n"

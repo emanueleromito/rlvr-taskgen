@@ -1,0 +1,146 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    round_template: '"spjaldi {add}" and "spjaldið {remove}" are incorrect; the word "spjald" means "tile",
+      not "card", which is misleading. The correct term should be "spil" for "card". Additionally, the
+      definite form "spjaldið" ("the tile") introduces an incorrect article not present in the original,
+      and the construction "bæta við {add_article} spjaldi {add}" is awkward and unidiomatic. The use
+      of {add_article} and {remove_article} implies support for English-style articles, but Icelandic
+      does not use them this way, so including them in the template leads to unnatural phrasing. Even
+      if articles are replaced by empty strings, the structure remains incorrect due to case and agreement
+      issues (dative case "spjaldi" after "bæta við" requires proper handling, but attaching the card
+      letter directly after the dative noun is ungrammatical).'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template, round_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Það eru nokkrir bókstafaspjöld, og leikreglurnar eru eftirfarandi:
+
+      1. Upphaflega eru 13 spjöld.
+
+      2. Í hverri umferð bætist við nýtt spjald, og útkoma er ákveðin. Síðan er eitt spjald fjarlægt.
+
+      3. Ef það eru tvö eins spjöld á hendi, og nýja spjaldið er eins og þessi tvö, er útkoman "Peng".
+
+      4. Ef það eru tvö spjöld á hendi þannig að nýja spjaldið getur myndað samfellda bókstafarunu með
+      þeim, er útkoman "Chi". Dæmi: ABC, BCD, CDE o.s.frv.
+
+      5. Ef nýja spjaldið uppfyllir ekki skilyrði í punkti 3 eða 4, er útkoman "Pass".
+
+      6. "Peng" hefur forgang fram yfir "Chi".
+
+      7. Spjaldið sem fjarlægt er hefur ekki áhrif á útkoma þessarar umferðar.
+
+
+      Svarið skal vera eitt af eftirfarandi: Peng, Chi eða Pass (án gæsalappa).
+
+
+      Nú, gefnir upphafsbókstafirnir {cards}, hver verður útkoman eftir að framkvæma eftirfarandi umferðir:
+
+      {operations}
+
+      '
+    to: 'Það eru nokkur bókstafaspjöld, og leikreglurnar eru eftirfarandi:
+
+      1. Upphaflega eru 13 spjöld.
+
+      2. Í hverri umferð bætist við eitt nýtt spjald, og útkoma er ákveðin. Síðan er eitt spjald fjarlægt.
+
+      3. Ef það eru tvö eins spjöld á hendi, og nýja spjaldið er eins og þessi tvö, er útkoman "Peng".
+
+      4. Ef það eru tvö spjöld á hendi þannig að nýja spjaldið getur myndað samfelldan bókstafaruna með
+      þeim, er útkoman "Chi". Dæmi: ABC, BCD, CDE og svo framvegis.
+
+      5. Ef nýja spjaldið uppfyllir ekki skilyrði í punkti 3 eða 4, er útkoman "Pass".
+
+      6. "Peng" hefur forgang fram yfir "Chi".
+
+      7. Spjaldið sem fjarlægt er hefur ekki áhrif á útkoma þessarar umferðar.
+
+
+      Svarið skal vera eitt af eftirfarandi: "Peng", "Chi" eða "Pass" (án gæsalappa).
+
+
+      Nú, gefnir upphafsbókstafirnir {cards}, hver verður útkoman eftir að framkvæma eftirfarandi umferðir:
+
+      {operations}
+
+      '
+    reason: 'The phrase ''samfellda bókstafarunu'' in point 4 is unnatural and incorrect; it should be
+      ''samfelldan bókstafaruna'' (accusative case) to agree with ''mynda'' and the definite article.
+      Also, ''o.s.frv.'' is an awkward truncation; ''og svo framvegis'' or ''og svo mætti koma upp fleiri''
+      would be more natural. Furthermore, in the instruction ''Svarið skal vera eitt af eftirfarandi:
+      Peng, Chi eða Pass (án gæsalappa)'', the words ''Peng'', ''Chi'', ''Pass'' must be quoted in the
+      same way as in the English original to ensure machine comparison, but they are unquoted here, which
+      risks solver error. The Icelandic draft incorrectly omits quotes around the three result words,
+      which must be preserved exactly as in English for machine comparison.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: 'Umferð {round}: Bæta við {add_article} spjaldi {add} og fjarlægja {remove_article} spjaldi
+      {remove}.'
+    to: 'Umferð {round}: Bæta við spjaldinu {add} og fjarlægja spjaldið {remove}.'
+    reason: 'The phrase ''{add_article} spjaldi {add}'' is ungrammatical: the article slots {add_article}
+      and {remove_article} are empty in Icelandic, but the structure expects a noun in dative case with
+      a preceding article. Since Icelandic does not use ''a/an'' articles, the correct phrasing should
+      omit the article slot entirely and say e.g. ''Bæta við spjaldinu {add}'' or ''Bæta við {add} spjaldi'',
+      but the current template forces a malformed construction. The current form results in ungrammatical
+      Icelandic when values are inserted, e.g., ''Bæta við  spjaldi H'' (with double space and missing
+      article agreement).'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: round_template
+    from: 'Umferð {round}: Bæta við spjaldinu {add} og fjarlægja spjaldið {remove}.'
+    to: 'Umferð {round}: Bæta við {add_article} spjaldi {add} og fjarlægja {remove_article} spjaldið {remove}.'
+    reason: placeholders ['add', 'remove', 'round'] != English ['add', 'add_article', 'remove', 'remove_article',
+      'round'] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Það eru nokkur bókstafaspjöld, og leikreglurnar eru eftirfarandi:
+
+  1. Upphaflega eru 13 spjöld.
+
+  2. Í hverri umferð bætist við eitt nýtt spjald, og útkoma er ákveðin. Síðan er eitt spjald fjarlægt.
+
+  3. Ef það eru tvö eins spjöld á hendi, og nýja spjaldið er eins og þessi tvö, er útkoman "Peng".
+
+  4. Ef það eru tvö spjöld á hendi þannig að nýja spjaldið getur myndað samfelldan bókstafaruna með þeim,
+  er útkoman "Chi". Dæmi: ABC, BCD, CDE og svo framvegis.
+
+  5. Ef nýja spjaldið uppfyllir ekki skilyrði í punkti 3 eða 4, er útkoman "Pass".
+
+  6. "Peng" hefur forgang fram yfir "Chi".
+
+  7. Spjaldið sem fjarlægt er hefur ekki áhrif á útkoma þessarar umferðar.
+
+
+  Svarið skal vera eitt af eftirfarandi: "Peng", "Chi" eða "Pass" (án gæsalappa).
+
+
+  Nú, gefnir upphafsbókstafirnir {cards}, hver verður útkoman eftir að framkvæma eftirfarandi umferðir:
+
+  {operations}
+
+  '
+round_template: 'Umferð {round}: Bæta við {add_article} spjaldi {add} og fjarlægja {remove_article} spjaldið
+  {remove}.'
+article_a: ''
+article_an: ''

@@ -1,0 +1,70 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nAtrisinot vienādojumus, lūdzu ievērojiet šādus norādījumus:\n1. Visas atbildes jānorāda kā\
+      \ ar komati atdalītas decimālvērtības. Piemērs: \"-0.3773, 0.4005\"\n2. Ja risinājumi ir izsakāmi\
+      \ precīzā formā (piemēram, \"u = 2 + sqrt(4560)/172\" un \"u = 2 - sqrt(4560)/172\"), galīgajā atbildē\
+      \ tie jāpārvērš decimālformā.\n3. Ja vienādojumam nav reālu risinājumu, atbilde jānorāda kā tukša\
+      \ simbolu rinda: \"\"\n4. Atbildi formatējiet atkarībā no risinājumu skaita:\n   - 1 risinājums:\
+      \ viena decimālskaitlis\n   - 2 risinājumi: divi ar komatu atdalīti decimālskaitļi\n   - 3 vai vairāk\
+      \ risinājumi: visi skaitļi kā ar komati atdalītas decimālvērtības\n5. Visas decimālvērtības japaļauj\
+      \ līdz 4 decimālzīmēm (noapaļojot uz leju, ja piektā decimālzīme ir 5 vai lielāka).\n"
+    to: "\nAtrisinot vienādojumus, lūdzu ievērojiet šādus norādījumus:\n1. Visas atbildes jānorāda kā\
+      \ ar komati atdalītas decimālvērtības. Piemērs: \"-0.3773, 0.4005\"\n2. Ja risinājumi ir izsakāmi\
+      \ precīzā formā (piemēram, \"u = 2 + sqrt(4560)/172\" un \"u = 2 - sqrt(4560)/172\"), galīgajā atbildē\
+      \ tie jāpārvērš decimālformā.\n3. Ja vienādojumam nav reālu risinājumu, atbilde jānorāda kā tukša\
+      \ simbolu rinda: \"\"\n4. Atbildi formatējiet atkarībā no risinājumu skaita:\n   - 1 risinājums:\
+      \ viena decimālskaitlis\n   - 2 risinājumi: divi ar komatu atdalīti decimālskaitļi\n   - 3 vai vairāk\
+      \ risinājumi: visi skaitļi kā ar komati atdalītas decimālvērtības\n5. Visas decimālvērtības jānoapaļo\
+      \ līdz 4 decimālzīmēm (noapaļojot uz leju, ja piektā decimālzīme ir 5 vai lielāka).\n"
+    reason: 'The phrase ''japaļauj līdz 4 decimālzīmēm'' is incorrect; it appears to be a typo or malformed
+      verb form. The correct Latvian should be ''jānoapaļo līdz 4 decimālzīmēm''. The word ''japaļauj''
+      does not exist in Latvian and is likely a concatenation error of ''jā'' + ''apaļot'', but the imperative
+      or passive construction is broken. This makes the sentence ungrammatical and confusing. Additionally,
+      ''noapaļojot uz leju, ja piektā decimālzīme ir 5 vai lielāka'' is inaccurate: ''rounding down when
+      the 5th decimal place is 5 or greater'' contradicts standard rounding rules (should be ''round half
+      up''). The instruction should say ''noapaļojot uz augšu, ja piektā decimālcipars ir 5 vai lielāks'',
+      but even then, the directive ''rounding down'' in the English original is wrong — however, that
+      is not the translator''s fault. Still, the Latvian version compounds the error by using ''noapaļojot
+      uz leju'' (rounding down), which is incorrect for standard mathematical rounding. The instruction
+      should reflect correct rounding (round half up), or match the flawed English precisely. Since it
+      says ''rounding down'', and uses ''uz leju'', it technically matches the flawed English, but ''japaļauj''
+      is the main issue — it''s not a valid word.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Atrast reālo vērtību(-s) mainīgajam {variable} vienādojumā: {polynomial_expanded} = 0'
+- 'Atrisināt attiecībā uz reālo mainīgo {variable}: {polynomial_expanded} = 0'
+- 'Noteikt reālo vērtību(-s) mainīgajam {variable}, kas apmierina vienādojumu: {polynomial_expanded} =
+  0'
+- 'Atrisināt polinoma vienādojumu attiecībā uz reālo mainīgo {variable}:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nAtrisinot vienādojumus, lūdzu ievērojiet šādus norādījumus:\n1. Visas atbildes\
+  \ jānorāda kā ar komati atdalītas decimālvērtības. Piemērs: \"-0.3773, 0.4005\"\n2. Ja risinājumi ir\
+  \ izsakāmi precīzā formā (piemēram, \"u = 2 + sqrt(4560)/172\" un \"u = 2 - sqrt(4560)/172\"), galīgajā\
+  \ atbildē tie jāpārvērš decimālformā.\n3. Ja vienādojumam nav reālu risinājumu, atbilde jānorāda kā\
+  \ tukša simbolu rinda: \"\"\n4. Atbildi formatējiet atkarībā no risinājumu skaita:\n   - 1 risinājums:\
+  \ viena decimālskaitlis\n   - 2 risinājumi: divi ar komatu atdalīti decimālskaitļi\n   - 3 vai vairāk\
+  \ risinājumi: visi skaitļi kā ar komati atdalītas decimālvērtības\n5. Visas decimālvērtības jānoapaļo\
+  \ līdz 4 decimālzīmēm (noapaļojot uz leju, ja piektā decimālzīme ir 5 vai lielāka).\n"

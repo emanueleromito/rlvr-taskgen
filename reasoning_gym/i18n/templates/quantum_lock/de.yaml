@@ -1,0 +1,54 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: state_any.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_any
+    from: beliebig
+    to: in jedem Zustand
+    reason: '"beliebig" means ''arbitrary'' or ''random'' in German, but the intended meaning is ''in
+      any state'' or ''regardless of state''. A better translation would be "jederzeit" or "in jedem Zustand",
+      as "beliebig" incorrectly suggests the button can be pressed at will rather than indicating state
+      independence. This changes the meaning and could mislead the solver.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Vor dir befinden sich einige Tasten, eine Lampe und eine Zahl. Die Lampe wechselt bei jedem Tastendruck
+  zwischen Rot und Grün. Jede Taste führt eine mathematische Operation mit der Zahl aus, allerdings kann
+  die Operation vom Zustand der Lampe abhängen.
+
+  Drücke die kürzeste korrekte Tastenfolge, um den Zielwert zu erreichen. Deine Antwort sollte eine Folge
+  von Tasten sein, getrennt durch ''→'', zum Beispiel: A → B → C
+
+
+  Start: {initial_value} ({initial_state})
+
+  Ziel: {target_value}
+
+  Tasten:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (bei {state})'
+operation_add: Addiere
+operation_subtract: Subtrahiere
+operation_multiply: Multipliziere mit
+state_red: rot
+state_green: grün
+state_any: in jedem Zustand

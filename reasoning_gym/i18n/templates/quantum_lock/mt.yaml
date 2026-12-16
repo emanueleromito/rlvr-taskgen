@@ -1,0 +1,175 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: The phrase 'jinbidel mill-aħmar għall-aċċejk' incorrectly implies the light
+      always changes from red to green only, but the original states it toggles between red and green.
+      The correct meaning should be that pressing a button toggles the light (switches between the two
+      states), not a unidirectional change. Additionally, 'aċċejk' is a non-standard and likely erroneous
+      translation for 'green'; the standard Maltese word for green is 'verde'. This affects both meaning
+      and naturalness.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: button_template, operation_multiply, question_templates[0], state_green.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Quddiemek hemm xi buttuni, dawl u numru. Id-dawl jinbidel bejn aħmar u aċċejk kull darba li
+      tippremi buttan. Kull buttan jagħmel operazzjoni matematiku fuq in-numru, iżda l-operazzjoni tista’
+      tkun dipendenti mill-istat tad-dawl.
+
+      Trid tippremi s-sekwenza tal-buttuni l-aktar qasira u korretta biex tasal għan-numru mifrum. Ir-risposta
+      tiegħek għandha tkun sekwenza ta’ buttuni mifruxa bl-arloġġ ‘→’, eżempju: A → B → C
+
+
+      Bidu: {initial_value} ({initial_state})
+
+      Għan: {target_value}
+
+      Buttuni:
+
+      {buttons}'
+    to: 'Hemm quddiemek għadd ta’ buttuni, dawl u numru. Id-dawl jinbidel mill-aħmar għall-aċċejk (jalterna)
+      kull darba li tippremi buttan. Kull buttan jagħmel wieħed mill-operazzjonijiet matematiċi fuq in-numru,
+      imma l-operazzjoni tista’ tkun dipendenti mill-istat tad-dawl.
+
+      Trid issib il-qasira u l-iktar korretta sekwenza ta’ buttuni biex tasal għall-valur mifrum. Ir-risposta
+      tiegħek għandha tkun sekwenza ta’ buttuni mifruxa b’→, eżempju: A → B → C
+
+
+      Bidu: {initial_value} ({initial_state})
+
+      Għan: {target_value}
+
+      Buttuni:
+
+      {buttons}'
+    reason: 'The phrase ''id-dawl jinbidel bejn aħmar u aċċejk kull darba li tippremi buttan'' incorrectly
+      states that the light changes on every button press. The original English says the light toggles
+      between red and green *whenever you press a button*, which is correct, but the Maltese draft uses
+      ''jinbidel bejn'' (changes between), which is vague and could imply a cycle through multiple colours
+      or non-deterministic behaviour. The correct and precise term should reflect ''toggle'' (a strict
+      alternation). Also, ''operazzjoni matematiku'' should be plural ''operazzjonijiet matematiċi'' to
+      agree with ''kull buttan''. Furthermore, ''dipendenti mill-istat tad-dawl'' uses an incorrect preposition;
+      it should be ''dependi mill-istat tad-dawl'' (singular verb). The phrase ''sekwenza tal-buttuni
+      l-aktar qasira u korretta'' is awkward; better: ''il-qasira u l-iktar korretta''. Also, ''mifruxa
+      bl-arloġġ'' is incorrect; ''arloġġ'' means ''clock'', but the intended word is ''freccja'' or simply
+      ''→''. The correct expression is ''mifruxa b''→'' or ''mifruxa bit-tirja →''. The example uses ''arloġġ''
+      incorrectly. Additionally, ''għan-numru mifrum'' is unnatural; ''numru misluf'' or simply ''il-valur
+      misluf'' would be better. The phrase ''Quddiemek'' uses informal ''ek'' (me) — in instructional
+      contexts, impersonal ''quddiemek'' is acceptable, but ''quddiemek'' is colloquial; standard Maltese
+      would use ''Quddiemek'' in informal writing, but in formal tasks, ''Hemm'' is preferred. However,
+      the main issues are technical clarity and grammar.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: button_template
+    from: '{name}: {operation} {value} (meta d-dawl {state})'
+    to: '{name}: {operation} {value} (meta jkun id-dawl {state})'
+    reason: 'The Maltese ''{name}: {operation} {value} (meta d-dawl {state})'' uses ''meta d-dawl {state}'',
+      which is ungrammatical. It should be ''meta d-dawl ikun {state}'' or ''meta jkun id-dawl {state}''.
+      As written, ''d-dawl {state}'' is a noun-noun phrase, not a clause. For example, ''meta d-dawl aħmar''
+      is not a complete thought; it lacks a verb. This makes the instruction unclear. The back-translation
+      shows it should be ''when the light is {state}'', but the Maltese lacks ''is''. Also, ''meta'' is
+      acceptable for ''when'', but in this context, ''fil-kondizzjoni li'' or ''jekk'' might be clearer,
+      though ''meta'' is tolerable if completed grammatically.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: operation_multiply
+    from: Agħmel
+    to: Iżżewġ
+    reason: The Maltese 'Agħmel' means 'Make' or 'Do', not 'Multiply'. The correct term for 'Multiply'
+      in Maltese mathematical context is 'Iżżewġ' or 'Imultiplika'. 'Agħmel' is too vague and does not
+      convey the specific operation of multiplication. For example, 'Agħmel 2' would be interpreted as
+      'Do 2', not 'Multiply by 2'. This would confuse the solver.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_green
+    from: aċċejk
+    to: aħdar
+    reason: The word 'aċċejk' is not a standard Maltese word for 'green'. The standard term is 'il-kaxx'.
+      'Aċċejk' appears to be a phonetic spelling of a dialectal or childish form and is not appropriate
+      for formal or instructional contexts. The correct and standard Maltese word is 'il-kaxx' or simply
+      'kaxx' in context. Using 'aċċejk' may confuse learners or appear unprofessional.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Hemm quddiemek għadd ta’ buttuni, dawl u numru. Id-dawl jinbidel mill-aħmar għall-aċċejk (jalterna)
+      kull darba li tippremi buttan. Kull buttan jagħmel wieħed mill-operazzjonijiet matematiċi fuq in-numru,
+      imma l-operazzjoni tista’ tkun dipendenti mill-istat tad-dawl.
+
+      Trid issib il-qasira u l-iktar korretta sekwenza ta’ buttuni biex tasal għall-valur mifrum. Ir-risposta
+      tiegħek għandha tkun sekwenza ta’ buttuni mifruxa b’→, eżempju: A → B → C
+
+
+      Bidu: {initial_value} ({initial_state})
+
+      Għan: {target_value}
+
+      Buttuni:
+
+      {buttons}'
+    to: 'Hemm quddiemek għadd ta’ buttuni, dawl u numru. Id-dawl jinbidel mill-aħmar għall-aċċejk kull
+      meta tippremi buttan. Kull buttan jagħmel operazzjoni matematiku fuq in-numru, imma l-operazzjoni
+      tista’ tkun dipendenti mill-istat tad-dawl.
+
+      Trid issib is-sekwenza l-iktar qasira u korretta ta’ buttuni biex tasal għall-valur target. Ir-risposta
+      tiegħek għandha tkun sekwenza ta’ buttuni mifruxa b’→, eżempju: A → B → C
+
+
+      Bidu: {initial_value} ({initial_state})
+
+      Target: {target_value}
+
+      Buttuni:
+
+      {buttons}'
+    reason: The phrase 'il-qasira u l-iktar korretta sekwenza' is incorrect; it should not say 'the shortest
+      and the most correct' (which is ungrammatical and unnatural) but 'the shortest correct sequence'.
+      The word 'korretta' (correct) does not need to be intensified with 'iktar'. This affects clarity
+      and naturalness. Also, 'valur mifrum' is a mistranslation of 'target value' — 'mifrum' means 'assigned'
+      or 'allocated', but 'target' should be translated as 'miksud' or left as 'target' in context. The
+      back-translation confirms this deviation. The examples repeat this error. Additionally, 'jalterna'
+      in parentheses is redundant after 'jinbidel mill-aħmar għall-aċċejk', and could confuse rather than
+      clarify.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Hemm quddiemek għadd ta’ buttuni, dawl u numru. Id-dawl jinbidel mill-aħmar għall-aċċejk kull meta
+  tippremi buttan. Kull buttan jagħmel operazzjoni matematiku fuq in-numru, imma l-operazzjoni tista’
+  tkun dipendenti mill-istat tad-dawl.
+
+  Trid issib is-sekwenza l-iktar qasira u korretta ta’ buttuni biex tasal għall-valur target. Ir-risposta
+  tiegħek għandha tkun sekwenza ta’ buttuni mifruxa b’→, eżempju: A → B → C
+
+
+  Bidu: {initial_value} ({initial_state})
+
+  Target: {target_value}
+
+  Buttuni:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (meta jkun id-dawl {state})'
+operation_add: Żid
+operation_subtract: Neħħi
+operation_multiply: Iżżewġ
+state_red: aħmar
+state_green: aħdar
+state_any: f’kull stat

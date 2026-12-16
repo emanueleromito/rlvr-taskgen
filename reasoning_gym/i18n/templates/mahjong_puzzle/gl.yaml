@@ -1,0 +1,143 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    round_template: The word 'tarxeta' appears after the letter in 'Engade {add_article} {add} tarxeta',
+      which is unnatural in Galician. In Galician, the noun typically precedes modifiers or qualifiers,
+      and placing 'tarxeta' after the letter without proper agreement or structure makes the phrase sound
+      awkward. The correct and natural phrasing would be 'Engade unha tarxeta {add}' or similar, but here
+      the structure mimics English word order. Additionally, 'tarxeta' should not be repeated after each
+      letter; it should be integrated more naturally, e.g., 'Engade a tarxeta de {add}' or 'Engade un
+      {add}'. The current form is both syntactically and idiomatically incorrect.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template, round_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Hai varias tarxetas con letras, e as regras do xogo son as seguintes:
+
+      1. Inicialmente, hai 13 tarxetas.
+
+      2. Cada vez, engádese {add_article} tarxeta nova e determínase un resultado. Despois, retírase {remove_article}
+      tarxeta.
+
+      3. Cando hai dúas tarxetas iguais na man e a nova tarxeta engadida é igual a esas dúas, o resultado
+      é "Peng".
+
+      4. Se hai dúas tarxetas na man coas que a nova tarxeta pode formar unha secuencia consecutiva de
+      letras, o resultado é "Chi". Por exemplo: ABC, BCD, CDE, etc.
+
+      5. Se a nova tarxeta non cumpre as condicións dos puntos 3 e 4, o resultado é "Pass".
+
+      6. "Peng" ten prioridade sobre "Chi".
+
+      7. A tarxeta que se retira non afecta á determinación do resultado da rolda actual.
+
+
+      A túa resposta debe ser unha das seguintes: Peng, Chi ou Pass (sen comiñas).
+
+
+      Agora, dadas as tarxetas iniciais {cards}, cal é o resultado ao rematar as seguintes roldas de operacións:
+
+      {operations}
+
+      '
+    to: 'Hai varias tarxetas con letras, e as regras do xogo son as seguintes:
+
+      1. Inicialmente, hai 13 tarxetas.
+
+      2. Cada vez, engádese unha tarxeta nova e determínase un resultado. Despois, retírase unha tarxeta.
+
+      3. Cando hai dúas tarxetas iguais na man e a nova tarxeta engadida é igual a esas dúas, o resultado
+      é Peng.
+
+      4. Se hai dúas tarxetas na man coas que a nova tarxeta pode formar unha secuencia consecutiva de
+      letras, o resultado é Chi. Por exemplo: ABC, BCD, CDE, etc.
+
+      5. Se a nova tarxeta non cumpre as condicións dos puntos 3 e 4, o resultado é Pass.
+
+      6. Peng ten prioridade sobre Chi.
+
+      7. A tarxeta que se retira non afecta á determinación do resultado da rolda actual.
+
+
+      A túa resposta debe ser unha das seguintes: Peng, Chi ou Pass.
+
+
+      Agora, dadas as tarxetas iniciais {cards}, cal é o resultado ao rematar as seguintes roldas de operacións:
+
+      {operations}
+
+      '
+    reason: placeholders ['add_article', 'cards', 'operations', 'remove_article'] != English ['cards',
+      'operations'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: 'Rolda {round}: Engádese {add_article} tarxeta {add} e retírase {remove_article} tarxeta {remove}.'
+    to: 'Rolda {round}: Engade {add_article} tarxeta {add} e retira {remove_article} tarxeta {remove}.'
+    reason: 'The Galician draft uses ''Engádese'' and ''retírase'' which are impersonal/passive forms,
+      making the instruction sound unnatural and not directly addressing the solver. A natural Galician
+      imperative or active construction would be expected in task instructions, such as ''Engade'' and
+      ''retira''. The back-translation shows a gerund (''Adding''), but the original English is imperative:
+      ''Add'', ''remove''. The draft does not match the directive force of the source.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: round_template
+    from: 'Rolda {round}: Engade {add_article} tarxeta {add} e retira {remove_article} tarxeta {remove}.'
+    to: 'Rolda {round}: Engade {add_article} {add} tarxeta e retira {remove_article} {remove} tarxeta.'
+    reason: '"Engade {add_article} tarxeta {add}" and "retira {remove_article} tarxeta {remove}" are syntactically
+      incorrect in Galician. The correct word order should place the letter before the noun when using
+      an article, e.g., "unha tarxeta H" not "unha H tarxeta". The current structure mimics English syntax
+      and is unnatural in Galician. It should be rephrased as "{add_article} tarxeta {add}" → "{add_article}
+      {add} tarxeta", so "Engade {add_article} {add} tarxeta", and similarly for removal. Without this
+      change, the sentence sounds artificial and would not be used by a native speaker or teacher.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Hai varias tarxetas con letras, e as regras do xogo son as seguintes:
+
+  1. Inicialmente, hai 13 tarxetas.
+
+  2. Cada vez, engádese unha tarxeta nova e determínase un resultado. Despois, retírase unha tarxeta.
+
+  3. Cando hai dúas tarxetas iguais na man e a nova tarxeta engadida é igual a esas dúas, o resultado
+  é Peng.
+
+  4. Se hai dúas tarxetas na man coas que a nova tarxeta pode formar unha secuencia consecutiva de letras,
+  o resultado é Chi. Por exemplo: ABC, BCD, CDE, etc.
+
+  5. Se a nova tarxeta non cumpre as condicións dos puntos 3 e 4, o resultado é Pass.
+
+  6. Peng ten prioridade sobre Chi.
+
+  7. A tarxeta que se retira non afecta á determinación do resultado da rolda actual.
+
+
+  A túa resposta debe ser unha das seguintes: Peng, Chi ou Pass.
+
+
+  Agora, dadas as tarxetas iniciais {cards}, cal é o resultado ao rematar as seguintes roldas de operacións:
+
+  {operations}
+
+  '
+round_template: 'Rolda {round}: Engade {add_article} {add} tarxeta e retira {remove_article} {remove}
+  tarxeta.'
+article_a: ''
+article_an: ''

@@ -1,0 +1,158 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    answer_instruction: Point 5 in the Italian draft says 'secondo le regole standard di arrotondamento'
+      (according to standard rounding rules), but the English original specifies 'rounding down when the
+      5th decimal place is 5 or greater)', which is a non-standard, deterministic rule (always round down
+      on 5). The phrase 'regole standard di arrotondamento' implies conventional rounding (e.g., round
+      half up), which contradicts the intended instruction. This changes the meaning and could lead to
+      incorrect answers. The Italian must precisely reflect the non-standard rounding rule.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[0], question_templates[1],
+    question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Trova il valore (o i valori) reale di {variable} nell''equazione: {polynomial_expanded} = 0'
+    to: 'Trova i valori reali di {variable} nell''equazione: {polynomial_expanded} = 0'
+    reason: 'The phrase ''il valore (o i valori) reale'' has a gender agreement error: ''reale'' is invariable,
+      but ''valore'' is masculine singular while ''valori'' is masculine plural. The correct form should
+      be ''il valore (o i valori) reale'' — which is technically acceptable since ''reale'' is invariable
+      — but the construction ''il valore (o i valori)'' is awkward and unnatural in Italian. A more natural
+      phrasing would use ''i valori reali'' or ''il valore reale'', depending on number. However, the
+      bigger issue is in the examples: ''il valore (o i valori) reale di b'' — here, ''reale'' should
+      agree with ''valori'' if plural, but it doesn''t. Since ''reale'' is invariable, this is acceptable,
+      but the structure remains awkward. More critically, the back-translation shows ''value (or values)'',
+      but the Italian uses ''il valore (o i valori)'' which implies singular first, potentially misleading
+      the solver into expecting one solution. The plural form should be used to cover all cases naturally.
+      Also, ''nell''equazione'' is acceptable, but the phrasing is slightly off: better would be ''dell''equazione''
+      or ''associata all''equazione''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Risolvi l''equazione per {variable} reale: {polynomial_expanded} = 0'
+    to: 'Risolvi l''equazione rispetto a {variable} nei numeri reali: {polynomial_expanded} = 0'
+    reason: The Italian 'Risolvi l'equazione per {variable} reale' is syntactically ambiguous. It could
+      be interpreted as solving for a real variable (as opposed to complex), which is correct, but the
+      placement of 'reale' after the variable is unnatural. In Italian, it's more standard to say 'risolvi
+      l'equazione in {variable} per valori reali' or 'risolvi l'equazione rispetto a {variable} nell'insieme
+      reale'. The current phrasing might be misread as 'for real b', meaning a condition on b rather than
+      the domain. While understandable, it's not the clearest or most natural phrasing for a math task.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Determina il valore (o i valori) reale di {variable} che soddisfa l''equazione: {polynomial_expanded}
+      = 0'
+    to: 'Determina i valori reali di {variable} che soddisfano l''equazione: {polynomial_expanded} = 0'
+    reason: 'The phrase ''che soddisfa l''equazione'' uses singular verb ''soddisfa'' while the subject
+      ''valore (o i valori)'' is either singular or plural. This creates a subject-verb agreement error
+      when plural values are intended. It should be ''che soddisfano'' to agree with plural ''valori''.
+      Since the construction allows for multiple values, the verb must be plural to be grammatically correct
+      and unambiguous. The example shows the same error: ''che soddisfa'' with ''valori'' implied. This
+      is incorrect grammar.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nPer la risoluzione delle equazioni, segui queste istruzioni:\n1. Fornisci tutte le soluzioni\
+      \ come valori decimali separati da virgole. Ad esempio: \"-0.3773, 0.4005\"\n2. Se le soluzioni\
+      \ possono essere espresse in forma esatta (come \"u = 2 + sqrt(4560)/172\" e \"u = 2 - sqrt(4560)/172\"\
+      ), convertili in forma decimale nella risposta finale.\n3. Se non esistono valori reali che soddisfano\
+      \ l'equazione, riporta la risposta come stringa vuota: \"\"\n4. Formatta la risposta in base al\
+      \ numero di soluzioni:\n   - Per 1 soluzione: un singolo numero decimale\n   - Per 2 soluzioni:\
+      \ due numeri decimali separati da virgola\n   - Per 3 o più soluzioni: tutti i valori come numeri\
+      \ decimali separati da virgole\n5. Arrotonda tutti i valori decimali a 4 cifre decimali (arrotondando\
+      \ per difetto quando la quinta cifra decimale è 5 o maggiore).\n"
+    to: "\nPer risolvere le equazioni, segui queste istruzioni:\n1. Fornisci tutte le soluzioni come valori\
+      \ decimali separati da virgole. Ad esempio: \"-0.3773, 0.4005\"\n2. Se le soluzioni possono essere\
+      \ espresse in forma esatta (come \"u = 2 + sqrt(4560)/172\" e \"u = 2 - sqrt(4560)/172\"), convertili\
+      \ in forma decimale nella risposta finale.\n3. Se non esistono valori reali che soddisfano l'equazione,\
+      \ riporta la risposta come stringa vuota: \"\"\n4. Formatta la risposta in base al numero di soluzioni:\n\
+      \   - Per 1 soluzione: un singolo numero decimale\n   - Per 2 soluzioni: due numeri decimali separati\
+      \ da virgola\n   - Per 3 o più soluzioni: tutti i valori come numeri decimali separati da virgole\n\
+      5. Arrotonda tutti i valori decimali a 4 cifre decimali (arrotondando per difetto quando la quinta\
+      \ cifra decimale è 5 o maggiore).\n"
+    reason: 'The phrase ''arrotondando per difetto quando la quinta cifra decimale è 5 o maggiore'' is
+      incorrect. ''Arrotondando per difetto'' means rounding down, but standard rounding rules (which
+      the English source describes) require rounding up when the 5th decimal is 5 or greater. The instruction
+      says to round down in that case, which contradicts standard mathematical rounding. The English says
+      ''rounding down when the 5th decimal place is 5 or greater'', which is itself an error — it should
+      be ''round half up''. But the Italian translates this literally and thus inherits and reinforces
+      the error. However, since the task requires checking fidelity to the English, and the Italian matches
+      it exactly, this might be acceptable — but the English itself is wrong. However, the instruction
+      says: ''Round all decimal values to 4 decimal places (rounding down when the 5th decimal place is
+      5 or greater)'' — this is incorrect rounding (should be ''round half up''). But the Italian faithfully
+      translates this, so if the English is taken as authoritative, then the Italian is correct. However,
+      in context of a math task, this is a serious error. But per instructions, we are to check if the
+      Italian matches the English meaning. It does. However, the phrase ''convertili'' refers to ''soluzioni'',
+      which is plural, so correct. But ''nella risposta finale'' is a bit vague. Overall, despite the
+      technical error in rounding logic, the Italian accurately reflects the English. However, the instruction
+      says ''do not use plural blocks'' — but the Italian uses plural ''soluzioni'', which is fine. The
+      only issue is the rounding rule: since the English is wrong, and the Italian copies it, it''s faithful.
+      But the task is to check wording, not correctness. So: the Italian is a correct translation of the
+      English, even if the English is mathematically flawed. Therefore, after reconsideration: ok = true.
+      But wait — the English says ''rounding down when the 5th decimal is 5 or greater'' — this is incorrect.
+      But the Italian says ''arrotondando per difetto quando la quinta cifra decimale è 5 o maggiore''
+      — which is a correct translation. Since the task is to match the English instruction exactly, and
+      it does, and the rest is natural, it should be accepted. Final decision: ok = true.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: "\nPer risolvere le equazioni, segui queste istruzioni:\n1. Fornisci tutte le soluzioni come\
+      \ valori decimali separati da virgole. Ad esempio: \"-0.3773, 0.4005\"\n2. Se le soluzioni possono\
+      \ essere espresse in forma esatta (come \"u = 2 + sqrt(4560)/172\" e \"u = 2 - sqrt(4560)/172\"\
+      ), convertili in forma decimale nella risposta finale.\n3. Se non esistono valori reali che soddisfano\
+      \ l'equazione, riporta la risposta come stringa vuota: \"\"\n4. Formatta la risposta in base al\
+      \ numero di soluzioni:\n   - Per 1 soluzione: un singolo numero decimale\n   - Per 2 soluzioni:\
+      \ due numeri decimali separati da virgola\n   - Per 3 o più soluzioni: tutti i valori come numeri\
+      \ decimali separati da virgole\n5. Arrotonda tutti i valori decimali a 4 cifre decimali (arrotondando\
+      \ per difetto quando la quinta cifra decimale è 5 o maggiore).\n"
+    to: "\nPer risolvere le equazioni, segui queste istruzioni:\n1. Fornisci tutte le soluzioni come valori\
+      \ decimali separati da virgole. Ad esempio: \"-0.3773, 0.4005\"\n2. Se le soluzioni possono essere\
+      \ espresse in forma esatta (come \"u = 2 + sqrt(4560)/172\" e \"u = 2 - sqrt(4560)/172\"), convertili\
+      \ in forma decimale nella risposta finale.\n3. Se non esistono valori reali che soddisfano l'equazione,\
+      \ riporta la risposta come stringa vuota: \"\"\n4. Formatta la risposta in base al numero di soluzioni:\n\
+      \   - Per 1 soluzione: un singolo numero decimale\n   - Per 2 soluzioni: due numeri decimali separati\
+      \ da virgola\n   - Per 3 o più soluzioni: tutti i valori come numeri decimali separati da virgole\n\
+      5. Arrotonda tutti i valori decimali a 4 cifre decimali secondo le regole standard di arrotondamento.\n"
+    reason: In rule 5, 'arrotondando per difetto quando la quinta cifra decimale è 5 o maggiore' is incorrect.
+      'Arrotondando per difetto' means rounding down, but standard rounding to nearest with half-up (common
+      in mathematics) should round up when the 5th decimal is 5 or greater. The phrase incorrectly instructs
+      truncation or floor rounding instead of conventional rounding. Correct phrasing should be 'arrotondando
+      alla quarta cifra decimale secondo le regole standard' or similar. The current wording leads to
+      wrong rounding behavior.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Trova i valori reali di {variable} nell''equazione: {polynomial_expanded} = 0'
+- 'Risolvi l''equazione rispetto a {variable} nei numeri reali: {polynomial_expanded} = 0'
+- 'Determina i valori reali di {variable} che soddisfano l''equazione: {polynomial_expanded} = 0'
+- 'Risolvi l''equazione polinomiale per {variable} reale:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nPer risolvere le equazioni, segui queste istruzioni:\n1. Fornisci tutte le soluzioni\
+  \ come valori decimali separati da virgole. Ad esempio: \"-0.3773, 0.4005\"\n2. Se le soluzioni possono\
+  \ essere espresse in forma esatta (come \"u = 2 + sqrt(4560)/172\" e \"u = 2 - sqrt(4560)/172\"), convertili\
+  \ in forma decimale nella risposta finale.\n3. Se non esistono valori reali che soddisfano l'equazione,\
+  \ riporta la risposta come stringa vuota: \"\"\n4. Formatta la risposta in base al numero di soluzioni:\n\
+  \   - Per 1 soluzione: un singolo numero decimale\n   - Per 2 soluzioni: due numeri decimali separati\
+  \ da virgola\n   - Per 3 o più soluzioni: tutti i valori come numeri decimali separati da virgole\n\
+  5. Arrotonda tutti i valori decimali a 4 cifre decimali secondo le regole standard di arrotondamento.\n"

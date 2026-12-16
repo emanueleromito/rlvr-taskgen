@@ -1,0 +1,89 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    round_template: The back-translation shows '{remove} card' rendered as '{remove} txartela', which
+      is correct, but the placeholder {remove_article} is used in the Basque draft with {remove_article}
+      {remove} txartela. In Basque, unlike English, there are no indefinite articles 'a/an' that vary
+      by the following word's initial sound. Therefore, including 'article_a' or 'article_an' as placeholders
+      in the Basque version — especially when they may be filled with 'a' or 'an' — leads to ungrammatical
+      or unnatural constructions. The instruction says that languages without such articles may leave
+      the slots out of the sentence. However, the Basque draft retains {add_article} and {remove_article},
+      which should not appear in the sentence at all. Their presence makes the sentence unnatural and
+      potentially incorrect when real values are inserted (e.g., 'an A' → 'an A txartela' would become
+      'an A card', but Basque does not use 'an' before nouns). Thus, the use of {add_article} and {remove_article}
+      in the Basque version is incorrect and should be omitted for naturalness and grammaticality.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: '{round}. txanda: {add_article} {add} txartela gehitu eta {remove_article} {remove} txartela
+      kendu.'
+    to: '{round}. txanda: {add} txartela gehitu eta {remove} txartela kendu.'
+    reason: 'The Basque draft uses ''{add_article} {add} txartela gehitu'' which assumes that article_a
+      and article_an are filled with words, but in the Basque version they are empty strings. Since Basque
+      does not have indefinite articles like ''a/an'', leaving them as empty is acceptable, but the template
+      must not expect a grammatical article slot. However, the current structure ''{add_article} {add}''
+      results in incorrect spacing or missing words when the placeholders are empty — for example, ''.
+      txanda:  H txartela gehitu eta  I txartela kendu.'' would have a double space or missing word before
+      the letter. This creates unnatural Basque. To be correct, the article slots should be omitted entirely
+      from the sentence structure in Basque rather than included as empty strings that break syntax when
+      inserted. Their presence in the template causes ungrammatical output even if they are meant to be
+      invisible.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: round_template
+    from: '{round}. txanda: {add} txartela gehitu eta {remove} txartela kendu.'
+    to: '{round}. txanda: {add_article} {add} txartela gehitu eta {remove_article} {remove} txartela kendu.'
+    reason: placeholders ['add', 'remove', 'round'] != English ['add', 'add_article', 'remove', 'remove_article',
+      'round'] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Hainbat letra-txartel daude, eta jokoaren arauak honakoak dira:
+
+  1. Hasieran, 13 txartel daude.
+
+  2. Txanda bakoitzean, txartel berri bat gehitzen da, eta emaitza zehazten da. Ondoren, txartel bat kentzen
+  da.
+
+  3. Eskuan bi txartel berdin badaude, eta gehitutako txartel berria haiekin bat datorrenean, emaitza
+  "Peng" da.
+
+  4. Eskuan bi txartel badaude, non txartel berriak haiekin letra-segida jarraitua osa dezakeen, emaitza
+  "Chi" da. Adibidez: ABC, BCD, CDE, etab.
+
+  5. Gehitutako txartelak 3. eta 4. puntuko baldintzak betetzen ez baditu, emaitza "Pass" da.
+
+  6. "Peng"-ek lehentasuna du "Chi"-ren aurrean.
+
+  7. Kentzen den txartelak ez du eraginik txanda honetako emaitzaren zehazpenean.
+
+
+  Zure erantzuna honako hauetako bat izan behar da: Peng, Chi edo Pass (komarik gabe).
+
+
+  Orain, hasierako txartelak {cards} izanik, zein da emaitza ondorengo txandak burutu ondoren:
+
+  {operations}
+
+  '
+round_template: '{round}. txanda: {add_article} {add} txartela gehitu eta {remove_article} {remove} txartela
+  kendu.'
+article_a: ''
+article_an: ''

@@ -1,0 +1,51 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Det finns flera bokstavskort, och spelets regler är följande:
+
+  1. Från början finns det 13 kort.
+
+  2. Varje omgång läggs ett nytt kort till, och ett resultat fastställs. Därefter tas ett kort bort.
+
+  3. Om det finns två likadana kort på handen, och det nyligen tillagda kortet är samma som dessa två,
+  blir resultatet "Peng".
+
+  4. Om det finns två kort på handen så att det nya kortet kan bilda en följd av tre bokstäver i rad med
+  dem, blir resultatet "Chi". Exempel: ABC, BCD, CDE osv.
+
+  5. Om det nya kortet inte uppfyller villkoren i punkt 3 och 4, blir resultatet "Pass".
+
+  6. "Peng" har företräde framför "Chi".
+
+  7. Kortet som tas bort påverkar inte resultatet för den aktuella omgången.
+
+
+  Ditt svar ska vara ett av följande: Peng, Chi eller Pass.
+
+
+  Givet att de ursprungliga korten är {cards}, vad blir resultatet efter att följande omgångar har genomförts:
+
+  {operations}
+
+  '
+round_template: 'Omgång {round}: Lägg till {add_article} {add}-kort och ta bort {remove_article} {remove}-kort.'
+article_a: ''
+article_an: ''

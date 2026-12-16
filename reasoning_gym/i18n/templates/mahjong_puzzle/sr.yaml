@@ -1,0 +1,84 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    round_template: The word order 'karticu {add}' after the article placeholder is unnatural in Serbian
+      when combined with 'Dodajte {add_article}'. The placeholder {add_article} is intended for English
+      'a'/'an', but in Serbian, articles do not exist, so including {add_article} in the sentence structure
+      leads to ungrammatical phrasing. Even though the specification allows leaving article placeholders
+      out, embedding them in the sentence like this — especially between the verb and the object — makes
+      the sentence awkward and non-idiomatic. A natural Serbian instruction would place the card letter
+      immediately after the verb without splitting it with an article slot. Furthermore, the back-translation
+      shows incorrect word order (card {add} instead of {add} card), confirming structural issues.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: 'Runda {round}: Dodajte {add_article} karticu {add} i uklonite {remove_article} karticu {remove}.'
+    to: 'Runda {round}: Dodaje se {add_article} kartica {add} i uklanja {remove_article} kartica {remove}.'
+    reason: The Serbian draft uses 'Dodajte' (imperative) which is grammatically correct but has a commanding
+      tone; in instructional contexts like game rules, a more neutral or descriptive form such as 'dodaje
+      se' (is added) would better match the register of the English original. The English source uses
+      neutral description ('Add'), not a direct command. The back-translation confirms a descriptive tone,
+      but the Serbian uses a direct imperative, which shifts the register inappropriately.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: round_template
+    from: 'Runda {round}: Dodaje se {add_article} kartica {add} i uklanja {remove_article} kartica {remove}.'
+    to: 'Runda {round}: Dodajte {add_article} karticu {add} i uklonite {remove_article} karticu {remove}.'
+    reason: 'The Serbian draft uses ''Dodaje se'' and ''uklanja'', which are passive voice constructions
+      implying a general action, whereas the English original is active and imperative in tone (''Add'',
+      ''remove''), giving direct instructions to the solver. The passive voice makes it sound like a description
+      of what happens rather than a command to perform. The correct register should be imperative: e.g.,
+      ''Dodajte ... i uklonite ...''. Additionally, the word order ''kartica {add}'' is unnatural — it
+      should be ''{add} kartica'' to match Serbian possessive and adjective-noun agreement patterns. Example
+      with values: ''Dodaje se a kartica B'' would be both grammatically awkward and incorrectly use ''a''
+      instead of proper article handling.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Imate nekoliko kartica sa slovima, a pravila igre su sledeća:
+
+  1. Na početku imate 13 kartica.
+
+  2. Svaki put se dodaje nova kartica, određuje se rezultat, a zatim se uklanja jedna kartica.
+
+  3. Ako u ruci imate dve identične kartice, a novo dodata kartica je ista kao te dve, rezultat je "Peng".
+
+  4. Ako u ruci imate dve kartice tako da nova kartica može da formira uzastopni niz slova sa tim dvema
+  karticama, rezultat je "Chi". Na primer: ABC, BCD, CDE i slično.
+
+  5. Ako nova kartica ne ispunjava uslove iz tačaka 3 i 4, rezultat je "Pass".
+
+  6. "Peng" ima prednost nad "Chi".
+
+  7. Kartica koja se uklanja ne utiče na određivanje rezultata u trenutnoj rundi.
+
+
+  Vaš odgovor treba da bude jedan od sledećih: Peng, Chi ili Pass (bez navodnika).
+
+
+  Sada, uz početne kartice {cards}, koji je rezultat na kraju izvršavanja sledećih rundi operacija:
+
+  {operations}
+
+  '
+round_template: 'Runda {round}: Dodajte {add_article} karticu {add} i uklonite {remove_article} karticu
+  {remove}.'
+article_a: ''
+article_an: ''

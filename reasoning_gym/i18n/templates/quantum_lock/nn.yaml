@@ -1,0 +1,75 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    state_any: The term 'kva som helst' means 'anything' in a general sense, but in the context of a light
+      state, it sounds unnatural and imprecise. The intended meaning is 'any state', not 'anything'. A
+      better, more natural and technically accurate term in Norwegian Nynorsk would be 'alle' or 'begge',
+      depending on context. 'Kva som helst' introduces ambiguity and does not clearly convey that the
+      button works in both red and green states.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: operation_multiply.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: operation_multiply
+    from: Gong med
+    to: Gang med
+    reason: The phrase 'Gong med' is unnatural and incorrect in Norwegian Nynorsk. The correct and natural
+      command form should be 'Multipliser med' or 'Gang med' (though 'Gang med' is more common in Bokmål).
+      'Gong med' is a dialectal or archaic form not suitable for standard Nynorsk instruction.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_any
+    from: kva som helst
+    to: i alle tilstandar
+    reason: The translation 'kva som helst' means 'anything' or 'whatever', which does not correctly convey
+      the intended meaning of 'any state' in this context. It should be 'i alle tilstandar' or 'uansett
+      tilstand' to match the technical meaning. Using 'kva som helst' is too vague and informal, and does
+      not fit the register of a puzzle instruction.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: state_any
+    from: i alle tilstandar
+    to: kva som helst
+    reason: judge gave no verdict
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Framfor deg ligg nokre knappar, eit lys og eit tal. Lyset skiftar mellom raudt og grønt kvar gong du
+  trykkjer på ein knapp. Kvar knapp utfører ein matematisk operasjon på talet, men operasjonen kan vere
+  avhengig av kva farge lyset har.
+
+  Du skal trykkje på den kortaste rette rekkja av knappar for å nå måltalet. Svaret ditt skal vere ei
+  rekkje av knappar skilde med ''→'', til dømes: A → B → C
+
+
+  Start: {initial_value} ({initial_state})
+
+  Mål: {target_value}
+
+  Knappar:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (når lyset er {state})'
+operation_add: Legg til
+operation_subtract: Trekk frå
+operation_multiply: Gang med
+state_red: raudt
+state_green: grønt
+state_any: kva som helst

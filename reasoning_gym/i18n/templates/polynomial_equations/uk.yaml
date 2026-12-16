@@ -1,0 +1,181 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[3]: The Ukrainian draft uses 'Знайдіть дійсні розв’язки поліноміального рівняння
+      для {variable}', which means 'Find the real solutions of the polynomial equation for {variable}',
+      but the English source is 'Solve the polynomial equation for real {variable}'. The Ukrainian version
+      shifts the focus from solving the equation to finding solutions, and adds 'дійсні' (real) which
+      is acceptable but not ideal because the original instruction is more general. However, the bigger
+      issue is 'для {variable}' — in mathematical context, 'for {variable}' in English means solving with
+      respect to that variable, but in Ukrainian, 'для' here is awkward and unnatural. A more natural
+      phrasing would be 'розв’яжіть рівняння відносно {variable}' or 'знайдіть {variable}'. Additionally,
+      the original English keeps the placeholder {variable} as the subject being solved for, while the
+      Ukrainian makes 'розв’язки' the subject. This changes the syntactic focus and may misalign with
+      the expected solver behavior. The example sentences are grammatical but inherit the same issue.
+    answer_instruction: 'The phrase ''округлюйте вниз'' (round down) in point 5 is incorrect. The English
+      says ''rounding down when the 5th decimal place is 5 or greater'', which contradicts standard rounding
+      rules — normally, 5 or greater rounds *up*. But more importantly, ''rounding down'' regardless of
+      value is mathematically wrong. The correct instruction should be ''round to the nearest'' with a
+      tie-breaking rule, but here it says to round down, which is a serious error. The back-translation
+      confirms this: ''if the fifth digit is 5 or greater, round down'' — this is incorrect. In Ukrainian,
+      ''округлюйте вниз'' unambiguously means ''round down'', which is not standard mathematical practice
+      and will lead to wrong answers. This makes the instruction misleading and technically false. All
+      other points are well-phrased and natural, but this critical error invalidates the whole block.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[0], question_templates[1],
+    question_templates[2], question_templates[3].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Знайдіть дійсне значення (значення) змінної {variable} у рівнянні: {polynomial_expanded} =
+      0'
+    to: 'Знайдіть дійсні значення змінної {variable} у рівнянні: {polynomial_expanded} = 0'
+    reason: The phrase 'дійсне значення (значення)' is awkward and redundant. The parentheses around 'значення'
+      create an unnatural construction in Ukrainian. While the meaning is understandable, a more natural
+      phrasing would use either 'значення' in plural throughout or rephrase to avoid the repetition. The
+      back-translation shows 'value (values)', which is not standard in Ukrainian academic style. A smoother,
+      natural equivalent would be 'дійсні значення' or 'значення змінної', depending on number neutrality.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Розв’яжіть рівняння відносно дійсної змінної {variable}: {polynomial_expanded} = 0'
+    to: 'Розв’яжіть рівняння для дійсних значень {variable}: {polynomial_expanded} = 0'
+    reason: '''відносно дійсної змінної {variable}'' incorrectly implies that the variable itself is real,
+      rather than that we are solving for real values of the variable. The English original ''Solve for
+      real {variable}'' means find real solutions for {variable}, not solve with respect to a real variable
+      as a type. This misrepresents the mathematical task. A correct phrasing should focus on ''real solutions''
+      or ''real values of {variable}'', not the reality of the variable itself.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Визначте дійсне значення (значення) змінної {variable}, яке задовольняє рівняння: {polynomial_expanded}
+      = 0'
+    to: 'Визначте дійсні значення змінної {variable}, що задовольняють рівняння: {polynomial_expanded}
+      = 0'
+    reason: 'The relative clause ''яке задовольняє рівняння'' uses singular ''яке'', which forces the
+      interpretation of singular ''значення'', conflicting with the intended plural possibility. This
+      creates a grammatical disagreement when multiple solutions exist. The example sentences show this
+      mismatch: the subject ''значення (значення)'' is treated as singular in the verb form ''яке'', making
+      it incorrect for cases with multiple solutions. This undermines the instruction''s neutrality regarding
+      solution count.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[3]
+    from: 'Розв’яжіть поліноміальне рівняння відносно дійсної змінної {variable}:
+
+      {polynomial_expanded} = 0'
+    to: 'Розв’яжіть рівняння для дійсних значень {variable}:
+
+      {polynomial_expanded} = 0'
+    reason: 'Same issue as in [1]: ''відносно дійсної змінної {variable}'' incorrectly modifies the variable
+      as ''real'', rather than asking for real values of it. The phrase suggests the variable is defined
+      over real numbers, rather than asking to find real solutions. This changes the mathematical meaning.
+      Also, ''поліноміальне рівняння'' is less common than ''рівняння'' in this context and sounds overly
+      technical without need.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nПід час розв’язування рівнянь дотримуйтесь таких вказівок:\n1. Подавайте всі відповіді у\
+      \ вигляді десяткових чисел, розділених комами. Наприклад: \"-0.3773, 0.4005\"\n2. Якщо розв’язки\
+      \ можна виразити в точному вигляді (наприклад, \"u = 2 + sqrt(4560)/172\" та \"u = 2 - sqrt(4560)/172\"\
+      ), перетворіть їх на десятковий формат у кінцевій відповіді.\n3. Якщо дійсних розв’язків рівняння\
+      \ немає, запишіть відповідь як порожній рядок: \"\"\n4. Форматуйте відповідь залежно від кількості\
+      \ розв’язків:\n   - Для 1 розв’язку: одне десяткове число\n   - Для 2 розв’язків: два десяткові\
+      \ числа, розділені комою\n   - Для 3 і більше розв’язків: усі значення у вигляді десяткових чисел,\
+      \ розділених комами\n5. Округлюйте всі десяткові значення до 4 знаків після коми (округлення вниз,\
+      \ якщо п’ятий знак дорівнює 5 або більше).\n"
+    to: "\nПід час розв’язування рівнянь дотримуйтесь таких вказівок:\n1. Подавайте всі відповіді у вигляді\
+      \ десяткових чисел, розділених комами. Наприклад: \"-0.3773, 0.4005\"\n2. Якщо розв’язки можна виразити\
+      \ в точному вигляді (наприклад, \"u = 2 + sqrt(4560)/172\" та \"u = 2 - sqrt(4560)/172\"), перетворіть\
+      \ їх на десятковий формат у кінцевій відповіді.\n3. Якщо дійсних розв’язків рівняння немає, запишіть\
+      \ відповідь як порожній рядок: \"\"\n4. Форматуйте відповідь залежно від кількості розв’язків:\n\
+      \   - Для 1 розв’язку: одне десяткове число\n   - Для 2 розв’язків: два десяткові числа, розділені\
+      \ комою\n   - Для 3 і більше розв’язків: усі значення у вигляді десяткових чисел, розділених комами\n\
+      5. Округлюйте всі десяткові значення до 4 знаків після коми (якщо п’ятий знак дорівнює 5 або більше,\
+      \ округлюйте за правилами математичного округлення).\n"
+    reason: Point 5 says 'округлення вниз, якщо п’ятий знак дорівнює 5 або більше', which means 'round
+      down if the fifth digit is 5 or greater'. This is incorrect rounding behavior. Standard rounding
+      rounds up when the next digit is 5 or more. The instruction contradicts common practice and the
+      English original, which correctly describes rounding to nearest with 'rounding down when the 5th
+      decimal place is 5 or greater' — but that phrase in the English is itself likely a mistake. However,
+      since the Ukrainian must match the English meaning, and the English is flawed, the Ukrainian should
+      reflect the same instruction — but here it interprets it as literal 'round down', which may be faithful
+      but is mathematically wrong. However, since the task is to preserve meaning, and the Ukrainian accurately
+      reflects the flawed English, this could be acceptable — but the phrase 'округлення вниз' is too
+      strong and unambiguous in Ukrainian, making it clearly wrong. A better translation would preserve
+      ambiguity. Thus, the Ukrainian is too literal and thus incorrect in effect.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[3]
+    from: 'Розв’яжіть рівняння для дійсних значень {variable}:
+
+      {polynomial_expanded} = 0'
+    to: 'Знайдіть дійсні розв’язки поліноміального рівняння для {variable}:
+
+      {polynomial_expanded} = 0'
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: "\nПід час розв’язування рівнянь дотримуйтесь таких вказівок:\n1. Подавайте всі відповіді у\
+      \ вигляді десяткових чисел, розділених комами. Наприклад: \"-0.3773, 0.4005\"\n2. Якщо розв’язки\
+      \ можна виразити в точному вигляді (наприклад, \"u = 2 + sqrt(4560)/172\" та \"u = 2 - sqrt(4560)/172\"\
+      ), перетворіть їх на десятковий формат у кінцевій відповіді.\n3. Якщо дійсних розв’язків рівняння\
+      \ немає, запишіть відповідь як порожній рядок: \"\"\n4. Форматуйте відповідь залежно від кількості\
+      \ розв’язків:\n   - Для 1 розв’язку: одне десяткове число\n   - Для 2 розв’язків: два десяткові\
+      \ числа, розділені комою\n   - Для 3 і більше розв’язків: усі значення у вигляді десяткових чисел,\
+      \ розділених комами\n5. Округлюйте всі десяткові значення до 4 знаків після коми (якщо п’ятий знак\
+      \ дорівнює 5 або більше, округлюйте за правилами математичного округлення).\n"
+    to: "\nПід час розв’язування рівнянь дотримуйтесь таких вказівок:\n1. Подавайте всі відповіді у вигляді\
+      \ десяткових чисел, розділених комами. Наприклад: \"-0.3773, 0.4005\"\n2. Якщо розв’язки можна виразити\
+      \ в точному вигляді (наприклад, \"u = 2 + sqrt(4560)/172\" та \"u = 2 - sqrt(4560)/172\"), перетворіть\
+      \ їх на десятковий формат у кінцевій відповіді.\n3. Якщо дійсних розв’язків рівняння немає, запишіть\
+      \ відповідь як порожній рядок: \"\"\n4. Форматуйте відповідь залежно від кількості розв’язків:\n\
+      \   - Для 1 розв’язку: одне десяткове число\n   - Для 2 розв’язків: два десяткові числа, розділені\
+      \ комою\n   - Для 3 і більше розв’язків: усі значення у вигляді десяткових чисел, розділених комами\n\
+      5. Округлюйте всі десяткові значення до 4 знаків після коми (якщо п’ятий знак дорівнює 5 або більше,\
+      \ округлюйте вниз).\n"
+    reason: 'In point 5, the phrase “якщо п’ятий знак дорівнює 5 або більше, округлюйте за правилами математичного
+      округлення” incorrectly describes rounding: it says to round using mathematical rounding if the
+      fifth digit is 5 or greater, but the English original specifies to round down when the fifth decimal
+      is 5 or greater, which contradicts standard rounding. This changes the instruction and could lead
+      to incorrect answers.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_templates:
+- 'Знайдіть дійсні значення змінної {variable} у рівнянні: {polynomial_expanded} = 0'
+- 'Розв’яжіть рівняння для дійсних значень {variable}: {polynomial_expanded} = 0'
+- 'Визначте дійсні значення змінної {variable}, що задовольняють рівняння: {polynomial_expanded} = 0'
+- 'Знайдіть дійсні розв’язки поліноміального рівняння для {variable}:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nПід час розв’язування рівнянь дотримуйтесь таких вказівок:\n1. Подавайте всі відповіді\
+  \ у вигляді десяткових чисел, розділених комами. Наприклад: \"-0.3773, 0.4005\"\n2. Якщо розв’язки можна\
+  \ виразити в точному вигляді (наприклад, \"u = 2 + sqrt(4560)/172\" та \"u = 2 - sqrt(4560)/172\"),\
+  \ перетворіть їх на десятковий формат у кінцевій відповіді.\n3. Якщо дійсних розв’язків рівняння немає,\
+  \ запишіть відповідь як порожній рядок: \"\"\n4. Форматуйте відповідь залежно від кількості розв’язків:\n\
+  \   - Для 1 розв’язку: одне десяткове число\n   - Для 2 розв’язків: два десяткові числа, розділені комою\n\
+  \   - Для 3 і більше розв’язків: усі значення у вигляді десяткових чисел, розділених комами\n5. Округлюйте\
+  \ всі десяткові значення до 4 знаків після коми (якщо п’ятий знак дорівнює 5 або більше, округлюйте\
+  \ вниз).\n"

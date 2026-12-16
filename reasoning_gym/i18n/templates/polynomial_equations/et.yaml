@@ -1,0 +1,103 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    answer_instruction: The phrase "ümarda alla" (meaning 'round down') in point 5 is incorrect. The English
+      original specifies standard rounding (rounding to nearest, with ties rounding up when the digit
+      is 5 or greater), but 'ümarda alla' means to always round down (truncate) when the fifth decimal
+      is 5 or greater, which is a different and incorrect rounding method. The correct phrasing should
+      be something like "ümarda nelja komakohani, ümardades üles, kui viies komakoht on 5 või suurem"
+      or similar standard rounding instruction.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: Leia võrrandi {polynomial_expanded} = 0 reaalarvulised lahendid muutuja {variable} jaoks.
+    to: Leia võrrandi {polynomial_expanded} = 0 korral muutuja {variable} reaalarvulised väärtused.
+    reason: The Estonian draft says 'reaalarvulised lahendid muutuja {variable} jaoks', which means 'real
+      solutions for the variable {variable}', but the English asks for 'the real value(s) of {variable}'.
+      The focus should be on the values of the variable, not the solutions of the equation. While close,
+      this shifts the emphasis slightly and is less precise in terms of what the student is to provide.
+      Also, 'lahendid' (solutions) refers to the roots of the equation, but the task is to find values
+      of the variable that satisfy it. Slightly unnatural register for a prompt.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nVõrrandite lahendamisel järgi järgmisi juhiseid:\n1. Kirjuta kõik lahendid komaga eraldatud\
+      \ kümnendmurdudena. Näiteks: \"-0.3773, 0.4005\"\n2. Kui lahendid on esitatavad täpse kuju kaudu\
+      \ (nt \"u = 2 + sqrt(4560)/172\" ja \"u = 2 - sqrt(4560)/172\"), teisenda need lõppvastuses kümnendmurdudeks.\n\
+      3. Kui võrrandil reaalarvulisi lahendeid ei ole, esita vastus tühja stringina: \"\"\n4. Vastuse\
+      \ vormistus sõltub lahendite arvust:\n   - 1 lahendi korral: üks kümnendnumber\n   - 2 lahendi korral:\
+      \ kaks komaga eraldatud kümnendnumber\n   - 3 või enam lahendi korral: kõik komaga eraldatud kümnendnumberd\n\
+      5. Ümarda kõik kümnendnumberd nelja komakohani (ümarda alla, kui viies komakoht on 5 või suurem).\n"
+    to: "\nVõrrandite lahendamisel järgi järgmisi juhiseid:\n1. Kirjuta kõik vastused komaga eraldatud\
+      \ kümnendmurdudena. Näiteks: \"-0.3773, 0.4005\"\n2. Kui lahendid on esitatavad täpse kuju kaudu\
+      \ (nt \"u = 2 + sqrt(4560)/172\" ja \"u = 2 - sqrt(4560)/172\"), teisenda need lõppvastuses kümnendmurdudeks.\n\
+      3. Kui võrrandil reaalarvulisi lahendeid ei ole, esita vastus tühja sõnena: \"\"\n4. Vastuse vormistus\
+      \ sõltub lahendite arvust:\n   - 1 lahendi korral: üks kümnendmurd\n   - 2 lahendi korral: kaks\
+      \ komaga eraldatud kümnendmurdu\n   - 3 või enam lahendi korral: kõik komaga eraldatud kümnendmurdud\n\
+      5. Ümarda kõik kümnendmurdud nelja komakohani (kui viies komakoht on 5 või suurem, ümarda üles).\n"
+    reason: 'In point 4, ''kümnen(d)number(d)'' is misspelled: ''kümnendnumber'' should be ''kümnendmurd''
+      (decimal fraction) or ''kümnendnumber'' is not a word. The correct term used earlier is ''kümnendmurd'',
+      so it should be consistent. Also, ''komaga eraldatud kümnendnumberd'' has incorrect plural form
+      and spelling — should be ''kümnendmurdude''. Furthermore, ''ümarda alla'' (round down) is incorrect:
+      the instruction says to round to 4 decimal places, with standard rounding (round half up), but ''ümarda
+      alla, kui viies komakoht on 5 või suurem'' means ''round down if the fifth decimal is 5 or greater'',
+      which is wrong. It should be ''ümarda üles'' or standard rounding, not rounding down. This changes
+      the meaning critically. Also, ''tühja stringina'' is code jargon; ''tühja sõnena'' or ''tühi sõne''
+      would be better, but ''tühja stringina'' is commonly understood. However, the rounding error is
+      a serious issue.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: "\nVõrrandite lahendamisel järgi järgmisi juhiseid:\n1. Kirjuta kõik vastused komaga eraldatud\
+      \ kümnendmurdudena. Näiteks: \"-0.3773, 0.4005\"\n2. Kui lahendid on esitatavad täpse kuju kaudu\
+      \ (nt \"u = 2 + sqrt(4560)/172\" ja \"u = 2 - sqrt(4560)/172\"), teisenda need lõppvastuses kümnendmurdudeks.\n\
+      3. Kui võrrandil reaalarvulisi lahendeid ei ole, esita vastus tühja sõnena: \"\"\n4. Vastuse vormistus\
+      \ sõltub lahendite arvust:\n   - 1 lahendi korral: üks kümnendmurd\n   - 2 lahendi korral: kaks\
+      \ komaga eraldatud kümnendmurdu\n   - 3 või enam lahendi korral: kõik komaga eraldatud kümnendmurdud\n\
+      5. Ümarda kõik kümnendmurdud nelja komakohani (kui viies komakoht on 5 või suurem, ümarda üles).\n"
+    to: "\nVõrrandite lahendamisel järgi järgmisi juhiseid:\n1. Kirjuta kõik vastused komaga eraldatud\
+      \ kümnendmurdudena. Näiteks: \"-0.3773, 0.4005\"\n2. Kui lahendid on esitatavad täpse kuju kaudu\
+      \ (nt \"u = 2 + sqrt(4560)/172\" ja \"u = 2 - sqrt(4560)/172\"), teisenda need lõppvastuses kümnendmurdudeks.\n\
+      3. Kui võrrandil reaalarvulisi lahendeid ei ole, esita vastus tühja sõnena: \"\"\n4. Vastuse vormistus\
+      \ sõltub lahendite arvust:\n   - 1 lahendi korral: üks kümnendmurd\n   - 2 lahendi korral: kaks\
+      \ komaga eraldatud kümnendmurdu\n   - 3 või enam lahendi korral: kõik komaga eraldatud kümnendmurdud\n\
+      5. Ümarda kõik kümnendmurdud nelja komakohani (kui viies komakoht on 5 või suurem, ümarda alla).\n"
+    reason: 'In rule 5, ''ümarda üles'' is incorrect: the original says ''rounding down when the 5th decimal
+      place is 5 or greater'', but ''ümarda üles'' means ''round up'', which is the opposite of the intended
+      instruction. The correct term should be ''ümarda alla'' to match ''rounding down''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- Leia võrrandi {polynomial_expanded} = 0 korral muutuja {variable} reaalarvulised väärtused.
+- Leia muutuja {variable} reaalarvulised väärtused võrrandist {polynomial_expanded} = 0.
+- 'Määra muutuja {variable} reaalarvulised väärtused, mis rahuldavad võrrandit: {polynomial_expanded}
+  = 0.'
+- 'Leia polünoomvõrrandi reaalarvulised lahendid muutuja {variable} jaoks:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nVõrrandite lahendamisel järgi järgmisi juhiseid:\n1. Kirjuta kõik vastused komaga\
+  \ eraldatud kümnendmurdudena. Näiteks: \"-0.3773, 0.4005\"\n2. Kui lahendid on esitatavad täpse kuju\
+  \ kaudu (nt \"u = 2 + sqrt(4560)/172\" ja \"u = 2 - sqrt(4560)/172\"), teisenda need lõppvastuses kümnendmurdudeks.\n\
+  3. Kui võrrandil reaalarvulisi lahendeid ei ole, esita vastus tühja sõnena: \"\"\n4. Vastuse vormistus\
+  \ sõltub lahendite arvust:\n   - 1 lahendi korral: üks kümnendmurd\n   - 2 lahendi korral: kaks komaga\
+  \ eraldatud kümnendmurdu\n   - 3 või enam lahendi korral: kõik komaga eraldatud kümnendmurdud\n5. Ümarda\
+  \ kõik kümnendmurdud nelja komakohani (kui viies komakoht on 5 või suurem, ümarda alla).\n"

@@ -1,0 +1,357 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Latvian draft mistranslates and omits critical parts of rule 1 and rule 4.
+      In rule 1, the phrase 'However, the final answer should be a list of action plans for multiple steps'
+      from the English source is missing in the Latvian version, which only says 'Katram aģentam vienlaikus
+      piešķiriet tikai vienu darbību.' This omission changes the instruction by removing the requirement
+      that the full answer must consist of multiple steps. Additionally, in rule 4, the Latvian version
+      says 'Gala atbildei jābūt sarakstam ar darbību plāniem vairākos soļos' which translates back as
+      'The final answer must be a list of action plans over multiple steps' — this is acceptable, but
+      the original English rule 4 explicitly contrasts returning just one step versus a sequence, which
+      the Latvian fails to convey. The back-translation confirms this omission. Furthermore, in the example
+      format explanation, the Latvian adds 'izmantojot precīzi šo formātu' ('using exactly this format'),
+      which is not in the original English and adds emphasis not present in the source, potentially altering
+      expectations. These deviations affect task understanding and compliance.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Jūs esat centrālais plānotājs, kura uzdevums ir vadīt aģentus režģveidīgā laukā, lai pārvietotu
+      krāsainās kastes uz to atbilstošajiem krāsu kodētajiem mērķiem.
+
+      Katrs aģents aizņem 1x1 kvadrātu un var mijiedarboties tikai ar objektiem savā kvadrātā. Aģenti
+      var pārvietot kastes uz blakus esošo kvadrātu vai
+
+      tieši uz mērķa kvadrātu ar tādu pašu krāsu. Kvadrātā var atrasties vairākas kastes un mērķi. Kvadrāti
+      tiek identificēti pēc to centra koordinātām (piemēram, square[0.5, 0.5]). Darbības tiek formatētas
+      šādi: move(box_color, destination), kur box_color ir kastes krāsa, bet
+
+      destination ir vai nu mērķis ar tādu pašu krāsu, vai blakus esošais kvadrāts. Jūsu mērķis ir izveidot
+      darbību plānu secību, kas norādīs katram aģentam,
+
+      ka visi kastes tiktu savienotas ar to krāsu kodētajiem mērķiem pēc iespējas efektīvāk.
+
+
+      Lūdzu ievērojiet šādus noteikumus, veidojot savu darbību plānu:
+
+      1. Viena darbība uz aģentu: Katram aģentam vienlaikus piešķiriet tikai vienu darbību. Tomēr gala
+      atbildei jābūt darbību plānu sarakstam vairākos soļos.
+
+      2. Unikālas aģentu atslēgas: Katram aģentam JSON formāta darbību plānā jāizmanto unikāla atslēga.
+      Atslēgai jābūt aģenta koordinātām formātā "Agent[x, y]".
+
+      3. Prioritizējiet kastu savienošanu ar mērķiem: Vienmēr dodiet priekšroku darbībām, kas savieno
+      kastes ar to mērķiem, nevis pārvieto kastes uz blakus esošo kvadrātu.
+
+      4. Secīga darbību plānošana: Gala atbildei jābūt darbību plānu sarakstam vairākos soļos, ne tikai
+      vienam solim.
+
+      5. Skaidrs formāts: Pārliecinieties, ka darbību plāns ir skaidri formatēts JSON formātā, norādot
+      katra aģenta darbību kā atslēga-vērtība pāri.
+
+      6. Konflikta novēršana: Pārliecinieties, ka nevienam no aģentiem nav piešķirtas darbības, kas savstarpēji
+      traucētu.
+
+      7. Efektivitātes optimizēšana: Mēģiniet minimizēt nepieciešamo gājienu skaitu, lai visas kastes
+      tiktu savienotas ar to mērķiem.
+
+
+      Šeit ir jūsu darbību plāna formāts:
+
+      Lūdzu, sniedziet savu galīgo atbildi kā darbību vārdnīcu sarakstu.
+
+      Piemēram:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Darbību plānā iekļaujiet aģentu tikai tad, ja tam ir jāveic uzdevums nākamajā solī.
+
+
+
+      Pašlaik atlikušās kastes un aģenti: {state_update_prompt}
+
+      '
+    to: '
+
+      Jūs esat centrālais plānotājs, kura uzdevums ir vadīt aģentus režģveidīgā laukā, lai pārvietotu
+      krāsainās kastes uz to atbilstošajiem krāsu kodētajiem mērķiem.
+
+      Katrs aģents aizņem 1x1 kvadrātu un var mijiedarboties tikai ar objektiem savā kvadrātā. Aģenti
+      var pārvietot kastes uz blakus esošo kvadrātu vai
+
+      tieši uz mērķa kvadrātu ar tādu pašu krāsu. Kvadrātā var atrasties vairākas kastes un mērķi. Kvadrāti
+      tiek identificēti pēc to centra koordinātām (piemēram, square[0.5, 0.5]). Darbības tiek formatētas
+      šādi: move(box_color, destination), kur box_color ir kastes krāsa, bet
+
+      destination ir vai nu mērķis ar tādu pašu krāsu, vai blakus esošais kvadrāts. Jūsu mērķis ir izveidot
+      darbību plānu secību, kas norādīs katram aģentam, lai visas kastes tiktu savienotas ar to krāsu
+      kodētajiem mērķiem pēc iespējas efektīvāk.
+
+
+      Lūdzu ievērojiet šādus noteikumus, veidojot savu darbību plānu:
+
+      1. Viena darbība uz aģentu: Katram aģentam vienlaikus piešķiriet tikai vienu darbību. Tomēr gala
+      atbildei jābūt darbību plānu sarakstam vairākos soļos.
+
+      2. Unikālas aģentu atslēgas: Katram aģentam JSON formāta darbību plānā jāizmanto unikāla atslēga.
+      Atslēgai jābūt aģenta koordinātām formātā "Agent[x, y]".
+
+      3. Prioritizējiet kastu savienošanu ar mērķiem: Vienmēr dodiet priekšroku darbībām, kas savieno
+      kastes ar to mērķiem, nevis pārvieto kastes uz blakus esošo kvadrātu.
+
+      4. Secīga darbību plānošana: Gala atbildei jābūt darbību plānu sarakstam vairākos soļos, ne tikai
+      vienam solim.
+
+      5. Skaidrs formāts: Pārliecinieties, ka darbību plāns ir skaidri formatēts JSON formātā, norādot
+      katra aģenta darbību kā atslēga-vērtība pāri.
+
+      6. Konflikta novēršana: Pārliecinieties, ka nevienam no aģentiem nav piešķirtas darbības, kas savstarpēji
+      traucētu.
+
+      7. Efektivitātes optimizēšana: Mēģiniet minimizēt nepieciešamo pārvietojumu skaitu, lai visas kastes
+      tiktu savienotas ar to mērķiem.
+
+
+      Šeit ir jūsu darbību plāna formāts:
+
+      Lūdzu, sniedziet savu galīgo atbildi kā darbību vārdnīcu sarakstu.
+
+      Piemēram:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Darbību plānā iekļaujiet aģentu tikai tad, ja tam ir jāveic uzdevums nākamajā solī.
+
+
+
+      Pašlaik atlikušās kastes un aģenti: {state_update_prompt}
+
+      '
+    reason: The Latvian draft has a grammatical error in the phrase 'ka visi kastes tiktu savienotas ar
+      to krāsu kodētajiem mērķiem' — 'kastes' (feminine plural) does not agree in case and number with
+      the verb form and participle; it should be 'kastes' in nominative plural but the construction 'ka
+      visas kastes tiktu savienotas' would be correct. Instead, it says 'visi kastes', using masculine
+      plural pronoun 'visi' with a feminine noun, which is incorrect. This creates confusion and is ungrammatical.
+      Additionally, 'gājienu skaitu' is understandable but 'gājienu' is less precise than 'pārvietojumu'
+      in this context — however, this is acceptable. The more serious issue is the agreement error.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Jūs esat centrālais plānotājs, kura uzdevums ir vadīt aģentus režģveidīgā laukā, lai pārvietotu
+      krāsainās kastes uz to atbilstošajiem krāsu kodētajiem mērķiem.
+
+      Katrs aģents aizņem 1x1 kvadrātu un var mijiedarboties tikai ar objektiem savā kvadrātā. Aģenti
+      var pārvietot kastes uz blakus esošo kvadrātu vai
+
+      tieši uz mērķa kvadrātu ar tādu pašu krāsu. Kvadrātā var atrasties vairākas kastes un mērķi. Kvadrāti
+      tiek identificēti pēc to centra koordinātām (piemēram, square[0.5, 0.5]). Darbības tiek formatētas
+      šādi: move(box_color, destination), kur box_color ir kastes krāsa, bet
+
+      destination ir vai nu mērķis ar tādu pašu krāsu, vai blakus esošais kvadrāts. Jūsu mērķis ir izveidot
+      darbību plānu secību, kas norādīs katram aģentam, lai visas kastes tiktu savienotas ar to krāsu
+      kodētajiem mērķiem pēc iespējas efektīvāk.
+
+
+      Lūdzu ievērojiet šādus noteikumus, veidojot savu darbību plānu:
+
+      1. Viena darbība uz aģentu: Katram aģentam vienlaikus piešķiriet tikai vienu darbību. Tomēr gala
+      atbildei jābūt darbību plānu sarakstam vairākos soļos.
+
+      2. Unikālas aģentu atslēgas: Katram aģentam JSON formāta darbību plānā jāizmanto unikāla atslēga.
+      Atslēgai jābūt aģenta koordinātām formātā "Agent[x, y]".
+
+      3. Prioritizējiet kastu savienošanu ar mērķiem: Vienmēr dodiet priekšroku darbībām, kas savieno
+      kastes ar to mērķiem, nevis pārvieto kastes uz blakus esošo kvadrātu.
+
+      4. Secīga darbību plānošana: Gala atbildei jābūt darbību plānu sarakstam vairākos soļos, ne tikai
+      vienam solim.
+
+      5. Skaidrs formāts: Pārliecinieties, ka darbību plāns ir skaidri formatēts JSON formātā, norādot
+      katra aģenta darbību kā atslēga-vērtība pāri.
+
+      6. Konflikta novēršana: Pārliecinieties, ka nevienam no aģentiem nav piešķirtas darbības, kas savstarpēji
+      traucētu.
+
+      7. Efektivitātes optimizēšana: Mēģiniet minimizēt nepieciešamo pārvietojumu skaitu, lai visas kastes
+      tiktu savienotas ar to mērķiem.
+
+
+      Šeit ir jūsu darbību plāna formāts:
+
+      Lūdzu, sniedziet savu galīgo atbildi kā darbību vārdnīcu sarakstu.
+
+      Piemēram:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Darbību plānā iekļaujiet aģentu tikai tad, ja tam ir jāveic uzdevums nākamajā solī.
+
+
+
+      Pašlaik atlikušās kastes un aģenti: {state_update_prompt}
+
+      '
+    to: '
+
+      Jūs esat centrālais plānotājs, kura uzdevums ir vadīt aģentus režģveidīgā laukā, lai pārvietotu
+      krāsainās kastes uz to atbilstošajiem krāsu kodētajiem mērķiem.
+
+      Katrs aģents aizņem 1x1 kvadrātu un var mijiedarboties tikai ar objektiem savā kvadrātā. Aģenti
+      var pārvietot kastes uz blakus esošo kvadrātu vai tieši uz mērķa kvadrātu ar tādu pašu krāsu. Kvadrātā
+      var atrasties vairākas kastes un mērķi. Kvadrāti tiek identificēti pēc to centra koordinātām (piemēram,
+      square[0.5, 0.5]). Darbības tiek formatētas šādi: move(box_color, destination), kur box_color ir
+      kastes krāsa, bet destination ir vai nu mērķis ar tādu pašu krāsu, vai blakus esošais kvadrāts.
+      Jūsu mērķis ir izveidot darbību plānu secību, kas norādīs katram aģentam, kā visus kastes pēc iespējas
+      efektīvāk savienot ar to krāsu kodētajiem mērķiem.
+
+
+      Lūdzu ievērojiet šādus noteikumus, veidojot savu darbību plānu:
+
+      1. Viena darbība uz aģentu: Katram aģentam vienlaikus piešķiriet tikai vienu darbību.
+
+      2. Unikālas aģentu atslēgas: Katram aģentam JSON formāta darbību plānā jāizmanto unikāla atslēga.
+      Atslēgai jābūt aģenta koordinātām formātā "Agent[x, y]".
+
+      3. Prioritizējiet kastu savienošanu ar mērķiem: Vienmēr dodiet priekšroku darbībām, kas savieno
+      kastes ar to mērķiem, nevis pārvieto kastes uz blakus esošo kvadrātu.
+
+      4. Secīga darbību plānošana: Gala atbildei jābūt sarakstam ar darbību plāniem vairākos soļos.
+
+      5. Skaidrs formāts: Pārliecinieties, ka darbību plāns ir skaidri formatēts JSON formātā, norādot
+      katra aģenta darbību kā atslēga-vērtība pāri.
+
+      6. Konflikta novēršana: Pārliecinieties, ka nevienam no aģentiem nav piešķirtas darbības, kas savstarpēji
+      traucētu.
+
+      7. Efektivitātes optimizēšana: Mēģiniet minimizēt nepieciešamo pārvietojumu skaitu, lai visas kastes
+      tiktu savienotas ar to mērķiem.
+
+
+      Šeit ir jūsu darbību plāna formāts:
+
+      Lūdzu, sniedziet savu galīgo atbildi kā JSON sarakstu ar vārdnīcām, izmantojot precīzi šo formātu:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]": "move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]": "move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]": "move(box_blue, target_blue)", "Agent[2.5, 0.5]": "move..."}}, {{...}}...]
+
+      ```
+
+      Darbību plānā iekļaujiet aģentu tikai tad, ja tam ir jāveic uzdevums nākamajā solī.
+
+
+
+      Pašlaik atlikušās kastes un aģenti: {state_update_prompt}
+
+      '
+    reason: 'The Latvian draft contains a critical error in rule 1: ''gala atbildei jābūt darbību plānu
+      sarakstam vairākos soļos'' (the final answer must be a list of action plans for multiple steps)
+      is repeated verbatim in both rule 1 and rule 4, but in rule 1 it incorrectly modifies the instruction
+      about assigning one action per agent. The original English separates these two ideas clearly: rule
+      1 is about one action per agent, and rule 4 is about the multi-step list structure. This conflation
+      could confuse the solver. Additionally, in the example JSON, the closing braces are incorrectly
+      rendered as single instead of double ({{ and }}) due to improper escaping — in the Latvian example,
+      we see `{...}` instead of `{{...}}`, which violates the instruction that literal braces must be
+      doubled. This would break the Python str.format parsing. Also, ''darbību vārdnīcu sarakstu'' (list
+      of action dictionaries) is acceptable, but the phrase ''kā darbību vārdnīcu sarakstu'' slightly
+      misrepresents the technical term — the answer is a JSON list of dictionaries, not just any list
+      of dictionaries; however, this is minor. The main issues are the rule conflation and the incorrect
+      JSON formatting in the example.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Jūs esat centrālais plānotājs, kura uzdevums ir vadīt aģentus režģveidīgā laukā, lai pārvietotu krāsainās
+  kastes uz to atbilstošajiem krāsu kodētajiem mērķiem.
+
+  Katrs aģents aizņem 1x1 kvadrātu un var mijiedarboties tikai ar objektiem savā kvadrātā. Aģenti var
+  pārvietot kastes uz blakus esošo kvadrātu vai tieši uz mērķa kvadrātu ar tādu pašu krāsu. Kvadrātā var
+  atrasties vairākas kastes un mērķi. Kvadrāti tiek identificēti pēc to centra koordinātām (piemēram,
+  square[0.5, 0.5]). Darbības tiek formatētas šādi: move(box_color, destination), kur box_color ir kastes
+  krāsa, bet destination ir vai nu mērķis ar tādu pašu krāsu, vai blakus esošais kvadrāts. Jūsu mērķis
+  ir izveidot darbību plānu secību, kas norādīs katram aģentam, kā visus kastes pēc iespējas efektīvāk
+  savienot ar to krāsu kodētajiem mērķiem.
+
+
+  Lūdzu ievērojiet šādus noteikumus, veidojot savu darbību plānu:
+
+  1. Viena darbība uz aģentu: Katram aģentam vienlaikus piešķiriet tikai vienu darbību.
+
+  2. Unikālas aģentu atslēgas: Katram aģentam JSON formāta darbību plānā jāizmanto unikāla atslēga. Atslēgai
+  jābūt aģenta koordinātām formātā "Agent[x, y]".
+
+  3. Prioritizējiet kastu savienošanu ar mērķiem: Vienmēr dodiet priekšroku darbībām, kas savieno kastes
+  ar to mērķiem, nevis pārvieto kastes uz blakus esošo kvadrātu.
+
+  4. Secīga darbību plānošana: Gala atbildei jābūt sarakstam ar darbību plāniem vairākos soļos.
+
+  5. Skaidrs formāts: Pārliecinieties, ka darbību plāns ir skaidri formatēts JSON formātā, norādot katra
+  aģenta darbību kā atslēga-vērtība pāri.
+
+  6. Konflikta novēršana: Pārliecinieties, ka nevienam no aģentiem nav piešķirtas darbības, kas savstarpēji
+  traucētu.
+
+  7. Efektivitātes optimizēšana: Mēģiniet minimizēt nepieciešamo pārvietojumu skaitu, lai visas kastes
+  tiktu savienotas ar to mērķiem.
+
+
+  Šeit ir jūsu darbību plāna formāts:
+
+  Lūdzu, sniedziet savu galīgo atbildi kā JSON sarakstu ar vārdnīcām, izmantojot precīzi šo formātu:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]": "move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]": "move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]": "move(box_blue, target_blue)", "Agent[2.5, 0.5]": "move..."}}, {{...}}...]
+
+  ```
+
+  Darbību plānā iekļaujiet aģentu tikai tad, ja tam ir jāveic uzdevums nākamajā solī.
+
+
+
+  Pašlaik atlikušās kastes un aģenti: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Es atrodos square[{row}, {column}], es redzu {items}, es
+  varu veikt {actions}
+
+  '

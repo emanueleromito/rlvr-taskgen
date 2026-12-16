@@ -1,0 +1,129 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    answer_instruction: 'The phrase ''arrodonint a la més propera, amb desempat per excés quan la cinquena
+      xifra decimal és 5 o superior'' incorrectly describes the rounding rule. The English original says
+      ''rounding down when the 5th decimal place is 5 or greater'', which is truncation or rounding toward
+      negative infinity, but the Catalan says ''rounding to the nearest, tie-breaking by rounding up'',
+      which is a different rule (standard rounding). This changes the meaning and would lead to incorrect
+      answers. Additionally, ''satisfacin'' is a typo; it should be ''satisfacin'' → ''satisfacin'' is
+      incorrect, correct form is ''satisfan'' (present subjunctive of ''satisfer''). So two issues: wrong
+      meaning in rounding instruction and a grammatical error (''satisfacin'' → should be ''satisfan'').'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[0], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Troba el(s) valor(s) real(s) de {variable} a l''equació: {polynomial_expanded} = 0'
+    to: 'Troba els valors reals de {variable} a l''equació: {polynomial_expanded} = 0'
+    reason: The phrase 'el(s) valor(s) real(s)' is an unnatural and overly literal translation. In Catalan,
+      it is not standard to use parentheses to pluralize both the article and the noun in this way in
+      formal or instructional language. It reads as a direct imitation of English 'value(s)' and is not
+      idiomatic. A more natural phrasing would use 'els valors reals' (which can cover both singular and
+      plural contexts in Catalan) or 'el valor real' if singular is intended, but the construction with
+      parentheses is not used in Catalan. The example sentences are grammatically correct but still carry
+      this unnatural construct.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Determina el(s) valor(s) real(s) de {variable} que satisfà: {polynomial_expanded} = 0'
+    to: 'Determina els valors reals de {variable} que satisfan: {polynomial_expanded} = 0'
+    reason: 'The verb ''satisfà'' is in the third person singular, but it refers to ''el(s) valor(s)'',
+      which is plural. This creates a subject-verb agreement error. It should be ''satisfan'' to agree
+      with a plural subject. The back-translation uses ''satisfy'', which is plural, confirming the mismatch.
+      The examples also show the same error: ''que satisfà'' should be ''que satisfan''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nEn resoldre equacions, segueix aquestes instruccions:\n1. Presenta totes les solucions com\
+      \ a valors decimals separats per comes. Per exemple: \"-0.3773, 0.4005\"\n2. Per a solucions que\
+      \ es puguin expressar en forma exacta (com ara \"u = 2 + sqrt(4560)/172\" i \"u = 2 - sqrt(4560)/172\"\
+      ), converteix-les a forma decimal en la resposta final.\n3. Si no hi ha valors reals que satisfacin\
+      \ l'equació, indica la resposta com una cadena buida: \"\"\n4. Formata la resposta segons el nombre\
+      \ de solucions:\n   - Per a 1 solució: un únic nombre decimal\n   - Per a 2 solucions: dos nombres\
+      \ decimals separats per comes\n   - Per a 3 o més solucions: tots els valors com a nombres decimals\
+      \ separats per comes\n5. Arrodoneix tots els valors decimals a 4 xifres decimals (arrodonint cap\
+      \ avall quan la 5a xifra decimal és 5 o superior).\n"
+    to: "\nPer resoldre equacions, segueix aquestes instruccions:\n1. Presenta totes les respostes com\
+      \ a valors decimals separats per comes. Per exemple: \"-0.3773, 0.4005\"\n2. Per a solucions que\
+      \ es puguin expressar en forma exacta (com ara \"u = 2 + sqrt(4560)/172\" i \"u = 2 - sqrt(4560)/172\"\
+      ), converteix-les a forma decimal en la resposta final.\n3. Si no hi ha valors reals que satisfacin\
+      \ l'equació, indica la resposta com una cadena buida: \"\"\n4. Formata la resposta segons el nombre\
+      \ de solucions:\n   - Per a 1 solució: un únic nombre decimal\n   - Per a 2 solucions: dos nombres\
+      \ decimals separats per comes\n   - Per a 3 o més solucions: tots els valors com a nombres decimals\
+      \ separats per comes\n5. Arrodoneix tots els valors decimals a 4 xifres decimals (arrodonint a la\
+      \ xifra més propera, pujant quan la 5a xifra decimal és 5 o superior).\n"
+    reason: The phrase 'arrodonint cap avall quan la 5a xifra decimal és 5 o superior' is incorrect. 'Arrodonint
+      cap avall' means 'rounding down', but standard rounding rules (and the English source) specify rounding
+      to nearest, with 'rounding up' when the 5th decimal is 5 or greater. The instruction should say
+      'arrodoneix' (round) to nearest, not 'arrodonint cap avall' (truncating or flooring). This changes
+      the mathematical meaning significantly. Also, 'xifres decimals' is less common than 'decimal places'
+      in this context; 'posicions decimals' or simply 'xifres decimals' is acceptable, but the bigger
+      issue is the incorrect rounding direction.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: "\nPer resoldre equacions, segueix aquestes instruccions:\n1. Presenta totes les respostes com\
+      \ a valors decimals separats per comes. Per exemple: \"-0.3773, 0.4005\"\n2. Per a solucions que\
+      \ es puguin expressar en forma exacta (com ara \"u = 2 + sqrt(4560)/172\" i \"u = 2 - sqrt(4560)/172\"\
+      ), converteix-les a forma decimal en la resposta final.\n3. Si no hi ha valors reals que satisfacin\
+      \ l'equació, indica la resposta com una cadena buida: \"\"\n4. Formata la resposta segons el nombre\
+      \ de solucions:\n   - Per a 1 solució: un únic nombre decimal\n   - Per a 2 solucions: dos nombres\
+      \ decimals separats per comes\n   - Per a 3 o més solucions: tots els valors com a nombres decimals\
+      \ separats per comes\n5. Arrodoneix tots els valors decimals a 4 xifres decimals (arrodonint a la\
+      \ xifra més propera, pujant quan la 5a xifra decimal és 5 o superior).\n"
+    to: "\nPer resoldre equacions, segueix aquestes instruccions:\n1. Presenta totes les respostes com\
+      \ a valors decimals separats per comes. Per exemple: \"-0.3773, 0.4005\"\n2. Per a solucions que\
+      \ es puguin expressar en forma exacta (com ara \"u = 2 + sqrt(4560)/172\" i \"u = 2 - sqrt(4560)/172\"\
+      ), converteix-les a forma decimal en la resposta final.\n3. Si no hi ha valors reals que satisfacin\
+      \ l'equació, indica la resposta com una cadena buida: \"\"\n4. Formata la resposta segons el nombre\
+      \ de solucions:\n   - Per a 1 solució: un únic nombre decimal\n   - Per a 2 solucions: dos nombres\
+      \ decimals separats per comes\n   - Per a 3 o més solucions: tots els valors com a nombres decimals\
+      \ separats per comes\n5. Arrodoneix tots els valors decimals a 4 xifres decimals (arrodonint a la\
+      \ més propera, amb desempat per excés quan la cinquena xifra decimal és 5 o superior).\n"
+    reason: 'The phrase ''arrodonint a la xifra més propera, pujant quan la 5a xifra decimal és 5 o superior''
+      incorrectly describes rounding: it mixes ''round to nearest'' with ''rounding up when the 5th decimal
+      is 5 or greater'', which is inconsistent. The correct instruction should specify standard rounding
+      (to nearest, with half-up) without contradictory phrasing. The English source says ''rounding down
+      when the 5th decimal place is 5 or greater)'', which is also incorrect, but the Catalan version
+      must match the *intended* correct behavior — however, here it introduces confusion by combining
+      two different rules. Since the Catalan version does not faithfully reflect the (flawed but clear)
+      source instruction and adds ambiguity, it fails. Additionally, ''pujant'' (rounding up) contradicts
+      ''arrodonint a la xifra més propera'' in cases where 5th digit is 5 and the preceding digit is odd.
+      This creates a mismatch in meaning.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Troba els valors reals de {variable} a l''equació: {polynomial_expanded} = 0'
+- 'Resol per a {variable} real: {polynomial_expanded} = 0'
+- 'Determina els valors reals de {variable} que satisfan: {polynomial_expanded} = 0'
+- 'Resol l''equació polinòmica per a {variable} real:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nPer resoldre equacions, segueix aquestes instruccions:\n1. Presenta totes les respostes\
+  \ com a valors decimals separats per comes. Per exemple: \"-0.3773, 0.4005\"\n2. Per a solucions que\
+  \ es puguin expressar en forma exacta (com ara \"u = 2 + sqrt(4560)/172\" i \"u = 2 - sqrt(4560)/172\"\
+  ), converteix-les a forma decimal en la resposta final.\n3. Si no hi ha valors reals que satisfacin\
+  \ l'equació, indica la resposta com una cadena buida: \"\"\n4. Formata la resposta segons el nombre\
+  \ de solucions:\n   - Per a 1 solució: un únic nombre decimal\n   - Per a 2 solucions: dos nombres decimals\
+  \ separats per comes\n   - Per a 3 o més solucions: tots els valors com a nombres decimals separats\
+  \ per comes\n5. Arrodoneix tots els valors decimals a 4 xifres decimals (arrodonint a la més propera,\
+  \ amb desempat per excés quan la cinquena xifra decimal és 5 o superior).\n"

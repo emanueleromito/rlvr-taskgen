@@ -1,0 +1,97 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[1]: The phrase 'le haghaidh {variable} fíor' is unnatural and incorrect syntax
+      in Irish. The correct structure would require 'réitigh do {variable}' or 'réitigh maidir le {variable}',
+      but 'fíor' (meaning 'real') is awkwardly placed and does not properly modify the variable. In the
+      examples, 'b fíor' and 'w fíor' are ungrammatical — adjectives typically follow nouns in Irish,
+      but more importantly, 'fíor' here is being used as a mathematical term ('real values') and should
+      be expressed as 'luachanna fíoracha' or similar, not attached directly to the variable. The back-translation
+      shows a misinterpretation of the original instruction.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Réitigh chun {variable} fíorach a aimsiú: {polynomial_expanded} = 0'
+    to: 'Réitigh an chothromóid seo le haghaidh {variable} fíor: {polynomial_expanded} = 0'
+    reason: The phrase 'Réitigh chun {variable} fíorach a aimsiú' is awkward and unnatural in Irish. The
+      construction 'chun ... a aimsiú' (to find) after 'Réitigh' (Solve) creates a redundant and unidiomatic
+      structure. A natural phrasing would avoid stacking infinitive-like constructions. The back-translation
+      'Solve to find the real {variable}' is acceptable English, but the Irish formulation does not reflect
+      standard academic or instructional language as used by teachers.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Aimsigh na luachanna fíoracha de {variable} a shásaíonn: {polynomial_expanded} = 0'
+    to: 'Aimsigh na luachanna fíoracha a bhaineann le {variable} a shásaíonn: {polynomial_expanded} =
+      0'
+    reason: The prepositional phrase 'de {variable}' in 'na luachanna fíoracha de {variable}' is incorrect.
+      The correct genitive construction in Irish would require the noun to be in the genitive case with
+      appropriate article agreement. 'Luachanna fíoracha de b' is ungrammatical; it should be something
+      like 'na luachanna fíoracha atá ag {variable}' or 'na luachanna fíoracha don rionnacht {variable}'
+      to be natural and correct. As written, it reads as a direct translation from English and is not
+      idiomatic Irish.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nAg réiteach cothromóidí, lean na treoracha seo le do thoil:\n1. Tabhair na freagraí uile\
+      \ mar luachanna deachúlacha atá scartha le camóga. Mar shampla: \"-0.3773, 0.4005\"\n2. Má tá na\
+      \ réitigh in ann a bheith scríofa i bhfoirm chruinn (mar shampla \"u = 2 + sqrt(4560)/172\" agus\
+      \ \"u = 2 - sqrt(4560)/172\"), iompaigh iad go foirm dheachúil i do fhreagra deiridh.\n3. Má níl\
+      \ aon luachanna fíoracha ann a shásaíonn an chothromóid, tabhair freagra folamh: \"\"\n4. Formáidigh\
+      \ do fhreagra de réir líon na réiteach:\n   - Le réiteach amháin: uimhir dheachúil amháin\n   -\
+      \ Le dhá réiteach: dhá uimhir dheachúla atá scartha le camóg\n   - Le trí réiteach nó níos mó: gach\
+      \ luach mar uimhreacha deachúlacha atá scartha le camóga\n5. Cuardaigh gach luach deachúil go ceithre\
+      \ áit dheachúil (cuardaigh síos nuair atá an 5ú áit dheachúil 5 nó níos mó).\n"
+    to: "\nAg réiteach cothromóidí, lean na treoracha seo le do thoil:\n1. Tabhair na freagraí uile mar\
+      \ luachanna deachúlacha atá scartha le camóga. Mar shampla: \"-0.3773, 0.4005\"\n2. Má tá na réitigh\
+      \ in ann a bheith scríofa i bhfoirm chruinn (mar shampla \"u = 2 + sqrt(4560)/172\" agus \"u = 2\
+      \ - sqrt(4560)/172\"), iompaigh iad go foirm dheachúil i do fhreagra deiridh.\n3. Má níl aon luachanna\
+      \ fíoracha ann a shásaíonn an chothromóid, tabhair freagra folamh: \"\"\n4. Formáidigh do fhreagra\
+      \ de réir líon na réiteachanna:\n   - Le réiteach amháin: uimhir dheachúil amháin\n   - Le dhá réiteach:\
+      \ dhá uimhir dheachúla atá scartha le camóg\n   - Le trí réiteach nó níos mó: gach luach mar uimhreacha\
+      \ deachúlacha atá scartha le camóga\n5. Bailigh gach luach deachúil go ceithre áit dheachúil (bailigh\
+      \ síos nuair atá an 5ú áit dheachúil 5 nó níos mó).\n"
+    reason: 'The word ''cuardaigh'' in rule 5 is incorrect — it means ''search for'' or ''look for'',
+      not ''round''. The correct term for ''round'' in a mathematical context is ''bailigh'' (e.g., ''bailigh
+      síos'' for ''round down''). Using ''cuardaigh síos'' literally means ''search down'', which is wrong
+      and confusing. This changes the meaning and would mislead students. Additionally, ''réiteach'' in
+      rule 4 should be ''réiteachanna'' (plural) to agree with the plural context (number of solutions).
+      The phrase ''le réiteach amháin'' is acceptable, but the following bullet points use ''réiteach''
+      as a mass noun incorrectly; it should be consistently plural: ''réiteachanna''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Aimsigh luachanna fíoracha {variable} sa chothromóid: {polynomial_expanded} = 0'
+- 'Réitigh an chothromóid seo le haghaidh {variable} fíor: {polynomial_expanded} = 0'
+- 'Aimsigh na luachanna fíoracha a bhaineann le {variable} a shásaíonn: {polynomial_expanded} = 0'
+- 'Réitigh an chothromóid pholainmiciúil le haghaidh {variable} fíoracha:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nAg réiteach cothromóidí, lean na treoracha seo le do thoil:\n1. Tabhair na freagraí\
+  \ uile mar luachanna deachúlacha atá scartha le camóga. Mar shampla: \"-0.3773, 0.4005\"\n2. Má tá na\
+  \ réitigh in ann a bheith scríofa i bhfoirm chruinn (mar shampla \"u = 2 + sqrt(4560)/172\" agus \"\
+  u = 2 - sqrt(4560)/172\"), iompaigh iad go foirm dheachúil i do fhreagra deiridh.\n3. Má níl aon luachanna\
+  \ fíoracha ann a shásaíonn an chothromóid, tabhair freagra folamh: \"\"\n4. Formáidigh do fhreagra de\
+  \ réir líon na réiteachanna:\n   - Le réiteach amháin: uimhir dheachúil amháin\n   - Le dhá réiteach:\
+  \ dhá uimhir dheachúla atá scartha le camóg\n   - Le trí réiteach nó níos mó: gach luach mar uimhreacha\
+  \ deachúlacha atá scartha le camóga\n5. Bailigh gach luach deachúil go ceithre áit dheachúil (bailigh\
+  \ síos nuair atá an 5ú áit dheachúil 5 nó níos mó).\n"

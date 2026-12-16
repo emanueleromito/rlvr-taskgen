@@ -1,0 +1,139 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Imaš več črkovnih kart, pravila igre pa so naslednja:
+
+      1. Na začetku imaš {cards, plural, one {# karto} two {# karti} few {# karte} other {# kart}}.
+
+      2. V vsaki rundi dodaš novo karto, določiš rezultat in nato odstraniš eno karto.
+
+      3. Če imaš v roki dve enaki karti in je novo dodana karta enaka tem dvema, je rezultat "Peng".
+
+      4. Če imaš v roki dve karti, s katerima lahko novo dodana karta tvori zaporedje zaporednih črk (npr.
+      ABC, BCD, CDE itn.), je rezultat "Chi".
+
+      5. Če nova karta ne izpolnjuje pogojev iz točk 3 in 4, je rezultat "Pass".
+
+      6. "Peng" ima prednost pred "Chi".
+
+      7. Karta, ki jo odstraniš, ne vpliva na določitev rezultata v trenutni rundi.
+
+
+      Rezultat mora biti eden od naslednjih: Peng, Chi ali Pass.
+
+
+      Če imaš na začetku karte {cards}, kakšen je rezultat po izvedbi naslednjih rund:
+
+      {operations}
+
+      '
+    to: 'Igra vključuje več črkovnih kart, pravila pa so naslednja:
+
+      1. Na začetku je 13 kart.
+
+      2. V vsaki rundi se doda nova karta, določi rezultat in nato odstrani ena karta.
+
+      3. Če so v roki dve enaki karti in je novo dodana karta enaka tem dvema, je rezultat "Peng".
+
+      4. Če sta v roki dve karti, s katerima lahko novo dodana karta tvori zaporedje zaporednih črk (npr.
+      ABC, BCD, CDE itd.), je rezultat "Chi".
+
+      5. Če nova karta ne izpolnjuje pogojev iz točk 3 in 4, je rezultat "Pass".
+
+      6. "Peng" ima prednost pred "Chi".
+
+      7. Karta, ki se odstrani, ne vpliva na določitev rezultata v trenutni rundi.
+
+
+      Rezultat mora biti eden od naslednjih: "Peng", "Chi" ali "Pass".
+
+
+      Pri začetnih kartah {cards} kakšen je rezultat po vsaki od naslednjih rund:
+
+      {operations}
+
+      '
+    reason: 'The Slovenian draft uses ''imaš'' (you have) which introduces a second-person perspective,
+      while the English source uses impersonal ''there are'' and ''the game rules are''. This changes
+      the register and perspective, making it less formal and more direct than the original. Additionally,
+      the plural handling for ''cards'' in point 1 is unnecessarily complex and not aligned with the simple
+      ''13 cards'' in the English; it introduces variable counting where none exists in the source. The
+      phrase ''rezultat mora biti eden od naslednjih: Peng, Chi ali Pass'' lacks quotes around the words,
+      which contradicts the instruction that they must appear exactly as "Peng", "Chi", "Pass" (with quotes
+      in the explanation, though output without). The Slovenian version removes the quotes, potentially
+      confusing the solver about formatting. Also, ''po izvedbi naslednjih rund'' (''after performing
+      the following rounds'') is ambiguous about whether it wants the final result after all rounds or
+      the result of each round — the English implies the latter by context, but the Slovenian phrasing
+      could mislead.'''
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: 'Runda {round}: Dodaj {add_article} karto {add} in odstrani {remove_article} karto {remove}.'
+    to: 'Runda {round}: Dodaj karto {add} in odstrani karto {remove}.'
+    reason: The word order 'Dodaj {add_article} karto {add}' places the card letter after the word 'karto',
+      which is unnatural in Slovenian. The correct and natural order would be 'Dodaj karto {add}'. Additionally,
+      including {add_article} and {remove_article} placeholders in the Slovenian sentence is incorrect
+      because Slovenian does not have indefinite articles; they should be omitted entirely rather than
+      left as empty strings within the sentence structure, as their presence (even if empty) breaks grammaticality
+      when rendered. The current template results in ungrammatical constructions like 'Dodaj  karto A'
+      (with a double space) when {add_article} is empty.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: round_template
+    from: 'Runda {round}: Dodaj karto {add} in odstrani karto {remove}.'
+    to: 'Runda {round}: Dodaj {add_article} karto {add} in odstrani {remove_article} karto {remove}.'
+    reason: placeholders ['add', 'remove', 'round'] != English ['add', 'add_article', 'remove', 'remove_article',
+      'round'] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Igra vključuje več črkovnih kart, pravila pa so naslednja:
+
+  1. Na začetku je 13 kart.
+
+  2. V vsaki rundi se doda nova karta, določi rezultat in nato odstrani ena karta.
+
+  3. Če so v roki dve enaki karti in je novo dodana karta enaka tem dvema, je rezultat "Peng".
+
+  4. Če sta v roki dve karti, s katerima lahko novo dodana karta tvori zaporedje zaporednih črk (npr.
+  ABC, BCD, CDE itd.), je rezultat "Chi".
+
+  5. Če nova karta ne izpolnjuje pogojev iz točk 3 in 4, je rezultat "Pass".
+
+  6. "Peng" ima prednost pred "Chi".
+
+  7. Karta, ki se odstrani, ne vpliva na določitev rezultata v trenutni rundi.
+
+
+  Rezultat mora biti eden od naslednjih: "Peng", "Chi" ali "Pass".
+
+
+  Pri začetnih kartah {cards} kakšen je rezultat po vsaki od naslednjih rund:
+
+  {operations}
+
+  '
+round_template: 'Runda {round}: Dodaj {add_article} karto {add} in odstrani {remove_article} karto {remove}.'
+article_a: ''
+article_an: ''

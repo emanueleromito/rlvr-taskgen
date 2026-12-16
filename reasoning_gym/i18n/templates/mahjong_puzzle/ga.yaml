@@ -1,0 +1,298 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''Caithfidh d’fhreagra a bheith mar cheann de na focail seo a leanas:
+      Peng, Chi nó Pass.'' incorrectly translates the instruction about output. It says ''your answer
+      must be one of the following words'', but the original English says ''Your output should be one
+      of the following: "Peng", "Chi", or "Pass" (without quotes).''. The Irish version uses ''freagra''
+      (answer) instead of ''aschur'' or ''toradh'' (output/result), which is a mismatch in technical context.
+      Additionally, the original specifies the words must be given without quotes, which is not reflected
+      in the Irish. Also, in rule 4, ''seicheamh litreacha comhleanúnacha'' is awkward and unnatural;
+      ''comhleanúnach'' is rare and not standard for ''consecutive''; ''leanúnach'' would be better. The
+      example phrase ''mar shampla: ABC, BCD, CDE'' is correctly included, but the structure ''ionas gur
+      féidir leis... a chruthú leo'' is slightly convoluted. Furthermore, in rule 3, ''den litir chéanna''
+      is acceptable but ''dhá chárta den litir chéanna'' could be misinterpreted — it''s clearer to say
+      ''dhá chárta leis an litir chéanna''.'
+    round_template: The Irish translation 'Cuir {add_article} {add} leis agus bain {remove_article} {remove}.'
+      is missing the word 'cárta' (card) after the letters. In English, 'Add a H card' includes 'card',
+      so omitting it in Irish makes the sentence incomplete and ambiguous. While Irish often drops nouns
+      in context, here the placeholders {add} and {remove} are single letters, and without 'cárta', it
+      reads like 'add A', which could be misinterpreted as a verb or letter value. The article slots {add_article}
+      and {remove_article} are correctly used, but without the noun, the sentence is grammatically incomplete.
+      This would confuse a solver.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: article_a, article_an, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Tá roinnt cártaí litreacha ann agus is iad seo a leanas rialacha an chluiche:
+
+      1. Ar dtús, tá 13 cárta ann.
+
+      2. Gach uair, cuirtear cárta nua leis, cinneann sé toradh, agus ansin baintear cárta.
+
+      3. Má tá dhá chárta den litir chéanna i do láimh, agus má tá an cárta nua curtha leis mar an gcéanna
+      leis na cinn sin, is é "Peng" an toradh.
+
+      4. Má tá dhá chárta i do láimh ionas gur féidir leis an gcárta nua seicheamh litreacha leanúnacha
+      a dhéanamh leo, is é "Chi" an toradh. Mar shampla: ABC, BCD, CDE, srl.
+
+      5. Mura gcomhlíonann an cárta nua coinníollacha 3 agus 4, is é "Pass" an toradh.
+
+      6. Tá tosaíocht ag "Peng" thar "Chi".
+
+      7. Ní bhaineann an cárta a bhaintear leis an gcinneadh toradh don bhabhta reatha.
+
+
+      Ba cheart duit toradh amháin a thabhairt as na cinn seo a leanas: Peng, Chi nó Pass (gan comharthaí
+      athfhriotail).
+
+
+      Anois, ag tosú leis na cártaí tosaigh {cards}, cé acu toradh a bheidh ann tar éis na babhtaí seo
+      a leanas a dhéanamh:
+
+      {operations}
+
+      '
+    to: 'Tá roinnt cártaí litreacha ann agus is iad na rialacha seo a leanas iad:
+
+      1. Ar dtús, tá 13 cárta ann.
+
+      2. Gach babhta, cuirtear cárta nua leis, cinneann an cluiche toradh, agus ansin baintear cárta.
+
+      3. Má tá dhá chárta den litir chéanna i do láimh agus má tá an cárta nua mar an gcéanna leo, is
+      é "Peng" an toradh.
+
+      4. Má tá dhá chárta i do láimh ionas gur féidir leis an gcárta nua seicheamh litreacha comhleanúnacha
+      a fhoirmiú leo (mar shampla: ABC, BCD, CDE), is é "Chi" an toradh.
+
+      5. Mura gcomhlíonann an cárta nua coinníollacha 3 agus 4, is é "Pass" an toradh.
+
+      6. Tá tosaíocht ag "Peng" thar "Chi".
+
+      7. Ní bhaineann an cárta a bhaintear leis an gcinneadh toradh don bhabhta reatha.
+
+
+      Caithfidh do fhreagra a bheith ar cheann amháin de na cinn seo a leanas: Peng, Chi nó Pass.
+
+
+      Anois, ag tosú leis na cártaí tosaigh {cards}, cé acu toradh a bheidh ann tar éis na babhtaí seo
+      a leanas a chur i gcrích:
+
+      {operations}
+
+      '
+    reason: 'The phrase "cinneann sé toradh" in line 2 is unnatural and ambiguous. It should clearly state
+      that ''a result is determined'' as a passive or general action, but "cinneann sé" ("it decides")
+      implies the card or action itself is deciding, which is incorrect. Better phrasing would be "cinneann
+      tú toradh" or "cinneann siad toradh" depending on context, but "cinneann sé" is misleading. Also,
+      in the instruction to output, "Ba cheart duit toradh amháin a thabhairt as na cinn seo a leanas:
+      Peng, Chi nó Pass" incorrectly omits the quotes in the list, but the task requires the words to
+      appear exactly as Peng, Chi, Pass (without quotes) — however, the Irish version fails to convey
+      that these are exact required outputs in a machine-sensitive way. The phrasing "as na cinn seo a
+      leanas" is too vague for a technical instruction. Furthermore, in example 4, the phrase "seicheamh
+      litreacha leanúnacha a dhéanamh leo" is awkward; "a dhéanamh" should be "a fhoirmiú" or similar
+      for naturalness. The structure "ionas gur féidir leis... a dhéanamh" is grammatically correct but
+      clunky; a more natural phrasing would improve clarity. Finally, in the examples, the use of "n-"
+      in article_an with no space before the letter (e.g., "n- H") would be incorrect in Irish — when
+      used before a consonant, it should be ''a H'' (using article_a = ''''), but the system relies on
+      correct article selection. However, since article_an is defined as "n-", and it''s applied before
+      vowels, the example shows ''n-'' used correctly in theory, but in practice, the template does not
+      ensure proper eclipsis or spacing (e.g., ''n- H'' should not occur; only before vowels like ''n-A''
+      for ''an A''). The template does not handle orthographic rules properly, leading to potential errors
+      in real use.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: 'Babhta {round}: Cuir {add_article} {add} leis agus bain {remove_article} {remove}.'
+    to: 'Babhta {round}: Cuir cárta {add_article}{add} leis agus bain cárta {remove_article}{remove}.'
+    reason: 'The Irish translation "Cuir {add_article} {add} leis agus bain {remove_article} {remove}."
+      is incomplete. It says "Cuir [article] [letter] leis" which means "Add [article] [letter] to it",
+      but in context, it should be "a [letter] card". The word "cárta" is missing, so it just says "add
+      an H", not "add an H card", which loses meaning. Similarly, "bain {remove_article} {remove}" means
+      "remove an H", but should be "remove an H card". The omission of "cárta" makes the instruction ambiguous
+      and technically incorrect. Also, the article system using "" and "n-" may cause spelling issues:
+      "n-" should cause eclipsis (e.g., n-A, but not n-H), but without proper handling of initial mutations,
+      this will lead to errors. For example, "n- H" does not trigger eclipsis and should just be "a H",
+      but the system uses "n-" before vowels only — however, the Irish draft does not reflect this logic
+      in the sentence structure, risking incorrect forms in output.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_an
+    from: n-
+    to: ''
+    reason: The value "n-" is intended to represent 'an' before vowels, but in Irish, 'an' before a vowel-initial
+      word is just 'an', not 'n-'. The form 'n-' is a prefix used in grammatical eclipsis (e.g., 'bean'
+      → 'n-ghrainneann sí' = 'a woman'), not as a standalone article. Using 'n-' as a substitute for 'an'
+      is incorrect. Before a vowel, the Irish for 'an A card' would be 'cárta A' or 'cárta le hA', but
+      not 'n-A'. The use of 'n-' here reflects a misunderstanding of Irish grammar. It may be intended
+      to trigger eclipsis, but without proper mutation (e.g., 'n-A' should be 'nA' or cause 'hA'), it
+      fails. In the examples, it produces 'n-' which is not a valid article. Thus, while the task allows
+      harmless words, 'n-' is not harmless — it's a grammatical error.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Tá roinnt cártaí litreacha ann agus is iad na rialacha seo a leanas iad:
+
+      1. Ar dtús, tá 13 cárta ann.
+
+      2. Gach babhta, cuirtear cárta nua leis, cinneann an cluiche toradh, agus ansin baintear cárta.
+
+      3. Má tá dhá chárta den litir chéanna i do láimh agus má tá an cárta nua mar an gcéanna leo, is
+      é "Peng" an toradh.
+
+      4. Má tá dhá chárta i do láimh ionas gur féidir leis an gcárta nua seicheamh litreacha comhleanúnacha
+      a fhoirmiú leo (mar shampla: ABC, BCD, CDE), is é "Chi" an toradh.
+
+      5. Mura gcomhlíonann an cárta nua coinníollacha 3 agus 4, is é "Pass" an toradh.
+
+      6. Tá tosaíocht ag "Peng" thar "Chi".
+
+      7. Ní bhaineann an cárta a bhaintear leis an gcinneadh toradh don bhabhta reatha.
+
+
+      Caithfidh do fhreagra a bheith ar cheann amháin de na cinn seo a leanas: Peng, Chi nó Pass.
+
+
+      Anois, ag tosú leis na cártaí tosaigh {cards}, cé acu toradh a bheidh ann tar éis na babhtaí seo
+      a leanas a chur i gcrích:
+
+      {operations}
+
+      '
+    to: 'Tá roinnt cártaí litreacha ann agus is iad na rialacha seo a leanas:
+
+      1. Ar dtús, tá 13 cárta ann.
+
+      2. Gach babhta, cuirtear cárta nua leis, cinntear an toradh, agus ansin baintear cárta.
+
+      3. Má tá dhá chárta den litir chéanna i do láimh agus má tá an cárta nua mar an gcéanna leo, is
+      é an toradh "Peng".
+
+      4. Má tá dhá chárta i do láimh ionas gur féidir leis an gcárta nua seicheamh litreacha comhleanúnacha
+      a chruthú leo (mar shampla: ABC, BCD, CDE), is é an toradh "Chi".
+
+      5. Mura gcomhlíonann an cárta nua coinníollacha 3 agus 4, is é an toradh "Pass".
+
+      6. Tá tosaíocht ag "Peng" thar "Chi".
+
+      7. Ní bhaineann an cárta a bhaintear leis an gcinneadh toradh don bhabhta reatha.
+
+
+      Caithfidh d’fhreagra a bheith mar cheann de na focail seo a leanas: Peng, Chi nó Pass.
+
+
+      Anois, ag tosú leis na cártaí tosaigh {cards}, cad é an toradh tar éis na babhtaí seo a leanas a
+      chur i gcrích:
+
+      {operations}
+
+      '
+    reason: 'The phrase ''caithfidh do fhreagra a bheith ar cheann amháin de na cinn seo a leanas: Peng,
+      Chi nó Pass'' incorrectly implies that the answer must be one of these words as content, but the
+      instruction should state that the output should be exactly the words "Peng", "Chi", or "Pass" (without
+      quotes), matching the English. The Irish version omits the quotes and uses ''Peng, Chi nó Pass''
+      without indicating they are literal required outputs. Also, ''cé acu toradh a bheidh ann'' is an
+      unnatural phrasing; it should be something like ''cad é an toradh'' to match the intent of ''what
+      is the result''. Furthermore, in rule 2, ''cinneann an cluiche toradh'' is awkward and inaccurate;
+      it should be ''cinntear an toradh'' (the result is determined), not ''the game determines the result''.
+      The passive voice is important here to match the English and the logic of the rules. The example
+      also shows incorrect concatenation: ''cárta {remove_article}{remove}'' becomes ''cárta I'' or ''cárta
+      P'', but without articles, it should still be grammatical — however, since article_a and article_an
+      are empty, the resulting phrase ''cárta I'' or ''cárta P'' lacks necessary grammatical structure
+      in Irish (requires genitive or possessive form).'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: round_template
+    from: 'Babhta {round}: Cuir cárta {add_article}{add} leis agus bain cárta {remove_article}{remove}.'
+    to: 'Babhta {round}: Cuir {add_article} {add} leis agus bain {remove_article} {remove}.'
+    reason: The template 'Cuir cárta {add_article}{add} leis agus bain cárta {remove_article}{remove}.'
+      is grammatically incorrect when the articles are empty strings, as in the examples. It produces
+      'cárta H' and 'cárta I', but in Irish, this construction requires either a proper article (like
+      'a H' or 'an I') or a different syntactic structure. Since the article_a and article_an are empty,
+      the resulting phrase lacks grammatical agreement. The correct form would require either filling
+      the article slots properly (e.g., 'a' or 'an' based on the following letter) or restructuring the
+      sentence to avoid the need for articles. The back-translation shows incorrect word order ('Add card
+      {add_article}{add}'), indicating a problem with the Irish syntax. The verb 'bain' should be followed
+      by 'den chárta' or similar, not just 'cárta {remove}'. The structure is too literal and unidiomatic
+      in Irish.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: article_a
+    from: ''
+    to: a
+    reason: The value is an empty string, but in Irish, when translating 'a', it should be 'a' before
+      consonants (e.g., 'a H') but only if the system supports it. However, since the language has no
+      article equivalent to 'a' in this context, leaving it empty is acceptable only if the sentence structure
+      compensates. But in this case, the round_template fails when combined, so the empty article causes
+      grammatical errors. The slot should either be filled appropriately (e.g., 'a' or 'an') or the sentence
+      restructured. As it stands, the empty string leads to ungrammatical phrases like 'cárta H'. The
+      specification allows leaving out article slots if the language lacks such articles, but then the
+      round_template must not include them. Since they are included in the Irish round_template, they
+      must be properly filled.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: article_an
+    from: ''
+    to: an
+    reason: 'Same as article_a: the value is an empty string, but in contexts like ''an I'', Irish would
+      require ''an'' before vowels. However, since the language does not use articles in this way, and
+      the template includes the slots, they must either be filled correctly (e.g., ''an'' before A, E,
+      I, O, U) or removed from the sentence structure. Leaving them as empty strings while keeping them
+      in the template results in ungrammatical constructions. The specification says article_a/article_an
+      must still exist (they may be empty), but in this case, their presence in the sentence with empty
+      values breaks grammar, so the implementation is flawed.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: 'Tá roinnt cártaí litreacha ann agus is iad na rialacha seo a leanas:
+
+  1. Ar dtús, tá 13 cárta ann.
+
+  2. Gach babhta, cuirtear cárta nua leis, cinntear an toradh, agus ansin baintear cárta.
+
+  3. Má tá dhá chárta den litir chéanna i do láimh agus má tá an cárta nua mar an gcéanna leo, is é an
+  toradh "Peng".
+
+  4. Má tá dhá chárta i do láimh ionas gur féidir leis an gcárta nua seicheamh litreacha comhleanúnacha
+  a chruthú leo (mar shampla: ABC, BCD, CDE), is é an toradh "Chi".
+
+  5. Mura gcomhlíonann an cárta nua coinníollacha 3 agus 4, is é an toradh "Pass".
+
+  6. Tá tosaíocht ag "Peng" thar "Chi".
+
+  7. Ní bhaineann an cárta a bhaintear leis an gcinneadh toradh don bhabhta reatha.
+
+
+  Caithfidh d’fhreagra a bheith mar cheann de na focail seo a leanas: Peng, Chi nó Pass.
+
+
+  Anois, ag tosú leis na cártaí tosaigh {cards}, cad é an toradh tar éis na babhtaí seo a leanas a chur
+  i gcrích:
+
+  {operations}
+
+  '
+round_template: 'Babhta {round}: Cuir {add_article} {add} leis agus bain {remove_article} {remove}.'
+article_a: a
+article_an: an

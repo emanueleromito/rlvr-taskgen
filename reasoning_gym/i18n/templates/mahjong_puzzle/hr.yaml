@@ -1,0 +1,82 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    round_template: The Croatian draft uses 'Dodajte' and 'uklonite', which are plural or formal imperative
+      forms. In the context of instructions for a single solver, the singular informal imperative (e.g.,
+      'dodaj', 'ukloni') would be more natural and appropriate. The use of formal/plural form isn't incorrect
+      per se, but it has an unnatural, overly formal register for a game task prompt, unlike the neutral
+      tone of the English original. Additionally, the back-translation shows correct structure, but the
+      register mismatch affects naturalness.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: 'Runda {round}: Dodajte {add_article} karticu {add} i uklonite {remove_article} karticu {remove}.'
+    to: 'Runda {round}: Dodana je {add_article} kartica {add}, a uklonjena {remove_article} kartica {remove}.'
+    reason: 'The Croatian draft uses ''Dodajte'' and ''uklonite'' which are imperatives, implying a command
+      to the solver to perform the action, whereas the English source is descriptive: ''Add {add_article}
+      {add} card and remove {remove_article} {remove} card.'' The solver is not meant to perform the action
+      but to understand the operation. The use of imperative mood here changes the register and could
+      mislead the solver into thinking they must take action rather than analyze. A better phrasing would
+      be passive or declarative, such as ''Dodana se kartica {add} i uklonjena kartica {remove}.'''
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: round_template
+    from: 'Runda {round}: Dodana je {add_article} kartica {add}, a uklonjena {remove_article} kartica
+      {remove}.'
+    to: 'Runda {round}: Dodajte {add_article} karticu {add} i uklonite {remove_article} karticu {remove}.'
+    reason: The Croatian draft uses past tense 'je dodana' and 'je uklonjena', which implies the actions
+      are already completed, while the English source is imperative, instructing the solver what to do.
+      This changes the register and intent from an instruction to a narrative description. A natural and
+      correct imperative form would be 'Dodajte ... karticu ... i uklonite ... karticu'. The current phrasing
+      is grammatically correct but does not match the instructional nature of the task.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Imate nekoliko kartica s slovima, a pravila igre su sljedeća:
+
+  1. Na početku imate 13 kartica.
+
+  2. Svaki put dodate novu karticu, odredite rezultat, a zatim uklonite jednu karticu.
+
+  3. Ako imate dvije identične kartice u ruci, a nova dodana kartica je ista kao te dvije, rezultat je
+  "Peng".
+
+  4. Ako imate dvije kartice u ruci tako da nova kartica s njima može tvoriti uzastopni niz slova, rezultat
+  je "Chi". Primjeri: ABC, BCD, CDE itd.
+
+  5. Ako nova kartica ne ispunjava uvjete iz točaka 3 i 4, rezultat je "Pass".
+
+  6. "Peng" ima prednost pred "Chi".
+
+  7. Kartica koja se uklanja ne utječe na određivanje rezultata u trenutnoj rundi.
+
+
+  Vaš odgovor mora biti jedan od sljedećih: "Peng", "Chi" ili "Pass" (bez navodnika).
+
+
+  Sada, uz početne kartice {cards}, koji je rezultat na kraju sljedećih rundi operacija:
+
+  {operations}
+
+  '
+round_template: 'Runda {round}: Dodajte {add_article} karticu {add} i uklonite {remove_article} karticu
+  {remove}.'
+article_a: ''
+article_an: ''

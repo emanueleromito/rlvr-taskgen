@@ -1,0 +1,348 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Slovak draft contains a typo in the JSON example: ''move...'' is incomplete
+      and should be a valid action string. This occurs in the line ''"Agent[2.5, 0.5]":"move..."'' — the
+      trailing ''...'' makes it syntactically invalid and ambiguous. The English original correctly uses
+      ''move...'' as a placeholder for continuation, but in Slovak it appears ungrammatical and misleading
+      because it breaks the pattern of valid action syntax. Additionally, in the example, the closing
+      quote and brace are missing after ''move...'', which corrupts the JSON structure. This undermines
+      rule 5 (Clear Formatting) and could confuse the solver. The rest of the translation is accurate
+      and natural, but this error in a critical code example makes the instruction faulty.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Ste centrálny plánovač, ktorého úlohou je riadiť agentov na mriežkovom poli pri presúvaní farebných
+      krabíc na ich zodpovedajúce farebne označené ciele.
+
+      Každý agent zaberá štvorec o veľkosti 1x1 a môže interagovať iba s objektmi vo svojom štvorci. Agenti
+      môžu presunúť krabicu na susedný štvorec alebo priamo na cieľový štvorec rovnakej farby. Štvorec
+      môže obsahovať viacero krabíc a cieľov. Štvorce sú identifikované podľa súradníc ich stredu (napr.
+      square[0.5, 0.5]). Akcie sú formátované ako: move(box_color, destination), kde box_color je farba
+      krabice a destination je buď cieľ rovnakej farby, alebo susedný štvorec. Vašou úlohou je vytvoriť
+      postupnosť akčných plánov, ktoré nariadia každému agentovi presunúť všetky krabice na ich zodpovedajúce
+      farebne označené ciele čo najefektívnejším spôsobom.
+
+
+      Pri zostavovaní akčného plánu sa pridržiavajte nasledujúcich pravidiel:
+
+      1. Jedna akcia na agenta: Priraďte každému agentovi iba jednu akciu naraz. Konečná odpoveď by však
+      mala byť zoznam akčných plánov pre viacero krokov.
+
+      2. Jedinečné kľúče agentov: Používajte jedinečné kľúče pre každého agenta vo formáte JSON akčného
+      plánu. Kľúč by mal byť súradnice agenta vo formáte "Agent[x, y]".
+
+      3. Priorita párovania krabíc s cieľmi: Vždy uprednostnite akcie, ktoré spária krabicu s jej cieľom,
+      pred presunom krabice na susedný štvorec.
+
+      4. Postupné plánovanie akcií: Celková odpoveď by mala byť zoznam akčných plánov pre viacero krokov,
+      nevraciate iba plán pre jeden krok.
+
+      5. Prehľadné formátovanie: Zabezpečte, aby bol akčný plán prehľadne sformátovaný v JSON, pričom
+      každá akcia agenta je špecifikovaná ako pár kľúč-hodnota.
+
+      6. Riešenie konfliktov: Zabezpečte, aby žiadne dva agenti nedostali akcie, ktoré by sa navzájom
+      rušili.
+
+      7. Optimalizácia efektivity: Usilujte o minimalizáciu počtu krokov potrebných na spárovanie všetkých
+      krabíc s ich cieľmi.
+
+
+      Formát vášho akčného plánu:
+
+      Poskytnite svoju konečnú odpoveď ako zoznam slovníkov akcií.
+
+      Napríklad:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Do akčného plánu zahrňte agenta iba vtedy, ak má v nasledujúcom kroku úlohu.
+
+
+
+      Aktuálne zostávajúce krabice a agenti: {state_update_prompt}
+
+      '
+    to: '
+
+      Ste centrálny plánovač, ktorého úlohou je riadiť agentov na mriežkovom poli pri presúvaní farebných
+      krabíc na ich zodpovedajúce farebne kódované ciele.
+
+      Každý agent zaberá štvorec o veľkosti 1x1 a môže interagovať iba s objektmi vo svojom štvorci. Agenti
+      môžu presunúť krabicu na susedný štvorec alebo priamo na cieľový štvorec rovnakej farby. Štvrť môže
+      obsahovať viacero krabíc a cieľov. Štvorce sú identifikované podľa súradníc ich stredu (napr. square[0.5,
+      0.5]). Akcie sú formátované ako: move(box_color, destination), kde box_color je farba krabice a
+      destination je buď cieľ rovnakej farby, alebo susedný štvorec. Vašou úlohou je vytvoriť postupnosť
+      akčných plánov, ktoré nariadia každému agentovi presunúť všetky krabice na ich zodpovedajúce farebne
+      kódované ciele najefektívnejším spôsobom.
+
+
+      Pri zostavovaní akčného plánu sa pridržiavajte nasledujúcich pravidiel:
+
+      1. Jedna akcia na agenta: Priraďte každému agentovi iba jednu akciu naraz. Konečná odpoveď by však
+      mala byť zoznam akčných plánov pre viacero krokov.
+
+      2. Jedinečné kľúče agentov: Používajte jedinečné kľúče pre každého agenta vo formáte JSON akčného
+      plánu. Kľúč by mal byť súradnice agenta vo formáte "Agent[x, y]".
+
+      3. Priorita párovania krabíc s cieľmi: Vždy uprednostnite akcie, ktoré spárujú krabicu s jej cieľom,
+      pred presunom krabice na susedný štvorec.
+
+      4. Postupné plánovanie akcií: Celková odpoveď by mala byť zoznam akčných plánov pre viacero krokov,
+      nevracajte iba plán pre jeden krok.
+
+      5. Prehľadné formátovanie: Zabezpečte, aby bol akčný plán prehľadne sformátovaný v JSON, pričom
+      každá akcia agenta je špecifikovaná ako pár kľúč-hodnota.
+
+      6. Riešenie konfliktov: Zabezpečte, aby žiadne dva agenti nedostali akcie, ktoré by sa navzájom
+      rušili.
+
+      7. Optimalizácia efektivity: Usilujte o minimalizáciu počtu krokov potrebných na spárovanie všetkých
+      krabíc s ich cieľmi.
+
+
+      Formát vášho akčného plánu:
+
+      Poskytnite svoju konečnú odpoveď ako zoznam slovníkov akcií.
+
+      Napríklad:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Do akčného plánu zahrňte agenta iba vtedy, ak má v nasledujúcom kroku úlohu.
+
+
+
+      Aktuálne zostávajúce krabice a agenti: {state_update_prompt}
+
+      '
+    reason: 'The phrase ''zodpovedajúce farebne označené ciele'' is slightly less precise than the original
+      ''corresponding color-coded targets''; while understandable, ''farebne označené'' emphasizes ''marked
+      with color'' more than ''coded'', potentially weakening the link to structured pairing. Also, ''čo
+      najefektívnejším spôsobom'' translates to ''as efficient as possible'', but the original ''most
+      efficient manner'' expects a superlative comparative, which Slovak renders more naturally as ''najefektívnejším
+      spôsobom'' — this is acceptable, but the bigger issue is in rule 4: ''nevraciate iba plán pre jeden
+      krok'' uses present tense ''nevraciate'' (you are not returning), while it should be imperative
+      or future-oriented like ''do not return'' — correct would be ''nevracajte''. This is an incorrect
+      register (too descriptive instead of directive). Also, in the example format, the back-translation
+      shows mismatched braces due to improper escaping — but this is correctly handled in the Slovak draft
+      with doubled braces {{ and }} in the JSON example, so that part is ok. However, ''spária krabicu
+      s jej cieľom'' uses ''spária'' (pairs), which is acceptable, but ''spárovanie'' is more technical
+      and matches ''matching'' better. Minor issues accumulate to affect clarity.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Ste centrálny plánovač, ktorého úlohou je riadiť agentov na mriežkovom poli pri presúvaní farebných
+      krabíc na ich zodpovedajúce farebne kódované ciele.
+
+      Každý agent zaberá štvorec o veľkosti 1x1 a môže interagovať iba s objektmi vo svojom štvorci. Agenti
+      môžu presunúť krabicu na susedný štvorec alebo priamo na cieľový štvorec rovnakej farby. Štvrť môže
+      obsahovať viacero krabíc a cieľov. Štvorce sú identifikované podľa súradníc ich stredu (napr. square[0.5,
+      0.5]). Akcie sú formátované ako: move(box_color, destination), kde box_color je farba krabice a
+      destination je buď cieľ rovnakej farby, alebo susedný štvorec. Vašou úlohou je vytvoriť postupnosť
+      akčných plánov, ktoré nariadia každému agentovi presunúť všetky krabice na ich zodpovedajúce farebne
+      kódované ciele najefektívnejším spôsobom.
+
+
+      Pri zostavovaní akčného plánu sa pridržiavajte nasledujúcich pravidiel:
+
+      1. Jedna akcia na agenta: Priraďte každému agentovi iba jednu akciu naraz. Konečná odpoveď by však
+      mala byť zoznam akčných plánov pre viacero krokov.
+
+      2. Jedinečné kľúče agentov: Používajte jedinečné kľúče pre každého agenta vo formáte JSON akčného
+      plánu. Kľúč by mal byť súradnice agenta vo formáte "Agent[x, y]".
+
+      3. Priorita párovania krabíc s cieľmi: Vždy uprednostnite akcie, ktoré spárujú krabicu s jej cieľom,
+      pred presunom krabice na susedný štvorec.
+
+      4. Postupné plánovanie akcií: Celková odpoveď by mala byť zoznam akčných plánov pre viacero krokov,
+      nevracajte iba plán pre jeden krok.
+
+      5. Prehľadné formátovanie: Zabezpečte, aby bol akčný plán prehľadne sformátovaný v JSON, pričom
+      každá akcia agenta je špecifikovaná ako pár kľúč-hodnota.
+
+      6. Riešenie konfliktov: Zabezpečte, aby žiadne dva agenti nedostali akcie, ktoré by sa navzájom
+      rušili.
+
+      7. Optimalizácia efektivity: Usilujte o minimalizáciu počtu krokov potrebných na spárovanie všetkých
+      krabíc s ich cieľmi.
+
+
+      Formát vášho akčného plánu:
+
+      Poskytnite svoju konečnú odpoveď ako zoznam slovníkov akcií.
+
+      Napríklad:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Do akčného plánu zahrňte agenta iba vtedy, ak má v nasledujúcom kroku úlohu.
+
+
+
+      Aktuálne zostávajúce krabice a agenti: {state_update_prompt}
+
+      '
+    to: '
+
+      Ste centrálny plánovač, ktorého úlohou je riadiť agentov na mriežkovom poli pri presúvaní farebných
+      krabíc na ich zodpovedajúce farebne kódované ciele.
+
+      Každý agent zaberá štvorec s veľkosťou 1x1 a môže interagovať iba s objektmi vo svojom štvorci.
+      Agenti môžu presunúť krabicu na susedný štvorec alebo priamo na cieľový štvorec rovnakej farby.
+      Štvorec môže obsahovať viacero krabíc a cieľov. Štvorce sú identifikované podľa súradníc ich stredu
+      (napr. square[0.5, 0.5]). Akcie sú formátované ako: move(box_color, destination), kde box_color
+      je farba krabice a destination je buď cieľ rovnakej farby, alebo susedný štvorec. Vašou úlohou je
+      vytvoriť postupnosť akčných plánov, ktoré nariadia každému agentovi presunúť všetky krabice na ich
+      zodpovedajúce farebne kódované ciele najefektívnejším spôsobom.
+
+
+      Pri zostavovaní akčného plánu sa pridržiavajte nasledujúcich pravidiel:
+
+      1. Jedna akcia na agenta: Priraďte každému agentovi iba jednu akciu naraz. Konečná odpoveď by však
+      mala byť zoznam akčných plánov pre viacero krokov.
+
+      2. Jedinečné kľúče agentov: Používajte jedinečné kľúče pre každého agenta vo formáte JSON akčného
+      plánu. Kľúč by mal byť súradnice agenta vo formáte "Agent[x, y]".
+
+      3. Priorita párovania krabíc s cieľmi: Vždy uprednostnite akcie, ktoré spárujú krabicu s jej cieľom,
+      pred presunom krabice na susedný štvorec.
+
+      4. Postupné plánovanie akcií: Celková odpoveď by mala byť zoznam akčných plánov pre viacero krokov,
+      nevracajte iba plán pre jeden jediný krok.
+
+      5. Prehľadné formátovanie: Zabezpečte, aby bol akčný plán prehľadne sformátovaný v JSON, pričom
+      každá akcia agenta je špecifikovaná ako pár kľúč-hodnota.
+
+      6. Riešenie konfliktov: Zabezpečte, aby žiadne dva agenti nedostali akcie, ktoré by sa navzájom
+      rušili.
+
+      7. Optimalizácia efektivity: Usilujte o minimalizáciu počtu krokov potrebných na spárovanie všetkých
+      krabíc s ich cieľmi.
+
+
+      Formát vášho akčného plánu:
+
+      Poskytnite svoju konečnú odpoveď ako zoznam slovníkov akcií.
+
+      Napríklad:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Do akčného plánu zahrňte agenta iba vtedy, ak má v nasledujúcom kroku úlohu.
+
+
+
+      Aktuálne zostávajúce krabice a agenti: {state_update_prompt}
+
+      '
+    reason: 'The Slovak draft contains a typo: ''Štvrť'' should be ''Štvorec'' (meaning ''square''). This
+      error changes the meaning and is unnatural. Additionally, ''nevracajte iba plán pre jeden krok''
+      in rule 4 is slightly more informal than the original ''do not just return one step plan''; while
+      understandable, it deviates slightly in register. Otherwise, the translation is accurate and natural,
+      but the typo and minor register issue make it not fully correct.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Ste centrálny plánovač, ktorého úlohou je riadiť agentov na mriežkovom poli pri presúvaní farebných
+  krabíc na ich zodpovedajúce farebne kódované ciele.
+
+  Každý agent zaberá štvorec s veľkosťou 1x1 a môže interagovať iba s objektmi vo svojom štvorci. Agenti
+  môžu presunúť krabicu na susedný štvorec alebo priamo na cieľový štvorec rovnakej farby. Štvorec môže
+  obsahovať viacero krabíc a cieľov. Štvorce sú identifikované podľa súradníc ich stredu (napr. square[0.5,
+  0.5]). Akcie sú formátované ako: move(box_color, destination), kde box_color je farba krabice a destination
+  je buď cieľ rovnakej farby, alebo susedný štvorec. Vašou úlohou je vytvoriť postupnosť akčných plánov,
+  ktoré nariadia každému agentovi presunúť všetky krabice na ich zodpovedajúce farebne kódované ciele
+  najefektívnejším spôsobom.
+
+
+  Pri zostavovaní akčného plánu sa pridržiavajte nasledujúcich pravidiel:
+
+  1. Jedna akcia na agenta: Priraďte každému agentovi iba jednu akciu naraz. Konečná odpoveď by však mala
+  byť zoznam akčných plánov pre viacero krokov.
+
+  2. Jedinečné kľúče agentov: Používajte jedinečné kľúče pre každého agenta vo formáte JSON akčného plánu.
+  Kľúč by mal byť súradnice agenta vo formáte "Agent[x, y]".
+
+  3. Priorita párovania krabíc s cieľmi: Vždy uprednostnite akcie, ktoré spárujú krabicu s jej cieľom,
+  pred presunom krabice na susedný štvorec.
+
+  4. Postupné plánovanie akcií: Celková odpoveď by mala byť zoznam akčných plánov pre viacero krokov,
+  nevracajte iba plán pre jeden jediný krok.
+
+  5. Prehľadné formátovanie: Zabezpečte, aby bol akčný plán prehľadne sformátovaný v JSON, pričom každá
+  akcia agenta je špecifikovaná ako pár kľúč-hodnota.
+
+  6. Riešenie konfliktov: Zabezpečte, aby žiadne dva agenti nedostali akcie, ktoré by sa navzájom rušili.
+
+  7. Optimalizácia efektivity: Usilujte o minimalizáciu počtu krokov potrebných na spárovanie všetkých
+  krabíc s ich cieľmi.
+
+
+  Formát vášho akčného plánu:
+
+  Poskytnite svoju konečnú odpoveď ako zoznam slovníkov akcií.
+
+  Napríklad:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+  ```
+
+  Do akčného plánu zahrňte agenta iba vtedy, ak má v nasledujúcom kroku úlohu.
+
+
+
+  Aktuálne zostávajúce krabice a agenti: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Nachádzam sa v square[{row}, {column}], pozorujem {items},
+  môžem vykonať {actions}
+
+  '

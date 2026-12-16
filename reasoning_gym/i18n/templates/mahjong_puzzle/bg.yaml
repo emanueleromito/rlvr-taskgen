@@ -1,0 +1,220 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    round_template: The phrase '{add_article} карта {add}' and '{remove_article} карта {remove}' incorrectly
+      places the article placeholder before the noun 'карта', but Bulgarian does not use indefinite articles.
+      The placeholders {add_article} and {remove_article} (which are 'a'/'an' in English) should be omitted
+      entirely in Bulgarian, as the language has no articles. Their presence makes the sentence unnatural
+      and incorrect. Even though the specification allows leaving article slots out, here they are included
+      and disrupt the grammar. The correct form should be 'Добавете карта {add} и премахнете карта {remove}'
+      without article placeholders.
+    question_template: 'The instruction says ''Вашият отговор трябва да бъде една от следните възможности:
+      "Peng", "Chi" или "Pass".'' — this uses the word ''възможности'' (options) which is not in the original
+      English. The English says ''one of the following: "Peng", "Chi", or "Pass"'', and requires exact
+      wording. The addition of ''възможности'' alters the phrasing and adds content not present in the
+      source. Additionally, the original requires the exact sentence ''Your output should be one of the
+      following ...'' to be preserved in meaning and structure; the Bulgarian version should match that
+      more precisely. Also, in the example, the English round descriptions (e.g., ''Round 1: Add a H card...'')
+      are left untranslated in the Bulgarian example — this is acceptable only if the entire task interface
+      is bilingual, but the instruction is supposed to be fully in Bulgarian. Since the {operations} placeholder
+      includes English text (from round_template), and the Bulgarian version does not provide a translated
+      version of that template, the example is inconsistent. This suggests the round_template is not properly
+      localized, affecting the overall coherence.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template, round_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Имате няколко карти с букви и правилата на играта са следните:
+
+      1. В началото имате 13 карти.
+
+      2. Всеки път се добавя {add_article} нова карта, определя се резултат, след което се премахва {remove_article}
+      карта.
+
+      3. Ако в ръката ви има две еднакви карти и новодобавената карта е същата като тези две, резултатът
+      е „Peng“.
+
+      4. Ако в ръката ви има две карти, с които новодобавената карта може да образува последователност
+      от три последователни букви, резултатът е „Chi“. Примери: ABC, BCD, CDE и др.
+
+      5. Ако новодобавената карта не отговаря на условията от точки 3 и 4, резултатът е „Pass“.
+
+      6. „Peng“ има приоритет пред „Chi“.
+
+      7. Картата, която се премахва, не влияе върху определянето на резултата за текущия рунд.
+
+
+      Вашият отговор трябва да бъде една от следните възможности: Peng, Chi или Pass (без кавички).
+
+
+      Сега, при начални карти {cards}, какъв е резултатът след извършване на следните рундове:
+
+      {operations}
+
+      '
+    to: 'Имате няколко карти с букви, а правилата на играта са следните:
+
+      1. В началото имате 13 карти.
+
+      2. Всеки път добавяте една нова карта, определяте резултата, след което премахвате една карта.
+
+      3. Ако в ръката ви има две еднакви карти и новодобавената карта е същата като тези две, резултатът
+      е Peng.
+
+      4. Ако в ръката ви има две карти, с които новодобавената карта може да образува последователност
+      от три последователни букви, резултатът е Chi. Примери: ABC, BCD, CDE и др.
+
+      5. Ако новодобавената карта не отговаря на условията от точки 3 и 4, резултатът е Pass.
+
+      6. Peng има приоритет пред Chi.
+
+      7. Картата, която премахвате, не влияе върху определянето на резултата за текущия рунд.
+
+
+      Вашият отговор трябва да бъде една от следните възможности: Peng, Chi или Pass.
+
+
+      Сега, при начални карти {cards}, какъв е резултатът след извършване на следните рундове:
+
+      {operations}
+
+      '
+    reason: placeholders ['add_article', 'cards', 'operations', 'remove_article'] != English ['cards',
+      'operations'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: 'Рунд {round}: Добавя се {add_article} карта {add} и се премахва {remove_article} карта {remove}.'
+    to: 'Рунда {round}: Добавете карта {add} и премахнете карта {remove}.'
+    reason: The Bulgarian draft uses 'Рунд' which is a transliteration of 'Round' and not standard Bulgarian;
+      the correct term should be 'Рунда' or 'Обиколка'. Additionally, the verb forms 'Добавя се' and 'се
+      премахва' are in passive/reflexive voice which changes the intended active instruction into a passive
+      description, making it less direct and potentially confusing. The original English is imperative
+      in structure (implied 'You add... and remove...'), while the Bulgarian version turns it into impersonal
+      passive constructions, which alters the tone and clarity. The back-translation confirms a meaning
+      shift from active to passive.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: round_template
+    from: 'Рунда {round}: Добавете карта {add} и премахнете карта {remove}.'
+    to: 'Рунд {round}: Добавете {add_article} карта {add} и премахнете {remove_article} карта {remove}.'
+    reason: placeholders ['add', 'remove', 'round'] != English ['add', 'add_article', 'remove', 'remove_article',
+      'round'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Имате няколко карти с букви, а правилата на играта са следните:
+
+      1. В началото имате 13 карти.
+
+      2. Всеки път добавяте една нова карта, определяте резултата, след което премахвате една карта.
+
+      3. Ако в ръката ви има две еднакви карти и новодобавената карта е същата като тези две, резултатът
+      е Peng.
+
+      4. Ако в ръката ви има две карти, с които новодобавената карта може да образува последователност
+      от три последователни букви, резултатът е Chi. Примери: ABC, BCD, CDE и др.
+
+      5. Ако новодобавената карта не отговаря на условията от точки 3 и 4, резултатът е Pass.
+
+      6. Peng има приоритет пред Chi.
+
+      7. Картата, която премахвате, не влияе върху определянето на резултата за текущия рунд.
+
+
+      Вашият отговор трябва да бъде една от следните възможности: Peng, Chi или Pass.
+
+
+      Сега, при начални карти {cards}, какъв е резултатът след извършване на следните рундове:
+
+      {operations}
+
+      '
+    to: 'Има няколко карти с букви, а правилата на играта са следните:
+
+      1. В началото има 13 карти.
+
+      2. Всеки път се добавя една нова карта, определя се резултатът, след което се премахва една карта.
+
+      3. Ако има две еднакви карти и новодобавената карта е същата като тези две, резултатът е "Peng".
+
+      4. Ако има две карти, с които новодобавената карта може да образува последователност от три последователни
+      букви, резултатът е "Chi". Примери: ABC, BCD, CDE и др.
+
+      5. Ако новодобавената карта не отговаря на условията от точки 3 и 4, резултатът е "Pass".
+
+      6. "Peng" има приоритет пред "Chi".
+
+      7. Картата, която се премахва, не влияе върху определянето на резултата за текущия рунд.
+
+
+      Вашият отговор трябва да бъде една от следните възможности: "Peng", "Chi" или "Pass".
+
+
+      Сега, при начални карти {cards}, какъв е резултатът след извършване на следните рундове:
+
+      {operations}
+
+      '
+    reason: 'The phrase "в ръката ви има" (in your hand there are) is used in rules 3 and 4, but the original
+      English does not specify possession (''your hand'') — it uses impersonal ''there are''. While not
+      strictly incorrect, this introduces a subtle shift in register and perspective. More importantly,
+      in rule 4, the Bulgarian says "с които новодобавената карта може да образува последователност от
+      три последователни букви" — this is redundant and awkward: ''последователни букви'' means ''consecutive
+      letters'', so ''три последователни букви'' is tautological (''three consecutive consecutive letters'').
+      It should be simply ''три последователни букви'' or ''последователност от три букви''. Additionally,
+      in the instruction sentence, the Bulgarian omits quotes around Peng, Chi, Pass — the original requires
+      them to be present in the instruction (though not in the answer), and their absence may affect machine
+      comparison expectations. Also, the example uses ''Round'' untranslated — should be ''Рунд'' or ''Кръг''
+      for consistency in Bulgarian context.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: 'Има няколко карти с букви, а правилата на играта са следните:
+
+  1. В началото има 13 карти.
+
+  2. Всеки път се добавя една нова карта, определя се резултатът, след което се премахва една карта.
+
+  3. Ако има две еднакви карти и новодобавената карта е същата като тези две, резултатът е "Peng".
+
+  4. Ако има две карти, с които новодобавената карта може да образува последователност от три последователни
+  букви, резултатът е "Chi". Примери: ABC, BCD, CDE и др.
+
+  5. Ако новодобавената карта не отговаря на условията от точки 3 и 4, резултатът е "Pass".
+
+  6. "Peng" има приоритет пред "Chi".
+
+  7. Картата, която се премахва, не влияе върху определянето на резултата за текущия рунд.
+
+
+  Вашият отговор трябва да бъде една от следните възможности: "Peng", "Chi" или "Pass".
+
+
+  Сега, при начални карти {cards}, какъв е резултатът след извършване на следните рундове:
+
+  {operations}
+
+  '
+round_template: 'Рунд {round}: Добавете {add_article} карта {add} и премахнете {remove_article} карта
+  {remove}.'
+article_a: ''
+article_an: ''

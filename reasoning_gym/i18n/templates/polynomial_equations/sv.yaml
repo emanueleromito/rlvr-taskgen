@@ -1,0 +1,163 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    answer_instruction: 'In rule 5, ''avrunda nedåt när den 5:e decimalen är 5 eller större'' is incorrect:
+      ''avrunda nedåt'' means ''round down'', but standard rounding should round up when the 5th decimal
+      is 5 or greater. The phrase ''avrunda nedåt'' introduces a mathematically wrong instruction. It
+      should be ''avrunda till närmaste'' or similar, but as written, it contradicts common rounding rules.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[0], question_templates[1],
+    question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Bestäm det reella värdet (de reella värdena) på {variable} i ekvationen: {polynomial_expanded}
+      = 0'
+    to: 'Bestäm de reella värdena för {variable} i ekvationen: {polynomial_expanded} = 0'
+    reason: The phrase 'det reella värdet (de reella värdena)' creates an awkward and unnatural construction
+      in Swedish. While the meaning is understandable, the parentheses make it stylistically poor and
+      unidiomatic in a formal instruction. A natural Swedish formulation would use a plural form or a
+      more fluid hedge like 'reella värden' or 'reella lösningar' to cover both singular and plural cases
+      without parentheses.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Lös ut de reella värdena på {variable}: {polynomial_expanded} = 0'
+    to: 'Lös ekvationen för reella {variable}: {polynomial_expanded} = 0'
+    reason: '''Lös ut de reella värdena på {variable}'' is slightly unnatural. ''Lös ut'' typically means
+      ''solve for'' in a context where substitution or isolation in terms of other variables is intended.
+      Here, the intent is simply to ''solve'' the equation for real values. ''Lös ut'' is more commonly
+      used in algebraic manipulation rather than equation solving per se. ''Lös ekvationen för reella
+      {variable}'' would be more standard. Also, ''de reella värdena på {variable}'' is less natural than
+      ''reella lösningar för {variable}'' or similar.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Ange det reella värdet (de reella värdena) på {variable} som satisfierar: {polynomial_expanded}
+      = 0'
+    to: 'Ange de reella värdena för {variable} som uppfyller ekvationen: {polynomial_expanded} = 0'
+    reason: The word 'satisfierar' is a direct loanword from English 'satisfy' and is not commonly used
+      in Swedish mathematical contexts. The more natural and standard term would be 'som uppfyller ekvationen'.
+      'Satisfierar' is understandable but sounds unnatural and overly technical in this context.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[3]
+    from: 'Lös polynomekvationen för reella {variable}:
+
+      {polynomial_expanded} = 0'
+    to: 'Lös polynomekvationen för reella lösningar i {variable}:
+
+      {polynomial_expanded} = 0'
+    reason: '''reella {variable}'' is grammatically incorrect. In Swedish, when using an adjective like
+      ''reella'' before a variable (a letter), it should agree in number and gender. However, variables
+      are treated as common gender singular, but the construction ''reella {variable}'' with a plural
+      adjective before a singular unknown is ungrammatical. It should be ''reell {variable}'' if singular,
+      but since the number of solutions is unknown, the phrasing should avoid agreement issues. A better
+      phrasing would be ''för reella lösningar i {variable}'' or ''där {variable} är reell''. The current
+      form is unidiomatic and incorrect.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nVid lösning av ekvationer, följ dessa anvisningar:\n1. Ange alla svar som decimaltal separerade\
+      \ med kommatecken. Exempel: \"-0.3773, 0.4005\"\n2. Om lösningarna kan uttryckas i exakt form (till\
+      \ exempel \"u = 2 + sqrt(4560)/172\" och \"u = 2 - sqrt(4560)/172\"), omvandla dem till decimalform\
+      \ i ditt slutgiltiga svar.\n3. Om det inte finns några reella värden som satisfierar ekvationen,\
+      \ ange svaret som en tom sträng: \"\"\n4. Formatera ditt svar utifrån antalet lösningar:\n   - För\
+      \ 1 lösning: ett enda decimaltal\n   - För 2 lösningar: två decimaltal separerade med kommatecken\n\
+      \   - För 3 eller fler lösningar: alla värden som decimaltal separerade med kommatecken\n5. Avrunda\
+      \ alla decimaltal till 4 decimaler (avrunda nedåt om den 5:e decimalen är 5 eller större).\n"
+    to: "\nVid lösning av ekvationer, följ dessa anvisningar:\n1. Ange alla svar som decimaltal separerade\
+      \ med kommatecken. Exempel: \"-0.3773, 0.4005\"\n2. Om lösningarna kan uttryckas i exakt form (till\
+      \ exempel \"u = 2 + sqrt(4560)/172\" och \"u = 2 - sqrt(4560)/172\"), omvandla dem till decimalform\
+      \ i ditt slutgiltiga svar.\n3. Om det inte finns några reella värden som uppfyller ekvationen, ange\
+      \ svaret som en tom sträng: \"\"\n4. Formatera ditt svar utifrån antalet lösningar:\n   - För 1\
+      \ lösning: ett enda decimaltal\n   - För 2 lösningar: två decimaltal separerade med kommatecken\n\
+      \   - För 3 eller fler lösningar: alla värden som decimaltal separerade med kommatecken\n5. Avrunda\
+      \ alla decimaltal till 4 decimaler (avrunda uppåt om den 5:e decimalen är 5 eller större).\n"
+    reason: Point 5 says 'avrunda nedåt om den 5:e decimalen är 5 eller större' which means 'round down
+      if the 5th decimal is 5 or greater'. This is incorrect rounding behavior. Standard rounding does
+      not 'round down' in this case; it rounds up when the digit is 5 or greater. The instruction 'round
+      down' contradicts standard mathematical rounding. The correct instruction should be 'avrunda till
+      närmaste' or 'avrunda uppåt om den 5:e decimalen är 5 eller större'. The current wording leads to
+      incorrect rounding and thus misinstructs the solver.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[3]
+    from: 'Lös polynomekvationen för reella lösningar i {variable}:
+
+      {polynomial_expanded} = 0'
+    to: 'Lös polynomekvationen för reella {variable}:
+
+      {polynomial_expanded} = 0'
+    reason: The Swedish draft says 'för reella lösningar i {variable}', which means 'for real solutions
+      in {variable}', but the English source asks to solve for real {variable}. The correct phrasing should
+      be 'för reella {variable}' to match the original meaning. The current wording is awkward and less
+      natural in Swedish mathematical context; 'i {variable}' is not standard when {variable} is the unknown
+      being solved for.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: "\nVid lösning av ekvationer, följ dessa anvisningar:\n1. Ange alla svar som decimaltal separerade\
+      \ med kommatecken. Exempel: \"-0.3773, 0.4005\"\n2. Om lösningarna kan uttryckas i exakt form (till\
+      \ exempel \"u = 2 + sqrt(4560)/172\" och \"u = 2 - sqrt(4560)/172\"), omvandla dem till decimalform\
+      \ i ditt slutgiltiga svar.\n3. Om det inte finns några reella värden som uppfyller ekvationen, ange\
+      \ svaret som en tom sträng: \"\"\n4. Formatera ditt svar utifrån antalet lösningar:\n   - För 1\
+      \ lösning: ett enda decimaltal\n   - För 2 lösningar: två decimaltal separerade med kommatecken\n\
+      \   - För 3 eller fler lösningar: alla värden som decimaltal separerade med kommatecken\n5. Avrunda\
+      \ alla decimaltal till 4 decimaler (avrunda uppåt om den 5:e decimalen är 5 eller större).\n"
+    to: "\nVid lösning av ekvationer, följ dessa anvisningar:\n1. Ange alla svar som decimaltal separerade\
+      \ med kommatecken. Exempel: \"-0.3773, 0.4005\"\n2. Om lösningarna kan uttryckas i exakt form (till\
+      \ exempel \"u = 2 + sqrt(4560)/172\" och \"u = 2 - sqrt(4560)/172\"), omvandla dem till decimalform\
+      \ i ditt slutgiltiga svar.\n3. Om det inte finns några reella värden som uppfyller ekvationen, ange\
+      \ svaret som en tom sträng: \"\"\n4. Formatera ditt svar utifrån antalet lösningar:\n   - För 1\
+      \ lösning: ett enda decimaltal\n   - För 2 lösningar: två decimaltal separerade med kommatecken\n\
+      \   - För 3 eller fler lösningar: alla värden som decimaltal separerade med kommatecken\n5. Avrunda\
+      \ alla decimaltal till 4 decimaler (avrunda nedåt när den 5:e decimalen är 5 eller större).\n"
+    reason: 'Point 5 says ''avrunda uppåt om den 5:e decimalen är 5 eller större'', which means ''round
+      up if the 5th decimal is 5 or greater''. This is incorrect: standard rounding rules do not always
+      round up on 5 (it should be ''round half up'', but the instruction misrepresents it as always rounding
+      up). The English source says ''rounding down when the 5th decimal place is 5 or greater'', which
+      is also wrong — but the Swedish version makes the opposite error. However, since the task requires
+      the Swedish to match the *meaning* of the English, and the English says ''rounding down'' (which
+      is incorrect), the Swedish should reflect that same error. Instead, the Swedish says ''round up'',
+      which contradicts the English. Therefore, it fails the ''same instruction'' criterion. The correct
+      alignment would require the Swedish to also say ''rounding down'', even though both would be mathematically
+      wrong — fidelity to the source is required here.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Bestäm de reella värdena för {variable} i ekvationen: {polynomial_expanded} = 0'
+- 'Lös ekvationen för reella {variable}: {polynomial_expanded} = 0'
+- 'Ange de reella värdena för {variable} som uppfyller ekvationen: {polynomial_expanded} = 0'
+- 'Lös polynomekvationen för reella {variable}:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nVid lösning av ekvationer, följ dessa anvisningar:\n1. Ange alla svar som decimaltal\
+  \ separerade med kommatecken. Exempel: \"-0.3773, 0.4005\"\n2. Om lösningarna kan uttryckas i exakt\
+  \ form (till exempel \"u = 2 + sqrt(4560)/172\" och \"u = 2 - sqrt(4560)/172\"), omvandla dem till decimalform\
+  \ i ditt slutgiltiga svar.\n3. Om det inte finns några reella värden som uppfyller ekvationen, ange\
+  \ svaret som en tom sträng: \"\"\n4. Formatera ditt svar utifrån antalet lösningar:\n   - För 1 lösning:\
+  \ ett enda decimaltal\n   - För 2 lösningar: två decimaltal separerade med kommatecken\n   - För 3 eller\
+  \ fler lösningar: alla värden som decimaltal separerade med kommatecken\n5. Avrunda alla decimaltal\
+  \ till 4 decimaler (avrunda nedåt när den 5:e decimalen är 5 eller större).\n"

@@ -1,0 +1,117 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Є кілька карток з літерами, і правила гри такі:
+
+      1. Спочатку на руках {cards, plural, one {є # картка} few {є # картки} many {є # карток} other {є
+      # карток}}.
+
+      2. Кожного разу додається нова картка, визначається результат, а потім одна картка забирається.
+
+      3. Якщо на руках є дві однакові картки, а щойно додана картка така сама, як ці дві, результат визначається
+      як "Peng".
+
+      4. Якщо на руках є дві картки, з якими нова картка може утворити послідовність літер підряд (наприклад:
+      ABC, BCD, CDE тощо), результат визначається як "Chi".
+
+      5. Якщо нова картка не відповідає умовам пунктів 3 і 4, результат визначається як "Pass".
+
+      6. "Peng" має пріоритет над "Chi".
+
+      7. Картка, яка забирається, не впливає на визначення результату поточного раунду.
+
+
+      Ваша відповідь має бути однією з таких: Peng, Chi або Pass (без лапок).
+
+
+      Отже, маючи початкові картки {cards}, який результат буде після виконання таких раундів:
+
+      {operations}
+
+      '
+    to: 'Є кілька карток з літерами, і правила гри такі:
+
+      1. Спочатку на руках 13 карток.
+
+      2. Кожного разу додається нова картка, визначається результат, а потім одна картка забирається.
+
+      3. Якщо на руках є дві однакові картки, а щойно додана картка така сама, як ці дві, результат визначається
+      як "Peng".
+
+      4. Якщо на руках є дві картки, з якими нова картка може утворити послідовність літер підряд (наприклад:
+      ABC, BCD, CDE тощо), результат визначається як "Chi".
+
+      5. Якщо нова картка не відповідає умовам пунктів 3 і 4, результат визначається як "Pass".
+
+      6. "Peng" має пріоритет над "Chi".
+
+      7. Картка, яка забирається, не впливає на визначення результату поточного раунду.
+
+
+      Ваша відповідь має бути однією з таких: Peng, Chi або Pass (без лапок).
+
+
+      Отже, маючи початкові картки {cards}, який результат буде після виконання таких раундів:
+
+      {operations}
+
+      '
+    reason: 'The Ukrainian draft uses a plural template {cards, plural, ...} which is inappropriate because
+      {cards} is defined as a string of 13 capital letters (e.g., ''ABCDEFGHJKLMNPQ''), not a number.
+      This causes a grammatical and semantic error: the sentence expects a number to decline ''картка'',
+      but receives a string of letters instead. For example, with {cards} = ''ABCDEFGHJKLMNPQ'', the sentence
+      becomes ''є ABCDEFGHJKLMNPQ карток'', which is nonsensical in Ukrainian. The original English says
+      ''there are 13 cards'', not a variable number expressed via plural formatting. This fundamentally
+      misrepresents the input and would confuse the solver.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Є кілька карток з літерами, і правила гри такі:
+
+  1. Спочатку на руках 13 карток.
+
+  2. Кожного разу додається нова картка, визначається результат, а потім одна картка забирається.
+
+  3. Якщо на руках є дві однакові картки, а щойно додана картка така сама, як ці дві, результат визначається
+  як "Peng".
+
+  4. Якщо на руках є дві картки, з якими нова картка може утворити послідовність літер підряд (наприклад:
+  ABC, BCD, CDE тощо), результат визначається як "Chi".
+
+  5. Якщо нова картка не відповідає умовам пунктів 3 і 4, результат визначається як "Pass".
+
+  6. "Peng" має пріоритет над "Chi".
+
+  7. Картка, яка забирається, не впливає на визначення результату поточного раунду.
+
+
+  Ваша відповідь має бути однією з таких: Peng, Chi або Pass (без лапок).
+
+
+  Отже, маючи початкові картки {cards}, який результат буде після виконання таких раундів:
+
+  {operations}
+
+  '
+round_template: 'Раунд {round}: Додати {add_article} картку {add} і забрати {remove_article} картку {remove}.'
+article_a: ''
+article_an: ''

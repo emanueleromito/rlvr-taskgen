@@ -1,0 +1,99 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    answer_instruction: 'The phrase "obcinając wartość, gdy piąte miejsce po przecinku wynosi 5 lub więcej"
+      means ''truncating the value when the fifth decimal place is 5 or greater'', which is incorrect.
+      Truncation and rounding down are not the same as the standard rounding rule described in the English
+      source (which specifies rounding to 4 decimal places, rounding down when the 5th decimal is 5 or
+      greater—i.e., standard rounding down, not truncation). The correct term should be ''zaokrąglaj w
+      dół'' or more clearly ''zaokrąglaj standardowo do 4 miejsc po przecinku, gdzie jeśli piąta cyfra
+      wynosi 5 lub więcej, zaokrąglamy w dół'' — but as written, it misrepresents the rounding instruction.
+      The back-translation confirms this error: ''truncating'' instead of ''rounding down''.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nPodczas rozwiązywania równań przestrzegaj następujących zasad:\n1. Podawaj wszystkie rozwiązania\
+      \ w postaci liczb dziesiętnych oddzielonych przecinkami. Przykład: \"-0.3773, 0.4005\"\n2. Jeśli\
+      \ rozwiązania można wyrazić w postaci dokładnej (np. \"u = 2 + sqrt(4560)/172\" oraz \"u = 2 - sqrt(4560)/172\"\
+      ), przekształć je na postać dziesiętną w ostatecznej odpowiedzi.\n3. Jeżeli równanie nie ma rzeczywistych\
+      \ rozwiązań, podaj pusty ciąg znaków: \"\"\n4. Formatuj odpowiedź w zależności od liczby rozwiązań:\n\
+      \   - Dla 1 rozwiązania: pojedyncza liczba dziesiętna\n   - Dla 2 rozwiązań: dwie liczby dziesiętne\
+      \ oddzielone przecinkiem\n   - Dla 3 lub więcej rozwiązań: wszystkie wartości jako liczby dziesiętne\
+      \ oddzielone przecinkami\n5. Zaokrąglaj wszystkie liczby dziesiętne do 4 miejsc po przecinku (zaokrąglając\
+      \ w dół, gdy piąta cyfra po przecinku wynosi 5 lub więcej).\n"
+    to: "\nPodczas rozwiązywania równań przestrzegaj następujących zasad:\n1. Podawaj wszystkie rozwiązania\
+      \ w postaci liczb dziesiętnych oddzielonych przecinkami. Przykład: \"-0.3773, 0.4005\"\n2. Jeśli\
+      \ rozwiązania można wyrazić w postaci dokładnej (np. \"u = 2 + sqrt(4560)/172\" oraz \"u = 2 - sqrt(4560)/172\"\
+      ), przekształć je na postać dziesiętną w ostatecznej odpowiedzi.\n3. Jeżeli równanie nie ma rzeczywistych\
+      \ rozwiązań, podaj pusty ciąg znaków: \"\"\n4. Formatuj odpowiedź w zależności od liczby rozwiązań:\n\
+      \   - Dla 1 rozwiązania: pojedyncza liczba dziesiętna\n   - Dla 2 rozwiązań: dwie liczby dziesiętne\
+      \ oddzielone przecinkiem\n   - Dla 3 lub więcej rozwiązań: wszystkie wartości jako liczby dziesiętne\
+      \ oddzielone przecinkami\n5. Zaokrąglaj wszystkie liczby dziesiętne do 4 miejsc po przecinku (zaokrąglając\
+      \ standardowo).\n"
+    reason: 'The phrase ''zaokrąglając w dół, gdy piąta cyfra po przecinku wynosi 5 lub więcej'' is incorrect:
+      ''zaokrąglając w dół'' means ''rounding down'', but standard rounding (especially to 4 decimal places)
+      typically rounds up when the 5th digit is 5 or greater. The correct instruction should be ''zaokrąglaj
+      standardowo'' or ''zaokrąglaj do najbliższej wartości''. The current wording contradicts standard
+      mathematical rounding rules.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: "\nPodczas rozwiązywania równań przestrzegaj następujących zasad:\n1. Podawaj wszystkie rozwiązania\
+      \ w postaci liczb dziesiętnych oddzielonych przecinkami. Przykład: \"-0.3773, 0.4005\"\n2. Jeśli\
+      \ rozwiązania można wyrazić w postaci dokładnej (np. \"u = 2 + sqrt(4560)/172\" oraz \"u = 2 - sqrt(4560)/172\"\
+      ), przekształć je na postać dziesiętną w ostatecznej odpowiedzi.\n3. Jeżeli równanie nie ma rzeczywistych\
+      \ rozwiązań, podaj pusty ciąg znaków: \"\"\n4. Formatuj odpowiedź w zależności od liczby rozwiązań:\n\
+      \   - Dla 1 rozwiązania: pojedyncza liczba dziesiętna\n   - Dla 2 rozwiązań: dwie liczby dziesiętne\
+      \ oddzielone przecinkiem\n   - Dla 3 lub więcej rozwiązań: wszystkie wartości jako liczby dziesiętne\
+      \ oddzielone przecinkami\n5. Zaokrąglaj wszystkie liczby dziesiętne do 4 miejsc po przecinku (zaokrąglając\
+      \ standardowo).\n"
+    to: "\nPodczas rozwiązywania równań przestrzegaj następujących zasad:\n1. Podawaj wszystkie rozwiązania\
+      \ w postaci liczb dziesiętnych oddzielonych przecinkami. Przykład: \"-0.3773, 0.4005\"\n2. Jeśli\
+      \ rozwiązania można wyrazić w postaci dokładnej (np. \"u = 2 + sqrt(4560)/172\" oraz \"u = 2 - sqrt(4560)/172\"\
+      ), przekształć je na postać dziesiętną w ostatecznej odpowiedzi.\n3. Jeżeli równanie nie ma rzeczywistych\
+      \ rozwiązań, podaj pusty ciąg znaków: \"\"\n4. Formatuj odpowiedź w zależności od liczby rozwiązań:\n\
+      \   - Dla 1 rozwiązania: pojedyncza liczba dziesiętna\n   - Dla 2 rozwiązań: dwie liczby dziesiętne\
+      \ oddzielone przecinkiem\n   - Dla 3 lub więcej rozwiązań: wszystkie wartości jako liczby dziesiętne\
+      \ oddzielone przecinkami\n5. Zaokrąglaj wszystkie liczby dziesiętne do 4 miejsc po przecinku, obcinając\
+      \ wartość, gdy piąte miejsce po przecinku wynosi 5 lub więcej.\n"
+    reason: 'The phrase "zaokrąglając standardowo" in rule 5 is inaccurate: the English original specifies
+      ''rounding down when the 5th decimal place is 5 or greater'', which is truncation or round-toward-negative-infinity,
+      not ''standard rounding'' (which would round to nearest, with 5 rounding up). This changes the meaning
+      and leads to incorrect answers. The Polish draft must reflect the exact rounding rule, not a mathematically
+      different one.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Znajdź rzeczywiste wartości {variable} spełniające równanie: {polynomial_expanded} = 0'
+- 'Rozwiąż równanie względem rzeczywistej zmiennej {variable}: {polynomial_expanded} = 0'
+- 'Wyznacz rzeczywiste wartości {variable}, które spełniają równanie: {polynomial_expanded} = 0'
+- 'Rozwiąż równanie wielomianowe względem rzeczywistej zmiennej {variable}:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nPodczas rozwiązywania równań przestrzegaj następujących zasad:\n1. Podawaj wszystkie\
+  \ rozwiązania w postaci liczb dziesiętnych oddzielonych przecinkami. Przykład: \"-0.3773, 0.4005\"\n\
+  2. Jeśli rozwiązania można wyrazić w postaci dokładnej (np. \"u = 2 + sqrt(4560)/172\" oraz \"u = 2\
+  \ - sqrt(4560)/172\"), przekształć je na postać dziesiętną w ostatecznej odpowiedzi.\n3. Jeżeli równanie\
+  \ nie ma rzeczywistych rozwiązań, podaj pusty ciąg znaków: \"\"\n4. Formatuj odpowiedź w zależności\
+  \ od liczby rozwiązań:\n   - Dla 1 rozwiązania: pojedyncza liczba dziesiętna\n   - Dla 2 rozwiązań:\
+  \ dwie liczby dziesiętne oddzielone przecinkiem\n   - Dla 3 lub więcej rozwiązań: wszystkie wartości\
+  \ jako liczby dziesiętne oddzielone przecinkami\n5. Zaokrąglaj wszystkie liczby dziesiętne do 4 miejsc\
+  \ po przecinku, obcinając wartość, gdy piąte miejsce po przecinku wynosi 5 lub więcej.\n"

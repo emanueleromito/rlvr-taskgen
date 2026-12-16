@@ -1,0 +1,134 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    state_any: 'The word ''indiferent'' means ''regardless'' or ''indifferent'' in Romanian, but in this
+      context it should convey ''any'' as in ''any state''. The correct and natural term in Romanian for
+      ''any'' in a state context like this is ''oricare''. Using ''indiferent'' here is misleading and
+      unnatural; it does not match the intended meaning of the English ''any''. The examples confirm the
+      misuse: ''indiferent'' is repeated, but it fails to express the permissiveness of ''any state''.
+      The correct phrasing should be ''în orice stare'' or ''când starea este oricare'', but simply ''indiferent''
+      is incorrect.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: button_template, question_templates[0], state_any.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Ai în față câteva butoane, un bec și un număr. Becul va alterna între roșu și verde de fiecare
+      dată când apeși un buton. Fiecare buton efectuează o operație matematică asupra numărului, dar operația
+      poate depinde de starea becului.
+
+      Trebuie să apeși cea mai scurtă secvență corectă de butoane pentru a ajunge la valoarea țintă. Răspunsul
+      tău trebuie să fie o secvență de butoane separate prin ''→'', de exemplu: A → B → C
+
+
+      Start: {initial_value} ({initial_state})
+
+      Țintă: {target_value}
+
+      Butoane:
+
+      {buttons}'
+    to: 'Ai în față câteva butoane, un bec și un număr. Becul va comuta între roșu și verde de fiecare
+      dată când apeși un buton. Fiecare buton efectuează o operație matematică asupra numărului, dar operația
+      poate depinde de starea becului.
+
+      Trebuie să apeși cea mai scurtă secvență corectă de butoane pentru a ajunge la valoarea țintă. Răspunsul
+      tău trebuie să fie o secvență de butoane separate prin ''→'', de exemplu: A → B → C
+
+
+      Start: {initial_value} ({initial_state})
+
+      Țintă: {target_value}
+
+      Butoane:
+
+      {buttons}'
+    reason: The word 'alterna' in 'Becul va alterna între roșu și verde' is inaccurate; 'alterna' suggests
+      a regular back-and-forth pattern independent of cause, but the original says the light toggles *whenever
+      you press a button*, meaning the press is what triggers the change. The correct and natural phrasing
+      should be 'va comuta' or 'se va schimba' to reflect that each button press actively toggles the
+      state. 'Alterna' makes it sound like the light changes on its own over time, not per button press.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: button_template
+    from: '{name}: {operation} {value} (când becul este {state})'
+    to: '{name}: {operation} {value} (când este {state})'
+    reason: The phrase '(când becul este {state})' is unnecessarily wordy and slightly unnatural in Romanian.
+      While grammatically correct, a more natural and concise phrasing would be '(când este {state})'
+      since the context makes it clear that the state refers to the light. The repetition of 'becul' is
+      redundant because the light was already introduced in the prompt.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_any
+    from: orice stare
+    to: orice
+    reason: '''orice stare'' is understandable but does not match the concise and natural tone of the
+      other state terms. Since ''red'' and ''green'' are translated as simple adjectives (''roșu'', ''verde''),
+      ''any'' should be rendered as ''orice'' alone or more naturally as ''indiferent de culoare'' or
+      simply ''orice''. However, in context, the expected parallelism is with single-word color terms.
+      The best fit would be ''orice'', as ''stare'' is already implied by context. Using ''orice stare''
+      breaks the pattern and adds redundancy.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: button_template
+    from: '{name}: {operation} {value} (când este {state})'
+    to: '{name}: {operation} {value} (când {state})'
+    reason: 'The phrase ''(când este {state})'' is unnatural and awkward in Romanian. The correct and
+      natural phrasing would be ''(când {state})'' or ''(în starea {state})''. The back-translation ''when
+      is {state}'' confirms the grammatical error: ''este'' introduces a verb that is not present in the
+      original and distorts the meaning.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: state_any
+    from: orice
+    to: indiferent
+    reason: The word 'orice' means 'any' but in this context, where it must match a state (like 'red'
+      or 'green'), the correct and natural term is 'orice stare' or simply 'indiferent' or 'în ambele'.
+      Using just 'orice' is vague and does not clearly convey 'in any state'. In the examples, 'orice'
+      is used alone, which leads to ungrammatical or ambiguous constructions like '(când este orice)'
+      — this is incorrect because 'orice' cannot be a state. The correct form should be a noun phrase
+      like 'în orice stare' or 'indiferent de culoare'.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Ai în față câteva butoane, un bec și un număr. Becul va comuta între roșu și verde de fiecare dată
+  când apeși un buton. Fiecare buton efectuează o operație matematică asupra numărului, dar operația poate
+  depinde de starea becului.
+
+  Trebuie să apeși cea mai scurtă secvență corectă de butoane pentru a ajunge la valoarea țintă. Răspunsul
+  tău trebuie să fie o secvență de butoane separate prin ''→'', de exemplu: A → B → C
+
+
+  Start: {initial_value} ({initial_state})
+
+  Țintă: {target_value}
+
+  Butoane:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (când {state})'
+operation_add: Adaugă
+operation_subtract: Scade
+operation_multiply: Înmulțește cu
+state_red: roșu
+state_green: verde
+state_any: indiferent

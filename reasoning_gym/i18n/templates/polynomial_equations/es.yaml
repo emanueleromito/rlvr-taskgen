@@ -1,0 +1,100 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    answer_instruction: 'The phrase "redondea hacia abajo" (back-translation: "round down") in point 5
+      is incorrect. The original English says to round to 4 decimal places with standard rounding (rounding
+      up when the 5th decimal is 5 or greater), not rounding down. The correct instruction should be "redondea
+      hacia arriba si la quinta cifra decimal es 5 o mayor" or simply use "redondea" with the standard
+      convention. Using "redondea hacia abajo" changes the meaning and would lead to incorrect rounding.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nAl resolver ecuaciones, sigue estas instrucciones:\n1. Proporciona todas las soluciones como\
+      \ valores decimales separados por comas. Por ejemplo: \"-0.3773, 0.4005\"\n2. Si las soluciones\
+      \ pueden expresarse en forma exacta (como \"u = 2 + sqrt(4560)/172\" y \"u = 2 - sqrt(4560)/172\"\
+      ), conviértelas a forma decimal en tu respuesta final.\n3. Si no hay valores reales que satisfagan\
+      \ la ecuación, indica tu respuesta como una cadena vacía: \"\"\n4. Presenta tu respuesta según el\
+      \ número de soluciones:\n   - Para 1 solución: un único número decimal\n   - Para 2 soluciones:\
+      \ dos números decimales separados por comas\n   - Para 3 o más soluciones: todos los valores como\
+      \ números decimales separados por comas\n5. Redondea todos los valores decimales a 4 cifras decimales\
+      \ (redondeando hacia abajo cuando la 5.ª cifra decimal sea 5 o mayor).\n"
+    to: "\nAl resolver ecuaciones, sigue estas instrucciones:\n1. Proporciona todas las soluciones como\
+      \ valores decimales separados por comas. Por ejemplo: \"-0.3773, 0.4005\"\n2. Si las soluciones\
+      \ pueden expresarse en forma exacta (como \"u = 2 + sqrt(4560)/172\" y \"u = 2 - sqrt(4560)/172\"\
+      ), conviértelas a forma decimal en tu respuesta final.\n3. Si no hay valores reales que satisfagan\
+      \ la ecuación, indica tu respuesta como una cadena vacía: \"\"\n4. Presenta tu respuesta según el\
+      \ número de soluciones:\n   - Para 1 solución: un único número decimal\n   - Para 2 soluciones:\
+      \ dos números decimales separados por comas\n   - Para 3 o más soluciones: todos los valores como\
+      \ números decimales separados por comas\n5. Redondea todos los valores decimales a 4 cifras decimales\
+      \ (redondeando al número más cercano, y si el quinto decimal es 5 o mayor, redondea hacia arriba).\n"
+    reason: 'The phrase ''redondeando hacia abajo cuando la 5.ª cifra decimal sea 5 o mayor'' is incorrect:
+      ''redondeando hacia abajo'' means ''rounding down'', but standard rounding rules require rounding
+      up when the next digit is 5 or greater. The correct instruction should be to round normally (to
+      nearest, with ties typically rounded up), not always down. This changes the meaning and would lead
+      to wrong answers. Also, ''5.ª cifra decimal'' should refer to the fifth decimal digit, but the rounding
+      rule applies to the fifth digit determining the fourth—this part is technically correct, but ''redondeando
+      hacia abajo'' is the critical error.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: "\nAl resolver ecuaciones, sigue estas instrucciones:\n1. Proporciona todas las soluciones como\
+      \ valores decimales separados por comas. Por ejemplo: \"-0.3773, 0.4005\"\n2. Si las soluciones\
+      \ pueden expresarse en forma exacta (como \"u = 2 + sqrt(4560)/172\" y \"u = 2 - sqrt(4560)/172\"\
+      ), conviértelas a forma decimal en tu respuesta final.\n3. Si no hay valores reales que satisfagan\
+      \ la ecuación, indica tu respuesta como una cadena vacía: \"\"\n4. Presenta tu respuesta según el\
+      \ número de soluciones:\n   - Para 1 solución: un único número decimal\n   - Para 2 soluciones:\
+      \ dos números decimales separados por comas\n   - Para 3 o más soluciones: todos los valores como\
+      \ números decimales separados por comas\n5. Redondea todos los valores decimales a 4 cifras decimales\
+      \ (redondeando al número más cercano, y si el quinto decimal es 5 o mayor, redondea hacia arriba).\n"
+    to: "\nAl resolver ecuaciones, sigue estas instrucciones:\n1. Proporciona todas las soluciones como\
+      \ valores decimales separados por comas. Por ejemplo: \"-0.3773, 0.4005\"\n2. Si las soluciones\
+      \ pueden expresarse en forma exacta (como \"u = 2 + sqrt(4560)/172\" y \"u = 2 - sqrt(4560)/172\"\
+      ), conviértelas a forma decimal en tu respuesta final.\n3. Si no hay valores reales que satisfagan\
+      \ la ecuación, indica tu respuesta como una cadena vacía: \"\"\n4. Presenta tu respuesta según el\
+      \ número de soluciones:\n   - Para 1 solución: un único número decimal\n   - Para 2 soluciones:\
+      \ dos números decimales separados por comas\n   - Para 3 o más soluciones: todos los valores como\
+      \ números decimales separados por comas\n5. Redondea todos los valores decimales a 4 cifras decimales\
+      \ (si el quinto decimal es 5 o mayor, redondea hacia abajo).\n"
+    reason: 'The phrase ''redondeando al número más cercano, y si el quinto decimal es 5 o mayor, redondea
+      hacia arriba'' incorrectly describes rounding: it contradicts the original instruction which says
+      to round down when the 5th decimal is 5 or greater. The back-translation reveals this error: ''rounding
+      to the nearest number, and if the fifth decimal digit is 5 or greater, round up'' is the opposite
+      of the required behavior. The original English specifies ''rounding down when the 5th decimal place
+      is 5 or greater'', which is non-standard but intentional; the Spanish version must reflect that
+      exactly. Therefore, the Spanish draft alters the meaning critically.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Halla el valor o los valores reales de {variable} en la ecuación: {polynomial_expanded} = 0'
+- 'Resuelve para {variable} real: {polynomial_expanded} = 0'
+- 'Determina el valor o los valores reales de {variable} que satisfacen: {polynomial_expanded} = 0'
+- 'Resuelve la ecuación polinómica para {variable} real:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nAl resolver ecuaciones, sigue estas instrucciones:\n1. Proporciona todas las soluciones\
+  \ como valores decimales separados por comas. Por ejemplo: \"-0.3773, 0.4005\"\n2. Si las soluciones\
+  \ pueden expresarse en forma exacta (como \"u = 2 + sqrt(4560)/172\" y \"u = 2 - sqrt(4560)/172\"),\
+  \ conviértelas a forma decimal en tu respuesta final.\n3. Si no hay valores reales que satisfagan la\
+  \ ecuación, indica tu respuesta como una cadena vacía: \"\"\n4. Presenta tu respuesta según el número\
+  \ de soluciones:\n   - Para 1 solución: un único número decimal\n   - Para 2 soluciones: dos números\
+  \ decimales separados por comas\n   - Para 3 o más soluciones: todos los valores como números decimales\
+  \ separados por comas\n5. Redondea todos los valores decimales a 4 cifras decimales (si el quinto decimal\
+  \ es 5 o mayor, redondea hacia abajo).\n"

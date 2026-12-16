@@ -1,0 +1,128 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    answer_instruction: 'The phrase ''arredondando para baixo quando o 5º dígito decimal for 5 ou maior''
+      is incorrect: ''arredondando para baixo'' means ''rounding down'', but standard rounding rules require
+      rounding up when the 5th decimal digit is 5 or greater. The correct instruction should be ''arredonde
+      normalmente para 4 casas decimais (considerando o 5º dígito decimal)'' or similar. As written, it
+      contradicts standard mathematical rounding and the English original which implies conventional rounding
+      (though the English could be clearer, the Portuguese must not actively say ''round down'').'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Encontre o(s) valor(es) real(ais) de {variable} que satisfaz(em) a equação: {polynomial_expanded}
+      = 0'
+    to: 'Determine o(s) valor(es) real(ais) de {variable} que satisfaz a equação: {polynomial_expanded}
+      = 0'
+    reason: The Portuguese draft uses 'Encontre', which back-translates to 'Find', but the original English
+      is 'Determine'. While synonyms, in formal math contexts 'Determine' is more precise and matches
+      the tone of the other prompts. Additionally, 'que satisfaz(em)' introduces a verb agreement variation
+      (singular/plural) that isn't present in the original and may confuse the solver. The original uses
+      a noun phrase 'value(s) of {variable} that satisfies', not a full clause with variable verb form.
+      This slight shift in structure and register makes it less aligned.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nAo resolver equações, siga estas instruções:\n1. Apresente todas as soluções como valores\
+      \ decimais separados por vírgulas. Exemplo: \"-0.3773, 0.4005\"\n2. Para soluções que possam ser\
+      \ expressas na forma exata (como \"u = 2 + sqrt(4560)/172\" e \"u = 2 - sqrt(4560)/172\"), converta-as\
+      \ para a forma decimal na resposta final.\n3. Se não existirem valores reais que satisfaçam a equação,\
+      \ apresente a resposta como uma string vazia: \"\"\n4. Formate a resposta de acordo com o número\
+      \ de soluções:\n   - Para 1 solução: um único número decimal\n   - Para 2 soluções: dois números\
+      \ decimais separados por vírgula\n   - Para 3 ou mais soluções: todos os valores como números decimais\
+      \ separados por vírgulas\n5. Arredonde todos os valores decimais para 4 casas decimais (arredondando\
+      \ para baixo quando o 5.º dígito decimal for 5 ou superior).\n"
+    to: "\nAo resolver equações, siga estas instruções:\n1. Apresente todas as respostas como valores\
+      \ decimais separados por vírgulas. Exemplo: \"-0.3773, 0.4005\"\n2. Para soluções que possam ser\
+      \ expressas na forma exata (como \"u = 2 + sqrt(4560)/172\" e \"u = 2 - sqrt(4560)/172\"), converta-as\
+      \ para a forma decimal na resposta final.\n3. Se não existirem valores reais que satisfaçam a equação,\
+      \ apresente a resposta como uma string vazia: \"\"\n4. Formate a sua resposta de acordo com o número\
+      \ de soluções:\n   - Para 1 solução: um único número decimal\n   - Para 2 soluções: dois números\
+      \ decimais separados por vírgula\n   - Para 3 ou mais soluções: todos os valores como números decimais\
+      \ separados por vírgulas\n5. Arredonde todos os valores decimais para 4 casas decimais (arredondando\
+      \ para o valor mais próximo, com o 5 na 5ª casa decimal arredondando para cima).\n"
+    reason: The phrase 'arredondando para baixo quando o 5.º dígito decimal for 5 ou superior' is incorrect.
+      'Arredondando para baixo' means 'rounding down', but standard rounding rules (and the English original)
+      specify rounding to nearest, with 'rounding down when the 5th decimal place is 5 or greater' implying
+      truncation or floor behavior, which contradicts common practice. The correct interpretation should
+      be rounding to nearest, with 5 or above rounding up. This creates a critical error in instruction.
+      Also, '5.º dígito decimal' is ambiguous — it should be '5ª casa decimal' to refer to decimal places
+      correctly in Portuguese. These errors affect the correctness of the answer format.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Determine o(s) valor(es) real(ais) de {variable} que satisfaz a equação: {polynomial_expanded}
+      = 0'
+    to: 'Determine o(s) valor(es) real(ais) de {variable} que satisfazem: {polynomial_expanded} = 0'
+    reason: 'The Portuguese draft uses ''satisfaz'' (singular) while the subject ''o(s) valor(es) real(ais)''
+      is plural or optionally plural. This creates a subject-verb agreement error. It should be ''satisfazem''
+      to agree with the potentially plural subject. Example: ''Determine o(s) valor(es) real(ais) de b
+      que satisfazem a equação'' is correct; ''satisfaz'' is incorrect.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: "\nAo resolver equações, siga estas instruções:\n1. Apresente todas as respostas como valores\
+      \ decimais separados por vírgulas. Exemplo: \"-0.3773, 0.4005\"\n2. Para soluções que possam ser\
+      \ expressas na forma exata (como \"u = 2 + sqrt(4560)/172\" e \"u = 2 - sqrt(4560)/172\"), converta-as\
+      \ para a forma decimal na resposta final.\n3. Se não existirem valores reais que satisfaçam a equação,\
+      \ apresente a resposta como uma string vazia: \"\"\n4. Formate a sua resposta de acordo com o número\
+      \ de soluções:\n   - Para 1 solução: um único número decimal\n   - Para 2 soluções: dois números\
+      \ decimais separados por vírgula\n   - Para 3 ou mais soluções: todos os valores como números decimais\
+      \ separados por vírgulas\n5. Arredonde todos os valores decimais para 4 casas decimais (arredondando\
+      \ para o valor mais próximo, com o 5 na 5ª casa decimal arredondando para cima).\n"
+    to: "\nAo resolver equações, siga estas instruções:\n1. Apresente todas as respostas como valores\
+      \ decimais separados por vírgulas. Exemplo: \"-0.3773, 0.4005\"\n2. Para soluções que possam ser\
+      \ expressas na forma exata (como \"u = 2 + sqrt(4560)/172\" e \"u = 2 - sqrt(4560)/172\"), converta-as\
+      \ para a forma decimal na resposta final.\n3. Se não existirem valores reais que satisfaçam a equação,\
+      \ apresente a resposta como uma string vazia: \"\"\n4. Formate a sua resposta de acordo com o número\
+      \ de soluções:\n   - Para 1 solução: um único número decimal\n   - Para 2 soluções: dois números\
+      \ decimais separados por vírgula\n   - Para 3 ou mais soluções: todos os valores como números decimais\
+      \ separados por vírgulas\n5. Arredonde todos os valores decimais para 4 casas decimais (arredondando\
+      \ para baixo quando o 5º dígito decimal for 5 ou maior).\n"
+    reason: The rounding rule in point 5 says 'arredondando para o valor mais próximo, com o 5 na 5ª casa
+      decimal arredondando para cima', which corresponds to 'rounding up' on a tie (i.e., round half up).
+      However, the English source says 'rounding down when the 5th decimal place is 5 or greater', which
+      is incorrect behavior — it should be 'rounding up'. But the issue here is not the correctness of
+      the math rule, but the fidelity to the source. The Portuguese version *corrects* the English source's
+      error instead of translating it literally. Since the task requires preserving the *exact meaning
+      of the source*, including errors, this change makes the Portuguese instruction different. Therefore,
+      it fails the 'same instruction' requirement. The Portuguese should have preserved the 'rounding
+      down' instruction even if it's mathematically wrong.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Determine o(s) valor(es) real(ais) de {variable} na equação: {polynomial_expanded} = 0'
+- 'Resolva a equação para {variable} real: {polynomial_expanded} = 0'
+- 'Determine o(s) valor(es) real(ais) de {variable} que satisfazem: {polynomial_expanded} = 0'
+- 'Resolva a equação polinomial para {variable} real:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nAo resolver equações, siga estas instruções:\n1. Apresente todas as respostas como\
+  \ valores decimais separados por vírgulas. Exemplo: \"-0.3773, 0.4005\"\n2. Para soluções que possam\
+  \ ser expressas na forma exata (como \"u = 2 + sqrt(4560)/172\" e \"u = 2 - sqrt(4560)/172\"), converta-as\
+  \ para a forma decimal na resposta final.\n3. Se não existirem valores reais que satisfaçam a equação,\
+  \ apresente a resposta como uma string vazia: \"\"\n4. Formate a sua resposta de acordo com o número\
+  \ de soluções:\n   - Para 1 solução: um único número decimal\n   - Para 2 soluções: dois números decimais\
+  \ separados por vírgula\n   - Para 3 ou mais soluções: todos os valores como números decimais separados\
+  \ por vírgulas\n5. Arredonde todos os valores decimais para 4 casas decimais (arredondando para baixo\
+  \ quando o 5º dígito decimal for 5 ou maior).\n"

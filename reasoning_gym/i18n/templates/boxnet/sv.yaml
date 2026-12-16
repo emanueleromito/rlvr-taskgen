@@ -1,0 +1,367 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Swedish draft has a critical formatting error in the JSON example: it uses
+      quadruple curly braces {{ {{ and }} }} instead of the required double curly braces {{ and }}. In
+      the example output, it shows: ```json
+
+      [{{{{ "Agent[0.5, 0.5]": ... }}}}...]
+
+      ```, which would break Python str.format parsing because literal braces must be doubled, but here
+      they are quadrupled. This deviates from the instruction that ''every literal curly brace in the
+      JSON example must stay DOUBLED ({{ and }})''. The correct format should be [{{"Agent[...]": ...}},
+      {{...}}]. This error would cause a syntax error when the template is formatted in Python. Additionally,
+      while the translation of the rules is mostly accurate and natural, this technical mistake makes
+      the template unusable as intended.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Du är en central planerare som ska styra agenter på ett rutnät för att flytta färgglada lådor till
+      sina motsvarande mål med samma färg.
+
+      Varje agent upptar en 1x1-ruta och kan bara interagera med föremål inom sin ruta. Agenter kan flytta
+      en låda till en intilliggande ruta eller
+
+      direkt till en målruta med samma färg. En ruta kan innehålla flera lådor och mål. Rutorna identifieras
+      med sina mittkoordinater (t.ex. square[0.5, 0.5]). Åtgärder formateras som: move(box_color, destination),
+      där box_color är lådans färg och
+
+      destination är antingen ett mål med samma färg eller en intilliggande ruta. Ditt mål är att skapa
+      en sekvens av handlingsplaner som instruerar
+
+      du varje agent att para ihop alla lådor med sina färgkodade mål på det mest effektiva sättet.
+
+
+      Följ dessa regler när du utformar din handlingsplan:
+
+      1. En åtgärd per agent: Tilldela endast en åtgärd åt varje agent åt gången. Det slutgiltiga svaret
+      ska dock vara en lista med handlingsplaner för flera steg.
+
+      2. Unika agentnycklar: Använd unika nycklar för varje agent i JSON-formatet för handlingsplanen.
+      Nyckeln ska vara agentens koordinater i formatet "Agent[x, y]".
+
+      3. Prioritera att matcha lådor med mål: Prioritera alltid åtgärder som matchar en låda med sitt
+      mål framför att flytta en låda till en intilliggande ruta.
+
+      4. Sekventiell handlingsplanering: Hela det returnerade svaret ska vara en lista med handlingsplaner
+      för flera steg, returnera inte bara en enskild plan.
+
+      5. Tydligt format: Se till att handlingsplanen är tydligt formaterad i JSON, där varje agents åtgärd
+      anges som ett nyckel-värde-par.
+
+      6. Konfliktlösning: Se till att inga två agenter tilldelas åtgärder som skulle störa varandra.
+
+      7. Optimera effektiviteten: Sträva efter att minimera antalet förflyttningar som krävs för att para
+      ihop alla lådor med sina mål.
+
+
+      Så här ska din handlingsplan formateras:
+
+      Ange ditt slutgiltiga svar som en lista med åtgärdsordböcker.
+
+      Till exempel:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Ta endast med en agent i handlingsplanen om den har en uppgift att utföra härnäst.
+
+
+
+      De kvarvarande lådorna och agenterna är: {state_update_prompt}
+
+      '
+    to: '
+
+      Du är en central planerare som ska styra agenter på ett rutnät för att flytta färgglada lådor till
+      sina motsvarande mål med samma färg.
+
+      Varje agent upptar en 1x1-ruta och kan bara interagera med föremål inom sin ruta. Agenter kan flytta
+      en låda till en intilliggande ruta eller
+
+      direkt till en målruta med samma färg. En ruta kan innehålla flera lådor och mål. Rutorna identifieras
+      med sina mittkoordinater (t.ex. square[0.5, 0.5]). Åtgärder formateras som: move(box_color, destination),
+      där box_color är lådans färg och
+
+      destination är antingen ett mål med samma färg eller en intilliggande ruta. Ditt mål är att skapa
+      en sekvens av handlingsplaner som instruerar
+
+      varje agent att para ihop alla lådor med sina färgkodade mål på det mest effektiva sättet.
+
+
+      Följ dessa regler när du utformar din handlingsplan:
+
+      1. En åtgärd per agent: Tilldela endast en åtgärd åt varje agent åt gången. Det slutgiltiga svaret
+      ska dock vara en lista med handlingsplaner för flera steg.
+
+      2. Unika agentnycklar: Använd unika nycklar för varje agent i JSON-formatet för handlingsplanen.
+      Nyckeln ska vara agentens koordinater i formatet "Agent[x, y]".
+
+      3. Prioritera att matcha lådor med mål: Prioritera alltid åtgärder som matchar en låda med sitt
+      mål framför att flytta en låda till en intilliggande ruta.
+
+      4. Sekventiell handlingsplanering: Hela det returnerade svaret ska vara en lista med handlingsplaner
+      för flera steg, returnera inte bara en enskild plan.
+
+      5. Tydligt format: Se till att handlingsplanen är tydligt formaterad i JSON, där varje agents åtgärd
+      anges som ett nyckel-värde-par.
+
+      6. Konfliktlösning: Se till att inga två agenter tilldelas åtgärder som skulle störa varandra.
+
+      7. Optimera effektiviteten: Sträva efter att minimera antalet förflyttningar som krävs för att para
+      ihop alla lådor med sina mål.
+
+
+      Så här ska din handlingsplan formateras:
+
+      Ange ditt slutgiltiga svar som en lista med dictionaries.
+
+      Till exempel:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Ta endast med en agent i handlingsplanen om den har en uppgift att utföra härnäst.
+
+
+
+      De kvarvarande lådorna och agenterna är: {state_update_prompt}
+
+      '
+    reason: 'The Swedish draft contains a grammatical error and a wrong pronoun: ''instruerar\ndu varje
+      agent'' should be ''instruerar varje agent'' (the ''du'' is incorrectly inserted, likely a typo
+      or agreement error). This changes the meaning and is ungrammatical. Additionally, ''handlingsplaner''
+      is used repeatedly, which may be acceptable, but ''åtgärdsordböcker'' in the example instruction
+      is unnatural and incorrect Swedish; ''åtgärdsordböcker'' is a non-standard calque of ''action dictionaries''
+      — the correct and natural term would be ''ordlistor för åtgärder'' or simply ''dictionaries'' in
+      context. The back-translation shows minor deviations (e.g., ''cell'' instead of ''square''), but
+      the core issue is the ungrammatical ''du'' and the unnatural ''åtgärdsordböcker''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Du är en central planerare som ska styra agenter på ett rutnät för att flytta färgglada lådor till
+      sina motsvarande mål med samma färg.
+
+      Varje agent upptar en 1x1-ruta och kan bara interagera med föremål inom sin ruta. Agenter kan flytta
+      en låda till en intilliggande ruta eller
+
+      direkt till en målruta med samma färg. En ruta kan innehålla flera lådor och mål. Rutorna identifieras
+      med sina mittkoordinater (t.ex. square[0.5, 0.5]). Åtgärder formateras som: move(box_color, destination),
+      där box_color är lådans färg och
+
+      destination är antingen ett mål med samma färg eller en intilliggande ruta. Ditt mål är att skapa
+      en sekvens av handlingsplaner som instruerar
+
+      varje agent att para ihop alla lådor med sina färgkodade mål på det mest effektiva sättet.
+
+
+      Följ dessa regler när du utformar din handlingsplan:
+
+      1. En åtgärd per agent: Tilldela endast en åtgärd åt varje agent åt gången. Det slutgiltiga svaret
+      ska dock vara en lista med handlingsplaner för flera steg.
+
+      2. Unika agentnycklar: Använd unika nycklar för varje agent i JSON-formatet för handlingsplanen.
+      Nyckeln ska vara agentens koordinater i formatet "Agent[x, y]".
+
+      3. Prioritera att matcha lådor med mål: Prioritera alltid åtgärder som matchar en låda med sitt
+      mål framför att flytta en låda till en intilliggande ruta.
+
+      4. Sekventiell handlingsplanering: Hela det returnerade svaret ska vara en lista med handlingsplaner
+      för flera steg, returnera inte bara en enskild plan.
+
+      5. Tydligt format: Se till att handlingsplanen är tydligt formaterad i JSON, där varje agents åtgärd
+      anges som ett nyckel-värde-par.
+
+      6. Konfliktlösning: Se till att inga två agenter tilldelas åtgärder som skulle störa varandra.
+
+      7. Optimera effektiviteten: Sträva efter att minimera antalet förflyttningar som krävs för att para
+      ihop alla lådor med sina mål.
+
+
+      Så här ska din handlingsplan formateras:
+
+      Ange ditt slutgiltiga svar som en lista med dictionaries.
+
+      Till exempel:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Ta endast med en agent i handlingsplanen om den har en uppgift att utföra härnäst.
+
+
+
+      De kvarvarande lådorna och agenterna är: {state_update_prompt}
+
+      '
+    to: '
+
+      Du är en central planerare som ska styra agenter på ett rutnät för att flytta färgglada lådor till
+      sina motsvarande mål med samma färg.
+
+      Varje agent upptar en 1x1-ruta och kan endast interagera med föremål inom sin egen ruta. Agenter
+      kan flytta en låda till en intilliggande ruta eller
+
+      direkt till en målruta med samma färg. En ruta kan innehålla flera lådor och mål. Rutorna identifieras
+      med sina mittkoordinater (t.ex. square[0.5, 0.5]). Åtgärder formateras som: move(box_color, destination),
+      där box_color är lådans färg och
+
+      destination är antingen ett mål med samma färg eller en intilliggande ruta. Ditt mål är att skapa
+      en sekvens av handlingsplaner som instruerar
+
+      evarje agent att para ihop alla lådor med sina färgkodade mål på det mest effektiva sättet.
+
+
+      Följ dessa regler när du utformar din handlingsplan:
+
+      1. En åtgärd per agent: Tilldela endast en åtgärd åt varje agent åt gången. Det slutgiltiga svaret
+      ska dock vara en lista med handlingsplaner för flera steg.
+
+      2. Unika agentnycklar: Använd unika nycklar för varje agent i JSON-formatet för handlingsplanen.
+      Nyckeln ska vara agentens koordinater i formatet "Agent[x, y]".
+
+      3. Prioritera att matcha lådor med mål: Prioritera alltid åtgärder som matchar en låda med sitt
+      mål framför att flytta en låda till en intilliggande ruta.
+
+      4. Sekventiell handlingsplanering: Hela det returnerade svaret ska vara en lista med handlingsplaner
+      för flera steg, returnera inte bara en enskild plan.
+
+      5. Tydligt format: Se till att handlingsplanen är tydligt formaterad i JSON, där varje agents åtgärd
+      anges som ett nyckel-värde-par.
+
+      6. Konfliktlösning: Se till att inga två agenter tilldelas åtgärder som skulle störa varandra.
+
+      7. Optimera effektiviteten: Sträva efter att minimera antalet förflyttningar som krävs för att para
+      ihop alla lådor med sina mål.
+
+
+      Så här ska din handlingsplan formateras:
+
+      Ange ditt slutgiltiga svar som en lista med dictionaries.
+
+      Till exempel:
+
+      ```json
+
+      [{{{{ "Agent[0.5, 0.5]": "move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]": "move(box_red, target_red)"
+      }}}}, {{{{ "Agent[0.5, 1.5]": "move(box_blue, target_blue)", "Agent[2.5, 0.5]": "move..." }}}}...]
+
+      ```
+
+      Ta endast med en agent i handlingsplanen om den har en uppgift att utföra härnäst.
+
+
+
+      De kvarvarande lådorna och agenterna är: {state_update_prompt}
+
+      '
+    reason: 'The Swedish draft contains a critical formatting error: in the JSON example within the ```json
+      code fence, the double curly braces {{ and }} have been incorrectly replaced with single braces
+      { and }, which will break Python str.format parsing. For example, ''[{{"Agent[0.5, 0.5]"...'' becomes
+      ''[{"Agent[0.5, 0.5]"...'' in the back-translation and examples. Since the template must preserve
+      literal double braces for Python formatting, and this is explicitly required in the instructions,
+      this error makes the template non-functional. This is not a linguistic issue but a technical one
+      that violates the requirement: "IMPORTANT: question_template goes through Python str.format, so
+      every literal curly brace in the JSON example must stay DOUBLED ({{ and }}); only {state_update_prompt}
+      is a single-brace placeholder."'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Du är en central planerare som ska styra agenter på ett rutnät för att flytta färgglada lådor till sina
+  motsvarande mål med samma färg.
+
+  Varje agent upptar en 1x1-ruta och kan endast interagera med föremål inom sin egen ruta. Agenter kan
+  flytta en låda till en intilliggande ruta eller
+
+  direkt till en målruta med samma färg. En ruta kan innehålla flera lådor och mål. Rutorna identifieras
+  med sina mittkoordinater (t.ex. square[0.5, 0.5]). Åtgärder formateras som: move(box_color, destination),
+  där box_color är lådans färg och
+
+  destination är antingen ett mål med samma färg eller en intilliggande ruta. Ditt mål är att skapa en
+  sekvens av handlingsplaner som instruerar
+
+  evarje agent att para ihop alla lådor med sina färgkodade mål på det mest effektiva sättet.
+
+
+  Följ dessa regler när du utformar din handlingsplan:
+
+  1. En åtgärd per agent: Tilldela endast en åtgärd åt varje agent åt gången. Det slutgiltiga svaret ska
+  dock vara en lista med handlingsplaner för flera steg.
+
+  2. Unika agentnycklar: Använd unika nycklar för varje agent i JSON-formatet för handlingsplanen. Nyckeln
+  ska vara agentens koordinater i formatet "Agent[x, y]".
+
+  3. Prioritera att matcha lådor med mål: Prioritera alltid åtgärder som matchar en låda med sitt mål
+  framför att flytta en låda till en intilliggande ruta.
+
+  4. Sekventiell handlingsplanering: Hela det returnerade svaret ska vara en lista med handlingsplaner
+  för flera steg, returnera inte bara en enskild plan.
+
+  5. Tydligt format: Se till att handlingsplanen är tydligt formaterad i JSON, där varje agents åtgärd
+  anges som ett nyckel-värde-par.
+
+  6. Konfliktlösning: Se till att inga två agenter tilldelas åtgärder som skulle störa varandra.
+
+  7. Optimera effektiviteten: Sträva efter att minimera antalet förflyttningar som krävs för att para
+  ihop alla lådor med sina mål.
+
+
+  Så här ska din handlingsplan formateras:
+
+  Ange ditt slutgiltiga svar som en lista med dictionaries.
+
+  Till exempel:
+
+  ```json
+
+  [{{{{ "Agent[0.5, 0.5]": "move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]": "move(box_red, target_red)"
+  }}}}, {{{{ "Agent[0.5, 1.5]": "move(box_blue, target_blue)", "Agent[2.5, 0.5]": "move..." }}}}...]
+
+  ```
+
+  Ta endast med en agent i handlingsplanen om den har en uppgift att utföra härnäst.
+
+
+
+  De kvarvarande lådorna och agenterna är: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Jag befinner mig i square[{row}, {column}], jag kan observera
+  {items}, jag kan utföra {actions}
+
+  '

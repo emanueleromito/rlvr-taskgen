@@ -1,0 +1,89 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    round_template: The phrase 'carta {add}' is placed after the article {add_article}, which in Spanish
+      may imply that the article must agree with 'carta', but the placeholder {add_article} is based on
+      English 'a/an' rules (vowel sound), not Spanish grammar. In Spanish, the article should be determined
+      by the noun 'carta' (feminine singular), so 'una carta' regardless of the letter. Using {add_article}
+      here with 'carta' creates a mismatch because the article is not dependent on the letter {add}. This
+      leads to unnatural and potentially incorrect Spanish when instantiated (e.g., 'an A' becomes 'an
+      carta A', but should be 'una carta A'). The structure forces English article logic onto Spanish
+      syntax, which is incorrect.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: round_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: 'Ronda {round}: Añade {add_article} tarjeta {add} y retira {remove_article} tarjeta {remove}.'
+    to: 'Ronda {round}: Se añade {add_article} tarjeta {add} y se retira {remove_article} tarjeta {remove}.'
+    reason: The Spanish draft 'Añade {add_article} tarjeta {add} y retira {remove_article} tarjeta {remove}.'
+      incorrectly changes the word order and structure compared to the English imperative instruction.
+      The original English 'Add {add_article} {add} card and remove {remove_article} {remove} card.' is
+      a directive (imperative) describing what happens in the round, not an instruction to the solver
+      to perform the action. The Spanish version uses 'Añade' (imperative 'you add'), which turns it into
+      a command to the reader, altering the register and meaning. It should be a neutral description like
+      'Se añade {add_article} tarjeta {add} y se retira {remove_article} tarjeta {remove}.' or similar.
+      This issue appears in the example where it reads 'Añade...' making it sound like the solver must
+      take action, which is not the intended task framing.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: round_template
+    from: 'Ronda {round}: Se añade {add_article} tarjeta {add} y se retira {remove_article} tarjeta {remove}.'
+    to: 'Ronda {round}: Añade {add_article} carta {add} y retira {remove_article} carta {remove}.'
+    reason: The Spanish draft uses 'Se añade' and 'se retira', which are passive/reflexive constructions
+      implying an unspecified agent, whereas the English original is imperative in structure (implied
+      'you') and the context requires clear, direct instructions. A more natural and appropriate phrasing
+      for a task prompt would be active or imperative, such as 'Añada' or 'Añade'. Additionally, the word
+      order 'tarjeta {add}' is awkward; in Spanish, the adjective or descriptor usually follows the noun
+      when specifying type, so 'tarjeta {add}' should be 'tarjeta de {add}' or 'la carta {add}' to sound
+      natural and avoid confusion. The current phrasing is unnatural and slightly ambiguous.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Hay varias tarjetas con letras, y las reglas del juego son las siguientes:
+
+  1. Inicialmente, hay 13 tarjetas.
+
+  2. En cada ronda, se añade una nueva tarjeta, se determina un resultado y, después, se retira una tarjeta.
+
+  3. Cuando hay dos tarjetas iguales en la mano y la tarjeta recién añadida es igual a esas dos, el resultado
+  se determina como "Peng".
+
+  4. Si hay dos tarjetas en la mano con las que la nueva tarjeta puede formar una secuencia consecutiva
+  de letras, el resultado se determina como "Chi". Por ejemplo: ABC, BCD, CDE, etc.
+
+  5. Si la nueva tarjeta no cumple las condiciones de los puntos 3 y 4, el resultado se determina como
+  "Pass".
+
+  6. "Peng" tiene prioridad sobre "Chi".
+
+  7. La tarjeta que se retira no afecta a la determinación del resultado de la ronda actual.
+
+
+  Tu respuesta debe ser una de las siguientes: Peng, Chi o Pass (sin comillas).
+
+
+  Ahora, dadas las tarjetas iniciales {cards}, ¿cuál es el resultado tras realizar las siguientes rondas
+  de operaciones?
+
+  {operations}
+
+  '
+round_template: 'Ronda {round}: Añade {add_article} carta {add} y retira {remove_article} carta {remove}.'
+article_a: ''
+article_an: ''

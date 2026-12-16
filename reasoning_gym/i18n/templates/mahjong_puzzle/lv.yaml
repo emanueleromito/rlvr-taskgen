@@ -1,0 +1,119 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Ir vairākas burtu kartiņas, un spēles noteikumi ir šādi:
+
+      1. Sākumā rokā ir {cards, plural, zero {} one {# karte} other {# kartes}}.
+
+      2. Katrā gājienā tiek pievienota viena jauna karte, tad noskaidrots rezultāts un pēc tam noņemta
+      viena karte.
+
+      3. Ja rokā ir divas vienādas kartes un jaunpievienotā karte ir tāda pati kā šīs divas, rezultāts
+      ir "Peng".
+
+      4. Ja rokā ir divas kartes, ar kurām jaunpievienotā karte veido secīgus burtus (piemēram: ABC, BCD,
+      CDE utt.), rezultāts ir "Chi".
+
+      5. Ja jaunā karte neatbilst 3. un 4. punktā minētajiem nosacījumiem, rezultāts ir "Pass".
+
+      6. "Peng" ir prioritārs pār "Chi".
+
+      7. Karte, kas tiek noņemta, neietekmē šī gājiena rezultāta noteikšanu.
+
+
+      Jūsu atbildei jābūt vienai no šīm vērtībām: Peng, Chi vai Pass (bez pēdiņām).
+
+
+      Tagad, sākot ar sākotnējām kartēm {cards}, kāds būs rezultāts pēc šo gājienu veikšanas:
+
+      {operations}
+
+      '
+    to: 'Ir vairākas burtu kartiņas, un spēles noteikumi ir šādi:
+
+      1. Sākumā rokā ir 13 kartes.
+
+      2. Katrā gājienā tiek pievienota viena jauna karte, tad noskaidrots rezultāts un pēc tam noņemta
+      viena karte.
+
+      3. Ja rokā ir divas vienādas kartes un jaunpievienotā karte ir tāda pati kā šīs divas, rezultāts
+      ir "Peng".
+
+      4. Ja rokā ir divas kartes, ar kurām jaunpievienotā karte veido secīgus burtus (piemēram: ABC, BCD,
+      CDE utt.), rezultāts ir "Chi".
+
+      5. Ja jaunā karte neatbilst 3. un 4. punktā minētajiem nosacījumiem, rezultāts ir "Pass".
+
+      6. "Peng" ir prioritārs pār "Chi".
+
+      7. Karte, kas tiek noņemta, neietekmē šī gājiena rezultāta noteikšanu.
+
+
+      Jūsu atbildei jābūt vienai no šīm vērtībām: Peng, Chi vai Pass (bez pēdiņām).
+
+
+      Tagad, sākot ar sākotnējām kartēm {cards}, kāds būs rezultāts pēc šo gājienu veikšanas:
+
+      {operations}
+
+      '
+    reason: 'The Latvian draft uses ''{cards, plural, zero {} one {# karte} other {# kartes}}'' in rule
+      1, which incorrectly replaces the constant ''13 cards'' with a pluralization template based on {cards}.
+      This changes the meaning: the original specifies exactly 13 starting cards, but the draft implies
+      a variable number depending on {cards}, which is incorrect. The placeholder {cards} represents the
+      string of 13 letters, not a number, so using it in a plural context here is both grammatically and
+      logically wrong.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Ir vairākas burtu kartiņas, un spēles noteikumi ir šādi:
+
+  1. Sākumā rokā ir 13 kartes.
+
+  2. Katrā gājienā tiek pievienota viena jauna karte, tad noskaidrots rezultāts un pēc tam noņemta viena
+  karte.
+
+  3. Ja rokā ir divas vienādas kartes un jaunpievienotā karte ir tāda pati kā šīs divas, rezultāts ir
+  "Peng".
+
+  4. Ja rokā ir divas kartes, ar kurām jaunpievienotā karte veido secīgus burtus (piemēram: ABC, BCD,
+  CDE utt.), rezultāts ir "Chi".
+
+  5. Ja jaunā karte neatbilst 3. un 4. punktā minētajiem nosacījumiem, rezultāts ir "Pass".
+
+  6. "Peng" ir prioritārs pār "Chi".
+
+  7. Karte, kas tiek noņemta, neietekmē šī gājiena rezultāta noteikšanu.
+
+
+  Jūsu atbildei jābūt vienai no šīm vērtībām: Peng, Chi vai Pass (bez pēdiņām).
+
+
+  Tagad, sākot ar sākotnējām kartēm {cards}, kāds būs rezultāts pēc šo gājienu veikšanas:
+
+  {operations}
+
+  '
+round_template: '{round}. gājiens: Pievieno {add_article} {add} karti un noņem {remove_article} {remove}
+  karti.'
+article_a: ''
+article_an: ''

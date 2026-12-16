@@ -1,0 +1,126 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    answer_instruction: 'The phrase "rotunjind în jos dacă a cincea cifră zecimală este 5 sau mai mare"
+      is incorrect: ''rotunjind în jos'' means ''rounding down'', but standard rounding rules require
+      rounding up when the next digit is 5 or greater. The correct instruction should be ''rotunjire standard
+      la 4 zecimale'' or ''rotunjiți în sus dacă a cincea cifră este 5 sau mai mare''. As written, it
+      contradicts standard mathematical rounding and thus gives an incorrect procedure.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[1], question_templates[3].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Rezolvați ecuația pentru {variable} real: {polynomial_expanded} = 0'
+    to: 'Rezolvați ecuația pentru valori reale ale lui {variable}: {polynomial_expanded} = 0'
+    reason: The phrase 'pentru {variable} real' is ungrammatical and unnatural in Romanian. The correct
+      phrasing should be 'pentru {variable} reală/real' agreeing in gender with the variable (which represents
+      a number, neuter), but more importantly, the structure 'Rezolvați ecuația pentru {variable} real'
+      sounds like 'solve the equation for real {variable}' as if '{variable}' were a type of variable,
+      not a mathematical unknown. The natural and correct phrasing would be 'Rezolvați ecuația în raport
+      cu {variable}, considerând doar soluții reale' or similar. The current version misrepresents the
+      meaning and is not idiomatic.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[3]
+    from: 'Rezolvați ecuația polinomială pentru {variable} real:
+
+      {polynomial_expanded} = 0'
+    to: 'Rezolvați ecuația polinomială pentru valori reale ale lui {variable}:
+
+      {polynomial_expanded} = 0'
+    reason: 'Same issue as [1]: ''pentru {variable} real'' is grammatically incorrect and unnatural. The
+      phrase should not use ''real'' as a postpositive adjective without agreement, and the construction
+      ''pentru {variable} real'' is not used in Romanian mathematical language to mean ''solve for real
+      {variable}''. The correct and natural phrasing would require restructuring, such as ''Rezolvați
+      ecuația polinomială pentru valori reale ale lui {variable}''. The current version distorts the meaning
+      and sounds like non-native usage.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nPentru rezolvarea ecuațiilor, urmați următoarele instrucțiuni:\n1. Prezentați toate soluțiile\
+      \ sub formă de valori zecimale separate prin virgulă. De exemplu: \"-0.3773, 0.4005\"\n2. Pentru\
+      \ soluții care pot fi exprimate în formă exactă (de exemplu, \"u = 2 + sqrt(4560)/172\" și \"u =\
+      \ 2 - sqrt(4560)/172\"), convertiți-le în formă zecimală în răspunsul final.\n3. Dacă nu există\
+      \ valori reale care satisfac ecuația, răspunsul va fi un șir gol: \"\"\n4. Formatați răspunsul în\
+      \ funcție de numărul de soluții:\n   - Pentru 1 soluție: o singură valoare zecimală\n   - Pentru\
+      \ 2 soluții: două valori zecimale separate prin virgulă\n   - Pentru 3 sau mai multe soluții: toate\
+      \ valorile sub formă de numere zecimale separate prin virgulă\n5. Rotunjiți toate valorile zecimale\
+      \ la 4 zecimale (rotunjind în jos atunci când a cincea zecimală este 5 sau mai mare).\n"
+    to: "\nPentru rezolvarea ecuațiilor, urmați următoarele instrucțiuni:\n1. Prezentați toate soluțiile\
+      \ sub formă de valori zecimale separate prin virgulă. De exemplu: \"-0.3773, 0.4005\"\n2. Pentru\
+      \ soluții care pot fi exprimate în formă exactă (de exemplu, \"u = 2 + sqrt(4560)/172\" și \"u =\
+      \ 2 - sqrt(4560)/172\"), convertiți-le în formă zecimală în răspunsul final.\n3. Dacă nu există\
+      \ valori reale care satisfac ecuația, răspunsul va fi un șir gol: \"\"\n4. Formatați răspunsul astfel:\n\
+      \   - Dacă există o soluție: o singură valoare zecimală\n   - Dacă există două soluții: două valori\
+      \ zecimale separate prin virgulă\n   - Dacă există trei sau mai multe soluții: toate valorile sub\
+      \ formă de numere zecimale separate prin virgulă\n5. Rotunjiți toate valorile zecimale la 4 zecimale\
+      \ (rotunjind în sus dacă a cincea cifră zecimală este 5 sau mai mare).\n"
+    reason: The phrase 'rotunjind în jos atunci când a cincea zecimală este 5 sau mai mare' is incorrect.
+      'Rotunjind în jos' means 'rounding down', but standard rounding to 4 decimal places requires rounding
+      up when the 5th decimal is 5 or greater. This is a critical error in meaning. The correct instruction
+      should be 'rotunjiți standard la 4 zecimale' or 'rotunjiți în sus dacă a cincea cifră zecimală este
+      5 sau mai mare', but as written, it instructs the solver to always round down, which contradicts
+      the English source. This changes the required behavior and would lead to wrong answers.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: "\nPentru rezolvarea ecuațiilor, urmați următoarele instrucțiuni:\n1. Prezentați toate soluțiile\
+      \ sub formă de valori zecimale separate prin virgulă. De exemplu: \"-0.3773, 0.4005\"\n2. Pentru\
+      \ soluții care pot fi exprimate în formă exactă (de exemplu, \"u = 2 + sqrt(4560)/172\" și \"u =\
+      \ 2 - sqrt(4560)/172\"), convertiți-le în formă zecimală în răspunsul final.\n3. Dacă nu există\
+      \ valori reale care satisfac ecuația, răspunsul va fi un șir gol: \"\"\n4. Formatați răspunsul astfel:\n\
+      \   - Dacă există o soluție: o singură valoare zecimală\n   - Dacă există două soluții: două valori\
+      \ zecimale separate prin virgulă\n   - Dacă există trei sau mai multe soluții: toate valorile sub\
+      \ formă de numere zecimale separate prin virgulă\n5. Rotunjiți toate valorile zecimale la 4 zecimale\
+      \ (rotunjind în sus dacă a cincea cifră zecimală este 5 sau mai mare).\n"
+    to: "\nPentru rezolvarea ecuațiilor, urmați următoarele instrucțiuni:\n1. Prezentați toate soluțiile\
+      \ sub formă de valori zecimale separate prin virgulă. De exemplu: \"-0.3773, 0.4005\"\n2. Pentru\
+      \ soluții care pot fi exprimate în formă exactă (de exemplu, \"u = 2 + sqrt(4560)/172\" și \"u =\
+      \ 2 - sqrt(4560)/172\"), convertiți-le în formă zecimală în răspunsul final.\n3. Dacă nu există\
+      \ valori reale care satisfac ecuația, răspunsul va fi un șir gol: \"\"\n4. Formatați răspunsul astfel:\n\
+      \   - Dacă există o soluție: o singură valoare zecimală\n   - Dacă există două soluții: două valori\
+      \ zecimale separate prin virgulă\n   - Dacă există trei sau mai multe soluții: toate valorile sub\
+      \ formă de numere zecimale separate prin virgulă\n5. Rotunjiți toate valorile zecimale la 4 zecimale\
+      \ (rotunjind în jos dacă a cincea cifră zecimală este 5 sau mai mare).\n"
+    reason: The phrase 'rotunjind în sus dacă a cincea cifră zecimală este 5 sau mai mare' means 'rounding
+      up if the fifth decimal digit is 5 or greater', but this is incorrect. The original English says
+      'rounding down when the 5th decimal place is 5 or greater', which is the opposite direction. This
+      changes the meaning and would lead to wrong rounding behavior. The Romanian version incorrectly
+      uses 'în sus' (up) instead of 'în jos' (down).
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Determinați valoarea/valorile reale ale lui {variable} din ecuația: {polynomial_expanded} = 0'
+- 'Rezolvați ecuația pentru valori reale ale lui {variable}: {polynomial_expanded} = 0'
+- 'Găsiți valoarea/valorile reale ale lui {variable} care satisfac: {polynomial_expanded} = 0'
+- 'Rezolvați ecuația polinomială pentru valori reale ale lui {variable}:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nPentru rezolvarea ecuațiilor, urmați următoarele instrucțiuni:\n1. Prezentați toate\
+  \ soluțiile sub formă de valori zecimale separate prin virgulă. De exemplu: \"-0.3773, 0.4005\"\n2.\
+  \ Pentru soluții care pot fi exprimate în formă exactă (de exemplu, \"u = 2 + sqrt(4560)/172\" și \"\
+  u = 2 - sqrt(4560)/172\"), convertiți-le în formă zecimală în răspunsul final.\n3. Dacă nu există valori\
+  \ reale care satisfac ecuația, răspunsul va fi un șir gol: \"\"\n4. Formatați răspunsul astfel:\n  \
+  \ - Dacă există o soluție: o singură valoare zecimală\n   - Dacă există două soluții: două valori zecimale\
+  \ separate prin virgulă\n   - Dacă există trei sau mai multe soluții: toate valorile sub formă de numere\
+  \ zecimale separate prin virgulă\n5. Rotunjiți toate valorile zecimale la 4 zecimale (rotunjind în jos\
+  \ dacă a cincea cifră zecimală este 5 sau mai mare).\n"
