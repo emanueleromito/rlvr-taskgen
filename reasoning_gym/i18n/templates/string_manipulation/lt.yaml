@@ -1,0 +1,75 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: rules[17].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[17]
+    from: Jei eilutėje yra {n, plural, one {# „b“ simbolis} few {# „b“ simboliai} other {# „b“ simbolių}}
+      (ir bent vienas „b“), pridėkite „ab“ gale.
+    to: Jei eilutėje yra lyginis skaičius „b“ (ir bent vienas „b“), pridėkite „ab“ gale.
+    reason: placeholders ['n'] != English [] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Jūsų užduotis – kartoti simbolių eilutės transformavimą pagal nustatytas taisykles,
+  kol nebebus galima atlikti jokių pakeitimų arba kol pasikartos būsena.
+
+
+  Vertinkite taisykles paeiliui ir taikykite pirmąją tinkančią taisyklę eilutei:
+
+  {rules}
+
+
+  Kai taikote taisyklę, pakartokite procesą su nauja eilute, kol nebebus galima atlikti jokių pakeitimų
+  (t. y. eilutė nebesikeičia) arba kol pasikartos būsena.
+
+  Jei pasikartoja būsena, procesas nutraukiamas, o pasikartojusi būsena atmetaama (t. y. nelaikoma galutiniu
+  atsakymu), o būsena prieš pasikartojusią laikoma galutiniu atsakymu.
+
+
+  Jūsų rezultatas turi būti galutinė transformuota eilutė po visų taisyklių taikymo.
+
+
+  Transformuokite šią eilutę pagal aukščiau pateiktą taisyklių sąrašą:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Jei eilutės pradžia yra „ab“, pakeiskite ją į „ca“.
+- Jei eilutės pabaiga yra „ac“, pakeiskite ją į „cb“.
+- Jei eilutės pradžia yra „bc“, pašalinkite pirmus du simbolius ir pridėkite „aa“ gale.
+- Jei eilutės pabaiga yra „bb“, pašalinkite paskutinius du simbolius.
+- Jei eilutės pradžia yra „cb“, pakeiskite ją į „aa“ ir pašalinkite paskutinį simbolį.
+- Jei eilutės pradžia yra „ca“, pakeiskite ją į „bb“ ir pridėkite „c“ gale.
+- Jei eilutės pabaiga yra „cc“, pakeiskite ją į „b“ ir pridėkite „a“ pradžioje.
+- Jei eilutės pradžia yra „aa“, pašalinkite pirmąjį simbolį.
+- Jei eilutėje yra „abc“, pirmąjį jo įvykį pakeiskite į „cab“.
+- Jei eilutėje yra „bca“, pirmąjį jo įvykį pašalinkite visiškai.
+- Jei eilutė baigiasi „ba“, pakeiskite ją į „ab“.
+- Jei eilutė prasideda „cc“, pašalinkite pirmus du simbolius.
+- Jei eilutėje yra „acb“, pirmąjį jo įvykį pakeiskite jo apversta tvarka („bca“).
+- Jei eilutė baigiasi „ca“, pašalinkite paskutinį simbolį.
+- Jei eilutė prasideda „bb“, pašalinkite antrąjį simbolį.
+- Jei eilutė baigiasi „aa“, pakeiskite ją į „cc“.
+- Jei eilutėje yra „ca“ (ne pradžioje), pašalinkite pirmąjį jo įvykį, rastą po pirmojo simbolio.
+- Jei eilutėje yra lyginis skaičius „b“ (ir bent vienas „b“), pridėkite „ab“ gale.
+- Jei eilutės ilgis didesnis nei 15, pašalinkite vidurinį simbolį.
+- Jei eilutė prasideda „ac“, pirmus du simbolius pakeiskite į „zz“.

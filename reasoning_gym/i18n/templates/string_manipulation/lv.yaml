@@ -1,0 +1,67 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Jūsu uzdevums ir atkārtoti pārveidot simbolu virkni saskaņā ar noteikumu kopu, līdz
+  tālākas pārveidošanas vairs nav iespējamas vai līdz kāds stāvoklis atkārtojas.
+
+
+  Novērtējiet šādus noteikumus secīgi un piemērojiet pirmajam piemērojamajam noteikumam virknei:
+
+  {rules}
+
+
+  Pēc katras veiksmīgas pārveidošanas atkārtojiet procesu ar jauno virkni, līdz tālākas pārveidošanas
+  vairs nav iespējamas (t.i., virkne nemainās) vai līdz kāds stāvoklis atkārtojas.
+
+  Ja kāds stāvoklis atkārtojas, process tiek pārtraukts, un atkārtotais stāvoklis netiek ieskaitīts (t.i.,
+  tas netiek uzskatīts par galīgo atbildi), bet par galīgo atbildi uzskata stāvokli pirms atkārtotā.
+
+
+  Jūsu rezultātam jābūt galīgajai pārveidotajai virknei pēc visiem piemērojamajiem noteikumiem.
+
+
+  Pārveidojiet šādu simbolu virkni saskaņā ar iepriekš minētajiem noteikumiem:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Ja virknes sākumā ir 'ab', aizvietojiet to ar 'ca'.
+- Ja virknes beigās ir 'ac', aizvietojiet to ar 'cb'.
+- Ja virknes sākumā ir 'bc', izdzēsiet pirmos divus simbolus un pievienojiet beigās 'aa'.
+- Ja virknes beigās ir 'bb', izdzēsiet pēdējos divus simbolus.
+- Ja virknes sākumā ir 'cb', aizvietojiet to ar 'aa' un izdzēsiet pēdējo simbolu.
+- Ja virknes sākumā ir 'ca', aizvietojiet to ar 'bb' un pievienojiet beigās 'c'.
+- Ja virknes beigās ir 'cc', aizvietojiet to ar 'b' un pievienojiet sākumā 'a'.
+- Ja virknes sākumā ir 'aa', izdzēsiet pirmo simbolu.
+- Ja virknē ir 'abc', aizvietojiet pirmo atradni ar 'cab'.
+- Ja virknē ir 'bca', izdzēsiet pirmo atradni pilnībā.
+- Ja virkne beidzas ar 'ba', aizvietojiet to ar 'ab'.
+- Ja virkne sākas ar 'cc', izdzēsiet pirmos divus simbolus.
+- Ja virknē ir 'acb', aizvietojiet pirmo atradni ar tā apgriezto formu ('bca').
+- Ja virkne beidzas ar 'ca', izdzēsiet pēdējo simbolu.
+- Ja virkne sākas ar 'bb', izdzēsiet otro simbolu.
+- Ja virkne beidzas ar 'aa', aizvietojiet to ar 'cc'.
+- Ja virknē ir 'ca' (ne sākumā), izdzēsiet pirmo atradni pēc pirmā simbola.
+- Ja virknē ir pāra skaits 'b' simbolu (un vismaz viens 'b'), pievienojiet beigās 'ab'.
+- Ja virknes garums ir lielāks par 15, izdzēsiet vidējo simbolu.
+- Ja virkne sākas ar 'ac', aizvietojiet pirmos divus simbolus ar 'zz'.

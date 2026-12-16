@@ -1,0 +1,68 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'A túa tarefa é transformar repetidamente unha cadea segundo un conxunto de regras
+  ata que non se poidan realizar máis transformacións ou ata que se repita un estado.
+
+
+  Avalía as seguintes regras por orde e aplica a primeira que sexa aplicable á cadea:
+
+  {rules}
+
+
+  Unha vez aplicada unha regra, repite o proceso coa nova cadea ata que non se poidan realizar máis transformacións
+  (é dicir, a cadea non cambie) ou ata que se repita un estado.
+
+  Se un estado se repite, o proceso remata, e ese estado repetido descártase (non se considera como resposta
+  final) e o estado anterior ao repetido é o que se toma como resposta final.
+
+
+  O teu resultado debe ser a cadea final transformada tras aplicar todas as regras.
+
+
+  Transforma a seguinte cadea segundo a lista de regras anterior:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Se o prefixo da cadea é 'ab', substitúeo por 'ca'.
+- Se o sufixo da cadea é 'ac', substitúeo por 'cb'.
+- Se o prefixo da cadea é 'bc', elimina os dous primeiros caracteres e engade 'aa' ao final.
+- Se o sufixo da cadea é 'bb', elimina os dous últimos caracteres.
+- Se o prefixo da cadea é 'cb', substitúeo por 'aa' e elimina o último carácter.
+- Se o prefixo da cadea é 'ca', substitúeo por 'bb' e engade 'c' ao final.
+- Se o sufixo da cadea é 'cc', substitúeo por 'b' e engade 'a' ao comezo.
+- Se o prefixo da cadea é 'aa', elimina o primeiro carácter.
+- Se a cadea contén 'abc', substitúe a primeira aparición por 'cab'.
+- Se a cadea contén 'bca', elimina completamente a primeira aparición.
+- Se a cadea remata en 'ba', substitúea por 'ab'.
+- Se a cadea comeza por 'cc', elimina os dous primeiros caracteres.
+- Se a cadea contén 'acb', substitúe a primeira aparición polo seu reverso ('bca').
+- Se a cadea remata en 'ca', elimina o último carácter.
+- Se a cadea comeza por 'bb', elimina o segundo carácter.
+- Se a cadea remata en 'aa', substitúea por 'cc'.
+- Se a cadea contén 'ca' (non ao comezo), elimina a primeira aparición que se atope despois do primeiro
+  carácter.
+- Se a cadea contén un número par de 'b' (e polo menos unha 'b'), engade 'ab' ao final.
+- Se a lonxitude da cadea é maior que 15, elimina o carácter central.
+- Se a cadea comeza por 'ac', substitúe os dous primeiros caracteres por 'zz'.

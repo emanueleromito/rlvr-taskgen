@@ -69,6 +69,10 @@ def test_categories_examples():
         category("it", 1.5)
     with pytest.raises(TypeError):
         category("it", True)
+    assert category("sl", "180") == category("sl", 180)  # digit strings count (manipulate_matrix)
+    for bad in ("1.5", "-3", "١٢", ""):
+        with pytest.raises(TypeError):
+            category("it", bad)
 
 
 def test_block_parsing():

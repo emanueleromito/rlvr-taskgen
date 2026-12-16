@@ -1,0 +1,68 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Din oppgave er å gjentatte ganger transformere en streng etter et sett med regler
+  inntil ingen flere transformasjoner kan utføres, eller en tilstand gjentar seg.
+
+
+  Vurder følgende regler i rekkefølge, og bruk den første regelen som kan anvendes på strengen:
+
+  {rules}
+
+
+  Når du har brukt en regel, gjentar du prosessen med den nye strengen inntil ingen flere transformasjoner
+  kan utføres (dvs. strengen endres ikke), eller en tilstand gjentar seg.
+
+  Hvis en tilstand gjentar seg, avsluttes prosessen, og den gjentatte tilstanden forkastes (dvs. den regnes
+  ikke som det endelige svaret), og tilstanden før den gjentatte tilstanden regnes som det endelige svaret.
+
+
+  Ditt svar skal være den endelig transformerte strengen etter at alle reglene er brukt.
+
+
+  Transformer følgende streng etter listen med regler ovenfor:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Hvis strengen har prefikset 'ab', erstatt det med 'ca'.
+- Hvis strengen har suffikset 'ac', erstatt det med 'cb'.
+- Hvis strengen har prefikset 'bc', slett de to første tegnene og legg til 'aa' på slutten.
+- Hvis strengen har suffikset 'bb', slett de to siste tegnene.
+- Hvis strengen har prefikset 'cb', erstatt det med 'aa' og slett det siste tegnet.
+- Hvis strengen har prefikset 'ca', erstatt det med 'bb' og legg til 'c' på slutten.
+- Hvis strengen har suffikset 'cc', erstatt det med 'b' og legg til 'a' først i strengen.
+- Hvis strengen har prefikset 'aa', fjern det første tegnet.
+- Hvis strengen inneholder 'abc', erstatt den første forekomsten med 'cab'.
+- Hvis strengen inneholder 'bca', slett den første forekomsten helt.
+- Hvis strengen slutter på 'ba', erstatt det med 'ab'.
+- Hvis strengen starter på 'cc', fjern de to første tegnene.
+- Hvis strengen inneholder 'acb', erstatt den første forekomsten med den reverserte ('bca').
+- Hvis strengen slutter på 'ca', fjern det siste tegnet.
+- Hvis strengen starter på 'bb', fjern det andre tegnet.
+- Hvis strengen slutter på 'aa', erstatt det med 'cc'.
+- Hvis strengen inneholder 'ca' (ikke i starten), fjern den første forekomsten som finnes etter det første
+  tegnet.
+- Hvis strengen inneholder et partall 'b'er (og minst én 'b'), legg til 'ab' på slutten.
+- Hvis strengen har en lengde større enn 15, fjern det midterste tegnet.
+- Hvis strengen starter på 'ac', erstatt de to første tegnene med 'zz'.

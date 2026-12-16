@@ -1,0 +1,250 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''gå gjennom reglane i rekkjefølgja 1 til 5, og etter kvar regel som
+      blir brukt, må du byrje på nytt frå regel 1'' is contradictory and confusing: it first suggests
+      going through rules 1 to 5 in sequence, but then says to restart from rule 1 after each use, which
+      is correct per the task, but the phrasing implies a cycle through all rules once, rather than repeatedly
+      restarting from rule 1 after each rule application. The correct interpretation (priority cycle:
+      after any rule is applied, restart from rule 1) must be clearer. The back-translation shows ''go
+      through the rules in order from 1 to 5... then restart from rule 1'', but the Norwegian version
+      fails to clearly express the repeated cycling from rule 1 after each rule application. Also, ''tala
+      for kvar maskin og del'' may be misinterpreted as ''the numbers for each machine and part'' but
+      lacks clarity on state repetition. The instruction should clearly state that rules are tested in
+      order 1–5, and upon any successful application, the process restarts from rule 1, not continue to
+      next rule. This critical point is muddled. Furthermore, ''sjekke alle reglane i rekkjefølgje (1,
+      2, 3, 4, 5) til ingen fleire reglar kan brukast'' incorrectly implies checking all five rules in
+      a batch pass, rather than restarting from rule 1 after each single rule application. This misrepresents
+      the rule priority mechanism.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Det er ein oppdelingsingeniør som har gamle maskinar A, B og C.
+
+      Han har funne ut at han kan få ein sats med nye delar X, Y og Z gjennom desse reglane:
+
+      1. Ein maskin A kan delast opp i to delar X og ein del Y.
+
+      2. To maskinar B kan delast opp i ein del X.
+
+      3. To maskinar C kan delast opp i ein del Y.
+
+      4. Ein maskin B og ein maskin C kan setjast saman til ein maskin A.
+
+      5. Ein del X og ein del Y kan setjast saman til ein del Z.
+
+
+      Gjeve eit visst tal på startmaskinar skal du gå gjennom reglane 1–5 i rekkjefølgje, ein regel om
+      gongen, og halde fram til ingen fleire reglar kan brukast, eller til ein tilstand (tal på kvar maskin-
+      og deltype) blir gjenteken.
+
+      Etter at du har brukt ein regel, må du oppdatere tala for kvar maskin- og deltype, og så starte
+      på nytt frå regel 1.
+
+
+      Svaret skal vere tala for kvar maskin- og deltype etter at reglane er brukte så langt det går, i
+      denne rekkjefølgja: A B C X Y Z.
+
+      Til dømes tyder 1 0 1 5 4 3 at du har 1 maskin A, 0 maskinar B, 1 maskin C, 5 delar X, 4 delar Y
+      og 3 delar Z.
+
+
+      No har du {A_machine, plural, one {# maskin A} other {# maskinar A}}, {B_machine, plural, one {#
+      maskin B} other {# maskinar B}} og {C_machine, plural, one {# maskin C} other {# maskinar C}}. Gje
+      tala for kvar maskin- og deltype etter at reglane ovanfor er brukte.
+
+      Merk: Bruk reglane høgst {max_iterations} gonger. Viss reglane ikkje kan brukast vidare, eller viss
+      du har nådd det maksimale talet på iterasjonar, stoppar du og gjev dei noverande tala for kvar maskin-
+      og deltype.'
+    to: 'Det er ein oppdelingsingeniør som har gamle maskinar A, B og C.
+
+      Han har funne ut at han kan få ein sats med nye delar X, Y og Z gjennom desse reglane:
+
+      1. Ein maskin A kan delast opp i to delar X og ein del Y.
+
+      2. To maskinar B kan delast opp i ein del X.
+
+      3. To maskinar C kan delast opp i ein del Y.
+
+      4. Ein maskin B og ein maskin C kan setjast saman til ein maskin A.
+
+      5. Ein del X og ein del Y kan setjast saman til ein del Z.
+
+
+      Gjeve eit visst tal på startmaskinar skal du bruke reglane i syklus frå 1 til 5, og starte på nytt
+      frå regel 1 kvar gong du har brukt ein regel. Du held fram med dette til ingen fleire reglar kan
+      brukast, eller til du har nådd maksgrensa for iterasjonar.
+
+      Etter kvar gong du bruker ein regel, må du oppdatere tala for kvar maskin- og deltype.
+
+
+      Svaret skal vere tala for kvar maskin- og deltype etter at reglane er brukte så langt det går, i
+      denne rekkjefølgja: A B C X Y Z.
+
+      Til dømes tyder 1 0 1 5 4 3 at du har 1 maskin A, 0 maskinar B, 1 maskin C, 5 delar X, 4 delar Y
+      og 3 delar Z.
+
+
+      No har du {A_machine, plural, one {# maskin A} other {# maskinar A}}, {B_machine, plural, one {#
+      maskin B} other {# maskinar B}} og {C_machine, plural, one {# maskin C} other {# maskinar C}}. Gje
+      tala for kvar maskin- og deltype etter at reglane ovanfor er brukte.
+
+      Merk: Bruk reglane høgst {max_iterations} gonger. Viss reglane ikkje kan brukast vidare, eller viss
+      du har nådd det maksimale talet på iterasjonar, stoppar du og gjev dei noverande tala for kvar maskin-
+      og deltype.'
+    reason: The phrase 'gå gjennom reglane 1–5 i rekkjefølgje, ein regel om gongen' incorrectly suggests
+      applying the rules sequentially in a fixed order without restarting from rule 1 after each application,
+      which contradicts the required behavior of cycling through rules 1-5 and restarting from rule 1
+      after each rule is applied. The correct instruction must emphasize restarting from rule 1 after
+      every rule application, but the current wording implies a single pass through rules 1 to 5. Additionally,
+      'til ein tilstand ... blir gjenteken' introduces a stopping condition (repeated state) not clearly
+      present in the English source, which primarily stops when no rules apply or max iterations are reached.
+      This adds unintended complexity. The example back-translation shows 'go through rules 1–5 in sequence,
+      one rule at a time', which misses the cyclical nature. Also, the plural forms in '{A_machine, plural,
+      ...}' are correctly handled, but the overall logic of rule cycling is misrepresented, leading to
+      potential misunderstanding of the task.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Det er ein oppdelingsingeniør som har gamle maskinar A, B og C.
+
+      Han har funne ut at han kan få ein sats med nye delar X, Y og Z gjennom desse reglane:
+
+      1. Ein maskin A kan delast opp i to delar X og ein del Y.
+
+      2. To maskinar B kan delast opp i ein del X.
+
+      3. To maskinar C kan delast opp i ein del Y.
+
+      4. Ein maskin B og ein maskin C kan setjast saman til ein maskin A.
+
+      5. Ein del X og ein del Y kan setjast saman til ein del Z.
+
+
+      Gjeve eit visst tal på startmaskinar skal du bruke reglane i syklus frå 1 til 5, og starte på nytt
+      frå regel 1 kvar gong du har brukt ein regel. Du held fram med dette til ingen fleire reglar kan
+      brukast, eller til du har nådd maksgrensa for iterasjonar.
+
+      Etter kvar gong du bruker ein regel, må du oppdatere tala for kvar maskin- og deltype.
+
+
+      Svaret skal vere tala for kvar maskin- og deltype etter at reglane er brukte så langt det går, i
+      denne rekkjefølgja: A B C X Y Z.
+
+      Til dømes tyder 1 0 1 5 4 3 at du har 1 maskin A, 0 maskinar B, 1 maskin C, 5 delar X, 4 delar Y
+      og 3 delar Z.
+
+
+      No har du {A_machine, plural, one {# maskin A} other {# maskinar A}}, {B_machine, plural, one {#
+      maskin B} other {# maskinar B}} og {C_machine, plural, one {# maskin C} other {# maskinar C}}. Gje
+      tala for kvar maskin- og deltype etter at reglane ovanfor er brukte.
+
+      Merk: Bruk reglane høgst {max_iterations} gonger. Viss reglane ikkje kan brukast vidare, eller viss
+      du har nådd det maksimale talet på iterasjonar, stoppar du og gjev dei noverande tala for kvar maskin-
+      og deltype.'
+    to: 'Det er ein oppdelingsingeniør som har gamle maskinar A, B og C.
+
+      Han har funne ut at han kan få ein sats med nye delar X, Y og Z gjennom desse reglane:
+
+      1. Ein maskin A kan delast opp i to delar X og ein del Y.
+
+      2. To maskinar B kan delast opp i ein del X.
+
+      3. To maskinar C kan delast opp i ein del Y.
+
+      4. Ein maskin B og ein maskin C kan setjast saman til ein maskin A.
+
+      5. Ein del X og ein del Y kan setjast saman til ein del Z.
+
+
+      Gjeve eit visst tal på startmaskinar skal du gå gjennom reglane i rekkjefølgja 1 til 5, og etter
+      kvar regel som blir brukt, må du byrje på nytt frå regel 1 og sjekke alle reglane i rekkjefølgje
+      (1, 2, 3, 4, 5) til ingen fleire reglar kan brukast. Du held fram med dette til ingen reglar lenger
+      kan brukast, eller til ein tilstand (tala for kvar maskin og del) blir gjenteken.
+
+      Etter kvar gong du bruker ein regel, må du oppdatere tala for kvar maskin og kvar del.
+
+
+      Svaret skal vere tala for kvar maskin og kvar del etter at reglane er brukte så langt det går, i
+      denne rekkjefølgja: A B C X Y Z.
+
+      Til dømes tyder 1 0 1 5 4 3 at du har 1 maskin A, 0 maskinar B, 1 maskin C, 5 delar X, 4 delar Y
+      og 3 delar Z.
+
+
+      No har du {A_machine, plural, one {# maskin A} other {# maskinar A}}, {B_machine, plural, one {#
+      maskin B} other {# maskinar B}} og {C_machine, plural, one {# maskin C} other {# maskinar C}}. Gje
+      tala for kvar maskin og kvar del etter at reglane ovanfor er brukte.
+
+      Merk: Bruk reglane maksimalt {max_iterations} gonger. Viss reglane ikkje kan brukast vidare, eller
+      viss du har nådd iterasjonsgrensa, stoppar du og gjev dei noverande tala for kvar maskin og kvar
+      del.'
+    reason: 'The phrase ''bruke reglane i syklus frå 1 til 5, og starte på nytt frå regel 1 kvar gong
+      du har brukt ein regel'' is ambiguous about rule priority: it does not clearly convey that after
+      applying any rule, one must return to rule 1 and check rules in order (1,2,3,4,5), which may be
+      applied repeatedly in that fixed order until none apply. The original English specifies ''continuously
+      cycle through the rules 1-5'', ''restart the process from rule 1'' after each use — the Norwegian
+      version should emphasize checking from rule 1 onward each time, not just cycling 1→2→3→4→5→1. Also,
+      ''maksgrensa for iterasjonar'' is less precise than ''maksimalt antal iterasjonar'' or ''iterasjonsgrensa'';
+      ''maksgrensa'' is informal and slightly unnatural in this context. Furthermore, in the example,
+      ''tala for kvar maskin- og deltype'' is grammatically correct but ''tala'' (plural) with singular
+      ''type'' is acceptable due to collective interpretation; however, the phrasing ''Gje tala'' is imperative
+      and acceptable, but ''gjev'' (dialectal variant) appears later — inconsistency in verb form (gjev
+      vs gje) should be avoided. The back-translation shows minor simplifications but overall meaning
+      is preserved; however, the lack of clarity on rule cycling makes the instruction potentially misleading.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Det er ein oppdelingsingeniør som har gamle maskinar A, B og C.
+
+  Han har funne ut at han kan få ein sats med nye delar X, Y og Z gjennom desse reglane:
+
+  1. Ein maskin A kan delast opp i to delar X og ein del Y.
+
+  2. To maskinar B kan delast opp i ein del X.
+
+  3. To maskinar C kan delast opp i ein del Y.
+
+  4. Ein maskin B og ein maskin C kan setjast saman til ein maskin A.
+
+  5. Ein del X og ein del Y kan setjast saman til ein del Z.
+
+
+  Gjeve eit visst tal på startmaskinar skal du gå gjennom reglane i rekkjefølgja 1 til 5, og etter kvar
+  regel som blir brukt, må du byrje på nytt frå regel 1 og sjekke alle reglane i rekkjefølgje (1, 2, 3,
+  4, 5) til ingen fleire reglar kan brukast. Du held fram med dette til ingen reglar lenger kan brukast,
+  eller til ein tilstand (tala for kvar maskin og del) blir gjenteken.
+
+  Etter kvar gong du bruker ein regel, må du oppdatere tala for kvar maskin og kvar del.
+
+
+  Svaret skal vere tala for kvar maskin og kvar del etter at reglane er brukte så langt det går, i denne
+  rekkjefølgja: A B C X Y Z.
+
+  Til dømes tyder 1 0 1 5 4 3 at du har 1 maskin A, 0 maskinar B, 1 maskin C, 5 delar X, 4 delar Y og
+  3 delar Z.
+
+
+  No har du {A_machine, plural, one {# maskin A} other {# maskinar A}}, {B_machine, plural, one {# maskin
+  B} other {# maskinar B}} og {C_machine, plural, one {# maskin C} other {# maskinar C}}. Gje tala for
+  kvar maskin og kvar del etter at reglane ovanfor er brukte.
+
+  Merk: Bruk reglane maksimalt {max_iterations} gonger. Viss reglane ikkje kan brukast vidare, eller viss
+  du har nådd iterasjonsgrensa, stoppar du og gjev dei noverande tala for kvar maskin og kvar del.'

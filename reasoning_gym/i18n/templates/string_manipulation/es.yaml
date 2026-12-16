@@ -1,0 +1,76 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: rules[17].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[17]
+    from: Si la cadena contiene un número par de 'b' {count, plural, one {} other {s}} (y al menos una
+      'b'), añade 'ab' al final.
+    to: Si la cadena contiene un número par de 'b' (y al menos una 'b'), añade 'ab' al final.
+    reason: placeholders ['count'] != English [] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Tu tarea consiste en transformar repetidamente una cadena según un conjunto de reglas
+  hasta que no se puedan realizar más transformaciones o se repita un estado.
+
+
+  Evalúa las siguientes reglas en orden y aplica la primera regla aplicable a la cadena:
+
+  {rules}
+
+
+  Una vez que hayas aplicado una regla, repite el proceso con la nueva cadena hasta que no se puedan realizar
+  más transformaciones (es decir, la cadena no cambie) o se repita un estado.
+
+  Si se repite un estado, el proceso se da por terminado, se descarta el estado repetido (es decir, no
+  se considera como respuesta final) y se toma como respuesta final el estado anterior al repetido.
+
+
+  Tu resultado debe ser la cadena final transformada tras aplicar todas las reglas.
+
+
+  Transforma la siguiente cadena según la lista de reglas anterior:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Si el prefijo de la cadena es 'ab', sustitúyelo por 'ca'.
+- Si el sufijo de la cadena es 'ac', sustitúyelo por 'cb'.
+- Si el prefijo de la cadena es 'bc', elimina los dos primeros caracteres y añade 'aa' al final.
+- Si el sufijo de la cadena es 'bb', elimina los dos últimos caracteres.
+- Si el prefijo de la cadena es 'cb', sustitúyelo por 'aa' y elimina el último carácter.
+- Si el prefijo de la cadena es 'ca', sustitúyelo por 'bb' y añade 'c' al final.
+- Si el sufijo de la cadena es 'cc', sustitúyelo por 'b' y añade 'a' al principio.
+- Si el prefijo de la cadena es 'aa', elimina el primer carácter.
+- Si la cadena contiene 'abc', sustituye la primera aparición por 'cab'.
+- Si la cadena contiene 'bca', elimina por completo la primera aparición.
+- Si la cadena termina en 'ba', sustitúyelo por 'ab'.
+- Si la cadena empieza por 'cc', elimina los dos primeros caracteres.
+- Si la cadena contiene 'acb', sustituye la primera aparición por su inversa ('bca').
+- Si la cadena termina en 'ca', elimina el último carácter.
+- Si la cadena empieza por 'bb', elimina el segundo carácter.
+- Si la cadena termina en 'aa', sustitúyelo por 'cc'.
+- Si la cadena contiene 'ca' (no al inicio), elimina la primera aparición que encuentres después del primer
+  carácter.
+- Si la cadena contiene un número par de 'b' (y al menos una 'b'), añade 'ab' al final.
+- Si la longitud de la cadena es mayor que 15, elimina el carácter central.
+- Si la cadena empieza por 'ac', sustituye los dos primeros caracteres por 'zz'.

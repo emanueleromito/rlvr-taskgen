@@ -1,0 +1,144 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: rules[10], rules[11], rules[13], rules[14], rules[15], rules[16],
+    rules[19].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[10]
+    from: Jos merkkijono päättyy 'ba':han, korvaa se merkkijonolla 'ab'.
+    to: Jos merkkijono päättyy 'ba', korvaa se merkkijonolla 'ab'.
+    reason: '''päättyy ''ba'':han'' uses the illative case, which is unnatural here; should be ''päättyy
+      ''ba'''' or ''päättyy merkkijonoon ''ba'''' for natural Finnish. The correct construction is ''päättyy
+      + -aan/-hVn'', but in technical contexts, plain quotes are preferred without case inflection to
+      avoid ambiguity.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[11]
+    from: Jos merkkijono alkaa 'cc':llä, poista kaksi ensimmäistä merkkiä.
+    to: Jos merkkijono alkaa 'cc', poista kaksi ensimmäistä merkkiä.
+    reason: '''alkaa ''cc'':llä'' uses the adessive case marker ''-llä'' attached with a colon, which
+      is awkward and non-standard. Should be ''alkaa ''cc'''' or ''alkaa merkkijonolla ''cc'''' for clarity
+      and natural flow. The colon disrupts the grammatical structure.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[13]
+    from: Jos merkkijono päättyy 'ca':han, poista viimeinen merkki.
+    to: Jos merkkijono päättyy 'ca', poista viimeinen merkki.
+    reason: '''päättyy ''ca'':han'' — same issue as in rules[10]: incorrect use of illative case with
+      a colon. Should be ''päättyy ''ca'''' or ''päättyy merkkijonoon ''ca''''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[14]
+    from: Jos merkkijono alkaa 'bb':llä, poista toinen merkki.
+    to: Jos merkkijono alkaa 'bb', poista toinen merkki.
+    reason: '''alkaa ''bb'':llä'' — same as rules[11]; the construction with colon and case ending is
+      unnatural and should be avoided.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[15]
+    from: Jos merkkijono päättyy 'aa':han, korvaa se merkkijonolla 'cc'.
+    to: Jos merkkijono päättyy 'aa', korvaa se merkkijonolla 'cc'.
+    reason: '''päättyy ''aa'':han'' — again, the illative case with colon is incorrect and awkward. Should
+      be ''päättyy ''aa''''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[16]
+    from: Jos merkkijono sisältää 'ca':n (ei alussa), poista ensimmäinen esiintymä ensimmäisen merkin
+      jälkeen.
+    to: Jos merkkijono sisältää 'ca' (ei alussa), poista ensimmäinen esiintymä ensimmäisen merkin jälkeen.
+    reason: '''ca'':n (ei alussa)'' — the genitive case ''-n'' attached to a quoted string with a colon
+      is unnatural. Should be ''jos merkkijono sisältää ''ca'' (paitsi alussa)'' or similar for clarity
+      and correct grammar.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[19]
+    from: Jos merkkijono alkaa 'ac':llä, korvaa kaksi ensimmäistä merkkiä merkkijonolla 'zz'.
+    to: Jos merkkijono alkaa 'ac', korvaa kaksi ensimmäistä merkkiä merkkijonolla 'zz'.
+    reason: '''alkaa ''ac'':llä'' — same issue as rules[11] and [14]; the adessive case with colon is
+      incorrect. Should be ''alkaa ''ac'''' or ''alkaa merkkijonolla ''ac''''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rules[16]
+    from: Jos merkkijono sisältää 'ca' (ei alussa), poista ensimmäinen esiintymä ensimmäisen merkin jälkeen.
+    to: Jos merkkijono sisältää merkkijonon 'ca' (ei alussa), poista ensimmäinen esiintymä, joka löytyy
+      ensimmäisen merkin jälkeen.
+    reason: '''ensimmäisen merkin jälkeen'' is ambiguous; the original specifies ''not at the start''
+      and ''first occurrence found after the first character'', but this phrasing could be interpreted
+      as ''after the first character'' in position, not search scope. The Finnish version does not clearly
+      exclude the case where ''ca'' appears starting at index 0, and ''ensimmäisen merkin jälkeen'' might
+      be read as ''after the first character'' in a way that confuses the search location with the replacement
+      action. The phrase ''ei alussa'' correctly excludes the start, but the two conditions should be
+      more clearly connected to avoid ambiguity.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Sinun tehtäväsi on muokata merkkijonoa toistuvasti annetun sääntöjoukon mukaisesti,
+  kunnes muutoksia ei enää tapahdu tai tila toistuu.
+
+
+  Arvioi seuraavat säännöt järjestyksessä ja sovella ensimmäistä soveltuvaa sääntöä merkkijonoon:
+
+  {rules}
+
+
+  Kun olet soveltanut sääntöä, toista prosessi uudella merkkijonolla, kunnes muutoksia ei enää tapahdu
+  (eli merkkijono ei muutu) tai tila toistuu.
+
+  Jos tila toistuu, prosessi päättyy, eikä toistuvaa tilaa huomioida (eli sitä ei pidetä lopullisena vastauksena),
+  vaan edellinen tila katsotaan lopulliseksi vastaukseksi.
+
+
+  Tulosteesi tulee olla lopullinen muunnettu merkkijono kaikkien sääntöjen soveltamisen jälkeen.
+
+
+  Muunna seuraava merkkijono yllä olevan sääntölistan mukaisesti:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Jos merkkijonon alkuosa on 'ab', korvaa se merkkijonolla 'ca'.
+- Jos merkkijonon loppuosa on 'ac', korvaa se merkkijonolla 'cb'.
+- Jos merkkijonon alkuosa on 'bc', poista kaksi ensimmäistä merkkiä ja lisää loppuun 'aa'.
+- Jos merkkijonon loppuosa on 'bb', poista kaksi viimeistä merkkiä.
+- Jos merkkijonon alkuosa on 'cb', korvaa se merkkijonolla 'aa' ja poista viimeinen merkki.
+- Jos merkkijonon alkuosa on 'ca', korvaa se merkkijonolla 'bb' ja lisää loppuun 'c'.
+- Jos merkkijonon loppuosa on 'cc', korvaa se merkkijonolla 'b' ja lisää alkuun 'a'.
+- Jos merkkijonon alkuosa on 'aa', poista ensimmäinen merkki.
+- Jos merkkijono sisältää 'abc', korvaa ensimmäinen esiintymä merkkijonolla 'cab'.
+- Jos merkkijono sisältää 'bca', poista ensimmäinen esiintymä kokonaan.
+- Jos merkkijono päättyy 'ba', korvaa se merkkijonolla 'ab'.
+- Jos merkkijono alkaa 'cc', poista kaksi ensimmäistä merkkiä.
+- Jos merkkijono sisältää 'acb', korvaa ensimmäinen esiintymä sen käänteisellä järjestyksellä ('bca').
+- Jos merkkijono päättyy 'ca', poista viimeinen merkki.
+- Jos merkkijono alkaa 'bb', poista toinen merkki.
+- Jos merkkijono päättyy 'aa', korvaa se merkkijonolla 'cc'.
+- Jos merkkijono sisältää merkkijonon 'ca' (ei alussa), poista ensimmäinen esiintymä, joka löytyy ensimmäisen
+  merkin jälkeen.
+- Jos merkkijonossa on parillinen määrä 'b'-kirjaimia (ja vähintään yksi 'b'), lisää loppuun 'ab'.
+- Jos merkkijonon pituus on yli 15 merkkiä, poista keskimmäinen merkki.
+- Jos merkkijono alkaa 'ac', korvaa kaksi ensimmäistä merkkiä merkkijonolla 'zz'.

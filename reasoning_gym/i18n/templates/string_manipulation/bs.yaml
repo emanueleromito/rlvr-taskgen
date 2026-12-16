@@ -1,0 +1,67 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Vaš zadatak je da neprestano transformišete string prema skupu pravila sve dok se
+  ne mogu izvršiti dalje transformacije ili se stanje ne ponovi.
+
+
+  Primijenite sljedeća pravila redom i primijenite prvo pravilo koje je primjenjivo na string:
+
+  {rules}
+
+
+  Nakon što primijenite pravilo, ponovite postupak s novim stringom sve dok se ne mogu izvršiti dalje
+  transformacije (tj. string se ne mijenja) ili se stanje ne ponovi.
+
+  Ako se stanje ponovi, postupak se prekida, a ponovljeno stanje se odbacuje (tj. ne smatra se konačnim
+  odgovorom), dok se stanje prije ponovljenog stanja smatra konačnim odgovorom.
+
+
+  Vaš izlaz treba biti konačni transformisani string nakon primjene svih pravila.
+
+
+  Transformišite sljedeći string prema gore navedenom popisu pravila:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Ako je prefiks stringa 'ab', zamijenite ga sa 'ca'.
+- Ako je sufiks stringa 'ac', zamijenite ga sa 'cb'.
+- Ako je prefiks stringa 'bc', izbrišite prva dva znaka i dodajte 'aa' na kraj.
+- Ako je sufiks stringa 'bb', izbrišite posljednja dva znaka.
+- Ako je prefiks stringa 'cb', zamijenite ga sa 'aa' i izbrišite posljednji znak.
+- Ako je prefiks stringa 'ca', zamijenite ga sa 'bb' i dodajte 'c' na kraj.
+- Ako je sufiks stringa 'cc', zamijenite ga sa 'b' i dodajte 'a' na početak.
+- Ako je prefiks stringa 'aa', izbrišite prvi znak.
+- Ako string sadrži 'abc', zamijenite prvo pojavljivanje sa 'cab'.
+- Ako string sadrži 'bca', izbrišite prvo pojavljivanje u cijelosti.
+- Ako string završava sa 'ba', zamijenite to sa 'ab'.
+- Ako string počinje sa 'cc', izbrišite prva dva znaka.
+- Ako string sadrži 'acb', zamijenite prvo pojavljivanje njegovom inverzijom ('bca').
+- Ako string završava sa 'ca', izbrišite posljednji znak.
+- Ako string počinje sa 'bb', izbrišite drugi znak.
+- Ako string završava sa 'aa', zamijenite to sa 'cc'.
+- Ako string sadrži 'ca' (ne na početku), izbrišite prvo pojavljivanje koje se nalazi nakon prvog znaka.
+- Ako string sadrži paran broj 'b' (i barem jedno 'b'), dodajte 'ab' na kraj.
+- Ako je dužina stringa veća od 15, izbrišite srednji znak.
+- Ako string počinje sa 'ac', zamijenite prva dva znaka sa 'zz'.

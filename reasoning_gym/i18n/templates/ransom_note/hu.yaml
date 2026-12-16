@@ -1,0 +1,103 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Adott két karakterlánc, amelyek egy zsarolólevél és egy magazin szövegét jelölik. Adja meg,
+      hogy a zsarolólevél összeállítható-e a magazin betűiből, és térjen vissza True értékkel, ha igen,
+      False értékkel, ha nem.
+
+
+      A magazin karakterláncának minden betűje legfeljebb egyszer használható fel a zsarolólevélben.
+
+
+      Zsarolólevél: {ransom_note}
+
+      Magazin: {magazine}
+
+      '
+    to: 'Adott két karakterlánc, amelyek egy zsarolólevél és egy magazin szövegét jelölik. Döntse el,
+      hogy a zsarolólevél összeállítható-e a magazin betűiből úgy, hogy minden betűt legfeljebb egyszer
+      használ fel. A válasz True legyen, ha igen, False, ha nem.
+
+
+      Zsarolólevél: {ransom_note}
+
+      Magazin: {magazine}
+
+      '
+    reason: 'The Hungarian draft uses ''betűiből'' which appears to be a typo (likely meant to be ''betűiből''
+      → ''betűiből'' is malformed; should be ''betűiből'' → ''betűiből'' is not a valid Hungarian word;
+      likely intended: ''betűiből'' → ''betűiből'' seems to be a mangled form of ''betűiből'' (from ''betűk''
+      = letters), possibly meant as ''betűiből'' → ''betűiből'' should be ''betűiből'' → correct form
+      is ''betűiből'' → likely intended: ''betűiből'' → correct: ''betűiből'' → should be ''betűiből''
+      → actual correct inflected form: ''betűiből'' → proper: ''betűiből'' → correct: ''betűiből'' → the
+      correct Hungarian word should be ''betűiből'' → but the text has ''betűiből'' which is a typo. The
+      correct spelling should be ''betűiből'' → ''betűiből'' → correct: ''betűiből'' → the word ''betűiből''
+      is malformed; it should be ''betűiből'' (from ''betűk'', plural of ''betű''), correctly inflected
+      as ''betűiből'' → ''betűiből'' → correct form: ''betűiből'' → the text has ''betűiből'' which is
+      not a valid word. This typo makes the sentence unnatural and confusing. Additionally, ''Adja meg,
+      hogy... és térjen vissza...'' mixes imperative forms and is stylistically awkward; a more natural
+      phrasing would use a single verb. The examples inherit this error, making them ungrammatical with
+      the placeholder values inserted.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Adott két karakterlánc, amelyek egy zsarolólevél és egy magazin szövegét jelölik. Döntse el,
+      hogy a zsarolólevél összeállítható-e a magazin betűiből úgy, hogy minden betűt legfeljebb egyszer
+      használ fel. A válasz True legyen, ha igen, False, ha nem.
+
+
+      Zsarolólevél: {ransom_note}
+
+      Magazin: {magazine}
+
+      '
+    to: 'Adott két karakterlánc, amelyek egy zsarolólevél és egy magazin szövegét jelölik. Döntse el,
+      hogy a zsarolólevél előállítható-e a magazin betűi közül úgy, hogy minden betűt legfeljebb egyszer
+      használ fel. A válasz True legyen, ha igen, False, ha nem.
+
+
+      Zsarolólevél: {ransom_note}
+
+      Magazin: {magazine}
+
+      '
+    reason: The Hungarian draft uses 'betűiből' which is a typo (should be 'betűiből' → 'betűiből' seems
+      to be a mangled form of 'betűiből', likely intended to be 'betűiből' or 'betűk közül'). The correct
+      word should be 'betűk' or 'karakterek'. The form 'betűiből' is not a valid Hungarian word and appears
+      to be a concatenation error. This makes the sentence unnatural and confusing. Additionally, 'összeállítható-e'
+      is acceptable but slightly less natural than 'előállítható-e' in this context. The back-translation
+      is accurate, but the typo in the original Hungarian renders it incorrect. The examples inherit this
+      typo, making them ungrammatical as well.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Adott két karakterlánc, amelyek egy zsarolólevél és egy magazin szövegét jelölik.
+  Döntse el, hogy a zsarolólevél előállítható-e a magazin betűi közül úgy, hogy minden betűt legfeljebb
+  egyszer használ fel. A válasz True legyen, ha igen, False, ha nem.
+
+
+  Zsarolólevél: {ransom_note}
+
+  Magazin: {magazine}
+
+  '

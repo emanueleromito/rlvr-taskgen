@@ -1,0 +1,99 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: rules[11], rules[19], rules[2], rules[3].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[2]
+    from: Če ima niz predpono 'bc', izbriši prvih {two, plural, one {# znak} two {# znaka} few {# znake}
+      other {# znakov}} in na konec dodaj 'aa'.
+    to: Če je predpona niza 'bc', izbriši prvih dva znaka in na konec dodaj 'aa'.
+    reason: placeholders ['two'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[3]
+    from: Če ima niz pripono 'bb', izbriši zadnjih {two, plural, one {# znak} two {# znaka} few {# znake}
+      other {# znakov}}.
+    to: Če je pripona niza 'bb', izbriši zadnja dva znaka.
+    reason: placeholders ['two'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[11]
+    from: Če se niz začne z 'cc', izbriši prvih {two, plural, one {# znak} two {# znaka} few {# znake}
+      other {# znakov}}.
+    to: Če se niz začne z 'cc', odstrani prvih dva znaka.
+    reason: placeholders ['two'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[19]
+    from: Če se niz začne z 'ac', prvih {two, plural, one {# znak} two {# znaka} few {# znake} other {#
+      znakov}} zamenjaj z 'zz'.
+    to: Če se niz začne z 'ac', zamenjaj prvih dva znaka z 'zz'.
+    reason: placeholders ['two'] != English [] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Tvoja naloga je, da niz večkrat zaporedoma preoblikuješ po danih pravilih, dokler
+  ni mogoče izvesti nobene nadaljnje preobrazbe ali pa se stanje ponovi.
+
+
+  Pravila ovrednoti po vrstnem redu in uporabi prvo, ki je uporabno za niz:
+
+  {rules}
+
+
+  Ko uporabiš pravilo, postopek ponovi z novim nizom, dokler ni mogoče izvesti nobene nadaljnje preobrazbe
+  (tj. niz se ne spremeni) ali pa se stanje ponovi.
+
+  Če se stanje ponovi, se postopek zaključi, ponovljeno stanje pa se zavrže (tj. ne šteje kot končni rezultat),
+  končni rezultat pa je stanje pred ponovljenim stanjem.
+
+
+  Končni rezultat naj bo končni preoblikovan niz po uporabi vseh pravil.
+
+
+  Preoblikuj naslednji niz po zgoraj navedenih pravilih:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Če ima niz predpono 'ab', jo zamenjaj s 'ca'.
+- Če ima niz pripono 'ac', jo zamenjaj s 'cb'.
+- Če je predpona niza 'bc', izbriši prvih dva znaka in na konec dodaj 'aa'.
+- Če je pripona niza 'bb', izbriši zadnja dva znaka.
+- Če ima niz predpono 'cb', jo zamenjaj s 'aa' in izbriši zadnji znak.
+- Če ima niz predpono 'ca', jo zamenjaj s 'bb' in na konec dodaj 'c'.
+- Če ima niz pripono 'cc', jo zamenjaj s 'b' in na začetek dodaj 'a'.
+- Če ima niz predpono 'aa', izbriši prvi znak.
+- Če niz vsebuje 'abc', prvo pojavitev zamenjaj s 'cab'.
+- Če niz vsebuje 'bca', prvo pojavitev v celoti izbriši.
+- Če se niz konča z 'ba', ga zamenjaj s 'ab'.
+- Če se niz začne z 'cc', odstrani prvih dva znaka.
+- Če niz vsebuje 'acb', prvo pojavitev zamenjaj z njenim obratom ('bca').
+- Če se niz konča z 'ca', izbriši zadnji znak.
+- Če se niz začne z 'bb', izbriši drugi znak.
+- Če se niz konča z 'aa', ga zamenjaj s 'cc'.
+- Če niz vsebuje 'ca' (ne na začetku), izbriši prvo pojavitev, ki se pojavi za prvim znakom.
+- Če niz vsebuje sodo število 'b'-jev (in vsaj en 'b'), na konec dodaj 'ab'.
+- Če je dolžina niza večja od 15, izbriši sredinski znak.
+- Če se niz začne z 'ac', zamenjaj prvih dva znaka z 'zz'.

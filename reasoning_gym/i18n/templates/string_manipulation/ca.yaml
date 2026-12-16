@@ -1,0 +1,75 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: rules[17].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[17]
+    from: Si la cadena conté un nombre parell de 'b' {n, plural, one {} other {s}} (i com a mínim una
+      'b'), afegeix 'ab' al final.
+    to: Si la cadena conté un nombre parell de 'b' (i com a mínim una 'b'), afegeix 'ab' al final.
+    reason: placeholders ['n'] != English [] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'La teva tasca és transformar repetidament una cadena segons un conjunt de regles fins
+  que no es puguin fer més transformacions o es repeteixi un estat.
+
+
+  Avalua les regles següents per ordre i aplica la primera regla aplicable a la cadena:
+
+  {rules}
+
+
+  Un cop hagis aplicat una regla, repeteix el procés amb la nova cadena fins que no es puguin fer més
+  transformacions (és a dir, la cadena no canviï) o es repeteixi un estat.
+
+  Si es repeteix un estat, el procés s''atura, i l''estat repetit es descarta (és a dir, no es considera
+  com a resposta final) i l''estat anterior a l''estat repetit es considera la resposta final.
+
+
+  El resultat ha de ser la cadena final transformada després d''aplicar totes les regles.
+
+
+  Transforma la cadena següent segons la llista de regles anterior:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Si el prefix de la cadena és 'ab', substitueix-lo per 'ca'.
+- Si el sufix de la cadena és 'ac', substitueix-lo per 'cb'.
+- Si el prefix de la cadena és 'bc', elimina els dos primers caràcters i afegeix 'aa' al final.
+- Si el sufix de la cadena és 'bb', elimina els dos últims caràcters.
+- Si el prefix de la cadena és 'cb', substitueix-lo per 'aa' i elimina l'últim caràcter.
+- Si el prefix de la cadena és 'ca', substitueix-lo per 'bb' i afegeix 'c' al final.
+- Si el sufix de la cadena és 'cc', substitueix-lo per 'b' i afegeix 'a' a l'inici.
+- Si el prefix de la cadena és 'aa', elimina el primer caràcter.
+- Si la cadena conté 'abc', substitueix la primera ocurrència per 'cab'.
+- Si la cadena conté 'bca', elimina completament la primera ocurrència.
+- Si la cadena acaba amb 'ba', substitueix-ho per 'ab'.
+- Si la cadena comença amb 'cc', elimina els dos primers caràcters.
+- Si la cadena conté 'acb', substitueix la primera ocurrència pel seu invers ('bca').
+- Si la cadena acaba amb 'ca', elimina l'últim caràcter.
+- Si la cadena comença amb 'bb', elimina el segon caràcter.
+- Si la cadena acaba amb 'aa', substitueix-ho per 'cc'.
+- Si la cadena conté 'ca' (no a l'inici), elimina la primera ocurrència trobada després del primer caràcter.
+- Si la cadena conté un nombre parell de 'b' (i com a mínim una 'b'), afegeix 'ab' al final.
+- Si la longitud de la cadena és superior a 15, elimina el caràcter central.
+- Si la cadena comença amb 'ac', substitueix els dos primers caràcters per 'zz'.

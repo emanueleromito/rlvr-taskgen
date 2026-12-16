@@ -1,0 +1,68 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'A sua tarefa é transformar repetidamente uma cadeia de caracteres de acordo com um
+  conjunto de regras até que não seja possível realizar mais transformações ou até que um estado se repita.
+
+
+  Avalie as seguintes regras pela ordem indicada e aplique a primeira regra aplicável à cadeia:
+
+  {rules}
+
+
+  Depois de aplicar uma regra, repita o processo com a nova cadeia até que não seja possível realizar
+  mais transformações (ou seja, a cadeia não se altera) ou até que um estado se repita.
+
+  Se um estado se repetir, o processo é terminado, e o estado repetido é descartado (ou seja, não é considerado
+  como resposta final), sendo o estado anterior ao repetido considerado como a resposta final.
+
+
+  A sua resposta deve ser a cadeia final transformada após a aplicação de todas as regras.
+
+
+  Transforme a seguinte cadeia de acordo com a lista de regras acima:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Se o prefixo da cadeia for 'ab', substitua-o por 'ca'.
+- Se o sufixo da cadeia for 'ac', substitua-o por 'cb'.
+- Se o prefixo da cadeia for 'bc', elimine os dois primeiros caracteres e acrescente 'aa' no final.
+- Se o sufixo da cadeia for 'bb', elimine os dois últimos caracteres.
+- Se o prefixo da cadeia for 'cb', substitua-o por 'aa' e elimine o último caractere.
+- Se o prefixo da cadeia for 'ca', substitua-o por 'bb' e acrescente 'c' no final.
+- Se o sufixo da cadeia for 'cc', substitua-o por 'b' e acrescente 'a' no início.
+- Se o prefixo da cadeia for 'aa', elimine o primeiro caractere.
+- Se a cadeia contiver 'abc', substitua a primeira ocorrência por 'cab'.
+- Se a cadeia contiver 'bca', elimine completamente a primeira ocorrência.
+- Se a cadeia terminar em 'ba', substitua-o por 'ab'.
+- Se a cadeia começar por 'cc', elimine os dois primeiros caracteres.
+- Se a cadeia contiver 'acb', substitua a primeira ocorrência pelo seu inverso ('bca').
+- Se a cadeia terminar em 'ca', elimine o último caractere.
+- Se a cadeia começar por 'bb', elimine o segundo caractere.
+- Se a cadeia terminar em 'aa', substitua-o por 'cc'.
+- Se a cadeia contiver 'ca' (não no início), elimine a primeira ocorrência encontrada após o primeiro
+  caractere.
+- Se a cadeia contiver um número par de 'b's (e pelo menos um 'b'), acrescente 'ab' no final.
+- Se o comprimento da cadeia for superior a 15, elimine o caractere do meio.
+- Se a cadeia começar por 'ac', substitua os dois primeiros caracteres por 'zz'.

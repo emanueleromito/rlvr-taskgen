@@ -1,0 +1,123 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: rules[1], rules[3], rules[6].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[1]
+    from: Ak je sufixom reťazca 'ac', nahraď ho za 'cb'.
+    to: Ak je koncovkou reťazca {string} 'ac', nahraď ju za 'cb'.
+    reason: '''sufixom'' is a misspelling of ''sufixom'' -> should be ''sufixom'' → ''sufix'' is misspelled;
+      correct Slovak is ''sufix'' but the correct inflected form should be ''sufixom'' (instrumental)
+      only if the word were correct. However, the correct noun is ''koncovka'' or more technically ''sufix'',
+      but ''sufix'' is a loanword and should be ''sufixom'' if used. But the real issue is that ''sufix''
+      is not standard in Slovak technical usage; ''koncová časť'' or more commonly ''koncovka'' is preferred
+      in educational contexts. However, in computational contexts, ''sufix'' may be accepted. More critically,
+      the back-translation uses ''ends with'', which is correct, and the meaning is preserved. However,
+      ''sufixom'' is a typo: it should be ''sufixom'' (correct spelling of the word ''sufix'' in instrumental
+      case is ''sufixom'') — but ''sufix'' itself is not standard. The preferred term in Slovak for ''suffix''
+      in string processing is ''koncovka''. Therefore, using ''sufix'' is unnatural and technically inaccurate
+      in Slovak. Hence: unnatural terminology.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[3]
+    from: Ak je sufixom reťazca 'bb', odstráň posledné dva znaky.
+    to: Ak je koncovkou reťazca {string} 'bb', odstráň posledné dva znaky.
+    reason: '''sufixom'' — same issue as in rules[1]: uses non-standard loanword ''sufix'' instead of
+      natural Slovak ''koncovka'' or descriptive ''koncová časť''. This makes the phrasing unnatural in
+      Slovak, especially in an educational context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[6]
+    from: Ak je sufixom reťazca 'cc', nahraď ho za 'b' a na začiatok pripáj 'a'.
+    to: Ak je koncovkou reťazca {string} 'cc', nahraď ju za 'b' a na začiatok pripoj 'a'.
+    reason: '''sufixom'' — again, same issue: incorrect and unnatural use of ''sufix'' instead of ''koncovka''.
+      This term appears repeatedly and consistently misused. Also, ''na začiatok pripáj'' should be ''pripoj
+      na začiatok'' — ''pripáj'' is dialectal or archaic; standard is ''pripoj''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rules[1]
+    from: Ak je koncovkou reťazca {string} 'ac', nahraď ju za 'cb'.
+    to: Ak je koncovkou reťazca 'ac', nahraď ju za 'cb'.
+    reason: placeholders ['string'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rules[3]
+    from: Ak je koncovkou reťazca {string} 'bb', odstráň posledné dva znaky.
+    to: Ak je koncovkou reťazca 'bb', odstráň posledné dva znaky.
+    reason: placeholders ['string'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rules[6]
+    from: Ak je koncovkou reťazca {string} 'cc', nahraď ju za 'b' a na začiatok pripoj 'a'.
+    to: Ak je koncovkou reťazca 'cc', nahraď ju za 'b' a na začiatok pripoj 'a'.
+    reason: placeholders ['string'] != English [] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Tvojou úlohou je opakovane transformovať reťazec podľa súboru pravidiel, kým už nie
+  je možné vykonať ďalšie zmeny alebo kým sa nezopakuje stav.
+
+
+  Pravidlá vyhodnocuj v poradí a aplikuj na reťazec prvé použiteľné pravidlo:
+
+  {rules}
+
+
+  Po aplikácii pravidla opakuj celý proces s novým reťazcom, kým už nie je možné vykonať ďalšie zmeny
+  (t. j. reťazec sa nezmení) alebo kým sa nezopakuje stav.
+
+  Ak sa stav zopakuje, proces sa ukončí a opakovaný stav sa nezapočítava (t. j. nie je považovaný za konečný
+  výsledok) – za konečný výsledok sa považuje stav pred opakovaným stavom.
+
+
+  Tvojím výstupom má byť konečný transformovaný reťazec po aplikácii všetkých pravidiel.
+
+
+  Transformuj nasledujúci reťazec podľa vyššie uvedených pravidiel:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Ak je prefixom reťazca 'ab', nahraď ho za 'ca'.
+- Ak je koncovkou reťazca 'ac', nahraď ju za 'cb'.
+- Ak je prefixom reťazca 'bc', odstráň prvé dva znaky a na koniec pripáj 'aa'.
+- Ak je koncovkou reťazca 'bb', odstráň posledné dva znaky.
+- Ak je prefixom reťazca 'cb', nahraď ho za 'aa' a odstráň posledný znak.
+- Ak je prefixom reťazca 'ca', nahraď ho za 'bb' a na koniec pripáj 'c'.
+- Ak je koncovkou reťazca 'cc', nahraď ju za 'b' a na začiatok pripoj 'a'.
+- Ak je prefixom reťazca 'aa', odstráň prvý znak.
+- Ak reťazec obsahuje 'abc', nahraď prvý výskyt za 'cab'.
+- Ak reťazec obsahuje 'bca', odstráň prvý výskyt úplne.
+- Ak reťazec končí na 'ba', nahraď ho za 'ab'.
+- Ak reťazec začína na 'cc', odstráň prvé dva znaky.
+- Ak reťazec obsahuje 'acb', nahraď prvý výskyt jeho reverziou ('bca').
+- Ak reťazec končí na 'ca', odstráň posledný znak.
+- Ak reťazec začína na 'bb', odstráň druhý znak.
+- Ak reťazec končí na 'aa', nahraď ho za 'cc'.
+- Ak reťazec obsahuje 'ca' (nie na začiatku), odstráň prvý výskyt nachádzajúci sa za prvým znakom.
+- Ak reťazec obsahuje párny počet 'b' (a aspoň jedno 'b'), na koniec pripáj 'ab'.
+- Ak je dĺžka reťazca väčšia ako 15, odstráň prostredný znak.
+- Ak reťazec začína na 'ac', nahraď prvé dva znaky za 'zz'.

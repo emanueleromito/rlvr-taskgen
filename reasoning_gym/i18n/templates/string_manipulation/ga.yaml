@@ -1,0 +1,286 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rules[16]: '''bain an chéad theacht de ''ca'''' is incorrect because ''de'' should be ''ó'' to mean
+      ''remove from''; also, ''tar éis an chéad charachtar'' is ambiguous — it should clearly mean ''after
+      the first character'' as a position, but the phrasing could mislead. More natural and precise would
+      be ''bain an chéad theacht as an téacs tar éis an chéad charachtair'' or similar. The current version
+      is awkward and slightly ungrammatical with the example.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template, rules[0], rules[12], rules[16], rules[17],
+    rules[1], rules[2], rules[3], rules[4], rules[5], rules[6], rules[7], rules[8].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[17]
+    from: Má tá líon {n, plural, one {cothrom} two {cothrom} few {cúpla} many {iomadúil} other {cothrom}}
+      de 'b'anna sa téacs (agus tá ar a laghad 'b' amháin ann), cuir 'ab' leis an deireadh.
+    to: Má tá líon cothrom de 'b'anna sa téacs (agus tá ar a laghad 'b' amháin ann), cuir 'ab' leis an
+      deireadh.
+    reason: placeholders ['n'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Is é do chuid oibre athrú ar théacs go leanúnach de réir sraith rialacha go dtí nach féidir
+      a thuilleadh athruithe a dhéanamh, nó go dtéann staid ar athluchtú.
+
+
+      Múscail na rialacha seo a leanas in ord, agus cuir an chéad riail is infheidhme i bhfeidhm ar an
+      téacs:
+
+      {rules}
+
+
+      Nuair a chuir tú riail i bhfeidhm, déan an próiseas céanna arís leis an téacs nua go dtí nach féidir
+      a thuilleadh athruithe a dhéanamh (i.e. nach n-athraíonn an téacs), nó go dtéann staid ar athluchtú.
+
+      Má théann staid ar athluchtú, críochnaítear an próiseas, agus ní chuirtear an staid athluchtaithe
+      san áireamh (i.e. ní mheastar í mar fhreagra deireanach) agus meastar an staid roimh an staid athluchtaithe
+      mar an fhreagra deireanach.
+
+
+      Ba chóir duit an téacs athraithe deireanach a thabhairt mar aschur tar éis na rialacha go léir a
+      chur i bhfeidhm.
+
+
+      Athraigh an téacs seo a leanas de réir na rialacha thuas:
+
+      {string}
+
+      '
+    to: 'Is é do chuid oibre athrú ar théacs go leanúnach de réir sraith rialacha go dtí nach féidir a
+      thuilleadh athruithe a dhéanamh, nó go dtéann staid ar athluchtú.
+
+
+      Breithnigh na rialacha seo a leanas in ord, agus cuir an chéad riail is infheidhme i bhfeidhm ar
+      an téacs:
+
+      {rules}
+
+
+      Nuair a chuir tú riail i bhfeidhm, déan an próiseas céanna arís leis an téacs nua go dtí nach féidir
+      a thuilleadh athruithe a dhéanamh (i.e. nach n-athraíonn an téacs), nó go dtéann staid ar athluchtú.
+
+      Má théann staid ar athluchtú, críochnaítear an próiseas, agus ní chuirtear an staid athluchtaithe
+      san áireamh (i.e. ní mheastar í mar fhreagra deireanach) agus meastar an staid roimh an staid athluchtaithe
+      mar an fhreagra deireanach.
+
+
+      Ba chóir duit an téacs athraithe deireanach a thabhairt mar aschur tar éis na rialacha go léir a
+      chur i bhfeidhm.
+
+
+      Athraigh an téacs seo a leanas de réir na rialacha thuas:
+
+      {string}
+
+      '
+    reason: The Irish draft uses 'múscail' (unlock) for 'evaluate', which is incorrect and changes the
+      meaning. The correct instruction is to evaluate or apply rules in order, not unlock them. This alters
+      the task fundamentally.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[0]
+    from: Má tá an réimír 'ab' ar an téacs, ionadaigh é le 'ca'.
+    to: Má thosaíonn an téacs le 'ab', ionadaigh é le 'ca'.
+    reason: The phrase 'tá an réimír \u0027ab\u0027 ar an téacs' (the prefix \u0027ab\u0027 is on the
+      text) is awkward and unnatural. The standard way to express this would be 'má thosaíonn an téacs
+      le \u0027ab\u0027'. Using 'réimír' is overly technical and rare in everyday Irish; 'tosaíonn le'
+      is clearer and more natural.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[1]
+    from: Má tá an iarmhír 'ac' ar an téacs, ionadaigh é le 'cb'.
+    to: Má chríochnaíonn an téacs le 'ac', ionadaigh é le 'cb'.
+    reason: The phrase 'tá an iarmhír \u0027ac\u0027 ar an téacs' (the suffix \u0027ac\u0027 is on the
+      text) is unnatural. The correct and natural phrasing would be 'má chríochnaíonn an téacs le \u0027ac\u0027'.
+      'Iarmhír' is also a technical term not commonly used in this context.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[2]
+    from: Má tá an réimír 'bc' ar an téacs, scrios na chéad dhá charachtar agus cuir 'aa' leis an deireadh.
+    to: Má thosaíonn an téacs le 'bc', scrios na chéad dhá charachtar agus cuir 'aa' leis an deireadh.
+    reason: Uses 'réimír', which is unnatural and overly technical. Should use 'tosaíonn le' for clarity
+      and naturalness. The phrase 'tá an réimír \u0027bc\u0027 ar an téacs' is not idiomatic.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[3]
+    from: Má tá an iarmhír 'bb' ar an téacs, scrios an dá charachtar dheireanacha.
+    to: Má chríochnaíonn an téacs le 'bb', scrios an dá charachtar dheireanacha.
+    reason: Uses 'iarmhír', which is unnatural and overly technical. Should use 'chríochnaíonn le' instead.
+      The phrase 'tá an iarmhír \u0027bb\u0027 ar an téacs' is not idiomatic Irish.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[4]
+    from: Má tá an réimír 'cb' ar an téacs, ionadaigh é le 'aa' agus scrios an charachtar deireanach.
+    to: Má thosaíonn an téacs le 'cb', ionadaigh é le 'aa' agus scrios an charachtar deireanach.
+    reason: Uses 'réimír', which is unnatural. Should use 'tosaíonn le'. The construction with 'réimír'
+      is not standard or natural in Irish.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[5]
+    from: Má tá an réimír 'ca' ar an téacs, ionadaigh é le 'bb' agus cuir 'c' leis an deireadh.
+    to: Má thosaíonn an téacs le 'ca', ionadaigh é le 'bb' agus cuir 'c' leis an deireadh.
+    reason: Uses 'réimír', which is unnatural. The correct and natural phrasing would be 'má thosaíonn
+      an téacs le \u0027ca\u0027'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[6]
+    from: Má tá an iarmhír 'cc' ar an téacs, ionadaigh é le 'b' agus cuir 'a' ag tús an téacs.
+    to: Má chríochnaíonn an téacs le 'cc', ionadaigh é le 'b' agus cuir 'a' ag tús an téacs.
+    reason: Uses 'iarmhír', which is unnatural. Should use 'chríochnaíonn le'. The phrase 'tá an iarmhír
+      \u0027cc\u0027 ar an téacs' is not idiomatic.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[7]
+    from: Má tá an réimír 'aa' ar an téacs, bain an chéad charachtar.
+    to: Má thosaíonn an téacs le 'aa', bain an chéad charachtar.
+    reason: Uses 'réimír', which is unnatural. Should use 'tosaíonn le \u0027aa\u0027'. The term 'réimír'
+      is not commonly used in this context and sounds artificial.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[8]
+    from: Má tá 'abc' sa téacs, ionadaigh an chéad chur i láthair leis an 'cab'.
+    to: Má tá 'abc' sa téacs, ionadaigh é le 'cab'.
+    reason: The phrase 'ionadaigh an chéad chur i láthair leis an \u0027cab\u0027' is incorrect. It should
+      be 'ionadaigh é le \u0027cab\u0027'. The use of 'leis an' (with the) is grammatically wrong and
+      changes the meaning.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[12]
+    from: Má tá 'acb' sa téacs, ionadaigh an chéad chur i láthair lena mhalairt ('bca').
+    to: Má tá 'acb' sa téacs, ionadaigh é lena mhalairt ('bca').
+    reason: The phrase 'ionadaigh an chéad chur i láthair lena mhalairt (\u0027bca\u0027)' is awkward.
+      It should be 'ionadaigh é lena mhalairt (\u0027bca\u0027)'. The use of 'an chéad chur i láthair'
+      is redundant and unnatural in this construction.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[16]
+    from: Má tá 'ca' sa téacs (nach bhfuil ag tús), bain an chéad chur i láthair tar éis an chéad charachtair.
+    to: Má tá 'ca' sa téacs (nach bhfuil ag tús), bain an chéad chur i láthair tar éis an chéad charachtar.
+    reason: The phrase 'tar éis an chéad charachtair' (after the first characters) is grammatically incorrect.
+      It should be 'tar éis an chéad charachtar' (after the first character). The plural 'charachtair'
+      is wrong here.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rules[17]
+    from: Má tá líon cothrom de 'b'anna sa téacs (agus tá ar a laghad 'b' amháin ann), cuir 'ab' leis
+      an deireadh.
+    to: Má tá líon cothrom de litreacha 'b' sa téacs (agus tá 'b' amháin ar a laghad ann), cuir 'ab' leis
+      an deireadh.
+    reason: '''b''anna'' is incorrect and unnatural; the plural form ''banna'' is not standard for quoted
+      letters in Irish, and the use of the plural here (''b''s'') does not require a plural noun form
+      in Irish. The correct phrasing should be ''líon cothrom de bhéanna'' or more simply ''líon cothrom
+      de litreacha ''b'''' to accurately reflect the English. The current form distorts meaning and is
+      unidiomatic.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rules[8]
+    from: Má tá 'abc' sa téacs, ionadaigh é le 'cab'.
+    to: Má tá 'abc' sa téacs, ionadaigh an chéad theacht leis an téacs 'cab'.
+    reason: '''ionadaigh é le ''cab'''' implies replacing the entire string if ''abc'' is present, not
+      just the first occurrence. The Irish should specify ''ionadaigh an chéad theacht le ''cab'''' to
+      match the English ''replace the first occurrence''. The current phrasing is ambiguous and changes
+      the meaning.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rules[12]
+    from: Má tá 'acb' sa téacs, ionadaigh é lena mhalairt ('bca').
+    to: Má tá 'acb' sa téacs, ionadaigh an chéad theacht leis a mhalairt, 'bca'.
+    reason: '''lena mhalairt'' (''with its reverse'') is vague and not precise enough. The Irish should
+      clarify that ''reverse'' refers to character order reversal. While ''malairt'' can mean ''reverse'',
+      in this context it''s too ambiguous without further specification. Also, the structure does not
+      clearly convey ''replace the first occurrence''. A better version would be ''ionadaigh an chéad
+      theacht de ''acb'' lena mhalairt, ''bca''''. The current form risks misinterpretation.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rules[16]
+    from: Má tá 'ca' sa téacs (nach bhfuil ag tús), bain an chéad chur i láthair tar éis an chéad charachtar.
+    to: Má tá 'ca' sa téacs (nach ag tús é), bain an chéad theacht de 'ca' tar éis an chéad charachtar.
+    reason: '''nach bhfuil ag tús'' is an incorrect relative clause construction here. It should be ''nach
+      bhfuil ag tús an téacs'' or better, ''nach ag tús é'' for clarity and grammar. As written, ''nach
+      bhfuil ag tús'' is syntactically flawed and awkward. Additionally, ''bain an chéad chur i láthair''
+      is unnatural; ''cur i láthair'' is a calque from English and not standard Irish for ''occurrence''.
+      Use ''teacht'' instead. Corrected: ''bain an chéad theacht de ''ca'' tar éis an chéid charachtar''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Is é do chuid oibre athrú ar théacs go leanúnach de réir sraith rialacha go dtí nach
+  féidir a thuilleadh athruithe a dhéanamh, nó go dtéann staid ar athluchtú.
+
+
+  Breithnigh na rialacha seo a leanas in ord, agus cuir an chéad riail is infheidhme i bhfeidhm ar an
+  téacs:
+
+  {rules}
+
+
+  Nuair a chuir tú riail i bhfeidhm, déan an próiseas céanna arís leis an téacs nua go dtí nach féidir
+  a thuilleadh athruithe a dhéanamh (i.e. nach n-athraíonn an téacs), nó go dtéann staid ar athluchtú.
+
+  Má théann staid ar athluchtú, críochnaítear an próiseas, agus ní chuirtear an staid athluchtaithe san
+  áireamh (i.e. ní mheastar í mar fhreagra deireanach) agus meastar an staid roimh an staid athluchtaithe
+  mar an fhreagra deireanach.
+
+
+  Ba chóir duit an téacs athraithe deireanach a thabhairt mar aschur tar éis na rialacha go léir a chur
+  i bhfeidhm.
+
+
+  Athraigh an téacs seo a leanas de réir na rialacha thuas:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Má thosaíonn an téacs le 'ab', ionadaigh é le 'ca'.
+- Má chríochnaíonn an téacs le 'ac', ionadaigh é le 'cb'.
+- Má thosaíonn an téacs le 'bc', scrios na chéad dhá charachtar agus cuir 'aa' leis an deireadh.
+- Má chríochnaíonn an téacs le 'bb', scrios an dá charachtar dheireanacha.
+- Má thosaíonn an téacs le 'cb', ionadaigh é le 'aa' agus scrios an charachtar deireanach.
+- Má thosaíonn an téacs le 'ca', ionadaigh é le 'bb' agus cuir 'c' leis an deireadh.
+- Má chríochnaíonn an téacs le 'cc', ionadaigh é le 'b' agus cuir 'a' ag tús an téacs.
+- Má thosaíonn an téacs le 'aa', bain an chéad charachtar.
+- Má tá 'abc' sa téacs, ionadaigh an chéad theacht leis an téacs 'cab'.
+- Má tá 'bca' sa téacs, scrios an chéad chur i láthair go hiomlán.
+- Má chríochnaíonn an téacs le 'ba', ionadaigh é le 'ab'.
+- Má thosaíonn an téacs le 'cc', bain na chéad dhá charachtar.
+- Má tá 'acb' sa téacs, ionadaigh an chéad theacht leis a mhalairt, 'bca'.
+- Má chríochnaíonn an téacs le 'ca', bain an charachtar deireanach.
+- Má thosaíonn an téacs le 'bb', bain an dara charachtar.
+- Má chríochnaíonn an téacs le 'aa', ionadaigh é le 'cc'.
+- Má tá 'ca' sa téacs (nach ag tús é), bain an chéad theacht de 'ca' tar éis an chéad charachtar.
+- Má tá líon cothrom de litreacha 'b' sa téacs (agus tá 'b' amháin ar a laghad ann), cuir 'ab' leis an
+  deireadh.
+- Má tá fad an téacs níos mó ná 15, bain an charachtar lárnach.
+- Má thosaíonn an téacs le 'ac', ionadaigh na chéad dhá charachtar le 'zz'.

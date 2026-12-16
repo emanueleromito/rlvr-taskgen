@@ -1,0 +1,75 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: rules[17].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[17]
+    from: Nëse vargu përmban një numër çift {n, plural, one {të 'b'sh} other {të 'b'-ve}} (dhe të paktën
+      një 'b'), shtoni 'ab' në fund.
+    to: Nëse vargu përmban një numër çift të 'b' (dhe të paktën një 'b'), shtoni 'ab' në fund.
+    reason: placeholders ['n'] != English [] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Detyra juaj është të transformoni një varg në mënyrë të përsëritur sipas një grupi
+  rregullash, derisa të mos mund të kryhen më transformime ose derisa të përsëritet një gjendje.
+
+
+  Vlerësoni rregullat e mëposhtme në radhë dhe zbatoni rregullin e parë që aplikohet në varg:
+
+  {rules}
+
+
+  Pasi të keni zbatuar një rregull, përsëriteni procesin me vargun e ri derisa të mos mund të kryhen më
+  transformime (d.m.th. vargu nuk ndryshon) ose derisa të përsëritet një gjendje.
+
+  Nëse përsëritet një gjendje, procesi ndërpritet, gjendja e përsëritur hidhet poshtë (d.m.th. nuk konsiderohet
+  si përgjigje përfundimtare) dhe gjendja para gjendjes së përsëritur konsiderohet si përgjigje përfundimtare.
+
+
+  Rezultati juaj duhet të jetë vargu i transformuar përfundimtar pasi të jenë zbatuar të gjitha rregullat.
+
+
+  Transformoni vargun e mëposhtëm sipas listës së rregullave të mësipërme:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Nëse prefiksi i vargut është 'ab', zëvendësojeni me 'ca'.
+- Nëse sufiksi i vargut është 'ac', zëvendësojeni me 'cb'.
+- Nëse prefiksi i vargut është 'bc', fshini dy karakteret e para dhe shtoni 'aa' në fund.
+- Nëse sufiksi i vargut është 'bb', fshini dy karakteret e fundit.
+- Nëse prefiksi i vargut është 'cb', zëvendësojeni me 'aa' dhe fshini karakterin e fundit.
+- Nëse prefiksi i vargut është 'ca', zëvendësojeni me 'bb' dhe shtoni 'c' në fund.
+- Nëse sufiksi i vargut është 'cc', zëvendësojeni me 'b' dhe shtoni 'a' në fillim.
+- Nëse prefiksi i vargut është 'aa', hiqni karakterin e parë.
+- Nëse vargu përmban 'abc', zëvendësoni paraqitjen e parë me 'cab'.
+- Nëse vargu përmban 'bca', fshini tërësisht paraqitjen e parë.
+- Nëse vargu mbaron me 'ba', zëvendësojeni me 'ab'.
+- Nëse vargu fillon me 'cc', hiqni dy karakteret e para.
+- Nëse vargu përmban 'acb', zëvendësoni paraqitjen e parë me të kundërtën e saj ('bca').
+- Nëse vargu mbaron me 'ca', hiqni karakterin e fundit.
+- Nëse vargu fillon me 'bb', hiqni karakterin e dytë.
+- Nëse vargu mbaron me 'aa', zëvendësojeni me 'cc'.
+- Nëse vargu përmban 'ca' (jo në fillim), hiqni paraqitjen e parë që gjendet pas karakterit të parë.
+- Nëse vargu përmban një numër çift të 'b' (dhe të paktën një 'b'), shtoni 'ab' në fund.
+- Nëse gjatësia e vargut është më e madhe se 15, hiqni karakterin e mesit.
+- Nëse vargu fillon me 'ac', zëvendësoni dy karakteret e para me 'zz'.

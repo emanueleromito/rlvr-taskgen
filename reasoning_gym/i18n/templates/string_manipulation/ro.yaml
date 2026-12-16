@@ -1,0 +1,126 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: rules[0], rules[10], rules[15], rules[1], rules[4], rules[5],
+    rules[6].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[0]
+    from: Dacă șirul începe cu 'ab', înlocuiește prefixul cu 'ca'.
+    to: Dacă șirul începe cu 'ab', înlocuiește 'ab' cu 'ca'.
+    reason: '''înlocuiește prefixul cu'' implies replacing only the prefix part with ''ca'', but the original
+      rule means replacing the entire prefix ''ab'' with ''ca''. The Romanian version could be misinterpreted
+      as keeping the rest of the string unchanged while only changing the prefix label, which is not accurate.
+      The correct phrasing should be ''înlocuiește-l cu'' or ''înlocuiește ''ab'' cu'' to match the intent.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[1]
+    from: Dacă șirul se termină cu 'ac', înlocuiește sufixul cu 'cb'.
+    to: Dacă șirul se termină cu 'ac', înlocuiește 'ac' cu 'cb'.
+    reason: '''înlocuiește sufixul cu'' has the same issue as rules[0]: it suggests replacing the abstract
+      ''suffix'' rather than the actual substring ''ac''. The correct phrasing should be ''înlocuiește
+      ''ac'' cu'' to ensure clarity and fidelity to the original meaning.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[4]
+    from: Dacă șirul începe cu 'cb', înlocuiește prefixul cu 'aa' și șterge ultimul caracter.
+    to: Dacă șirul începe cu 'cb', înlocuiește 'cb' cu 'aa' și șterge ultimul caracter.
+    reason: '''înlocuiește prefixul cu'' again incorrectly refers to replacing the abstract prefix rather
+      than the specific substring ''cb''. It should be ''înlocuiește ''cb'' cu'' to avoid ambiguity.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[5]
+    from: Dacă șirul începe cu 'ca', înlocuiește prefixul cu 'bb' și adaugă 'c' la sfârșit.
+    to: Dacă șirul începe cu 'ca', înlocuiește 'ca' cu 'bb' și adaugă 'c' la sfârșit.
+    reason: 'Same issue: ''înlocuiește prefixul cu'' should be ''înlocuiește ''ca'' cu'' for accuracy.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[6]
+    from: Dacă șirul se termină cu 'cc', înlocuiește sufixul cu 'b' și adaugă 'a' la început.
+    to: Dacă șirul se termină cu 'cc', înlocuiește 'cc' cu 'b' și adaugă 'a' la început.
+    reason: '''înlocuiește sufixul cu'' is ambiguous; it should be ''înlocuiește ''cc'' cu'' to clearly
+      indicate that the substring ''cc'' is replaced, not the abstract suffix.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[10]
+    from: Dacă șirul se termină cu 'ba', înlocuiește sufixul cu 'ab'.
+    to: Dacă șirul se termină cu 'ba', înlocuiește 'ba' cu 'ab'.
+    reason: '''înlocuiește sufixul cu'' is incorrect; the rule applies to the ending ''ba'', so it should
+      be ''înlocuiește ''ba'' cu'' to match the original meaning.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[15]
+    from: Dacă șirul se termină cu 'aa', înlocuiește sufixul cu 'cc'.
+    to: Dacă șirul se termină cu 'aa', înlocuiește 'aa' cu 'cc'.
+    reason: '''înlocuiește sufixul cu'' is again misleading; it should be ''înlocuiește ''aa'' cu'' to
+      refer to the actual substring at the end.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Sarcina ta este să transformi în mod repetat un șir de caractere conform unui set
+  de reguli, până când nu mai pot fi efectuate transformări sau până când se repetă o stare.
+
+
+  Evaluează următoarele reguli în ordine și aplică prima regulă care se potrivește șirului:
+
+  {rules}
+
+
+  După ce ai aplicat o regulă, repetă procesul cu noul șir până când nu mai pot fi efectuate transformări
+  (adică șirul nu se modifică) sau până când se repetă o stare.
+
+  Dacă se repetă o stare, procesul este oprit, iar starea repetată este ignorată (nu este considerată
+  răspuns final), iar starea anterioară celei repetate este considerată răspunsul final.
+
+
+  Rezultatul tău trebuie să fie șirul final obținut după aplicarea tuturor regulilor.
+
+
+  Transformă următorul șir conform listei de reguli de mai sus:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Dacă șirul începe cu 'ab', înlocuiește 'ab' cu 'ca'.
+- Dacă șirul se termină cu 'ac', înlocuiește 'ac' cu 'cb'.
+- Dacă șirul începe cu 'bc', șterge primele două caractere și adaugă 'aa' la sfârșit.
+- Dacă șirul se termină cu 'bb', șterge ultimele două caractere.
+- Dacă șirul începe cu 'cb', înlocuiește 'cb' cu 'aa' și șterge ultimul caracter.
+- Dacă șirul începe cu 'ca', înlocuiește 'ca' cu 'bb' și adaugă 'c' la sfârșit.
+- Dacă șirul se termină cu 'cc', înlocuiește 'cc' cu 'b' și adaugă 'a' la început.
+- Dacă șirul începe cu 'aa', șterge primul caracter.
+- Dacă șirul conține 'abc', înlocuiește prima apariție cu 'cab'.
+- Dacă șirul conține 'bca', șterge în întregime prima apariție.
+- Dacă șirul se termină cu 'ba', înlocuiește 'ba' cu 'ab'.
+- Dacă șirul începe cu 'cc', șterge primele două caractere.
+- Dacă șirul conține 'acb', înlocuiește prima apariție cu inversul său ('bca').
+- Dacă șirul se termină cu 'ca', șterge ultimul caracter.
+- Dacă șirul începe cu 'bb', șterge al doilea caracter.
+- Dacă șirul se termină cu 'aa', înlocuiește 'aa' cu 'cc'.
+- Dacă șirul conține 'ca' (nu la început), șterge prima apariție găsită după primul caracter.
+- Dacă șirul conține un număr par de 'b' (și cel puțin un 'b'), adaugă 'ab' la sfârșit.
+- Dacă lungimea șirului este mai mare de 15, șterge caracterul din mijloc.
+- Dacă șirul începe cu 'ac', înlocuiește primele două caractere cu 'zz'.

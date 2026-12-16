@@ -1,0 +1,84 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    prompt_templates[0]: The phrase 'topologia com envolvimento (toroidal)' is incorrect or unnatural;
+      'envolvimento' does not mean 'wrapping' in this context. The correct term should be 'topologia com
+      envoltória' or, more commonly, 'topologia toroidal' or 'com envolvimento tipo toro'. 'Envolvimento'
+      typically means 'involvement' in Portuguese, leading to a wrong meaning. This could confuse the
+      solver about the intended topology.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: prompt_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: prompt_templates[0]
+    from: 'Como ficará este tabuleiro do Jogo da Vida após {simulation_steps, plural, one {# passo} other
+      {# passos}} de simulação? Considere uma vizinhança de Moore e topologia com torção. Responda como
+      um array de arrays representando as linhas da grelha de cima para baixo no formato JSON. (Uma grelha
+      vazia de 3x3 seria assim: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    to: 'Como ficará este tabuleiro do Jogo da Vida após {simulation_steps, plural, one {# passo} other
+      {# passos}} de simulação? Considere uma vizinhança de Moore e topologia toroidal. Responda como
+      um array de arrays representando as linhas da grade de cima para baixo no formato JSON. (Uma grade
+      vazia de 3x3 seria assim: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    reason: The phrase 'topologia com torção' is incorrect for 'wrapping (toroidal) topology'; it should
+      be 'topologia com envolvimento' or 'topologia toroidal'. 'Com torção' means 'with twisting', which
+      is misleading in this context. Additionally, 'grelha' is less common in Portugal compared to 'grade'
+      or 'malha' in technical contexts, but this is minor. The more serious issue is the inaccurate translation
+      of 'wrapping topology', which could confuse the solver about the board's geometry.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: prompt_templates[0]
+    from: 'Como ficará este tabuleiro do Jogo da Vida após {simulation_steps, plural, one {# passo} other
+      {# passos}} de simulação? Considere uma vizinhança de Moore e topologia toroidal. Responda como
+      um array de arrays representando as linhas da grade de cima para baixo no formato JSON. (Uma grade
+      vazia de 3x3 seria assim: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    to: 'Como ficará este tabuleiro do Jogo da Vida após {simulation_steps, plural, one {# passo} other
+      {# passos}} de simulação? Considere uma vizinhança de Moore e uma topologia com envolvimento (toroidal).
+      Responda em formato JSON com um array de arrays representando as linhas da grade de cima para baixo.
+      (Uma grade vazia de 3x3 seria assim: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+      {board}.'
+    reason: The phrase 'topologia toroidal' is technically correct but does not match the original specification
+      of 'wrapping (toroidal) topology' in naturalness and precision. The original English emphasizes
+      'wrapping' as the key behavior, which is lost in translation. Additionally, 'Responda como um array
+      de arrays' is less natural in Portuguese; 'Responda com um array de arrays' or 'Responda em formato
+      JSON como um array de arrays' would be more idiomatic. The back-translation shows 'toroidal topology'
+      is preserved, but the Portuguese version fails to convey the 'wrapping' aspect explicitly, which
+      is part of the task definition. Also, 'grade' is used for 'grid', which is acceptable, but 'tabuleiro'
+      and 'grade' are mixed inconsistently. The examples are grammatically correct but inherit the same
+      issues.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+prompt_templates:
+- 'Como ficará este tabuleiro do Jogo da Vida após {simulation_steps, plural, one {# passo} other {# passos}}
+  de simulação? Considere uma vizinhança de Moore e uma topologia com envolvimento (toroidal). Responda
+  em formato JSON com um array de arrays representando as linhas da grade de cima para baixo. (Uma grade
+  vazia de 3x3 seria assim: [[0,0,0],[0,0,0],[0,0,0]])
+
+
+  {board}.'

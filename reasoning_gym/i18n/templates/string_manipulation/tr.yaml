@@ -1,0 +1,67 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Göreviniz, bir karakter dizisini belirli kurallara göre tekrar tekrar dönüştürmek,
+  artık dönüşüm yapılamayana veya bir durum tekrar edene kadar devam etmektir.
+
+
+  Aşağıdaki kuralları sırasıyla değerlendirin ve ilk uygulanabilir kuralı diziye uygulayın:
+
+  {rules}
+
+
+  Bir kural uyguladıktan sonra, yeni diziyle işlemi tekrar edin. Artık dönüşüm yapılamayana (yani dizi
+  değişmeyene) veya bir durum tekrar edene kadar devam edin.
+
+  Eğer bir durum tekrar ederse, işlem sonlandırılır ve tekrar eden durum dikkate alınmaz (yani son cevap
+  olarak kabul edilmez), tekrar eden durumdan önceki durum son cevap olarak kabul edilir.
+
+
+  Tüm kurallar uygulandıktan sonra elde edilen son dönüştürülmüş diziyi çıktı olarak verin.
+
+
+  Aşağıdaki diziyi yukarıdaki kurallara göre dönüştürün:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Eğer dizinin ön eki 'ab' ise, bunu 'ca' ile değiştirin.
+- Eğer dizinin son eki 'ac' ise, bunu 'cb' ile değiştirin.
+- Eğer dizinin ön eki 'bc' ise, ilk iki karakteri silin ve sonuna 'aa' ekleyin.
+- Eğer dizinin son eki 'bb' ise, son iki karakteri silin.
+- Eğer dizinin ön eki 'cb' ise, bunu 'aa' ile değiştirin ve son karakteri silin.
+- Eğer dizinin ön eki 'ca' ise, bunu 'bb' ile değiştirin ve sonuna 'c' ekleyin.
+- Eğer dizinin son eki 'cc' ise, bunu 'b' ile değiştirin ve başına 'a' ekleyin.
+- Eğer dizinin ön eki 'aa' ise, ilk karakteri silin.
+- Eğer dizi 'abc' içeriyorsa, ilk geçenini 'cab' ile değiştirin.
+- Eğer dizi 'bca' içeriyorsa, ilk geçenini tamamen silin.
+- Eğer dizi 'ba' ile bitiyorsa, bunu 'ab' ile değiştirin.
+- Eğer dizi 'cc' ile başlıyorsa, ilk iki karakteri silin.
+- Eğer dizi 'acb' içeriyorsa, ilk geçenini ters çevirerek ('bca') değiştirin.
+- Eğer dizi 'ca' ile bitiyorsa, son karakteri silin.
+- Eğer dizi 'bb' ile başlıyorsa, ikinci karakteri silin.
+- Eğer dizi 'aa' ile bitiyorsa, bunu 'cc' ile değiştirin.
+- Eğer dizi 'ca' içeriyorsa (başta olmamak şartıyla), ilk karakterden sonra bulunan ilk geçenini silin.
+- Eğer dizide çift sayıda 'b' varsa (ve en az bir 'b' içeriyorsa), sonuna 'ab' ekleyin.
+- Eğer dizinin uzunluğu 15'ten büyükse, ortadaki karakteri silin.
+- Eğer dizi 'ac' ile başlıyorsa, ilk iki karakteri 'zz' ile değiştirin.

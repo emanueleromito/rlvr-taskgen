@@ -1,0 +1,84 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - I Zi
+
+      O - I Bardhë
+
+
+      Shëno lëvizjen tënde me koordinata (p.sh. ''C4'' për kolonën C, rreshtin 4)'
+    to: '{prompt}
+
+
+      ```
+
+      {board}
+
+      ```
+
+
+      X - Black
+
+      O - White
+
+
+      Shëno lëvizjen tënde me koordinata (shembull: ''C4'' për kolonën C, rreshtin 4)'
+    reason: 'Inconsistent labeling: ''X - I Zi'' and ''O - I Bardhë'' use definite articles (''I'') which
+      were not in the original instruction and do not match the required ''X - Black'' and ''O - White''
+      format. The symbols X and O must be paired with ''Black'' and ''White'' unchanged, not translated.
+      This deviates from the specified instruction to keep ''X - Black'' and ''O - White'' with letters
+      X and O unchanged.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+prompt_templates:
+- 'Koha për tsumego. Luan i Zi dhe duhet të kapë gurë.
+
+  Gjej lëvizjen kyçe.'
+- Kam një problem go për ty. Luan i Zi tani - a mund të kapësh disa gurë të Bardhë?
+- Ja një sfidë go. Si i Zi, si mund të kapësh sa më shumë gurë të Bardhë?
+question_template: '{prompt}
+
+
+  ```
+
+  {board}
+
+  ```
+
+
+  X - Black
+
+  O - White
+
+
+  Shëno lëvizjen tënde me koordinata (shembull: ''C4'' për kolonën C, rreshtin 4)'

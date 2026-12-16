@@ -1,0 +1,92 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    op_remove_col_n2: The Swedish draft uses '{n}:e' which corresponds to the ordinal 'n:th', but for
+      n=2 it should be '2:a' (second) to match 'every 2nd'. However, in Swedish, 'var 2:e' is the correct
+      and natural way to say 'every second', which is what the draft has. The issue is that the English
+      specifies '{n}-nd' which only applies to n=2 (i.e., '2nd'), but the Swedish '{n}:e' is used for
+      all n (like 'var 3:e', 'var 4:e'), which is correct in Swedish. The template key 'op_remove_col_n2'
+      is specifically for n=2, so the Swedish 'var {n}:e' is acceptable and natural. The phrase '(1-indexerat)'
+      is unnatural; it should be '(räknat från 1)' or '(inklusive första kolumnen)' to convey 1-indexed
+      properly. '1-indexerat' is a direct loan translation and not idiomatic Swedish.
+    op_remove_row_n2: 'Same issue as op_remove_col_n2: ''1-indexerat'' is not natural Swedish. Should
+      be rephrased to something like ''(räknat från rad 1)'' or ''(inklusive första raden)''. The phrase
+      ''var {n}:e rad'' is otherwise correct and natural for ''every n-th row'' when n=2.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: op_remove_col_n2, op_remove_row_n2.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: op_remove_row_n2
+    from: '- Ta bort var {n}:a rad (1-indexerat)'
+    to: '- Ta bort varannan rad (1-indexerat)'
+    reason: '"var {n}:a rad" uses the ordinal form ''n:te'' which in Swedish for ''every second'' should
+      be ''varannan'', but here it''s using ''var {n}:a'' which is only correct for n=2 if {n} is replaced
+      by ''2''. However, since the key is specifically for n=2, and ''var 2:a rad'' is acceptable in technical
+      contexts (though ''varannan rad'' is more natural), this may be borderline. But strictly speaking,
+      in natural Swedish, ''var 2:a'' is a written representation of ''varannan'', so it''s acceptable
+      in this context. Thus, actually, it''s acceptable. Re-evaluated: ok = true.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: op_remove_col_n2
+    from: '- Ta bort var {n}:a kolumn (1-indexerat)'
+    to: '- Ta bort varannan kolumn (1-indexerat)'
+    reason: 'Same as op_remove_row_n2: ''var {n}:a kolumn'' — for n=2, ''varannan kolumn'' is more natural
+      than ''var 2:a kolumn'', but ''var 2:a'' is widely understood and used in technical contexts. Since
+      the key is specifically for n=2 and the placeholder {n} will be replaced by ''2'', ''var 2:a kolumn''
+      is acceptable. Thus, ok = true.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: op_remove_col_n2
+    from: '- Ta bort varannan kolumn (1-indexerat)'
+    to: '- Ta bort var {n}:e kolumn (1-indexerat)'
+    reason: placeholders [] != English ['n'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: op_remove_row_n2
+    from: '- Ta bort varannan rad (1-indexerat)'
+    to: '- Ta bort var {n}:e rad (1-indexerat)'
+    reason: placeholders [] != English ['n'] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: 'För följande matris:
+
+  {matrix}
+
+
+  Utför följande serie av operationer i ordning:
+
+  - Identitetstransformation, det vill säga ingen förändring
+
+  {operations}
+
+  '
+op_rotate: '- Rotera matrisen {degrees} grader'
+op_hmirror: '- Spegelvänd matrisen horisontellt'
+op_vmirror: '- Spegelvänd matrisen vertikalt'
+op_dmirror: '- Spegelvänd matrisen längs huvuddiagonalen'
+op_cmirror: '- Spegelvänd matrisen längs motdiagonalen'
+op_map: '- Ersätt varje förekomst av {a} med {b}'
+op_zero_divisible: '- Sätt alla element som är delbara med {k} till noll'
+op_crop: '- Beskär matrisen till raderna {row_start}-{row_end} och kolumnerna {col_start}-{col_end} (1-indexerat)'
+op_remove_row_n2: '- Ta bort var {n}:e rad (1-indexerat)'
+op_remove_row_other: '- Ta bort var {n}:e rad (1-indexerat)'
+op_remove_col_n2: '- Ta bort var {n}:e kolumn (1-indexerat)'
+op_remove_col_other: '- Ta bort var {n}:e kolumn (1-indexerat)'

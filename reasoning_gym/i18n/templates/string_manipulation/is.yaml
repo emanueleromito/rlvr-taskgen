@@ -1,0 +1,76 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: rules[17].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rules[17]
+    from: Ef strengurinn inniheldur {n, plural, one {jafnan fjölda 'b'} other {jafnan fjölda 'b'}}, bættu
+      'ab' við enda strengsins.
+    to: Ef strengurinn inniheldur jafnan fjölda 'b' (og að minnsta kosti eitt 'b'), bættu 'ab' við enda
+      strengsins.
+    reason: placeholders ['n'] != English [] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Verkefnið þitt er að umbreyta streng aftur og aftur samkvæmt gefnum reglum þar til
+  engar frekari breytingar verða á honum eða sama ástand endurtekur sig.
+
+
+  Farðu yfir reglurnar í gefinni röð og beittu þeirri fyrstu sem á við strenginn:
+
+  {rules}
+
+
+  Þegar þú hefur beitt einni reglu, endurtaktu ferlið með nýja strenginn þar til engar frekari breytingar
+  verða (þ.e. strengurinn breytist ekki) eða sama ástand endurtekur sig.
+
+  Ef ástand endurtekur sig er ferlinu hætt, og endurtekið ástand er ekki tekið með (þ.e. það telst ekki
+  sem lokasvar), heldur er ástandið á undan endurteknu ástandi tekið sem lokasvar.
+
+
+  Úttakið á að vera lokastrengurinn eftir að allar reglurnar hafa verið beittar.
+
+
+  Umbreyttu eftirfarandi streng samkvæmt ofangreindum reglum:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Ef byrjun strengsins er 'ab', skiptu því út fyrir 'ca'.
+- Ef endir strengsins er 'ac', skiptu því út fyrir 'cb'.
+- Ef byrjun strengsins er 'bc', eyttu fyrstu tveimur stöfunum og bættu 'aa' við enda strengsins.
+- Ef endir strengsins er 'bb', eyttu síðustu tveimur stöfunum.
+- Ef byrjun strengsins er 'cb', skiptu því út fyrir 'aa' og eyttu síðustu stafnum.
+- Ef byrjun strengsins er 'ca', skiptu því út fyrir 'bb' og bættu 'c' við enda strengsins.
+- Ef endir strengsins er 'cc', skiptu því út fyrir 'b' og settu 'a' fremst í strenginn.
+- Ef byrjun strengsins er 'aa', fjarlægðu fyrsta stafinn.
+- Ef strengurinn inniheldur 'abc', skiptu fyrstu tilvikinu út fyrir 'cab'.
+- Ef strengurinn inniheldur 'bca', eyttu fyrsta tilvikinu algjörlega.
+- Ef strengurinn endar á 'ba', skiptu því út fyrir 'ab'.
+- Ef strengurinn byrjar á 'cc', fjarlægðu fyrstu tvo stafina.
+- Ef strengurinn inniheldur 'acb', snúðu fyrsta tilvikinu við ('bca').
+- Ef strengurinn endar á 'ca', fjarlægðu síðasta stafinn.
+- Ef strengurinn byrjar á 'bb', fjarlægðu annan stafinn.
+- Ef strengurinn endar á 'aa', skiptu því út fyrir 'cc'.
+- Ef strengurinn inniheldur 'ca' (ekki fremst), fjarlægðu fyrsta tilvik þess sem finnst eftir fyrsta stafinn.
+- Ef strengurinn inniheldur jafnan fjölda 'b' (og að minnsta kosti eitt 'b'), bættu 'ab' við enda strengsins.
+- Ef lengd strengsins er meiri en 15, fjarlægðu miðjstafinn.
+- Ef strengurinn byrjar á 'ac', skiptu fyrstu tveimur stöfunum út fyrir 'zz'.

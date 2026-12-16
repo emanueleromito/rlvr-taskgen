@@ -1,0 +1,67 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Twoim zadaniem jest wielokrotne przekształcanie łańcucha znaków zgodnie z zestawem
+  reguł, aż do momentu, gdy nie będzie można już dokonać żadnych przekształceń lub gdy stan się powtórzy.
+
+
+  Przeanalizuj poniższe reguły w podanej kolejności i zastosuj pierwszą pasującą regułę do łańcucha:
+
+  {rules}
+
+
+  Po zastosowaniu reguły powtórz proces z nowym łańcuchem, aż do momentu, gdy nie będzie można już dokonać
+  żadnych przekształceń (tzn. łańcuch się nie zmieni) lub gdy stan się powtórzy.
+
+  Jeśli stan się powtórzy, proces zostaje zakończony, a powtórzony stan jest pomijany (tzn. nie jest uznawany
+  za ostateczną odpowiedź), a za ostateczną odpowiedź uznaje się stan poprzedzający powtórzony.
+
+
+  Twoim wynikiem powinien być ostateczny łańcuch po zastosowaniu wszystkich reguł.
+
+
+  Przekształć poniższy łańcuch zgodnie z powyższą listą reguł:
+
+  {string}
+
+  '
+rule_line_template: '{number}. {rule}'
+rules:
+- Jeśli przedrostkiem łańcucha jest 'ab', zamień go na 'ca'.
+- Jeśli przyrostkiem łańcucha jest 'ac', zamień go na 'cb'.
+- Jeśli przedrostkiem łańcucha jest 'bc', usuń pierwsze dwa znaki i dodaj 'aa' na końcu.
+- Jeśli przyrostkiem łańcucha jest 'bb', usuń ostatnie dwa znaki.
+- Jeśli przedrostkiem łańcucha jest 'cb', zamień go na 'aa' i usuń ostatni znak.
+- Jeśli przedrostkiem łańcucha jest 'ca', zamień go na 'bb' i dodaj 'c' na końcu.
+- Jeśli przyrostkiem łańcucha jest 'cc', zamień go na 'b' i dodaj 'a' na początku.
+- Jeśli przedrostkiem łańcucha jest 'aa', usuń pierwszy znak.
+- Jeśli łańcuch zawiera 'abc', zamień pierwsze wystąpienie na 'cab'.
+- Jeśli łańcuch zawiera 'bca', usuń pierwsze wystąpienie w całości.
+- Jeśli łańcuch kończy się na 'ba', zamień to na 'ab'.
+- Jeśli łańcuch zaczyna się od 'cc', usuń pierwsze dwa znaki.
+- Jeśli łańcuch zawiera 'acb', zamień pierwsze wystąpienie na jego odwrotność ('bca').
+- Jeśli łańcuch kończy się na 'ca', usuń ostatni znak.
+- Jeśli łańcuch zaczyna się od 'bb', usuń drugi znak.
+- Jeśli łańcuch kończy się na 'aa', zamień to na 'cc'.
+- Jeśli łańcuch zawiera 'ca' (nie na początku), usuń pierwsze wystąpienie znalezione po pierwszym znaku.
+- Jeśli łańcuch zawiera parzystą liczbę liter 'b' (i co najmniej jedną 'b'), dodaj 'ab' na końcu.
+- Jeśli długość łańcucha jest większa niż 15, usuń środkowy znak.
+- Jeśli łańcuch zaczyna się od 'ac', zamień pierwsze dwa znaki na 'zz'.

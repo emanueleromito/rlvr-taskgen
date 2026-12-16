@@ -179,6 +179,8 @@ def category(language: str, n: int) -> str:
     if isinstance(n, bool) or not isinstance(n, int):
         if isinstance(n, float) and n.is_integer():
             n = int(n)
+        elif isinstance(n, str) and n.isascii() and n.isdigit():
+            n = int(n)  # some tasks pass counts as digit strings (manipulate_matrix degrees "180")
         else:
             raise TypeError(f"plural count must be an integer, got {n!r}")
     if language not in RULES:

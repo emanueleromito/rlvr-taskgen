@@ -1,0 +1,186 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    op_remove_col_n2: The Slovenian uses '{n}. stolpec' which implies ordinal number with a period, but
+      in the context of 'every {n}-nd' (which is specific to n=2), the phrasing should reflect the ordinal
+      'second' rather than a general '{n}.'. The use of '{n}' together with 'nd' in the English implies
+      a specific ordinal suffix for 2, but the Slovenian translation does not reflect this linguistic
+      nuance and uses a neutral '. stolpec' which fails to match the specific 'nd' instruction. Thus,
+      while grammatically correct, it does not preserve the specificity of 'every 2nd' as opposed to 'every
+      n-th'. The Slovenian should ideally reflect that n=2 is special here, e.g., by using 'vsak drugi
+      stolpec' for n=2, which is the natural way to say 'every second column'. Using '{n}.' with '2.'
+      would still be acceptable if consistent, but the current phrasing does not distinguish 'n2' from
+      'other' and loses the intended natural expression.
+    op_cmirror: The term 'kontra diagonale' is not standard Slovenian terminology; the correct and natural
+      term would be 'antidiagonala' or 'sekundarna diagonala'. 'Kontra diagonala' appears to be a literal
+      translation of 'counterdiagonal' and sounds unnatural or unclear in Slovenian. The back-translation
+      confirms the meaning is roughly preserved, but the phrasing is not what a native Slovenian teacher
+      would use. Thus, while understandable, it fails the 'natural Slovenian' criterion.
+    op_remove_col_other: Similar to op_remove_col_n2, the use of '{n}. stolpec' is acceptable in theory,
+      but in Slovenian, when expressing 'every n-th column', it is more natural to say 'vsak {n}-ti stolpec'
+      with appropriate ordinal inflection. The current form '{n}. stolpec' uses a numeral with a period,
+      which is more typical in lists or labels, not in instructional text. The correct form should be
+      'vsak {n}-ti stolpec' (e.g., 'vsak 3-ti stolpec') to match natural Slovenian usage. The current
+      phrasing is unnatural and not how a teacher would write it.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: op_cmirror, op_remove_col_n2, op_remove_col_other, op_remove_row_other,
+    op_rotate.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: op_rotate
+    from: '- Zavrtite matriko za {degrees} stopinj {degrees, plural, one {} two {} few {} other {}}v smeri
+      urinega kazalca'
+    to: '- Zavrtite matriko za {degrees} {degrees, plural, one {stopinjo} two {stopinji} few {stopinje}
+      other {stopinj}} v smeri urinega kazalca'
+    reason: The plural handling in the Slovenian draft inserts empty strings for different plural forms,
+      but the word 'stopinj' requires correct case and number agreement. The phrase '{degrees, plural,
+      one {} two {} few {} other {}}v smeri urinega kazalca' results in incorrect or awkward placement
+      of 'v smeri urinega kazalca' — it should be outside any plural logic. Also, 'stopinj' is genitive
+      plural, which is correct after a number, but the construction becomes ungrammatical when combined
+      with plural selectors that insert nothing. The back-translation shows incorrect structure due to
+      misplaced modifiers.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: op_cmirror
+    from: '- Zrcalite matriko vzdolž proti diagonale'
+    to: '- Zrcalite matriko vzdolž stranske diagonale'
+    reason: The term 'proti diagonale' is incorrect or unnatural; the proper term should be 'stranske
+      diagonale' or 'kontra diagonale'. 'Proti diagonale' translates literally as 'against diagonal',
+      which is not a standard mathematical term in Slovenian. The correct concept is mirroring along the
+      anti-diagonal or counterdiagonal.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: op_remove_row_other
+    from: '- Odstranite vsako {n}. vrstico {n, plural, one {} two {} few {} other {}} (številčenje od
+      1)'
+    to: '- Odstranite vsako {n}. vrstico (številčenje od 1)'
+    reason: 'The plural selector ''{n, plural, one {} two {} few {} other {}}'' inserts nothing, but it''s
+      redundant and potentially disruptive. In Slovenian, ''vsako {n}. vrstico'' is grammatically correct
+      for all n, so adding plural forms that insert empty strings is unnecessary. However, the real issue
+      is agreement: ''vsako'' (feminine accusative) agrees with ''vrstico'', which is correct. But the
+      plural handling creates suspicion of an attempt to inflect the ordinal, which is not needed. Since
+      no actual text is added, and the sentence remains grammatical, this might be tolerated — but the
+      presence of the plural block suggests an error in intent or potential breakage if localized differently.
+      Given that it doesn''t change output and the examples are fine, it could be considered acceptable,
+      but strictly speaking, including unnecessary plural logic that serves no purpose and may confuse
+      future maintenance is poor practice. However, since the output is correct and natural, and the examples
+      are fine, we might lean toward ''ok: true'' — but the key has two variants (n2 and other), and consistency
+      matters. However, in ''op_remove_row_n2'', there''s no plural logic and it''s correct. The duplication
+      of the same instruction in two keys with different plural handling suggests a structural flaw. But
+      the instruction itself, when rendered, is correct. Therefore, despite awkward implementation, the
+      resulting text is natural and correct. After reconsideration: ok = true.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: op_remove_col_n2
+    from: '- Odstranite vsak {n}. stolpec (številčenje od 1)'
+    to: '- Odstranite vsak drugi stolpec (številčenje od 1)'
+    reason: 'The word ''vsak'' is masculine singular, but ''stolpec'' is masculine, so ''vsak {n}. stolpec''
+      is grammatically correct. However, the issue is with the plural form: for n=2, ''drugi'' would be
+      expected, but here it''s using ''2.'' which is ordinal numeral in digit form. The problem is not
+      grammar but consistency: in ''op_remove_row_n2'', it uses ''vsako'' (feminine) correctly for ''vrstico'',
+      but here ''vsak'' (masculine) is correct for ''stolpec''. So ''vsak {n}. stolpec'' is correct. However,
+      the same plural logic issue as in op_remove_row_other is absent here — this version doesn''t have
+      the plural selector. But the English source for op_remove_col_n2 uses ''{n}-nd'', implying n=2 specifically.
+      The Slovenian uses ''{n}.'', which is fine if n=2, but the placeholder {n} suggests it could be
+      any number, and ''nd'' only applies to 2. So the Slovenian does not reflect that this key is only
+      for n=2. However, the task says ''_n2'' is used when n is 2, so the draft only appears when n=2.
+      Therefore, ''vsak {n}. stolpec'' with n=2 becomes ''vsak 2. stolpec'', which is correct. So it should
+      be acceptable. But the masculine form ''vsak'' is correct. However, in the example, it would be
+      ''Odstranite vsak 2. stolpec'' — this is grammatically correct. So why is it not ok? Actually, it
+      should be ''vsak'' for masculine, yes. But wait: in Slovenian, when saying ''every second column'',
+      we say ''vsak drugi stolpec'', not ''vsak 2. stolpec''. Using a digit ordinal like ''2.'' in place
+      of ''drugi'' is unnatural. The correct phrasing should be ''vsak drugi stolpec'' for n=2. Using
+      ''vsak {n}. stolpec'' for n=2 results in ''vsak 2. stolpec'', which is not idiomatic. The natural
+      way is ''vsak drugi stolpec''. Therefore, using ''{n}.'' with a number is unnatural — it should
+      be spelled out as an ordinal word when possible. Since the placeholder is {n}, and it''s only used
+      when n=2, the translation should be ''drugi'' instead of ''2.''. But the draft uses ''{n}.'' — so
+      it will produce ''2.'', which is not natural Slovenian in this context. Hence, ''Odstranite vsak
+      2. stolpec'' is unnatural. It should be ''Odstranite vsak drugega stolpec'' (accusative). Therefore,
+      the draft is incorrect.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: op_remove_col_other
+    from: '- Odstranite vsak {n}. stolpec {n, plural, one {} two {} few {} other {}} (številčenje od 1)'
+    to: '- Odstranite vsak {n}-ti stolpec (številčenje od 1)'
+    reason: 'Same issue as op_remove_col_n2: ''vsak {n}. stolpec'' produces unidiomatic ''vsak 3. stolpec'',
+      ''vsak 4. stolpec'', etc. In Slovenian, ''every n-th column'' should be ''vsak {n}-ti stolpec''
+      with the ordinal written as a word or properly inflected. But using ''{n}.'' is not natural. Also,
+      the plural selector adds nothing but may interfere. The correct form should use ordinal adjectives
+      like ''tretji'', ''četrti'', etc., but since {n} is a number placeholder, it''s not feasible. However,
+      in technical contexts, ''vsak n-ti stolpec'' is acceptable with ''n'', but for concrete numbers,
+      ''3.'' is not natural. The better solution would be to use ''vsak {n}-ti stolpec'' with formatting,
+      but the draft uses ''{n}.'' which is incorrect. Also, ''vsak'' is masculine singular, but ''stolpec''
+      is masculine, so agreement is fine. But the main issue is the unnatural use of ''{n}.'' instead
+      of an ordinal form. Therefore, the instruction is not natural Slovenian.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: op_remove_col_n2
+    from: '- Odstranite vsak drugi stolpec (številčenje od 1)'
+    to: '- Odstranite vsak {n}. stolpec (1-indexirano)'
+    reason: placeholders [] != English ['n'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: op_cmirror
+    from: '- Zrcalite matriko vzdolž stranske diagonale'
+    to: '- Zrcalite matriko vzdolž kontra diagonale'
+    reason: '"stranske diagonale" is not a standard term; the correct and commonly used term in Slovenian
+      for ''counterdiagonal'' is "kontra diagonal" or "antidiagonal", so "stranska diagonala" is misleading
+      and not technically accurate'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: op_remove_col_other
+    from: '- Odstranite vsak {n}-ti stolpec (številčenje od 1)'
+    to: '- Odstranite vsak {n}. stolpec (1-indexirano)'
+    reason: 'inconsistent ordinal form: "{n}-ti" should be "{n}." to match Slovenian typographical and
+      grammatical conventions for ordinals; it should be "vsak {n}. stolpec" just like in the row version
+      for consistency and correctness'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 3
+question_template: 'Za naslednjo matriko:
+
+  {matrix}
+
+
+  Izvedite naslednje operacije v podanem vrstnem redu:
+
+  - Identitetna transformacija, tj. brez sprememb
+
+  {operations}
+
+  '
+op_rotate: '- Zavrtite matriko za {degrees} {degrees, plural, one {stopinjo} two {stopinji} few {stopinje}
+  other {stopinj}} v smeri urinega kazalca'
+op_hmirror: '- Zrcalite matriko vodoravno (zgoraj-dol)'
+op_vmirror: '- Zrcalite matriko navpično (levo-desno)'
+op_dmirror: '- Zrcalite matriko vzdolž glavne diagonale (transponirajte)'
+op_cmirror: '- Zrcalite matriko vzdolž kontra diagonale'
+op_map: '- Vsak pojav števila {a} zamenjajte s številom {b}'
+op_zero_divisible: '- Vsa elemente, deljive s {k}, nastavite na nič'
+op_crop: '- Obrežite matriko na vrstice {row_start}–{row_end} in stolpce {col_start}–{col_end} (številčenje
+  od 1)'
+op_remove_row_n2: '- Odstranite vsako {n}. vrstico (številčenje od 1)'
+op_remove_row_other: '- Odstranite vsako {n}. vrstico (številčenje od 1)'
+op_remove_col_n2: '- Odstranite vsak {n}. stolpec (1-indexirano)'
+op_remove_col_other: '- Odstranite vsak {n}. stolpec (1-indexirano)'
