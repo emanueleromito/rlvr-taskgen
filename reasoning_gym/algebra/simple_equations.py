@@ -7,6 +7,7 @@ from sympy import Symbol
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "simple_equations"
 
@@ -23,9 +24,11 @@ class SimpleEquationsConfig:
     operators_weights: list[float] = field(default_factory=lambda: [0.4, 0.4, 0.2])  # Weights for each operator
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_terms > 0, "min_terms must be positive"
         assert self.max_terms >= self.min_terms, "max_terms must be >= min_terms"
         assert self.min_value > 0, "min_value must be positive"
@@ -39,11 +42,8 @@ class SimpleEquationsDataset(ProceduralDataset):
     """Generates simple equations with one variable to solve"""
 
     def __init__(self, config: SimpleEquationsConfig):
-        self._prompt_templates = [
-            "Find the value of {variable} in the equation: {equation}",
-            "Solve for {variable}: {equation}",
-            "Determine the value of {variable} that satisfies: {equation}",
-        ]
+        self.templates = load_templates(DATASET_NAME, config.language)
+        self._prompt_templates = self.templates["question_templates"]
         super().__init__(config=config, seed=config.seed, size=config.size)
 
     def __getitem__(self, idx: int) -> dict:

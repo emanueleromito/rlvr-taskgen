@@ -6,6 +6,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "quantum_lock"
 
@@ -17,9 +18,11 @@ class QuantumLockConfig:
     difficulty: int = 10
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.difficulty > 0, "difficulty must be positive"
         assert self.size > 0, "size must be positive"
 
@@ -28,16 +31,8 @@ class QuantumLockDataset(ProceduralDataset):
     """Generates QuantumLock tasks"""
 
     def __init__(self, config: QuantumLockConfig):
-        self._prompt_templates = [
-            """\
-In front of you are some buttons, a light, and a number. The light will toggle between red and green whenever you press a button. Each button performs a mathematical operation to the number, but the operation may depend on the state of the light.
-You must press the shortest correct sequence of buttons to reach the target value. Your answer should be a sequence of buttons separated by '→', for example: A → B → C
-
-Start: {initial_value} ({initial_state})
-Target: {target_value}
-Buttons:
-{buttons}"""
-        ]
+        self.templates = load_templates(DATASET_NAME, config.language)
+        self._prompt_templates = self.templates["question_templates"]
         super().__init__(config=config, seed=config.seed, size=config.size)
 
     def __getitem__(self, idx: int) -> dict:
@@ -230,10 +225,15 @@ Buttons:
     def format_puzzle(self, template, puzzle: dict) -> str:
         return template.format(
             initial_value=puzzle["initial_value"],
-            initial_state=puzzle["initial_state"],
+            initial_state=self.templates[f"state_{puzzle['initial_state']}"],
             target_value=puzzle["target_value"],
             buttons="\n".join(
-                f"{btn['name']}: {btn['type'].title()} {btn['value']} (when {btn['active_state']})"
+                self.templates["button_template"].format(
+                    name=btn["name"],
+                    operation=self.templates[f"operation_{btn['type']}"],
+                    value=btn["value"],
+                    state=self.templates[f"state_{btn['active_state']}"],
+                )
                 for btn in puzzle["buttons"]
             ),
         )

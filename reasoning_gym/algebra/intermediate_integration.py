@@ -6,6 +6,7 @@ import sympy
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "intermediate_integration"
 
@@ -27,6 +28,7 @@ class IntermediateIntegrationConfig:
     )
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     linear_lower_bound: int = 1  # coefficient of linear expression
     linear_upper_bound: int = 10
@@ -44,6 +46,7 @@ class IntermediateIntegrationConfig:
 
     def validate(self) -> None:
         """Validate the configuration parameters of the integral problem"""
+        validate_language(DATASET_NAME, self.language)
         assert len(self.problem_types) == len(
             self.problem_type_weights
         ), "problem_types and problem_type_weights must have the same length"
@@ -68,18 +71,9 @@ class IntermediateIntegrationDataset(ProceduralDataset):
 
     def __init__(self, config: IntermediateIntegrationConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
-        self.prompt_template = [
-            "Find the indefinite integral: ∫ {integrand} dx",
-            "Calculate the antiderivative: ∫ {integrand} dx",
-            "Evaluate the indefinite integral: ∫ {integrand} dx",
-        ]
-        self.added_instruction = """
-When performing calculations, please follow these guidelines:
-Use same variable symbols as given in the question
-1. Use ** instead of ^ to represent exponents. For example, write 7*X**2 instead of 7*X^2.
-2. Always include the * symbol for all multiplication operations in your reasoning steps. For example, write `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` instead of `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C`.
-3. Use `exp(x)` or `E**(x)` for the exponential function (i.e. use capital E for Euler's number).
-"""
+        self.templates = load_templates(DATASET_NAME, config.language)
+        self.prompt_template = self.templates["question_templates"]
+        self.added_instruction = self.templates["answer_instruction"]
 
     def _get_outer_constant(self, rng: random.Random) -> int:
         """Helper to generate signed outer constant from config"""

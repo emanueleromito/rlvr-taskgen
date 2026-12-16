@@ -6,6 +6,7 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "complex_arithmetic"
 
@@ -20,9 +21,11 @@ class ComplexArithmeticConfig:
     operations_weights: list[float] = field(default_factory=lambda: [0.4, 0.4, 0.1, 0.1])
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
 
     def validate(self) -> None:
         """Validate configuration parameters."""
+        validate_language(DATASET_NAME, self.language)
         assert self.max_real >= self.min_real, "max_real must be >= min_real"
         assert self.max_imag >= self.min_imag, "max_imag must be >= min_imag"
         assert all(op in ("+", "-", "*", "/") for op in self.operations), "invalid operator"
@@ -33,11 +36,12 @@ class ComplexArithmeticDataset(ProceduralDataset):
     """Generates complex number arithmetic problems."""
 
     def __init__(self, config: ComplexArithmeticConfig):
+        templates = load_templates(DATASET_NAME, config.language)
         self._prompt_templates = {
-            "+": "Add the complex numbers: ({a}) + ({b})",
-            "-": "Subtract the complex numbers: ({a}) - ({b})",
-            "*": "Multiply the complex numbers: ({a}) × ({b})",
-            "/": "Divide the complex numbers: ({a}) ÷ ({b})",
+            "+": templates["add_template"],
+            "-": templates["subtract_template"],
+            "*": templates["multiply_template"],
+            "/": templates["divide_template"],
         }
         super().__init__(config=config, seed=config.seed, size=config.size)
 

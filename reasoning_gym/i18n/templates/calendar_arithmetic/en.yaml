@@ -1,0 +1,68 @@
+_meta:
+  drafted_by: "upstream:open-thought/reasoning-gym@1ac2f636792062624fcaa3a65dcf03772f79ca33"
+  reviewed_by: "upstream"
+  notes: "Strings moved unchanged from reasoning_gym/arithmetic/calendar_arithmetic.py; f-strings became named placeholders. Weekday/month/ordinal names split out as lists. The scorer parses English weekday names and Yes/No, and metadata stays English (T5)."
+# Name lists: index 0 = Monday / January / first. Shown in questions only; answers stay English.
+weekday_names: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+weekday_names_plural: ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"]
+month_names: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+ordinal_names: ["first", "second", "third", "fourth", "last"]
+# Answer instructions: each is drawn with rng.choice, so every language needs the same number of items in this order (T1)
+day_question_templates:
+  - "Answer with the weekday's name (e.g., Monday, Tuesday, etc.)."
+  - "Provide the full name of the weekday."
+  - "State the weekday (Monday through Sunday)."
+  - "Give the weekday name in full."
+  - "Reply with just the weekday name."
+  - "Write out the full weekday name."
+  - "Respond with the weekday (Monday-Sunday)."
+  - "Answer using the complete weekday name."
+  - "Name the day of the week in full."
+count_question_templates:
+  - "Answer with a number."
+  - "Provide the count as a number."
+  - "Respond with just the number."
+  - "Write the total number."
+  - "Give the count numerically."
+  - "State the amount as a number."
+  - "Reply with the numerical value."
+  - "Express your answer as a number."
+# weekday_offset: 3 templates (rng.choice, 3 items per list in every language)
+offset_forward_templates:
+  - "If today is {weekday}, {month} {day}, {year}, what day of the week will it be in {offset} days? "
+  - "Starting from {weekday}, {month} {day}, {year}, which weekday falls after a {offset}-day jump? "
+  - "Count forward {offset} days from {weekday}, {month} {day}, {year} - what's the weekday? "
+offset_backward_templates:
+  - "If today is {weekday}, {month} {day}, {year}, what day of the week was it {offset} days ago? "
+  - "Starting from {weekday}, {month} {day}, {year}, which weekday was it {offset} days before? "
+  - "Count backward {offset} days from {weekday}, {month} {day}, {year} - what's the weekday? "
+# weekday_of_date: {date_numeric} is month/day/year with two-digit month and day
+weekday_of_date_templates:
+  - "What day of the week was {month} {day}, {year}?"
+  - "On which weekday did {month} {day}, {year} fall?"
+  - "Name the day of the week for {date_numeric}."
+# weekday_of_date_from_first_date: {first_day} is a weekday name
+first_day_templates:
+  - "If the first day of the year was a {first_day}, what day of the week will {month} {day} be? "
+  - "Given that January 1 fell on a {first_day}, which weekday occurs on {month} {day}? "
+  - "In a year where {first_day} is January 1st, name the weekday of {month} {day}. "
+# recurring_event_day: {ordinal} is a name from ordinal_names, {weekday} a weekday name
+recurring_event_templates:
+  - "If a meeting is scheduled on the {ordinal} {weekday} of {month} {year}, on which day of the month does it occur? "
+  - "In {month} {year}, if an event recurs on the {ordinal} {weekday}, what is the date (day of the month) of the event? "
+  - "Determine the day of the month for the {ordinal} {weekday} in {month} {year}. "
+recurring_event_note: "Answer with -1 if the ordinal does not exist in the month."
+# count_days: {weekday_plural} is a plural weekday name, {weekday} the singular
+count_days_templates:
+  - "How many {weekday_plural} are there from {start_weekday}, {start_month} {start_day}, {year} to {end_weekday}, {end_month} {end_day}, {year} (inclusive of both dates)? "
+  - "Count the occurrences of {weekday} from {start_weekday}, {start_month} {start_day} to {end_weekday}, {end_month} {end_day}, {year} (including both start and end dates). "
+  - "Between {start_weekday}, {start_month} {start_day}, {year} and {end_weekday}, {end_month} {end_day}, {year} (counting both dates), how many times does {weekday} occur? "
+count_business_days_templates:
+  - "How many business days (Monday-Friday) are there from {start_weekday}, {start_month} {start_day}, {year} to {end_weekday}, {end_month} {end_day}, {year} (inclusive of both dates)? "
+  - "Count the weekdays (excluding weekends) from {start_weekday}, {start_month} {start_day} to {end_weekday}, {end_month} {end_day}, {year} (including both start and end dates). "
+  - "Between {start_weekday}, {start_month} {start_day}, {year} and {end_weekday}, {end_month} {end_day}, {year} (counting both dates), what's the total count of business days (Monday through Friday)? "
+leap_year_templates:
+  - "Determine if the year {year} is a leap year. "
+  - "Is {year} a leap year? "
+  - "Tell me whether {year} is a leap year. "
+leap_year_note: "Answer with Yes or No."

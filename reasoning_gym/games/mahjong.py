@@ -10,21 +10,7 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
-
-QUESTION_TEMPLATE = """There are several letter cards, and the game rules are as follows:
-1. Initially, there are 13 cards.
-2. Each time, a new card is added, and a result is determined. Then, one card is removed.
-3. When there are two identical cards in hand, and the newly added card is the same as these two cards, the result is determined as "Peng".
-4. If there are two cards in hand such that the new card can form a consecutive letter sequence with these two cards, the result is determined as "Chi". For example: ABC, BCD, CDE, etc.
-5. If the new card does not meet the conditions of 3 and 4, the result is determined as "Pass".
-6. "Peng" takes precedence over "Chi".
-7. The card that is removed does not affect the result determination of the current round.
-
-Your output should be one of the following: "Peng", "Chi", or "Pass" (without quotes).
-
-Now, given the initial cards {cards}, what is the result at the end of performing the following rounds of operations:
-{operations}
-"""
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "mahjong_puzzle"
 
@@ -38,9 +24,11 @@ class MahjongPuzzleConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 1 <= self.min_num_rounds, "min_num_rounds must be greater than 0"
         assert self.min_num_rounds <= self.max_num_rounds, "min_num_rounds must be less than max_num_rounds"
 
@@ -52,6 +40,7 @@ class MahjongPuzzleDataset(ProceduralDataset):
         super().__init__(config=config, seed=config.seed, size=config.size)
         self.vocabulary = list(string.ascii_uppercase)
         self.k = 13
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _get_initial_string(self, rng: Random) -> str:
         """Generate a random string of letters"""
@@ -104,7 +93,7 @@ class MahjongPuzzleDataset(ProceduralDataset):
         return result, rounds
 
     def _get_article(self, card: str) -> str:
-        return "an" if card[0] in "AEIOU" else "a"
+        return self.templates["article_an"] if card[0] in "AEIOU" else self.templates["article_a"]
 
     def __getitem__(self, idx: int) -> dict:
         """Generate a single Mahjong Puzzle question"""
@@ -114,12 +103,18 @@ class MahjongPuzzleDataset(ProceduralDataset):
         num_rounds = rng.randint(self.config.min_num_rounds, self.config.max_num_rounds)
         answer, rounds = self._simulate_game(rng, cards, num_rounds)
         operations = "\n".join(
-            f"Round {i+1}: Add {self._get_article(r['add'])} {r['add']} card and remove {self._get_article(r['remove'])} {r['remove']} card."
+            self.templates["round_template"].format(
+                round=i + 1,
+                add_article=self._get_article(r["add"]),
+                add=r["add"],
+                remove_article=self._get_article(r["remove"]),
+                remove=r["remove"],
+            )
             for i, r in enumerate(rounds)
         )
 
         return {
-            "question": QUESTION_TEMPLATE.format(cards=cards, operations=operations),
+            "question": self.templates["question_template"].format(cards=cards, operations=operations),
             "answer": answer,
             "metadata": {
                 "source_dataset": DATASET_NAME,

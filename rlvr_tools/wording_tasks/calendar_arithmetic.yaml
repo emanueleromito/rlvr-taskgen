@@ -1,0 +1,25 @@
+# Context for the wording harness (WORDING.md). Sent to the model in English; not task wording.
+notes: >
+  Calendar questions about the year 2022 (and leap-year questions about nearby years). A question is
+  one question template followed by one answer instruction (day_question_templates for weekday
+  answers, count_question_templates for numeric answers), joined by a single space. Question
+  templates end with a trailing space where the original does; keep it. Lists must keep their length
+  and order (the same index is drawn in every language).
+  Name lists (weekday_names from Monday, weekday_names_plural, month_names from January,
+  ordinal_names first/second/third/fourth/last): translate each entry into the standard name in the
+  target language; they are inserted into the question templates, so give the form that fits there
+  (nominative unless the target grammar needs more; avoid forms that need a different case per
+  template). {weekday}, {start_weekday}, {end_weekday}, {first_day}, {month}, {start_month},
+  {end_month}, {ordinal} come from these lists. {day}, {start_day}, {end_day}, {year}, {offset} are plain
+  integers (day of month, year such as 2022, number of days); write them with digits, no thousands
+  separators. {offset} is a day count that a noun ("days") agrees with, so a plural block may be
+  used. {date_numeric} is a numeric date in the fixed layout month/day/year with two-digit month and
+  day, for example "05/23/2022"; keep it verbatim and do not reorder it.
+  The scorer reads the answer as an English weekday name ("Monday" ... "Sunday"), as an integer, or as
+  the English words "Yes" / "No" (leap year). So every answer instruction that asks for a weekday
+  name must say that the answer is written as the English weekday name (Monday, Tuesday, ...), and
+  leap_year_note must say to answer with the English words Yes or No. Keep "-1" in
+  recurring_event_note. Numeric answers use plain digits.
+samples:
+  - {weekday: "Tuesday", month: "April", day: 5, year: 2022, offset: 95, date_numeric: "04/05/2022", first_day: "Thursday", ordinal: "last", start_weekday: "Sunday", start_month: "February", start_day: 27, end_weekday: "Wednesday", end_month: "March", end_day: 2, weekday_plural: "Fridays"}
+  - {weekday: "Saturday", month: "May", day: 23, year: 2022, offset: 98, date_numeric: "05/23/2022", first_day: "Monday", ordinal: "third", start_weekday: "Saturday", start_month: "June", start_day: 11, end_weekday: "Monday", end_month: "June", end_day: 27, weekday_plural: "Fridays"}

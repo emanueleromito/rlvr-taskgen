@@ -12,14 +12,7 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
-
-QUESTION_TEMPLATE = """There are a total of {num_courses} courses you have to take, labeled from 0 to {last_index}.
-
-You are given the following list of prerequisites, where prerequisites[i] = (a_i, b_i) indicates that you must first take course b_i if you want to take course a_i:
-{prerequisites}
-
-Return True if you can finish all courses considering the prerequisites, or False otherwise.
-"""
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "course_schedule"
 
@@ -38,9 +31,11 @@ class CourseScheduleConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert (
             3 <= self.min_num_courses <= self.max_num_courses
         ), "min_num_courses must be between 3 and max_num_courses"
@@ -58,6 +53,7 @@ class CourseScheduleDataset(ProceduralDataset):
 
     def __init__(self, config: CourseScheduleConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _can_finish(self, num_courses: int, prerequisites: list[list[int]]) -> bool:
         adj = defaultdict(list)
@@ -127,7 +123,7 @@ class CourseScheduleDataset(ProceduralDataset):
         answer = self._can_finish(num_courses, prerequisites)
 
         return {
-            "question": QUESTION_TEMPLATE.format(
+            "question": self.templates["question_template"].format(
                 num_courses=num_courses,
                 last_index=num_courses - 1,
                 prerequisites=str(prerequisites),

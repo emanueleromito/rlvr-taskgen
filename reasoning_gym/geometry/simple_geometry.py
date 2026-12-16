@@ -4,6 +4,7 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "simple_geometry"
 
@@ -22,11 +23,13 @@ class SimpleGeometryConfig:
     max_angle: int = 170  # Maximum angle (in degrees) for each of the first (N-1) angles
     seed: Optional[int] = None  # Random seed
     size: int = 100  # Number of geometry tasks to generate
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
 
     def validate(self) -> None:
         """
         Validate configuration parameters.
         """
+        validate_language(DATASET_NAME, self.language)
         assert self.min_sides >= 3, "min_sides must be at least 3 (triangle)."
         assert self.max_sides >= self.min_sides, "max_sides must be >= min_sides."
         assert 0 < self.min_angle < 180, "min_angle must be in (0, 180)."
@@ -45,27 +48,7 @@ class SimpleGeometryDataset(ProceduralDataset):
     """
 
     def __init__(self, config: SimpleGeometryConfig):
-        self._prompt_templates = [
-            (
-                "Given a convex polygon with {n_sides} sides, its first {n_minus_1} interior angles "
-                "are: {angle_list}. What is the measure of the remaining interior angle (in degrees)?"
-                "Return only the angle as your answer."
-                "Do not give the units in your answer."
-            ),
-            (
-                "A convex polygon has {n_sides} sides. The measures of "
-                "the first {n_minus_1} interior angles are: {angle_list}. "
-                "Find the measure of the last interior angle."
-                "Return only the angle as your answer."
-                "Do not give the units in your answer."
-            ),
-            (
-                "Consider a convex {n_sides}-gon whose first {n_minus_1} interior angles "
-                "are: {angle_list}. Determine the measure of the remaining angle."
-                "Return only the angle as your answer."
-                "Do not give the units in your answer."
-            ),
-        ]
+        self._prompt_templates = load_templates(DATASET_NAME, config.language)["question_templates"]
         super().__init__(config=config, seed=config.seed, size=config.size)
 
     def __getitem__(self, idx: int) -> dict:

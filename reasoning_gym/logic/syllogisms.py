@@ -6,6 +6,7 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 from ..utils import StrEnum
 
 DATASET_NAME = "syllogism"
@@ -48,9 +49,11 @@ class SyllogismConfig:
 
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert any(
             [self.allow_all, self.allow_no, self.allow_some, self.allow_some_not]
         ), "At least one quantifier type must be allowed"
@@ -107,6 +110,7 @@ class SyllogismDataset(ProceduralDataset):
     def __init__(self, config: SyllogismConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
         self.terms = self.DEFAULT_TERMS
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _get_allowed_quantifiers(self) -> list[Quantifier]:
         """Get list of allowed quantifiers based on config"""
@@ -244,10 +248,13 @@ class SyllogismDataset(ProceduralDataset):
 
     def _format_quantifier_statement(self, quantifier: Quantifier, subject: Term, predicate: Term) -> str:
         """Format a quantified statement in natural language"""
-        if quantifier == Quantifier.SOME_NOT:
-            return f"Some {subject.plural} are not {predicate.plural}"
-        else:
-            return f"{quantifier.value} {subject.plural} are {predicate.plural}"
+        key = {
+            Quantifier.ALL: "statement_all",
+            Quantifier.NO: "statement_no",
+            Quantifier.SOME: "statement_some",
+            Quantifier.SOME_NOT: "statement_some_not",
+        }[quantifier]
+        return self.templates[key].format(subject=subject.plural, predicate=predicate.plural)
 
     def _check_logical_equivalence(
         self, premise: tuple[Quantifier, Term, Term], conclusion: tuple[Quantifier, Term, Term]
@@ -364,13 +371,8 @@ class SyllogismDataset(ProceduralDataset):
             conclusion_text = self._format_quantifier_statement(conclusion[0], conclusion[1], conclusion[2])
             is_valid = self._check_logical_equivalence(premise, conclusion)
 
-            question = (
-                f"Consider these statements:\n"
-                f"1. {premise1_text}\n"
-                f"2. {premise2_text}\n\n"
-                f"Does it logically follow that:\n"
-                f"{conclusion_text}?\n"
-                f"(Answer Yes or No)"
+            question = self.templates["question_template"].format(
+                premise1=premise1_text, premise2=premise2_text, conclusion=conclusion_text
             )
 
             return {
@@ -418,13 +420,8 @@ class SyllogismDataset(ProceduralDataset):
         premise2_text = self._format_quantifier_statement(premise2[0], premise2[1], premise2[2])
         conclusion_text = self._format_quantifier_statement(conclusion[0], conclusion[1], conclusion[2])
 
-        question = (
-            f"Consider these statements:\n"
-            f"1. {premise1_text}\n"
-            f"2. {premise2_text}\n\n"
-            f"Does it logically follow that:\n"
-            f"{conclusion_text}?\n"
-            f"(Answer Yes or No)"
+        question = self.templates["question_template"].format(
+            premise1=premise1_text, premise2=premise2_text, conclusion=conclusion_text
         )
 
         return {

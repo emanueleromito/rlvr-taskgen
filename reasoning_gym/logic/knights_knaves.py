@@ -9,6 +9,7 @@ import numpy as np
 from reasoning_gym.factory import ProceduralDataset, register_dataset
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "knights_knaves"
 
@@ -78,35 +79,6 @@ KNIGHT_KNAVE_PAIRS = [
 
 VALID_ROLES = {pair[i].split()[1] for pair in KNIGHT_KNAVE_PAIRS for i in range(2)}
 
-PREFIX = (
-    "A very special island is inhabited only by {knight}s and {knave}s. "
-    + "{Knight}s always tell the truth, and {knave}s always lie. "
-)
-
-POSTFIX = "So who is {a_knight} and who is {a_knave}?"
-
-TEMPLATES = [
-    "{name} said that {content}.",
-    "{name} told you that {content}.",
-    '{name} said, "{content}."',
-    '{name} stated, "{content}".',
-    'According to {name}, "{content}".',
-    'In {name}\'s words: "{content}".',
-    '{name} remarked, "{content}".',
-    '"{content}," {name} declared.',
-    '{name} was heard saying, "{content}".',
-    "{name} expressed that {content}.",
-    '"{content}" - {name}.',
-    'As {name} put it, "{content}".',
-    '{name} asserted: "{content}".',
-    '"{content}," {name} mentioned.',
-    '{name} commented, "{content}".',
-    'In a statement by {name}: "{content}".',
-    '{name} noted, "{content}".',
-    '"{content}," {name} claimed.',
-]
-
-
 @dataclass
 class KnightsKnavesConfig:
     """
@@ -124,8 +96,10 @@ class KnightsKnavesConfig:
     width_constraint: int = 2
     size: int = 500
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
+        validate_language(DATASET_NAME, self.language)
         assert 1 <= self.n_people, "Number of people must be at least 1"
         assert 1 <= self.depth_constraint, "Depth constraint must be at least 1"
         assert 1 <= self.width_constraint, "Width constraint must be at least 1"
@@ -216,7 +190,8 @@ class KKProblemSampler:
 
 
 class KKProblemFormatter:
-    def __init__(self, rand_seed, problem):
+    def __init__(self, rand_seed, problem, templates):
+        self.templates = templates
         self.rng = np.random.default_rng(rand_seed)
         self.problem = problem
 
@@ -234,36 +209,48 @@ class KKProblemFormatter:
         knight_knave["Knight"] = knight_knave["knight"].capitalize()
         knight_knave["Knave"] = knight_knave["knave"].capitalize()
 
-        text = PREFIX.format(**knight_knave)
-        text += f"You meet {n_people} inhabitants: "
-        text += ", ".join(names[:-1]) + ", and " + names[-1] + "."
+        plural_forms = {
+            "knights": knight_knave["knight"] + "s",
+            "knaves": knight_knave["knave"] + "s",
+            "Knights": knight_knave["Knight"] + "s",
+            "Knaves": knight_knave["Knave"] + "s",
+        }
+        text = self.templates["intro"].format(**knight_knave, **plural_forms)
+        text += self.templates["meet"].format(n_people=n_people, head=", ".join(names[:-1]), last=names[-1])
 
         text_statements = []
         for i, stmt in enumerate(statements):
-            tmpl = self.rng.choice(TEMPLATES)
+            tmpl = self.rng.choice(self.templates["statement_templates"])
             content = self._format_statement(names, knight_knave, stmt)
             text_statements.append(" " + tmpl.format(name=names[i], content=content))
 
         text += "".join(text_statements)
-        text += " " + POSTFIX.format(**knight_knave)
-        format = ", ".join(f"{name} is a {knight_knave['knight']}/{knight_knave['knave']}" for name in names[:-1])
+        text += " " + self.templates["question"].format(**knight_knave)
+        item_tmpl = self.templates["format_item"]
+        format = ", ".join(
+            item_tmpl.format(name=name, knight=knight_knave["knight"], knave=knight_knave["knave"])
+            for name in names[:-1]
+        )
         if len(names) > 1:
-            format += f", and {names[-1]} is a {knight_knave['knight']}/{knight_knave['knave']}"
+            format = self.templates["format_multi"].format(
+                head=format,
+                last=item_tmpl.format(name=names[-1], knight=knight_knave["knight"], knave=knight_knave["knave"]),
+            )
         else:
-            format = f"{names[0]} is a {knight_knave['knight']}/{knight_knave['knave']}"
+            format = item_tmpl.format(name=names[0], knight=knight_knave["knight"], knave=knight_knave["knave"])
 
-        text += f' (Format your answer like: "{format}")'
+        text += self.templates["format_hint"].format(format=format)
 
         if self.problem["solution"] is None:
-            solution_text = "No valid solution exists."
+            solution_text = self.templates["answer_no_solution"]
         else:
             solution_stmts = []
             for name, indicator in zip(names, self.problem["solution"]):
                 if indicator:
-                    solution_stmts.append(name + " is " + knight_knave["a_knight"])
+                    solution_stmts.append(self.templates["answer_person_is"].format(name=name, role=knight_knave["a_knight"]))
                 else:
-                    solution_stmts.append(name + " is " + knight_knave["a_knave"])
-            solution_text = ", ".join(solution_stmts[:-1]) + ", and " + solution_stmts[-1] + "."
+                    solution_stmts.append(self.templates["answer_person_is"].format(name=name, role=knight_knave["a_knave"]))
+            solution_text = self.templates["answer_list"].format(head=", ".join(solution_stmts[:-1]), last=solution_stmts[-1])
         return {
             "quiz": text,
             "names": names,
@@ -302,7 +289,7 @@ class KKProblemFormatter:
                 inner_content = self._format_statement(names, knight_knave, statement[1], depth + 1)
                 if statement[1][0] not in ("telling-truth", "lying"):
                     inner_content = f"({inner_content})"
-                return f"it is not the case that {inner_content}"
+                return self.templates["stmt_not"].format(inner=inner_content)
 
         # Handle AND/OR
         if statement[0] in ["and", "or"]:
@@ -313,7 +300,7 @@ class KKProblemFormatter:
                 if sub_stmt[0] not in ("telling-truth", "lying"):
                     sub_content = f"({sub_content})"
                 formatted_substmts.append(sub_content)
-            connector = f" {statement[0]} "
+            connector = self.templates[f"stmt_connector_{statement[0]}"]
             return connector.join(formatted_substmts)
 
         # Handle implication
@@ -327,7 +314,7 @@ class KKProblemFormatter:
             if statement[2][0] not in ("telling-truth", "lying"):
                 consequent = f"({consequent})"
 
-            return f"if {antecedent} then {consequent}"
+            return self.templates["stmt_implies"].format(antecedent=antecedent, consequent=consequent)
 
         # Handle biconditional
         if statement[0] == "<=>":
@@ -340,18 +327,16 @@ class KKProblemFormatter:
             if statement[2][0] not in ("telling-truth", "lying"):
                 right = f"({right})"
 
-            return f"{left} if and only if {right}"
+            return self.templates["stmt_iff"].format(left=left, right=right)
 
         # This should not happen with well-formed statements
         raise ValueError(f"Unknown statement type: {statement[0]}")
 
     def _format_knight_knave(self, names, knight_knave, statement, negation=False):
         assert statement[0] in ("telling-truth", "lying")
-        text = names[statement[1]] + " is "
-        if negation:
-            text += "not "
-        text += {"telling-truth": knight_knave["a_knight"], "lying": knight_knave["a_knave"]}[statement[0]]
-        return text
+        role = {"telling-truth": knight_knave["a_knight"], "lying": knight_knave["a_knave"]}[statement[0]]
+        key = "stmt_person_is_not" if negation else "stmt_person_is"
+        return self.templates[key].format(name=names[statement[1]], role=role)
 
 
 class KnightsKnavesDataset(ProceduralDataset):
@@ -375,6 +360,7 @@ class KnightsKnavesDataset(ProceduralDataset):
 
     def __init__(self, config: KnightsKnavesConfig):
         super().__init__(config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     @staticmethod
     def find_solution(statements):
@@ -451,7 +437,7 @@ class KnightsKnavesDataset(ProceduralDataset):
         problem = problems[0]
 
         # Format the problem
-        formatter = KKProblemFormatter(rand_seed=rng.randint(0, 2**32), problem=problem)
+        formatter = KKProblemFormatter(rand_seed=rng.randint(0, 2**32), problem=problem, templates=self.templates)
         formatted = formatter.format_problem()
 
         # Prepare the return dictionary

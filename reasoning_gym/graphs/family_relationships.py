@@ -5,6 +5,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 from ..utils import StrEnum
 
 DATASET_NAME = "family_relationships"
@@ -166,9 +167,11 @@ class FamilyRelationshipsConfig:
     )
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_family_size >= 3, "min_family_size must be at least 3"
         assert self.max_family_size >= self.min_family_size, "max_family_size must be >= min_family_size"
         assert len(self.male_names) > 0, "must provide male names"
@@ -179,11 +182,7 @@ class FamilyRelationshipsDataset(ProceduralDataset):
     """Generates family relationship reasoning tasks"""
 
     def __init__(self, config: FamilyRelationshipsConfig):
-        self._templates = [
-            "What is {person1} to {person2}? Respond only with the word that describes their relationship.",
-            "How is {person1} related to {person2}? Provide the relationship in one word.",
-            "What relation is {person1} to {person2}? Answer with a single word.",
-        ]
+        self.templates = load_templates(DATASET_NAME, config.language)
         super().__init__(config=config, seed=config.seed, size=config.size)
 
     def __getitem__(self, idx: int) -> dict:
@@ -199,7 +198,7 @@ class FamilyRelationshipsDataset(ProceduralDataset):
         story = self._generate_story(family)
 
         # Format question
-        question = rng.choice(self._templates).format(person1=person1.name, person2=person2.name)
+        question = rng.choice(self.templates["question_templates"]).format(person1=person1.name, person2=person2.name)
 
         return {
             "question": f"{story}\n\n{question}",
@@ -351,7 +350,7 @@ class FamilyRelationshipsDataset(ProceduralDataset):
         # Describe marriages and children for each couple
         described_children = set()  # Track which children have been described
         for person1, person2 in couples:
-            story_parts.append(f"{person1.name} is married to {person2.name}.")
+            story_parts.append(self.templates["story_married"].format(person1=person1.name, person2=person2.name))
 
             # Only describe children once per couple
             children = [c for c in person1.children if c not in described_children]
@@ -360,11 +359,10 @@ class FamilyRelationshipsDataset(ProceduralDataset):
                 described_children.update(children)  # Mark these children as described
 
                 if len(children_names) == 1:
-                    story_parts.append(f"They have a child called {children_names[0]}.")
+                    story_parts.append(self.templates["story_child"].format(child=children_names[0]))
                 else:
                     *first, last = children_names
-                    children_str = ", ".join(first) + f" and {last}"
-                    story_parts.append(f"They have children called {children_str}.")
+                    story_parts.append(self.templates["story_children"].format(first=", ".join(first), last=last))
 
         return " ".join(story_parts)
 

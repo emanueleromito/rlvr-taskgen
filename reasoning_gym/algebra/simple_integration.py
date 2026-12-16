@@ -7,6 +7,7 @@ import sympy
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "simple_integration"
 
@@ -23,9 +24,11 @@ class SimpleIntegrationConfig:
     symbols: tuple = ("x", "X")
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate the configuration parameters of the integral proble"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_bounds > 0, "min_bounds must be positive"
         assert self.max_bounds >= self.min_bounds, "max_bounds must be >= min_bounds"
         assert self.min_terms >= 0, "min_terms must be positive"
@@ -39,16 +42,9 @@ class SimpleIntegrationDataset(ProceduralDataset):
     """Generates simple integration problems with one variable"""
 
     def __init__(self, config: SimpleIntegrationConfig):
-        self._prompt_templates = [
-            "Find the indefinite integral: ∫ {integrand} dx",
-            "Calculate the antiderivative: ∫ {integrand} dx",
-            "Evaluate the indefinite integral: ∫ {integrand} dx",
-        ]
-        self.added_instruction = """
-When performing calculations, please follow these guidelines:
-1. Use ** instead of ^ to represent exponents. For example, write 7*X**2 instead of 7*X^2.
-2. Always include the * symbol for all multiplication operations in your reasoning steps. For example, write `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` instead of `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C`.
-"""
+        self.templates = load_templates(DATASET_NAME, config.language)
+        self._prompt_templates = self.templates["question_templates"]
+        self.added_instruction = self.templates["answer_instruction"]
         super().__init__(config=config, seed=config.seed, size=config.size)
 
     def _generate_coefficient(self, rng: random.Random) -> Fraction:

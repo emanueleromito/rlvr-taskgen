@@ -9,32 +9,7 @@ import numpy as np
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
-
-BOXNET_PROMPT = """
-You are a central planner tasked with directing agents in a grid-like field to move colored boxes to their corresponding color-coded targets.
-Each agent occupies a 1x1 square and can only interact with objects within its square. Agents can move a box to an adjacent square or
-directly to a target square of the same color. A square may contain multiple boxes and targets. The squares are identified by their center
-coordinates (e.g., square[0.5, 0.5]). Actions are formatted as: move(box_color, destination), where box_color is the color of the box and
-destination is either a target of the same color or an adjacent square. Your objective is to create a sequence of action plans that instructs
-each agent to match all boxes to their color-coded targets in the most efficient manner.
-
-Please adhere to the following rules when specifying your action plan:
-1. Single Action per Agent: Assign only one action to each agent at a time. However, the final answer shoule be a list of action plans for multiple steps.
-2. Unique Agent Keys: Use unique keys for each agent in the JSON format action plan. The key should be the agent's coordinates in the format "Agent[x, y]".
-3. Prioritize Matching Boxes to Targets: Always prioritize actions that will match a box to its target over moving a box to an adjacent square.
-4. Sequential Action Planning: The whole returned answer should be a list of action plans for multiple steps, do not just return one step plan.
-5. Clear Formatting: Ensure the action plan is clearly formatted in JSON, with each agent's action specified as a key-value pair.
-6. Conflict Resolution: Ensure that no two agents are assigned actions that would interfere with each other.
-7. Optimize Efficiency: Aim to minimize the number of moves required to match all boxes with their targets.
-
-Here is the format for your action plan:
-Please provide your final answer as a list of action dictionaries.
-For example:
-```json
-[{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}, {"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}, {...}...]
-```
-Include an agent in the action plan only if it has a task to perform next.
-"""
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "boxnet"
 
@@ -103,9 +78,11 @@ class BoxnetConfig:
     colour_list: list[str] = field(default_factory=lambda: ["red", "blue", "green"])
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.size > 0, "size must be greater than 0"
         assert self.min_row_num > 0, "min_row_num must be greater than 0"
         assert self.max_row_num > 0, "max_row_num must be greater than 0"
@@ -119,6 +96,7 @@ class BoxnetConfig:
 class BoxnetDataset(ProceduralDataset):
     def __init__(self, config: BoxnetConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict:
         rng = random.Random(self.seed + idx)
@@ -128,7 +106,7 @@ class BoxnetDataset(ProceduralDataset):
         pg_dict_initial = copy.deepcopy(pg_dict)
 
         state_update_prompt = self.state_update_func(row_num, column_num, pg_dict_initial)
-        question = BOXNET_PROMPT + "\n\n" + "The current left boxes and agents are: " + state_update_prompt + "\n"
+        question = self.templates["question_template"].format(state_update_prompt=state_update_prompt)
         return {
             "question": question,
             "answer": None,
@@ -191,14 +169,15 @@ class BoxnetDataset(ProceduralDataset):
                 square_item_list = pg_dict[str(i + 0.5) + "_" + str(j + 0.5)]
                 square_item_only_box = [item for item in square_item_list if item[:3] == "box"]
                 surround_index_list = self.surround_index_func(pg_row_num, pg_column_num, i, j)
-                state_update_prompt += f"Agent[{i+0.5}, {j+0.5}]: I am in square[{i+0.5}, {j+0.5}], I can observe {square_item_list}, I can do "
                 action_list = []
                 for box in square_item_only_box:
                     for surround_index in surround_index_list:
                         action_list.append(f"move({box}, square{surround_index})")
                     if "target" + box[3:] in square_item_list:
                         action_list.append(f"move({box}, target{box[3:]})")
-                state_update_prompt += f"{action_list}\n"
+                state_update_prompt += self.templates["agent_state_template"].format(
+                    row=i + 0.5, column=j + 0.5, items=square_item_list, actions=action_list
+                )
         return state_update_prompt
 
     def score_answer(self, answer: str | None, entry: dict[str, Any]) -> float:

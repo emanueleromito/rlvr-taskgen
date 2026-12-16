@@ -6,6 +6,7 @@ from typing import Any, Optional
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..data import read_data_file
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 _EMOJIS = [
     "😀",
@@ -119,39 +120,6 @@ _EMOJIS = [
     "🤍",
 ]
 
-# Keep the hint function in a separate variable to control the visibility of the hint
-hint_function = """Here is a hint:
-```python
-def variance_selector_to_byte(variation_selector):
-    variation_selector_codepoint = ord(variation_selector)
-    if 0xFE00 <= variation_selector_codepoint <= 0xFE0F:
-        return variation_selector_codepoint - 0xFE00
-    elif 0xE0100 <= variation_selector_codepoint <= 0xE01EF:
-        return variation_selector_codepoint - 0xE0100 + 16
-    else:
-        return None
-
-def decode(encoded_sentence):
-    decoded_bytes = []
-    variation_selectors_part = encoded_sentence[1:]
-    for char in variation_selectors_part:
-        byte_val = variance_selector_to_byte(char)
-        if byte_val is not None:
-            decoded_bytes.append(byte_val)
-    return bytes(decoded_bytes).decode('utf-8')
-```
-"""
-
-
-QUESTION_TEMPLATE = """The following emoji is encoded with a sentence.
-
-Decode the following sentence from the emoji: {sentence}
-
-{hint_function}
-
-Return the secret sentence as your final answer.
-"""
-
 DATASET_NAME = "emoji_mystery"
 
 
@@ -163,8 +131,10 @@ class EmojiMysteryConfig:
     seed: Optional[int] = None
     min_words_in_sentence: int = 3
     max_words_in_sentence: int = 35
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
+        validate_language(DATASET_NAME, self.language)
         assert self.min_words_in_sentence > 0, "min_words_in_sentence must be positive"
         assert (
             self.max_words_in_sentence >= self.min_words_in_sentence
@@ -175,6 +145,7 @@ class EmojiMysteryConfig:
 class EmojiMysteryDataset(ProceduralDataset):
     def __init__(self, config: EmojiMysteryConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
         text = read_data_file("in_the_year_2889.txt")
         self.emojis = _EMOJIS
         self.sentences = [
@@ -190,7 +161,9 @@ class EmojiMysteryDataset(ProceduralDataset):
         secret_emoji = rng.choice(self.emojis)
         secret_sentence = rng.choice(self.sentences).strip().replace("\n", " ")
         encoded_sentence = self.encode(secret_sentence, secret_emoji)
-        question = QUESTION_TEMPLATE.format(sentence=encoded_sentence, hint_function=hint_function)
+        question = self.templates["question_template"].format(
+            sentence=encoded_sentence, hint_function=self.templates["hint_function"]
+        )
         return {
             "question": question,
             "answer": secret_sentence,

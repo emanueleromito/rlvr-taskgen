@@ -1,0 +1,21 @@
+# Context for the wording harness (WORDING.md). Sent to the model in English; not task wording.
+notes: >
+  Multi-agent box-moving planner. question_template is the full instructions followed by the current
+  state; its only placeholder is {state_update_prompt} (the agent lines, built from agent_state_template).
+  IMPORTANT: question_template goes through Python str.format, so every literal curly brace in the JSON
+  example must stay DOUBLED ({{ and }}); only {state_update_prompt} is a single-brace placeholder.
+  The following are machine-read and must stay exactly as in English, in the instructions, the rules
+  and the JSON example: the action format move(box_color, destination); the agent keys "Agent[x, y]";
+  the square names square[0.5, 0.5] (numbers with a decimal point); the object names box_<colour> and
+  target_<colour> (box_red, target_blue, ...; colours are English identifiers red, blue, green); the
+  JSON syntax and the ```json code fence. The answer is a JSON list of dictionaries mapping agent keys to
+  action strings; say that it must use exactly this English format; translate only the explanatory
+  sentences and the rules 1-7. Keep the rule numbering and the leading and trailing newlines.
+  agent_state_template describes one grid square: {row} and {column} are the square centre coordinates
+  (decimal numbers like 0.5, 1.5; keep the point), {items} is a Python list of what the agent sees
+  (['box_red', 'target_red'], may be empty []), {actions} is a Python list of possible actions
+  (['move(box_red, square[0.5, 1.5])'], may be empty []). Keep "Agent[{row}, {column}]" and
+  "square[{row}, {column}]" literally; the sentence ends with a line break.
+samples:
+  - {state_update_prompt: "Agent[0.5, 0.5]: I am in square[0.5, 0.5], I can observe ['target_red', 'target_blue', 'box_green'], I can do ['move(box_green, square[0.5, 1.5])']\nAgent[0.5, 1.5]: I am in square[0.5, 1.5], I can observe ['box_red', 'box_blue', 'target_green'], I can do ['move(box_red, square[0.5, 0.5])', 'move(box_blue, square[0.5, 0.5])']\n"}
+  - {row: 1.5, column: 1.5, items: "['target_green']", actions: "[]"}

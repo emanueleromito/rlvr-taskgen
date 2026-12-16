@@ -4,6 +4,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "needle_haystack"
 
@@ -16,9 +17,11 @@ class NeedleHaystackConfig:
     max_num_statements: int = 100
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_num_statements > 0, "min_num_statements must be greater than 0"
         assert (
             self.max_num_statements >= self.min_num_statements
@@ -78,6 +81,7 @@ class NeedleHaystackDataset(ProceduralDataset):
 
     def __init__(self, config: NeedleHaystackConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict:
         """Generate a single NeedleHaystack task
@@ -97,8 +101,10 @@ class NeedleHaystackDataset(ProceduralDataset):
 
         stack_text = ""
         for triplet in stack["triplets"]:
-            stack_text = stack_text + f"{triplet[0]} {triplet[1]} {triplet[2]}. "
-        question = f"Who {stack['needle'][1]} {stack['needle'][2]}? Reply only with a name."
+            stack_text = stack_text + self.templates["statement_template"].format(
+                name=triplet[0], verb=triplet[1], subject=triplet[2]
+            )
+        question = self.templates["question_template"].format(verb=stack["needle"][1], subject=stack["needle"][2])
 
         full_text = stack_text + "\n" + question
 

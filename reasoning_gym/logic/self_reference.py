@@ -4,6 +4,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "self_reference"
 
@@ -26,7 +27,7 @@ def is_composite(n):
     return n > 1 and not is_prime(n)
 
 
-def generate_dynamic_puzzle(difficulty, rng):
+def generate_dynamic_puzzle(difficulty, rng, templates=None):
     """
     Dynamically generates a 7-statement self-referential puzzle.
 
@@ -58,6 +59,8 @@ def generate_dynamic_puzzle(difficulty, rng):
               - 'intended_assignment': the intended truth values (list of 7 booleans),
               - 'intended_T': the intended number of true statements.
     """
+    if templates is None:
+        templates = load_templates(DATASET_NAME, DEFAULT_LANGUAGE)
     n = 7
 
     # Choose an intended number of true statements, T, from 1 to 6 (nontrivial).
@@ -174,13 +177,13 @@ def generate_dynamic_puzzle(difficulty, rng):
 
     # Now build the text for each statement.
     statements_text = [
-        f"Statement 1: 'At least {a_param} of these 7 statements are true.'",
-        f"Statement 2: 'At most {b_param} of these 7 statements are false.'",
-        f"Statement 3: 'Exactly {c_param} of these 7 statements are true.'",
-        f"Statement 4: 'Exactly {d_param} of these 7 statements are false.'",
-        "Statement 5: 'Either Statement 3 or Statement 4 is true, but not both.'",
-        "Statement 6: 'The number of true statements is a prime number.'",
-        "Statement 7: 'The number of false statements is a composite number.'",
+        templates["statement_1"].format(a=a_param),
+        templates["statement_2"].format(b=b_param),
+        templates["statement_3"].format(c=c_param),
+        templates["statement_4"].format(d=d_param),
+        templates["statement_5"],
+        templates["statement_6"],
+        templates["statement_7"],
     ]
 
     return {
@@ -310,9 +313,11 @@ class SelfReferenceConfig:
     difficulty: int = 5
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 1 <= self.difficulty <= 10, "difficulty must be between 1 and 10"
 
 
@@ -321,6 +326,7 @@ class SelfReferenceDataset(ProceduralDataset):
 
     def __init__(self, config: SelfReferenceConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict:
         """Generate a single SelfReference task
@@ -335,11 +341,8 @@ class SelfReferenceDataset(ProceduralDataset):
         difficulty = self.config.difficulty
 
         # Generate puzzle
-        puzzle = generate_dynamic_puzzle(difficulty, rng)
-        puzz_s = (
-            "Given the truthfulness of these statements, please tell me the number of possible solutions: \n"
-            + print_puzzle_dynamic(puzzle)
-        )
+        puzzle = generate_dynamic_puzzle(difficulty, rng, self.templates)
+        puzz_s = self.templates["question_intro"] + print_puzzle_dynamic(puzzle)
 
         # Solve puzzle
         solutions = solve_puzzle_dynamic(puzzle)

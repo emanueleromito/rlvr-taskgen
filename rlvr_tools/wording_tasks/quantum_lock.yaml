@@ -1,0 +1,18 @@
+# Context for the wording harness (WORDING.md). Sent to the model in English; not task wording.
+notes: >
+  Button puzzle with a light that toggles between red and green on every press. Start value is 0 and
+  the light starts red. Each button applies an operation to the number (add, subtract or multiply by a
+  small integer) and may only work in one light state, or in "any" state. The solver must give the
+  shortest sequence of buttons. {initial_value} is the start number, {initial_state} the starting
+  light colour word, {target_value} the target, {buttons} the button lines, one per line, each made
+  from button_template. In button_template {name} is the button letter (A, B or C: keep as is),
+  {operation} is operation_add / operation_subtract / operation_multiply (a verb in command form, as
+  in "Add 2"), {value} a small integer, {state} is state_red / state_green / state_any (the light state
+  in which the button works; "any" = in every state). The words red and green in the instruction and the
+  state_red / state_green values must use the same two colour words. The answer format is button letters
+  separated by the arrow character '→' ("A → B → C"), machine-read: keep the letters A B C and the
+  arrow exactly as they are and keep the example "A → B → C". The question has no final newline.
+  Question template has no plural issue; {value} is an operand, not a count.
+samples:
+  - {initial_value: 0, initial_state: {ref: state_red}, target_value: 16, buttons: "A: Multiply 2 (when green)\nB: Add 2 (when red)\nC: Add 3 (when any)"}
+  - {initial_value: 0, initial_state: {ref: state_red}, target_value: 8, buttons: "A: Subtract 2 (when any)\nB: Add 2 (when red)\nC: Multiply 2 (when any)"}

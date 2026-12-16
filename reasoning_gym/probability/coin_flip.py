@@ -8,6 +8,7 @@ from reasoning_gym.dataset import ProceduralDataset
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "coin_flip"
 
@@ -22,8 +23,10 @@ class CoinFlipConfig:
     allow_at_least: bool = True  # whether to allow "at least k heads" problems
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
 
     def validate(self) -> None:
+        validate_language(DATASET_NAME, self.language)
         assert self.size > 0, "size must be positive"
         assert self.min_trials > 0, "min_trials must be positive"
         assert self.max_trials >= self.min_trials, "max_trials must be >= min_trials"
@@ -35,6 +38,7 @@ class CoinFlipDataset(ProceduralDataset):
 
     def __init__(self, config: CoinFlipConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict:
         """
@@ -64,12 +68,12 @@ class CoinFlipDataset(ProceduralDataset):
 
         if problem_type == "exact":
             k = rng.randint(0, n)
-            question = f"What is the probability of getting exactly {k} heads in {n} fair coin flips?"
+            question = self.templates["exact_template"].format(k=k, n=n)
             prob = self._prob_exact_heads(n, k)  # compute actual answer as float
 
         else:
             k = rng.randint(0, n)
-            question = f"What is the probability of getting at least {k} heads in {n} fair coin flips?"
+            question = self.templates["at_least_template"].format(k=k, n=n)
             prob = self._prob_at_least_heads(n, k)  # compute actual answer as float
 
         answer_str = format(prob, ".10g")

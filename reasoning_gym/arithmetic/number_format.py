@@ -6,13 +6,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
-
-QUESTION_TEMPLATE = """Your task is to pick the largest/smallest number out of several options.
-
-Your output should be only the number of interest.
-
-Now, pick the {size} number of the following candidates: {numbers}
-"""
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "number_format"
 
@@ -29,9 +23,11 @@ class NumberFormatConfig:
 
     size: int = 500  # Virtual dataset size
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
 
     def validate(self):
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert 2 <= self.min_num_candidates, "min_num_candidates must be at least 2"
         assert (
             self.min_num_candidates <= self.max_num_candidates
@@ -46,6 +42,7 @@ class NumberFormatDataset(ProceduralDataset):
 
     def __init__(self, config: NumberFormatConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _get_candidates(self, rng: Random, num_candidates: int) -> list:
         """Generate a list of candidates"""
@@ -93,7 +90,9 @@ class NumberFormatDataset(ProceduralDataset):
         answer = max(candidates) if size == "largest" else min(candidates)
 
         return {
-            "question": QUESTION_TEMPLATE.format(numbers=" ".join(formatted_candidates), size=size),
+            "question": self.templates["question_template"].format(
+                numbers=" ".join(formatted_candidates), size=self.templates[f"size_{size}"]
+            ),
             "answer": str(answer),
             "metadata": {
                 "source_dataset": DATASET_NAME,

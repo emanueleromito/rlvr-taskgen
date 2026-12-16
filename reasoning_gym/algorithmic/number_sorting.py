@@ -9,6 +9,7 @@ import numpy as np
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "number_sorting"
 
@@ -25,9 +26,11 @@ class NumberSortingConfig:
     max_value: float = 100.0  # Maximum value
     seed: Optional[int] = None
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_numbers > 0, "min_numbers must be positive"
         assert self.min_numbers <= self.max_numbers, "max_numbers must be >= min_numbers"
         assert self.min_decimals >= 0, "min_decimals must be non-negative"
@@ -40,11 +43,7 @@ class NumberSortingDataset(ProceduralDataset):
 
     def __init__(self, config: NumberSortingConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
-        self.added_instruction = """
-Please follow the instruction below:
-## 1. Let all your answers be a list of numbers. Instead of reporting your answer as -69, -13, 1, 7, 11, 43, 59, 61, use ['-69', '-13', '1', '7', '11', '43', '59', '61'] instead
-## 2. Convert all numbers in the square brackets as strings. For example, ['-69', '-13', '1', '7', '11', '43', '59', '61']
-"""
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _generate_numbers(self, rng: Random, count: int) -> tuple[list[float], list[str]]:
         """Generate list of numbers and their string representations"""
@@ -79,7 +78,9 @@ Please follow the instruction below:
         is_ascending = rng.choice([True, False])
         direction = "ascending" if is_ascending else "descending"
         answer = asc_answer if is_ascending else desc_answer
-        question = f"Sort these numbers in {direction} order: {', '.join(number_strs)}" + self.added_instruction
+        question = self.templates["question_template"].format(
+            direction=self.templates[f"direction_{direction}"], numbers=", ".join(number_strs)
+        )
 
         return {
             "question": question,

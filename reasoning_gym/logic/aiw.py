@@ -1,10 +1,10 @@
 from dataclasses import dataclass, field
 from random import Random
-from string import Template
 from typing import Optional
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 from ..utils import StrEnum
 
 DATASET_NAME = "aiw"
@@ -68,9 +68,11 @@ class AliceInWonderlandConfig:
     seed: Optional[int] = None
     size: int = 10
     max_entities: int = 6  # Added max_entities
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validates the configuration parameters."""
+        validate_language(DATASET_NAME, self.language)
         assert len(self.male_names) > 0, "must provide male names"
         assert len(self.female_names) > 0, "must provide female names"
         assert "Alice" in self.female_names, "'Alice' must be in female names"
@@ -98,45 +100,7 @@ class AliceInWonderlandDataset(ProceduralDataset):
 
     def __init__(self, config: AliceInWonderlandConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
-        self.templates = {
-            TaskType.SIBLINGS: [
-                Template(
-                    "$female_name has $num_brothers brothers and she also has "
-                    "$num_sisters sisters. How many sisters does "
-                    "$female_name's brother have?"
-                ),
-                Template(
-                    "$female_name has $num_sisters sisters and she also has "
-                    "$num_brothers brothers. How many sisters does "
-                    "$male_name's brother have?"
-                ),
-            ],
-            TaskType.FRIENDS: [
-                Template(
-                    "$female_name has $num_male male friends and she also has "
-                    "$num_female female friends. They all are friends with each "
-                    "other and have no other friends aside. How many female "
-                    "friends does $male_name, a male friend of $female_name, "
-                    "have?"
-                )
-            ],
-            TaskType.COLLEAGUES: [  # New colleagues templates
-                Template(
-                    "$female_name has $num_male_colleagues_alice_circle male colleagues and she also has "
-                    "$num_female_colleagues_alice_circle female colleagues. These are all colleagues that $female_name has. "
-                    "All these mentioned persons around $female_name are colleagues of each other. "
-                    "$male_name has $num_male_colleagues_bob_circle male colleagues "
-                    "and $num_female_colleagues_bob_circle female colleagues in total. "
-                    "All these mentioned persons around $male_name are colleagues of each other. "
-                    "The people in the circle around $male_name do not have "
-                    "other colleagues aside - with the only exception of Matilda. "
-                    "She is colleague of $male_name and she is also colleague of $female_name, "
-                    "being part of $female_name's circle. "
-                    "All the mentioned persons have no colleagues beyond the already described group of people. "
-                    "How many female colleagues does Matilda have?"
-                ),
-            ],
-        }
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _get_aiw(self, rng: Random, idx: int) -> dict:
         """Generates a single Alice in Wonderland question.
@@ -158,8 +122,8 @@ class AliceInWonderlandDataset(ProceduralDataset):
             num_sisters = rng.randint(1, self.config.max_entities)
 
             answer = num_sisters + 1
-            template = rng.choice(self.templates[TaskType.SIBLINGS])
-            question = template.substitute(
+            template = rng.choice(self.templates["siblings_templates"])
+            question = template.format(
                 female_name=female_name,
                 male_name=male_name,
                 num_brothers=num_brothers,
@@ -170,8 +134,8 @@ class AliceInWonderlandDataset(ProceduralDataset):
             num_female = rng.randint(1, self.config.max_entities)
 
             answer = num_female + 1
-            template = rng.choice(self.templates[TaskType.FRIENDS])
-            question = template.substitute(
+            template = rng.choice(self.templates["friends_templates"])
+            question = template.format(
                 female_name=female_name,
                 male_name=male_name,
                 num_male=num_male,
@@ -184,8 +148,8 @@ class AliceInWonderlandDataset(ProceduralDataset):
             num_female_colleagues_bob_circle = rng.randint(1, self.config.max_entities)
 
             answer = num_female_colleagues_alice_circle + num_female_colleagues_bob_circle - 1
-            template = rng.choice(self.templates[TaskType.COLLEAGUES])
-            question = template.substitute(
+            template = rng.choice(self.templates["colleagues_templates"])
+            question = template.format(
                 female_name=female_name,
                 male_name=male_name,
                 num_male_colleagues_alice_circle=num_male_colleagues_alice_circle,

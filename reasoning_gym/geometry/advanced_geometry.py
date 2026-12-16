@@ -8,6 +8,7 @@ from sympy.geometry import Point
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "advanced_geometry"
 
@@ -22,6 +23,7 @@ class AdvancedGeometryConfig:
     max_coord: int = 10  # Maximum x/y coordinate
     size: int = 50  # Number of problems to generate
     seed: Optional[int] = None
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
 
     # Probability or list of tasks we want to generate
     # For demonstration, we have three categories:
@@ -34,17 +36,10 @@ class AdvancedGeometryConfig:
     )
 
     def validate(self):
+        validate_language(DATASET_NAME, self.language)
         assert self.min_coord < self.max_coord, "min_coord must be < max_coord."
         assert self.size > 0, "Size of dataset must be positive."
         assert len(self.task_types) > 0, "Must specify at least one task type."
-
-
-GEOMETRY_FORMAT_INSTRUCTIONS = """For all geometry problems:
-1. Give coordinates in the form (x, y)
-2. Round decimal answers to 3 decimal places
-3. Use the degree symbol ° for angles
-4. Return only the angle, coordinates, or radius as your answer.
-"""
 
 
 class AdvancedGeometryDataset(ProceduralDataset):
@@ -53,19 +48,12 @@ class AdvancedGeometryDataset(ProceduralDataset):
     """
 
     def __init__(self, config: AdvancedGeometryConfig):
+        templates = load_templates(DATASET_NAME, config.language)
+        self._format_instructions = templates["format_instructions"]
         self._prompt_templates = {
-            "orthocenter": [
-                f"Given triangle ABC with coordinates A={{A}}, B={{B}}, and C={{C}}, find the coordinates of its orthocenter. {GEOMETRY_FORMAT_INSTRUCTIONS}",
-                f"For triangle with vertices A={{A}}, B={{B}}, and C={{C}}, determine the orthocenter (intersection of altitudes). {GEOMETRY_FORMAT_INSTRUCTIONS}",
-            ],
-            "incircle_radius": [
-                f"Consider triangle ABC with coordinates A={{A}}, B={{B}}, and C={{C}}. Compute the radius of its incircle. {GEOMETRY_FORMAT_INSTRUCTIONS}",
-                f"Find the incircle radius of triangle ABC whose vertices are A={{A}}, B={{B}}, and C={{C}}. {GEOMETRY_FORMAT_INSTRUCTIONS}",
-            ],
-            "angle_measure": [
-                f"In triangle ABC with coordinates A={{A}}, B={{B}}, and C={{C}}, find the measure (in degrees) of angle ABC. {GEOMETRY_FORMAT_INSTRUCTIONS}",
-                f"Given a triangle with vertices A={{A}}, B={{B}}, and C={{C}}, determine the angle at B in degrees. {GEOMETRY_FORMAT_INSTRUCTIONS}",
-            ],
+            "orthocenter": templates["orthocenter_templates"],
+            "incircle_radius": templates["incircle_radius_templates"],
+            "angle_measure": templates["angle_measure_templates"],
         }
         super().__init__(config=config, seed=config.seed, size=config.size)
 
@@ -147,7 +135,9 @@ class AdvancedGeometryDataset(ProceduralDataset):
         y_ortho_approx = float(ortho.y.evalf())
 
         question_template = rng.choice(self._prompt_templates["orthocenter"])
-        question = question_template.format(A=(A.x, A.y), B=(B.x, B.y), C=(C.x, C.y), a="a", b="b")
+        question = question_template.format(
+            A=(A.x, A.y), B=(B.x, B.y), C=(C.x, C.y), a="a", b="b", format_instructions=self._format_instructions
+        )
         answer_str = f"({x_ortho_approx:.3f}, {y_ortho_approx:.3f})"
         metadata = {
             "A": (str(A.x), str(A.y)),
@@ -180,7 +170,9 @@ class AdvancedGeometryDataset(ProceduralDataset):
         radius_approx = float(radius.evalf())
 
         question_template = rng.choice(self._prompt_templates["incircle_radius"])
-        question = question_template.format(A=(A.x, A.y), B=(B.x, B.y), C=(C.x, C.y))
+        question = question_template.format(
+            A=(A.x, A.y), B=(B.x, B.y), C=(C.x, C.y), format_instructions=self._format_instructions
+        )
         answer_str = f"{radius_approx:.3f}"
 
         metadata = {
@@ -219,7 +211,9 @@ class AdvancedGeometryDataset(ProceduralDataset):
             angle_deg = float(angle_rad.evalf() * 180 / sympy.pi)
 
         question_template = rng.choice(self._prompt_templates["angle_measure"])
-        question = question_template.format(A=(A.x, A.y), B=(B.x, B.y), C=(C.x, C.y), a="a", b="b")
+        question = question_template.format(
+            A=(A.x, A.y), B=(B.x, B.y), C=(C.x, C.y), a="a", b="b", format_instructions=self._format_instructions
+        )
 
         answer_str = f"{angle_deg:.2f}°"
         metadata = {

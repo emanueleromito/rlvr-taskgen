@@ -6,6 +6,7 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 ANIMALS = {
     # Animals with 0 legs
@@ -61,11 +62,6 @@ IRREGULAR_PLURALS = {
     "woodlouse": "woodlice",
 }
 
-QUESTION_TEMPLATE = """Your task is to count how many legs there are in total when given a list of animals.
-
-Now, how many legs are there in total if you have {animals}?
-"""
-
 DATASET_NAME = "leg_counting"
 
 
@@ -90,9 +86,11 @@ class LegCountingConfig:
     max_instances: int = 15  # Maximum instances of each animal
     seed: Optional[int] = None
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_animals > 0, "min_animals must be positive"
         assert self.max_animals >= self.min_animals, "max_animals must be >= min_animals"
         assert self.max_animals <= len(ANIMALS), "max_animals must be <= number of available animals"  # 37
@@ -105,6 +103,7 @@ class LegCountingDataset(ProceduralDataset):
 
     def __init__(self, config: LegCountingConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _generate_animals(self, rng: Random) -> dict[str, int]:
         """Generate a random set of animals and their counts"""
@@ -132,11 +131,13 @@ class LegCountingDataset(ProceduralDataset):
         # Format animal counts for question
         animal_list = []
         for animal, count in animals.items():
-            animal_name = _pluralize(animal) if count > 1 else animal
-            animal_list.append(f"{count} {animal_name}")
+            key = "animal_other" if count > 1 else "animal_one"
+            animal_list.append(self.templates[key][animal].format(count=count))
 
         return {
-            "question": QUESTION_TEMPLATE.format(animals=", ".join(animal_list)),
+            "question": self.templates["question_template"].format(
+                animals=self.templates["animal_separator"].join(animal_list)
+            ),
             "answer": str(total_legs),
             "metadata": {
                 "source_dataset": DATASET_NAME,

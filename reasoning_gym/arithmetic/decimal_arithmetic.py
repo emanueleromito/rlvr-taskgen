@@ -6,6 +6,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "decimal_arithmetic"
 
@@ -21,9 +22,11 @@ class DecimalArithmeticConfig:
     precision: int = 12
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert (
             self.precision > self.max_num_decimal_places + 1
         ), "precision must be 2 or more higher than max_num_decimal_places"
@@ -155,6 +158,7 @@ class DecimalArithmeticDataset(ProceduralDataset):
 
     def __init__(self, config: DecimalArithmeticConfig) -> None:
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict[str, Any]:
         """
@@ -182,9 +186,8 @@ class DecimalArithmeticDataset(ProceduralDataset):
         expr: str = problem_str.replace(" = ?", "").strip()
         answer: Decimal = evaluate_expression(expr)
 
-        problem_str = (
-            f"Please solve this problem to a maximum of {str(self.config.precision)} significant digits, rounding up from the half. Only reply with the final value.\n"
-            + problem_str
+        problem_str = self.templates["question_template"].format(
+            precision=str(self.config.precision), problem=problem_str
         )
 
         return {

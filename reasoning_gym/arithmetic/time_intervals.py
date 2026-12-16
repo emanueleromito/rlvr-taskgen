@@ -8,6 +8,7 @@ from dateutil import parser
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "time_intervals"
 
@@ -27,9 +28,11 @@ class TimeIntervalsConfig:
     )
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.size > 0, "size must be positive"
         assert self.max_time_difference_seconds > 0, "max_time_difference_seconds must be positive"
         assert self.max_date_difference_days > 0, "max_date_difference_days must be positive"
@@ -38,19 +41,6 @@ class TimeIntervalsConfig:
 
 class TimeIntervalsDataset(ProceduralDataset):
     """Generates time interval calculation tasks with various formats and complexities"""
-
-    TEMPLATES = [
-        "What is the duration between {start} and {end}? Please answer in {format}.",
-        "Calculate the time difference between {start} and {end}. Express the result in {format}.",
-        "How much time elapsed from {start} to {end}? Give your answer in {format}.",
-        "A meeting started at {start} and ended at {end}. How long was the meeting? Answer in {format}.",
-        "A system operation started at {start} and completed at {end}. What was the operation duration? Answer in {format}.",
-        "A database query started at {start} and ended at {end}. How long did the query take? Answer in {format}.",
-        "A flight departed at {start} and arrived at {end}. How long was the flight? Answer in {format}.",
-        "A video call started at {start} and ended at {end}. How long was the call? Answer in {format}.",
-        "A system backup started at {start} and completed at {end}. What was the total backup duration? Answer in {format}.",
-        "A conference call began at {start} and ended at {end}. How long was the conference? Answer in {format}.",
-    ]
 
     TIME_FORMATS = [
         "%H:%M",
@@ -82,6 +72,7 @@ class TimeIntervalsDataset(ProceduralDataset):
 
     def __init__(self, config: TimeIntervalsConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict:
         """Generate a single time interval calculation task"""
@@ -92,7 +83,7 @@ class TimeIntervalsDataset(ProceduralDataset):
 
         start_time, end_time, format_str, expected_format = self._generate_times(rng, task_type)
 
-        template = rng.choice(self.TEMPLATES)
+        template = rng.choice(self.templates["question_templates"])
         question = template.format(start=start_time, end=end_time, format=expected_format)
 
         # Calculate the actual difference

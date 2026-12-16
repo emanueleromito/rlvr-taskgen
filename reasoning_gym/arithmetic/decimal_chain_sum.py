@@ -5,6 +5,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "decimal_chain_sum"
 
@@ -22,9 +23,11 @@ class DecimalChainSumConfig:
     allow_negation: bool = False
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.size > 0, "size must be positive"
         assert self.min_terms > 0, "min_terms must be positive"
         assert self.max_terms >= self.min_terms, "max_terms must be >= min_terms"
@@ -39,6 +42,7 @@ class DecimalChainSumDataset(ProceduralDataset):
 
     def __init__(self, config: DecimalChainSumConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def __getitem__(self, idx: int) -> dict:
         """Generate a single decimal chain sum task
@@ -65,7 +69,7 @@ class DecimalChainSumDataset(ProceduralDataset):
         expression, result = self._generate_task(rng, num_terms, min_value, max_value)
 
         return {
-            "question": f"State the final answer to the following arithmetic problem: {expression} =",
+            "question": self.templates["question_template"].format(expression=expression),
             "answer": str(result),
             "metadata": {
                 "source_dataset": DATASET_NAME,

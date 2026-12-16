@@ -7,6 +7,7 @@ from sympy import Eq, Symbol, expand, solve
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "polynomial_equations"
 
@@ -29,6 +30,7 @@ class PolynomialEquationsConfig:
     )  # Allowed operators between terms, Avoid adding '*' or '/' because they will affect the degree
     seed: Optional[int] = None
     size: int = 500
+    language: str = DEFAULT_LANGUAGE
     # reward function hyperparameters
     penalty_missing_factor = 0.5
     penalty_extra_factor = 0.5
@@ -36,6 +38,7 @@ class PolynomialEquationsConfig:
 
     def validate(self) -> None:
         """Validate configuration parameters."""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_terms > 0, "min_terms must be positive."
         assert self.max_terms >= self.min_terms, "max_terms must be >= min_terms."
 
@@ -59,23 +62,9 @@ class PolynomialEquationsDataset(ProceduralDataset):
     """
 
     def __init__(self, config: PolynomialEquationsConfig):
-        self._prompt_templates = [
-            "Find the real value(s) of {variable} in the equation: {polynomial_expanded} = 0",
-            "Solve for real {variable}: {polynomial_expanded} = 0",
-            "Determine the real value(s) of {variable} that satisfies: {polynomial_expanded} = 0",
-            "Solve the polynomial equation for real {variable}:\n{polynomial_expanded} = 0",
-        ]
-        self.added_instruction = """
-In solving equations, please follow these instructions:
-1. Provide all answers as comma-separated decimal values. For example: "-0.3773, 0.4005"
-2. For solutions that can be expressed in exact form (like "u = 2 + sqrt(4560)/172" and "u = 2 - sqrt(4560)/172"), convert them to decimal form in your final answer.
-3. If there are no real values that satisfy the equation, report your answer as an empty string: ""
-4. Format your answer based on the number of solutions:
-   - For 1 solution: a single decimal number
-   - For 2 solutions: two comma-separated decimal numbers
-   - For 3 or more solutions: all values as comma-separated decimal numbers
-5. Round all decimal values to 4 decimal places (rounding down when the 5th decimal place is 5 or greater).
-"""
+        self.templates = load_templates(DATASET_NAME, config.language)
+        self._prompt_templates = self.templates["question_templates"]
+        self.added_instruction = self.templates["answer_instruction"]
         super().__init__(config=config, seed=config.seed, size=config.size)
 
     def __getitem__(self, idx: int) -> dict:

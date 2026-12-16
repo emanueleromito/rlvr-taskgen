@@ -6,6 +6,7 @@ from typing import Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "number_filtering"
 
@@ -22,9 +23,11 @@ class NumberFilteringConfig:
     max_value: float = 100.0  # Maximum number value
     seed: Optional[int] = None
     size: int = 500  # Virtual dataset size
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
 
     def validate(self) -> None:
         """Validate configuration parameters"""
+        validate_language(DATASET_NAME, self.language)
         assert self.min_numbers > 0, "min_numbers must be positive"
         assert self.max_numbers >= self.min_numbers, "max_numbers must be >= min_numbers"
         assert self.min_decimals >= 0, "min_decimals must be non-negative"
@@ -37,6 +40,7 @@ class NumberFilteringDataset(ProceduralDataset):
 
     def __init__(self, config: NumberFilteringConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
     def _format_number(self, num: float, decimals: int) -> str:
         """Format a number with specified decimal places"""
@@ -87,9 +91,8 @@ class NumberFilteringDataset(ProceduralDataset):
         result_strs = [str_numbers[numbers.index(n)] for n in result]
 
         return {
-            "question": (
-                f"{keep_remove.capitalize()} all numbers {larger_smaller} than {filter_str} "
-                f"in this list: {str_numbers}\nReturn the new list in the same format."
+            "question": self.templates[f"question_{keep_remove}_{larger_smaller}"].format(
+                filter_value=filter_str, numbers=str_numbers
             ),
             "answer": str(result_strs) if result_strs else "[]",
             "metadata": {

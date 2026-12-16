@@ -8,6 +8,7 @@ from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
+from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 from ..utils import StrEnum
 
 DATASET_NAME = "calendar_arithmetic"
@@ -60,6 +61,7 @@ class CalendarArithmeticConfig:
     leap_year_range: int = 200
     seed: Optional[int] = 42
     size: int = 500
+    language: str = DEFAULT_LANGUAGE  # wording language; the problem is the same in every language
 
     def __post_init__(self):
         if self.tasks is None:
@@ -76,6 +78,7 @@ class CalendarArithmeticConfig:
 
     def validate(self) -> None:
         """Validate the configuration parameters."""
+        validate_language(DATASET_NAME, self.language)
         if not isinstance(self.year, int) or self.year <= 0:
             raise ValueError(f"year must be a positive integer, got {self.year}")
 
@@ -87,31 +90,9 @@ class CalendarArithmeticConfig:
 
 
 class CalendarArithmeticDataset(ProceduralDataset):
-    DAY_QUESTION_TEMPLATES = [
-        "Answer with the weekday's name (e.g., Monday, Tuesday, etc.).",
-        "Provide the full name of the weekday.",
-        "State the weekday (Monday through Sunday).",
-        "Give the weekday name in full.",
-        "Reply with just the weekday name.",
-        "Write out the full weekday name.",
-        "Respond with the weekday (Monday-Sunday).",
-        "Answer using the complete weekday name.",
-        "Name the day of the week in full.",
-    ]
-
-    COUNT_QUESTION_TEMPLATES = [
-        "Answer with a number.",
-        "Provide the count as a number.",
-        "Respond with just the number.",
-        "Write the total number.",
-        "Give the count numerically.",
-        "State the amount as a number.",
-        "Reply with the numerical value.",
-        "Express your answer as a number.",
-    ]
-
     def __init__(self, config: CalendarArithmeticConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
+        self.templates = load_templates(DATASET_NAME, config.language)
 
         self.task_handlers = {
             CalendarTask.WEEKDAY_OFFSET.value: self._weekday_offset,
@@ -157,21 +138,22 @@ class CalendarArithmeticDataset(ProceduralDataset):
         target_date = start_date + timedelta(days=offset_days)
         target_weekday = target_date.strftime("%A")
 
-        date_str = f"{start_date.strftime('%A')}, {start_date.strftime('%B')} {start_date.day}, {start_date.year}"
+        date_kw = dict(
+            weekday=self._weekday_name(start_date.weekday()),
+            month=self._month_name(start_date.month),
+            day=start_date.day,
+            year=start_date.year,
+        )
         if offset_days >= 0:
-            templates = [
-                f"If today is {date_str}, what day of the week will it be in {offset_days} days? ",
-                f"Starting from {date_str}, which weekday falls after a {offset_days}-day jump? ",
-                f"Count forward {offset_days} days from {date_str} - what's the weekday? ",
-            ]
+            templates = self.templates["offset_forward_templates"]
+            offset_kw = dict(offset=offset_days)
         else:
-            templates = [
-                f"If today is {date_str}, what day of the week was it {abs(offset_days)} days ago? ",
-                f"Starting from {date_str}, which weekday was it {abs(offset_days)} days before? ",
-                f"Count backward {abs(offset_days)} days from {date_str} - what's the weekday? ",
-            ]
+            templates = self.templates["offset_backward_templates"]
+            offset_kw = dict(offset=abs(offset_days))
 
-        question = rng.choice(templates) + rng.choice(self.DAY_QUESTION_TEMPLATES)
+        question = rng.choice(templates).format(**date_kw, **offset_kw) + rng.choice(
+            self.templates["day_question_templates"]
+        )
         metadata = {
             "task": CalendarTask.WEEKDAY_OFFSET.value,
             "start_date": start_date.isoformat(),
@@ -190,13 +172,17 @@ class CalendarArithmeticDataset(ProceduralDataset):
         year = self.config.year
         target_date = self._random_date_for_year(rng, year)
         answer_weekday = target_date.strftime("%A")
-        templates = [
-            f"What day of the week was {target_date.strftime('%B')} {target_date.day}, {year}?",
-            f"On which weekday did {target_date.strftime('%B')} {target_date.day}, {year} fall?",
-            f"Name the day of the week for {target_date.strftime('%m/%d/%Y')}.",
-        ]
+        templates = self.templates["weekday_of_date_templates"]
+        date_kw = dict(
+            month=self._month_name(target_date.month),
+            day=target_date.day,
+            year=year,
+            date_numeric=target_date.strftime("%m/%d/%Y"),
+        )
 
-        question = f"{rng.choice(templates)} {rng.choice(self.DAY_QUESTION_TEMPLATES)}"
+        question = (
+            f"{rng.choice(templates).format(**date_kw)} {rng.choice(self.templates['day_question_templates'])}"
+        )
         metadata = {
             "task": CalendarTask.WEEKDAY_OF_DATE.value,
             "target_date": target_date.isoformat(),
@@ -226,16 +212,14 @@ class CalendarArithmeticDataset(ProceduralDataset):
         answer_index = (first_day_index + delta_days) % 7
         answer_weekday = Weekday(answer_index + 1)
 
-        templates = [
-            f"If the first day of the year was a {first_day}, what day of the week will "
-            f"{target_date.strftime('%B')} {target_date.day} be? ",
-            f"Given that January 1 fell on a {first_day}, which weekday occurs on "
-            f"{target_date.strftime('%B')} {target_date.day}? ",
-            f"In a year where {first_day} is January 1st, name the weekday of "
-            f"{target_date.strftime('%B')} {target_date.day}. ",
-        ]
+        templates = self.templates["first_day_templates"]
+        date_kw = dict(
+            first_day=self._weekday_name(first_day_index),
+            month=self._month_name(target_date.month),
+            day=target_date.day,
+        )
 
-        question = rng.choice(templates) + rng.choice(self.DAY_QUESTION_TEMPLATES)
+        question = rng.choice(templates).format(**date_kw) + rng.choice(self.templates["day_question_templates"])
         metadata = {
             "task": CalendarTask.WEEKDAY_OF_DATE_FROM_FIRST_DATE.value,
             "year": year,
@@ -258,7 +242,6 @@ class CalendarArithmeticDataset(ProceduralDataset):
         ordinals = ["first", "second", "third", "fourth", "last"]
         ordinal = rng.choice(ordinals)
         weekday = Weekday.random(rng)
-        month_name = calendar.month_name[month]
         _, last_day = calendar.monthrange(year, month)
 
         if ordinal != "last":
@@ -285,15 +268,18 @@ class CalendarArithmeticDataset(ProceduralDataset):
             if event_day is None:
                 event_day = -1
 
-        templates = [
-            f"If a meeting is scheduled on the {ordinal} {weekday} of {month_name} {year}, on which day of the month does it occur? ",
-            f"In {month_name} {year}, if an event recurs on the {ordinal} {weekday}, what is the date (day of the month) of the event? ",
-            f"Determine the day of the month for the {ordinal} {weekday} in {month_name} {year}. ",
-        ]
+        templates = self.templates["recurring_event_templates"]
+        date_kw = dict(
+            ordinal=self.templates["ordinal_names"][ordinals.index(ordinal)],
+            weekday=self._weekday_name(weekday.index),
+            month=self._month_name(month),
+            year=year,
+        )
         question = (
-            rng.choice(templates)
-            + rng.choice(self.COUNT_QUESTION_TEMPLATES)
-            + " Answer with -1 if the ordinal does not exist in the month."
+            rng.choice(templates).format(**date_kw)
+            + rng.choice(self.templates["count_question_templates"])
+            + " "
+            + self.templates["recurring_event_note"]
         )
         metadata = {
             "task": CalendarTask.RECURRING_EVENT_CALCULATIONS.value,
@@ -325,17 +311,14 @@ class CalendarArithmeticDataset(ProceduralDataset):
 
         count = count_weekday_between(start_date, end_date, str(weekday))
 
-        templates = [
-            f"How many {weekday}s are there from {start_date.strftime('%A, %B')} {start_date.day}, {year} to "
-            f"{end_date.strftime('%A, %B')} {end_date.day}, {year} (inclusive of both dates)? ",
-            f"Count the occurrences of {weekday} from {start_date.strftime('%A, %B')} {start_date.day} "
-            f"to {end_date.strftime('%A, %B')} {end_date.day}, {year} (including both start and end dates). ",
-            f"Between {start_date.strftime('%A, %B')} {start_date.day}, {year} and "
-            f"{end_date.strftime('%A, %B')} {end_date.day}, {year} "
-            f"(counting both dates), how many times does {weekday} occur? ",
-        ]
+        templates = self.templates["count_days_templates"]
+        date_kw = dict(
+            weekday=self._weekday_name(weekday.index),
+            weekday_plural=self.templates["weekday_names_plural"][weekday.index],
+            **self._range_kw(start_date, end_date, year),
+        )
 
-        question = rng.choice(templates) + rng.choice(self.COUNT_QUESTION_TEMPLATES)
+        question = rng.choice(templates).format(**date_kw) + rng.choice(self.templates["count_question_templates"])
         metadata = {
             "task": CalendarTask.COUNT_DAYS.value,
             "year": year,
@@ -372,22 +355,10 @@ class CalendarArithmeticDataset(ProceduralDataset):
 
         count = business_days_between(start_date, end_date)
 
-        templates = [
-            f"How many business days (Monday-Friday) are there from "
-            f"{start_date.strftime('%A, %B')} {start_date.day}, {year} to "
-            f"{end_date.strftime('%A, %B')} {end_date.day}, {year} "
-            f"(inclusive of both dates)? ",
-            f"Count the weekdays (excluding weekends) from "
-            f"{start_date.strftime('%A, %B')} {start_date.day} to "
-            f"{end_date.strftime('%A, %B')} {end_date.day}, {year} "
-            f"(including both start and end dates). ",
-            f"Between {start_date.strftime('%A, %B')} {start_date.day}, {year} and "
-            f"{end_date.strftime('%A, %B')} {end_date.day}, {year} "
-            f"(counting both dates), what's the total count of business days "
-            f"(Monday through Friday)? ",
-        ]
+        templates = self.templates["count_business_days_templates"]
+        date_kw = self._range_kw(start_date, end_date, year)
 
-        question = rng.choice(templates) + rng.choice(self.COUNT_QUESTION_TEMPLATES)
+        question = rng.choice(templates).format(**date_kw) + rng.choice(self.templates["count_question_templates"])
         metadata = {
             "task": CalendarTask.COUNT_BUSINESS_DAYS.value,
             "start_date": start_date.isoformat(),
@@ -405,18 +376,33 @@ class CalendarArithmeticDataset(ProceduralDataset):
         year = rng.randint(self.config.year - semirange, self.config.year + semirange)
         is_leap = calendar.isleap(year)
         answer = "Yes" if is_leap else "No"
-        templates = [
-            f"Determine if the year {year} is a leap year. ",
-            f"Is {year} a leap year? ",
-            f"Tell me whether {year} is a leap year. ",
-        ]
-        question = rng.choice(templates) + "Answer with Yes or No."
+        templates = self.templates["leap_year_templates"]
+        question = rng.choice(templates).format(year=year) + self.templates["leap_year_note"]
         metadata = {
             "task": CalendarTask.IS_LEAP_YEAR.value,
             "year": year,
             "is_leap": is_leap,
         }
         return question, answer, metadata
+
+    def _weekday_name(self, index: int) -> str:
+        """Display name of a weekday (0 = Monday); shown in questions only."""
+        return self.templates["weekday_names"][index]
+
+    def _month_name(self, month: int) -> str:
+        """Display name of a month (1 = January); shown in questions only."""
+        return self.templates["month_names"][month - 1]
+
+    def _range_kw(self, start_date: date, end_date: date, year: int) -> dict:
+        return dict(
+            start_weekday=self._weekday_name(start_date.weekday()),
+            start_month=self._month_name(start_date.month),
+            start_day=start_date.day,
+            end_weekday=self._weekday_name(end_date.weekday()),
+            end_month=self._month_name(end_date.month),
+            end_day=end_date.day,
+            year=year,
+        )
 
     def _random_date_for_year(self, rng: random.Random, year: int) -> date:
         """Return a random date within the given year."""
