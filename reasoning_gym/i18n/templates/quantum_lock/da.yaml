@@ -1,0 +1,97 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    state_any: '"i begge tilstande" means ''in both states'', which implies the button works in both states
+      but may suggest it must be used in both, or that both states are required. However, the intended
+      meaning is ''in any state'', i.e., regardless of the current state — a permissive, not a conjunctive
+      condition. The phrase "i begge tilstande" does not fully capture the meaning of ''any'' as in ''can
+      be used in either state without restriction''. A more accurate and natural translation would be
+      "i enhver tilstand" or "uanset tilstand".'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: operation_add, operation_multiply, operation_subtract, state_any.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: operation_add
+    from: Læg
+    to: Læg til
+    reason: '''Læg'' is an imperative form, but in Danish it sounds unnatural in this context. The more
+      natural and commonly used term in mathematical contexts is ''Addér'' or simply ''Læg til'', but
+      ''Læg'' alone is too informal and incomplete. It should be ''Læg til'' to be both correct and natural.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: operation_subtract
+    from: Træk
+    to: Træk fra
+    reason: '''Træk'' is an imperative form of ''trække'', but ''Træk fra'' is the correct phrasal verb
+      for ''subtract'' in Danish. Using just ''Træk'' is grammatically incomplete and sounds unnatural
+      in this context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: operation_multiply
+    from: Gang
+    to: Multiplicer med
+    reason: '''Gang'' is a noun (e.g., ''gange'') and not a verb. The correct imperative verb form is
+      ''Gang med'' or more naturally ''Multiplicer''. Using just ''Gang'' is ungrammatical and not standard
+      in instructions. Should be ''Multiplicer'' or ''Gang med'' for correctness and naturalness.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_any
+    from: hvilken som helst
+    to: enhver tilstand
+    reason: '''hvilken som helst'' means ''any one'' and is grammatically awkward when used attributively
+      after ''når''. The correct and natural phrase in this context would be ''i enhver tilstand'' or
+      simply ''alle'' or ''begge'', but ''når hvilken som helst'' is unidiomatic. Should be rephrased
+      to ''i enhver tilstand'' or ''når som helst'' for clarity and naturalness.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: state_any
+    from: enhver tilstand
+    to: i begge tilstande
+    reason: '"enhver tilstand" is unnatural in this context; the more natural and commonly used phrase
+      in Danish for "any" (state) would be "alle" or simply "enhver", but in instructional contexts like
+      this, "alle tilstande" or better yet "i begge tilstande" (in both states) would be clearer and more
+      idiomatic. "enhver tilstand" sounds overly literal and awkward here.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Foran dig er der nogle knapper, en lampe og et tal. Lampen skifter mellem rød og grøn, hver gang du
+  trykker på en knap. Hver knap udfører en matematisk operation på tallet, men operationen kan afhænge
+  af lampens tilstand.
+
+  Du skal trykke på den korteste korrekte rækkefølge af knapper for at nå måltallet. Dit svar skal være
+  en række knapper adskilt af ''→'', for eksempel: A → B → C
+
+
+  Start: {initial_value} ({initial_state})
+
+  Mål: {target_value}
+
+  Knapper:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (når {state})'
+operation_add: Læg til
+operation_subtract: Træk fra
+operation_multiply: Multiplicer med
+state_red: rød
+state_green: grøn
+state_any: i begge tilstande

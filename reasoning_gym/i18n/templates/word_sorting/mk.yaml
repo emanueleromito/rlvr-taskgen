@@ -1,0 +1,108 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'во растечки или опаѓачки редослед' in the first sentence introduces
+      ambiguity by including both 'ascending or descending' before the actual instruction with {direction},
+      which may confuse the solver about whether they need to choose one. The English source only defines
+      the possible directions generally, but the task is to sort in a specific {direction} provided later.
+      Including both options upfront deviates from the intended instruction flow. Additionally, 'вратете
+      ги како список од зборови одделени со запирки' uses 'запирки' (plural) while earlier it was 'запирка'
+      — inconsistency in number; should be 'запирка' or 'запирки' consistently. Also, 'список од зборови
+      одделени со запирка' is awkward; more natural would be 'листa со зборови одделени со запирка'. The
+      example sentences inherit this awkwardness and slight inconsistency.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Вашата задача е да ги подредите зборовите по растечки или опаѓачки редослед според ASCII/Unicode
+      подредбата.
+
+
+      Вашиот одговор треба да биде список од зборови одделени со запирка, на пр. word_1, word_2, word_3
+
+
+      Сега, подредете ги овие зборови по {direction} редослед (според ASCII/Unicode подредбата) и вратете
+      ги како список одделени со запирки: {words}
+
+      '
+    to: 'Вашата задача е да ги подредите зборовите во растечки или опаѓачки редослед според ASCII/Unicode
+      подредбата.
+
+
+      Вашиот одговор треба да биде во облик на список од зборови одделени со запирка, на пр. word_1, word_2,
+      word_3
+
+
+      Сега, подредете ги овие зборови во {direction} редослед (според ASCII/Unicode подредбата) и вратете
+      ги како список одделени со запирки: {words}'
+    reason: The phrase 'како список одделени со запирки' is ungrammatical and unnatural; it should be
+      'како список одделен со запирки' (singular participle agreeing with 'список') or better 'одделени
+      со запирка' to match standard Macedonian phrasing. Also, 'вратете ги' is slightly informal for a
+      task prompt; 'вратете ги како' could be improved to 'вратете ги во вид на' or rephrased for clarity
+      and register. Furthermore, in the example, the phrase 'подредете ги овие зборови по растечки редослед'
+      uses 'по ... редослед' which is acceptable, but 'по' with a noun in this construction feels slightly
+      off; 'во растечки редослед' would be more natural. The back-translation is accurate, but the Macedonian
+      draft has minor grammatical and stylistic flaws that affect naturalness and correctness.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Вашата задача е да ги подредите зборовите во растечки или опаѓачки редослед според ASCII/Unicode
+      подредбата.
+
+
+      Вашиот одговор треба да биде во облик на список од зборови одделени со запирка, на пр. word_1, word_2,
+      word_3
+
+
+      Сега, подредете ги овие зборови во {direction} редослед (според ASCII/Unicode подредбата) и вратете
+      ги како список одделени со запирки: {words}'
+    to: 'Вашата задача е да ги подредите зборовите во растечки или опаѓачки редослед според ASCII/Unicode
+      подредбата.
+
+
+      Вашиот одговор треба да биде во облик на список од зборови одделени со запирка, на пр. word_1, word_2,
+      word_3
+
+
+      Сега, подредете ги овие зборови во {direction} редослед (според ASCII/Unicode подредбата) и вратете
+      ги како список од зборови одделени со запирки: {words}'
+    reason: 'The phrase ''список одделени со запирки'' in the last sentence is ungrammatical and unnatural.
+      It should be ''список одделен со запирки'' (singular participle agreeing with ''список'') or better
+      rephrased as ''список од зборови одделени со запирки'' for consistency. Additionally, ''вратете
+      ги како список одделени со запирки'' mixes plural ''одделени'' with singular ''список'', causing
+      agreement error. The correct form should maintain grammatical agreement. The examples repeat this
+      error: ''вратете ги како список одделени со запирки'' — ''одделени'' (plural) does not agree with
+      ''список'' (masculine singular); should be ''одделен''. This affects clarity and naturalness, though
+      the overall task is understandable.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Вашата задача е да ги подредите зборовите во растечки или опаѓачки редослед според
+  ASCII/Unicode подредбата.
+
+
+  Вашиот одговор треба да биде во облик на список од зборови одделени со запирка, на пр. word_1, word_2,
+  word_3
+
+
+  Сега, подредете ги овие зборови во {direction} редослед (според ASCII/Unicode подредбата) и вратете
+  ги како список од зборови одделени со запирки: {words}'
+directions:
+  ascending: растечки
+  descending: опаѓачки

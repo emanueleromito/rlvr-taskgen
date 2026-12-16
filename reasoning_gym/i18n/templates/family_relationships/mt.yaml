@@ -1,0 +1,155 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[1]: The phrase 'issa' is incorrect here; it means 'now' in Maltese, so 'Kif issa
+      {person1} relatat ma...' translates to 'How is {person1} now related...' which adds a temporal nuance
+      not present in the original. The correct phrasing should be 'Kif huwa {person1} relatat ma...' or
+      similar. This is a wrong meaning due to incorrect word choice.
+    story_married: The example 'Isabella huwa mżewweġ ma' Edward.' uses 'huwa' (masculine) with the name
+      Isabella, which is typically feminine. The Maltese draft uses a fixed masculine form 'huwa' regardless
+      of the gender of {person1}, but Maltese grammar requires agreement with gender. For a feminine name
+      like Isabella, it should be 'hi' (she is). Since the placeholder can be any name, the current form
+      leads to ungrammatical examples when the name is clearly feminine. This is a grammatical agreement
+      error.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1], question_templates[2], relationships.husband,
+    relationships.nephew, relationships.niece.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: Kif huwa {person1} relatat ma' {person2}? Agħti r-relazzjoni f'kelma waħda.
+    to: Kif hu {person1} relatat ma' {person2}? Agħti r-relazzjoni f'kelma waħda.
+    reason: The Maltese draft uses 'huwa' (he) in 'Kif huwa {person1} relatat ma\'{person2}?' which assumes
+      the person is male. This is incorrect because {person1} could be any gender. The use of 'huwa' introduces
+      a gendered assumption not present in the English source, making it inappropriate for a general prompt.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: Xi relazzjoni għandu {person1} ma' {person2}? Wieġeb b'kelma waħda.
+    to: Xi relazzjoni għand {person1} ma' {person2}? Wieġeb b'kelma waħda.
+    reason: The Maltese draft uses 'għandu' (he has) in 'Xi relazzjoni għandu {person1} ma\'{person2}?'
+      which again assumes {person1} is male. This is a gendered verb form and does not match the gender-neutral
+      English original. It fails for female or non-binary names, making it inaccurate and unnatural when
+      placeholders are replaced.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_married
+    from: '{person1} huwa mżewweġ ma'' {person2}.'
+    to: '{person1} mżewweġ ma'' {person2}.'
+    reason: The Maltese draft uses 'huwa' (he is) in '{person1} huwa mżewweġ ma\'{person2}.' which assumes
+      {person1} is male. Since {person1} can be any gender, this is incorrect. It should use a gender-neutral
+      construction like 'huwa/hija mżewweġa' or restructure to avoid gendered verbs. The examples show
+      'Isabella huwa' which is grammatically wrong (feminine name with masculine verb).
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.niece
+    from: bint ħu
+    to: nipoti
+    reason: 'The Maltese ''bint ħu'' means ''daughter of brother'', i.e. niece, but it is not a single
+      word. The instruction requires ''one word or the usual fixed compound''. While ''bint ħu'' is a
+      fixed phrase, it is two words. Moreover, Maltese does have a single word for niece: ''nipoti'' (from
+      Italian ''nipote''), which is commonly used and understood. Since ''nipoti'' can mean both niece
+      and nephew, and the instruction allows one word for both if needed, it would be better to use ''nipoti''
+      for both niece and nephew. Using a two-word phrase when a common single word exists violates the
+      requirement for ''one word''. Therefore, ''bint ħu'' is not optimal and not in line with common
+      usage in modern Maltese.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.nephew
+    from: iben ħu
+    to: nipoti
+    reason: Similarly, 'iben ħu' is two words meaning 'son of brother'. The common single word in Maltese
+      for nephew is 'nipoti', which is gender-neutral and widely used. Using 'iben ħu' is more literal
+      and less common in everyday usage. The instruction requires one word, and 'nipoti' fits. Therefore,
+      'iben ħu' does not meet the requirement.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: Kif hu {person1} relatat ma' {person2}? Agħti r-relazzjoni f'kelma waħda.
+    to: Kif issa {person1} relatat ma' {person2}? Agħti r-relazzjoni f'kelma waħda.
+    reason: The phrase 'Kif hu {person1} relatat ma\'{person2}?' uses 'hu' (he is), which assumes the
+      gender of {person1} is male. This is problematic because {person1} could be any gender. The use
+      of 'hu' makes the sentence gender-specific and thus incorrect when {person1} is female. Should use
+      a gender-neutral construction like 'Kif issa {person1} relatat ma\'{person2}?' or 'Kif tikkupla
+      r-relazzjoni...' to avoid gender assumption.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: Xi relazzjoni għand {person1} ma' {person2}? Wieġeb b'kelma waħda.
+    to: X'inhi r-relazzjoni ta' {person1} ma' {person2}? Wieġeb b'kelma waħda.
+    reason: The phrase 'Xi relazzjoni għand {person1} ma\'{person2}?' is grammatically incorrect. The
+      correct Maltese preposition with 'to have' in this context should be 'għand {person1} mal-kelma
+      relazzjoni ma {person2}' — but more naturally, it should be rephrased. The structure 'għand {person1}
+      ma\'{person2}' is ungrammatical. It should be something like 'X'inhu r-relazzjoni ta\'{person1}
+      ma\'{person2}?' to be both grammatical and natural.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_married
+    from: '{person1} mżewweġ ma'' {person2}.'
+    to: '{person1} huwa mżewweġ ma'' {person2}.'
+    reason: The phrase '{person1} mżewweġ ma\' {person2}.' is gender-biased. 'Mżewweġ' is the masculine
+      past participle (married, masculine subject), so it implies {person1} is male. If {person1} is female,
+      it should be 'mżewweġa'. Since {person1} can be any gender, the form must be adjusted. Without knowing
+      the gender, a gender-neutral construction like 'mżewweġ(a)' is needed, but Maltese requires agreement.
+      As the placeholder can be any gender, this draft fails for female subjects. Example 'Isabella mżewweġ
+      ma\' Edward.' is incorrect — should be 'mżewweġa'.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: relationships.husband
+    from: raġel
+    to: spus
+    reason: The word 'raġel' means 'man' or 'husband' in some contexts, but it is not the precise term
+      for 'husband' in a family relationship context. The correct and specific term for 'husband' in Maltese
+      is 'spus'. 'Raġel' is too generic and can mean just 'man', leading to ambiguity. The relationship
+      should be unambiguously 'spus' to match 'husband'.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_templates:
+- X'inhu {person1} ta' {person2}? Ittrispondi biss b'kelma waħda li tiddeskrivi r-relazzjoni tagħhom.
+- Kif issa {person1} relatat ma' {person2}? Agħti r-relazzjoni f'kelma waħda.
+- X'inhi r-relazzjoni ta' {person1} ma' {person2}? Wieġeb b'kelma waħda.
+story_married: '{person1} huwa mżewweġ ma'' {person2}.'
+story_child: Għandhom tifel imsejjaħ {child}.
+story_children: Għandhom tfal imsejħa {first} u {last}.
+relationships:
+  mother: omm
+  father: missier
+  sister: oħt
+  brother: ħu
+  daughter: bint
+  son: iben
+  wife: mart
+  husband: spus
+  grandmother: nanna
+  grandfather: nannu
+  aunt: għala
+  uncle: għajj
+  niece: nipoti
+  nephew: nipoti
+  mother-in-law: ħama
+  father-in-law: ħamm
+  daughter-in-law: kerxa
+  son-in-law: ġeneru

@@ -1,0 +1,110 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Du ska läsa totalt {num_courses, plural, one {# kurs} other {# kurser}}, numrerade från 0 till
+      {last_index}.
+
+
+      Du får följande lista över förkunskapskrav, där prerequisites[i] = (a_i, b_i) betyder att du måste
+      ha läst kurs b_i innan du kan läsa kurs a_i:
+
+      {prerequisites}
+
+
+      Returnera True om det är möjligt att läsa alla kurser med hänsyn till förkunskapskraven, annars
+      False. Svaret ska vara antingen True eller False.
+
+      '
+    to: 'Du ska totalt ta {num_courses, plural, one {# kurs} other {# kurser}}, numrerade från 0 till
+      {last_index}.
+
+
+      Du får följande lista över förkunskapskrav, där prerequisites[i] = (a_i, b_i) betyder att du måste
+      ha tagit kurs b_i innan du kan ta kurs a_i:
+
+      {prerequisites}
+
+
+      Returnera True om det är möjligt att ta alla kurser med hänsyn till förkunskapskraven, annars False.
+      Svaret ska vara antingen True eller False.
+
+      '
+    reason: The Swedish draft uses 'läsa' which means 'to read', but in the context of courses, the correct
+      verb should be 'ta' (to take). The phrase 'läsa kurser' implies reading the courses as if they were
+      books, which is unnatural in Swedish academic context. The correct and natural phrasing would be
+      'ta kurser' or 'göra kurser'. This affects the naturalness and register, making it sound odd to
+      a native Swedish speaker.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Du ska totalt ta {num_courses, plural, one {# kurs} other {# kurser}}, numrerade från 0 till
+      {last_index}.
+
+
+      Du får följande lista över förkunskapskrav, där prerequisites[i] = (a_i, b_i) betyder att du måste
+      ha tagit kurs b_i innan du kan ta kurs a_i:
+
+      {prerequisites}
+
+
+      Returnera True om det är möjligt att ta alla kurser med hänsyn till förkunskapskraven, annars False.
+      Svaret ska vara antingen True eller False.
+
+      '
+    to: 'Du ska totalt ta {num_courses, plural, one {# kurs} other {# kurser}}, numrerade från 0 till
+      {last_index}.
+
+
+      Du får följande lista över förkunskapskrav, där prerequisites[i] = (a_i, b_i) betyder att du måste
+      ha tagit kurs b_i innan du kan ta kurs a_i:
+
+      {prerequisites}
+
+
+      Returnera True om det är möjligt att ta alla kurser med hänsyn till förkunskapskraven, annars False.
+
+      '
+    reason: 'The Swedish draft adds extra instruction not present in the English source: ''Svaret ska
+      vara antingen True eller False.'' This information is redundant since the next sentence already
+      says ''Return True ... or False otherwise.'' and the task description specifies that the answer
+      must be one of these two words. Adding it does not change the meaning significantly but deviates
+      from the source by including an explicit instruction about answer format that is not in the original,
+      making it not fully aligned. Additionally, while the rest of the translation is accurate and natural,
+      this addition makes the Swedish version slightly more verbose than necessary, affecting fidelity
+      to the source.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Du ska totalt ta {num_courses, plural, one {# kurs} other {# kurser}}, numrerade från
+  0 till {last_index}.
+
+
+  Du får följande lista över förkunskapskrav, där prerequisites[i] = (a_i, b_i) betyder att du måste ha
+  tagit kurs b_i innan du kan ta kurs a_i:
+
+  {prerequisites}
+
+
+  Returnera True om det är möjligt att ta alla kurser med hänsyn till förkunskapskraven, annars False.
+
+  '

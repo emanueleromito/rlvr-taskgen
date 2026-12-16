@@ -1,0 +1,51 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[1]: The phrase 'Atrisini {variable} no vienādojuma' is unnatural in Latvian. The
+      correct and natural phrasing would be 'Atrisini vienādojumu {variable}:' or 'Atrisini {variable}
+      vienādojumā:'. The preposition 'no' (from) is incorrect here and changes the meaning, implying solving
+      {variable} out of the equation rather than solving the equation for {variable}. The examples show
+      grammatical issues with case agreement — 'u' and 'b' are in the nominative case, but after 'no'
+      one would expect the genitive, making the construction ungrammatical.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Atrisin attiecībā uz {variable}: {equation}'
+    to: 'Atrisini attiecībā uz {variable}: {equation}'
+    reason: The verb 'Atrisin' is incorrect; the correct form should be 'Atrisini' (imperative singular)
+      to match the command form. 'Atrisin' is a truncated or misspelled version and not a valid Latvian
+      word.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: 'Atrisini attiecībā uz {variable}: {equation}'
+    to: 'Atrisini {variable} no vienādojuma: {equation}'
+    reason: '"attiecībā uz" is an unnatural and overly literal translation of "for" in this context; in
+      Latvian mathematical context, one would typically say "atrisini vienādojumu {variable}" or simply
+      "atrisini {variable}", but "attiecībā uz" sounds like a calque from English and is not idiomatic.
+      The examples confirm the awkwardness, as the phrasing does not align with standard Latvian instructional
+      language.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Atrodi {variable} vērtību šajā vienādojumā: {equation}'
+- 'Atrisini {variable} no vienādojuma: {equation}'
+- 'Noteikti {variable} vērtību, kas apmierina vienādojumu: {equation}'

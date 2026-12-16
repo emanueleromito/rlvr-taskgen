@@ -1,0 +1,103 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[2]: 'The phrase "els primers {n_minus_1, plural, one {# angle interior del qual
+      és} other {# angles interiors del qual són}}" is syntactically awkward and unnatural in Catalan.
+      Specifically, the relative clause structure "del qual és" / "del qual són" following a plural possessive
+      construction does not sound natural in this context. A more natural phrasing would avoid the relative
+      pronoun here. Additionally, the agreement in number and case is problematic when inserted into the
+      sentence, as seen in the examples: "els primers 2 angles interiors del qual són" — ''del qual''
+      refers back to the singular ''un 3-gon'', but the verb ''són'' is plural, creating a subject-verb
+      disagreement. This makes the sentence grammatically incorrect in context. The correct construction
+      should avoid the relative pronoun or rephrase to maintain agreement.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Considera un {n_sides, plural, one {#-gon convex el primer angle interior del qual és:} other
+      {#-gon convex els primers # angles interiors del qual són:}} {angle_list}. Determina la mesura de
+      l''angle restant.Retorna només l''angle com a resposta.No indiquis les unitats en la resposta.'
+    to: 'Considera un {n_sides, plural, one {#-gon convex el primer angle interior del qual és} other
+      {#-gon convex els primers # angles interiors del qual són}} {angle_list}. Determina la mesura de
+      l''angle restant.Retorna només l''angle com a resposta.No indiquis les unitats en la resposta.'
+    reason: placeholders ['angle_list', 'n_sides'] != English ['angle_list', 'n_minus_1', 'n_sides'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: '{n_sides, plural, one {Donat un polígon convex de # costat, els seus primers} other {Donat
+      un polígon convex de # costats, els seus primers}} {n_minus_1, plural, one {# angle interior és:}
+      other {# angles interiors són:}} {angle_list}. Quina és la mesura de l''angle interior restant (en
+      graus)?Retorna només l''angle com a resposta.No indiquis les unitats en la resposta.'
+    to: '{n_sides, plural, one {Donat un polígon convex de # costat, el seu primer} other {Donat un polígon
+      convex de # costats, els seus primers}} {n_minus_1, plural, one {# angle interior és:} other {#
+      angles interiors són:}} {angle_list}. Quina és la mesura de l''angle interior restant?Retorna només
+      l''angle com a resposta.No indiquis les unitats en la resposta.'
+    reason: The phrase 'els seus primers' is followed by a plural agreement for 'angles', but the structure
+      'els seus primers {n_minus_1} angles interiors són' is awkward and ungrammatical when {n_minus_1}
+      is 1. In Catalan, when referring to a single item after 'primers', the singular 'primer' should
+      be used, but the plural form 'primers' is hardcoded here. For example, in the first example with
+      n_minus_1=2 it works ('primers 2 angles'), but if n_minus_1 were 1, it would incorrectly say 'els
+      seus primers 1 angle interior és' — 'primers' is plural and does not agree with singular 'angle'.
+      The pluralization logic must align both in determiner and noun. The current draft fails on agreement
+      in edge cases.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: '{n_sides, plural, one {Un polígon convex té # costat.} other {Un polígon convex té # costats.}}
+      Les mesures dels {n_minus_1, plural, one {primer angle interior són:} other {primers # angles interiors
+      són:}} {angle_list}. Troba la mesura de l''últim angle interior.Retorna només l''angle com a resposta.No
+      indiquis les unitats en la resposta.'
+    to: '{n_sides, plural, one {Un polígon convex té # costat.} other {Un polígon convex té # costats.}}
+      {n_minus_1, plural, one {La mesura del primer angle interior és:} other {Les mesures dels primers
+      # angles interiors són:}} {angle_list}. Troba la mesura de l''últim angle interior.Retorna només
+      l''angle com a resposta.No indiquis les unitats en la resposta.'
+    reason: 'The phrase ''Les mesures dels {n_minus_1, plural, one {primer angle interior són:} other
+      {primers # angles interiors són:}}'' has a subject-verb disagreement. In the singular case, it produces
+      ''Les mesures ... del primer angle interior són'', which means ''the measures of the first interior
+      angle are'' — but ''mesures'' (plural) does not agree with ''angle'' (singular). This is logically
+      and grammatically incorrect. It should be ''la mesura'' when n_minus_1=1. Since the template uses
+      plural ''mesures'' regardless of n_minus_1, it creates a mismatch. This error affects both meaning
+      and grammar.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Considera un {n_sides, plural, one {#-gon convex el primer angle interior del qual és} other
+      {#-gon convex els primers # angles interiors del qual són}} {angle_list}. Determina la mesura de
+      l''angle restant.Retorna només l''angle com a resposta.No indiquis les unitats en la resposta.'
+    to: 'Considera un {n_sides}-gon convex els primers {n_minus_1, plural, one {# angle interior del qual
+      és} other {# angles interiors del qual són}}: {angle_list}. Determina la mesura de l''angle restant.
+      Retorna només l''angle com a resposta. No indiquis les unitats en la resposta.'
+    reason: placeholders ['angle_list', 'n_sides'] != English ['angle_list', 'n_minus_1', 'n_sides'] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- '{n_sides, plural, one {Donat un polígon convex de # costat, el seu primer} other {Donat un polígon
+  convex de # costats, els seus primers}} {n_minus_1, plural, one {# angle interior és:} other {# angles
+  interiors són:}} {angle_list}. Quina és la mesura de l''angle interior restant?Retorna només l''angle
+  com a resposta.No indiquis les unitats en la resposta.'
+- '{n_sides, plural, one {Un polígon convex té # costat.} other {Un polígon convex té # costats.}} {n_minus_1,
+  plural, one {La mesura del primer angle interior és:} other {Les mesures dels primers # angles interiors
+  són:}} {angle_list}. Troba la mesura de l''últim angle interior.Retorna només l''angle com a resposta.No
+  indiquis les unitats en la resposta.'
+- 'Considera un {n_sides}-gon convex els primers {n_minus_1, plural, one {# angle interior del qual és}
+  other {# angles interiors del qual són}}: {angle_list}. Determina la mesura de l''angle restant. Retorna
+  només l''angle com a resposta. No indiquis les unitats en la resposta.'

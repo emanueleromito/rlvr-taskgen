@@ -1,0 +1,56 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Tvojou úlohou je vypočítať umocňovanie čísla.
+
+
+      Vypočítaj {base}^{exponent}. Výsledok uveď na 3 platné číslice.
+
+      Odpoveď zapíš v vedeckom zápise s použitím znaku ''e'' (napr. 1.23e+4) a s desatinnou bodkou.
+
+      '
+    to: 'Vašou úlohou je vypočítať umocnenie čísla.
+
+
+      Vypočítajte {base}^{exponent}. Výsledok uveďte na 3 platné číslice.
+
+      Odpoveď zapíšte vo vedeckom zápise s použitím znaku ''e'' (napr. 1.23e+4).
+
+      '
+    reason: The Slovak draft adds 'a s desatinnou bodkou' (and with a decimal point) which is not in the
+      original English instruction. While the requirement for a decimal point is allowed by the task rules,
+      the original English does not explicitly state it, so adding it changes the instruction. Additionally,
+      'umocňovanie čísla' is less natural than 'umocnenie'; 'umocňovanie' implies the action rather than
+      the mathematical operation. Also, 'Vypočítaj' is slightly more informal than expected for a task
+      prompt; 'Vypočítajte' (formal) would be more appropriate in a formal educational context. The examples
+      are grammatically correct but inherit the same issues.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Vašou úlohou je vypočítať umocnenie čísla.
+
+
+  Vypočítajte {base}^{exponent}. Výsledok uveďte na 3 platné číslice.
+
+  Odpoveď zapíšte vo vedeckom zápise s použitím znaku ''e'' (napr. 1.23e+4).
+
+  '

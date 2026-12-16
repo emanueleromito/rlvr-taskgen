@@ -1,0 +1,80 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Aşağıdaki soruyu çözün.
+
+
+      Cevabınızı, virgülden sonra bir boşluk bırakarak kelimelerin virgülle ayrılmış bir listesi şeklinde
+      verin.
+
+
+      Bu kelime listesinin sırasını tersine çevirin: {words}
+
+      '
+    to: 'Aşağıdaki problemi çözün.
+
+
+      Cevabınızı virgülden sonra bir boşluk bırakarak, virgülle ayrılmış kelimeler listesi olarak verin.
+
+
+      Bu kelime listesinin sırasını tersine çevirin: {words}'
+    reason: The phrase 'Cevabınızı, virgülden sonra bir boşluk bırakarak kelimelerin virgülle ayrılmış
+      bir listesi şeklinde verin' is unnatural and awkwardly structured. The correct and natural way would
+      be 'Cevabınızı virgülden sonra bir boşluk bırakarak, virgülle ayrılmış kelimeler listesi olarak
+      verin.' Additionally, 'Solve the following problem' is translated as 'Aşağıdaki soruyu çözün' which
+      is acceptable, but 'soru' usually means 'question', not 'problem'; 'problem' would be better translated
+      as 'sorunu' or 'problemi'. However, the main issue is the unnatural phrasing of the answer format
+      instruction.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Aşağıdaki problemi çözün.
+
+
+      Cevabınızı virgülden sonra bir boşluk bırakarak, virgülle ayrılmış kelimeler listesi olarak verin.
+
+
+      Bu kelime listesinin sırasını tersine çevirin: {words}'
+    to: 'Aşağıdaki problemi çözün.
+
+
+      Cevabınızı her virgülden sonra bir boşluk bırakarak, virgülle ayrılmış kelime listesi olarak verin.
+
+
+      Bu kelime listesinin sırasını tersine çevirin: {words}'
+    reason: The phrase 'virgülden sonra bir boşluk bırakarak' incorrectly implies leaving a space only
+      after the first comma, while the English original requires a space after each comma. The correct
+      phrasing should be 'virgülden sonra birer boşluk bırakarak' or 'her virgülden sonra bir boşluk bırakarak'
+      to match the intended meaning. Additionally, 'kelimeler listesi' is less natural than 'kelime listesi';
+      the correct form 'kelime listesi' appears later in the sentence, so this is inconsistent. The back-translation
+      reveals a mismatch in precision regarding the spacing instruction.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Aşağıdaki problemi çözün.
+
+
+  Cevabınızı her virgülden sonra bir boşluk bırakarak, virgülle ayrılmış kelime listesi olarak verin.
+
+
+  Bu kelime listesinin sırasını tersine çevirin: {words}'

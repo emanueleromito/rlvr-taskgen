@@ -1,0 +1,111 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: The phrase 'Këndet e brendshme të {n_minus_1} para janë' is unnatural and incorrect
+      word order in Albanian. It back-translates to 'The interior angles of the first {n_minus_1}' which
+      misrepresents the meaning. The correct and natural phrasing should be 'të {n_minus_1} këndeve të
+      parë të brendshëm' or similar. Also, 'brinjë' is used correctly in plural, but the plural handling
+      with {n_sides} is redundant since 'brinjë' is always plural in this context (3 to 6 sides), making
+      the plural block unnecessary and awkward. The examples show ungrammatical constructions like 'Këndet
+      e brendshme të 2 para janë' which should be 'të dy këndet e para të brendshëm' for natural Albanian.
+    question_templates[2]: The word '{n_sides}-gon' is left untranslated as '3-gon', '5-gon', etc., which
+      is not standard in Albanian educational language. While understandable, it's unnatural and not how
+      a teacher would phrase it; instead, 'trekëndësh', 'pesëkëndësh' etc. should be used. The phrase
+      'Merrni parasysh' is formal and less common in task prompts; 'Konsideroni' would be more natural.
+      Also, 'këndit të mbetur' lacks 'të brendshëm' (interior), which is present in the source and important
+      for precision. The examples show '5-gon konveks' which is not idiomatic in Albanian.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Jepet një poligon konveks me {n_sides, plural, one {# brinjë} other {# brinjë}}, ku {n_minus_1,
+      plural, one {# këndi i brendshëm} other {# këndet e brendshme}} e parë janë: {angle_list}. Sa është
+      masa e këndit të brendshëm të mbetur (në gradë)?Kthe vetëm këndin si përgjigje.Mos jep njësitë në
+      përgjigje.'
+    to: 'Jepet një poligon konveks me {n_sides, plural, one {# brinjë} other {# brinjë}}. Këndet e brendshme
+      të para {n_minus_1, plural, one {i} other {e}} janë: {angle_list}. Sa është masa e këndit të brendshëm
+      të mbetur (në gradë)?Kthe vetëm këndin si përgjigje. Mos jep njësitë në përgjigje.'
+    reason: The phrase 'ku {n_minus_1, plural, one {# këndi i brendshëm} other {# këndet e brendshme}}
+      e parë janë' is unnatural and awkward in Albanian. The word order 'këndet e brendshme e parë' (literally
+      'internal angles the first') is incorrect; it should be 'këndet e brendshme të parë' with the definite
+      article agreeing in gender and number. The current form uses 'e parë' (feminine singular) instead
+      of 'të parë' (masculine plural), which is required for 'këndet'. This results in a grammatical error
+      and makes the sentence sound unprofessional and confusing for a native speaker.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Merrni parasysh një {n_sides}-gon konveks, ku {n_minus_1, plural, one {# këndi i brendshëm}
+      other {# këndet e brendshme}} e parë janë: {angle_list}. Përcaktoni masën e këndit të mbetur.Kthe
+      vetëm këndin si përgjigje.Mos jep njësitë në përgjigje.'
+    to: 'Merrni parasysh një poligon konveks me {n_sides, plural, one {# brinjë} other {# brinjë}}, ku
+      këndet e brendshme të para {n_minus_1, plural, one {i} other {e}} janë: {angle_list}. Përcaktoni
+      masën e këndit të mbetur. Kthe vetëm këndin si përgjigje. Mos jep njësitë në përgjigje.'
+    reason: The phrase '{n_sides}-gon' is used directly in the Albanian text as '{n_sides}-gon konveks',
+      which is not a valid Albanian word. While the template uses '{n_sides}-gon' in English, translating
+      it literally into Albanian without adaptation (e.g., using 'poligon me {n_sides} brinjë') results
+      in a non-native, artificial term. Native Albanian speakers do not use '-gon' suffixes; instead,
+      they refer to polygons by number using descriptive phrases. Thus, '5-gon', '6-gon', etc., are not
+      understood or used in Albanian educational contexts, making this formulation incorrect and confusing.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Jepet një poligon konveks me {n_sides, plural, one {# brinjë} other {# brinjë}}. Këndet e brendshme
+      të para {n_minus_1, plural, one {i} other {e}} janë: {angle_list}. Sa është masa e këndit të brendshëm
+      të mbetur (në gradë)?Kthe vetëm këndin si përgjigje. Mos jep njësitë në përgjigje.'
+    to: 'Jepet një poligon konveks me {n_sides, plural, one {# brinjë} other {# brinjë}}. Këndet e brendshme
+      të {n_minus_1} para janë: {angle_list}. Sa është masa e këndit të brendshëm të mbetur (në gradë)?Kthe
+      vetëm këndin si përgjigje. Mos jep njësitë në përgjigje.'
+    reason: The phrase 'Këndet e brendshme të para {n_minus_1, plural, one {i} other {e}} janë' is grammatically
+      incorrect. The plural suffix in the selector ({n_minus_1}) attempts to agree with 'këndet', but
+      the structure 'të para ... e' creates a mismatch in gender and case agreement. In Albanian, when
+      an adjective like 'të para' (first) modifies a plural noun, the following pronoun or determiner
+      must agree in number and gender. Here, 'e' is a feminine singular form and does not agree with the
+      plural masculine noun 'këndet'. This results in ungrammatical Albanian. For example, in the first
+      example with n_minus_1=2, it reads 'të para e janë', which is incorrect. It should be 'të parët'
+      or restructured to avoid this error. A natural phrasing would be 'këndet e brendshëm të parë' or
+      similar.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Merrni parasysh një poligon konveks me {n_sides, plural, one {# brinjë} other {# brinjë}},
+      ku këndet e brendshme të para {n_minus_1, plural, one {i} other {e}} janë: {angle_list}. Përcaktoni
+      masën e këndit të mbetur. Kthe vetëm këndin si përgjigje. Mos jep njësitë në përgjigje.'
+    to: 'Merrni parasysh një {n_sides}-gon konveks, ku këndet e brendshme të {n_minus_1} para janë: {angle_list}.
+      Përcaktoni masën e këndit të mbetur. Kthe vetëm këndin si përgjigje. Mos jep njësitë në përgjigje.'
+    reason: 'Same issue as in [0]: ''këndet e brendshme të para {n_minus_1, plural, one {i} other {e}}
+      janë'' is ungrammatical. The use of ''i'' and ''e'' inside the plural selector does not resolve
+      the agreement problem. The resulting phrase, e.g., ''të para e janë'', is incorrect because ''e''
+      is a feminine singular clitic and does not agree with the plural subject ''këndet''. This construction
+      would not be used by a native speaker or teacher. The agreement error persists across all examples,
+      making the sentence unnatural and confusing. The rest of the translation is acceptable, but this
+      flaw undermines clarity and correctness.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_templates:
+- 'Jepet një poligon konveks me {n_sides, plural, one {# brinjë} other {# brinjë}}. Këndet e brendshme
+  të {n_minus_1} para janë: {angle_list}. Sa është masa e këndit të brendshëm të mbetur (në gradë)?Kthe
+  vetëm këndin si përgjigje. Mos jep njësitë në përgjigje.'
+- 'Një poligon konveks ka {n_sides, plural, one {# brinjë} other {# brinjë}}. Masat e {n_minus_1, plural,
+  one {këndit të brendshëm} other {këndeve të brendshme}} të parë janë: {angle_list}. Gjej masën e këndit
+  të brendshëm të fundit.Kthe vetëm këndin si përgjigje.Mos jep njësitë në përgjigje.'
+- 'Merrni parasysh një {n_sides}-gon konveks, ku këndet e brendshme të {n_minus_1} para janë: {angle_list}.
+  Përcaktoni masën e këndit të mbetur. Kthe vetëm këndin si përgjigje. Mos jep njësitë në përgjigje.'

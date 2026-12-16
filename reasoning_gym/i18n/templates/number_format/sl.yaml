@@ -1,0 +1,111 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'iskano število' (the sought number) in 'Rezultat naj bo samo iskano
+      število.' is problematic because it introduces a vague term not present in the original. The original
+      says 'only the number of interest', but 'iskano število' implies a specific target value, which
+      may mislead the solver into thinking one is pre-specified rather than selected based on size. This
+      changes the meaning slightly. Additionally, 'izmed več možnosti' (from several options) is acceptable,
+      but the original specifies 'candidates' with varied notations, and the Slovenian does not explicitly
+      mention that the answer must be written as it appears in the input (with decimal point, commas as
+      thousand separators). The instruction to preserve input format is missing, which is a critical part
+      of the task. Thus, important details are lost.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Naloga je, da izmed več možnosti izbereš največje/najmanjše število.
+
+
+      Rezultat naj bo samo iskano število.
+
+
+      Izberi {size} število med naslednjimi kandidati: {numbers}
+
+
+      Pazila/-l boš, da je odgovor eno od naštetih števil, zapisanih s decimalno piko (vejice v številih
+      so ločila za tisočice).
+
+      '
+    to: 'Naloga je izbrati največje/najmanjše število izmed več možnosti.
+
+
+      Rezultat naj bo samo iskano število.
+
+
+      Izmed naslednjih števil izberi {size} število: {numbers}
+
+
+      Odgovor mora biti eno od naštetih števil, zapisanih s decimalno piko (vejice v številih so ločila
+      za tisočice).
+
+      '
+    reason: The phrase 'Pazila/-l boš, da je odgovor eno od naštetih števil...' introduces a new instruction
+      not present in the English source, namely an explicit warning about answer format and interpretation
+      of commas. This addition changes the task by emphasizing vigilance, which is not in the original.
+      The original requires only that the answer be one of the candidates written with a decimal point,
+      but does not instruct the solver to 'pay attention' or warn about format. This makes the Slovenian
+      version more complex and directive than the source. Also, 'kandidati' is slightly unnatural in this
+      context; 'možnosti' or 'števila' would be more typical, though not incorrect. The core task is preserved
+      but extra guidance alters the tone and expectations.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Naloga je izbrati največje/najmanjše število izmed več možnosti.
+
+
+      Rezultat naj bo samo iskano število.
+
+
+      Izmed naslednjih števil izberi {size} število: {numbers}
+
+
+      Odgovor mora biti eno od naštetih števil, zapisanih s decimalno piko (vejice v številih so ločila
+      za tisočice).
+
+      '
+    to: 'Naloga je izbrati največje/najmanjše število izmed več možnosti.
+
+
+      Rezultat naj bo samo iskano število.
+
+
+      Izmed naslednjih števil izberi {size} število: {numbers}
+
+      '
+    reason: The Slovenian draft adds an extra sentence 'Odgovor mora biti eno od naštetih števil, zapisanih
+      s decimalno piko (vejice v številih so ločila za tisočice).' that is not present in the English
+      source. While this information is relevant, its addition means the instruction is not fully aligned
+      with the source, which only requires to pick and output the number. This addition changes the fidelity
+      of the translation, making it more detailed than the original. Thus, it does not meet the requirement
+      of conveying *exactly* the same instruction without additions.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Naloga je izbrati največje/najmanjše število izmed več možnosti.
+
+
+  Rezultat naj bo samo iskano število.
+
+
+  Izmed naslednjih števil izberi {size} število: {numbers}
+
+  '
+size_largest: največje
+size_smallest: najmanjše

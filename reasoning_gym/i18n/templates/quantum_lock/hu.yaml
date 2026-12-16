@@ -1,0 +1,82 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Előtted vannak gombok, egy lámpa és egy szám. A lámpa minden gombnyomáskor piros és zöld között
+      váltakozik. Minden gomb matematikai műveletet végez a számon, de a művelet függhet a lámpa állapotától.
+
+      A legrövidebb helyes gombnyomási sorozatot kell megadnod a célérték eléréséhez. A válaszod gombok
+      sorozata legyen, amelyeket ''→'' jellel választasz el, például: A → B → C
+
+
+      Kezdeti érték: {initial_value} ({initial_state})
+
+      Célérték: {target_value}
+
+      Gombok:
+
+      {buttons}'
+    to: 'Előtted vannak gombok, egy lámpa és egy szám. A lámpa minden gombnyomáskor piros és zöld között
+      váltakozik. Minden gomb matematikai műveletet végez a számon, de a művelet függhet a lámpa állapotától.
+
+      A legrövidebb helyes gombnyomási sorozatot kell megadnod a célérték eléréséhez. A válaszod gombok
+      sorozata legyen, amelyeket ''→'' jellel választasz el, például: A → B → C
+
+
+      Indulás: {initial_value} ({initial_state})
+
+      Cél: {target_value}
+
+      Gombok:
+
+      {buttons}'
+    reason: 'The Hungarian draft uses ''Kezdeti érték'' and ''Célérték'' which translate to ''Initial
+      value'' and ''Target value'', but the original English specifies ''Start'' and ''Target'' with the
+      color in parentheses. The Hungarian version incorrectly replaces ''Start: {initial_value} ({initial_state})''
+      with ''Kezdeti érték: {initial_value} ({initial_state})'', which changes the phrasing and adds a
+      more formal term (''Kezdeti érték'') not present in the source. The source uses ''Start'' for brevity
+      and consistency with common puzzle phrasing. This deviation affects fidelity to the original instruction
+      layout and tone.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Előtted vannak gombok, egy lámpa és egy szám. A lámpa minden gombnyomáskor piros és zöld között váltakozik.
+  Minden gomb matematikai műveletet végez a számon, de a művelet függhet a lámpa állapotától.
+
+  A legrövidebb helyes gombnyomási sorozatot kell megadnod a célérték eléréséhez. A válaszod gombok sorozata
+  legyen, amelyeket ''→'' jellel választasz el, például: A → B → C
+
+
+  Indulás: {initial_value} ({initial_state})
+
+  Cél: {target_value}
+
+  Gombok:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (amikor {state})'
+operation_add: Adj hozzá
+operation_subtract: Vond ki
+operation_multiply: Szorozd meg
+state_red: piros
+state_green: zöld
+state_any: bármilyen

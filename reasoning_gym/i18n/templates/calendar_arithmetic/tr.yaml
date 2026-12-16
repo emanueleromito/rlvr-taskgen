@@ -1,0 +1,257 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    leap_year_note: 'The phrase ''Cevap: Yes veya No.'' is unnatural and uses English words without proper
+      integration into Turkish. It should be ''Yes'' ve ''No'' yerine Türkçe ''Evet'' veya ''Hayır'' kullanın,
+      but the instruction explicitly requires answering in English. However, the current form mixes languages
+      awkwardly and does not clearly instruct to answer in English. The correct phrasing should be something
+      like ''Cevabı İngilizce olarak verin: Yes veya No.'' to match the intent. Thus, it fails to convey
+      the exact instruction as in the English source.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: count_days_templates[2], day_question_templates[0], day_question_templates[1],
+    day_question_templates[2], day_question_templates[3], day_question_templates[4], day_question_templates[5],
+    day_question_templates[6], day_question_templates[7], day_question_templates[8], leap_year_note.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_days_templates[2]
+    from: '{start_weekday}, {start_day} {start_month} {year} ile {end_weekday}, {end_day} {end_month}
+      {year} tarihleri arasında (her iki tarih dahil) {weekday} günü {offset, plural, one {# kez} other
+      {# kez}} gerçekleşir? '
+    to: '{year} yılı {start_month} {start_day}, {start_weekday} ile {end_month} {end_day}, {end_weekday}
+      tarihleri arasında (her iki tarih dahil), {weekday} günü kaç kez gerçekleşir? '
+    reason: placeholders ['end_day', 'end_month', 'end_weekday', 'offset', 'start_day', 'start_month',
+      'start_weekday', 'weekday', 'year'] != English ['end_day', 'end_month', 'end_weekday', 'start_day',
+      'start_month', 'start_weekday', 'weekday', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[0]
+    from: Haftanın gününün adını yazın (örneğin, Monday, Tuesday vb.).
+    to: Haftanın gününün adını İngilizce olarak yazın (örneğin Monday, Tuesday vb.).
+    reason: The example uses English weekday names (e.g., Monday, Tuesday) in parentheses, but the instruction
+      should specify that the answer must be in English weekday names as per scorer requirements. The
+      current Turkish version does not clarify this, leading to potential confusion.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[1]
+    from: Haftanın gününün tam adını verin.
+    to: Haftanın gününün tam adını İngilizce olarak verin.
+    reason: The instruction does not specify that the answer must be in English weekday names. It only
+      says 'tam adını verin', which could be interpreted as the Turkish name. The scorer expects English
+      names like 'Monday', so this is ambiguous.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[2]
+    from: Haftanın gününü belirtin (Monday ile Sunday arasında).
+    to: Haftanın gününü İngilizce olarak belirtin (Monday ile Sunday arasında).
+    reason: The phrase '(Monday ile Sunday arasında)' uses English weekday names, but the instruction
+      does not state that the answer must be given in English. This may mislead the student to respond
+      in Turkish.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[3]
+    from: Haftanın gününün tam adını yazın.
+    to: Haftanın gününün tam adını İngilizce olarak yazın.
+    reason: The instruction asks for the full name but does not specify that it must be in English. Without
+      explicit mention, students might write the Turkish name.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[4]
+    from: Sadece haftanın gününün adını yanıtlayın.
+    to: Sadece haftanın gününün adını İngilizce olarak yanıtlayın.
+    reason: The instruction says 'Sadece haftanın gününün adını yanıtlayın' without specifying that the
+      name must be in English. This could result in Turkish weekday names being submitted, which the scorer
+      won't accept.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[5]
+    from: Haftanın gününün tam adını yazın.
+    to: Haftanın gününün tam adını İngilizce olarak yazın.
+    reason: Although clear in asking for the full name, it fails to specify that the answer must be in
+      English. This omission risks incorrect responses in Turkish.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[6]
+    from: Haftanın gününü yanıtlayın (Monday-Sunday).
+    to: Haftanın gününü İngilizce olarak yanıtlayın (Monday-Sunday).
+    reason: The instruction includes 'Monday-Sunday' in English but does not explicitly require the answer
+      to be in English. This may lead to Turkish responses.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[7]
+    from: Haftanın gününün tam adını kullanarak yanıtlayın.
+    to: Haftanın gününün tam adını İngilizce olarak kullanarak yanıtlayın.
+    reason: The phrase 'tam adını kullanarak yanıtlayın' does not specify that the weekday name must be
+      in English. This is a critical omission since the scorer expects English names.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[8]
+    from: Haftanın gününün tam adını söyleyin.
+    to: Haftanın gününün tam adını İngilizce olarak söyleyin.
+    reason: The instruction 'tam adını söyleyin' does not indicate that the answer must be in English.
+      Students may respond with Turkish names, which are invalid for scoring.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: leap_year_note
+    from: Yanıtınızı Yes veya No olarak verin.
+    to: 'Cevabı İngilizce olarak verin: Yes veya No.'
+    reason: 'The instruction says ''Yanıtınızı Yes veya No olarak verin.'' which uses English words ''Yes''
+      and ''No''. However, it should clearly state that the answer must be in English, e.g., ''cevabı
+      English kelimeler olarak verin: Yes veya No''. As written, it may not sufficiently emphasize that
+      the response must be in English and not Turkish (Evet/Hayır).'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[5]
+    from: Haftanın gününün tam adını İngilizce olarak yazın.
+    to: Haftanın gününün tam adını İngilizce (Monday, Tuesday, ...) olarak yazın.
+    reason: same as item [3] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_days_templates[2]
+    from: '{year} yılı {start_month} {start_day}, {start_weekday} ile {end_month} {end_day}, {end_weekday}
+      tarihleri arasında (her iki tarih dahil), {weekday} günü kaç kez gerçekleşir? '
+    to: '{start_weekday}, {start_month} {start_day}, {year} ile {end_weekday}, {end_month} {end_day},
+      {year} tarihleri arasında (her iki tarih dahil), {weekday} günü kaç kez olur? '
+    reason: The Turkish draft places '{year}' at the beginning as '2022 yılı', but the original English
+      has '{start_weekday}, {start_month} {start_day}, {year}' as the full date format. The Turkish version
+      changes the date order and adds 'yılı' (year), which alters the structure and may confuse the solver
+      about which year is being referenced. Also, 'gerçekleşir' is less natural than 'olur' or 'gelir'
+      for calendar occurrences; 'kaç kez' is acceptable but 'kaç tane' or simply 'kaç' would be more natural.
+      The example sentences show that the year is repeated unnecessarily (e.g., '2022 yılı February 27,
+      Sunday'), making it awkward and redundant.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: leap_year_note
+    from: 'Cevabı İngilizce olarak verin: Yes veya No.'
+    to: 'Cevap: Yes veya No.'
+    reason: 'The Turkish says ''Cevabı İngilizce olarak verin: Yes veya No.'', which instructs to answer
+      in English, but the instruction should simply state that the answer must be ''Yes'' or ''No'' (as
+      per scorer requirement), not that the entire answer is in English. The back-translation adds ''in
+      English'', which is not in the original. The original ''Answer with Yes or No.'' is directive and
+      minimal; the Turkish over-translates and adds unnecessary phrasing. It should be simply: ''Yes veya
+      No olarak cevap verin.'' or ''Cevap: Yes veya No.'' to match the brevity and intent.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+weekday_names:
+- Pazartesi
+- Salı
+- Çarşamba
+- Perşembe
+- Cuma
+- Cumartesi
+- Pazar
+weekday_names_plural:
+- Pazartesiler
+- Salılar
+- Çarşambalar
+- Perşembeler
+- Cumalar
+- Cumartesiler
+- Pazarlar
+month_names:
+- Ocak
+- Şubat
+- Mart
+- Nisan
+- Mayıs
+- Haziran
+- Temmuz
+- Ağustos
+- Eylül
+- Ekim
+- Kasım
+- Aralık
+ordinal_names:
+- ilk
+- ikinci
+- üçüncü
+- dördüncü
+- son
+day_question_templates:
+- Haftanın gününün adını İngilizce olarak yazın (örneğin Monday, Tuesday vb.).
+- Haftanın gününün tam adını İngilizce olarak verin.
+- Haftanın gününü İngilizce olarak belirtin (Monday ile Sunday arasında).
+- Haftanın gününün tam adını İngilizce olarak yazın.
+- Sadece haftanın gününün adını İngilizce olarak yanıtlayın.
+- Haftanın gününün tam adını İngilizce (Monday, Tuesday, ...) olarak yazın.
+- Haftanın gününü İngilizce olarak yanıtlayın (Monday-Sunday).
+- Haftanın gününün tam adını İngilizce olarak kullanarak yanıtlayın.
+- Haftanın gününün tam adını İngilizce olarak söyleyin.
+count_question_templates:
+- Sayı olarak yanıtlayın.
+- Sayısal olarak toplamı verin.
+- Sadece sayı ile yanıtlayın.
+- Toplam sayıyı yazın.
+- Sayısal olarak miktarı verin.
+- Miktarı sayı olarak belirtin.
+- Sayısal değeri yanıtlayın.
+- Yanıtınızı sayı olarak ifade edin.
+offset_forward_templates:
+- 'Bugün {weekday}, {day} {month} {year} ise, {offset} gün sonra haftanın hangi günü olur? '
+- '{weekday}, {day} {month} {year} tarihinden itibaren {offset} günlük bir sıçramadan sonra hangi gün
+  düşer? '
+- '{weekday}, {day} {month} {year} tarihinden itibaren {offset} gün sayarsak, haftanın hangi günü olur? '
+offset_backward_templates:
+- 'Bugün {weekday}, {day} {month} {year} ise, {offset} gün önce haftanın hangi günüydü? '
+- '{weekday}, {day} {month} {year} tarihinden itibaren {offset} gün önce hangi gündü? '
+- '{weekday}, {day} {month} {year} tarihinden geriye doğru {offset} gün sayarsak, haftanın hangi günüydü? '
+weekday_of_date_templates:
+- '{day} {month} {year} tarihi haftanın hangi günüydü?'
+- '{day} {month} {year} tarihi hangi güne denk geliyordu?'
+- '{date_numeric} tarihinin haftanın hangi günü olduğunu belirtin.'
+first_day_templates:
+- 'Yılın ilk günü {first_day} ise, {day} {month} tarihi haftanın hangi günü olur? '
+- '1 Ocak tarihinin {first_day} gününe denk geldiği bir yılda, {day} {month} tarihi hangi güne denk gelir? '
+- '{first_day} gününün 1 Ocak olduğu bir yılda, {day} {month} tarihinin haftanın hangi günü olduğunu belirtin. '
+recurring_event_templates:
+- '{month} {year} ayında {ordinal} {weekday} gününde planlanan bir toplantı, ayın hangi gününde gerçekleşir? '
+- '{month} {year} ayında bir etkinlik {ordinal} {weekday} gününde tekrarlanıyorsa, etkinliğin tarihi (ayın
+  günü) nedir? '
+- '{month} {year} ayında {ordinal} {weekday} gününün ayın kaçıncı günü olduğunu belirleyin. '
+recurring_event_note: Eğer ayda belirtilen sıradaki gün yoksa -1 olarak yanıtlayın.
+count_days_templates:
+- '{start_weekday}, {start_day} {start_month} {year} ile {end_weekday}, {end_day} {end_month} {year} tarihleri
+  arasında (her iki tarih dahil) kaç tane {weekday_plural} vardır? '
+- '{start_weekday}, {start_day} {start_month} {year} tarihinden {end_weekday}, {end_day} {end_month} {year}
+  tarihine kadar (başlangıç ve bitiş tarihleri dahil) {weekday} günü kaç kez geçer? '
+- '{start_weekday}, {start_month} {start_day}, {year} ile {end_weekday}, {end_month} {end_day}, {year}
+  tarihleri arasında (her iki tarih dahil), {weekday} günü kaç kez olur? '
+count_business_days_templates:
+- '{start_weekday}, {start_day} {start_month} {year} ile {end_weekday}, {end_day} {end_month} {year} tarihleri
+  arasında (her iki tarih dahil) kaç iş günü (Pazartesi-Cuma) vardır? '
+- '{start_weekday}, {start_day} {start_month} {year} tarihinden {end_weekday}, {end_day} {end_month} {year}
+  tarihine kadar (başlangıç ve bitiş tarihleri dahil) hafta içi günleri (hafta sonları hariç) sayın. '
+- '{start_weekday}, {start_day} {start_month} {year} ile {end_weekday}, {end_day} {end_month} {year} tarihleri
+  arasında (her iki tarih dahil) kaç iş günü (Pazartesi''den Cuma''ya) vardır? '
+leap_year_templates:
+- '{year} yılının artık yıl olup olmadığını belirleyin. '
+- '{year} yılı artık yıl mıdır? '
+- '{year} yılının artık yıl olup olmadığını söyleyin. '
+leap_year_note: 'Cevap: Yes veya No.'

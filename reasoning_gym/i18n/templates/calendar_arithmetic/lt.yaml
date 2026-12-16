@@ -1,0 +1,336 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    count_business_days_templates[2]: same as item [0] apart from case/punctuation/spacing (alternatives
+      must differ in wording)
+    recurring_event_templates[0]: '''last Tuesday April 2022 m.'' in example has incorrect word order:
+      ordinal and weekday should be in correct Lithuanian case form and order; ''last Tuesday'' translates
+      to ''paskutinį antradienį'' (accusative), but here it''s left in English order and form, making
+      it ungrammatical in Lithuanian. The placeholders {ordinal} and {weekday} must be translated and
+      declined properly when inserted, but the template assumes English words are used directly, which
+      breaks grammar.'
+    recurring_event_templates[1]: '''2022 m. April'' in example has incorrect month form: month name ''April''
+      is in English; it should be ''balandžio'' (genitive) for ''April''. The placeholder {month} must
+      be replaced with the Lithuanian month name in correct grammatical case (here genitive), but the
+      draft uses English ''April'', which is incorrect and ungrammatical in Lithuanian context.'
+    recurring_event_templates[2]: '''last Tuesday April 2022 m.'' in example uses English weekday ''Tuesday''
+      and month ''April'' instead of Lithuanian forms; should be declined Lithuanian words like ''paskutinį
+      antradienį balandžio mėn.''. Using English names breaks grammar and naturalness in Lithuanian, making
+      the sentence incorrect.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: count_business_days_templates[2], day_question_templates[3], day_question_templates[5],
+    ordinal_names[0], ordinal_names[1], ordinal_names[2], ordinal_names[3], ordinal_names[4], recurring_event_templates[0],
+    recurring_event_templates[1], recurring_event_templates[2], weekday_of_date_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[3]
+    from: Parašykite savaitės dienos pilną pavadinimą.
+    to: Parašykite savaitės dienos pilną pavadinimą angliškai (Monday, Tuesday, ...).
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[5]
+    from: Parašykite savaitės dienos pilną pavadinimą.
+    to: Užrašykite savaitės dienos pilną pavadinimą angliškai (Monday, Tuesday, ...).
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_business_days_templates[2]
+    from: 'Kiek yra darbo dienų (pirmadienis–penktadienis) laikotarpyje nuo {start_weekday}, {start_month}
+      {start_day}, {year} iki {end_weekday}, {end_month} {end_day}, {year} (įskaitant abi datas)? '
+    to: Kiek yra darbo dienų (pirmadienis–penktadienis) laikotarpyje nuo {start_weekday}, {start_month}
+      {start_day}, {year} iki {end_weekday}, {end_month} {end_day}, {year} (įskaitant abi datas)? Atsakymą
+      pateikite skaičiumi.
+    reason: same as item [0] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: ordinal_names[0]
+    from: pirmąjį
+    to: pirmasis
+    reason: '"pirmąjį" is accusative masculine singular, but the ordinal in recurring_event_templates
+      needs to agree with a masculine noun in the nominative case when used in a phrase like "last Tuesday".
+      The correct form should be the nominative "pirmasis" to match the structure {ordinal} {weekday},
+      where both are in nominative. Using accusative here will cause grammatical disagreement in the full
+      sentence.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: ordinal_names[1]
+    from: antrąjį
+    to: antras
+    reason: '"antrąjį" is accusative masculine singular, but should be nominative "antras" to agree with
+      the weekday noun in the phrase {ordinal} {weekday}. Accusative form creates grammatical error in
+      context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: ordinal_names[2]
+    from: trečiąjį
+    to: trečias
+    reason: '"trečiąjį" is accusative masculine singular, but should be nominative "trečias" to match
+      the grammatical case required when modifying a masculine noun like a weekday. This causes incorrect
+      agreement in phrases like "third Saturday".'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: ordinal_names[3]
+    from: ketvirtąjį
+    to: ketvirtas
+    reason: '"ketvirtąjį" is accusative masculine singular, but should be nominative "ketvirtas" for agreement
+      with the weekday noun in the nominative case.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: ordinal_names[4]
+    from: paskutinįjį
+    to: paskutinis
+    reason: '"paskutinįjį" is accusative masculine singular, but should be nominative "paskutinis" to
+      correctly modify a masculine noun like a weekday in the nominative case. The accusative form creates
+      a grammatical mismatch.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: weekday_of_date_templates[2]
+    from: Nurodykite savaitės dieną datos {date_numeric}.
+    to: Nurodykite, kokia savaitės diena buvo {date_numeric}. Atsakymą pateikite angliškai (Monday, Tuesday,
+      ...).
+    reason: The phrase 'Nurodykite savaitės dieną datos {date_numeric}' is ungrammatical. The correct
+      Lithuanian would require a preposition like 'kurią' or use of the genitive case. A natural phrasing
+      would be 'Nurodykite savaitės dieną datos {date_numeric}' → 'Nurodykite, kokia savaitės diena buvo
+      {date_numeric}' or similar. As written, it sounds like 'Specify the day of the week of the date',
+      which is awkward and not standard Lithuanian.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: recurring_event_templates[0]
+    from: 'Jei susirinkimas planuojamas {ordinal} {weekday} mėnesio {month} {year}, kurią mėnesio dieną
+      jis įvyks? '
+    to: 'Jei susirinkimas planuojamas {ordinal} {weekday} {month} {year} mėnesį, kurią mėnesio dieną jis
+      įvyks? '
+    reason: 'The phrase ''{ordinal} {weekday} mėnesio {month} {year}'' is incorrect word order and case
+      usage. The ordinal and weekday should be in the nominative and agree in gender and number, but ''mėnesio''
+      (genitive) following them creates a mismatch. Correct structure would be ''{ordinal} {weekday} {month}
+      {year} mėnesį'' or similar. Also, ''mėnesio'' appears before the month name, which is unnatural.
+      Example: ''last Tuesday mėnesio April 2022'' is ungrammatical.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: recurring_event_templates[1]
+    from: '{month} mėnesį {year} metais, jei renginys kartojasi {ordinal} {weekday}, kuri mėnesio diena
+      bus renginio data? '
+    to: '{month} {year} metais, jei renginys kartojasi {ordinal} {weekday}, kurią mėnesio dieną jis vyks? '
+    reason: The phrase '{month} mėnesį {year} metais' is redundant and unnatural. 'metais' and 'mėnesį'
+      are both superfluous when the date is already specified. Also, 'kuri mėnesio diena bus renginio
+      data?' is awkward. More natural would be 'kurią dieną jis vyks?' or 'kokia bus data?'. The structure
+      'jei renginys kartojasi {ordinal} {weekday}' is acceptable, but the ordinal forms are in wrong case
+      (see above).
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: recurring_event_templates[2]
+    from: 'Nustatykite mėnesio dieną {ordinal} {weekday} mėnesio {month} {year}. '
+    to: 'Nustatykite, kurią mėnesio dieną bus {ordinal} {weekday} {month} {year} mėnesį. '
+    reason: 'Same issue as recurring_event_templates[0]: ''{ordinal} {weekday} mėnesio {month} {year}''
+      has incorrect word order and case. ''mėnesio'' should not precede the month name, and ordinals are
+      in accusative instead of nominative, causing agreement errors.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[3]
+    from: Parašykite savaitės dienos pilną pavadinimą angliškai (Monday, Tuesday, ...).
+    to: Parašykite savaitės dienos pilną pavadinimą (Monday, Tuesday, ...).
+    reason: The Lithuanian draft says 'angliškai (Monday, Tuesday, ...)' which means 'in English', but
+      the instruction should not specify the language unless the original does. The original English says
+      only 'Give the weekday name in full.' without mentioning English. This adds an instruction not present
+      in the source.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[5]
+    from: Užrašykite savaitės dienos pilną pavadinimą angliškai (Monday, Tuesday, ...).
+    to: Užrašykite savaitės dienos pilną pavadinimą (Monday, Tuesday, ...).
+    reason: 'Same issue as [3]: ''angliškai (Monday, Tuesday, ...)'' incorrectly adds ''in English'' which
+      is not in the original. The original only says ''Write out the full weekday name.'''
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_business_days_templates[2]
+    from: Kiek yra darbo dienų (pirmadienis–penktadienis) laikotarpyje nuo {start_weekday}, {start_month}
+      {start_day}, {year} iki {end_weekday}, {end_month} {end_day}, {year} (įskaitant abi datas)? Atsakymą
+      pateikite skaičiumi.
+    to: Kiek yra darbo dienų (pirmadienis–penktadienis) laikotarpyje nuo {start_weekday}, {start_month}
+      {start_day}, {year} iki {end_weekday}, {end_month} {end_day}, {year} (įskaitant abi datas)?
+    reason: The phrase 'Atsakymą pateikite skaičiumi.' uses the word 'skaičiumi' (instrumental case),
+      but the correct form should be 'skaičiumi' only if it's part of a fixed phrase; however, the more
+      natural and standard Lithuanian would be 'parašykite atsakymą skaičiumi' or simply 'atsakymą pateikite
+      skaitine forma'. But more importantly, the original English does not say anything about how to format
+      the answer, while the Lithuanian adds 'Atsakymą pateikite skaičiumi.' which was not in the source.
+      This adds an instruction not present in the English version.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: weekday_of_date_templates[2]
+    from: Nurodykite, kokia savaitės diena buvo {date_numeric}. Atsakymą pateikite angliškai (Monday,
+      Tuesday, ...).
+    to: Nurodykite, kokia savaitės diena buvo {date_numeric}.
+    reason: The original English says 'Name the day of the week for {date_numeric}.' and does not specify
+      that the answer should be in English. However, the Lithuanian version adds 'Atsakymą pateikite angliškai
+      (Monday, Tuesday, ...)' which instructs to answer in English — this is an addition not present in
+      the source and therefore changes the instruction.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: recurring_event_templates[0]
+    from: 'Jei susirinkimas planuojamas {ordinal} {weekday} {month} {year} mėnesį, kurią mėnesio dieną
+      jis įvyks? '
+    to: 'Jei susirinkimas planuojamas {ordinal} {weekday} {month} {year} m., kurią mėnesio dieną jis įvyks? '
+    reason: The phrase '{ordinal} {weekday} {month} {year} mėnesį' is ungrammatical when placeholders
+      are replaced. For example, 'last Tuesday April 2022 mėnesį' results in 'April' being used attributively
+      but not declined, and 'mėnesį' (accusative) is incorrectly attached to the year. The structure should
+      be '{ordinal} {weekday} {month} {year} m.' without 'mėnesį' at the end, or restructured to avoid
+      case conflict. Also, 'mėnesį' implies 'in the month', but it's redundant and awkward after {month}
+      is already given. This makes the sentence unnatural and potentially confusing.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: recurring_event_templates[1]
+    from: '{month} {year} metais, jei renginys kartojasi {ordinal} {weekday}, kurią mėnesio dieną jis
+      vyks? '
+    to: '{year} m. {month}, jei renginys kartojasi {ordinal} {weekday}, kurią mėnesio dieną jis vyks? '
+    reason: The phrase '{month} {year} metais' is grammatically incorrect when combined with the rest.
+      For example, 'April 2022 metais' is wrong — it should be '2022 metais, balandžio mėnesį' or '2022
+      m. balandžio mėn.'. Using 'April 2022 metais' mixes English month name with Lithuanian grammar,
+      and 'metais' requires the year to be in the plural form, but the month should be in the genitive
+      case if included. Since the month name is in English and not declined, this construction fails in
+      Lithuanian grammar. The structure is unnatural and ungrammatical.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: recurring_event_templates[2]
+    from: 'Nustatykite, kurią mėnesio dieną bus {ordinal} {weekday} {month} {year} mėnesį. '
+    to: 'Nustatykite, kurią mėnesio dieną bus {ordinal} {weekday} {month} {year} m. '
+    reason: 'The phrase ''{ordinal} {weekday} {month} {year} mėnesį'' has the same grammatical issue as
+      [0]: placing ''mėnesį'' at the end after an English month name and year creates an ungrammatical
+      construction. For example, ''last Tuesday April 2022 mėnesį'' is not valid Lithuanian. The word
+      ''mėnesį'' cannot correctly modify ''April'' when ''April'' is not declined. This results in a syntactically
+      incorrect sentence.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 4
+weekday_names:
+- Pirmadienis
+- Antradienis
+- Trečiadienis
+- Ketvirtadienis
+- Penktadienis
+- Šeštadienis
+- Sekmadienis
+weekday_names_plural:
+- Pirmadieniai
+- Antradieniai
+- Trečiadieniai
+- Ketvirtadieniai
+- Penktadieniai
+- Šeštadieniai
+- Sekmadieniai
+month_names:
+- Sausis
+- Vasaris
+- Kovas
+- Balandis
+- Gegužė
+- Birželis
+- Liepa
+- Rugpjūtis
+- Rugsėjis
+- Spalis
+- Lapkritis
+- Gruodis
+ordinal_names:
+- pirmasis
+- antras
+- trečias
+- ketvirtas
+- paskutinis
+day_question_templates:
+- Atsakykite nurodydami savaitės dienos pavadinimą (pvz., Monday, Tuesday ir t. t.).
+- Parašykite savaitės dienos pilną pavadinimą.
+- Nurodykite savaitės dieną (Monday–Sunday).
+- Parašykite savaitės dienos pilną pavadinimą (Monday, Tuesday, ...).
+- Atsakykite tik nurodydami savaitės dienos pavadinimą.
+- Užrašykite savaitės dienos pilną pavadinimą (Monday, Tuesday, ...).
+- Atsakykite nurodydami savaitės dieną (Monday–Sunday).
+- Atsakykite naudodami savaitės dienos pilną pavadinimą.
+- Nurodykite savaitės dienos pilną pavadinimą.
+count_question_templates:
+- Atsakykite skaičiumi.
+- Nurodykite skaičių.
+- Atsakykite tik skaičiumi.
+- Parašykite bendrą skaičių.
+- Nurodykite skaičių skaitmenimis.
+- Parašykite kiekį skaičiumi.
+- Atsakykite skaitine reikšme.
+- Atsakymą pateikite skaičiumi.
+offset_forward_templates:
+- 'Jei šiandien yra {weekday}, {month} {day}, {year}, kokia savaitės diena bus po {offset, plural, one
+  {# dienos} few {# dienų} other {# dienų}}? '
+- 'Pradedant nuo {weekday}, {month} {day}, {year}, kuri savaitės diena bus po {offset, plural, one {#
+  dienos} few {# dienų} other {# dienų}} šuolio? '
+- 'Skaičiuojant {offset, plural, one {# dieną} few {# dienas} other {# dienų}} į priekį nuo {weekday},
+  {month} {day}, {year} – kokia tai bus savaitės diena? '
+offset_backward_templates:
+- 'Jei šiandien yra {weekday}, {month} {day}, {year}, kokia savaitės diena buvo prieš {offset, plural,
+  one {# dieną} few {# dienas} other {# dienų}}? '
+- 'Pradedant nuo {weekday}, {month} {day}, {year}, kuri savaitės diena buvo prieš {offset, plural, one
+  {# dieną} few {# dienas} other {# dienų}}? '
+- 'Skaičiuojant {offset, plural, one {# dieną} few {# dienas} other {# dienų}} atgal nuo {weekday}, {month}
+  {day}, {year} – kokia tai buvo savaitės diena? '
+weekday_of_date_templates:
+- Kokia savaitės diena buvo {month} {day}, {year}?
+- Kurią savaitės dieną buvo {month} {day}, {year}?
+- Nurodykite, kokia savaitės diena buvo {date_numeric}.
+first_day_templates:
+- 'Jei metų pirmoji diena buvo {first_day}, kokia savaitės diena bus {month} {day}? '
+- 'Žinant, kad sausio 1-oji buvo {first_day}, kuri savaitės diena bus {month} {day}? '
+- 'Metais, kai sausio 1-oji yra {first_day}, nurodykite savaitės dieną {month} {day}. '
+recurring_event_templates:
+- 'Jei susirinkimas planuojamas {ordinal} {weekday} {month} {year} m., kurią mėnesio dieną jis įvyks? '
+- '{year} m. {month}, jei renginys kartojasi {ordinal} {weekday}, kurią mėnesio dieną jis vyks? '
+- 'Nustatykite, kurią mėnesio dieną bus {ordinal} {weekday} {month} {year} m. '
+recurring_event_note: Atsakykite -1, jei tokia eilės diena mėnesyje neegzistuoja.
+count_days_templates:
+- 'Kiek yra {weekday_plural} laikotarpyje nuo {start_weekday}, {start_month} {start_day}, {year} iki {end_weekday},
+  {end_month} {end_day}, {year} (įskaitant abi datas)? '
+- 'Suskaičiuokite, kiek kartų pasikartoja {weekday} laikotarpyje nuo {start_weekday}, {start_month} {start_day}
+  iki {end_weekday}, {end_month} {end_day}, {year} (įskaitant pradžios ir pabaigos datas). '
+- 'Kiek kartų {weekday} pasikartoja laikotarpyje nuo {start_weekday}, {start_month} {start_day}, {year}
+  iki {end_weekday}, {end_month} {end_day}, {year} (įskaitant abi datas)? '
+count_business_days_templates:
+- 'Kiek yra darbo dienų (pirmadienis–penktadienis) laikotarpyje nuo {start_weekday}, {start_month} {start_day},
+  {year} iki {end_weekday}, {end_month} {end_day}, {year} (įskaitant abi datas)? '
+- 'Suskaičiuokite savaitės dienas (išskyrus savaitgalį) laikotarpyje nuo {start_weekday}, {start_month}
+  {start_day} iki {end_weekday}, {end_month} {end_day}, {year} (įskaitant pradžios ir pabaigos datas). '
+- Kiek yra darbo dienų (pirmadienis–penktadienis) laikotarpyje nuo {start_weekday}, {start_month} {start_day},
+  {year} iki {end_weekday}, {end_month} {end_day}, {year} (įskaitant abi datas)?
+leap_year_templates:
+- 'Nustatykite, ar {year} metai yra keliamieji. '
+- 'Ar {year} metai yra keliamieji? '
+- 'Pasakykite, ar {year} metai yra keliamieji. '
+leap_year_note: Atsakykite angliškais žodžiais Yes arba No.

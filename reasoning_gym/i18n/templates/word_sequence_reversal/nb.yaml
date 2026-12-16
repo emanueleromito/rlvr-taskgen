@@ -1,0 +1,87 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Løs følgende oppgave.
+
+
+      Skriv svaret ditt som en komma-separert liste med ett mellomrom etter hvert komma.
+
+
+      Snu rekkefølgen på denne ordlista: {words}
+
+      '
+    to: 'Løs følgende oppgave.
+
+
+      Gi svaret ditt som en komma-separert liste med et mellomrom etter kommaet.
+
+
+      Snu rekkefølgen på denne ordlisten: {words}
+
+      '
+    reason: The phrase 'komma-separert liste med ett mellomrom etter hvert komma' is unnecessarily wordy
+      and slightly unnatural. The instruction 'with a space after the comma' should be 'med et mellomrom
+      etter kommaet' (singular) to match the standard phrasing. Additionally, 'ordlista' is Nynorsk; in
+      Bokmål, it should be 'ordlisten'. These issues affect naturalness and correctness in Bokmål.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Løs følgende oppgave.
+
+
+      Gi svaret ditt som en komma-separert liste med et mellomrom etter kommaet.
+
+
+      Snu rekkefølgen på denne ordlisten: {words}
+
+      '
+    to: 'Løs følgende oppgave.
+
+
+      Gi svaret ditt som en kommaseparert liste med ett mellomrom etter hvert komma.
+
+
+      Snu rekkefølgen på denne listen med ord: {words}
+
+      '
+    reason: The Norwegian Bokmål draft contains 'ordlisten', which means 'the word list', but the English
+      source says 'this list of words', which is more general and does not imply a predefined or previously
+      mentioned list. Using 'ordlisten' (definite form) may incorrectly suggest a specific list known
+      to the reader, whereas the task refers to a general list provided in the placeholder. A more accurate
+      and neutral phrasing would be 'listen med ord' or 'denne listen over ord'. Additionally, 'komma-separert'
+      is acceptable but less standard; 'kommaseparert' (one word) is more typical in Norwegian. Finally,
+      'Gi svaret ditt' correctly translates the intent of 'Provide your answer', but the original English
+      has a typo ('you' instead of 'your'), which the Norwegian correctly fixes—this is acceptable and
+      even helpful.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Løs følgende oppgave.
+
+
+  Gi svaret ditt som en kommaseparert liste med ett mellomrom etter hvert komma.
+
+
+  Snu rekkefølgen på denne listen med ord: {words}
+
+  '

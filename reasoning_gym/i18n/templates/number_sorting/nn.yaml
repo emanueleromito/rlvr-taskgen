@@ -1,0 +1,71 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Sorter desse tala i {direction} rekkjefølgje: {numbers}
+
+      Følg instruksjonen nedanfor:
+
+      ## 1. Alle svara dine skal vere ei liste med tal. I staden for å oppgje svaret som -69, -13, 1,
+      7, 11, 43, 59, 61, skriv [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Skriv alle tala i klammeparentesane som tekststrengar. Til dømes: [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      Tala skal ha desimalpunktum, ikkje komma.
+
+      '
+    to: 'Sorter desse tala i {direction} rekkjefølgje: {numbers}
+
+      Følg instruksjonen nedanfor:
+
+      ## 1. Alle svara dine skal vere ei liste med tal på same måte som dømet. I staden for å oppgje svaret
+      som -69, -13, 1, 7, 11, 43, 59, 61, skriv det slik: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'',
+      ''59'', ''61'']
+
+      ## 2. Skriv alle tala i lista som tekststrengar, akkurat som i dømet: [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: The Norwegian Nynorsk draft adds 'Tala skal ha desimalpunktum, ikkje komma.' which is not
+      present in the English source and introduces a new instruction about decimal points vs commas. This
+      changes the task by adding a requirement not in the original. Additionally, the phrase 'i klammeparentesane'
+      ('in square brackets') is less precise than the English 'in the square brackets' which refers to
+      a specific format shown in the example; 'klammeparentesar' is not standard terminology for brackets
+      in this context and may be unnatural. The instruction should refer to the format as shown in the
+      example without introducing potentially confusing terms.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Sorter desse tala i {direction} rekkjefølgje: {numbers}
+
+  Følg instruksjonen nedanfor:
+
+  ## 1. Alle svara dine skal vere ei liste med tal på same måte som dømet. I staden for å oppgje svaret
+  som -69, -13, 1, 7, 11, 43, 59, 61, skriv det slik: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'',
+  ''59'', ''61'']
+
+  ## 2. Skriv alle tala i lista som tekststrengar, akkurat som i dømet: [''-69'', ''-13'', ''1'', ''7'',
+  ''11'', ''43'', ''59'', ''61'']
+
+  '
+direction_ascending: stigande
+direction_descending: synkande

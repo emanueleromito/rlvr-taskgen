@@ -1,0 +1,122 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: agent_state_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: agent_state_template
+    from: 'Agent[{row}, {column}]: A square[{row}, {column}] mezőn vagyok, látok {items}, tudok {actions}
+      műveletet végrehajtani
+
+      '
+    to: 'Agent[{row}, {column}]: A square[{row}, {column}] mezőn vagyok, látok {items}, a következőket
+      tehetem: {actions}
+
+      '
+    reason: 'The Hungarian draft uses ''műveletet végrehajtani'' which back-translates to ''perform operation'',
+      but the original English says ''I can do {actions}'' implying a list of actions; the phrasing is
+      slightly more formal and less natural than the English imperative tone. Also, ''tudok {actions}
+      műveletet végrehajtani'' creates a grammatical disagreement when {actions} is a list like [''move(...)'']
+      — the correct structure should be ''az alábbiakat: {actions}'' or similar to naturally embed the
+      list. A more natural Hungarian would be closer to ''a következőket tehetem: {actions}''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: agent_state_template
+    from: 'Agent[{row}, {column}]: A square[{row}, {column}] mezőn vagyok, látok {items}, a következőket
+      tehetem: {actions}
+
+      '
+    to: 'Agent[{row}, {column}]: square[{row}, {column}] mezőn vagyok, megfigyelhetek {items}, a következő
+      lépéseket tehetem: {actions}
+
+      '
+    reason: 'The Hungarian draft uses ''A square[{row}, {column}] mezőn vagyok'' which incorrectly implies
+      definiteness (the Hungarian word ''A'' is a definite article), while the original English does not
+      specify definiteness. This leads to an unnatural and slightly incorrect rendering: ''A square[1.5,
+      1.5] mezőn'' should instead be ''a square[1.5, 1.5] mezőn'' or better yet, avoid the article entirely
+      to match the neutral tone. Additionally, ''látok {items}'' is less precise than ''I can observe
+      {items}'' — in context, ''látok'' (I see) is acceptable but slightly more casual; however, the bigger
+      issue is the lack of correspondence in formality and definiteness. The phrase ''a következőket tehetem''
+      (''I can do the following'') is acceptable, but the structure overall should better mirror the neutral,
+      descriptive tone of the original. The example shows incorrect grammar due to the article ''A'' being
+      attached directly to ''square[1.5, 1.5]'', creating a malformed noun phrase in Hungarian.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: '
+
+  Te egy központi tervező vagy, akinek feladata, hogy irányítsd az ügynököket egy rácsos területen, és
+  színes dobozokat juttassanak el a megfelelő színkódolt célpontokra.
+
+  Minden ügynök egy 1x1-es mezőt foglal el, és csak a saját mezőjén lévő tárgyakkal tud interakcióba lépni.
+  Az ügynökök egy dobozt a szomszédos mezőre vagy közvetlenül a megfelelő színű célmezőre tudnak mozgatni.
+  Egy mezőn több doboz és célpont is lehet. A mezőket a középpontjuk koordinátáival azonosítjuk (pl. square[0.5,
+  0.5]). A műveletek formátuma: move(box_color, destination), ahol box_color a doboz színe, a destination
+  pedig vagy egy azonos színű célpont, vagy egy szomszédos mező.
+
+  Célod, hogy olyan cselekvési tervet készíts, amely utasításokkal látja el az ügynököket, és a lehető
+  leghatékonyabban minden dobozt a megfelelő színű célponthoz juttasson.
+
+
+  Kérjük, tartsd be a következő szabályokat a cselekvési terved megadásakor:
+
+  1. Egy művelet ügynökönként: Egy időben csak egy műveletet rendelhetsz egy ügynökhöz. A végső válasz
+  azonban több lépésből álló cselekvési terv listája legyen.
+
+  2. Egyedi ügynökazonosítók: Minden ügynökhöz egyedi kulcsot használj a JSON formátumú cselekvési tervben.
+  A kulcs az ügynök koordinátái legyenek az "Agent[x, y]" formátumban.
+
+  3. Elsőbbség a dobozok célponthoz juttatásának: Mindig előnyben részesítsd azokat a műveleteket, amelyek
+  egy dobozt a célpontjához juttatnak, ahelyett, hogy egy szomszédos mezőre mozgatnád.
+
+  4. Szekvenciális cselekvési tervezés: A teljes válasz több lépésből álló cselekvési terv listája legyen,
+  ne csak egy lépés terve.
+
+  5. Világos formázás: Gondoskodj róla, hogy a cselekvési terv világosan legyen formázva JSON-ben, minden
+  ügynök művelete kulcs-érték párként legyen megadva.
+
+  6. Ütközéskezelés: Ügyelj arra, hogy két ügynök művelete ne zavarja egymást.
+
+  7. Hatékonyság optimalizálása: Tervezd meg a műveleteket úgy, hogy a lehető legkevesebb lépésben minden
+  doboz a célpontjához kerüljön.
+
+
+  A cselekvési terved formátuma:
+
+  Kérjük, add meg a végső válaszodat cselekvési szótárak listájaként.
+
+  Például:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+  ```
+
+  Csak azokat az ügynököket vedd fel a cselekvési tervbe, amelyeknek van következő feladatuk.
+
+
+  A jelenlegi dobozok és ügynökök állapota: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: square[{row}, {column}] mezőn vagyok, megfigyelhetek {items},
+  a következő lépéseket tehetem: {actions}
+
+  '

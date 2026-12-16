@@ -1,0 +1,98 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"Käännä tämä sanalista päinvastaiseen järjestykseen" is slightly unnatural; the
+      more accurate and natural phrasing would be "Käännä tämän sanaluettelon sanat päinvastaiseen järjestykseen"
+      or "Käännä tämän sanalistan järjestys ympäri". The word "sanalista" is used in a slightly awkward
+      way here — while understandable, it''s not idiomatic Finnish in this context. Also, "pilkulla erotettuna
+      sanalistana" is grammatically correct but could be phrased more naturally as "pilkkueroteltuna sanalistana".
+      However, the main issue is clarity and naturalness: "Käännä tämä sanalista päinvastaiseen järjestykseen"
+      suggests reversing the words *within* each word rather than the *order* of the words. This could
+      cause confusion. A better phrasing would make clear that the *order* of the words should be reversed.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Ratkaise seuraava tehtävä.
+
+
+      Anna vastauksesi pilkuilla erotettuna sanalistana, jossa on välilyönti pilkun jälkeen.
+
+
+      Käännä tämä sanalista päinvastaiseen järjestykseen: {words}
+
+      '
+    to: 'Ratkaise seuraava tehtävä.
+
+
+      Anna vastauksesi pilkuilla erotettu lista sanoja, jossa pilkun jälkeen on välilyönti.
+
+
+      Käännä sanat päinvastaiseen järjestykseen: {words}
+
+      '
+    reason: The phrase 'pilkuilla erotettuna sanalistana' is unnatural and awkward. The correct and natural
+      phrasing would be 'pilkuilla erotettu lista sanoja' or similar. Additionally, 'jossa on välilyönti
+      pilkun jälkeen' is unnecessarily wordy and could be more naturally phrased as 'jossa pilkun jälkeen
+      on välilyönti'. The instruction also uses 'Käännä... päinvastaiseen järjestykseen', which is acceptable,
+      but 'Käännä' can mean 'translate' as well as 'reverse', introducing ambiguity. A better verb would
+      be 'Käännä järjestys' or 'Käännä sanat päinvastaiseen järjestykseen' for clarity. Furthermore, the
+      English source has a typo ('Provide you answer') which should be corrected in Finnish, but the Finnish
+      version does not reflect the corrected version ('Anna vastauksesi') — this is acceptable as it corrects
+      the error, but the phrasing must still be natural.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Ratkaise seuraava tehtävä.
+
+
+      Anna vastauksesi pilkuilla erotettu lista sanoja, jossa pilkun jälkeen on välilyönti.
+
+
+      Käännä sanat päinvastaiseen järjestykseen: {words}
+
+      '
+    to: 'Ratkaise seuraava tehtävä.
+
+
+      Anna vastauksesi pilkulla erotettuna sanalistana, jossa pilkun jälkeen on välilyönti.
+
+
+      Käännä tämä sanalista päinvastaiseen järjestykseen: {words}
+
+      '
+    reason: 'The phrase ''pilkuilla erotettu lista sanoja'' is missing the word ''comma-separated'' as
+      a direct equivalent; it should be ''pilkulla erotettu'' or ''pilkkujen erottama'' for natural Finnish.
+      Additionally, ''Anna vastauksesi pilkuilla erotettu lista sanoja'' has incorrect grammar — it should
+      be ''Anna vastauksesi pilkulla erotettuna sanaluettelona'' or better: ''Anna vastauksesi pilkulla
+      erotettuna sanalistana, jossa pilkun jälkeen on välilyönti.'' The current form is ungrammatical
+      and unnatural. The back-translation shows a more accurate version, but the Finnish draft fails to
+      match it in correctness and fluency.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Ratkaise seuraava tehtävä.
+
+
+  Anna vastauksesi pilkulla erotettuna sanalistana, jossa pilkun jälkeen on välilyönti.
+
+
+  Käännä tämä sanalista päinvastaiseen järjestykseen: {words}
+
+  '

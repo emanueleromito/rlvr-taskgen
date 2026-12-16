@@ -1,0 +1,51 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''označeni od 0 do {last_index}'' uses the plural form ''označeni''
+      (which agrees with masculine plural) but refers back to ''kurs'' or ''kursa'' which is masculine
+      singular or genitive plural, creating a gender and number agreement error. In the singular case
+      (num_courses=1), ''kurs'' is singular, so ''označen'' (singular) is correct, but the draft uses
+      ''označeni'' (plural) in all cases. This makes the sentence ungrammatical in Bosnian when num_courses=1.
+      For example, in the first example with 4 courses, ''kursa'' (genitive plural) should go with ''označeni''
+      (plural), which works, but the template must work for all values. Since the placeholder {num_courses}
+      can be as low as 4, and the plural forms are used correctly for 4 (few) and 6 (other), the agreement
+      in the plural cases is acceptable, but the template incorrectly uses ''označeni'' even in the ''one''
+      case where ''označen'' is required. Thus, the draft fails to adjust the participle form according
+      to the plural category, leading to a grammatical error in the singular case. Additionally, ''kurseva''
+      in the ''other'' category is correct, but the participle must also be plural: ''označeni'' is correct
+      there. The error is specifically that the same form ''označeni'' is used in all cases, while it
+      should be ''označen'' for ''one''. Therefore, the sentence is not fully grammatical across all values
+      of {num_courses}.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '{num_courses, plural, one {Imate ukupno # kurs koji morate pohađati, označen od 0
+  do {last_index}.} few {Imate ukupno # kursa koje morate pohađati, označeni od 0 do {last_index}.} other
+  {Imate ukupno # kurseva koje morate pohađati, označeni od 0 do {last_index}.}}
+
+
+  Dati su vam sljedeći preduslovi, gdje prerequisites[i] = (a_i, b_i) znači da prvo morate pohađati kurs
+  b_i ako želite pohađati kurs a_i:
+
+  {prerequisites}
+
+
+  Vratite True ako možete završiti sve kurseve uz date preduslove, ili False u suprotnom. Odgovor mora
+  biti jedna od ove dvije riječi: True ili False.
+
+  '

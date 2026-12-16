@@ -1,0 +1,71 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'platné slovo v cieľovom jazyku' is unnatural and overly technical;
+      a more natural phrasing would be 'platné slovenské slovo' or 'platné slovo v slovenčine' depending
+      on context. Additionally, 'postupnosť veľkých slov' is awkward; 'postupnosť slov' in upper case'
+      or 'postupnosť slov písaných veľkými písmenami' would be clearer and more natural. The back-translation
+      shows acceptable meaning, but the Slovak draft does not read as naturally as a teacher would write.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Premeň reťazec slov z ''{start}'' na ''{end}'' tak, že v každom kroku zmeníš iba jedno písmeno.
+
+      Odpoveď uveď ako postupnosť veľkých písmen oddelených čiarkami bez medzier.
+
+      Každý krok musí byť platné slovenské slovo.'
+    to: 'Premeň slovo ''{start}'' na slovo ''{end}'' tak, že v každom kroku zmeníš iba jedno písmeno.
+
+      Odpoveď uveď ako postupnosť veľkých slov oddelených čiarkami bez medzier.
+
+      Každý krok musí byť platné slovenské slovo.'
+    reason: The phrase 'reťazec slov' (string of words) is incorrect and unnatural in this context; the
+      correct term should be 'reťazec písmen' or simply 'slová' to reflect a word ladder. Additionally,
+      'postupnosť veľkých písmen' (sequence of uppercase letters) is misleading — it should refer to 'slov'
+      (words), not 'písmen' (letters), since the task involves words, not individual letters. The instruction
+      'platné slovenské slovo' correctly specifies the target language, but the rest of the phrasing distorts
+      the original meaning.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Premeň slovo ''{start}'' na slovo ''{end}'' tak, že v každom kroku zmeníš iba jedno písmeno.
+
+      Odpoveď uveď ako postupnosť veľkých slov oddelených čiarkami bez medzier.
+
+      Každý krok musí byť platné slovenské slovo.'
+    to: 'Premeň slovo ''{start}'' na slovo ''{end}'' tak, že v každom kroku zmeníš iba jedno písmeno.
+
+      Odpoveď uveď ako postupnosť veľkých slov oddelených čiarkami bez medzier.
+
+      Každý krok musí byť platné slovo v cieľovom jazyku.'
+    reason: The phrase 'platné slovenské slovo' incorrectly specifies 'Slovak word' instead of the target
+      language in general. The instruction should refer to 'valid word in the target language' (which
+      could be Slovak or another language), not specifically 'Slovak'. This mismatches the English source
+      which says 'valid English word' as a placeholder for the target language. The draft incorrectly
+      generalizes it to Slovak, which may not be the target language in all cases.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Premeň slovo ''{start}'' na slovo ''{end}'' tak, že v každom kroku zmeníš iba jedno
+  písmeno.
+
+  Odpoveď uveď ako postupnosť veľkých slov oddelených čiarkami bez medzier.
+
+  Každý krok musí byť platné slovo v cieľovom jazyku.'

@@ -1,0 +1,73 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Icelandic draft incorrectly specifies 'gilt íslenskt orð' (valid Icelandic
+      word), but the original English requires 'valid English word'. This changes the meaning of the task,
+      as the solver would be expected to use Icelandic words instead of English ones. The instruction
+      must refer to the target language of the task, which is English, not Icelandic.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Breyttu orðastiganum úr ''{start}'' í ''{end}'' með því að skipta um einn staf í einu.
+
+      Svarið skal vera í hástöfum, aðgreint með kommum, án bila.
+
+      Hvert skref verður að vera gilt íslenskt orð.'
+    to: 'Breyttu orðinu ''{start}'' í ''{end}'' með því að skipta um einn staf í einu í hverju skrefi.
+
+      Svarið skal vera í hástöfum, aðgreint með kommum, án bila.
+
+      Hvert skref verður að vera gilt íslenskt orð.'
+    reason: The phrase 'orðastiganum' (the word ladder) is unnatural and inaccurate in Icelandic; the
+      correct and more natural term would be 'orðakeðju' (word chain) or simply describing the process
+      without a direct translation of 'word ladder', which is not a common concept in Icelandic. Additionally,
+      'gilt íslenskt orð' while technically correct, may mislead since the task implies a set of valid
+      words in the target language, but the original English does not specify that the words must be from
+      a particular language unless contextually defined. However, since the instruction specifies Icelandic
+      words, this might be acceptable if the task is indeed for Icelandic words. The main issue is the
+      unnatural phrasing of 'orðastiganum' which does not align with how a teacher would naturally phrase
+      it in Icelandic.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Breyttu orðinu ''{start}'' í ''{end}'' með því að skipta um einn staf í einu í hverju skrefi.
+
+      Svarið skal vera í hástöfum, aðgreint með kommum, án bila.
+
+      Hvert skref verður að vera gilt íslenskt orð.'
+    to: Breyttu {start} í {end} með því að breyta einum staf í einu í hverju skrefi og mynda þannig orðastiga.
+      Svarið skal vera í hástöfum, aðgreint með kommum, án bila. Hvert orð í stiganum verður að vera gilt
+      íslenskt orð.
+    reason: The Icelandic draft uses 'orðinu' (the word) which implies a single word being transformed,
+      but the task is about transforming a word ladder starting from '{start}' to '{end}' — better phrasing
+      would reference the process or sequence. More importantly, the phrase 'Breyttu orðinu \'{start}\'
+      í \'{end}\'' suggests directly changing one word into another, rather than forming a ladder of intermediate
+      steps. The correct instruction should emphasize a sequence of transformations. A more accurate and
+      natural phrasing would be closer to 'Breyttu {start} í {end} með því að skipta um einn staf í einu
+      í hverju skrefi, þar sem hvert nýtt orð verður að vera gilt íslenskt orð.' Additionally, the back-translation
+      shows clarity lost in the Icelandic version — the nuance of a step-by-step word ladder is weakened.
+      The example with 'COLD' and 'WARM' inserts English words, which is acceptable, but the instruction
+      still misrepresents the task structure.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: Breyttu {start} í {end} með því að breyta einum staf í einu í hverju skrefi og mynda
+  þannig orðastiga. Svarið skal vera í hástöfum, aðgreint með kommum, án bila. Hvert orð í stiganum verður
+  að vera gilt íslenskt orð.

@@ -1,0 +1,85 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: '
+
+      Kur kryeni llogaritjet, ju lutemi ndiqni këto udhëzime:
+
+      Përdorni të njëjtin simbol për ndryshoren si në pyetje
+
+      1. Përdorni ** në vend të ^ për të shënuar fuqitë. Për shembull, shkruani 7*X**2 në vend të 7*X^2.
+
+      2. Përfshini gjithmonë simbolin * për të gjitha veprimet e shumëzimit në hapat e arsyetimit. Për
+      shembull, shkruani `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` në vend të `-3x3sin(x)
+      - 9x2cos(x) + 18xsin(x) + 18cos(x) + C`.
+
+      3. Përdorni `exp(x)` ose `E**(x)` për funksionin eksponencial (dmth. përdorni E të madhe për numrin
+      e Eulerit).
+
+      '
+    to: '
+
+      Kur kryeni llogaritjet, ju lutemi ndiqni këto udhëzime:
+
+      Përdorni të njëjtin simbol për ndryshoren si në pyetje
+
+      1. Përdorni ** në vend të ^ për të shënuar fuqitë. Për shembull, shkruani 7*X**2 në vend të 7*X^2.
+
+      2. Përfshini gjithmonë simbolin * për të gjitha veprimet e shumëzimit në hapat e arsyetimit. Për
+      shembull, shkruani `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` në vend të `-3x3sin(x)
+      - 9x2cos(x) + 18xsin(x) + 18cos(x) + C`.
+
+      3. Përdorni `exp(x)` ose `E**(x)` për funksionin eksponencial (domethënë përdorni E të madhe për
+      numrin e Eulerit).
+
+      '
+    reason: 'In the Albanian version of ''answer_instruction'', the phrase `dmth.` is an abbreviation
+      for `doe me thanë` (i.e., ''that is to say''), which is informal and slightly awkward in written
+      instructional text. It should be written out as `d.m.th.` or preferably spelled out as `domethënë`
+      for better register and clarity in formal educational context. Additionally, in the back-translation,
+      there is a discrepancy in example 2: the Albanian example writes `+ 18*X*sin(X) + 18*cos(X) + C`,
+      but the back-translation incorrectly renders it as `+ 8*X*sin(X) + 18*cos(X) + C`, suggesting a
+      possible typo risk; however, the actual Albanian text in the example is correct. Still, the use
+      of `dmth.` reduces clarity and professionalism.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Gjeni integralin e pacaktuar: ∫ {integrand} dx'
+- 'Llogaritni antiderivatin: ∫ {integrand} dx'
+- 'Vlerësoni integralin e pacaktuar: ∫ {integrand} dx'
+answer_instruction: '
+
+  Kur kryeni llogaritjet, ju lutemi ndiqni këto udhëzime:
+
+  Përdorni të njëjtin simbol për ndryshoren si në pyetje
+
+  1. Përdorni ** në vend të ^ për të shënuar fuqitë. Për shembull, shkruani 7*X**2 në vend të 7*X^2.
+
+  2. Përfshini gjithmonë simbolin * për të gjitha veprimet e shumëzimit në hapat e arsyetimit. Për shembull,
+  shkruani `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` në vend të `-3x3sin(x) - 9x2cos(x)
+  + 18xsin(x) + 18cos(x) + C`.
+
+  3. Përdorni `exp(x)` ose `E**(x)` për funksionin eksponencial (domethënë përdorni E të madhe për numrin
+  e Eulerit).
+
+  '

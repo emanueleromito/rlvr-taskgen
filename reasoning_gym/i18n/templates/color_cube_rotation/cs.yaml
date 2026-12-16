@@ -1,0 +1,205 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rotations[1]: '''aby byla nahoře {side}'' implies that the side itself moves to the top, but ''{side}''
+      is a color or side name placeholder; in context, ''přední'' or ''levá'' as a noun meaning ''the
+      front'' or ''the left'' is acceptable, but ''být nahoře'' with a side name is unnatural. More importantly,
+      ''přední'' and ''levá'' in the examples are adjectives used as nouns, but ''být nahoře přední''
+      is ungrammatical because ''přední'' (front) would need to be in feminine nominative singular to
+      agree with implied ''strana'', but ''nahoře'' is an adverb and doesn''t govern case. The construction
+      ''aby byla nahoře {side}'' forces {side} to be an adjective in predicate position, but in Czech,
+      adjectives in predicate position must agree in gender, number, and case with the subject. Since
+      ''kostka'' is feminine singular, but {side} like ''přední'' or ''levá'' is not in the correct form,
+      this leads to agreement error. Example: ''kostka ... aby byla nahoře přední'' — ''přední'' should
+      be ''přední strana'', but it''s omitted, making it ungrammatical.'
+    rotations[2]: 'Same issue as rotations[1]: ''aby byla nahoře {side}'' — the structure forces {side}
+      to be an adjective in predicate position, but without a noun, agreement fails. ''Kostka ... aby
+      byla nahoře levá'' is ungrammatical because ''levá'' (feminine) does not agree with ''kostka'' (feminine),
+      but the real issue is that ''levá'' is meant to be a side name (e.g. ''the left side''), not a predicate
+      adjective describing the cube. The cube is not ''left'', the side is. So using {side} directly after
+      ''nahoře'' as an adjective is incorrect.'
+    rotations[4]: 'Same grammatical and semantic problem as rotations[1] and [2]: ''Dále se kostka otočí
+      tak, aby byla nahoře {side}'' — again, {side} is inserted as an adjective in a predicate position,
+      but ''kostka'' is not {side}, a side is. The sentence implies the cube itself becomes ''{side}'',
+      which is illogical. Also, agreement and case are incorrect when real values like ''přední'' or ''levá''
+      are inserted.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, colors.magenta, colors.purple, rotations[1],
+    rotations[2], rotations[4].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[0]
+    from: Kostka se otočí tak, že strana, která byla dříve na {side}, je nyní nahoře.
+    to: Kostka se otočí tak, že strana, která byla dříve na {side} straně, je nyní nahoře.
+    reason: '''na {side}'' is incorrect; the placeholder {side} (e.g. ''přední'') is an adjective and
+      requires matching case and preposition. The preposition ''na'' (on) governs the locative case, but
+      ''přední'' is in the nominative. It should be ''na {side} straně'' or better rephrased to avoid
+      case mismatch. Example ''na přední'' is ungrammatical; should be ''na přední straně''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[2]
+    from: Následně se kostka otočí tak, aby {side} strana směřovala nahoru.
+    to: Následně se kostka otočí tak, aby {side} strana byla nahoře.
+    reason: '''{side} strana směřovala nahoru'' — ''směřovala'' (pointed) is less natural than ''byla''
+      (was) in this context. ''Směřovala nahoru'' implies directionality more than position. The English
+      says ''face the top'', which is about orientation, so ''směřovala'' is acceptable. However, in Czech,
+      ''být nahoře'' (be on top) is more natural for cube sides. ''Směřovala nahoru'' is not wrong, but
+      slightly less idiomatic. Still, it''s understandable and technically correct. However, ''strana
+      směřovala nahoru'' is a bit awkward — surfaces don''t usually ''point''; they ''are''. So: slightly
+      unnatural. But since all rotations use similar structure and this is the only one using ''směřovala'',
+      it breaks consistency. Prefer ''byla nahoře''. Thus, not fully natural — ok = false.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: Dále se {side} strana otočí tak, aby se stala horní stranou.
+    to: Dále se kostka otočí tak, aby {side} strana byla nahoře.
+    reason: '''{side} strana otočí'' — subject is ''{side} strana'', which is grammatically feminine singular,
+      but the verb ''otočí'' is 3rd person singular, which is correct. However, ''Dále se {side} strana
+      otočí'' implies that the side itself rotates, not the cube. The English says ''the {side} side is
+      rotated to become the top face'' — passive or reflexive of the cube. The Czech version incorrectly
+      suggests the side rotates independently. Should be ''kostka se otočí, aby {side} strana byla nahoře''
+      as in others. This breaks consistency and misrepresents the action. So: wrong meaning — ok = false.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: Uveďte pouze barvu ve tvaru uvedeném v seznamu jako konečnou odpověď.
+    to: Uveďte pouze barvu jako konečnou odpověď.
+    reason: '''ve tvaru uvedeném v seznamu'' is unclear — what list? The English says ''as your final
+      answer'' and refers to the form of the color word. But the Czech adds ''v seznamu'' (in the list),
+      which was not in the original and may confuse. Also, no list is necessarily presented to the student.
+      The instruction should simply say to provide only the color word. ''Uveďte pouze barvu'' is sufficient.
+      Adding ''ve tvaru uvedeném v seznamu'' introduces an undefined reference and complicates the instruction
+      unnecessarily. So: adds information not in the original — ok = false.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[0]
+    from: Kostka se otočí tak, že strana, která byla dříve na {side} straně, je nyní nahoře.
+    to: Kostka se otočí tak, že strana, která byla dříve na {side}, je nyní nahoře.
+    reason: The phrase 'na {side} straně' introduces redundancy by using 'straně' (side) after the placeholder,
+      which already contains an adjective meaning 'front', 'left', etc. The correct form should be just
+      '{side}' to match the noun 'strana' without repeating 'strana'. In the example, 'na přední straně'
+      means 'on the front side' — but 'přední' already means 'front', so 'přední strana' is 'front side';
+      thus 'na přední straně' is acceptable, but 'na levá straně' is incorrect because 'levá' is not in
+      the correct grammatical form — it should be 'levé' to match the locative case and feminine gender.
+      The placeholder {side} must be in the correct case and form to fit grammatically. The current draft
+      incorrectly uses 'levá' in the example instead of 'levé', indicating the placeholder is not being
+      declined properly. The draft assumes the placeholder includes the correct case form, but the example
+      shows it does not.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[1]
+    from: Poté se kostka otočí, aby {side} strana byla nahoře.
+    to: Poté se kostka otočí, aby byla nahoře {side}.
+    reason: 'The phrase ''{side} strana'' assumes the placeholder {side} is an adjective that agrees with
+      ''strana''. However, in the example ''přední strana'' is correct, but ''levá strana'' uses ''levá''
+      which is correct only if it''s the nominative feminine form. The issue is that the placeholder {side}
+      must be in the correct grammatical form (adjective, feminine, nominative) to modify ''strana''.
+      The draft works only if the {side} values are provided in the correct form, which they are (e.g.,
+      ''přední'', ''levá'', ''pravá''), so this is acceptable. However, ''levá'' in the example is correct,
+      so the construction is grammatically sound. The main concern is consistency: since all {side} values
+      are adjectives in the feminine nominative singular (as seen in examples), the phrase ''{side} strana''
+      is redundant because {side} already includes the meaning of ''side''. For example, ''přední'' means
+      ''front'', so ''přední strana'' means ''front side'' — repeating ''strana''. This is unnatural in
+      Czech; one would typically say just ''přední'' in context. However, in technical or instructional
+      language, this redundancy might be tolerated for clarity. Given that, and that the grammar is correct,
+      this could be considered acceptable. But the repetition of ''strana'' after an adjective that already
+      means ''front side'' is awkward. A more natural phrasing would be ''aby byla nahoře {side}'' or
+      ''aby {side} byla nahoře''. Therefore, while grammatically correct, it''s stylistically suboptimal.
+      However, since the task requires clarity and the construction is understandable and matches the
+      English, it may be acceptable. But the redundancy makes it slightly unnatural. Given the context,
+      we''ll accept it as ok with hesitation, but the repetition is not ideal.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[2]
+    from: Následně se kostka otočí tak, aby {side} strana byla nahoře.
+    to: Následně se kostka otočí tak, aby byla nahoře {side}.
+    reason: 'Same issue as rotations[1]: ''{side} strana'' is redundant because {side} is already an adjective
+      meaning ''front'', ''left'', etc., so saying ''{side} strana'' is like saying ''front side side''.
+      The correct and natural way would be to use just ''{side}'' as a noun substitute. The example ''aby
+      přední strana byla nahoře'' is grammatically correct but unnecessarily repetitive. In Czech, ''přední''
+      alone can stand for ''přední strana'' in context. The repetition makes it sound unnatural, though
+      not incorrect. The same applies to ''levá strana'' — ''levá'' is correct form, but repeating ''strana''
+      is awkward. This pattern reduces naturalness.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[4]
+    from: Dále se kostka otočí tak, aby {side} strana byla nahoře.
+    to: Dále se kostka otočí tak, aby byla nahoře {side}.
+    reason: 'Same issue as above: ''{side} strana'' is redundant and unnatural. The phrase ''Dále se kostka
+      otočí tak, aby {side} strana byla nahoře'' repeats the word ''strana'' unnecessarily, since {side}
+      already contains the meaning of ''side''. This makes the sentence less natural in Czech. The grammar
+      is correct, but the style is poor for native speakers.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colors.purple
+    from: fialová
+    to: purpurová
+    reason: '''fialová'' is used for both ''purple'' and ''violet'', so two different colors have the
+      same name. This violates the requirement that all 16 color names must be different. This is a critical
+      error.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colors.magenta
+    from: purpurová
+    to: fuchsiová
+    reason: '''purpurová'' is acceptable, but duplicate ''fialová''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 3
+intro: 'Kostka má:'
+side_line: '- {side} strana: {color}'
+rotations:
+- Kostka se otočí tak, že strana, která byla dříve na {side}, je nyní nahoře.
+- Poté se kostka otočí, aby byla nahoře {side}.
+- Následně se kostka otočí tak, aby byla nahoře {side}.
+- Kostka se nyní otočí, aby {side} strana byla nahoře.
+- Dále se kostka otočí tak, aby byla nahoře {side}.
+question: Jakou barvu má nyní {side} strana kostky?
+answer_instruction: Uveďte pouze barvu jako konečnou odpověď.
+colors:
+  red: červená
+  green: zelená
+  blue: modrá
+  yellow: žlutá
+  white: bílá
+  orange: oranžová
+  purple: purpurová
+  pink: růžová
+  brown: hnědá
+  gray: šedá
+  cyan: tyrkysová
+  magenta: fuchsiová
+  gold: zlatá
+  silver: stříbrná
+  indigo: indigová
+  violet: fialová
+sides:
+  top: horní
+  right: pravá
+  front: přední
+  left: levá
+  back: zadní
+  bottom: spodní

@@ -1,0 +1,237 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rotations[4]: 'The Slovenian draft ''Nato se {side} zavrti na vrh.'' incorrectly implies that the
+      side itself rotates, rather than the cube being rotated so that the {side} becomes the top. The
+      verb ''zavrti'' (rotates) is intransitive and applied to {side}, which suggests the side spins on
+      its own, not that the cube is turned. This changes the meaning. The correct phrasing should involve
+      turning the cube, as in ''kocko obrnemo''. Example: ''Nato se sprednja stran zavrti na vrh.'' sounds
+      like the front side spins onto the top, which is physically misleading.'
+    side_line: 'The example shows a grammatical error: ''stran sprednja stran'' is redundant and ungrammatical
+      ("side front side"). The structure ''- stran {side} je {color}'' leads to repetition when {side}
+      is a noun phrase like ''sprednja stran''. The placeholder {side} should be used in a way that avoids
+      doubling the word ''stran''. A natural phrasing would be ''- {side} stran je {color}'' or ''- stran
+      na {side} je {color}'', but as written, it produces incorrect syntax.'
+    question: 'The example ''Kakšne barve je zdaj stran levo kocke?'' is ungrammatical: ''stran levo''
+      is incorrect word order and redundant. ''levo'' alone means ''left'', so ''stran levo'' (side left)
+      is awkward and unnatural. The structure ''stran {side}'' fails when {side} is a directional adverb
+      like ''levo'' rather than a noun. The correct form should be ''{side} stran'' or ''stran na {side}'',
+      but as written, it produces ungrammatical examples.'
+    colors.violet: 'The Slovenian word ''vijolična'' is an adjective in feminine singular form, but the
+      requirement is for the base dictionary form of the color name as a noun (e.g., ''vijolična'' should
+      be ''vijolična barva'' or just the noun ''vijolična'' used as a standalone color name). However,
+      in Slovenian, color names used as nouns are typically in their neuter form when standalone (e.g.,
+      ''vijolično''), but more importantly, the instruction requires a plain word in base form. ''vijolična''
+      is an adjective form, not a noun, and will not match a case-insensitive exact match if the expected
+      answer is a noun form. The correct base form should be ''vijolična'' only if that''s the standard
+      standalone color name, but in Slovenian usage, color names in such contexts are often used adjectivally.
+      However, since the system expects exact match and ''vijolična'' is the adjective, it may not align
+      with a noun list. The issue is that it''s not a standalone color noun in base form; it''s a declined
+      adjective. Should be ''vijolična'' only if accepted as standard, but typically in such tasks, the
+      noun form is expected. Here, it''s borderline, but given that color names in Slovenian are often
+      used adjectivally, and no standard noun form exists for ''violet'', the main issue is that it''s
+      not a single word in dictionary form — but it is. However, the real problem is that in the answer,
+      the solver must output the exact word. If the color list uses ''vijolična'', and it''s the only
+      form, it might be acceptable. But the back-translation is ''violet'', while ''vijolična'' means
+      ''violet-colored''. The correct base color name should be ''vijolična'' only if it''s used as a
+      shorthand, but strictly speaking, it''s an adjective. Thus, it fails the requirement of being a
+      plain word in base dictionary form — it should be the noun form, which doesn''t exist; hence, this
+      is a systemic issue. But given usage, it might be tolerated. However, since the instruction requires
+      the answer to be the color word in the form given, and ''vijolična'' is the form provided, the problem
+      is that it''s not a noun. Final reason: ''vijolična'' is an adjective, but the task expects a color
+      name as a noun; it should be a standalone color term in its base form, which in Slovenian for ''violet''
+      would conventionally be expressed as ''vijolična barva'', but since only one word is allowed, ''vijolična''
+      is used elliptically. Still, it''s not a noun. Thus, it does not meet the requirement of being a
+      base dictionary form of a color name as a standalone word. Hence, not acceptable.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question, rotations[1], rotations[2], rotations[3], rotations[4],
+    side_line, sides.front.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: side_line
+    from: '- {side} stran {color}'
+    to: '- {side} {color}'
+    reason: 'The word order ''{side} stran {color}'' is incorrect in Slovenian. In the example, ''spredaj
+      stran rdeča'' is ungrammatical because ''spredaj'' (front) is an adverb or locative expression,
+      not an adjective, and cannot modify ''stran'' (side) directly in this order. The correct structure
+      would be ''rdeča stran spredaj'' (the red front side) or ''sprednja stran rdeča'' (front side red),
+      but as per instructions, no agreement should be required. However, ''spredaj stran'' violates syntax:
+      ''spredaj'' cannot precede ''stran'' as a noun modifier. A natural and grammatical form would require
+      either an adjective (sprednja) or different phrasing. Thus, the draft fails with the given examples.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[1]
+    from: Nato kocko zavrtimo, da je {side} stran na vrhu.
+    to: Nato kocko zavrtimo, da je {side} na vrhu.
+    reason: The phrase '{side} stran' in 'Nato kocko zavrtimo, da je {side} stran na vrhu.' is problematic.
+      In the example 'spredaj stran' is used, but 'spredaj' is an adverb meaning 'in front', not an adjective.
+      It cannot grammatically modify 'stran' as a noun modifier in this position. The correct form would
+      require an adjective like 'sprednja' (front) or rephrasing. Since the task forbids changing form
+      of the placeholder and requires direct slotting, using 'spredaj' as a pre-noun modifier is ungrammatical.
+      The same issue appears in all examples of rotations[1], [3], and [4].
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[2]
+    from: Potem kocko obrnemo, da je {side} stran obrnjena navzgor.
+    to: Potem kocko obrnemo, da je {side} obrnjena navzgor.
+    reason: 'Same issue: ''{side} stran'' in ''da je {side} stran obrnjena navzgor'' leads to ungrammatical
+      constructions like ''spredaj stran obrnjena navzgor''. ''spredaj'' cannot modify ''stran'' directly
+      as an attributive modifier. It is an adverb, not an adjective. This results in a syntactically incorrect
+      noun phrase.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[3]
+    from: Sedaj kocko zavrtimo, da je {side} stran na vrhu.
+    to: Sedaj kocko zavrtimo, da je {side} na vrhu.
+    reason: 'Same problem as rotations[1]: ''{side} stran'' used in ''Sedaj kocko zavrtimo, da je {side}
+      stran na vrhu.'' produces ungrammatical phrases like ''spredaj stran''. ''spredaj'' cannot function
+      as an adjective before ''stran''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: Nato zavrtimo {side} stran, da postane zgornja stran.
+    to: Nato kocko zavrtimo, da je {side} na vrhu.
+    reason: The phrase 'Nato zavrtimo {side} stran, da postane zgornja stran.' again uses '{side} stran'
+      as a direct object, e.g., 'zavrtimo spredaj stran'. This is ungrammatical because 'spredaj' cannot
+      be used as a pre-noun modifier. Additionally, 'zavrtimo stran' is semantically odd — we rotate the
+      cube, not the side itself. The subject of rotation should be the cube, not the side. So both grammatical
+      and semantic issues exist.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question
+    from: Kakšne barve je zdaj {side} stran kocke?
+    to: Kakšne barve je zdaj {side} kocke?
+    reason: The phrase '{side} stran kocke' in 'Kakšne barve je zdaj {side} stran kocke?' results in ungrammatical
+      constructions like 'spredaj stran kocke'. 'spredaj' cannot modify 'stran' as an attributive modifier.
+      The correct form would require an adjective (sprednja) or a prepositional phrase (stran kocke spredaj),
+      but the current structure forces an incorrect syntax due to the placeholder usage.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colors.violet
+    from: vijolična
+    to: vijolična barva
+    reason: The Slovenian translation 'vijolična' is used for both 'purple' and 'violet', meaning two
+      different color names in English map to the same Slovenian word. This violates the requirement that
+      all 16 color names must be different. Since 'colors.purple' and 'colors.violet' both use 'vijolična',
+      there is a duplicate, which will cause ambiguity in answer checking.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.front
+    from: spredaj
+    to: sprednja stran
+    reason: '''spredaj'' is an adverb meaning ''in front'', not a noun or adjective. It cannot be used
+      attributively before ''stran'' as in ''{side} stran''. For natural and grammatical Slovenian, a
+      noun form like ''sprednja stran'' (using adjective ''sprednja'') would be needed, but that requires
+      agreement and changes form. Since the task requires no form change, and ''spredaj'' cannot grammatically
+      modify ''stran'', this placeholder fails in context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[4]
+    from: Nato kocko zavrtimo, da je {side} na vrhu.
+    to: Nato se {side} zavrti na vrh.
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: side_line
+    from: '- {side} {color}'
+    to: '- stran {side} je {color}'
+    reason: The Slovenian draft '{side} {color}' reverses the order of the English 'a {color} {side} side',
+      which changes the grammatical structure and may lead to incorrect case agreement. In the example
+      '- sprednja stran rdeča', the adjective 'rdeča' (red) is in feminine nominative singular agreeing
+      with 'stran', but placing the color after the noun without proper linking (e.g., 'stran je rdeča')
+      makes it a fragment. The correct form should be either adjectival predicate or attributive use with
+      agreement. As written, it's ungrammatical when instantiated.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[2]
+    from: Potem kocko obrnemo, da je {side} obrnjena navzgor.
+    to: Potem kocko obrnemo, da {side} postane zgornja stran.
+    reason: The phrase '{side} obrnjena navzgor' requires the noun in {side} to agree in gender and number
+      with 'obrnjena', which is feminine singular. However, some side names (e.g., 'levo' meaning 'left')
+      are neuter or invariable, so 'levo obrnjena navzgor' produces gender disagreement. 'Levo' is neuter,
+      but 'obrnjena' is feminine, leading to incorrect agreement. This makes the sentence ungrammatical
+      in Slovenian.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question
+    from: Kakšne barve je zdaj {side} kocke?
+    to: Kakšne barve je zdaj stran {side} kocke?
+    reason: The Slovenian 'Kakšne barve je zdaj {side} kocke?' uses genitive 'kocke' (of the cube) attached
+      directly to {side}, but in the example 'levo kocke' — 'levo' is an invariable adverb-like term (meaning
+      'left') and cannot take a genitive modifier like 'kocke'. This results in ungrammaticality. The
+      phrase 'sprednja stran kocke' works, but 'levo kocke' does not. The structure fails for side names
+      that are not full noun phrases with compatible case forms.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colors.violet
+    from: vijolična barva
+    to: vijolična
+    reason: The entry 'vijolična barva' means 'violet color' and contains two words, but the requirement
+      is that each color must be one plain word or short name in its base dictionary form. The correct
+      form should be a single word like 'vijolična' (feminine adjective) or a noun like 'vijolična', but
+      even then it's an adjective. Ideally, colors should be base-form nouns (e.g., 'modra' as a noun
+      meaning 'blue'), but 'vijolična barva' is a phrase, not a single word, and thus violates the requirement
+      for exact matching and simplicity.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 4
+intro: 'Kocka ima:'
+side_line: '- stran {side} je {color}'
+rotations:
+- Kocko zavrtimo tako, da je stran, ki je bila prej na {side}, zdaj na vrhu.
+- Nato kocko zavrtimo, da je {side} na vrhu.
+- Potem kocko obrnemo, da {side} postane zgornja stran.
+- Sedaj kocko zavrtimo, da je {side} na vrhu.
+- Nato se {side} zavrti na vrh.
+question: Kakšne barve je zdaj stran {side} kocke?
+answer_instruction: Navedite samo barvo kot končni odgovor, v obliki, kot je navedena v seznamu.
+colors:
+  red: rdeča
+  green: zelena
+  blue: modra
+  yellow: rumena
+  white: bela
+  orange: orandžna
+  purple: vijolična
+  pink: roza
+  brown: rjava
+  gray: siva
+  cyan: turkizna
+  magenta: magenta
+  gold: zlata
+  silver: srebrna
+  indigo: indigo
+  violet: vijolična
+sides:
+  top: vrh
+  right: desno
+  front: sprednja stran
+  left: levo
+  back: zadaj
+  bottom: dno

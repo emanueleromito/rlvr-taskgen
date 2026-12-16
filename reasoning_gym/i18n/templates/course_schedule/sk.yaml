@@ -1,0 +1,103 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{num_courses, plural, one {Máte celkovo # predmet, označený od 0 do {last_index}.} few {Máte
+      celkovo # predmety, označené od 0 do {last_index}.} other {Máte celkovo # predmetov, označených
+      od 0 do {last_index}.}}
+
+
+      Dostali ste nasledujúci zoznam predpokladov, kde prerequisites[i] = (a_i, b_i) znamená, že predmet
+      b_i musíte absolvovať skôr, než začnete predmet a_i:
+
+      {prerequisites}
+
+
+      Vráťte True, ak je možné absolvovať všetky predmety s prihliadnutím na predpoklady, inak vráťte
+      False. Odpoveď musí byť jedno z týchto dvoch slov.'
+    to: '{num_courses, plural, one {Máte celkovo # predmet, označený od 0 do {last_index}.} few {Máte
+      celkovo # predmety, označené od 0 do {last_index}.} other {Máte celkovo # predmetov, označených
+      od 0 do {last_index}.}}
+
+
+      Dostali ste nasledujúci zoznam predpokladov, kde prerequisites[i] = (a_i, b_i) znamená, že predmet
+      b_i musíte absolvovať skôr, než budete môcť absolvovať predmet a_i:
+
+      {prerequisites}
+
+
+      Vráťte True, ak je možné absolvovať všetky predmety s prihliadnutím na predpoklady, inak vráťte
+      False.'
+    reason: 'The phrase ''označený od 0 do {last_index}'' in the singular form is incorrect when {num_courses}
+      is not 1; it should be ''označené'' or ''označených'' depending on the plural form. In the example
+      with 4 courses: ''Máte celkovo 4 predmety, označené od 0 to 3.'' — here ''označené'' is correct.
+      However, in the plural block for ''few'', it uses ''označené'', which is correct, but for ''other''
+      it uses ''označených'', which is also grammatically acceptable. The real issue is in the back-translation
+      mismatch: the Slovak draft says ''skôr, než začnete predmet a_i'', which introduces ''začnete''
+      (start) not present in the original English. The English original says ''you must first take course
+      b_i if you want to take course a_i'', which is about taking, not starting. The Slovak version changes
+      the meaning by implying a temporal start rather than a prerequisite for enrollment or completion.
+      Additionally, ''absolvovať'' means ''complete'', which is acceptable, but ''začnete'' (start) creates
+      a mismatch: you must complete b_i before you can start a_i — this is more restrictive than the original,
+      which only requires b_i to be taken before a_i. This subtle change could mislead the solver. Also,
+      the instruction adds ''Odpoveď musí byť jedno z týchto dvoch slov.'' which is not in the original
+      English and, while helpful, adds content not present originally, violating the requirement to keep
+      the same instruction without additions. Therefore, content is added and meaning slightly shifted.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '{num_courses, plural, one {Máte celkovo # predmet, označený od 0 do {last_index}.} few {Máte
+      celkovo # predmety, označené od 0 do {last_index}.} other {Máte celkovo # predmetov, označených
+      od 0 do {last_index}.}}
+
+
+      Dostali ste nasledujúci zoznam predpokladov, kde prerequisites[i] = (a_i, b_i) znamená, že predmet
+      b_i musíte absolvovať skôr, než budete môcť absolvovať predmet a_i:
+
+      {prerequisites}
+
+
+      Vráťte True, ak je možné absolvovať všetky predmety s prihliadnutím na predpoklady, inak vráťte
+      False.'
+    to: Máte celkovo {num_courses, plural, one {# kurz označený od 0 do {last_index}} few {# kurzy označené
+      od 0 do {last_index}} other {# kurzov označených od 0 do {last_index}}}.\n\nDostali ste nasledujúci
+      zoznam predpokladov, kde prerequisites[i] = (a_i, b_i) znamená, že musíte najskôr absolvovať kurz
+      b_i, aby ste mohli absolvovať kurz a_i:\n{prerequisites}\n\nVráťte True, ak je možné absolvovať
+      všetky kurzy so zreteľom na predpoklady, inak vráťte False.\n
+    reason: The Slovak draft uses 'predmet' and its forms, which is not the standard term for 'course'
+      in an academic scheduling context in Slovak; the more appropriate and commonly used term is 'kurs'
+      or 'prednáška'. However, in educational administration contexts, 'predmet' can be acceptable, but
+      it is less precise. More importantly, the phrase 'musíte absolvovať skôr, než budete môcť absolvovať'
+      is awkward and redundant. A more natural phrasing would be 'musíte najskôr absolvovať predmet b_i,
+      aby ste mohli absolvovať predmet a_i'. Additionally, 's prihliadnutím na predpoklady' is an unnatural
+      translation of 'considering the prerequisites'; a better phrase would be 'vzhľadom na predpoklady'
+      or simply 'so zreteľom na predpoklady'. The examples confirm that the plural forms are correctly
+      inflected, so the plural logic works. However, the stylistic and lexical choices reduce clarity
+      and naturalness.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: Máte celkovo {num_courses, plural, one {# kurz označený od 0 do {last_index}} few {#
+  kurzy označené od 0 do {last_index}} other {# kurzov označených od 0 do {last_index}}}.\n\nDostali ste
+  nasledujúci zoznam predpokladov, kde prerequisites[i] = (a_i, b_i) znamená, že musíte najskôr absolvovať
+  kurz b_i, aby ste mohli absolvovať kurz a_i:\n{prerequisites}\n\nVráťte True, ak je možné absolvovať
+  všetky kurzy so zreteľom na predpoklady, inak vráťte False.\n

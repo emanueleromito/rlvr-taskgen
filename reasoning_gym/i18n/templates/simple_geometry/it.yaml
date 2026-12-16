@@ -1,0 +1,59 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Considera un {n_sides}-gono convesso i cui primi {n_minus_1, plural, one {# angolo interno}
+      other {# angoli interni}} misurano: {angle_list}. Determina la misura dell''angolo rimanente.Restituisci
+      solo l''angolo come risposta.Non indicare l''unità di misura.'
+    to: 'Considera un {n_sides}gono convesso i cui primi {n_minus_1, plural, one {# angolo interno} other
+      {# angoli interni}} misurano: {angle_list}. Determina la misura dell''angolo rimanente. Restituisci
+      solo l''angolo come risposta. Non indicare l''unità di misura.'
+    reason: '"{n_sides}-gono" is incorrect Italian; the correct form is "{n_sides}gono" (without hyphen),
+      as in "pentagono", "esagono", etc. The hyphenated form "3-gono", "5-gono" does not exist in Italian
+      and is not used even in technical contexts. The examples show "3-gono", "5-gono", which are ungrammatical
+      and would confuse or mislead a native speaker.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Considera un {n_sides}gono convesso i cui primi {n_minus_1, plural, one {# angolo interno}
+      other {# angoli interni}} misurano: {angle_list}. Determina la misura dell''angolo rimanente. Restituisci
+      solo l''angolo come risposta. Non indicare l''unità di misura.'
+    to: 'Considera un {n_sides}-gono convesso i cui primi {n_minus_1, plural, one {# angolo interno} other
+      {# angoli interni}} sono: {angle_list}. Determina la misura dell''angolo rimanente. Restituisci
+      solo l''angolo come risposta. Non indicare l''unità di misura.'
+    reason: The phrase '{n_sides}gono' is incorrect; it should be '{n_sides}-gono' with a hyphen. In the
+      examples, forms like '3gono' and '5gono' appear, which are unnatural and ungrammatical in Italian.
+      The correct form is '3-gono', '5-gono', etc. The absence of the hyphen makes the word look like
+      a typo or malformed term, which would not be used by a teacher in a natural context.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Dato un poligono convesso con {n_sides, plural, one {# lato} other {# lati}}, i suoi primi {n_minus_1,
+  plural, one {# angolo interno} other {# angoli interni}} misurano: {angle_list}. Qual è la misura dell''angolo
+  interno rimanente (in gradi)?Restituisci solo l''angolo come risposta.Non indicare l''unità di misura.'
+- 'Un poligono convesso ha {n_sides, plural, one {# lato} other {# lati}}. Le misure dei primi {n_minus_1,
+  plural, one {# angolo interno} other {# angoli interni}} sono: {angle_list}. Trova la misura dell''ultimo
+  angolo interno.Restituisci solo l''angolo come risposta.Non indicare l''unità di misura.'
+- 'Considera un {n_sides}-gono convesso i cui primi {n_minus_1, plural, one {# angolo interno} other {#
+  angoli interni}} sono: {angle_list}. Determina la misura dell''angolo rimanente. Restituisci solo l''angolo
+  come risposta. Non indicare l''unità di misura.'

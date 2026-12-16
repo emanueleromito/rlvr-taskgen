@@ -1,0 +1,129 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: 'The phrase ''πρώτες # εσωτερικές γωνίες'' implies ''first # interior angles'',
+      but in the context of a polygon, the angles are not inherently ordered, so referring to ''first''
+      angles may be misleading. The English original uses ''first {n_minus_1} interior angles'', which
+      assumes an arbitrary order, but the Greek phrasing could be interpreted as implying a specific sequence
+      or direction (e.g., clockwise), which is not specified. Additionally, in the example with 3 sides,
+      ''πρώτες 2 εσωτερικές γωνίες'' is grammatically correct but slightly unnatural in Greek mathematical
+      context — it would be more natural to say ''οι δύο γωνίες'' or ''οι γνωστές γωνίες''. However, the
+      main issue is conceptual: ''first'' and ''last'' imply an order not necessarily present in polygon
+      angles. Also, ''τελευταίας εσωτερικής γωνίας'' (last interior angle) reinforces this problematic
+      ordering. While technically understandable, it introduces an artificial sequence, potentially confusing
+      students. A better phrasing would use ''υπόλοιπη'' (remaining) instead of ''τελευταία''.'
+    question_templates[2]: 'The Greek draft uses ''{n_sides, plural, one {τρίγωνο} other {{n_sides}-γωνο}}'',
+      which correctly renders ''3-γωνο'' for n=3. However, in Greek, ''τρίγωνο'' is the standard term
+      for triangle, and ''3-γωνο'' is non-idiomatic and unnatural. While mathematically understandable,
+      ''3-γωνο'' is not used in Greek educational contexts — it''s a calque of ''n-gon'' that doesn''t
+      fit naturally. For n=3, it should simply be ''τρίγωνο'', and for n>3, ''{n_sides}-γωνο'' is acceptable
+      (e.g., ''5-γωνο''). But the plural block forces ''3-γωνο'' instead of ''τρίγωνο'', making the expression
+      awkward. The back-translation shows ''triangle'' correctly, but the Greek fails to use the natural
+      term. This reduces clarity and naturalness. Also, like in template 0, ''πρώτες # εσωτερικές γωνίες''
+      and ''τελευταίας εσωτερικής γωνίας'' again introduce an artificial order. The use of ''υπόλοιπη''
+      (remaining) would be more accurate and neutral.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Δίνεται ένα κυρτό πολύγωνο με {n_sides, plural, one {# πλευρά} other {# πλευρές}}, του οποίου
+      οι {n_minus_1, plural, one {πρώτη εσωτερική γωνία} other {πρώτες # εσωτερικές γωνίες}} είναι: {angle_list}.
+      Ποιο είναι το μέτρο της εναπομείνασας εσωτερικής γωνίας (σε μοίρες);Να επιστρέψετε μόνο τη γωνία
+      ως απάντησή σας.Να μην αναφέρετε τις μονάδες στην απάντησή σας.'
+    to: 'Δίνεται ένα κυρτό πολύγωνο με {n_sides, plural, one {# πλευρά} other {# πλευρές}}, του οποίου
+      οι {n_minus_1, plural, one {πρώτη εσωτερική γωνία} other {πρώτες # εσωτερικές γωνίες}} είναι: {angle_list}.
+      Ποιο είναι το μέτρο της τελευταίας εσωτερικής γωνίας (σε μοίρες); Να επιστρέψετε μόνο τη γωνία ως
+      απάντησή σας. Να μην αναφέρετε τις μονάδες στην απάντησή σας.'
+    reason: The phrase 'εναπομείνασας εσωτερικής γωνίας' is unnatural and archaic. 'Εναπομείνασας' (remaining)
+      is not commonly used in modern Greek mathematical contexts; a more natural expression would be 'τελευταίας'
+      (last) or 'μίας ακόμη' (one more). Additionally, in the example with 3 sides, 'πλευρές' is correctly
+      plural, but 'πρώτες 2 εσωτερικές γωνίες' is correct agreement; however, the overall phrasing feels
+      stilted. The instructions at the end are correctly formatted but lack spacing — though this is noted
+      as acceptable upstream, the lack of space after the question mark in the examples makes it look
+      like a single run-on sentence, which is unnatural.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Να εξετάσετε ένα κυρτό {n_sides}-γωνο, του οποίου οι {n_minus_1, plural, one {πρώτη εσωτερική
+      γωνία} other {πρώτες # εσωτερικές γωνίες}} είναι: {angle_list}. Να προσδιορίσετε το μέτρο της εναπομείνασας
+      γωνίας.Να επιστρέψετε μόνο τη γωνία ως απάντησή σας.Να μην αναφέρετε τις μονάδες στην απάντησή σας.'
+    to: 'Έστω ένα κυρτό {n_sides}-γωνο, του οποίου οι {n_minus_1, plural, one {πρώτη εσωτερική γωνία}
+      other {πρώτες # εσωτερικές γωνίες}} είναι: {angle_list}. Να προσδιορίσετε το μέτρο της τελευταίας
+      γωνίας. Να επιστρέψετε μόνο τη γωνία ως απάντησή σας. Να μην αναφέρετε τις μονάδες στην απάντησή
+      σας.'
+    reason: The phrase 'Να εξετάσετε' (literally 'Examine') does not match the English 'Consider' in tone
+      or register. In mathematical prompts, 'Να εξετάσετε' implies a deeper analysis or proof, not just
+      assuming a given shape. It's too strong and formal for the intended meaning. Also, 'εναπομείνασας
+      γωνίας' again uses the unnatural and archaic 'εναπομείνασας'; 'τελευταίας' would be more appropriate.
+      The use of '{n_sides}-γωνο' is acceptable and matches the English template, but the overall tone
+      is less natural than template [1].
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Δίνεται ένα κυρτό πολύγωνο με {n_sides, plural, one {# πλευρά} other {# πλευρές}}, του οποίου
+      οι {n_minus_1, plural, one {πρώτη εσωτερική γωνία} other {πρώτες # εσωτερικές γωνίες}} είναι: {angle_list}.
+      Ποιο είναι το μέτρο της τελευταίας εσωτερικής γωνίας (σε μοίρες); Να επιστρέψετε μόνο τη γωνία ως
+      απάντησή σας. Να μην αναφέρετε τις μονάδες στην απάντησή σας.'
+    to: 'Δίνεται ένα κυρτό πολύγωνο με {n_sides, plural, one {# πλευρά} other {# πλευρές}}, του οποίου
+      οι {n_minus_1, plural, one {πρώτη εσωτερική γωνία} other {πρώτες # εσωτερικές γωνίες}} είναι: {angle_list}.
+      Ποιο είναι το μέτρο της τελευταίας εσωτερικής γωνίας (σε μοίρες);Return only the angle as your answer.Do
+      not give the units in your answer.'
+    reason: 'The phrase ''πρώτες # εσωτερικές γωνίες'' incorrectly implies ''first # interior angles''
+      with plural agreement, but when {n_minus_1} is 1, the plural form ''πρώτες'' and ''γωνίες'' is used
+      due to the plural block, while it should be singular. For example, if {n_minus_1}=1, it would say
+      ''οι πρώτες 1 εσωτερικές γωνίες'', which is grammatically incorrect in Greek — it should be ''η
+      πρώτη εσωτερική γωνία''. The plural block does not correctly handle the singular case in Greek grammar,
+      leading to agreement errors in the examples. This makes the instruction unnatural and potentially
+      confusing.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Έστω ένα κυρτό {n_sides}-γωνο, του οποίου οι {n_minus_1, plural, one {πρώτη εσωτερική γωνία}
+      other {πρώτες # εσωτερικές γωνίες}} είναι: {angle_list}. Να προσδιορίσετε το μέτρο της τελευταίας
+      γωνίας. Να επιστρέψετε μόνο τη γωνία ως απάντησή σας. Να μην αναφέρετε τις μονάδες στην απάντησή
+      σας.'
+    to: 'Έστω ένα κυρτό {n_sides, plural, one {τρίγωνο} other {{n_sides}-γωνο}}, του οποίου οι {n_minus_1,
+      plural, one {πρώτη εσωτερική γωνία} other {πρώτες # εσωτερικές γωνίες}} είναι: {angle_list}. Να
+      προσδιορίσετε το μέτρο της τελευταίας εσωτερικής γωνίας.Return only the angle as your answer.Do
+      not give the units in your answer.'
+    reason: The phrase 'τελευταίας γωνίας' (last angle) is ambiguous because it does not specify 'interior
+      angle', unlike the English source which says 'remaining angle' in context of interior angles. While
+      context may help, the omission of 'εσωτερικής' makes it less precise. More importantly, in the example
+      with {n_sides}=3, '3-γωνο' is unnatural in Greek; the common term is 'τρίγωνο', not '3-γωνο'. Although
+      mathematically understandable, '3-γωνο' is not standard in Greek mathematical language for polygons
+      — forms like 'πεντάγωνο', 'εξάγωνο' are used, not numeral prefixes with '-γωνο' in this format.
+      This makes the expression unnatural for a teacher.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_templates:
+- 'Δίνεται ένα κυρτό πολύγωνο με {n_sides, plural, one {# πλευρά} other {# πλευρές}}, του οποίου οι {n_minus_1,
+  plural, one {πρώτη εσωτερική γωνία} other {πρώτες # εσωτερικές γωνίες}} είναι: {angle_list}. Ποιο είναι
+  το μέτρο της τελευταίας εσωτερικής γωνίας (σε μοίρες);Return only the angle as your answer.Do not give
+  the units in your answer.'
+- 'Ένα κυρτό πολύγωνο έχει {n_sides, plural, one {# πλευρά} other {# πλευρές}}. Τα μέτρα των {n_minus_1,
+  plural, one {πρώτης εσωτερικής γωνίας} other {πρώτων # εσωτερικών γωνιών}} είναι: {angle_list}. Να βρείτε
+  το μέτρο της τελευταίας εσωτερικής γωνίας.Να επιστρέψετε μόνο τη γωνία ως απάντησή σας.Να μην αναφέρετε
+  τις μονάδες στην απάντησή σας.'
+- 'Έστω ένα κυρτό {n_sides, plural, one {τρίγωνο} other {{n_sides}-γωνο}}, του οποίου οι {n_minus_1, plural,
+  one {πρώτη εσωτερική γωνία} other {πρώτες # εσωτερικές γωνίες}} είναι: {angle_list}. Να προσδιορίσετε
+  το μέτρο της τελευταίας εσωτερικής γωνίας.Return only the angle as your answer.Do not give the units
+  in your answer.'

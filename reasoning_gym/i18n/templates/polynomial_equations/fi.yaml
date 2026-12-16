@@ -1,0 +1,71 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[3].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nYhtälöitä ratkaistaessa noudata seuraavia ohjeita:\n1. Anna kaikki ratkaisut desimaalilukuina\
+      \ pilkulla erotettuina. Esimerkki: \"-0.3773, 0.4005\"\n2. Jos ratkaisut voidaan esittää tarkassa\
+      \ muodossa (esimerkiksi \"u = 2 + sqrt(4560)/172\" ja \"u = 2 - sqrt(4560)/172\"), muunna ne lopullisessa\
+      \ vastauksessa desimaalimuotoon.\n3. Jos yhtälöllä ei ole reaalisia ratkaisuja, anna vastaus tyhjänä\
+      \ merkkijonona: \"\"\n4. Muotoile vastaus ratkaisujen lukumäärän mukaan:\n   - 1 ratkaisu: yksi\
+      \ desimaaliluku\n   - 2 ratkaisua: kaksi pilkulla erotettua desimaalilukua\n   - {n, plural, one\
+      \ {# ratkaisu} other {# ratkaisua}}: kaikki arvot pilkulla erotettuina\n5. Pyöristä kaikki desimaaliluvut\
+      \ neljään desimaaliin (pyöristä alaspäin, jos viides desimaali on 5 tai suurempi).\n"
+    to: "\nYhtälöitä ratkaistaessa noudata seuraavia ohjeita:\n1. Anna kaikki ratkaisut desimaalilukuina\
+      \ pilkulla erotettuina. Esimerkki: \"-0.3773, 0.4005\"\n2. Jos ratkaisut voidaan esittää tarkassa\
+      \ muodossa (esimerkiksi \"u = 2 + sqrt(4560)/172\" ja \"u = 2 - sqrt(4560)/172\"), muunna ne lopullisessa\
+      \ vastauksessa desimaalimuotoon.\n3. Jos yhtälöllä ei ole reaalisia ratkaisuja, anna vastaus tyhjänä\
+      \ merkkijonona: \"\"\n4. Muotoile vastaus ratkaisujen lukumäärän mukaan:\n   - 1 ratkaisu: yksi\
+      \ desimaaliluku\n   - 2 ratkaisua: kaksi pilkulla erotettua desimaalilukua\n   - 3 tai useampi ratkaisu:\
+      \ kaikki arvot pilkulla erotettuina\n5. Pyöristä kaikki desimaaliluvut neljään desimaaliin (pyöristä\
+      \ alaspäin, jos viides desimaali on 5 tai suurempi).\n"
+    reason: placeholders ['n'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[3]
+    from: 'Ratkaise polynomiyhtälö reaaliluvuille {variable}:
+
+      {polynomial_expanded} = 0'
+    to: 'Ratkaise polynomiyhtälö muuttujan {variable} reaaliarvoille:
+
+      {polynomial_expanded} = 0'
+    reason: The phrase 'reaaliluvuille {variable}' incorrectly suggests that the equation is solved for
+      real numbers in general assigned to {variable}, rather than solving for the variable {variable}
+      and requiring real-valued solutions. The correct phrasing should be 'muuttujan {variable} reaaliarvot'
+      or similar. The current wording is ambiguous and could mislead the student about what is being asked.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- Määritä yhtälön {polynomial_expanded} = 0 reaaliset ratkaisut muuttujalle {variable}.
+- 'Ratkaise muuttujan {variable} reaaliset arvot yhtälöstä: {polynomial_expanded} = 0'
+- 'Etsi kaikki reaaliset arvot, jotka muuttuja {variable} saa yhtälössä: {polynomial_expanded} = 0'
+- 'Ratkaise polynomiyhtälö muuttujan {variable} reaaliarvoille:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nYhtälöitä ratkaistaessa noudata seuraavia ohjeita:\n1. Anna kaikki ratkaisut desimaalilukuina\
+  \ pilkulla erotettuina. Esimerkki: \"-0.3773, 0.4005\"\n2. Jos ratkaisut voidaan esittää tarkassa muodossa\
+  \ (esimerkiksi \"u = 2 + sqrt(4560)/172\" ja \"u = 2 - sqrt(4560)/172\"), muunna ne lopullisessa vastauksessa\
+  \ desimaalimuotoon.\n3. Jos yhtälöllä ei ole reaalisia ratkaisuja, anna vastaus tyhjänä merkkijonona:\
+  \ \"\"\n4. Muotoile vastaus ratkaisujen lukumäärän mukaan:\n   - 1 ratkaisu: yksi desimaaliluku\n  \
+  \ - 2 ratkaisua: kaksi pilkulla erotettua desimaalilukua\n   - 3 tai useampi ratkaisu: kaikki arvot\
+  \ pilkulla erotettuina\n5. Pyöristä kaikki desimaaliluvut neljään desimaaliin (pyöristä alaspäin, jos\
+  \ viides desimaali on 5 tai suurempi).\n"

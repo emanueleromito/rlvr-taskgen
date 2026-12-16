@@ -1,0 +1,44 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Løys dette problemet med høgst {precision} gjeldande siffer, og rund av frå 0,5 og opp. Svaret
+      skal brukast med desimalpunktum. Gi berre det endelege svaret.
+
+      {problem}'
+    to: 'Løys dette problemet med høgst {precision} gjeldande siffer, og rund av til næraste tal med opprunding
+      ved halvvegs. Svaret skal skrivast med desimalpunkt. Gi berre det endelege svaret.
+
+      {problem}'
+    reason: 'The phrase ''rund av frå 0,5 og opp'' is incorrect and unnatural. It misrepresents the rounding
+      rule: ''rounding half up'' means to round up when the fractional part is exactly 0.5 or more, not
+      ''from 0.5 and up'' as the draft implies. The correct and natural phrasing should be ''rund av oppover
+      ved 0.5'' or ''rund av til nærmaste tal, med opprunding ved halvvegs''. Additionally, ''Svaret skal
+      brukast med desimalpunktum'' is awkward and unidiomatic; a better phrasing would be ''Svaret skal
+      skrivast med desimalpunkt'' or ''Bruk desimalpunkt i svaret''. The examples confirm that the sentence
+      structure holds grammatically, but the wording remains incorrect and unnatural.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Løys dette problemet med høgst {precision} gjeldande siffer, og rund av til næraste
+  tal med opprunding ved halvvegs. Svaret skal skrivast med desimalpunkt. Gi berre det endelege svaret.
+
+  {problem}'

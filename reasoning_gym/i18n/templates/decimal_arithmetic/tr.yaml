@@ -1,0 +1,44 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{precision} anlamlı basamağa kadar yukarı yuvarlayarak (yarıdan itibaren) bu soruyu çözün.
+      Cevabınızda sadece son değeri, ondalık nokta kullanarak yazın.
+
+      {problem}'
+    to: 'Bu soruyu en fazla {precision} anlamlı basamak olacak şekilde, yarıdan itibaren yukarı yuvarlayarak
+      çözün. Yanıtınızda sadece son değeri, ondalık nokta kullanarak verin.
+
+      {problem}'
+    reason: The phrase 'yukarı yuvarlayarak (yarıdan itibaren)' incorrectly translates 'rounding up from
+      the half' — the correct term should be 'rounding half up', which is a specific rounding rule. 'Yukarı
+      yuvarlayarak' means 'round up', which implies always rounding up, while 'rounding half up' means
+      rounding up when the fractional part is 0.5 or more. The Turkish phrasing misrepresents the rounding
+      rule. Additionally, 'ondalık nokta kullanarak' is redundant since decimal notation is standard in
+      Turkish; however, the instruction to use a decimal point is required per task specs, so this is
+      acceptable. However, the critical error is the incorrect rounding instruction.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Bu soruyu en fazla {precision} anlamlı basamak olacak şekilde, yarıdan itibaren yukarı
+  yuvarlayarak çözün. Yanıtınızda sadece son değeri, ondalık nokta kullanarak verin.
+
+  {problem}'

@@ -1,0 +1,46 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Résous l''équation pour trouver {variable} : {equation}'
+    to: 'Résous l''équation suivante pour {variable} : {equation}'
+    reason: '''Résous l\''équation pour trouver {variable}'' is redundant and unnatural. The phrase ''résous
+      l''équation'' already implies finding the unknown; adding ''pour trouver {variable}'' is unnecessary
+      and awkward. More natural phrasing would be ''Résous l''équation suivante : {equation}'' or ''Trouve
+      la valeur de {variable} dans l''équation : {equation}''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: 'Résous l''équation suivante pour {variable} : {equation}'
+    to: 'Résolvez l''équation suivante pour trouver {variable} : {equation}'
+    reason: The verb 'Résous' is in the informal singular imperative, which is inappropriate for a general
+      task prompt in an educational context; it should use the formal or neutral imperative. The more
+      standard and natural phrasing in French would use 'Résolvez' (formal) or rephrase to an infinitive
+      or passive construction. Additionally, 'pour {variable}' is less idiomatic; in French, one typically
+      says 'en fonction de {variable}' or simply uses 'trouver {variable}'.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Détermine la valeur de {variable} dans l''équation suivante : {equation}'
+- 'Résolvez l''équation suivante pour trouver {variable} : {equation}'
+- 'Trouve la valeur de {variable} qui vérifie l''équation : {equation}'

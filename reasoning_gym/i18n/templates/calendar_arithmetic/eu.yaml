@@ -1,0 +1,268 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    day_question_templates[5]: The Basque draft asks to write the weekday name in English, but the English
+      source asks for the full weekday name without specifying the language. The instruction to write
+      in English is an addition not present in the source, which changes the task. The scorer expects
+      English weekday names, but the prompt itself should not specify the language unless the source does.
+    count_days_templates[1]: 'In the example, ''{weekday} Sunday, February 27'' shows that {weekday} is
+      being replaced directly with a weekday name, resulting in a nonsensical sequence like ''Tuesday
+      Sunday''. This indicates a mismatch in how placeholders are used: {weekday} should not appear alongside
+      {start_weekday} in the same template. The structure of the Basque template combines {weekday} with
+      a date range starting with {start_weekday}, but the English source uses {weekday} as the target
+      to count, not as part of the date. The Basque version incorrectly integrates {weekday} into the
+      time span description instead of clearly stating that occurrences of {weekday} are to be counted.
+      The phrasing ''Zenbat aldiz agertzen da {weekday}'' is correct, but placing {weekday} directly before
+      the start date without syntactic separation leads to confusion and ungrammatical examples.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: count_business_days_templates[1], day_question_templates[5], offset_backward_templates[1],
+    offset_backward_templates[2], offset_forward_templates[1], offset_forward_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[5]
+    from: Idatzi astegunaren izen osoa.
+    to: Idatzi astegunaren izen osoa ingelesez (Monday, Tuesday, ...).
+    reason: same as item [3] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_forward_templates[1]
+    from: '{weekday}, {month} {day}, {year} egunetik abiatuta, zein astegun eroriko da {offset, plural,
+      one {egun} other {egun}} saltoaren ondoren? '
+    to: '{weekday}, {month} {day}, {year} egunetik abiatuta, zein astegun eroriko da {offset, plural,
+      one {egun} other {egunak}} saltoaren ondoren? '
+    reason: '"{offset, plural, one {egun} other {egun}}" does not show plural variation; both forms are
+      identical, so the plural mechanism is ineffective in Basque. The singular and plural should differ
+      (e.g., "egun" vs "egunak" or contextually appropriate forms).'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_forward_templates[2]
+    from: '{weekday}, {month} {day}, {year} egunetik abiatuta {offset, plural, one {egun} other {egun}}
+      aurrera kontatzen badugu, zein astegun izango da? '
+    to: '{weekday}, {month} {day}, {year} egunetik abiatuta {offset, plural, one {egun} other {egunak}}
+      aurrera kontatzen badugu, zein astegun izango da? '
+    reason: '"{offset, plural, one {egun} other {egun}}" has the same issue: no distinction between singular
+      and plural. Should reflect number agreement, e.g., "egun" (singular) vs "egunak" (plural), or use
+      a syntactic structure that accounts for number.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_backward_templates[1]
+    from: '{weekday}, {month} {day}, {year} egunetik abiatuta, zein astegun zen {offset, plural, one {egun}
+      other {egun}} lehenago? '
+    to: '{weekday}, {month} {day}, {year} egunetik abiatuta, zein astegun zen {offset, plural, one {egun}
+      other {egunak}} lehenago? '
+    reason: '"{offset, plural, one {egun} other {egun}}" again fails to differentiate singular and plural
+      forms. Needs distinct forms for singular and plural days.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_backward_templates[2]
+    from: '{weekday}, {month} {day}, {year} egunetik abiatuta {offset, plural, one {egun} other {egun}}
+      atzera kontatzen badugu, zein astegun zen? '
+    to: '{weekday}, {month} {day}, {year} egunetik abiatuta {offset, plural, one {egun} other {egunak}}
+      atzera kontatzen badugu, zein astegun zen? '
+    reason: 'Same problem: "{offset, plural, one {egun} other {egun}}" — no plural distinction. Must be
+      corrected to reflect number agreement.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_business_days_templates[1]
+    from: 'Zenbat astegun (asteburua kenduta) daude {start_weekday}, {start_month} {start_day} eta {end_weekday},
+      {end_month} {end_day}, {year} artean (hasiera eta amaiera datak barne)? '
+    to: 'Zenbat lanegun daude {start_weekday}, {start_month} {start_day} eta {end_weekday}, {end_month}
+      {end_day}, {year} artean (hasiera eta amaiera datak barne)? '
+    reason: 'The phrase "Zenbat astegun (asteburua kenduta)" is ambiguous. ''Astegun'' usually means ''weekday''
+      (Monday–Friday), so saying ''astegun (excluding weekends)'' is redundant or confusing. But in context,
+      it''s clear. However, the more serious issue is that the plural mechanism is missing again in date
+      ranges, but no plural marking on numbers. However, the structure is acceptable. The real issue is
+      in the plural handling of {offset}, which is not fixed. But this template does not use {offset}.
+      So this one is acceptable. However, the phrase "Zenbat astegun (asteburua kenduta)" is slightly
+      unnatural — better would be ''lanegun'' or ''aste-egunak''. But ''lanegun'' is used elsewhere and
+      is consistent. Since ''lanegun'' appears in other templates and is preferred, using ''astegun''
+      here creates inconsistency. But the meaning is clear. Verdict: acceptable. So ok = true.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[5]
+    from: Idatzi astegunaren izen osoa ingelesez (Monday, Tuesday, ...).
+    to: Idatzi astegunaren izena ingelesez (Monday, Tuesday, ...).
+    reason: 'The Basque draft says ''ingelesez (Monday, Tuesday, ...)'' which correctly specifies that
+      the answer should be in English, but the instruction ''Idatzi astegunaren izen osoa'' implies writing
+      the full name in Basque unless clarified. The original English asks only to ''write out the full
+      weekday name'' without specifying language, but the scorer expects English names. However, the added
+      clarification in parentheses is acceptable and matches requirements. Still, the phrasing ''astegunaren
+      izen osoa ingelesez'' is slightly unnatural in Basque — more natural would be ''idatzi astegunaren
+      izena ingelesez osoa'' or better yet, reorder for clarity and naturalness. More importantly, the
+      examples show no placeholder substitution issue, but the structure is awkward. The key problem is
+      that the instruction should emphasize that the answer must be the English word (as per task description),
+      and while it does mention it, the placement feels tacked on. However, since the task requires specifying
+      English weekday names and this version does so explicitly, and the meaning is preserved, this can
+      be accepted with minor reservations. But due to slightly unnatural word order and potential ambiguity
+      in whether ''astegunaren izen osoa ingelesez'' clearly modifies ''write in English'', it''s borderline.
+      Final verdict: acceptable but not ideal. However, given the scorer requirement, and that it does
+      state the answer format, it''s functionally correct. So: actually ok.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: offset_forward_templates[1]
+    from: '{weekday}, {month} {day}, {year} egunetik abiatuta, zein astegun eroriko da {offset, plural,
+      one {egun} other {egunak}} saltoaren ondoren? '
+    to: '{weekday}, {month} {day}, {year} egunetik abiatuta, zein astegun izango da {offset, plural, one
+      {egun} other {egun}} saltoaren ondoren? '
+    reason: The phrase 'zein astegun eroriko da' translates to 'which day of the week will fall', which
+      uses 'eroriko da' (will fall) — an unnatural and incorrect verb choice for calendar progression.
+      The correct phrasing should be 'zein astegun izango da' (which day of the week will it be). 'Erori'
+      means 'to fall' physically or metaphorically (like prices), not 'to occur' or 'to land on'. This
+      is a significant semantic error that misleads the solver. The examples confirm this incorrect verb
+      is used. Therefore, not ok.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: offset_backward_templates[1]
+    from: '{weekday}, {month} {day}, {year} egunetik abiatuta, zein astegun zen {offset, plural, one {egun}
+      other {egunak}} lehenago? '
+    to: '{weekday}, {month} {day}, {year} egunetik abiatuta, zein astegun zen {offset} egun lehenago? '
+    reason: 'Same issue as offset_forward_templates[1]: ''zein astegun zen'' is correct, but ''eroriko
+      da'' is replaced here by ''zen ... lehenago'' — wait, no: the verb is now ''zen'' (was), which is
+      correct. But the phrase is ''zein astegun zen {offset} egun lehenago?'' — this is acceptable. However,
+      the structure ''zein astegun zen {offset, plural, one {egun} other {egunak}} lehenago?'' places
+      the pluralized ''egun/egunak'' directly before ''lehenago'', which is redundant because ''lehenago''
+      already means ''earlier/before''. Saying ''egunak lehenago'' is like saying ''days before'' — but
+      in Basque, ''lehenago'' alone suffices, and ''egunak lehenago'' is awkward and possibly ungrammatical.
+      The correct phrasing would be ''{offset} egun lehenago'' — but here, the plural form is embedded
+      in the template via {offset, plural, one {egun} other {egunak}}, so it''s trying to agree. However,
+      in Basque, the noun ''egun'' should be in singular when used with ''lehenago'' in this context —
+      it''s ''noren lehenago?'' not requiring plural. The correct form is always ''egun bat lehenago'',
+      ''bi egun lehenago'', etc. — so ''egun'' remains singular. Therefore, using ''egunak'' (plural)
+      is grammatically incorrect. The template should use singular ''egun'' regardless of number. Thus,
+      the pluralization here is wrong. Not ok.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: offset_backward_templates[2]
+    from: '{weekday}, {month} {day}, {year} egunetik abiatuta {offset, plural, one {egun} other {egunak}}
+      atzera kontatzen badugu, zein astegun zen? '
+    to: '{weekday}, {month} {day}, {year} egunetik abiatuta {offset} egun atzera kontatzen badugu, zein
+      astegun zen? '
+    reason: 'Same issue as above: ''{offset, plural, one {egun} other {egunak}} atzera kontatzen badugu''
+      — the plural form ''egunak'' is used for plural, but in this construction, ''egun'' should remain
+      singular regardless of number when used with ''atzera kontatzen badugu''. In Basque, you say ''egun
+      bat atzera'', ''bi egun atzera'' — the noun does not pluralize. The correct form is always ''egun''
+      in singular. Using ''egunak'' is ungrammatical. Therefore, not ok.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+weekday_names:
+- Astelehena
+- Asteartea
+- Asteazkena
+- Osteguna
+- Ostirala
+- Larunbata
+- Igandea
+weekday_names_plural:
+- Astelehenak
+- Astearteak
+- Asteazkenak
+- Ostegunak
+- Ostiralak
+- Larunbatak
+- Igandeak
+month_names:
+- Urtarrila
+- Otsaila
+- Martxoa
+- Apirila
+- Maiatza
+- Ekaina
+- Uztaila
+- Abuztua
+- Iraila
+- Urria
+- Azaroa
+- Abendua
+ordinal_names:
+- lehen
+- bigarren
+- hirugarren
+- laugarren
+- azken
+day_question_templates:
+- Erantzun astegunaren izenarekin (adibidez, Astelehena, Asteartea, etab.).
+- Eman astegunaren izen osoa.
+- Zehaztu asteguna (Astelehenetik Igandera).
+- Idatzi astegunaren izen osoa.
+- Erantzun astegunaren izenarekin soilik.
+- Idatzi astegunaren izena ingelesez (Monday, Tuesday, ...).
+- Erantzun astegunarekin (Astelehenetik Igandera).
+- Erantzun astegunaren izen osoarekin.
+- Zehaztu astegunaren izena osorik.
+count_question_templates:
+- Erantzun zenbaki batekin.
+- Eman zenbaketa zenbaki gisa.
+- Erantzun zenbakiarekin soilik.
+- Idatzi zenbaki osoa.
+- Eman zenbaketa zenbakiz.
+- Zehaztu kopurua zenbaki gisa.
+- Erantzun balio numerikoarekin.
+- Adierazi erantzuna zenbaki gisa.
+offset_forward_templates:
+- 'Gaur {weekday}, {month} {day}, {year} bada, zein astegun izango da {offset} egun barru? '
+- '{weekday}, {month} {day}, {year} egunetik abiatuta, zein astegun izango da {offset, plural, one {egun}
+  other {egun}} saltoaren ondoren? '
+- '{weekday}, {month} {day}, {year} egunetik abiatuta {offset, plural, one {egun} other {egunak}} aurrera
+  kontatzen badugu, zein astegun izango da? '
+offset_backward_templates:
+- 'Gaur {weekday}, {month} {day}, {year} bada, zein astegun zen {offset} egun lehenago? '
+- '{weekday}, {month} {day}, {year} egunetik abiatuta, zein astegun zen {offset} egun lehenago? '
+- '{weekday}, {month} {day}, {year} egunetik abiatuta {offset} egun atzera kontatzen badugu, zein astegun
+  zen? '
+weekday_of_date_templates:
+- Zein astegun zen {month} {day}, {year}?
+- '{month} {day}, {year} egunak zein astegunetan erori zen?'
+- Zein astegun dagokio {date_numeric} datari?
+first_day_templates:
+- 'Urtearen lehen eguna {first_day} izan bazen, zein astegun izango da {month} {day}? '
+- 'Urtarrilaren 1a {first_day} izanik, zein astegun izango da {month} {day}? '
+- '{first_day} urtarrilaren 1a izanik urte batean, zein astegun izango da {month} {day}?'
+recurring_event_templates:
+- 'Bilera {month} {year} hilabeteko {ordinal} {weekday}an antolatzen bada, zein egunetan gertatuko da? '
+- '{month} {year} hilabetean, ekitaldi bat {ordinal} {weekday}an errepikatzen bada, zein da ekitaldiaren
+  data (hilabeteko eguna)? '
+- Zehaztu {month} {year} hilabeteko {ordinal} {weekday}aren eguna.
+recurring_event_note: Erantzun -1 zenbakiarekin ordinala hilabetean ez badago.
+count_days_templates:
+- 'Zenbat {weekday_plural} daude {start_weekday}, {start_month} {start_day}, {year} eta {end_weekday},
+  {end_month} {end_day}, {year} artean (bi datak barne)? '
+- 'Zenbat aldiz agertzen da {weekday} {start_weekday}, {start_month} {start_day} eta {end_weekday}, {end_month}
+  {end_day}, {year} artean (hasiera eta amaiera datak barne)? '
+- '{start_weekday}, {start_month} {start_day}, {year} eta {end_weekday}, {end_month} {end_day}, {year}
+  artean (bi datak kontuan hartuta), zenbat aldiz gertatzen da {weekday}?'
+count_business_days_templates:
+- 'Zenbat lanegun (astelehenetik ostiralera) daude {start_weekday}, {start_month} {start_day}, {year}
+  eta {end_weekday}, {end_month} {end_day}, {year} artean (bi datak barne)? '
+- 'Zenbat lanegun daude {start_weekday}, {start_month} {start_day} eta {end_weekday}, {end_month} {end_day},
+  {year} artean (hasiera eta amaiera datak barne)? '
+- '{start_weekday}, {start_month} {start_day}, {year} eta {end_weekday}, {end_month} {end_day}, {year}
+  artean (bi datak kontuan hartuta), zenbat lanegun (astelehenetik ostiralera) daude guztira?'
+leap_year_templates:
+- Zehaztu {year} urtea bisurtea den.
+- '{year} urtea bisurtea da?'
+- Esan {year} urtea bisurtea den ala ez.
+leap_year_note: Erantzun Yes edo No hitzekin ingelesez.

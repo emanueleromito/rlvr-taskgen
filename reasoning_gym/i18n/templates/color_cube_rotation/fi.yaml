@@ -1,0 +1,210 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question: 'The example ''Mikä on nyt kuution vasenn väri?'' shows incorrect case inflection: ''vasen''
+      should be in genitive as ''vasemman'' to agree with the partitive construction, but the placeholder
+      {side} is used in base form. The correct form would require the side name to be inflected (e.g.,
+      ''etupuolen'', ''vasemman''), but the current structure assumes the base form {side} can be directly
+      suffixed with ''n'', which fails when the side name does not form the genitive regularly or requires
+      additional stem changes. Thus, the template produces ungrammatical examples.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colors.indigo, question, rotations[0], rotations[1], rotations[2],
+    rotations[3], rotations[4], side_line, sides.back, sides.bottom, sides.front, sides.top.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: side_line
+    from: '- {side}-puoli on väriltään {color}'
+    to: '- {side} on {color}'
+    reason: '{side}-puoli on väriltään {color} implies the side is colored {color}, but the structure
+      ''{side}-puoli'' with a hyphenated form like ''etu-puoli'' is awkward and unnatural in Finnish.
+      Native phrasing would use ''etu'' as an adjective in apposition without a hyphen, e.g., ''etuosa
+      on väriltään punainen''. The current form creates an artificial compound not typical in Finnish.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[0]
+    from: Kuutiota käännetään niin, että puoli, joka oli aiemmin {side}-puolella, on nyt ylhäällä.
+    to: Kuutiota käännetään niin, että aiemmin {side}lla ollut puoli on nyt ylhäällä.
+    reason: The phrase 'puoli, joka oli aiemmin {side}-puolella' uses 'puoli' twice in close proximity
+      and creates redundancy. More critically, '{side}-puolella' (e.g., 'etu-puolella') is an incorrect
+      case construction — it should be 'etupuolella' (inessive without hyphen). The form 'etu-puolella'
+      is ungrammatical.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[1]
+    from: Sitten kuutiota käännetään niin, että {side}-puoli tulee ylös.
+    to: Sitten kuutiota käännetään niin, että {side} tulee ylös.
+    reason: '''{side}-puoli tulee ylös'' — again uses the unnatural hyphenated form ''{side}-puoli''.
+      In Finnish, ''oikeapuoli tulee ylös'' would be correct; ''oikea-puoli'' with a hyphen is not standard.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[2]
+    from: Tämän jälkeen kuutiota käännetään niin, että {side}-puoli on ylhäällä.
+    to: Tämän jälkeen kuutiota käännetään niin, että {side} on ylhäällä.
+    reason: '''{side}-puoli on ylhäällä'' — same issue: ''{side}-puoli'' is incorrectly hyphenated. Should
+      be a single word in Finnish like ''etupuoli'', not ''etu-puoli''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[3]
+    from: Nyt kuutiota käännetään niin, että {side}-puoli asettuu ylös.
+    to: Nyt kuutiota käännetään niin, että {side} asettuu ylös.
+    reason: '''{side}-puoli asettuu ylös'' — again uses the incorrect hyphenated form ''{side}-puoli''.
+      This pattern makes all instances unnatural and unidiomatic.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: Seuraavaksi {side}-puoli käännetään ylös.
+    to: Seuraavaksi {side} käännetään ylös.
+    reason: '''{side}-puoli käännetään ylös'' — same hyphenation error. ''{side}-puoli'' is not valid
+      Finnish morphology; should be a single compound word like ''takapuoli''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question
+    from: Mikä väri on nyt kuution {side}-puolella?
+    to: Mikä väri on nyt kuution {side}lla?
+    reason: '''Mikä väri on nyt kuution {side}-puolella?'' — uses ''{side}-puolella'', which is an incorrect
+      inessive form due to the hyphen. Should be ''kuution etupuolella'', not ''etu-puolella''. The hyphenated
+      version is ungrammatical.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colors.silver
+    from: hopea
+    to: hopeanharmaa
+    reason: The word 'hopea' is a noun meaning 'silver (the metal)', but the color should be 'harmaa'
+      or 'hopeanharmaa' for accuracy. 'Hopea' alone as a color is ambiguous and not standard in color
+      lists; it's not a base color name like 'red' or 'blue'. This could cause confusion as it's not a
+      typical monolexemic color term in Finnish.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colors.indigo
+    from: indigonsininen
+    to: indigo
+    reason: '''indigonsininen'' is a compound word (indigo-blue), not a single base-form color name. It''s
+      not a standard monolexemic color term in Finnish and is unnecessarily descriptive. Should be a single
+      word or more established term if available.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.top
+    from: ylä
+    to: yläpuoli
+    reason: '''ylä'' is not a natural standalone noun for ''top side''. In Finnish, ''yläpuoli'' is the
+      correct term, but ''ylä'' alone is an adjective or prefix, not a noun. Using ''ylä'' as a side name
+      results in ungrammatical compounds like ''ylä-puoli''. Should be ''yläpuoli'' or use a different
+      base form.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.front
+    from: etu
+    to: etupuoli
+    reason: '''etu'' is an abbreviation of ''etupuoli'', but used alone it''s informal and not a standard
+      noun. When combined with ''-puoli'' in the templates, it creates ''etu-puoli'', which is redundant
+      and ungrammatical (like saying ''front-side''). Should be used as a single word ''etupuoli''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.back
+    from: taka
+    to: takapuoli
+    reason: '''taka'' is similarly an adjective or prefix, not a standalone noun. ''Takapuoli'' is correct;
+      ''taka'' alone leads to ''taka-puoli'', which is ungrammatical.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.bottom
+    from: ala
+    to: alapuoli
+    reason: '''ala'' alone is not a proper noun for ''bottom side''. ''Alapuoli'' is correct; ''ala''
+      by itself leads to incorrect forms like ''ala-puoli'' in the templates.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[4]
+    from: Seuraavaksi {side} käännetään ylös.
+    to: Seuraavaksi kuutiota käännetään niin, että {side} tulee ylös.
+    reason: '''{side} käännetään ylös'' implies that the side itself is being turned upward, but in Finnish,
+      ''käännetään'' applied directly to a side (like ''etupuoli'') suggests the side is an agent or can
+      move independently. The correct construction should be ''kuutiota käännetään niin, että {side} tulee
+      ylös'' as in [1] or [2]. This version is too terse and grammatically inaccurate.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question
+    from: Mikä väri on nyt kuution {side}lla?
+    to: Mikä on nyt kuution {side}n väri?
+    reason: 'The phrase ''kuution {side}lla'' is ungrammatical. It uses the adessive case incorrectly:
+      ''{side}lla'' (e.g., ''etupuolilla'') is correct for location, but ''kuution etupuolilla'' means
+      ''on the front of the cube'', not ''the front side’s color''. However, the intended meaning is ''the
+      color of the front side'', which requires a genitive construction like ''kuution {side}n väri''.
+      The current form ''Mikä väri on nyt kuution etupuolilla?'' literally means ''What color is now on
+      the front of the cube?'' — ambiguous and not precisely asking for the color *of* the side. Should
+      be rephrased to ''Mikä on nyt kuution {side}n väri?'' to match the English.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colors.silver
+    from: hopeanharmaa
+    to: hopea
+    reason: '''hopeanharmaa'' translates to ''silver-gray'', not ''silver''. ''Silver'' in Finnish should
+      be ''hopea'' to match the intended color name exactly. Since the answer is checked by exact match
+      against the color list, using ''hopeanharmaa'' instead of ''hopea'' introduces a mismatch. Also,
+      ''hopeanharmaa'' is a compound word not typically used as a standard color name in such contexts.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+intro: 'Kuutiolla on:'
+side_line: '- {side} on {color}'
+rotations:
+- Kuutiota käännetään niin, että aiemmin {side}lla ollut puoli on nyt ylhäällä.
+- Sitten kuutiota käännetään niin, että {side} tulee ylös.
+- Tämän jälkeen kuutiota käännetään niin, että {side} on ylhäällä.
+- Nyt kuutiota käännetään niin, että {side} asettuu ylös.
+- Seuraavaksi kuutiota käännetään niin, että {side} tulee ylös.
+question: Mikä on nyt kuution {side}n väri?
+answer_instruction: Vastaa pelkällä värin nimellä, sellaisena kuin se on annettu listassa.
+colors:
+  red: punainen
+  green: vihreä
+  blue: sininen
+  yellow: keltainen
+  white: valkoinen
+  orange: oranssi
+  purple: liila
+  pink: vaaleanpunainen
+  brown: ruskea
+  gray: harmaa
+  cyan: syaani
+  magenta: magenta
+  gold: kultainen
+  silver: hopea
+  indigo: indigo
+  violet: violetti
+sides:
+  top: yläpuoli
+  right: oikea
+  front: etupuoli
+  left: vasen
+  back: takapuoli
+  bottom: alapuoli

@@ -1,0 +1,79 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'rotunjirea cu adaos de la jumătate' is an inaccurate translation of
+      'rounding half up'. The correct and natural Romanian term for this rounding method is 'rotunjire
+      în sus de la jumătate' or simply 'rotunjire half-up'. 'Cu adaos' implies adding extra, which changes
+      the meaning. Additionally, 'până la {precision} cifre semnificative' suggests a maximum of up to
+      {precision} digits but could be interpreted as allowing fewer, whereas the original instruction
+      'to a maximum of {precision} significant digits' emphasizes that the result should not exceed {precision}
+      significant digits, which is a stricter constraint. The phrasing should reflect that precision limit
+      more precisely.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Rezolvați următoarea problemă cu maximum {precision, plural, one {o cifră semnificativă} few
+      {# cifre semnificative} other {# de cifre semnificative}}, rotunjind în plus de la jumătate. Răspunsul
+      trebuie să folosească punctul zecimal. Dați doar valoarea finală.
+
+      {problem}'
+    to: 'Rezolvați următoarea problemă cu maximum {precision, plural, one {o cifră semnificativă} few
+      {# cifre semnificative} other {# cifre semnificative}}, rotunjind la jumătate în sus. Răspunsul
+      trebuie să folosească punctul zecimal. Dați doar valoarea finală.
+
+      {problem}'
+    reason: '"rotunjind în plus de la jumătate" is inaccurate and unnatural; the correct mathematical
+      phrasing should be "rotunjind la jumătate în sus" or "rotunjind prin adaos de la jumătate" to match
+      ''rounding half up''; "în plus" is vague and not standard terminology. Also, "# de cifre semnificative"
+      uses a plural form that doesn''t agree with the number in Romanian: it should be "cifră semnificativă"
+      for one, "cifre semnificative" for few (2-4), and "de cifre semnificative" for other (5+), but the
+      current structure with "# de" in the ''other'' case is redundant and awkward. The phrase "Răspunsul
+      trebuie să folosească punctul zecimal" is correct and clear, but the overall instruction is less
+      precise than the English original.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Rezolvați următoarea problemă cu maximum {precision, plural, one {o cifră semnificativă} few
+      {# cifre semnificative} other {# cifre semnificative}}, rotunjind la jumătate în sus. Răspunsul
+      trebuie să folosească punctul zecimal. Dați doar valoarea finală.
+
+      {problem}'
+    to: 'Rezolvați următoarea problemă cu până la {precision, plural, one {o cifră semnificativă} few
+      {# cifre semnificative} other {# cifre semnificative}}, folosind rotunjirea cu adaos de la jumătate.
+      Răspunsul trebuie să folosească punctul zecimal. Dați doar valoarea finală.
+
+      {problem}'
+    reason: The Romanian draft mistranslates 'rounding up from the half' as 'rotunjind la jumătate în
+      sus', which is inaccurate. The correct term for 'rounding half up' in Romanian is 'rotunjire în
+      sus de la jumătate' or more naturally 'rotunjire cu adaos de la jumătate', but the current phrasing
+      could be misinterpreted as 'rounding the half upwards'. Additionally, 'maximum {precision} significant
+      digits' is rendered as 'maximum ... cifre semnificative', but 'maximum' should be 'până la' or 'maximum
+      de' for natural Romanian. The phrase 'maximum {precision} cifre semnificative' without 'de' sounds
+      unnatural. Also, 'Răspunsul trebuie să folosească punctul zecimal' is correct but slightly formal;
+      however, it's acceptable. The main issues are the rounding description and the missing preposition
+      in the significant digits phrase.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Rezolvați următoarea problemă cu până la {precision, plural, one {o cifră semnificativă}
+  few {# cifre semnificative} other {# cifre semnificative}}, folosind rotunjirea cu adaos de la jumătate.
+  Răspunsul trebuie să folosească punctul zecimal. Dați doar valoarea finală.
+
+  {problem}'

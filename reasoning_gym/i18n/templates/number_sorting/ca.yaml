@@ -1,0 +1,118 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Catalan draft adds 'utilitzant un punt decimal' in the first instruction, which
+      is not in the original English and introduces redundancy since the format is already exemplified.
+      Additionally, the phrase 'en format de cadena de text' is more technical than necessary and does
+      not match the natural register of the original. The original uses simpler phrasing ('a list of numbers')
+      without specifying 'text string format', which could confuse rather than clarify. The second point
+      says 'assegura't que tots els nombres... utilitzin un punt decimal', but all numbers already use
+      a decimal point by definition in this context, making the instruction superfluous and potentially
+      confusing. The original English does not emphasize the decimal point in the answer format beyond
+      the example, so this addition changes the tone and focus. Furthermore, in the examples, the instruction
+      'utilitza un punt decimal' is repeated even when the numbers like '-95.0' already show it, making
+      the reminder unnatural. The instruction should not over-specify technical details not present in
+      the source.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Ordena aquests nombres en ordre {direction}: {numbers}
+
+      Segueix les instruccions següents:
+
+      ## 1. Presenta sempre la resposta com una llista de nombres. En lloc d’escriure la resposta com
+      a -69, -13, 1, 7, 11, 43, 59, 61, utilitza [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61'']
+
+      ## 2. Converteix tots els nombres de les claus com a cadenes de text. Per exemple, [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61''] (recorda que els nombres s’escriuen amb punt decimal)
+
+      '
+    to: 'Ordena aquests nombres en ordre {direction}: {numbers}
+
+      Segueix les instruccions següents:
+
+      ## 1. Presenta sempre la resposta com una llista de nombres. En lloc d’escriure la resposta com
+      a -69, -13, 1, 7, 11, 43, 59, 61, utilitza [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61'']
+
+      ## 2. Converteix tots els nombres de la llista en cadenes de text. Per exemple, [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61''] (els nombres utilitzen un punt decimal)
+
+      '
+    reason: The phrase 'de les claus' in 'Converteix tots els nombres de les claus com a cadenes de text'
+      is incorrect and does not match the English source. The word 'claus' (keys) is not present in the
+      original and distorts the meaning; it should refer to 'brackets' or simply 'the list'. The correct
+      term should be 'dins dels claudàtors' or similar, to reflect the Python-style square brackets. Additionally,
+      the parenthetical note '(recorda que els nombres s’escriuen amb punt decimal)' is added in the Catalan
+      but not in the English source, which introduces new information not in the original. This addition,
+      while factually correct, changes the instruction's fidelity. The examples also show that the placeholder
+      {numbers} is correctly integrated, but the instruction's deviation in point 2 remains problematic.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Ordena aquests nombres en ordre {direction}: {numbers}
+
+      Segueix les instruccions següents:
+
+      ## 1. Presenta sempre la resposta com una llista de nombres. En lloc d’escriure la resposta com
+      a -69, -13, 1, 7, 11, 43, 59, 61, utilitza [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61'']
+
+      ## 2. Converteix tots els nombres de la llista en cadenes de text. Per exemple, [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61''] (els nombres utilitzen un punt decimal)
+
+      '
+    to: 'Ordena aquests nombres en ordre {direction}: {numbers}
+
+      Segueix les instruccions següents:
+
+      ## 1. Presenta sempre la resposta com una llista de nombres en format de cadena de text, utilitzant
+      un punt decimal. En lloc d’escriure la resposta com a -69, -13, 1, 7, 11, 43, 59, 61, utilitza [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Assegura’t que tots els nombres de la llista estiguin entre cometes simples i utilitzin un
+      punt decimal. Per exemple: [''-69'', ''-13'', ''1'', ''7'']
+
+      '
+    reason: The phrase 'els nombres utilitzen un punt decimal' is placed in parentheses at the end of
+      point 2, which may be overlooked, and its placement is inconsistent with the required emphasis in
+      the English source that numbers must use a decimal point. The instruction should clearly state this
+      requirement as part of the formatting rules, not as a parenthetical note. Additionally, the Catalan
+      version adds information not present in the English (specifying decimal point usage only in parentheses),
+      whereas the English explicitly includes it in the example instruction. This could lead to ambiguity
+      or missed requirements in machine reading.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Ordena aquests nombres en ordre {direction}: {numbers}
+
+  Segueix les instruccions següents:
+
+  ## 1. Presenta sempre la resposta com una llista de nombres en format de cadena de text, utilitzant
+  un punt decimal. En lloc d’escriure la resposta com a -69, -13, 1, 7, 11, 43, 59, 61, utilitza [''-69'',
+  ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  ## 2. Assegura’t que tots els nombres de la llista estiguin entre cometes simples i utilitzin un punt
+  decimal. Per exemple: [''-69'', ''-13'', ''1'', ''7'']
+
+  '
+direction_ascending: ascendent
+direction_descending: descendent

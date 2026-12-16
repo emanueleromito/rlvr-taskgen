@@ -1,0 +1,108 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'V naslednjem emodžiju je skrita poved.
+
+
+      Dekodiraj naslednjo poved iz emodžija: {sentence}
+
+
+      {hint_function}
+
+
+      Vnesi skrito poved kot svoj končni odgovor.
+
+      '
+    to: 'V naslednjem emodžiju je skrita poved z nevidnimi Unicode izbirnimi selektorji.
+
+
+      Dekodiraj skrito poved iz emodžija: {sentence}
+
+
+      {hint_function}
+
+
+      Vnesi odkrito poved kot svoj končni odgovor.
+
+      '
+    reason: The Slovenian draft uses 'V naslednjem emodžiju je skrita poved' which implies a single specific
+      sentence is hidden, but the English original says 'a sentence' (indefinite), which is more general.
+      The draft also uses 'Dekodiraj naslednjo poved' ('decode the following sentence'), but the sentence
+      is not actually provided—it's hidden in the emoji. This misrepresents the task. The correct understanding
+      is that the emoji encodes a sentence, not that a sentence is given to decode. The phrase 'naslednjo
+      poved' incorrectly suggests the sentence is visible. This changes the task and could mislead the
+      solver.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'V naslednjem emodžiju je skrita poved z nevidnimi Unicode izbirnimi selektorji.
+
+
+      Dekodiraj skrito poved iz emodžija: {sentence}
+
+
+      {hint_function}
+
+
+      Vnesi odkrito poved kot svoj končni odgovor.
+
+      '
+    to: 'V naslednjem emodžiju je skrita poved.
+
+
+      Dekodiraj skrito poved iz emodžija: {sentence}
+
+
+      {hint_function}
+
+
+      Vnesi odkrito poved kot svoj končni odgovor.
+
+      '
+    reason: 'The Slovenian draft changes the meaning of the first sentence: it specifies that the sentence
+      is hidden ''with invisible Unicode variation selectors'', while the English source does not reveal
+      the encoding method upfront. This gives away a key clue that should remain secret. The phrase ''z
+      nevidnimi Unicode izbirnimi selektorji'' adds information not present in the original and thus alters
+      the task''s difficulty and intent.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'V naslednjem emodžiju je skrita poved.
+
+
+  Dekodiraj skrito poved iz emodžija: {sentence}
+
+
+  {hint_function}
+
+
+  Vnesi odkrito poved kot svoj končni odgovor.
+
+  '
+hint_function: "Tukaj je namig:\n```python\ndef variance_selector_to_byte(variation_selector):\n    variation_selector_codepoint\
+  \ = ord(variation_selector)\n    if 0xFE00 <= variation_selector_codepoint <= 0xFE0F:\n        return\
+  \ variation_selector_codepoint - 0xFE00\n    elif 0xE0100 <= variation_selector_codepoint <= 0xE01EF:\n\
+  \        return variation_selector_codepoint - 0xE0100 + 16\n    else:\n        return None\n\ndef decode(encoded_sentence):\n\
+  \    decoded_bytes = []\n    variation_selectors_part = encoded_sentence[1:]\n    for char in variation_selectors_part:\n\
+  \        byte_val = variance_selector_to_byte(char)\n        if byte_val is not None:\n            decoded_bytes.append(byte_val)\n\
+  \    return bytes(decoded_bytes).decode('utf-8')\n```\n"

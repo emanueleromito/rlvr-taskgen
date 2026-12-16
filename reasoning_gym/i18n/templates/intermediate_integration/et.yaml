@@ -1,0 +1,145 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    answer_instruction: 'In point 1, the Estonian draft says ''kasuta ** asemel ^ mitte'' which means
+      ''use ** instead of ^ not'', but the correct meaning should be ''use ** instead of ^''. The word
+      ''mitte'' (meaning ''not'') is incorrectly placed, causing a negation of the intended instruction.
+      This results in a confusing and incorrect directive. The back-translation confirms this error: it
+      renders as ''use ^ instead of **'', which is the opposite of the intended rule.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Leia määramata integraali väärtus: ∫ {integrand} dx'
+    to: 'Leia määramata integraal: ∫ {integrand} dx'
+    reason: The phrase 'Leia määramata integraali väärtus' incorrectly implies finding a numerical value,
+      which contradicts the concept of an indefinite integral that includes a constant of integration.
+      The correct instruction should not include 'väärtus' (value), as indefinite integrals are families
+      of functions, not single values. The back-translation 'Find the value of the indefinite integral'
+      confirms this misinterpretation.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: '
+
+      Kalkulatsioonide sooritamisel palun järgi järgmisi reegleid:
+
+      Kasuta küsimuses antud muutujatähiseid
+
+      1. Astendajate esitamiseks kasuta ** asemel ^. Näiteks kirjuta 7*X**2, mitte 7*X^2.
+
+      2. Korrutamistehte tähistamiseks kasuta alati sümbolit *. Näiteks kirjuta `-3*X**3*sin(X) - 9*X**2*cos(X)
+      + 18*X*sin(X) + 18*cos(X) + C` selle asemel, et `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) +
+      C`.
+
+      3. Eksponentfunktsiooni esitamiseks kasuta `exp(x)` või `E**(x)` (st kasuta Euleri arvu jaoks suurtähte
+      E).
+
+      '
+    to: '
+
+      Kalkulatsioonide sooritamisel palun järgi järgmisi reegleid:
+
+      Kasuta küsimuses antud muutujatähiseid
+
+      1. Astendajate esitamiseks kasuta ^ asemel **. Näiteks kirjuta 7*X**2, mitte 7*X^2.
+
+      2. Korrutamistehte tähistamiseks kasuta alati sümbolit *. Näiteks kirjuta `-3*X**3*sin(X) - 9*X**2*cos(X)
+      + 18*X*sin(X) + 18*cos(X) + C` selle asemel, et `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) +
+      C`.
+
+      3. Eksponentfunktsiooni esitamiseks kasuta `exp(x)` või `E**(x)` (st kasuta Euleri arvu jaoks suurtähte
+      E).
+
+      '
+    reason: 'In item 1, ''kasuta ** asemel ^'' means ''use ** instead of ^'', but the Estonian word order
+      implies ''use ** instead of ^'', which is the opposite of the intended meaning. It should be ''kasuta
+      ^ asemel **'' to match the English ''Use ** instead of ^''. The back-translation confirms the error:
+      it says ''Use ^ instead of **'', which is incorrect. This reverses the instruction and would lead
+      students to use the wrong syntax.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Leia määramata integraal: ∫ {integrand} dx'
+    to: 'Arvuta määramata integraal: ∫ {integrand} dx'
+    reason: same as item [0] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: '
+
+      Kalkulatsioonide sooritamisel palun järgi järgmisi reegleid:
+
+      Kasuta küsimuses antud muutujatähiseid
+
+      1. Astendajate esitamiseks kasuta ^ asemel **. Näiteks kirjuta 7*X**2, mitte 7*X^2.
+
+      2. Korrutamistehte tähistamiseks kasuta alati sümbolit *. Näiteks kirjuta `-3*X**3*sin(X) - 9*X**2*cos(X)
+      + 18*X*sin(X) + 18*cos(X) + C` selle asemel, et `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) +
+      C`.
+
+      3. Eksponentfunktsiooni esitamiseks kasuta `exp(x)` või `E**(x)` (st kasuta Euleri arvu jaoks suurtähte
+      E).
+
+      '
+    to: '
+
+      Kalkulatsioonide sooritamisel palun järgi järgmisi juhiseid:
+
+      Kasuta küsimuses antud muutujatähiseid
+
+      1. Astendajate esitamiseks kasuta ** asemel ^ mitte. Näiteks kirjuta 7*X**2, mitte 7*X^2.
+
+      2. Korrutamistehte tähistamiseks kasuta alati * sümbolit. Näiteks kirjuta `-3*X**3*sin(X) - 9*X**2*cos(X)
+      + 18*X*sin(X) + 18*cos(X) + C` selle asemel, et `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) +
+      C`.
+
+      3. Eksponentfunktsiooni esitamiseks kasuta `exp(x)` või `E**(x)` (st kasuta Euleri arvu jaoks suurtähte
+      E).
+
+      '
+    reason: 'The Estonian draft uses ''^'' in the explanation ''Astendajate esitamiseks kasuta ^ asemel
+      **'', which contradicts the instruction to use ** instead of ^. It should say ''kasuta ** asemel
+      ^'' to match the intended meaning. Additionally, ''sümbolit *'' is less natural than ''sümbolit
+      *''; however, the main issue is the incorrect word order in the comparison: ''kasuta ^ asemel **''
+      means ''use ^ instead of **'', which is the opposite of what is intended.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Leia määramata integraal: ∫ {integrand} dx'
+- 'Arvuta algfunktsioon: ∫ {integrand} dx'
+- 'Arvuta määramata integraal: ∫ {integrand} dx'
+answer_instruction: '
+
+  Kalkulatsioonide sooritamisel palun järgi järgmisi juhiseid:
+
+  Kasuta küsimuses antud muutujatähiseid
+
+  1. Astendajate esitamiseks kasuta ** asemel ^ mitte. Näiteks kirjuta 7*X**2, mitte 7*X^2.
+
+  2. Korrutamistehte tähistamiseks kasuta alati * sümbolit. Näiteks kirjuta `-3*X**3*sin(X) - 9*X**2*cos(X)
+  + 18*X*sin(X) + 18*cos(X) + C` selle asemel, et `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C`.
+
+  3. Eksponentfunktsiooni esitamiseks kasuta `exp(x)` või `E**(x)` (st kasuta Euleri arvu jaoks suurtähte
+  E).
+
+  '

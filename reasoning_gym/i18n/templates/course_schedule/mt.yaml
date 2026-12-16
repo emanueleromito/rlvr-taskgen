@@ -1,0 +1,124 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Maltese draft uses 'kondizzjonijiet ta\u2019 qabel' and 'kondizzjonijiet_ta_qabel[i]'
+      instead of the required term 'prerequisites' and 'prerequisites[i]', which deviates from the instruction
+      to keep the placeholder and notation exactly. This could confuse solvers expecting the exact variable
+      name. Additionally, 'ibgħat' is less standard than 'irritorna' in programming contexts for 'return';
+      'ibgħat' typically means 'send', whereas 'irritorna' means 'return' (as in a function return). The
+      phrase 'biex tista\u2019 ssir il-kors a_i' is awkward; 'ssir' is not the correct verb for 'take
+      a course'; 'tibda' or 'tikkors' would be better, but standardly 'tixrob' or 'tistudja' are used
+      in educational contexts. The back-translation shows minor rewording that preserves meaning, but
+      the Maltese is not natural or technically accurate for a programming task prompt.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{num_courses, plural, one {Għandek kurs wieħed} two {Għandek żewġ kur-sijiet} few {Għandek
+      ftit kur-sijiet} many {Għandek diversi kur-sijiet} other {Għandek {num_courses} kur-sijiet}} li
+      trid tagħmel, numrati minn 0 sa {last_index}.
+
+
+      Tikseb din il-lista ta’ prerequisites, fejn prerequisites[i] = (a_i, b_i) jfisser li biex tista’
+      ssir il-kors a_i, l-ewwel trid issir il-kors b_i:
+
+      {prerequisites}
+
+
+      Dawn il-prerequisites huma possibbli? Irrispondi bil-kelma True jekk tista’ tagħmel il-korsijiet
+      kollha, jew bil-kelma False jekk ma tistax. <answer>True</answer> jew <answer>False</answer>.'
+    to: '{num_courses, plural, one {Għandek kurs wieħed} two {Għandek żewġ kur-sijiet} few {Għandek ftit
+      kur-sijiet} many {Għandek diversi kur-sijiet} other {Għandek {num_courses} kur-sijiet}} li trid
+      tagħmel, numrati minn 0 sa {last_index}.
+
+
+      Tikseb din il-lista ta’ prerequisites, fejn prerequisites[i] = (a_i, b_i) jfisser li biex tista’
+      ssir il-kors a_i, l-ewwel trid issir il-kors b_i:
+
+      {prerequisites}
+
+
+      Jekk tista’ tagħmel il-korsijiet kollha billi tqis dawn il-prerequisites, erġa’ lura True. Inkella,
+      erġa’ lura False.'
+    reason: The Maltese draft changes the instruction's meaning by asking ‘Dawn il-prerequisites huma
+      possibbli?’ (Are these prerequisites feasible?) instead of asking the solver to return True or False
+      based on whether all courses can be finished. While the back-translation captures the general idea,
+      the Maltese version reframes the task as a yes/no question about feasibility rather than explicitly
+      instructing to ‘Return True if you can finish all courses...’ as in the English. This could mislead
+      the solver about the required output format. Additionally, the phrase ‘Irrispondi bil-kelma True...'’
+      is acceptable, but the initial rephrasing weakens fidelity. The examples also show that the placeholder
+      substitution works grammatically, but the core instruction deviation is critical.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '{num_courses, plural, one {Għandek kurs wieħed} two {Għandek żewġ kur-sijiet} few {Għandek
+      ftit kur-sijiet} many {Għandek diversi kur-sijiet} other {Għandek {num_courses} kur-sijiet}} li
+      trid tagħmel, numrati minn 0 sa {last_index}.
+
+
+      Tikseb din il-lista ta’ prerequisites, fejn prerequisites[i] = (a_i, b_i) jfisser li biex tista’
+      ssir il-kors a_i, l-ewwel trid issir il-kors b_i:
+
+      {prerequisites}
+
+
+      Jekk tista’ tagħmel il-korsijiet kollha billi tqis dawn il-prerequisites, erġa’ lura True. Inkella,
+      erġa’ lura False.'
+    to: '{num_courses, plural, one {Għandek kors wieħed} two {Għandek żewġ korsijiet} few {Għandek ftit
+      korsijiet} many {Għandek diversi korsijiet} other {Għandek {num_courses} korsijiet}} li trid tagħmel,
+      numrati minn 0 sa {last_index}.
+
+
+      Tikseb din il-lista ta’ kondizzjonijiet ta’ qabel, fejn kondizzjonijiet_ta_qabel[i] = (a_i, b_i)
+      jfisser li biex tista’ ssir il-kors a_i, l-ewwel trid issir il-kors b_i:
+
+      {prerequisites}
+
+
+      Jekk tista’ tagħmel il-korsijiet kollha billi tqis dawn il-kondizzjonijiet ta’ qabel, ibgħat True.
+      Inkella, ibgħat False.
+
+      '
+    reason: The Maltese draft uses 'kur-sijiet' which is an incorrect hyphenation and spelling; the correct
+      Maltese word is 'korsijiet'. This error appears repeatedly (e.g., 'Għandek {num_courses} kur-sijiet',
+      'il-kors a_i', 'il-korsijiet kollha') and affects readability and naturalness. Additionally, 'Tikseb
+      din il-lista ta’ prerequisites' mixes English 'prerequisites' into Maltese without translation or
+      naturalization, which is unnatural in a Maltese instructional context. The term should be translated
+      or consistently left in English with proper integration. Furthermore, 'erġa’ lura True/False' is
+      a direct calque of 'return' and is not idiomatic Maltese; a more natural phrasing would be 'ibda
+      True' or 'emmetti True'. The back-translation shows accurate meaning, but the Maltese is not natural
+      or correctly spelled. The examples inherit these issues, making the instruction less clear and unprofessional.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '{num_courses, plural, one {Għandek kors wieħed} two {Għandek żewġ korsijiet} few {Għandek
+  ftit korsijiet} many {Għandek diversi korsijiet} other {Għandek {num_courses} korsijiet}} li trid tagħmel,
+  numrati minn 0 sa {last_index}.
+
+
+  Tikseb din il-lista ta’ kondizzjonijiet ta’ qabel, fejn kondizzjonijiet_ta_qabel[i] = (a_i, b_i) jfisser
+  li biex tista’ ssir il-kors a_i, l-ewwel trid issir il-kors b_i:
+
+  {prerequisites}
+
+
+  Jekk tista’ tagħmel il-korsijiet kollha billi tqis dawn il-kondizzjonijiet ta’ qabel, ibgħat True. Inkella,
+  ibgħat False.
+
+  '

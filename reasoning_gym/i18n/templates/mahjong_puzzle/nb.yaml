@@ -1,0 +1,231 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Norwegian Bokmål uses ''Peng'', ''Chi'', ''Pass'' without quotes, but the
+      instruction says ''svaret ditt skal være ett av følgende: Peng, Chi eller Pass'' — missing the requirement
+      that the output must be exactly these words and case-sensitive as per the task. The English original
+      includes quotes and specifies ''(without quotes)'' in the instruction, ensuring clarity about exact
+      matching. The Norwegian version fails to communicate that the words must be output exactly as ''Peng'',
+      ''Chi'', ''Pass'' (case-sensitive, no variation), which is critical for machine comparison. This
+      omission changes the task specification.'
+    article_a: In Norwegian Bokmål, 'en' is used for both 'a' and 'an', but in English, 'an' is used before
+      vowels. The back-translation shows 'a' and 'an' are distinguished in English, but Norwegian uses
+      'en' regardless. However, the task requires that article_a/article_an must exist and be used in
+      round_template with correct phonetic conditioning (e.g., 'an' before A, E, I, O, U). Since Norwegian
+      does not have a phonetic 'an' equivalent that varies by sound, using 'en' for both is acceptable
+      in principle — but the problem is that the Norwegian draft does not implement conditional selection
+      based on the following letter (e.g., should it use 'en' uniformly, or simulate 'a/an' logic?). However,
+      the instructions allow languages without such articles to leave the slots out. But here, the slots
+      are filled with 'en' for both, which may lead to incorrect phrasing in round descriptions (e.g.,
+      'legg til en A-kort' would be ungrammatical — should be 'et A-kort'). The correct form should be
+      'et' before consonant sounds and potentially 'en' before vowels, but in Norwegian, it's 'et' for
+      neuter nouns regardless of sound. 'Kort' is neuter, so it should be 'et'. Thus, 'en' is incorrect
+      here — it should be 'et' for both if used, but even better to avoid if the language doesn't support
+      it. Using 'en' is grammatically wrong because 'kort' requires 'et', not 'en'. This leads to ungrammatical
+      examples like 'legg til en H-kort' instead of 'et H-kort'.
+    article_an: 'Same issue as article_a: ''en'' is used, but should be ''et'' for neuter ''kort''. Also,
+      Norwegian does not use vowel-based article variation like English ''a/an'', so using ''en'' for
+      both fails to reflect correct grammar. The correct form before ''A-kort'' would be ''et A-kort'',
+      not ''en A-kort''. Thus, using ''en'' in article_an leads to ungrammatical phrases in context, e.g.,
+      ''Add en A card'' → ''Legg til en A-kort'' is incorrect. The word ''en'' is also feminine indefinite
+      article, while ''kort'' is neuter, requiring ''et''. This is a grammatical error.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: article_a, article_an, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_a
+    from: ''
+    to: et
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_an
+    from: ''
+    to: en
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Det er flere bokstavkort, og spillereglene er som følger:
+
+      1. Til å begynne med er det 13 kort.
+
+      2. Hver runde legges det til {add_article} nytt kort, og et resultat blir avgjort. Deretter fjernes
+      ett kort.
+
+      3. Hvis det finnes to like kort på hånden, og det nytilførte kortet er det samme som disse to, blir
+      resultatet «Peng».
+
+      4. Hvis det finnes to kort på hånden slik at det nye kortet kan danne en sammenhengende bokstavrekke
+      med dem, blir resultatet «Chi». Eksempler: ABC, BCD, CDE osv.
+
+      5. Hvis det nye kortet ikke oppfyller betingelsene i punkt 3 og 4, blir resultatet «Pass».
+
+      6. «Peng» går foran «Chi».
+
+      7. Kortet som fjernes, påvirker ikke resultatet i den aktuelle runden.
+
+
+      Svaret ditt skal være ett av følgende: Peng, Chi eller Pass.
+
+
+      Nå, med utgangspunkt i de innledende kortene {cards}, hva blir resultatet etter å ha utført følgende
+      runder:
+
+      {operations}
+
+      '
+    to: 'Det finnes flere bokstavkort, og spillereglene er som følger:
+
+      1. Til å begynne med er det 13 kort.
+
+      2. Hver runde legges det til {add_article} nytt kort, og et resultat blir avgjort. Deretter fjernes
+      {remove_article} kort.
+
+      3. Hvis det finnes to like kort på hånden, og det nytilførte kortet er det samme som disse to, blir
+      resultatet Peng.
+
+      4. Hvis det finnes to kort på hånden slik at det nye kortet kan danne en sammenhengende bokstavrekke
+      med dem, blir resultatet Chi. Eksempler: ABC, BCD, CDE og så videre.
+
+      5. Hvis det nye kortet ikke oppfyller betingelsene i punkt 3 og 4, blir resultatet Pass.
+
+      6. Peng går foran Chi.
+
+      7. Kortet som fjernes, påvirker ikke resultatavgjørelsen for den aktuelle runden.
+
+
+      Svaret ditt skal være ett av følgende: Peng, Chi eller Pass.
+
+
+      Nå, med utgangspunkt i de innledende kortene {cards}, hva blir resultatet etter å ha utført følgende
+      runder:
+
+      {operations}
+
+      '
+    reason: placeholders ['add_article', 'cards', 'operations'] != English ['cards', 'operations'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Det finnes flere bokstavkort, og spillereglene er som følger:
+
+      1. Til å begynne med er det 13 kort.
+
+      2. Hver runde legges det til {add_article} nytt kort, og et resultat blir avgjort. Deretter fjernes
+      {remove_article} kort.
+
+      3. Hvis det finnes to like kort på hånden, og det nytilførte kortet er det samme som disse to, blir
+      resultatet Peng.
+
+      4. Hvis det finnes to kort på hånden slik at det nye kortet kan danne en sammenhengende bokstavrekke
+      med dem, blir resultatet Chi. Eksempler: ABC, BCD, CDE og så videre.
+
+      5. Hvis det nye kortet ikke oppfyller betingelsene i punkt 3 og 4, blir resultatet Pass.
+
+      6. Peng går foran Chi.
+
+      7. Kortet som fjernes, påvirker ikke resultatavgjørelsen for den aktuelle runden.
+
+
+      Svaret ditt skal være ett av følgende: Peng, Chi eller Pass.
+
+
+      Nå, med utgangspunkt i de innledende kortene {cards}, hva blir resultatet etter å ha utført følgende
+      runder:
+
+      {operations}
+
+      '
+    to: 'Det er flere bokstavkort, og spillereglene er som følger:
+
+      1. Til å begynne med er det 13 kort.
+
+      2. Hver runde legges det til et nytt kort, og et resultat blir avgjort. Deretter fjernes et kort.
+
+      3. Hvis det finnes to like kort på hånden, og det nytilførte kortet er det samme som disse to, blir
+      resultatet Peng.
+
+      4. Hvis det finnes to kort på hånden slik at det nye kortet kan danne en sammenhengende bokstavrekke
+      med dem, blir resultatet Chi. Eksempler: ABC, BCD, CDE og så videre.
+
+      5. Hvis det nye kortet ikke oppfyller betingelsene i punkt 3 og 4, blir resultatet Pass.
+
+      6. Peng går foran Chi.
+
+      7. Kortet som fjernes, påvirker ikke resultatavgjørelsen for den aktuelle runden.
+
+
+      Svaret ditt skal være ett av følgende: Peng, Chi eller Pass.
+
+
+      Nå, med utgangspunkt i de innledende kortene {cards}, hva blir resultatet etter å ha utført følgende
+      runder:
+
+      {operations}
+
+      '
+    reason: placeholders ['add_article', 'cards', 'operations', 'remove_article'] != English ['cards',
+      'operations'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: article_a
+    from: et
+    to: en
+    reason: '"et" is incorrect for Norwegian Bokmål in this context. The word "a" as an indefinite article
+      in English corresponds to "en" or "et" in Norwegian depending on gender, but here it is used before
+      a letter name (a noun), and since all letters in Norwegian are masculine (e.g., "en A", "en B"),
+      the correct form should be "en", not "et". Using "et" creates a grammatical error and misleads the
+      reader.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 3
+question_template: 'Det er flere bokstavkort, og spillereglene er som følger:
+
+  1. Til å begynne med er det 13 kort.
+
+  2. Hver runde legges det til et nytt kort, og et resultat blir avgjort. Deretter fjernes et kort.
+
+  3. Hvis det finnes to like kort på hånden, og det nytilførte kortet er det samme som disse to, blir
+  resultatet Peng.
+
+  4. Hvis det finnes to kort på hånden slik at det nye kortet kan danne en sammenhengende bokstavrekke
+  med dem, blir resultatet Chi. Eksempler: ABC, BCD, CDE og så videre.
+
+  5. Hvis det nye kortet ikke oppfyller betingelsene i punkt 3 og 4, blir resultatet Pass.
+
+  6. Peng går foran Chi.
+
+  7. Kortet som fjernes, påvirker ikke resultatavgjørelsen for den aktuelle runden.
+
+
+  Svaret ditt skal være ett av følgende: Peng, Chi eller Pass.
+
+
+  Nå, med utgangspunkt i de innledende kortene {cards}, hva blir resultatet etter å ha utført følgende
+  runder:
+
+  {operations}
+
+  '
+round_template: 'Runde {round}: Legg til {add_article} {add}-kort og fjern {remove_article} {remove}-kort.'
+article_a: en
+article_an: en

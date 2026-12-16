@@ -1,0 +1,51 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Indica o resultado final do seguinte problema aritmético: {expression} = (escribe a resposta
+      con punto decimal)'
+    to: 'Calcula o resultado final do seguinte problema aritmético, empregando o punto decimal: {expression}
+      ='
+    reason: The phrase '(escribe a resposta con punto decimal)' is in parentheses and feels like an afterthought,
+      making it unnatural in Galician. A teacher would integrate this instruction more smoothly. Additionally,
+      the English source does not explicitly mention 'decimal point' in the main instruction, so adding
+      it as a parenthetical note introduces extra detail not in the original, violating the requirement
+      to keep the same instruction without additions. The instruction should convey the same task without
+      inserting supplementary explanations that weren't in the source.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Calcula o resultado final do seguinte problema aritmético, empregando o punto decimal: {expression}
+      ='
+    to: 'Indica a resposta final ao seguinte problema aritmético, escribíndoa con punto decimal: {expression}
+      ='
+    reason: The phrase 'empregando o punto decimal' is not aligned with the requirement to state explicitly
+      that the answer must be written with a decimal point. Instead, it suggests using the decimal point
+      in the calculation, which changes the meaning. The instruction should clearly say that the answer
+      must be given with a decimal point, not that the decimal point should be used during computation.
+      Additionally, 'Calcula' is slightly more direct than 'State', making the tone less neutral. The
+      original instruction asks to 'state' the answer, not to perform the calculation per se.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Indica a resposta final ao seguinte problema aritmético, escribíndoa con punto decimal:
+  {expression} ='

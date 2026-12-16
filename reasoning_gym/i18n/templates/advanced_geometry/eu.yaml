@@ -1,0 +1,76 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: angle_measure_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: angle_measure_templates[0]
+    from: A={A}, B={B} eta C={C} koordenatuak dituen ABC triangeluan, ABC angelua (gradutan) neurtu. {format_instructions}
+    to: A={A}, B={B} eta C={C} koordenatuak dituen ABC triangeluan, ABC angelua (gradutan) kalkulatu.
+      {format_instructions}
+    reason: 'The Basque phrase ''ABC angelua (gradutan) neurtu'' is ambiguous: it says ''measure angle
+      ABC (in degrees)'', but in Basque, ''neurtu'' can mean ''to measure'' as a command, which may imply
+      the student should perform a physical measurement rather than compute it. The English original clearly
+      asks to ''find the measure'', i.e., compute it. A better verb would be ''kalkulatu'' (calculate)
+      to match the expected mathematical action. This could confuse the solver about the required action.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: angle_measure_templates[0]
+    from: A={A}, B={B} eta C={C} koordenatuak dituen ABC triangeluan, ABC angelua (gradutan) kalkulatu.
+      {format_instructions}
+    to: A={A}, B={B} eta C={C} koordenatuak dituen ABC triangeluan, B erpinean dagoen ABC angeluaren neurria
+      (gradutan) eman. {format_instructions}
+    reason: 'The Basque draft uses ''kalkulatu'' (calculate) instead of ''find the measure'', which is
+      less precise in this context. While ''kalkulatu'' is not incorrect, it introduces a slight shift
+      in emphasis from measuring an angle to performing a calculation, which may affect interpretation.
+      More importantly, the phrase ''ABC angelua (gradutan) kalkulatu'' is ambiguous: it could be interpreted
+      as calculating the angle called ABC rather than the angle at vertex B of triangle ABC. The English
+      original specifies ''angle ABC'', which in geometry unambiguously refers to the angle at B, but
+      the Basque phrasing does not clearly preserve this convention. Additionally, in the examples, the
+      structure ''A=(-7, -10), B=(-2, -3) eta C=(-3, -6) koordenatuak dituen ABC triangeluan'' is grammatically
+      correct and natural, but the use of ''dituen'' after a long list of coordinates makes the sentence
+      feel heavy and slightly unnatural in Basque. A more natural phrasing would reorder or simplify.
+      However, the main issue is clarity: ''ABC angelua'' should be clarified as ''B-n dagoen ABC angeluaren
+      neurria'' or similar to match the precision of the English.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+format_instructions: 'Geometria-arazo guztientzat:
+
+  1. Eman koordenatuak (x, y) eran
+
+  2. Erantzun hamartarrak 3 dezimaletara biribildu
+
+  3. Angeluetarako gradu-ikurra (°) erabili
+
+  4. Erantzun gisa angelu, koordenatu edo erradioa soilik itzuli.
+
+  '
+orthocenter_templates:
+- ABC triangeluaren koordenatuak A={A}, B={B} eta C={C} izanik, haren ortozentroaren koordenatuak aurkitu.
+  {format_instructions}
+- A={A}, B={B} eta C={C} erpinak dituen triangeluaren ortozentrua (altueren ebaki-puntua) zehaztu. {format_instructions}
+incircle_radius_templates:
+- A={A}, B={B} eta C={C} koordenatuak dituen ABC triangelua kontuan hartuta, haren inerradioa kalkulatu.
+  {format_instructions}
+- A={A}, B={B} eta C={C} erpinak dituen ABC triangeluaren inerradioa aurkitu. {format_instructions}
+angle_measure_templates:
+- A={A}, B={B} eta C={C} koordenatuak dituen ABC triangeluan, B erpinean dagoen ABC angeluaren neurria
+  (gradutan) eman. {format_instructions}
+- A={A}, B={B} eta C={C} erpinak dituen triangelu batean, B erpineko angelua (gradutan) zehaztu. {format_instructions}

@@ -1,0 +1,174 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: 'The Spanish draft uses ''luz {initial_state}'' in ''Valor inicial: {initial_value}
+      (luz {initial_state})'', but the placeholder {initial_state} is expected to be a color word (e.g.,
+      ''rojo'', ''verde''). In Spanish, ''luz rojo'' is ungrammatical because the noun ''luz'' (feminine)
+      requires the feminine form of the adjective: ''roja'', ''verde'' (invariant). Thus, ''luz rojo''
+      should be ''luz roja''. This agreement error makes the example sentences ungrammatical when instantiated.
+      Example: ''Valor inicial: 0 (luz rojo)'' → should be ''luz roja''. Same issue would occur with ''verde''
+      if it were used with a masculine noun, but ''verde'' is invariable in gender; however, ''rojo''
+      is not. Hence, the current form leads to incorrect agreement.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: button_template, question_templates[0], state_red.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Tienes delante varios botones, una luz y un número. La luz cambiará entre rojo y verde cada
+      vez que pulses un botón. Cada botón realiza una operación matemática sobre el número, pero la operación
+      puede depender del estado de la luz.
+
+      Debes pulsar la secuencia más corta de botones correcta para alcanzar el valor objetivo. Tu respuesta
+      debe ser una secuencia de botones separados por ''→'', por ejemplo: A → B → C
+
+
+      Valor inicial: {initial_value} ({initial_state})
+
+      Objetivo: {target_value}
+
+      Botones:
+
+      {buttons}'
+    to: 'Tienes delante varios botones, una luz y un número. La luz cambiará entre rojo y verde cada vez
+      que presiones un botón. Cada botón realiza una operación matemática sobre el número, pero la operación
+      puede depender del estado de la luz.
+
+      Debes presionar la secuencia más corta de botones que lleve al valor objetivo. Tu respuesta debe
+      ser una secuencia de botones separados por ''→'', por ejemplo: A → B → C
+
+
+      Valor inicial: {initial_value} (en {initial_state})
+
+      Objetivo: {target_value}
+
+      Botones:
+
+      {buttons}'
+    reason: The phrase 'la secuencia más corta de botones correcta' is awkward and unnatural. It should
+      be 'la secuencia correcta más corta de botones' or better 'la secuencia más corta que lleve al resultado
+      correcto' to sound natural. Also, 'pulsar' is acceptable but 'presionar' or 'usar' would be more
+      standard in instructional contexts; however, this is minor. The bigger issue is that 'correcta'
+      is misplaced, making the phrase ambiguous (does it modify 'secuencia' or 'botones'?). Furthermore,
+      in the example, 'roja' is used for the light state, but in Spanish, when referring to the color
+      of a light or signal, it's more natural and common to use the noun form 'en rojo' or 'en verde'
+      rather than the adjective 'roja'. The original English uses 'red' as a noun-like state, so the translation
+      should reflect that with 'en rojo' and 'en verde' for consistency and naturalness.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: button_template
+    from: '{name}: {operation} {value} (cuando la luz esté {state})'
+    to: '{name}: {operation} {value} (cuando la luz esté en {state})'
+    reason: 'The phrase ''(cuando la luz esté {state})'' expects {state} to be an adjective like ''roja'',
+      but in context, the state refers to a condition (like ''red'' as a state, not a property). In Spanish,
+      for traffic lights or indicator lights, it''s more natural and conventional to say ''en rojo'',
+      ''en verde'', or ''en cualquier estado''. Using ''esté roja'' is grammatically correct but less
+      idiomatic. The better phrasing would be ''(cuando la luz esté en {state})'' with {state} being ''rojo'',
+      ''verde'', or ''cualquier estado''. However, currently {state} is ''roja'' or ''verde'' (feminine
+      adjectives), but ''en rojo'' uses the masculine noun. So there is a mismatch: the template expects
+      an adjective, but the natural expression requires a noun. Therefore, either the template or the
+      {state} values must change. As is, it''s inconsistent and slightly unnatural.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_red
+    from: roja
+    to: rojo
+    reason: The word 'roja' is an adjective, but in the context of light states (like traffic lights),
+      Spanish typically uses the noun 'rojo' in expressions like 'en rojo'. Using the adjective 'roja'
+      implies describing a physical object as red, not a state of a light. For consistency with natural
+      usage and with the expected phrase 'en rojo', it should be 'rojo'.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Tienes delante varios botones, una luz y un número. La luz cambiará entre rojo y verde cada
+      vez que presiones un botón. Cada botón realiza una operación matemática sobre el número, pero la
+      operación puede depender del estado de la luz.
+
+      Debes presionar la secuencia más corta de botones que lleve al valor objetivo. Tu respuesta debe
+      ser una secuencia de botones separados por ''→'', por ejemplo: A → B → C
+
+
+      Valor inicial: {initial_value} (en {initial_state})
+
+      Objetivo: {target_value}
+
+      Botones:
+
+      {buttons}'
+    to: 'Tienes delante varios botones, una luz y un número. La luz cambiará entre rojo y verde cada vez
+      que presiones un botón. Cada botón realiza una operación matemática sobre el número, pero la operación
+      puede depender del estado de la luz.
+
+      Debes presionar la secuencia más corta de botones que lleve al valor objetivo. Tu respuesta debe
+      ser una secuencia de botones separados por ''→'', por ejemplo: A → B → C
+
+
+      Valor inicial: {initial_value} (luz {initial_state})
+
+      Objetivo: {target_value}
+
+      Botones:
+
+      {buttons}'
+    reason: 'The phrase ''en {initial_state}'' in ''Valor inicial: {initial_value} (en {initial_state})''
+      is incorrect and unnatural. It should be ''con luz {initial_state}'' or simply ''{initial_state}''
+      without ''en''. The current phrasing suggests ''in red'' rather than ''light is red'', which misrepresents
+      the state. The back-translation uses ''in {initial_state}'', but the original English says nothing
+      about ''in''—it just lists the state. The correct rendering should match the natural expression
+      of light state, e.g., ''0 (luz roja)'' or just ''rojo''. The examples show ''en rojo'' and ''en
+      verde'', which are incorrect usage in this context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: button_template
+    from: '{name}: {operation} {value} (cuando la luz esté en {state})'
+    to: '{name}: {operation} {value} (cuando la luz es {state})'
+    reason: The phrase 'cuando la luz esté en {state}' is grammatically awkward and unnecessarily complex.
+      The subjunctive 'esté' implies uncertainty or conditionality not present in the original. A natural
+      and direct translation would be 'cuando la luz es {state}' or better, 'en estado {state}'. Additionally,
+      'en {state}' following 'en' creates a redundancy when {state} is 'rojo' or 'verde', yielding 'en
+      rojo'—which means 'in red', but contextually it should be 'when the light is red'. The correct form
+      should be 'cuando la luz es {state}' or 'cuando la luz está {state}' (using 'está' with color is
+      acceptable for states).
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Tienes delante varios botones, una luz y un número. La luz cambiará entre rojo y verde cada vez que
+  presiones un botón. Cada botón realiza una operación matemática sobre el número, pero la operación puede
+  depender del estado de la luz.
+
+  Debes presionar la secuencia más corta de botones que lleve al valor objetivo. Tu respuesta debe ser
+  una secuencia de botones separados por ''→'', por ejemplo: A → B → C
+
+
+  Valor inicial: {initial_value} (luz {initial_state})
+
+  Objetivo: {target_value}
+
+  Botones:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (cuando la luz es {state})'
+operation_add: Suma
+operation_subtract: Resta
+operation_multiply: Multiplica por
+state_red: rojo
+state_green: verde
+state_any: en cualquier estado

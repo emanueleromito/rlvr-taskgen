@@ -1,0 +1,70 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_intro, statement_5.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_5
+    from: 'Afirmación 5: ''O bien la Afirmación 3 o bien la Afirmación 4 {a, plural, one {es cierta},
+      other {son ciertas}}, pero no ambas.'''
+    to: 'Afirmación 5: ''O bien la Afirmación 3 o bien la Afirmación 4 es cierta, pero no ambas.'''
+    reason: 'bad format string: bad plural block for ''a'' near '', other {son ciertas}'': "Afirmación
+      5: ''O bien la Afirmación 3 o bien la Afirmación 4 {a, plural, one {es cierta}, other {son ciertas}},
+      pero no ambas.''"'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_intro
+    from: "Dadas las siguientes afirmaciones sobre su veracidad, indica cuántas soluciones posibles existen:\
+      \ \n"
+    to: "Dada la veracidad de estas afirmaciones, dime el número de asignaciones de verdad consistentes\
+      \ posibles: \n"
+    reason: The Spanish draft says 'Dadas las siguientes afirmaciones sobre su veracidad', which back-translates
+      to 'Given the following statements about their truth', but the original English is 'Given the truthfulness
+      of these statements'. The Spanish version shifts the meaning slightly by implying the statements
+      are *about* their own truth, rather than directly referring to the truth status of the statements
+      themselves. Also, 'indica cuántas soluciones posibles existen' is acceptable, but 'existen' is less
+      precise than asking for the number of consistent truth assignments. The phrasing is somewhat unnatural
+      in context; a more natural and precise version would reference 'asignaciones de verdad consistentes'
+      or similar. The instruction is not fully equivalent.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_intro
+    from: "Dada la veracidad de estas afirmaciones, dime el número de asignaciones de verdad consistentes\
+      \ posibles: \n"
+    to: "Dada la veracidad de estas afirmaciones, indique el número de soluciones posibles: \n"
+    reason: The Spanish draft uses 'dime' which is too informal for a task prompt; in an academic or testing
+      context, a more formal imperative like 'indique' or 'determine' would be expected. The English source
+      uses a polite 'please tell me', but 'dime' is overly casual and does not match the register of the
+      original. A more appropriate phrasing would be 'determine el número' or 'indique el número'.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_intro: "Dada la veracidad de estas afirmaciones, indique el número de soluciones posibles: \n"
+statement_1: 'Afirmación 1: ''Al menos {a} de estas 7 afirmaciones {a, plural, one {es cierta} other {son
+  ciertas}}.'''
+statement_2: 'Afirmación 2: ''Como máximo, {b} de estas 7 afirmaciones {b, plural, one {es falsa} other
+  {son falsas}}.'''
+statement_3: 'Afirmación 3: ''Exactamente {c} de estas 7 afirmaciones {c, plural, one {es cierta} other
+  {son ciertas}}.'''
+statement_4: 'Afirmación 4: ''Exactamente {d} de estas 7 afirmaciones {d, plural, one {es falsa} other
+  {son falsas}}.'''
+statement_5: 'Afirmación 5: ''O bien la Afirmación 3 o bien la Afirmación 4 es cierta, pero no ambas.'''
+statement_6: 'Afirmación 6: ''El número de afirmaciones ciertas es un número primo.'''
+statement_7: 'Afirmación 7: ''El número de afirmaciones falsas es un número compuesto.'''

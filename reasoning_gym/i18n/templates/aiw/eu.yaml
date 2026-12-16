@@ -1,0 +1,146 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    colleagues_templates[0]: 'The phrase ''Aliceren lankide guztiak'' uses a genitive construction ''Aliceren''
+      which is acceptable, but in the context of ''the colleagues of Alice'', the Basque draft uses possessive
+      suffixes like ''Aliceren'' and ''Bobren'' which may be acceptable in informal contexts, but in formal
+      or written Basque, it is more standard and natural to use the construction ''Alicek dituen lankide
+      guztiak'' to avoid ambiguity and ensure clarity. However, the main issue is in the sentence: ''Bobren
+      taldeko pertsonek ez dute beste lankiderik, Matilda izan ezik, zeina Bobren eta Aliceren lankidea
+      den, eta Aliceren taldeko kidea ere bada.'' The relative clause ''zeina Bobren eta Aliceren lankidea
+      den'' incorrectly implies that Matilda is a colleague of Bob and Alice, but the structure ''Bobren
+      eta Aliceren lankidea den'' uses a possessive that could be misinterpreted as ''the colleague belonging
+      to Bob and Alice'' rather than ''a colleague of Bob and a colleague of Alice''. The correct and
+      natural phrasing should be ''Bobren lankidea den eta Aliceren lankidea den'' or better, ''Bobren
+      eta Aliceren lankidea den'' with proper coordination. However, more critically, the phrase ''Aliceren
+      taldeko kidea ere bada'' uses ''Aliceren'', which again forces a possessive interpretation that
+      may not align with standard Basque syntax in formal contexts. The use of possessive suffixes on
+      names in this way, while understandable, is not the most natural or standard in written Basque;
+      instead, ''Alice-ren'' with a hyphen is preferred to avoid morphological fusion. Furthermore, the
+      back-translation reveals that ''the people in the circle around {male_name}'' is rendered as ''Bobren
+      taldeko pertsonek'', which introduces the term ''taldea'' (group) not present in the source, and
+      while acceptable as a paraphrase, it adds conceptual content (a ''circle'' becomes a ''group'')
+      which slightly alters the original metaphor. However, the most serious issue is agreement and clarity:
+      in the example, ''Aliceek 3 lankide gizon eta 2 lankide emakume ditu'' — the noun ''lankide gizon''
+      should be pluralized as ''lankide gizonak'' when preceded by a number greater than one, but in the
+      draft, the plural suffix is missing. The plural rule in Basque requires the definite plural suffix
+      ''-ak'' when the noun is determined by a number greater than one. The current form ''3 lankide gizon''
+      is ungrammatical; it should be ''3 lankide gizonak''. This error appears in the plural blocks: ''{num_male_colleagues_alice_circle,
+      plural, one {lankide gizon bat} other {# lankide gizon}}'' — the ''other'' case lacks the plural
+      suffix ''-ak''. It should be ''# lankide gizonak'' for numbers >1. Same for ''lankide emakume''.
+      Therefore, the draft is ungrammatical in its plural forms, making it incorrect for a teacher-written
+      instruction. This grammatical error invalidates the correctness of the prompt.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colleagues_templates[0], friends_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: friends_templates[0]
+    from: '{female_name}ek {num_male, plural, one {lagun gizon bat} other {# lagun gizon}} eta {num_female,
+      plural, one {lagun emakume bat} other {# lagun emakume}} ditu. Denak elkarren lagunak dira eta ez
+      dute beste lagunik. Zenbat lagun emakume ditu {male_name}ek, {female_name}ren lagun gizon batek?'
+    to: '{female_name}ek {num_male, plural, one {lagun gizon bat} other {# lagun gizon}} eta {num_female,
+      plural, one {lagun emakume bat} other {# lagun emakume}} ditu. Denak elkarren lagunak dira eta ez
+      dute beste lagunik. {female_name}ren lagun gizon batek, {male_name}ek, zenbat lagun emakume ditu?'
+    reason: 'The phrase ''{male_name}ek, {female_name}ren lagun gizon batek?'' is ambiguous and unnatural:
+      it parses as ''{male_name} has, who is one of {female_name}’s male friends?'', which creates a relative
+      clause modifying {male_name} but placed after the question word ''Zenbat''. This structure confuses
+      the subject of the question. The intended meaning — asking about a specific male friend of {female_name}
+      — is lost in word order and case marking. The correct phrasing should avoid stacking ergative subjects
+      and instead clearly identify {male_name} as the male friend in question. A natural and clear version
+      would rephrase to something like ''...Zenbat lagun emakume ditu {female_name}ren lagun gizon batek,
+      {male_name}ek?'' or better isolate the referent. As written, it misleads the reader about who possesses
+      the friends.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colleagues_templates[0]
+    from: '{female_name}ek {num_male_colleagues_alice_circle, plural, one {lankide gizon bat} other {#
+      lankide gizon}} eta {num_female_colleagues_alice_circle, plural, one {lankide emakume bat} other
+      {# lankide emakume}} ditu. Hauek dira {female_name}ren lankide guztiak. Aipatutako pertsona guztiak
+      elkarren lankideak dira. {male_name}ek, guztira, {num_male_colleagues_bob_circle, plural, one {lankide
+      gizon bat} other {# lankide gizon}} eta {num_female_colleagues_bob_circle, plural, one {lankide
+      emakume bat} other {# lankide emakume}} ditu. Aipatutako pertsona guztiak elkarren lankideak dira.
+      {male_name}ren zirkuluko pertsonek ez dute beste lankiderik, Matilda izan ezik. Matilda {male_name}ren
+      lankidea da, eta baita {female_name}ren lankidea ere, {female_name}ren zirkuluan dagoelarik. Aipatutako
+      pertsona guztiek ez dute beste lankiderik aipatutako taldeaz kanpo. Zenbat lankide emakume ditu
+      Matildak?'
+    to: '{female_name}ek {num_male_colleagues_alice_circle, plural, one {lankide gizon bat} other {# lankide
+      gizon}} eta {num_female_colleagues_alice_circle, plural, one {lankide emakume bat} other {# lankide
+      emakume}} ditu. Hauek dira {female_name}ren lankide guztiak. Aipatutako pertsona guztiak elkarren
+      lankideak dira. {male_name}ek, guztira, {num_male_colleagues_bob_circle, plural, one {lankide gizon
+      bat} other {# lankide gizon}} eta {num_female_colleagues_bob_circle, plural, one {lankide emakume
+      bat} other {# lankide emakume}} ditu. Aipatutako pertsona guztiak elkarren lankideak dira. {male_name}ren
+      taldekoek ez dute beste lankiderik, Matilda izan ezik. Matilda {male_name}ren lankidea da, eta baita
+      {female_name}ren lankidea ere, {female_name}ren taldeko kidea baita. Aipatutako pertsona guztiek
+      ez dute beste lankiderik aipatutako taldeaz kanpo. Zenbat lankide emakume ditu Matildak?'
+    reason: The term 'zirkuluko' (from 'zirkulua', 'circle') is not a standard or natural Basque word
+      in this context. While 'circle' might be used metaphorically in English ('the circle around {male_name}'),
+      in Basque this metaphor is not conventional, and 'zirkuluko pertsonek' sounds artificial and non-idiomatic.
+      A more natural Basque expression would use terms like 'inguruko pertsonak' (surrounding people)
+      or 'taldeko kideak' (members of the group), but 'zirkulua' here is a calque from English. Its repeated
+      use ('{male_name}ren zirkuluko pertsonek', '{female_name}ren zirkuluan') makes the text read as
+      translated and awkward, not as natural Basque a teacher would write.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colleagues_templates[0]
+    from: '{female_name}ek {num_male_colleagues_alice_circle, plural, one {lankide gizon bat} other {#
+      lankide gizon}} eta {num_female_colleagues_alice_circle, plural, one {lankide emakume bat} other
+      {# lankide emakume}} ditu. Hauek dira {female_name}ren lankide guztiak. Aipatutako pertsona guztiak
+      elkarren lankideak dira. {male_name}ek, guztira, {num_male_colleagues_bob_circle, plural, one {lankide
+      gizon bat} other {# lankide gizon}} eta {num_female_colleagues_bob_circle, plural, one {lankide
+      emakume bat} other {# lankide emakume}} ditu. Aipatutako pertsona guztiak elkarren lankideak dira.
+      {male_name}ren taldekoek ez dute beste lankiderik, Matilda izan ezik. Matilda {male_name}ren lankidea
+      da, eta baita {female_name}ren lankidea ere, {female_name}ren taldeko kidea baita. Aipatutako pertsona
+      guztiek ez dute beste lankiderik aipatutako taldeaz kanpo. Zenbat lankide emakume ditu Matildak?'
+    to: '{female_name}ek {num_male_colleagues_alice_circle, plural, one {lankide gizon bat} other {# lankide
+      gizon}} eta {num_female_colleagues_alice_circle, plural, one {lankide emakume bat} other {# lankide
+      emakume}} ditu. Hauek dira {female_name}ren lankide guztiak. Aipatutako pertsona guztiak elkarren
+      lankideak dira. {male_name}ek, guztira, {num_male_colleagues_bob_circle, plural, one {lankide gizon
+      bat} other {# lankide gizon}} eta {num_female_colleagues_bob_circle, plural, one {lankide emakume
+      bat} other {# lankide emakume}} ditu. Aipatutako pertsona guztiak elkarren lankideak dira. {male_name}ren
+      taldeko pertsonek ez dute beste lankiderik, Matilda izan ezik, zeina {male_name}ren eta {female_name}ren
+      lankidea den, eta {female_name}ren taldeko kidea ere bada. Aipatutako pertsona guztiek ez dute beste
+      lankiderik aipatutako taldeaz kanpo. Zenbat lankide emakume ditu Matildak?'
+    reason: 'The phrase ''Bobren taldekoek ez dute beste lankiderik, Matilda izan ezik'' implies that
+      the people in Bob''s group have no colleagues except Matilda, which contradicts the intended meaning:
+      Matilda is an additional colleague outside the group. The correct logic is that Matilda is the only
+      extra colleague connecting both circles, but the Basque wording suggests she is excluded from the
+      group rather than being the exception who links both. This misrepresents the colleague structure
+      and could mislead the solver about the relationships.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+siblings_templates:
+- '{female_name}ek {num_brothers, plural, one {anaia bat} other {# anaia}} eta {num_sisters, plural, one
+  {ahizpa bat} other {# ahizpa}} ditu. Zenbat ahizpa ditu {female_name}ren anaiak?'
+- '{female_name}ek {num_sisters, plural, one {ahizpa bat} other {# ahizpa}} eta {num_brothers, plural,
+  one {anaia bat} other {# anaia}} ditu. Zenbat ahizpa ditu {male_name}en anaiak?'
+friends_templates:
+- '{female_name}ek {num_male, plural, one {lagun gizon bat} other {# lagun gizon}} eta {num_female, plural,
+  one {lagun emakume bat} other {# lagun emakume}} ditu. Denak elkarren lagunak dira eta ez dute beste
+  lagunik. {female_name}ren lagun gizon batek, {male_name}ek, zenbat lagun emakume ditu?'
+colleagues_templates:
+- '{female_name}ek {num_male_colleagues_alice_circle, plural, one {lankide gizon bat} other {# lankide
+  gizon}} eta {num_female_colleagues_alice_circle, plural, one {lankide emakume bat} other {# lankide
+  emakume}} ditu. Hauek dira {female_name}ren lankide guztiak. Aipatutako pertsona guztiak elkarren lankideak
+  dira. {male_name}ek, guztira, {num_male_colleagues_bob_circle, plural, one {lankide gizon bat} other
+  {# lankide gizon}} eta {num_female_colleagues_bob_circle, plural, one {lankide emakume bat} other {#
+  lankide emakume}} ditu. Aipatutako pertsona guztiak elkarren lankideak dira. {male_name}ren taldeko
+  pertsonek ez dute beste lankiderik, Matilda izan ezik, zeina {male_name}ren eta {female_name}ren lankidea
+  den, eta {female_name}ren taldeko kidea ere bada. Aipatutako pertsona guztiek ez dute beste lankiderik
+  aipatutako taldeaz kanpo. Zenbat lankide emakume ditu Matildak?'

@@ -1,0 +1,66 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Risolvi il seguente problema con un massimo di {precision, plural, one {cifra significativa}
+      other {cifre significative}}, arrotondando per eccesso a partire da metà. Rispondi solo con il valore
+      finale, usando il punto decimale.
+
+      {problem}'
+    to: 'Risolvi il seguente problema con un massimo di {precision} {precision, plural, one {cifra significativa}
+      other {cifre significative}}, arrotondando alla cifra superiore da 0,5. Rispondi solo con il valore
+      finale, usando il punto decimale.
+
+      {problem}'
+    reason: The phrase 'arrotondando per eccesso a partire da metà' inaccurately translates 'rounding
+      up from the half'. The correct and standard term for 'rounding half up' in Italian is 'arrotondare
+      alla cifra superiore da 0.5', while 'per eccesso' typically means 'always round up', which changes
+      the meaning. Additionally, 'cifre significative' without a number in the examples (e.g., 'un massimo
+      di cifre significative') is ungrammatical and unnatural—requires a quantifier like '12 cifre significative'.
+      The placeholder {precision} is not properly integrated when pluralized in context.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Risolvi il seguente problema con un massimo di {precision} {precision, plural, one {cifra significativa}
+      other {cifre significative}}, arrotondando alla cifra superiore da 0,5. Rispondi solo con il valore
+      finale, usando il punto decimale.
+
+      {problem}'
+    to: 'Risolvi il seguente problema con un massimo di {precision} {precision, plural, one {cifra significativa}
+      other {cifre significative}}, arrotondando per eccesso se la cifra successiva è 5 o maggiore. Rispondi
+      solo con il valore finale, usando il punto decimale.
+
+      {problem}'
+    reason: The phrase 'arrotondando alla cifra superiore da 0,5' is incorrect and unnatural. It inaccurately
+      translates 'rounding up from the half' and suggests rounding only when the digit is exactly 0.5,
+      but 'up from the half' means standard 'round half up'. The correct and natural phrasing should be
+      'arrotondando per eccesso da 0,5 in poi' or simply 'arrotondando per eccesso se la cifra successiva
+      è 5 o maggiore'. Additionally, the use of comma as decimal separator in '0,5' contradicts the instruction
+      to use decimal point, creating inconsistency.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Risolvi il seguente problema con un massimo di {precision} {precision, plural, one
+  {cifra significativa} other {cifre significative}}, arrotondando per eccesso se la cifra successiva
+  è 5 o maggiore. Rispondi solo con il valore finale, usando il punto decimale.
+
+  {problem}'

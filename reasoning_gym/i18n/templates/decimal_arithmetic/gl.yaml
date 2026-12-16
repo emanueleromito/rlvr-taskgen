@@ -1,0 +1,71 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'arredondando ao alza desde a metade' incorrectly translates 'rounding
+      half up'. The correct Galician expression for 'rounding half up' should be 'arredondando ao máis
+      próximo, con metades cara arriba' or similar; 'arredondando ao alza desde a metade' is not standard
+      and may be interpreted as 'rounding up from the halfway point', which is ambiguous and not technically
+      accurate. Additionally, 'Responde só co valor final, que debe empregar o punto decimal' adds extra
+      detail ('que debe empregar o punto decimal') not present in the original English, which could be
+      considered an addition of requirement not explicitly in the source. While the instruction about
+      the decimal point is relevant, its inclusion as a separate clause makes it more prominent than in
+      the original, altering emphasis.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Resolve este problema cunha precisión máxima de {precision} cifras significativas, arredondando
+      cara a arriba a partir do medio. Responde só co valor final, empregando o punto decimal.
+
+      {problem}'
+    to: 'Resolve este problema cunha precisión máxima de {precision} cifras significativas, arredondando
+      a metade ao seguinte número superior. Responde só co valor final, empregando o punto decimal.
+
+      {problem}'
+    reason: The phrase 'arredondando cara a arriba a partir do medio' incorrectly translates 'rounding
+      half up'. 'Arredondando cara a arriba' means 'rounding up', which is different from 'rounding half
+      up' (a specific tie-breaking rule). The correct term should be 'arredondando ao alza desde a metade'
+      or 'arredondando a metade ao seguinte número superior'. The current wording may lead to misinterpretation
+      of the rounding rule.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Resolve este problema cunha precisión máxima de {precision} cifras significativas, arredondando
+      a metade ao seguinte número superior. Responde só co valor final, empregando o punto decimal.
+
+      {problem}'
+    to: 'Resolve este problema cunha precisión máxima de {precision} cifras significativas, arredondando
+      ao alza desde a metade. Responde só co valor final, que debe empregar o punto decimal.
+
+      {problem}'
+    reason: The phrase 'arredondando a metade ao seguinte número superior' incorrectly translates 'rounding
+      half up'. It means 'rounding half to the next higher number', which is misleading because 'rounding
+      half up' means that 0.5 rounds up, not that the halfway point itself is rounded to a 'higher number'
+      in a vague sense. The correct and standard term in Galician should be 'arredondando por exceso desde
+      a metade' or 'arredondando ao alza desde a metade'. The current wording could confuse students about
+      the actual rounding rule. Additionally, 'empregando o punto decimal' is redundant since decimal
+      notation is standard, but not incorrect. However, the main issue is the inaccurate description of
+      rounding.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Resolve este problema cunha precisión máxima de {precision} cifras significativas,
+  arredondando ao alza desde a metade. Responde só co valor final, que debe empregar o punto decimal.
+
+  {problem}'

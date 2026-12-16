@@ -1,0 +1,81 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    story_children: 'The Romanian draft uses ''copiii numiți'', which includes the definite article ''ii''
+      (the children), implying specificity or previously mentioned children, which is not in the original
+      English. The English source is neutral and does not imply definiteness. This makes the Romanian
+      version slightly more specific than intended. Additionally, in natural Romanian, especially in task
+      prompts, a simpler and more neutral phrasing like ''au copiii'' or better ''au următorii copii''
+      or simply ''au copiii'' without the article would be preferred. However, the use of the definite
+      article here may lead to subtle misinterpretation or over-specification. A more natural and neutral
+      version would be ''Ei au copiii: {first} și {last}.'' or ''Ei au copiii pe numele de {first} și
+      {last}.'' — but as written, ''copiii numiți'' with the definite article is slightly off-register
+      and less natural for a puzzle prompt.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: story_children.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_children
+    from: Ei au copiii pe nume {first} și {last}.
+    to: Ei au copii pe nume {first} și {last}.
+    reason: '"Ei au copiii pe nume {first} și {last}." is unnatural because it uses the definite article
+      "copiii" (the children), which implies specific children known to the listener, but in this context
+      the children are being introduced for the first time. The correct and natural phrasing should be
+      "Ei au copii pe nume {first} și {last}." without the article. Also, when multiple names are inserted
+      (e.g., "Noah, Patricia și Charlotte"), the sentence becomes ungrammatical because Romanian requires
+      proper coordination: it should be "Ei au copii pe nume Noah, Patricia și Charlotte." — but the current
+      draft incorrectly uses plural definite article "copiii".'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_children
+    from: Ei au copii pe nume {first} și {last}.
+    to: Ei au copiii numiți {first} și {last}.
+    reason: The phrase 'pe nume' is less natural in Romanian for this context; the more natural and commonly
+      used expression would be 'numiți' or 'cu numele de'. Additionally, 'copii' (children) should agree
+      in number and case with the verb and preposition. The correct and natural phrasing would be 'Ei
+      au copiii numiți {first} și {last}.' or 'Ei au copiii cu numele {first} și {last}.' The current
+      version sounds awkward and is not typical of how a native teacher would write it.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- Ce relație are {person1} cu {person2}? Răspundeți doar cu cuvântul care descrie relația lor.
+- Cum este {person1} înrudit(ă) cu {person2}? Indicați relația printr-un singur cuvânt.
+- Ce legătură de rudenie există între {person1} și {person2}? Răspundeți cu un singur cuvânt.
+story_married: '{person1} este căsătorit(ă) cu {person2}.'
+story_child: Ei au un copil pe nume {child}.
+story_children: Ei au copiii numiți {first} și {last}.
+relationships:
+  mother: mamă
+  father: tată
+  sister: soră
+  brother: frate
+  daughter: fiică
+  son: fiu
+  wife: soție
+  husband: soț
+  grandmother: bunică
+  grandfather: bunic
+  aunt: mătușă
+  uncle: unchi
+  niece: nepoată
+  nephew: nepot
+  mother-in-law: soacră
+  father-in-law: socru
+  daughter-in-law: noră
+  son-in-law: ginere

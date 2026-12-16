@@ -1,0 +1,129 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"rozluštit" implies ''decipher'' or ''crack a code'', which has a different connotation
+      than ''unscramble''; the more accurate and natural term in this context would be "poskládat zpět"
+      or "opravit"; additionally, "rozluštěna tato slova" is grammatically incorrect — should be "rozlušti
+      tato slova" (imperative) or "rozluštěná" if used as an adjective, but here it''s a verb command;
+      the correct imperative form is missing agreement with the subject'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Tvým úkolem je sestavit slova ve větě z přeházených písmen.
+
+
+      V každém slově věty mohla být písmena náhodně zpřeházena. Tvým úkolem je slova správně poskládat.
+
+
+      Pořadí slov ve větě zůstává zachováno. Stejně tak zůstává zachován styl věty (tj. interpunkce, velká
+      písmena, odřádkování apod.).
+
+
+      Tvým výstupem by měla být věta se správně sestavenými slovy.
+
+
+      Nyní sestav tato slova: {words}
+
+      '
+    to: 'Tvým úkolem je přeuspořádat písmena ve slovech věty.
+
+
+      U každého slova ve větě mohla být písmena náhodně zpřeházena. Tvým úkolem je slova správně přeuspořádat.
+
+
+      Pořadí slov ve větě zůstává zachováno. Stejně tak zůstává zachován styl věty (tj. interpunkce, velká
+      písmena, odřádkování apod.).
+
+
+      Tvým výstupem by měla být věta s přeuspořádanými slovy.
+
+
+      Nyní přeuspořádej tato slova: {words}
+
+      '
+    reason: '"sestavit slova ze z přeházených písmen" and "správně poskládat" imply assembling or constructing
+      words from letters, which is close but not exactly the same as unscrambling (reordering existing
+      letters). The verbs ''sestavit'' and ''poskládat'' suggest building from components, rather than
+      reordering scrambled letters. The correct concept of unscrambling — restoring original words by
+      rearranging the letters — is slightly lost. A more precise verb like ''opravit'' or ''přeuspořádat''
+      might be better. Also, ''sestav tato slova'' uses ''sestav'', which again means ''assemble'', not
+      ''unscramble''. This leads to a subtle shift in task interpretation.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Tvým úkolem je přeuspořádat písmena ve slovech věty.
+
+
+      U každého slova ve větě mohla být písmena náhodně zpřeházena. Tvým úkolem je slova správně přeuspořádat.
+
+
+      Pořadí slov ve větě zůstává zachováno. Stejně tak zůstává zachován styl věty (tj. interpunkce, velká
+      písmena, odřádkování apod.).
+
+
+      Tvým výstupem by měla být věta s přeuspořádanými slovy.
+
+
+      Nyní přeuspořádej tato slova: {words}
+
+      '
+    to: 'Tvým úkolem je rozluštit slova ve větě, jejichž písmena byla náhodně zpřeházena.
+
+
+      U každého slova ve větě mohla být písmena zamíchána. Tvým úkolem je obnovit původní podobu slov.
+
+
+      Pořadí slov ve větě zůstává zachováno. Stejně tak zůstává zachován styl věty (tj. interpunkce, velká
+      písmena, odřádkování apod.).
+
+
+      Tvým výstupem by měla být věta s rozluštěnými slovy.
+
+
+      Nyní rozluštěna tato slova: {words}
+
+      '
+    reason: '"přeuspořádat písmena ve slovech" and repeated use of "přeuspořádat" imply ''rearrange letters'',
+      but the task is to ''unscramble words'' (restore original words from shuffled letters). While close,
+      the Czech phrasing focuses on the action of rearranging rather than recovering the correct word,
+      which changes the nuance. Also, ''slova správně přeuspořádat'' incorrectly suggests rearranging
+      whole words instead of unscrambling individual words. The phrase ''přeuspořádat tato slova'' in
+      the final instruction compounds this issue by implying reordering words in the sentence, which contradicts
+      the preserved word order. Should use ''odpovolat'' or ''odšifrovat'' or ''rozluštit'' for ''unscramble''
+      to better reflect recovering original form.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Tvým úkolem je rozluštit slova ve větě, jejichž písmena byla náhodně zpřeházena.
+
+
+  U každého slova ve větě mohla být písmena zamíchána. Tvým úkolem je obnovit původní podobu slov.
+
+
+  Pořadí slov ve větě zůstává zachováno. Stejně tak zůstává zachován styl věty (tj. interpunkce, velká
+  písmena, odřádkování apod.).
+
+
+  Tvým výstupem by měla být věta s rozluštěnými slovy.
+
+
+  Nyní rozluštěna tato slova: {words}
+
+  '

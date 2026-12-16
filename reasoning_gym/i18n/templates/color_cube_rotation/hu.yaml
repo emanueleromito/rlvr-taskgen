@@ -1,0 +1,110 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rotations[4]: 'The Hungarian draft ''oldal kerül felülre a kocka forgatásával'' does not match the
+      English meaning precisely: it says ''the {side} side comes to the top by rotating the cube'', but
+      the original specifies that the {side} is rotated *to become* the top face, implying an active transformation.
+      The Hungarian version is passive and omits the directional intent of the rotation. Also, ''forgatásával''
+      is vague about what is being rotated—context suggests the cube, but the English specifies the side
+      is rotated, which is physically inaccurate; however, the Hungarian should reflect the intended meaning,
+      not the literal inaccuracy. The phrase ''a kocka forgatásával'' (by rotating the cube) contradicts
+      the English ''the {side} side is rotated'', leading to a mismatch in agency. This could confuse
+      the solver about what action was performed.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: rotations[1], rotations[2], rotations[3], rotations[4].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[1]
+    from: Ezután a kockát úgy forgatják, hogy a {side} oldala kerüljön felülre.
+    to: Ezután a kockát úgy forgatják, hogy az {side} oldala kerüljön felülre.
+    reason: 'The example sentence ''Ezután a kockát úgy forgatják, hogy a elülső oldala kerüljön felülre.''
+      has incorrect article usage: ''a elülső'' should be ''az elülső'' because ''elülső'' starts with
+      a vowel. This makes the sentence ungrammatical in Hungarian.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[2]
+    from: Majd a kockát úgy fordítják, hogy a {side} oldala legyen felül.
+    to: Majd a kockát úgy fordítják, hogy az {side} oldala legyen felül.
+    reason: 'The example sentence ''Majd a kockát úgy fordítják, hogy a elülső oldala legyen felül.''
+      has the same error: ''a elülső'' should be ''az elülső'' due to vowel harmony. This repeated article
+      error makes the sentence ungrammatical.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[3]
+    from: Most a kockát úgy forgatják, hogy a {side} oldala kerüljön felülre.
+    to: Most a kockát úgy forgatják, hogy az {side} oldala kerüljön felülre.
+    reason: The example sentence 'Most a kockát úgy forgatják, hogy a elülső oldala kerüljön felülre.'
+      again uses 'a elülső' instead of 'az elülső', which is ungrammatical.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: Ezután a {side} oldalt úgy forgatják, hogy az felülre kerüljön.
+    to: Ezután az {side} oldalt úgy forgatják, hogy az felülre kerüljön.
+    reason: The example sentence 'Ezután a elülső oldalt úgy forgatják, hogy az felülre kerüljön.' incorrectly
+      uses 'a elülső' instead of 'az elülső'. Additionally, 'a elülső oldalt' should be 'az elülső oldalt'
+      — missing vowel harmony in the article.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[4]
+    from: Ezután az {side} oldalt úgy forgatják, hogy az felülre kerüljön.
+    to: '{side} oldal kerül felülre a kocka forgatásával.'
+    reason: The Hungarian draft 'Ezután az {side} oldalt úgy forgatják, hogy az felülre kerüljön.' incorrectly
+      implies that only the {side} side is rotated, rather than the whole cube. The English source describes
+      rotating the entire cube so that the {side} becomes the top face. The Hungarian version suggests
+      rotating the side itself, which is physically inaccurate and changes the meaning. The correct phrasing
+      should refer to rotating the cube, not the side.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+intro: 'A kockának a következő oldalai vannak:'
+side_line: '- {side} oldala: {color}'
+rotations:
+- A kockát úgy forgatják, hogy az az oldal, amely korábban {side} volt, most felülre kerül.
+- Ezután a kockát úgy forgatják, hogy az {side} oldala kerüljön felülre.
+- Majd a kockát úgy fordítják, hogy az {side} oldala legyen felül.
+- Most a kockát úgy forgatják, hogy az {side} oldala kerüljön felülre.
+- '{side} oldal kerül felülre a kocka forgatásával.'
+question: Milyen színű most a kocka {side} oldala?
+answer_instruction: Csak a szín nevét add meg válaszként, a megadott formában.
+colors:
+  red: piros
+  green: zöld
+  blue: kék
+  yellow: sárga
+  white: fehér
+  orange: narancs
+  purple: lila
+  pink: rózsaszín
+  brown: barna
+  gray: szürke
+  cyan: cián
+  magenta: bíbor
+  gold: arany
+  silver: ezüst
+  indigo: indigó
+  violet: ibolya
+sides:
+  top: felső
+  right: jobb
+  front: elülső
+  left: bal
+  back: hátsó
+  bottom: alsó

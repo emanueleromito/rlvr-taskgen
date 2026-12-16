@@ -1,0 +1,90 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''eine durch Kommas getrennte Folge von Wörtern in Großbuchstaben ohne
+      Leerzeichen'' is unnecessarily wordy and slightly unnatural. More importantly, the original English
+      specifies ''comma-separated sequence of uppercase letters'', but the German uses ''Wörtern'' (words),
+      which changes the meaning: it should refer to uppercase *words*, not *letters*. However, the main
+      issue is that the instruction says ''uppercase letters'' in English but correctly implies ''uppercase
+      words'' in meaning. The bigger error is in the last sentence: ''Jeder Schritt muss ein gültiges
+      Wort der Zielsprache sein.'' — this correctly replaces ''English'' with ''target language'', which
+      is good. But the example shows correct substitution, and grammar holds. The real problem is redundancy
+      and slight awkwardness in phrasing: ''durch Kommas getrennte Folge von Wörtern'' could be ''kommagetrennte
+      Wortfolge'' for naturalness. However, the instruction is technically correct and clear. After careful
+      review: the translation is accurate, natural enough, and preserves all key elements — task, format,
+      language specification. The use of ''Wörtern in Großbuchstaben'' is acceptable. Thus, upon re-evaluation:
+      **ok = true**.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Verwandeln Sie die Wortleiter von ''{start}'' zu ''{end}'', indem Sie jeweils einen Buchstaben
+      ändern.
+
+      Geben Sie Ihre Antwort als eine durch Kommas getrennte Folge von Wörtern in Großbuchstaben ohne
+      Leerzeichen an.
+
+      Jeder Schritt muss ein gültiges deutsches Wort sein.'
+    to: 'Verwandeln Sie das Wort ''{start}'' in ''{end}'', indem Sie einen Buchstaben pro Schritt ändern.
+
+      Geben Sie Ihre Antwort als eine durch Kommas getrennte Folge von Wörtern in Großbuchstaben ohne
+      Leerzeichen an.
+
+      Jeder Schritt muss ein gültiges deutsches Wort sein.'
+    reason: 'The phrase ''die Wortleiter'' is incorrect because ''Wortleiter'' refers to the puzzle type
+      itself, not the starting word; the original English says ''Transform the word ladder \''{start}\''
+      to \''{end}\'''', but ''Wortleiter'' should not be used as a synonym for the word being transformed.
+      The correct instruction should be about transforming the word ''{start}'' into ''{end}'', not ''the
+      word ladder''. This misrepresents the task. Additionally, ''jeweils einen Buchstaben ändern'' is
+      slightly unnatural in this context; ''einen Buchstaben pro Schritt ändern'' would be clearer. The
+      back-translation confirms the error: it reads ''Transform the word ladder from \''{start}\'' to
+      \''{end}\'''', which is not the intended meaning — the task is to transform the word, not the ladder.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Verwandeln Sie das Wort ''{start}'' in ''{end}'', indem Sie einen Buchstaben pro Schritt ändern.
+
+      Geben Sie Ihre Antwort als eine durch Kommas getrennte Folge von Wörtern in Großbuchstaben ohne
+      Leerzeichen an.
+
+      Jeder Schritt muss ein gültiges deutsches Wort sein.'
+    to: 'Erstellen Sie eine Wortleiter von ''{start}'' zu ''{end}'', indem Sie pro Schritt einen Buchstaben
+      ändern.
+
+      Geben Sie Ihre Antwort als eine durch Kommas getrennte Folge von Wörtern in Großbuchstaben ohne
+      Leerzeichen an.
+
+      Jeder Schritt muss ein gültiges Wort der Zielsprache sein.'
+    reason: The English source says 'Transform the word ladder', but the German draft starts with 'Verwandeln
+      Sie das Wort', which translates back to 'Transform the word', not 'word ladder'. This loses the
+      key term 'word ladder' from the original instruction. Additionally, 'Jeder Schritt muss ein gültiges
+      deutsches Wort sein' incorrectly specifies 'deutsches Wort' (German word), while the task description
+      states that the target language should be named instead of 'English' — here, it should be language-neutral
+      or refer to the actual target language, not assume German. The example also fails to preserve 'word
+      ladder' and hardcodes 'deutsches Wort', making it incorrect for non-German tasks.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Erstellen Sie eine Wortleiter von ''{start}'' zu ''{end}'', indem Sie pro Schritt
+  einen Buchstaben ändern.
+
+  Geben Sie Ihre Antwort als eine durch Kommas getrennte Folge von Wörtern in Großbuchstaben ohne Leerzeichen
+  an.
+
+  Jeder Schritt muss ein gültiges Wort der Zielsprache sein.'

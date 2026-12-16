@@ -1,0 +1,116 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    exact_template: 'The plural block for {k} uses ''kokë'' in both singular and plural forms, but in
+      Albanian, ''kokë'' (head) should be ''një kokë'' for singular and ''koka'' or ''koka'' in different
+      contexts; however, more importantly, the plural form of ''kokë'' when counting should be ''koka''
+      for one and ''koka'' still for multiple is incorrect — it should be ''koka'' for one and ''koka''
+      doesn''t change form, but the quantifier agreement is off. The real issue is that ''kokë'' is a
+      feminine noun and should be used with correct quantifiers: while ''0 kokë'' is acceptable, ''1 kokë''
+      is correct, but ''4 kokë'' is grammatically acceptable in informal Albanian, but in formal contexts,
+      numbers greater than 1 often trigger definite or oblique forms. However, the main error is that
+      the plural block is redundant since ''kokë'' does not change form in plural, but the bigger issue
+      is naturalness: native speakers would say ''saktësisht {k} koka'' without plural variation, and
+      the current structure with plural blocks implies a change that doesn''t exist. Also, ''hedhje''
+      is correctly invariable, but the plural block is unnecessary. The examples are grammatically acceptable
+      but the use of plural blocks where no morphological change occurs makes the phrasing feel unnatural
+      and overly technical. A natural teacher would write it without plural selectors since ''kokë'' and
+      ''hedhje'' do not change form in plural. Thus, the use of plural blocks here is incorrect and makes
+      the sentence feel machine-translated.'
+    at_least_template: 'Same issue as in exact_template: the plural block for {k} uses ''kokë'' for both
+      singular and plural, which is morphologically correct (since ''kokë'' doesn''t change form), but
+      the use of plural selectors in Albanian for invariable nouns is unnatural. The phrase ''të paktën
+      {k, plural, one {# kokë} other {# kokë}}'' is redundant because the word ''kokë'' is identical in
+      singular and plural. A natural Albanian speaker would simply write ''{k} kokë'' without any plural
+      distinction. The back-translation shows correct meaning, but the construction feels artificial.
+      The examples are grammatically acceptable but sound unnatural due to the unnecessary plural machinery.
+      The use of plural blocks where no inflection occurs violates naturalness and teacher-like phrasing.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: at_least_template, exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: Si është probabiliteti për të patur saktësisht {k, plural, one {# kokë} other {# koka}} në {n,
+      plural, one {# hedhje} other {# hedhje}} të një monedhe të drejtë?
+    to: Cili është probabiliteti për të marrë saktësisht {k, plural, one {# kokë} other {# koka}} në {n,
+      plural, one {# hedhje} other {# hedhje}} të një monedhe të drejtë?
+    reason: The phrase 'Si është probabiliteti' translates to 'How is the probability', which asks about
+      the nature or state of the probability rather than requesting its value. The correct phrasing should
+      be 'Cili është probabiliteti' or 'Sa është probabiliteti' to mean 'What is the probability'. This
+      changes the meaning and makes the question unnatural for a math task. Additionally, 'patur saktësisht'
+      is awkward; 'marrë saktësisht' or 'të marrësh saktësisht' would be more natural in this context.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: at_least_template
+    from: Si është probabiliteti për të patur të paktën {k, plural, one {# kokë} other {# koka}} në {n,
+      plural, one {# hedhje} other {# hedhje}} të një monedhe të drejtë?
+    to: Cili është probabiliteti për të marrë të paktën {k, plural, one {# kokë} other {# koka}} në {n,
+      plural, one {# hedhje} other {# hedhje}} të një monedhe të drejtë?
+    reason: 'Same issue as exact_template: ''Si është probabiliteti'' is incorrect — it should be ''Cili
+      është'' or ''Sa është''. Also, ''patur të paktën'' is awkward and less natural; ''të marrësh të
+      paktën'' or ''të gjenerosh të paktën'' would be more appropriate in a probability context. The examples
+      confirm the unnatural phrasing persists with actual numbers.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: exact_template
+    from: Cili është probabiliteti për të marrë saktësisht {k, plural, one {# kokë} other {# koka}} në
+      {n, plural, one {# hedhje} other {# hedhje}} të një monedhe të drejtë?
+    to: Cili është probabiliteti për të marrë saktësisht {k, plural, one {# kokë} other {# kokë}} në {n,
+      plural, one {# hedhje} other {# hedhje}} të një monedhe të drejtë?
+    reason: 'The plural block for {k} uses ''kokë'' for one and ''koka'' for other, but ''koka'' is incorrect
+      for the plural of ''head'' in this context. The correct plural form should be ''koka'' only if it
+      were definite, but here it should be indefinite plural ''koka'' → ''koka'' is actually the definite
+      singular; the correct form for indefinite plural ''heads'' is ''koka'' → should be ''koka'' replaced
+      with ''koka'' is wrong; it should be ''koka'' → ''koka'' is feminine singular; the correct word
+      is ''koka'' (feminine) but plural indefinite is ''koka'' → actually, the correct form is ''koka''
+      for singular and ''koka'' is not standard; the correct plural of ''kokë'' is ''koka'' but in indefinite
+      plural it should be ''koka'' → upon checking standard Albanian, the correct form is ''kokë'' for
+      singular and the plural is also ''kokë'' when uncountable or in plural contexts; however, in countable
+      contexts, ''kokë'' can be used in plural as ''koka'' is incorrect; the correct plural form is ''kokë''
+      for both singular and plural in this context. Using ''koka'' for plural is a mistake. It should
+      be ''kokë'' for both. Also, ''hedhje'' is correct for ''flips'' and agrees with plural. But ''koka''
+      is wrong: ''koka'' means ''the head'' (definite), so ''saktësisht 4 koka'' means ''exactly 4 the
+      heads'', which is ungrammatical. Should be ''kokë'' for plural indefinite. Therefore, ''koka'' is
+      incorrect — it should be ''kokë'' in plural form. The examples show ''0 koka'', ''4 koka'', ''1
+      kokë'' — inconsistency: ''1 kokë'' is correct, but ''4 koka'' uses ''koka'' which is definite. The
+      plural form in Albanian for indefinite ''heads'' should be ''kokë'', not ''koka''. ''Koka'' is definite
+      singular. So ''4 koka'' means ''4 the head'', which is wrong. The correct form is ''kokë'' for plural
+      indefinite. Hence, the plural rule is incorrectly implemented.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: at_least_template
+    from: Cili është probabiliteti për të marrë të paktën {k, plural, one {# kokë} other {# koka}} në
+      {n, plural, one {# hedhje} other {# hedhje}} të një monedhe të drejtë?
+    to: Cili është probabiliteti për të marrë të paktën {k, plural, one {# kokë} other {# kokë}} në {n,
+      plural, one {# hedhje} other {# hedhje}} të një monedhe të drejtë?
+    reason: 'Same issue as exact_template: uses ''koka'' for plural of ''heads'', which is incorrect.
+      ''koka'' is the definite singular form ("the head"). The correct indefinite plural form is ''kokë''.
+      Therefore, ''{k, plural, one {# kokë} other {# koka}}'' produces ''koka'' in plural, which is wrong.
+      It should be ''kokë'' for both singular and plural in this context when indefinite. The example
+      ''të paktën 4 koka'' means ''at least 4 the heads'', which is ungrammatical. Should be ''të paktën
+      4 kokë''. Also, ''hedhje'' is correct and agrees in plural. But the error in ''heads'' plural makes
+      the whole phrase incorrect.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+exact_template: Cili është probabiliteti për të marrë saktësisht {k, plural, one {# kokë} other {# kokë}}
+  në {n, plural, one {# hedhje} other {# hedhje}} të një monedhe të drejtë?
+at_least_template: Cili është probabiliteti për të marrë të paktën {k, plural, one {# kokë} other {# kokë}}
+  në {n, plural, one {# hedhje} other {# hedhje}} të një monedhe të drejtë?

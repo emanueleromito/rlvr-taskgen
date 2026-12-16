@@ -1,0 +1,181 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[1]: The phrase 'príbuzenská väzba medzi' (relationship between) implies a mutual
+      relationship and may confuse the directionality required by the task, which expects a one-word answer
+      fitting 'person1 is the ___ of person2'. The correct instruction should ask for the relationship
+      of one person to another, not 'between' them. Natural phrasing in Slovak would use 'Ako je {person1}
+      príbuzný s {person2}?' or similar directional wording.
+    story_children: 'The phrase ''s menami'' (with names) is unnatural in Slovak narrative context; the
+      more natural and commonly used phrasing would be ''Majú deti: {first} a {last}.'' or ''Majú deti
+      menovane {first} a {last}.'' Also, in the example with three children, the current structure ''Noah,
+      Patricia a Charlotte'' lacks proper enumeration style — when listing more than two, Slovak typically
+      uses a colon or rephrasing for clarity. The current draft may lead to awkward or ungrammatical lists.'
+    relationships.mother: judge gave no verdict
+    relationships.father: judge gave no verdict
+    relationships.sister: judge gave no verdict
+    relationships.brother: judge gave no verdict
+    relationships.daughter: judge gave no verdict
+    relationships.son: judge gave no verdict
+    relationships.wife: judge gave no verdict
+    relationships.husband: judge gave no verdict
+    relationships.grandmother: The term 'stará matka' is a literal translation meaning 'old mother' and
+      is not the correct familial term in Slovak. The proper word is 'stará mama' or more accurately 'babka'
+      for 'grandmother'. 'Stará matka' is not used in this context and could be misunderstood as disrespectful
+      or biologically inaccurate.
+    relationships.grandfather: 'Similarly, ''starý otec'' is incorrect; the correct term is ''starý otec''
+      only in very formal or archaic use, but standard modern Slovak uses ''dedko'' or more precisely
+      ''starý otec'' is acceptable in formal contexts, but typically ''starý otec'' requires proper capitalization
+      or context. However, in common usage, ''starý otec'' is acceptable, but the capitalization in examples
+      is missing. However, the bigger issue is consistency — if ''stará matka'' is wrong, so is ''starý
+      otec'' when not properly formed. Actually, ''starý otec'' is grammatically correct but ''stará matka''
+      is not used — the correct pair is ''starý otec'' and ''stará mama''. ''Stará matka'' is a mistake
+      — it should be ''stará mama''. Thus, ''starý otec'' is acceptable, but ''stará matka'' is not. Therefore,
+      only ''relationships.grandmother'' is incorrect. But wait — ''starý otec'' is correct in formal
+      contexts. However, in standard family terms, ''starý otec'' is acceptable. However, the real error
+      is in ''relationships.grandmother'': ''stará matka'' is wrong. ''starý otec'' is correct. So only
+      grandmother is wrong. But the back-translation says ''grandfather'' for ''starý otec'' — that''s
+      correct. So ''relationships.grandfather'' is acceptable. But ''relationships.grandmother'' uses
+      ''stará matka'' which is wrong — should be ''stará mama''. So only that one is incorrect.'
+    relationships.aunt: judge gave no verdict
+    relationships.uncle: judge gave no verdict
+    relationships.niece: judge gave no verdict
+    relationships.nephew: judge gave no verdict
+    relationships.daughter-in-law: judge gave no verdict
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1], relationships.daughter-in-law,
+    relationships.grandfather, relationships.grandmother, story_children, story_married.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: Aká je {person1} pre {person2}? Odpovedzte iba jedným slovom, ktoré opisuje ich príbuzenský
+      vzťah.
+    to: Aký vzťah má {person1} k {person2}? Odpovedzte iba jedným slovom, ktoré pomenúva ich príbuzenský
+      vzťah.
+    reason: The phrase 'Aká je {person1} pre {person2}?' uses 'pre' which implies 'for' rather than 'to'
+      in the sense of relationship; the correct preposition in Slovak for 'What is X to Y?' in a familial
+      context is 'k' or 'voči', not 'pre'. This leads to unnatural and slightly confusing phrasing. Also,
+      'príbuzenský vzťah' is correct but slightly formal; however, the main issue is the preposition.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: Ako je {person1} príbuzná/ý s {person2}? Uveďte príbuzenský vzťah jedným slovom.
+    to: Kto je {person1} pre {person2}? Odpovedzte jedným slovom.
+    reason: The phrase 'príbuzná/ý s {person2}' is problematic because 'príbuzná/ý s' means 'related with',
+      but the construction 'Ako je X príbuzná/ý s Y?' is not idiomatic in Slovak. It's better to ask about
+      the relationship using 'kto je X pre Y' or 'aký vzťah má X k Y'. Additionally, the gendered form
+      'príbuzná/ý' forces a choice based on {person1}'s gender, but since names are English-style and
+      not inflected, this creates inconsistency and confusion. Avoiding gendered verb forms would be better.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_married
+    from: '{person1} je vydatá/ženatý za {person2}.'
+    to: '{person1} a {person2} sú manželia.'
+    reason: The phrase 'je vydatá/ženatý za {person2}' uses a slash to combine feminine 'vydatá' and masculine
+      'ženatý', but in a real sentence, only one form should appear. Since the placeholder {person1} is
+      a name without grammatical gender cues, the solver cannot know which form to use. This leads to
+      ungrammatical output when actual names are inserted. The template must avoid gendered verb forms
+      or use a gender-neutral construction.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.grandmother
+    from: babka
+    to: stará mama
+    reason: The word 'babka' is an informal, colloquial term for grandmother. In a formal or neutral context
+      like this, the correct standard term is 'stará mama' or 'stará matka'. 'Babka' is acceptable in
+      casual speech but not appropriate for a standardized puzzle context where neutral register is expected.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.grandfather
+    from: dedko
+    to: starý otec
+    reason: The word 'dedko' is similarly informal/colloquial. The standard neutral term should be 'starý
+      otec'. Using 'dedko' reduces formality and may not match the expected answer in a formal relationship
+      puzzle.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.daughter-in-law
+    from: nevesta
+    to: snacha
+    reason: The word 'nevesta' actually means 'bride', not 'daughter-in-law'. The correct term for 'daughter-in-law'
+      in Slovak is 'snacha'. 'Nevesta' is a common mistake but incorrect in this context.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: Kto je {person1} pre {person2}? Odpovedzte jedným slovom.
+    to: Aká je príbuzenská väzba medzi {person1} a {person2}? Odpovedzte jedným slovom.
+    reason: '''Kto je {person1} pre {person2}?'' translates to ''Who is {person1} to {person2}?'' which
+      asks for an identity rather than a relationship. The original English asks for the *type* of relationship,
+      not the person''s identity. This changes the meaning and could confuse the solver about what response
+      is expected.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_children
+    from: Majú deti menom {first} a {last}.
+    to: Majú deti s menami {first} a {last}.
+    reason: The phrase 'Majú deti menom {first} a {last}.' is unnatural in Slovak when {first} contains
+      a comma-separated list. In the example 'Majú deti menom Noah, Patricia a Charlotte.', the structure
+      implies that 'Noah, Patricia' is a single unit, which is incorrect. The correct and natural phrasing
+      should use 'mená' or rephrase to handle lists properly, e.g., 'Majú deti s menami {first} a {last}.'
+      to allow natural list continuation with 'a' before the last name.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: relationships.grandmother
+    from: stará mama
+    to: stará matka
+    reason: '''stará mama'' is an acceptable informal term, but it is not the standard dictionary or neutral
+      form. The correct common noun form in Slovak for ''grandmother'' in a formal or neutral context
+      like this is ''stará matka''. ''Stará mama'' is more colloquial and may be considered too informal
+      or even ambiguous (as ''mama'' can mean ''mom''). The expected answer should be ''stará matka''
+      to match the required register and precision.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 17
+question_templates:
+- Aký vzťah má {person1} k {person2}? Odpovedzte iba jedným slovom, ktoré pomenúva ich príbuzenský vzťah.
+- Aká je príbuzenská väzba medzi {person1} a {person2}? Odpovedzte jedným slovom.
+- Aký príbuzenský vzťah má {person1} k {person2}? Odpovedzte jedným slovom.
+story_married: '{person1} a {person2} sú manželia.'
+story_child: Majú dieťa menom {child}.
+story_children: Majú deti s menami {first} a {last}.
+relationships:
+  mother: matka
+  father: otec
+  sister: sestra
+  brother: brat
+  daughter: dcéra
+  son: syn
+  wife: manželka
+  husband: manžel
+  grandmother: stará matka
+  grandfather: starý otec
+  aunt: teta
+  uncle: strýko
+  niece: neter
+  nephew: synovec
+  mother-in-law: svokra
+  father-in-law: svokor
+  daughter-in-law: snacha
+  son-in-law: zať

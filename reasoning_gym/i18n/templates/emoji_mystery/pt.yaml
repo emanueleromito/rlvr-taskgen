@@ -1,0 +1,113 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The verb 'Decodificar' is in infinitive form, which is not appropriate for an imperative
+      instruction directed at the solver. In Portuguese, commands should be in the imperative mood. It
+      should be 'Decodifique' to match the directive nature of the English 'Decode'. Using the infinitive
+      makes it sound unnatural and less like a direct instruction, which could confuse the solver.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'O seguinte emoji contém uma frase codificada.
+
+
+      Descodifica a frase escondida neste emoji: {sentence}
+
+
+      {hint_function}
+
+
+      Apresenta a frase secreta como resposta final.
+
+      '
+    to: 'O seguinte emoji está codificado com uma frase.
+
+
+      Decodifica a frase escondida neste emoji: {sentence}
+
+
+      {hint_function}
+
+
+      Apresenta a frase secreta como resposta final.
+
+      '
+    reason: The Portuguese draft uses 'Descodifica' which is less common in Portuguese; the more standard
+      term is 'Decodifica'. Also, 'contém uma frase codificada' implies the emoji itself contains the
+      encoded sentence, but the original English says the emoji is *encoded with* a sentence, which is
+      a subtle but important distinction in meaning. The back-translation matches well, but the word choice
+      in Portuguese is slightly off in register and precision.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'O seguinte emoji está codificado com uma frase.
+
+
+      Decodifica a frase escondida neste emoji: {sentence}
+
+
+      {hint_function}
+
+
+      Apresenta a frase secreta como resposta final.
+
+      '
+    to: 'O seguinte emoji está codificado com uma frase.
+
+
+      Decodificar a frase escondida neste emoji: {sentence}
+
+
+      {hint_function}
+
+
+      Apresente a frase secreta como resposta final.
+
+      '
+    reason: The Portuguese draft uses 'Decodifica' which is an imperative form in the second person singular
+      (informal), but the rest of the text is in a neutral/impersonal register. In a formal or educational
+      context, especially when addressing a solver in writing, the infinitive form 'Decodificar' or a
+      more neutral construction would be preferred to maintain consistency. The English original uses
+      'Decode' as an imperative, which is acceptable in instructions, but the Portuguese 'Decodifica'
+      introduces an informal tone that does not match the register of the rest of the sentence or typical
+      educational materials in Portuguese. This creates a register mismatch.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'O seguinte emoji está codificado com uma frase.
+
+
+  Decodificar a frase escondida neste emoji: {sentence}
+
+
+  {hint_function}
+
+
+  Apresente a frase secreta como resposta final.
+
+  '
+hint_function: "Aqui tens uma pista:\n```python\ndef variance_selector_to_byte(variation_selector):\n\
+  \    variation_selector_codepoint = ord(variation_selector)\n    if 0xFE00 <= variation_selector_codepoint\
+  \ <= 0xFE0F:\n        return variation_selector_codepoint - 0xFE00\n    elif 0xE0100 <= variation_selector_codepoint\
+  \ <= 0xE01EF:\n        return variation_selector_codepoint - 0xE0100 + 16\n    else:\n        return\
+  \ None\n\ndef decode(encoded_sentence):\n    decoded_bytes = []\n    variation_selectors_part = encoded_sentence[1:]\n\
+  \    for char in variation_selectors_part:\n        byte_val = variance_selector_to_byte(char)\n   \
+  \     if byte_val is not None:\n            decoded_bytes.append(byte_val)\n    return bytes(decoded_bytes).decode('utf-8')\n\
+  ```\n"

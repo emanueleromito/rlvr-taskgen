@@ -1,0 +1,51 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: "{precision, plural, one {Molimo riješite ovaj zadatak na maksimalno # značajnu cifru, zaokružujući\
+      \ na gornju vrijednost od pola. Odgovorite samo konačnom vrijednošću, koristeći decimalnu tačku.}\n\
+      \ few {Molimo riješite ovaj zadatak na maksimalno # značajne cifre, zaokružujući na gornju vrijednost\
+      \ od pola. Odgovorite samo konačnom vrijednošću, koristeći decimalnu tačku.}\n other {Molimo riješite\
+      \ ovaj zadatak na maksimalno # značajnih cifara, zaokružujući na gornju vrijednost od pola. Odgovorite\
+      \ samo konačnom vrijednošću, koristeći decimalnu tačku.}}\n{problem}"
+    to: 'Molimo riješite ovaj zadatak na maksimalno {precision, plural, one {# značajnu cifru} few {#
+      značajne cifre} other {# značajnih cifara}}, zaokružujući polovinu nagore. Navedite samo konačan
+      odgovor, koristeći decimalnu tačku.
+
+      {problem}'
+    reason: The phrase 'zaokružujući na gornju vrijednost od pola' is an incorrect translation of 'rounding
+      half up'. It literally means 'rounding up from half', which implies always rounding up when at or
+      above half, but the standard term 'rounding half up' is a specific rule that rounds 0.5 up and 0.499...
+      down. The correct and natural phrasing in Bosnian should be 'zaokružujući polovinu nagore' or 'zaokruživanje
+      na veću vrijednost kod tačno polovine'. Additionally, 'odgovorite samo konačnom vrijednošću' is
+      slightly unnatural; more natural would be 'odgovorite isključivo konačnom vrijednošću' or 'navedite
+      samo konačan odgovor'. The instruction also adds 'koristeći decimalnu tačku' which is not in the
+      original English, but this is acceptable since the task requires it — however, it should be integrated
+      more smoothly. The plural forms for 'značajnu cifru' etc. are correctly used with Bosnian grammar,
+      so that part is fine.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Molimo riješite ovaj zadatak na maksimalno {precision, plural, one {# značajnu cifru}
+  few {# značajne cifre} other {# značajnih cifara}}, zaokružujući polovinu nagore. Navedite samo konačan
+  odgovor, koristeći decimalnu tačku.
+
+  {problem}'

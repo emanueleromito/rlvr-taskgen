@@ -1,0 +1,119 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Danish draft adds information not present in the English source: it specifies
+      that numbers must be represented with a decimal point (e.g. -95.0, 47.29), but the English source
+      does not mention this requirement in the initial instruction — it only implies it through the example.
+      However, the task description states that the instruction *must* say that numbers use a decimal
+      point, which the Danish version does correctly. Still, the phrase ''repræsenteres med decimalpunktum''
+      is slightly technical and unnatural in Danish instructional contexts; ''med punktum som decimaltegn''
+      or simply ''med decimalpunktum'' would be better. More importantly, the English source says to ''convert
+      all numbers in the square brackets as strings'', while the Danish says ''angiv dit svar som en liste
+      af tal i Python-format, hvor hvert tal er en tekststreng'', which is acceptable, but the second
+      point in the Danish over-specifies by requiring decimal points even for integers (e.g., ''-69''
+      vs ''-69.0''), which contradicts the expected output format shown in the example [''-69'', ''-13'',
+      ''1'', ''7'']. The example output uses integers without decimal points, but the instruction says
+      to use decimal points (e.g. -95.0), creating a contradiction. Thus, the instruction would lead to
+      incorrect formatting if followed literally. This discrepancy invalidates the correctness.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Sorter disse tal i {direction} rækkefølge: {numbers}
+
+      Følg venligst instruktionen nedenfor:
+
+      ## 1. Alle dine svar skal være en liste af tal. I stedet for at angive dit svar som -69, -13, 1,
+      7, 11, 43, 59, 61, skal du bruge [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Omskriv alle tal i firkantede parenteser som tekststrenge. For eksempel: [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']. Bemærk, at tal bruger decimalpunktum.
+
+      '
+    to: 'Sorter disse tal i {direction} rækkefølge: {numbers}
+
+      Følg venligst instruktionen nedenfor:
+
+      ## 1. Angiv dit svar som en liste af tekststrenge i Python-format. For eksempel: [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61''] i stedet for -69, -13, 1, 7, 11, 43, 59, 61
+
+      ## 2. Alle tal i svaret skal være tekststrenge med decimalpunktum. For eksempel: [''-69'', ''-13'',
+      ''1'', ''7'']
+
+      '
+    reason: The phrase 'Alle dine svar skal være en liste af tal' incorrectly states that answers should
+      be a list of numbers, but the required format is a list of strings. The Danish draft says 'liste
+      af tal' (list of numbers) where it should say 'liste af tekststrenge' (list of strings) to match
+      the instruction's intent. Additionally, the note 'Bemærk, at tal bruger decimalpunktum' is added
+      in the Danish version and not present in the English source, which introduces new information not
+      in the original. The instruction about decimal points should be included earlier or consistently,
+      but as it stands, it's misplaced and could confuse. The phrase 'Omskriv alle tal i firkantede parenteser
+      som tekststrenge' is also misleading — the student is not rewriting numbers already in brackets,
+      but formatting their entire answer in that style. The correct instruction should emphasize output
+      format, not rewriting existing bracketed content.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Sorter disse tal i {direction} rækkefølge: {numbers}
+
+      Følg venligst instruktionen nedenfor:
+
+      ## 1. Angiv dit svar som en liste af tekststrenge i Python-format. For eksempel: [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61''] i stedet for -69, -13, 1, 7, 11, 43, 59, 61
+
+      ## 2. Alle tal i svaret skal være tekststrenge med decimalpunktum. For eksempel: [''-69'', ''-13'',
+      ''1'', ''7'']
+
+      '
+    to: 'Sorter disse tal i {direction} rækkefølge: {numbers}
+
+      Følg venligst instruktionen nedenfor:
+
+      ## 1. Angiv dit svar som en liste af tal i Python-format, hvor hvert tal er en tekststreng. For
+      eksempel: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61''] i stedet for -69, -13,
+      1, 7, 11, 43, 59, 61
+
+      ## 2. Tallene skal repræsenteres med decimalpunktum (f.eks. -95.0, 47.29) og angives som tekststrenge
+      i listen. Eksempel: [''-69'', ''-13'', ''1'', ''7'']
+
+      '
+    reason: The phrase 'tekststrenge med decimalpunktum' incorrectly implies that the strings must contain
+      a decimal point, but the requirement is that numbers use a decimal point in general (e.g., '7' is
+      valid without a decimal point). The instruction should clarify that numbers are represented with
+      a decimal point as separator (as in -95.0), not that every string must include a decimal point.
+      The current wording could mislead students to format integers like '7' as '7.0'. Also, 'med decimalpunktum'
+      is redundant and potentially confusing since the examples show integers without decimal points.
+      The original English specifies format, not content inclusion.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Sorter disse tal i {direction} rækkefølge: {numbers}
+
+  Følg venligst instruktionen nedenfor:
+
+  ## 1. Angiv dit svar som en liste af tal i Python-format, hvor hvert tal er en tekststreng. For eksempel:
+  [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61''] i stedet for -69, -13, 1, 7, 11, 43,
+  59, 61
+
+  ## 2. Tallene skal repræsenteres med decimalpunktum (f.eks. -95.0, 47.29) og angives som tekststrenge
+  i listen. Eksempel: [''-69'', ''-13'', ''1'', ''7'']
+
+  '
+direction_ascending: stigende
+direction_descending: faldende

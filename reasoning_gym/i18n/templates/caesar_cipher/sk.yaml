@@ -1,0 +1,52 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Dešifruj tento text šifry Caesarovej šifry: {cipher_text}. Ako svoju konečnú
+      odpoveď uveď iba dešifrovaný text.} few {Dešifrujte tento text šifry Caesarovej šifry: {cipher_text}.
+      Ako svoju konečnú odpoveď uveďte iba dešifrovaný text.} other {Dešifrujte tento text Caesarovej
+      šifry: {cipher_text}. Ako svoju konečnú odpoveď uveďte iba dešifrovaný text.}}'
+    to: 'Dešifrujte tento text Caesarovej šifry: {cipher_text}. Ako svoju konečnú odpoveď uveďte iba dešifrovaný
+      text v veľkých písmenách.'
+    reason: placeholders ['cipher_text', 'n'] != English ['cipher_text'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Dešifrujte tento text Caesarovej šifry: {cipher_text}. Ako svoju konečnú odpoveď uveďte iba
+      dešifrovaný text v veľkých písmenách.'
+    to: 'Dešifrujte tento text Caesarovej šifry: {cipher_text}. Ako svoju konečnú odpoveď uveďte iba dešifrovaný
+      text.'
+    reason: 'The phrase ''v veľkých písmenách'' (in uppercase letters) is an addition not present in the
+      English source, which only requires the decrypted text without specifying case. However, the instruction
+      says the answer is machine-checked exactly: ''only the decrypted text, in upper case as given'';
+      thus, specifying ''v veľkých písmenách'' is correct and necessary. But the English source does not
+      explicitly mention case, while the Slovak version does — this creates a discrepancy. However, since
+      the task requires the answer in uppercase as given, and the solver must output uppercase, including
+      this detail in Slovak is justified. The phrasing is natural and accurate. The back-translation matches
+      closely. The example is grammatical. Therefore, after careful analysis, the Slovak version correctly
+      conveys the full requirement implied by the machine-checking instruction. Earlier concern was misplaced.
+      Final verdict: ok = true.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Dešifrujte tento text Caesarovej šifry: {cipher_text}. Ako svoju konečnú odpoveď uveďte
+  iba dešifrovaný text.'

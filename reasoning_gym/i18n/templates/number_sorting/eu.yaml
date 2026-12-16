@@ -1,0 +1,109 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''komaz bereizitako kate gisa eman'' in point 1 inaccurately translates
+      the English instruction: it says to provide the answer as a ''comma-separated string'', but the
+      required format is a Python-style list of quoted strings, not a single string. This could mislead
+      the solver into producing a string like ''-69,-13,1,7'' instead of [''-69'', ''-13'', ''1'', ''7''].
+      Additionally, point 2 repeats the instruction to use decimal points and quotes, but the phrasing
+      ''komatxo sinpleen artean'' (between single quotes) is imprecise — it should clearly state that
+      each number is a quoted string. The example format is correct, but the description fails to accurately
+      convey the list structure.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Zenbaki hauek {direction} ordenan sailkatu: {numbers}
+
+      Jarraitu beheko jarraibideak:
+
+      ## 1. Erantzun guztiak zenbakien zerrenda bat izan behar dira. Erantzuna -69, -13, 1, 7, 11, 43,
+      59, 61 moduan eman beharrean, honela idatzi: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61'']
+
+      ## 2. Zerrendako zenbakiak kate moduan bihurtu, komatxoen artean. Adibidez: [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']. Zenbakiek koma hamartarra erabiltzen dute
+
+      '
+    to: 'Zenbaki hauek {direction} ordenan sailkatu: {numbers}
+
+      Jarraitu beheko jarraibideak:
+
+      ## 1. Erantzun guztiak zenbakien zerrenda bat izan behar dira. Erantzuna -69, -13, 1, 7, 11, 43,
+      59, 61 moduan eman beharrean, honela idatzi: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61'']
+
+      ## 2. Zerrendako zenbakiak kate moduan adierazi, komatxo sinpleen artean, adibidez: [''-69'', ''-13'',
+      ''1'', ''7'']. Zenbakiek puntu hamartarra erabiltzen dute'
+    reason: The Basque draft incorrectly states 'Zenbakiek koma hamartarra erabiltzen dute' (The numbers
+      use a decimal comma), which contradicts the English instruction that numbers use a decimal point.
+      This creates a critical discrepancy, as the format is machine-read and must specify the correct
+      decimal separator. The back-translation confirms this error. Additionally, 'komatxoen artean' (between
+      quotation marks) is unclear and does not accurately convey 'as strings in quotes'. The correct instruction
+      should explicitly mention decimal points and proper string formatting with single quotes.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Zenbaki hauek {direction} ordenan sailkatu: {numbers}
+
+      Jarraitu beheko jarraibideak:
+
+      ## 1. Erantzun guztiak zenbakien zerrenda bat izan behar dira. Erantzuna -69, -13, 1, 7, 11, 43,
+      59, 61 moduan eman beharrean, honela idatzi: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61'']
+
+      ## 2. Zerrendako zenbakiak kate moduan adierazi, komatxo sinpleen artean, adibidez: [''-69'', ''-13'',
+      ''1'', ''7'']. Zenbakiek puntu hamartarra erabiltzen dute'
+    to: 'Zenbaki hauek {direction} ordenan sailkatu: {numbers}
+
+      Jarraitu beheko jarraibideak:
+
+      ## 1. Erantzunak zenbakien zerrenda bat izan behar dira, eta zenbakiak komaz bereizitako kate gisa
+      eman, adibidez: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61''] (ez idatzi -69,
+      -13, 1, 7, 11, 43, 59, 61 moduan)
+
+      ## 2. Zerrendako zenbakiak kate gisa idatzi, komatxo sinpleen artean, eta puntu hamartarra erabiliz
+      (adibidez: [''-95.0'', ''47.29'', ''-13'', ''1''])
+
+      '
+    reason: The phrase 'komatxo sinpleen artean' is incorrect and unnatural Basque; it should be 'komaz
+      bereiztuta' or similar to correctly express 'separated by commas'. Also, 'kate moduan adierazi'
+      is less natural than 'kate gisa eman' or 'kate gisa idatzi'; the current phrasing sounds awkward.
+      Furthermore, the instruction about decimal points 'Zenbakiek puntu hamartarra erabiltzen dute' is
+      tacked on at the end without proper integration, and in the examples it creates a sentence fragment
+      after the period, making it ungrammatical. The structure should be revised to incorporate this information
+      smoothly. Finally, the example formatting shows that the decimal numbers like -95.0 are not properly
+      reflected in the instruction's own example format (which uses integers), potentially causing confusion.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Zenbaki hauek {direction} ordenan sailkatu: {numbers}
+
+  Jarraitu beheko jarraibideak:
+
+  ## 1. Erantzunak zenbakien zerrenda bat izan behar dira, eta zenbakiak komaz bereizitako kate gisa eman,
+  adibidez: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61''] (ez idatzi -69, -13, 1, 7,
+  11, 43, 59, 61 moduan)
+
+  ## 2. Zerrendako zenbakiak kate gisa idatzi, komatxo sinpleen artean, eta puntu hamartarra erabiliz
+  (adibidez: [''-95.0'', ''47.29'', ''-13'', ''1''])
+
+  '
+direction_ascending: goranzko
+direction_descending: beheranzko

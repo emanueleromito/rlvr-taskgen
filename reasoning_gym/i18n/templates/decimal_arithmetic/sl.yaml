@@ -1,0 +1,82 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'zaokrožiš navzgor od polovice' incorrectly translates 'rounding half
+      up' as 'rounding up from half', which implies always rounding up when reaching half, but does not
+      clearly express the standard 'round half up' rule. The correct interpretation should be 'round half
+      up', i.e., round to the nearest value, with ties rounding up. In Slovenian, this should be expressed
+      as 'zaokroži navzgor pri polovici' or 'zaokroži navzgor, če je polovični del enak ali večji od 0.5'.
+      The current wording may mislead the solver into thinking that rounding up starts from half, rather
+      than applying the standard rounding rule. Additionally, 'veljavne števke' is acceptable for 'significant
+      digits', but the plural form in examples (e.g., '12 veljavnih števk') is grammatically correct and
+      natural, so agreement is fine.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{precision, plural, one {Reši ta nalogo na največ # pomembno števko, pri čemer zaokrožiš navzgor
+      od polovice. Odgovori samo s končno vrednostjo, ki naj bo zapisana s decimalno piko.
+
+      {problem}} two {Reši ta nalogo na največ # pomembni števki, pri čemer zaokrožiš navzgor od polovice.
+      Odgovori samo s končno vrednostjo, ki naj bo zapisana s decimalno piko.
+
+      {problem}} few {Reši ta nalogo na največ # pomembne števke, pri čemer zaokrožiš navzgor od polovice.
+      Odgovori samo s končno vrednostjo, ki naj bo zapisana s decimalno piko.
+
+      {problem}} other {Reši ta nalogo na največ # pomembnih števk, pri čemer zaokrožiš navzgor od polovice.
+      Odgovori samo s končno vrednostjo, ki naj bo zapisana s decimalno piko.
+
+      {problem}}}'
+    to: 'Reši ta nalogo na največ {precision, plural, one {# pomembno števko} two {# pomembni števki}
+      few {# pomembne števke} other {# pomembnih števk}}, pri čemer zaokrožiš polovice navzgor. Odgovori
+      samo s končno vrednostjo, ki mora biti zapisana s decimalno piko.
+
+      {problem}'
+    reason: The phrase 'zaokrožiš navzgor od polovice' is incorrect; it should be 'zaokrožiš navzgor od
+      polovice' → 'rounding up from half' is inaccurately translated. The correct rounding rule (rounding
+      half up) is not clearly or correctly conveyed. 'Zaokrožiš navzgor od polovice' suggests rounding
+      *up from* a half (i.e., only when exceeding half), but 'rounding half up' means to round to the
+      nearest value, with halves rounded *up*. The correct Slovenian phrasing should be 'zaokroži navzgor
+      pri polovici' or 'pri zaokrožanju polovic navzgor'. This version misrepresents the rounding rule.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Reši ta nalogo na največ {precision, plural, one {# pomembno števko} two {# pomembni števki}
+      few {# pomembne števke} other {# pomembnih števk}}, pri čemer zaokrožiš polovice navzgor. Odgovori
+      samo s končno vrednostjo, ki mora biti zapisana s decimalno piko.
+
+      {problem}'
+    to: 'Reši ta nalogo na največ {precision, plural, one {# veljavno števko} two {# veljavni števki}
+      few {# veljavne števke} other {# veljavnih števk}}, pri čemer zaokrožiš navzgor od polovice. Odgovori
+      samo s končno vrednostjo, ki mora biti zapisana s decimalno piko.
+
+      {problem}'
+    reason: The phrase 'pri čemer zaokrožiš polovice navzgor' incorrectly translates 'rounding half up'
+      — 'polovice navzgor' suggests rounding 'halves' upward, which is ambiguous and not standard terminology;
+      the correct instruction should be 'zaokroži navzgor od polovice' or 'zaokroži navzgor, če je števka
+      5 ali več'; additionally, 'pomembne števke' is an unnatural calque of 'significant digits'; the
+      more natural and correct term in Slovenian is 'veljavne števke'.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Reši ta nalogo na največ {precision, plural, one {# veljavno števko} two {# veljavni
+  števki} few {# veljavne števke} other {# veljavnih števk}}, pri čemer zaokrožiš navzgor od polovice.
+  Odgovori samo s končno vrednostjo, ki mora biti zapisana s decimalno piko.
+
+  {problem}'

@@ -1,0 +1,66 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'закръгляване нагоре при цифра 5' incorrectly specifies rounding only
+      when the digit is 5, whereas the original says 'rounding half up', which means rounding up when
+      the fractional part is exactly 0.5 or more, not just when a digit is 5. This misrepresents the rounding
+      rule. Additionally, 'прилагате закръгляване нагоре при цифра 5' is an unnatural and overly literal
+      rendering; a more natural phrasing would be 'с закръгляване наполовина нагоре' or similar. The instruction
+      also adds 'използвайки десетична точка', which is redundant since decimal notation with a point
+      is standard and already implied by the problem format, though not incorrect. However, the main issue
+      is the inaccurate description of rounding.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Моля, пресметнете задачата с максимално {precision} значещи цифри, като закръгляте нагоре от
+      половината. Отговорът трябва да бъде само с десетична запетая.
+
+      {problem}'
+    to: 'Моля, пресметнете израза с максимум {precision} значещи цифри, като закръгляте нагоре от половината.
+      Отговорете само с крайната стойност, използвайки десетична точка.
+
+      {problem}'
+    reason: '"десетична запетая" is incorrect — the problem specifies that numbers use a decimal point
+      (not a comma), and the instruction must explicitly state that the answer uses a decimal point. The
+      Bulgarian draft wrongly instructs the use of a decimal comma, which contradicts the task requirements.
+      Additionally, the back-translation confirms this error: "decimal comma" instead of "decimal point".'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Моля, пресметнете израза с максимум {precision} значещи цифри, като закръгляте нагоре от половината.
+      Отговорете само с крайната стойност, използвайки десетична точка.
+
+      {problem}'
+    to: 'Моля, пресметнете израза с максимум {precision} значещи цифри, като прилагате закръгляване нагоре
+      при цифра 5. Отговорете само с крайната стойност, използвайки десетична точка.
+
+      {problem}'
+    reason: The phrase 'закръгляте нагоре от половината' incorrectly translates 'rounding half up'. The
+      correct interpretation should be 'round half up', meaning when the digit is exactly 5, round up.
+      However, 'закръгляте нагоре от половината' suggests rounding up starting from halfway, which is
+      ambiguous and misleading. The proper Bulgarian equivalent should be 'закръгляване нагоре при стойност
+      5' or similar. This misrepresents the rounding rule and could lead to incorrect understanding.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Моля, пресметнете израза с максимум {precision} значещи цифри, като прилагате закръгляване
+  нагоре при цифра 5. Отговорете само с крайната стойност, използвайки десетична точка.
+
+  {problem}'

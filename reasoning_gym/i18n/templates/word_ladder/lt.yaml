@@ -1,0 +1,70 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''tikras angliškas žodis'' incorrectly states ''English word'' instead
+      of the target language word. The instruction must refer to valid words in the target language, not
+      English. This contradicts the task requirement: ''Each step must be a valid English word'' must
+      name the target language instead of English.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Pakeiskite žodžių grandinę iš „{start}“ į „{end}“, keisdami po vieną raidę.
+
+      Atsakymą pateikite didžiosiomis raidėmis, atskirdami žodžius kableliais be tarpų.
+
+      Kiekvienas žingsnis turi būti tikras lietuviškas žodis.'
+    to: 'Pakeiskite žodžių laiptelius iš „{start}“ į „{end}“, keisdami po vieną raidę.
+
+      Atsakymą pateikite didžiosiomis raidėmis, atskirdami žodžius kableliais be tarpų.
+
+      Kiekvienas žingsnis turi būti tikras žodis lietuvių kalboje.'
+    reason: The phrase 'žodžių grandinę' (word chain) does not accurately convey 'word ladder', which
+      is a known puzzle type typically called 'žodžių laipteliai' in Lithuanian. The term 'žodžių grandinė'
+      is less precise and not standard for this puzzle. Additionally, 'tikras lietuviškas žodis' is correct
+      in meaning but 'real Lithuanian word' would be more naturally phrased as 'tikras žodis lietuvių
+      kalboje'. However, the main issue is the non-standard term for 'word ladder', which may confuse
+      solvers familiar with the standard term.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Pakeiskite žodžių laiptelius iš „{start}“ į „{end}“, keisdami po vieną raidę.
+
+      Atsakymą pateikite didžiosiomis raidėmis, atskirdami žodžius kableliais be tarpų.
+
+      Kiekvienas žingsnis turi būti tikras žodis lietuvių kalboje.'
+    to: 'Pakeiskite žodžių laiptelius iš „{start}“ į „{end}“, keisdami po vieną raidę.
+
+      Atsakymą pateikite didžiosiomis raidėmis, atskirdami žodžius kableliais be tarpų.
+
+      Kiekvienas žingsnis turi būti tikras angliškas žodis.'
+    reason: 'The phrase ''tikras žodis lietuvių kalboje'' incorrectly specifies ''Lithuanian language'',
+      but the task requires valid words in the target language, which may not be Lithuanian. The English
+      source says ''Each step must be a valid English word'', meaning the target language of the task
+      is English. Therefore, stating ''lietuvių kalboje'' creates a contradiction and misleads the solver.
+      The back-translation confirms this error: it refers to Lithuanian instead of English. The instruction
+      must name the target language of the task (English), not Lithuanian.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Pakeiskite žodžių laiptelius iš „{start}“ į „{end}“, keisdami po vieną raidę.
+
+  Atsakymą pateikite didžiosiomis raidėmis, atskirdami žodžius kableliais be tarpų.
+
+  Kiekvienas žingsnis turi būti tikras angliškas žodis.'

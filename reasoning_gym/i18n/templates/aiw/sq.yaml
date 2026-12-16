@@ -1,0 +1,152 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    friends_templates[0]: 'The Albanian draft uses ''mik'' (singular) for ''{num_male} male friends'',
+      which should be plural when {num_male} > 1. The correct plural form is ''mikë''. Using ''mik'' regardless
+      of number is grammatically incorrect and leads to agreement errors in the example: ''Mary ka 2 mik''
+      should be ''Mary ka 2 mikë''. This affects naturalness and correctness in Albanian. The same issue
+      occurs with ''mikeshë'' — while it''s feminine plural, the structure ''ka {num_male} mik'' incorrectly
+      treats a plural count as singular. The noun must agree in number with the numeral.'
+    colleagues_templates[0]: 'The Albanian draft uses ''koleg'' (singular) for ''{num_male_colleagues_alice_circle}
+      male colleagues'', which should be plural (''kolegë'') when the number is greater than one. For
+      example, in the provided example: ''Alice ka 3 koleg'' is incorrect; it should be ''Alice ka 3 kolegë''.
+      The same applies to ''Bob ka gjithsej 4 koleg'' — ''koleg'' must be plural. The word ''koleg'' is
+      masculine singular, so using it with numbers greater than one violates grammatical agreement in
+      Albanian. This makes the sentence unnatural and incorrect, even though the meaning is mostly preserved.
+      The feminine ''kolege'' is correctly used as plural, but the masculine counterpart fails.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colleagues_templates[0], friends_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: friends_templates[0]
+    from: '{female_name} ka {num_male, plural, one {# mik} other {# miq}} meshkuj dhe ka edhe {num_female,
+      plural, one {# mikeshë} other {# mikesha}}. Të gjithë janë miq me njëri-tjetrin dhe nuk kanë miq
+      të tjerë përveç këtyre. Sa mikesha ka {male_name}, një mik mashkull i {female_name}?'
+    to: '{female_name} ka {num_male, plural, one {# mik} other {# miq}} dhe ka edhe {num_female, plural,
+      one {# mikeshë} other {# mikesha}}. Të gjithë janë miq me njëri-tjetrin dhe nuk kanë miq të tjerë
+      përveç këtyre. Sa mikesha ka {male_name}, një mik i {female_name}?'
+    reason: The phrase 'një mik mashkull i {female_name}' translates to 'a male friend of {female_name}',
+      but the structure 'mik mashkull' is redundant and unnatural in Albanian. The correct and natural
+      way would be 'një mik i {female_name}' where gender is already implied or specified contextually.
+      The use of 'mik mashkull' instead of simply 'mik' (which can be gendered by context) makes the phrase
+      awkward and unnecessarily explicit, affecting register and fluency.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colleagues_templates[0]
+    from: '{female_name} ka {num_male_colleagues_alice_circle, plural, one {# koleg} other {# kolegë}}
+      meshkuj dhe ka edhe {num_female_colleagues_alice_circle, plural, one {# kolegë} other {# kolegë}}
+      femra. Këta janë të gjithë kolegët që ka {female_name}. Të gjithë personat e përmendur rreth {female_name}
+      janë kolegë me njëri-tjetrin. {male_name} ka gjithsej {num_male_colleagues_bob_circle, plural, one
+      {# koleg} other {# kolegë}} meshkuj dhe {num_female_colleagues_bob_circle, plural, one {# kolegë}
+      other {# kolegë}} femra. Të gjithë personat e përmendur rreth {male_name} janë kolegë me njëri-tjetrin.
+      Personat në rrethin rreth {male_name} nuk kanë kolegë të tjerë - me përjashtim të vetëm të Matildës.
+      Ajo është kolegë e {male_name} dhe është gjithashtu kolegë e {female_name}, duke qenë pjesë e rrethit
+      të {female_name}. Të gjithë personat e përmendur nuk kanë kolegë përveç grupit të përshkruar tashmë.
+      Sa kolegë femra ka Matilda?'
+    to: '{female_name} ka {num_male_colleagues_alice_circle, plural, one {# koleg} other {# kolegë}} dhe
+      ka edhe {num_female_colleagues_alice_circle, plural, one {# kolege} other {# kolege}}. Këta janë
+      të gjithë kolegët që ka {female_name}. Të gjithë personat e përmendur rreth {female_name} janë kolegë
+      me njëri-tjetrin. {male_name} ka gjithsej {num_male_colleagues_bob_circle, plural, one {# koleg}
+      other {# kolegë}} dhe {num_female_colleagues_bob_circle, plural, one {# kolege} other {# kolege}}.
+      Të gjithë personat e përmendur rreth {male_name} janë kolegë me njëri-tjetrin. Personat në rrethin
+      rreth {male_name} nuk kanë kolegë të tjerë - me përjashtim të vetëm të Matildës. Ajo është kolege
+      e {male_name} dhe është gjithashtu kolege e {female_name}, duke qenë pjesë e rrethit të {female_name}.
+      Të gjithë personat e përmendur nuk kanë kolegë përveç grupit të përshkruar tashmë. Sa kolege ka
+      Matilda?'
+    reason: The phrase '{num_female_colleagues_alice_circle, plural, one {# kolegë} other {# kolegë}}
+      femra' is incorrect because 'kolegë' is used for both genders, but here it's paired with 'femra'
+      (females), creating redundancy and confusion. It should be 'kolege' (feminine form) for female colleagues.
+      The current form fails to distinguish gender properly and uses the same word 'kolegë' for both male
+      and female, which is grammatically incorrect in Albanian where 'kolege' is the feminine form. This
+      leads to agreement error and loss of clarity.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: friends_templates[0]
+    from: '{female_name} ka {num_male, plural, one {# mik} other {# miq}} dhe ka edhe {num_female, plural,
+      one {# mikeshë} other {# mikesha}}. Të gjithë janë miq me njëri-tjetrin dhe nuk kanë miq të tjerë
+      përveç këtyre. Sa mikesha ka {male_name}, një mik i {female_name}?'
+    to: '{female_name} ka {num_male} mik dhe ka edhe {num_female} mikeshë. Të gjithë janë miq me njëri-tjetrin
+      dhe nuk kanë miq të tjerë përveç këtyre. Sa mikesha ka {male_name}, një mik i {female_name}?'
+    reason: 'The Albanian draft uses ''mik'' and ''mikeshë'' which are correct for ''male friend'' and
+      ''female friend'', but the plural forms in the sentence ''ka {num_male, plural, one {# mik} other
+      {# miq}}'' are incorrect. The word ''miq'' is the plural of ''mik'', but in Albanian, when used
+      with a number greater than one, the noun should remain in the singular form when counting (e.g.,
+      ''2 miq'' is incorrect; it should be ''2 mik''). This is a grammatical error in noun-number agreement
+      in Albanian. The correct form should be ''mik'' for both singular and plural when preceded by a
+      number. The example ''Mary ka 2 miq'' is ungrammatical; it should be ''2 mik''. This affects all
+      instances of ''miq'' and ''mikesha'' — ''mikesha'' is actually the correct plural of ''mikeshë'',
+      but again, with a numeral, the singular form should be used. So ''2 mikesha'' should be ''2 mikeshë''.
+      Therefore, the plural blocks are misused. The correct structure should be: {num_male, plural, one
+      {# mik} other {# mik}} — i.e., no change in form, but this is unnatural. Actually, in Albanian,
+      the noun does not pluralize after a number; thus, the correct form is always the singular. Hence,
+      using ''miq'' and ''mikesha'' after a number is wrong. The draft incorrectly uses plural forms after
+      numerals.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colleagues_templates[0]
+    from: '{female_name} ka {num_male_colleagues_alice_circle, plural, one {# koleg} other {# kolegë}}
+      dhe ka edhe {num_female_colleagues_alice_circle, plural, one {# kolege} other {# kolege}}. Këta
+      janë të gjithë kolegët që ka {female_name}. Të gjithë personat e përmendur rreth {female_name} janë
+      kolegë me njëri-tjetrin. {male_name} ka gjithsej {num_male_colleagues_bob_circle, plural, one {#
+      koleg} other {# kolegë}} dhe {num_female_colleagues_bob_circle, plural, one {# kolege} other {#
+      kolege}}. Të gjithë personat e përmendur rreth {male_name} janë kolegë me njëri-tjetrin. Personat
+      në rrethin rreth {male_name} nuk kanë kolegë të tjerë - me përjashtim të vetëm të Matildës. Ajo
+      është kolege e {male_name} dhe është gjithashtu kolege e {female_name}, duke qenë pjesë e rrethit
+      të {female_name}. Të gjithë personat e përmendur nuk kanë kolegë përveç grupit të përshkruar tashmë.
+      Sa kolege ka Matilda?'
+    to: '{female_name} ka {num_male_colleagues_alice_circle} koleg dhe ka edhe {num_female_colleagues_alice_circle}
+      kolege. Këta janë të gjithë kolegët që ka {female_name}. Të gjithë personat e përmendur rreth {female_name}
+      janë kolegë me njëri-tjetrin. {male_name} ka gjithsej {num_male_colleagues_bob_circle} koleg dhe
+      {num_female_colleagues_bob_circle} kolege. Të gjithë personat e përmendur rreth {male_name} janë
+      kolegë me njëri-tjetrin. Personat në rrethin e {male_name} nuk kanë kolegë të tjerë - me përjashtim
+      të vetëm të Matildës. Ajo është kolege e {male_name} dhe është gjithashtu kolege e {female_name},
+      duke qenë pjesë e rrethit të {female_name}. Të gjithë personat e përmendur nuk kanë kolegë përveç
+      grupit të përshkruar tashmë. Sa kolege ka Matilda?'
+    reason: 'The phrase ''ka gjithsej {num_male_colleagues_bob_circle, plural, one {# koleg} other {#
+      kolegë}} dhe {num_female_colleagues_bob_circle, plural, one {# kolege} other {# kolege}}'' is problematic.
+      The word ''kolegë'' is the correct plural of ''koleg'', but again, in Albanian, when a number precedes
+      the noun, the noun should remain in the singular form. Thus, ''4 kolegë'' is incorrect; it should
+      be ''4 koleg''. The same applies to ''kolege'': it should be ''5 kolege'' (feminine singular used
+      after number), not ''kolege'' as plural. The example ''Bob ka gjithsej 4 kolegë dhe 5 kolege'' is
+      ungrammatical. It should be ''4 koleg'' and ''5 kolege'' (with ''kolege'' being the singular feminine
+      form used attributively after a number). Additionally, ''Personat në rrethin rreth {male_name}''
+      is redundant — ''rrethin rreth'' means ''circle around'' repeated; ''rrethin rreth'' is pleonastic.
+      It should be ''rrethin e {male_name}'' or ''rreth të {male_name}''. The phrase ''nuk kanë kolegë
+      të tjerë - me përjashtim të vetëm të Matildës'' is acceptable, but the structure is slightly awkward.
+      However, the main issues are the incorrect noun-number agreement and the redundancy.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+siblings_templates:
+- '{female_name} ka {num_brothers, plural, one {# vëlla} other {# vëllezër}} dhe ka edhe {num_sisters,
+  plural, one {# motër} other {# motra}}. Sa motra ka vëllai i {female_name}?'
+- '{female_name} ka {num_sisters, plural, one {# motër} other {# motra}} dhe ka edhe {num_brothers, plural,
+  one {# vëlla} other {# vëllezër}}. Sa motra ka vëllai i {male_name}?'
+friends_templates:
+- '{female_name} ka {num_male} mik dhe ka edhe {num_female} mikeshë. Të gjithë janë miq me njëri-tjetrin
+  dhe nuk kanë miq të tjerë përveç këtyre. Sa mikesha ka {male_name}, një mik i {female_name}?'
+colleagues_templates:
+- '{female_name} ka {num_male_colleagues_alice_circle} koleg dhe ka edhe {num_female_colleagues_alice_circle}
+  kolege. Këta janë të gjithë kolegët që ka {female_name}. Të gjithë personat e përmendur rreth {female_name}
+  janë kolegë me njëri-tjetrin. {male_name} ka gjithsej {num_male_colleagues_bob_circle} koleg dhe {num_female_colleagues_bob_circle}
+  kolege. Të gjithë personat e përmendur rreth {male_name} janë kolegë me njëri-tjetrin. Personat në rrethin
+  e {male_name} nuk kanë kolegë të tjerë - me përjashtim të vetëm të Matildës. Ajo është kolege e {male_name}
+  dhe është gjithashtu kolege e {female_name}, duke qenë pjesë e rrethit të {female_name}. Të gjithë personat
+  e përmendur nuk kanë kolegë përveç grupit të përshkruar tashmë. Sa kolege ka Matilda?'

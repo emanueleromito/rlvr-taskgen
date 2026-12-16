@@ -1,0 +1,118 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Anagram je slovo vytvořené přeskupením písmen jiného slova, přičemž se použijí všechna původní
+      písmena přesně jednou.
+
+
+      Vaším úkolem je seskupit anagramy dohromady. Výsledek můžete vrátit v libovolném pořadí.
+
+
+      Výstup je seznam seznamů řetězců, kde každý vnější seznam obsahuje jednu skupinu anagramů, například
+      [["eat", "tea"], ["tan", "nat"]].
+
+
+      Seskupte následující seznam slov do anagramů:
+
+      {words}
+
+      '
+    to: 'Anagram je slovo vytvořené přeskupením písmen jiného slova, přičemž se použijí všechna původní
+      písmena přesně jednou.
+
+
+      Vaším úkolem je seskupit slova do skupin anagramů. Výsledek můžete vrátit v libovolném pořadí.
+
+
+      Výstup je seznam seznamů řetězců, kde každý vnější seznam obsahuje jednu skupinu anagramů, například
+      [["eat", "tea"], ["tan", "nat"]].
+
+
+      Seskupte následující slova do skupin podle anagramů:
+
+      {words}'
+    reason: '"Seskupte následující seznam slov do anagramů" is incorrect because ''do anagramů'' (into
+      anagrams) suggests transforming the words into anagrams, rather than grouping them by anagram relationship.
+      The correct meaning should be ''into groups of anagrams'' or ''by anagram groups''. The natural
+      phrasing would be ''seskupte následující slova do skupin anagramů'' or ''seskupte následující slova
+      podle anagramů''. The current version changes the task meaning slightly and is unnatural.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Anagram je slovo vytvořené přeskupením písmen jiného slova, přičemž se použijí všechna původní
+      písmena přesně jednou.
+
+
+      Vaším úkolem je seskupit slova do skupin anagramů. Výsledek můžete vrátit v libovolném pořadí.
+
+
+      Výstup je seznam seznamů řetězců, kde každý vnější seznam obsahuje jednu skupinu anagramů, například
+      [["eat", "tea"], ["tan", "nat"]].
+
+
+      Seskupte následující slova do skupin podle anagramů:
+
+      {words}'
+    to: 'Anagram je slovo vytvořené přeskupením písmen jiného slova, přičemž se použijí všechna původní
+      písmena přesně jednou.
+
+
+      Vaším úkolem je seskupit slova do skupin, kde každá skupina obsahuje slova, která jsou navzájem
+      anagramy. Výsledek můžete vrátit v libovolném pořadí.
+
+
+      Výstup je seznam seznamů řetězců, kde každý vnější seznam obsahuje jednu skupinu anagramů, například
+      [["eat", "tea"], ["tan", "nat"]].
+
+
+      Seskupte následující slova do skupin anagramů:
+
+      {words}'
+    reason: '"seskupit slova do skupin anagramů" and "Seskupte následující slova do skupin podle anagramů"
+      are problematic. The phrase "do skupin anagramů" / "podle anagramů" is awkward and unnatural in
+      Czech. More natural would be *"do skupin anagramů" → "do skupin tvořených anagramy" or better "seskupte
+      anagramy do skupin"*. The preposition "podle" ("according to") in "do skupin podle anagramů" incorrectly
+      suggests grouping *by* anagram criteria rather than *into* anagram groups. A correct and natural
+      phrasing would be "seskupte následující slova do skupin anagramů" (without "podle"). Also, "seskupit
+      slova do skupin anagramů" is redundant ("skupin anagramů" is unclear — are the groups made *of*
+      anagrams or *by* anagram relation?). Better: "seskupte slova do skupin tak, aby každá skupina tvořila
+      anagramy" or simply "seskupte anagramy do skupin". The current phrasing may confuse the solver about
+      what is being grouped and how.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Anagram je slovo vytvořené přeskupením písmen jiného slova, přičemž se použijí všechna
+  původní písmena přesně jednou.
+
+
+  Vaším úkolem je seskupit slova do skupin, kde každá skupina obsahuje slova, která jsou navzájem anagramy.
+  Výsledek můžete vrátit v libovolném pořadí.
+
+
+  Výstup je seznam seznamů řetězců, kde každý vnější seznam obsahuje jednu skupinu anagramů, například
+  [["eat", "tea"], ["tan", "nat"]].
+
+
+  Seskupte následující slova do skupin anagramů:
+
+  {words}'

@@ -1,0 +1,72 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: angle_measure_templates[1], orthocenter_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: orthocenter_templates[1]
+    from: Kolmiolla, jonka kärjet ovat A={A}, B={B} ja C={C}, on korkeusjanojen leikkauspiste (ortokeskus).
+      Määritä sen koordinaatit. {format_instructions}
+    to: Määritä kolmion ABC ortokeskus (korkeusjanojen leikkauspiste), kun kärjet ovat A={A}, B={B} ja
+      C={C}. {format_instructions}
+    reason: The phrase "Kolmiolla, jonka kärjet ovat..." starts with a noun and a subordinate clause,
+      making it sound like a statement rather than an instruction. The back-translation reveals that it
+      presents the orthocenter as a given fact ("has an intersection point"), which changes the task from
+      an imperative to find something into a declarative sentence. This could confuse the solver about
+      what action to take. A natural task prompt should begin with a verb like 'Määritä' or 'Laske'. The
+      example sentences are grammatical but the structure diminishes clarity.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: angle_measure_templates[1]
+    from: Annettu kolmio, jonka kärjet ovat A={A}, B={B} ja C={C}. Määritä kärjen B kulman suuruus asteina.
+      {format_instructions}
+    to: Määritä kolmion ABC kärjen B kulman suuruus asteina, kun kärjet ovat A={A}, B={B} ja C={C}. {format_instructions}
+    reason: 'The word "Annettu" (given) at the beginning creates an incomplete sentence structure in Finnish:
+      "Annettu kolmio..." is a noun phrase, not a full clause, and sounds unnatural when followed by a
+      separate sentence. It reads like a fragment. A natural Finnish instruction would either integrate
+      this into a single sentence (e.g., "Kolmio, jonka kärjet ovat... on annettu. Määritä...") or use
+      a verb form like "Tarkastellaan kolmiota..." or "Määritä..." directly. The current phrasing feels
+      stilted and unidiomatic for a task prompt.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+format_instructions: 'Kaikissa geometrian tehtävissä:
+
+  1. Koordinaatit annetaan muodossa (x, y)
+
+  2. Desimaaliluvut pyöristetään kolmen desimaalin tarkkuuteen
+
+  3. Kulmien yhteydessä käytetään aste-merkkiä °
+
+  4. Vastaa antamalla pelkästään kulma, koordinaatit tai säde.
+
+  '
+orthocenter_templates:
+- Kolmiossa ABC, jonka kärkipisteiden koordinaatit ovat A={A}, B={B} ja C={C}, määritä kolmion ortokeskuksen
+  koordinaatit. {format_instructions}
+- Määritä kolmion ABC ortokeskus (korkeusjanojen leikkauspiste), kun kärjet ovat A={A}, B={B} ja C={C}.
+  {format_instructions}
+incircle_radius_templates:
+- Tarkastellaan kolmiota ABC, jonka kärkipisteiden koordinaatit ovat A={A}, B={B} ja C={C}. Laske kolmion
+  sisään piirretyn ympyrän säde. {format_instructions}
+- Määritä kolmion ABC sisään piirretyn ympyrän säde, kun kolmion kärjet ovat A={A}, B={B} ja C={C}. {format_instructions}
+angle_measure_templates:
+- Kolmiossa ABC, jonka kärkipisteiden koordinaatit ovat A={A}, B={B} ja C={C}, määritä kulman ABC suuruus
+  asteina. {format_instructions}
+- Määritä kolmion ABC kärjen B kulman suuruus asteina, kun kärjet ovat A={A}, B={B} ja C={C}. {format_instructions}

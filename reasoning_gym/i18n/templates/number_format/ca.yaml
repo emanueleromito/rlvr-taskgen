@@ -1,0 +1,109 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Catalan draft says 'el nombre {size}' but {size} is either 'size_largest' or
+      'size_smallest', which are not valid Catalan words. The placeholder {size} must be replaced by a
+      grammatical Catalan phrase like 'més gran' or 'més petit', but the template uses {size} literally,
+      which would produce ungrammatical output. In the examples, the placeholder {size} is correctly replaced,
+      suggesting the template expects substitution, but the draft as written includes {size} as raw text,
+      which is incorrect. The instruction must not contain {size} verbatim; it must use the appropriate
+      adjectival form. Therefore, the draft as provided is not a valid template because it would generate
+      ungrammatical sentences if {size} were not substituted. The use of {size} in the string makes it
+      invalid for direct use as a prompt.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'La teva tasca és escollir el nombre més gran/més petit entre diverses opcions.
+
+
+      La teva resposta ha de ser només el nombre d''interès, escrit amb un punt decimal (les comes dels
+      candidats són separadors de milers).
+
+
+      Ara, tria el nombre {size} dels següents candidats: {numbers}
+
+      '
+    to: 'La teva tasca és escollir el nombre més gran/més petit entre diverses opcions.
+
+
+      La teva resposta ha de ser només el nombre d''interès.
+
+
+      Ara, tria el nombre {size} dels següents candidats: {numbers}
+
+      '
+    reason: The Catalan draft adds 'escrit amb un punt decimal (les comes dels candidats són separadors
+      de milers)' which is not in the English source and changes the instruction by specifying output
+      format details not originally required. The original task does not require mentioning how the number
+      should be written in the output, only that it should be one of the candidates. This addition could
+      mislead the solver into thinking formatting is part of the task when it is not specified in the
+      source.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'La teva tasca és escollir el nombre més gran/més petit entre diverses opcions.
+
+
+      La teva resposta ha de ser només el nombre d''interès.
+
+
+      Ara, tria el nombre {size} dels següents candidats: {numbers}
+
+      '
+    to: 'La teva tasca és escollir el nombre més gran o més petit entre diverses opcions.
+
+
+      La teva resposta ha de ser només el nombre d''interès, un dels candidats presentats i escrit amb
+      un punt decimal (les comes en els candidats són separadors de milers).
+
+
+      Ara, tria el nombre {size} dels següents candidats: {numbers}
+
+      '
+    reason: 'The phrase ''nombre {size}'' is incorrect because {size} is being inserted as ''més gran''
+      or ''més petit'', but in Catalan, the correct form should be ''el més gran nombre'' or ''el més
+      petit nombre'' (adjective after noun is unnatural in this context). The current structure ''tria
+      el nombre més gran'' is acceptable, but the placeholder insertion breaks agreement: ''nombre més
+      gran'' is correct, yet the template mixes ''nombre {size}'' which results in ''nombre més gran''
+      — this works — but only by accident. However, the initial instruction says ''més gran/més petit''
+      while the final sentence uses only one value of {size}, which is correct. The real issue is in the
+      phrase ''nombre {size}'': while the resulting phrases in examples are grammatical (*nombre més gran*,
+      *nombre més petit*), the construction ''nombre més gran'' is less natural than ''nombre més gran''
+      — actually acceptable in spoken and written Catalan. However, the bigger issue is clarity: the instruction
+      must explicitly state that the answer must be one of the candidates and written with a decimal point,
+      as per task requirements. This is missing in both English and Catalan drafts, but the prompt says
+      it ''must say explicitly'' — and it doesn''t. Therefore, the Catalan draft fails to include a required
+      instruction: that the output must be one of the candidates, written with a decimal point (not scientific
+      notation or comma-separated). This omission changes the task. Hence, ''ok'' is false.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'La teva tasca és escollir el nombre més gran o més petit entre diverses opcions.
+
+
+  La teva resposta ha de ser només el nombre d''interès, un dels candidats presentats i escrit amb un
+  punt decimal (les comes en els candidats són separadors de milers).
+
+
+  Ara, tria el nombre {size} dels següents candidats: {numbers}
+
+  '
+size_largest: més gran
+size_smallest: més petit

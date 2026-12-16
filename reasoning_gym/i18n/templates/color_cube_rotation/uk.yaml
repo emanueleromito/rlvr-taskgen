@@ -1,0 +1,95 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    side_line: The example '- переду сторона червоний' shows incorrect word order and grammatical agreement.
+      In Ukrainian, adjectives must agree in gender, number, and case with the noun they modify. Here,
+      'червоний' (masculine nominative) does not agree with 'сторона' (feminine nominative), which requires
+      'червона'. Additionally, 'переду сторона' uses the wrong case; it should be 'передня сторона' (adjective
+      form) rather than a noun in dative. The correct pattern should be '- {color} {side} сторона' with
+      proper adjectival forms. The current draft fails to ensure grammatical correctness when values are
+      inserted.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, side_line.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: side_line
+    from: '- {side}: {color}'
+    to: '- {color} {side}'
+    reason: 'The format ''- {side}: {color}'' changes the structure compared to the English ''- a {color}
+      {side} side'', which expects an adjective-noun order. In Ukrainian, ''переду: червоний'' is unnatural
+      because it uses a noun in the genitive case followed by an adjective without a clear noun for the
+      adjective to modify. It should be something like ''червона грань зпереду'' or ''грань зпереду: червона''
+      to be grammatical and natural. The current form risks case and agreement issues.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: Вкажіть лише колір у відповіді, використовуючи слово з наведеного списку.
+    to: У відповіді вкажіть лише колір.
+    reason: The phrase 'використовуючи слово з наведеного списку' ('using a word from the provided list')
+      adds an instruction not present in the English original, which only asks for the color. This could
+      mislead the solver into thinking they must pick from a visible list, which may not be the case.
+      It should simply state to provide only the color.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: side_line
+    from: '- {color} {side}'
+    to: '- {side} сторона {color}'
+    reason: 'The phrase "- червоний переду" in the example is ungrammatical: ''переду'' is the wrong case
+      form; it should be ''перед'' (nominative) or ''передня'' (feminine adjective agreeing with ''сторона'',
+      which is implied). The draft "- {color} {side}" omits the word for ''side'' and forces an incorrect
+      word order and case usage. In Ukrainian, adjectives must agree in gender, number, and case with
+      the noun, but here the structure implies a noun is missing and agreement cannot be properly established.
+      The correct form should include ''сторона'' or use proper agreement between adjective and noun.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+intro: 'У куба є такі грані:'
+side_line: '- {side} сторона {color}'
+rotations:
+- Куб повертають так, щоб грань, яка раніше була з {side}, опинилася зверху.
+- Потім куб повертають, щоб грань з {side} стала верхньою.
+- Далі куб обертають, щоб грань з {side} опинилася зверху.
+- Тепер куб повертають так, щоб грань з {side} стала верхньою.
+- Нарешті, грань з {side} повертають так, щоб вона стала верхньою.
+question: Якого кольору тепер грань з {side} куба?
+answer_instruction: У відповіді вкажіть лише колір.
+colors:
+  red: червоний
+  green: зелений
+  blue: синій
+  yellow: жовтий
+  white: білий
+  orange: помаранчевий
+  purple: фіолетовий
+  pink: рожевий
+  brown: коричневий
+  gray: сірий
+  cyan: блакитний
+  magenta: пурпурний
+  gold: золотий
+  silver: срібний
+  indigo: індиго
+  violet: бузковий
+sides:
+  top: верху
+  right: правого боку
+  front: переду
+  left: лівого боку
+  back: заду
+  bottom: низу

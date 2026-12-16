@@ -1,0 +1,86 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    side_line: The phrase '{color} {side}-side' creates a noun phrase where the color and side name are
+      both used as adjectives modifying 'side', but in Norwegian, when specifying a colored side, the
+      color should be a noun in apposition or used with a preposition to avoid awkward compound formation.
+      Furthermore, in the example '- en rød front-side', 'front-side' mixes English 'side' with Norwegian,
+      which is inconsistent and unnatural. The correct form should use only Norwegian words and proper
+      noun structure. Using '{side}-side' repeats 'side' in English, which is not appropriate in a fully
+      Norwegian context. The correct term should be '- en {color} side på {side}' or similar, but as written,
+      it's unnatural and mixes languages.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: side_line.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: side_line
+    from: '- en {side}-side som er {color}'
+    to: '- {side} er {color}'
+    reason: '"- en {side}-side som er {color}" is unnatural because it uses ''side'' twice in a way that
+      feels redundant in Norwegian; ''side'' as a standalone noun for ''face'' of a cube is less common
+      than ''flate'' or simply using the position directly. Also, the structure implies an adjective agreement
+      that isn''t needed. A more natural phrasing would avoid ''side'' as a noun here.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: side_line
+    from: '- {side} er {color}'
+    to: '- en {color} {side}-side'
+    reason: The Norwegian draft '- {side} er {color}' changes the structure of the English source '- a
+      {color} {side} side' by reversing the word order and removing the article and noun 'side'. This
+      alters the form and could affect clarity. The original specifies a noun phrase (adjective + noun),
+      while the draft uses a full sentence. Also, in the example '- front er rød', 'front' is used as
+      a subject without an article or determiner, which is unnatural in Norwegian when referring to a
+      physical side. Should be something like '- den {color} {side}-siden' to match the structure and
+      grammar.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+intro: 'En terning har:'
+side_line: '- en {color} {side}-side'
+rotations:
+- Terningen roteres slik at siden som før var ved {side}, nå er på toppen.
+- Deretter roteres terningen for å bringe {side}-siden til toppen.
+- Etter det snus terningen slik at {side}-siden kommer på toppen.
+- Nå roteres terningen for å plassere {side}-siden på toppen.
+- Deretter roteres {side}-siden til å bli toppflaten.
+question: Hvilken farge har nå {side}-siden på terningen?
+answer_instruction: Oppgi kun fargen som ditt endelige svar, i formen gitt i listen.
+colors:
+  red: rød
+  green: grønn
+  blue: blå
+  yellow: gul
+  white: hvit
+  orange: oransje
+  purple: lilla
+  pink: rosa
+  brown: brun
+  gray: grå
+  cyan: cyan
+  magenta: magenta
+  gold: gull
+  silver: sølv
+  indigo: indigo
+  violet: fiolett
+sides:
+  top: topp
+  right: høyre
+  front: front
+  left: venstre
+  back: bak
+  bottom: bunn

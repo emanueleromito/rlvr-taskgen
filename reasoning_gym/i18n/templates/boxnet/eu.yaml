@@ -1,0 +1,424 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    agent_state_template: 'The Basque draft says ''elementu ikusi ditzaket'' (I can see items) which adds
+      ''elementu'' not in the English source, and the phrase ''egin ditzaket ekintzak: {actions}'' is
+      awkward and unnatural; it should be more like ''honako ekintzak egitea ditzaket: {actions}''. The
+      example shows incorrect word order and case usage with ''square[1.5, 1.5] karratuan nago'' — it
+      should be ''karratuan square[1.5, 1.5] nago'' or better, rephrased as ''square[1.5, 1.5] karratuan
+      nago'' is acceptable but the rest remains unnatural. The English source uses a neutral, declarative
+      tone; the Basque version feels clunky and does not match the natural register a teacher would use.'
+    question_template: 'In rule 1, ''Ekintza Bakarra Agente bakoitzeko'' incorrectly implies ''one action
+      forever per agent'' rather than ''at each time step'', which distorts the meaning. The phrase ''erantzun
+      osoa ekintza-planen zerrenda bat izan behar da'' in rules 1 and 4 is acceptable but repeated awkwardly.
+      In rule 4, ''Ekintza-planen Zerrenda'' is a poor translation of ''Sequential Action Planning'' —
+      it loses the idea of sequence over time and just names a list. The phrase ''Sartu agente bat ekintza-planean
+      soilik hurrengo pausuan egiteko lana badu'' is grammatically incorrect: ''lan'' should be ''lanik''
+      with the conditional, so it should be ''egiteko lanik badu''. Also, ''Oraingo kutxa eta agenteak
+      honakoak dira'' uses ''kutxa'' (singular) instead of ''kutxak'' (plural), which is ungrammatical
+      when referring to multiple boxes. These errors affect clarity and correctness in natural Basque.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: agent_state_template, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Zure lana agenteak sare moduko eremu batean gidatzea da, kutxa koloredunak dagozkien koloreko helburuetara
+      eramateko.
+
+      Agentzia bakoitzak 1x1 karratu bat hartzen du eta bere karratu barruan dauden objektuekin soilik
+      elkar eragiteko gai da. Agenteek kutxa bat ondoko karratura edo
+
+      dagokion koloreko helburu-karratura eraman dezakete. Karratu batek kutxa eta helburu bat baino gehiago
+      izan ditzake. Karratuak beren erdigunearen
+
+      koordenatuen bidez identifikatzen dira (adibidez, square[0.5, 0.5]). Ekintzak honela adierazten
+      dira: move(box_color, destination), non box_color kutxaren kolorea den eta
+
+      destination helburu berdina edo ondoko karratu bat izan daitekeen. Zure helburua ekintza-planen
+      sekuentzia bat sortzea da, agente bakoitzari kutxa guztiak
+
+      dagozkien koloreko helburuekin bat etortzeko modurik eraginkorrenean gidatzeko.
+
+
+      Ekintza-plana zehazterakoan jarraitu behar dituzun arauak:
+
+      1. Ekintza Bakarra Agente bakoitzeko: Esleitu ekintza bakarra agente bakoitzari aldi bakoitzean.
+      Hala ere, azken erantzuna ekintza-planen zerrenda bat izan behar da, hainbat pausutan.
+
+      2. Agenteen Gako Bakunak: Erabili gako bakun eta bereizgarriak agente bakoitzarentzat JSON formatuko
+      ekintza-planean. Gakoa agentearen koordenatuak izan behar dira, "Agent[x, y]" formatuan.
+
+      3. Kutxak Helburuekin Bat Etortzea Lehentasunez: Beti lehentasuna eman ekintzei kutxa bat bere helburuarekin
+      bat etortzea eragiten dutenak, kutxa bat ondoko karratura eramatearen gainetik.
+
+      4. Ekintza-planen Sekuentzia: Itzultzen den erantzun osoa ekintza-planen zerrenda bat izan behar
+      da hainbat pausutarako, ez soilik pausu bakarrerako plana.
+
+      5. Formatu Argia: Ziurtatu ekintza-plana JSON formatuan ondo egituratuta dagoela, agente bakoitzaren
+      ekintza gako-balio bikote gisa zehaztuta.
+
+      6. Gatazken Konponbidea: Ziurtatu ez dagoela bi agentek elkarren ekintzak oztopatzen dituzten ekintzak
+      esleitzen.
+
+      7. Eraginkortasunaren Optimizazioa: Saiatu kutxa guztiak beren helburuekin bat etortzeko behar diren
+      mugimenduen kopurua minimizatzen.
+
+
+      Hona hemen zure ekintza-planaren formatua:
+
+      Eman zure azken erantzuna ekintza-hiztegi zerrenda gisa.
+
+      Adibidez:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Sartu agente bat ekintza-planean soilik hurrengo pausuan egiteko lana badu.
+
+
+
+      Oraingo kutxa eta agenteak honakoak dira: {state_update_prompt}
+
+      '
+    to: '
+
+      Zure lana agenteak sare moduko eremu batean gidatzea da, kolorezko kutxak dagozkien koloreko helburuetara
+      eramateko.
+
+      Agentzia bakoitzak 1x1 karratu bat hartzen du eta bere karratu barruan dauden objektuekin soilik
+      elkar eragiteko gai da. Agenteek kutxa bat ondoko karratura edo
+
+      dagokion koloreko helburu-karratura eraman dezakete. Karratu batek kutxa eta helburu bat baino gehiago
+      izan ditzake. Karratuak beren erdigunearen
+
+      koordenatuen bidez identifikatzen dira (adibidez, square[0.5, 0.5]). Ekintzak honela adierazten
+      dira: move(box_color, destination), non box_color kutxaren kolorea den eta
+
+      destination helburu berdina edo ondoko karratu bat izan daitekeen. Zure helburua ekintza-planen
+      sekuentzia bat sortzea da, agente bakoitzari kutxa guztiak
+
+      dagozkien koloreko helburuekin bat etortzeko modurik eraginkorrenean gidatzeko.
+
+
+      Ekintza-plana zehazterakoan jarraitu behar dituzun arauak:
+
+      1. Ekintza Bakarra Agente bakoitzeko: Esleitu ekintza bakarra agente bakoitzari aldi bakoitzean.
+      Hala ere, erantzun osoa ekintza-planen zerrenda bat izan behar da, hainbat pausutarako.
+
+      2. Agenteen Gako Bakunak: Erabili gako bakun eta bereizgarriak agente bakoitzarentzat JSON formatuko
+      ekintza-planean. Gakoa agentearen koordenatuak izan behar dira, "Agent[x, y]" formatuan.
+
+      3. Kutxak Helburuekin Bat Etortzea Lehentasunez: Beti lehentasuna eman ekintzei kutxa bat bere helburuarekin
+      bat etortzea eragiten dutenak, kutxa bat ondoko karratura eramatearen gainetik.
+
+      4. Ekintza-planen Zerrenda: Erantzun osoa ekintza-planen zerrenda bat izan behar da hainbat pausutarako,
+      ez soilik pausu bakarrerako plana.
+
+      5. Formatu Argia: Ziurtatu ekintza-plana JSON formatuan ondo egituratuta dagoela, agente bakoitzaren
+      ekintza gako-balio bikote gisa zehaztuta.
+
+      6. Gatazken Konponbidea: Ziurtatu ez dagoela bi agentek elkarren ekintzak oztopatzen dituzten ekintzak
+      esleitzen.
+
+      7. Eraginkortasunaren Optimizazioa: Saiatu kutxa guztiak beren helburuekin bat etortzeko behar diren
+      mugimenduen kopurua minimizatzen.
+
+
+      Hona hemen zure ekintza-planaren formatua:
+
+      Eman zure azken erantzuna ekintza-hiztegi zerrenda gisa.
+
+      Adibidez:
+
+      ```json
+
+      [{{{{Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}}}},
+      {{{{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}}}, {{{{...}}}}...]
+
+      ```
+
+      Sartu agente bat ekintza-planean soilik hurrengo pausuan egiteko lana badu.
+
+
+
+      Oraingo kutxa eta agenteak honakoak dira: {state_update_prompt}
+
+      '
+    reason: 'The Basque draft uses ''sare moduko eremu'' which back-translates to ''grid-like area'',
+      but the original English says ''grid-like field''. While similar, ''field'' is more accurate in
+      context. More importantly, in rule 4, the Basque says ''itzultzen den erantzun osoa'' (the entire
+      returned answer) but the English requires ''the whole returned answer should be a list of action
+      plans for multiple steps'' — the Basque phrasing is slightly less precise and could be misinterpreted.
+      Also, in the example JSON, the Basque draft fails to double the curly braces properly: it uses `{...}`
+      instead of `{{...}}`, which would break Python str.format. This is critical because the prompt explicitly
+      warns: ''every literal curly brace in the JSON example must stay DOUBLED''. The incorrect use of
+      single braces in the example JSON makes this draft non-functional and thus invalid.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: agent_state_template
+    from: 'Agent[{row}, {column}]: square[{row}, {column}] karratuan nago, {items} ikusten ditut, egin
+      ditzaket {actions}
+
+      '
+    to: 'Agent[{row}, {column}]: square[{row}, {column}] karratuan nago, {items, plural, one {{# elementu}}
+      other {{# elementu}} ikusi ditzaket}, egin ditzaket ekintzak: {actions}
+
+      '
+    reason: 'The Basque draft uses ''ikusten ditut'' (I see) while the English original says ''I can observe''.
+      Although close, ''can observe'' implies capability, not just perception, and is part of a standardized
+      machine-readable format. More critically, the example shows a grammatical issue: with {items} =
+      [''target_green''], the Basque sentence becomes "[''target_green''] ikusten ditut" — the use of
+      ''ditut'' assumes plural direct object, but the list is parenthetical and not a syntactic noun phrase
+      in Basque. This creates an unnatural construction. Additionally, the phrase ''egin ditzaket {actions}''
+      when {actions} is an empty list ([]) results in ''egin ditzaket []'', which is ungrammatical and
+      awkward. The literal translation of Python lists into natural Basque syntax fails here. The template
+      must remain natural and grammatical with all possible placeholder values, including edge cases like
+      empty lists.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: agent_state_template
+    from: 'Agent[{row}, {column}]: square[{row}, {column}] karratuan nago, {items, plural, one {{# elementu}}
+      other {{# elementu}} ikusi ditzaket}, egin ditzaket ekintzak: {actions}
+
+      '
+    to: 'Agent[{row}, {column}]: square[{row}, {column}] karratuan nago, {items} elementu ikusi ditzaket,
+      egin ditzaket ekintzak: {actions}
+
+      '
+    reason: 'bad format string: bad plural block for ''items'' near '' ikusi ditzaket'': ''Agent[{row},
+      {column}]: square[{row}, {column}] karratuan nago, {items, plural, one {{# elementu}} other {{#
+      elementu}} ikusi ditzaket}, egin ditzaket ekintzak: {actions}\n'''
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Zure lana agenteak sare moduko eremu batean gidatzea da, kolorezko kutxak dagozkien koloreko helburuetara
+      eramateko.
+
+      Agentzia bakoitzak 1x1 karratu bat hartzen du eta bere karratu barruan dauden objektuekin soilik
+      elkar eragiteko gai da. Agenteek kutxa bat ondoko karratura edo
+
+      dagokion koloreko helburu-karratura eraman dezakete. Karratu batek kutxa eta helburu bat baino gehiago
+      izan ditzake. Karratuak beren erdigunearen
+
+      koordenatuen bidez identifikatzen dira (adibidez, square[0.5, 0.5]). Ekintzak honela adierazten
+      dira: move(box_color, destination), non box_color kutxaren kolorea den eta
+
+      destination helburu berdina edo ondoko karratu bat izan daitekeen. Zure helburua ekintza-planen
+      sekuentzia bat sortzea da, agente bakoitzari kutxa guztiak
+
+      dagozkien koloreko helburuekin bat etortzeko modurik eraginkorrenean gidatzeko.
+
+
+      Ekintza-plana zehazterakoan jarraitu behar dituzun arauak:
+
+      1. Ekintza Bakarra Agente bakoitzeko: Esleitu ekintza bakarra agente bakoitzari aldi bakoitzean.
+      Hala ere, erantzun osoa ekintza-planen zerrenda bat izan behar da, hainbat pausutarako.
+
+      2. Agenteen Gako Bakunak: Erabili gako bakun eta bereizgarriak agente bakoitzarentzat JSON formatuko
+      ekintza-planean. Gakoa agentearen koordenatuak izan behar dira, "Agent[x, y]" formatuan.
+
+      3. Kutxak Helburuekin Bat Etortzea Lehentasunez: Beti lehentasuna eman ekintzei kutxa bat bere helburuarekin
+      bat etortzea eragiten dutenak, kutxa bat ondoko karratura eramatearen gainetik.
+
+      4. Ekintza-planen Zerrenda: Erantzun osoa ekintza-planen zerrenda bat izan behar da hainbat pausutarako,
+      ez soilik pausu bakarrerako plana.
+
+      5. Formatu Argia: Ziurtatu ekintza-plana JSON formatuan ondo egituratuta dagoela, agente bakoitzaren
+      ekintza gako-balio bikote gisa zehaztuta.
+
+      6. Gatazken Konponbidea: Ziurtatu ez dagoela bi agentek elkarren ekintzak oztopatzen dituzten ekintzak
+      esleitzen.
+
+      7. Eraginkortasunaren Optimizazioa: Saiatu kutxa guztiak beren helburuekin bat etortzeko behar diren
+      mugimenduen kopurua minimizatzen.
+
+
+      Hona hemen zure ekintza-planaren formatua:
+
+      Eman zure azken erantzuna ekintza-hiztegi zerrenda gisa.
+
+      Adibidez:
+
+      ```json
+
+      [{{{{Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}}}},
+      {{{{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}}}, {{{{...}}}}...]
+
+      ```
+
+      Sartu agente bat ekintza-planean soilik hurrengo pausuan egiteko lana badu.
+
+
+
+      Oraingo kutxa eta agenteak honakoak dira: {state_update_prompt}
+
+      '
+    to: '
+
+      Zure lana agenteak sare moduko eremu batean gidatzea da, kolorezko kutxak dagozkien koloreko helburuetara
+      eramateko.
+
+      Agentzia bakoitzak 1x1 karratu bat hartzen du eta bere karratu barruan dauden objektuekin soilik
+      elkar eragiteko gai da. Agenteek kutxa bat ondoko karratura edo
+
+      dagokion koloreko helburu-karratura eraman dezakete. Karratu batek kutxa eta helburu bat baino gehiago
+      izan ditzake. Karratuak beren erdigunearen
+
+      koordenatuen bidez identifikatzen dira (adibidez, square[0.5, 0.5]). Ekintzak honela adierazten
+      dira: move(box_color, destination), non box_color kutxaren kolorea den eta
+
+      destination helburu berdina edo ondoko karratu bat izan daitekeen. Zure helburua ekintza-planen
+      sekuentzia bat sortzea da, agente bakoitzari kutxa guztiak
+
+      dagozkien koloreko helburuekin bat etortzeko modurik eraginkorrenean gidatzeko.
+
+
+      Ekintza-plana zehazterakoan jarraitu behar dituzun arauak:
+
+      1. Ekintza Bakarra Agente bakoitzeko: Esleitu ekintza bakarra agente bakoitzari aldi bakoitzean.
+      Hala ere, erantzun osoa ekintza-planen zerrenda bat izan behar da, hainbat pausutarako.
+
+      2. Agenteen Gako Bakunak: Erabili gako bakun eta bereizgarriak agente bakoitzarentzat JSON formatuko
+      ekintza-planean. Gakoa agentearen koordenatuak izan behar dira, "Agent[x, y]" formatuan.
+
+      3. Kutxak Helburuekin Bat Etortzea Lehentasunez: Beti lehentasuna eman ekintzei kutxa bat bere helburuarekin
+      bat etortzea eragiten dutenak, kutxa bat ondoko karratura eramatearen gainetik.
+
+      4. Ekintza-planen Zerrenda: Erantzun osoa ekintza-planen zerrenda bat izan behar da hainbat pausutarako,
+      ez soilik pausu bakarrerako plana.
+
+      5. Formatu Argia: Ziurtatu ekintza-plana JSON formatuan ondo egituratuta dagoela, agente bakoitzaren
+      ekintza gako-balio bikote gisa zehaztuta.
+
+      6. Gatazken Konponbidea: Ziurtatu ez dagoela bi agentek elkarren ekintzak oztopatzen dituzten ekintzak
+      esleitzen.
+
+      7. Eraginkortasunaren Optimizazioa: Saiatu kutxa guztiak beren helburuekin bat etortzeko behar diren
+      mugimenduen kopurua minimizatzen.
+
+
+      Hona hemen zure ekintza-planaren formatua:
+
+      Eman zure azken erantzuna ekintza-hiztegi zerrenda gisa.
+
+      Adibidez:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]": "move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]": "move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]": "move(box_blue, target_blue)", "Agent[2.5, 0.5]": "move..."}}, {{...}}...]
+
+      ```
+
+      Sartu agente bat ekintza-planean soilik hurrengo pausuan egiteko lana badu.
+
+
+
+      Oraingo kutxa eta agenteak honakoak dira: {state_update_prompt}
+
+      '
+    reason: 'The Basque draft has a critical formatting error in the JSON example: it uses tripled or
+      quadrupled curly braces (e.g., {{{{...}}}}) instead of the required doubled ones ({{...}}) for the
+      JSON code fence. Since the template is processed with Python str.format, literal braces must be
+      doubled ({{ and }}), but the draft incorrectly quadruples them in the example, which would break
+      the formatting when rendered. This violates the instruction that ''every literal curly brace in
+      the JSON example must stay DOUBLED''. Additionally, in the example output, the closing braces are
+      mismatched and malformed (e.g., ''}}}}...]'' instead of ''}}...]''). This makes the example syntactically
+      incorrect and misleading. Although the rest of the translation is accurate and natural, this error
+      would cause the solver to generate invalid JSON, failing the task.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: '
+
+  Zure lana agenteak sare moduko eremu batean gidatzea da, kolorezko kutxak dagozkien koloreko helburuetara
+  eramateko.
+
+  Agentzia bakoitzak 1x1 karratu bat hartzen du eta bere karratu barruan dauden objektuekin soilik elkar
+  eragiteko gai da. Agenteek kutxa bat ondoko karratura edo
+
+  dagokion koloreko helburu-karratura eraman dezakete. Karratu batek kutxa eta helburu bat baino gehiago
+  izan ditzake. Karratuak beren erdigunearen
+
+  koordenatuen bidez identifikatzen dira (adibidez, square[0.5, 0.5]). Ekintzak honela adierazten dira:
+  move(box_color, destination), non box_color kutxaren kolorea den eta
+
+  destination helburu berdina edo ondoko karratu bat izan daitekeen. Zure helburua ekintza-planen sekuentzia
+  bat sortzea da, agente bakoitzari kutxa guztiak
+
+  dagozkien koloreko helburuekin bat etortzeko modurik eraginkorrenean gidatzeko.
+
+
+  Ekintza-plana zehazterakoan jarraitu behar dituzun arauak:
+
+  1. Ekintza Bakarra Agente bakoitzeko: Esleitu ekintza bakarra agente bakoitzari aldi bakoitzean. Hala
+  ere, erantzun osoa ekintza-planen zerrenda bat izan behar da, hainbat pausutarako.
+
+  2. Agenteen Gako Bakunak: Erabili gako bakun eta bereizgarriak agente bakoitzarentzat JSON formatuko
+  ekintza-planean. Gakoa agentearen koordenatuak izan behar dira, "Agent[x, y]" formatuan.
+
+  3. Kutxak Helburuekin Bat Etortzea Lehentasunez: Beti lehentasuna eman ekintzei kutxa bat bere helburuarekin
+  bat etortzea eragiten dutenak, kutxa bat ondoko karratura eramatearen gainetik.
+
+  4. Ekintza-planen Zerrenda: Erantzun osoa ekintza-planen zerrenda bat izan behar da hainbat pausutarako,
+  ez soilik pausu bakarrerako plana.
+
+  5. Formatu Argia: Ziurtatu ekintza-plana JSON formatuan ondo egituratuta dagoela, agente bakoitzaren
+  ekintza gako-balio bikote gisa zehaztuta.
+
+  6. Gatazken Konponbidea: Ziurtatu ez dagoela bi agentek elkarren ekintzak oztopatzen dituzten ekintzak
+  esleitzen.
+
+  7. Eraginkortasunaren Optimizazioa: Saiatu kutxa guztiak beren helburuekin bat etortzeko behar diren
+  mugimenduen kopurua minimizatzen.
+
+
+  Hona hemen zure ekintza-planaren formatua:
+
+  Eman zure azken erantzuna ekintza-hiztegi zerrenda gisa.
+
+  Adibidez:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]": "move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]": "move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]": "move(box_blue, target_blue)", "Agent[2.5, 0.5]": "move..."}}, {{...}}...]
+
+  ```
+
+  Sartu agente bat ekintza-planean soilik hurrengo pausuan egiteko lana badu.
+
+
+
+  Oraingo kutxa eta agenteak honakoak dira: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: square[{row}, {column}] karratuan nago, {items} elementu
+  ikusi ditzaket, egin ditzaket ekintzak: {actions}
+
+  '

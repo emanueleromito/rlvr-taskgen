@@ -1,0 +1,117 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The French draft incorrectly generalizes the task as 'le plus grand ou le plus
+      petit' (largest OR smallest) in the first sentence, while the English source specifies 'largest/smallest'
+      to indicate that the task will ask for one or the other depending on {size}. This creates ambiguity.
+      Furthermore, the phrase '{size} nombre' in the third sentence does not agree in gender with 'nombre'
+      (masculine), which requires 'le plus [grand/petit] nombre' — but 'le plus petit' is correct while
+      'le plus grand' is correct too, so the issue is not agreement per se. However, the real problem
+      is that the placeholder {size} is expected to be either 'size_largest' or 'size_smallest', which
+      in French should render as 'le plus grand' or 'le plus petit'. The current draft assumes both are
+      always present, but the task is to pick either largest or smallest, not choose between them. Also,
+      the parenthetical instruction about decimal point and thousand separators is not in the original
+      English and adds information not present in the source, which violates fidelity. This addition,
+      while well-intentioned, changes the task by emphasizing formatting details not in the original.
+      Additionally, the examples show that the instruction now includes formatting guidance that wasn't
+      in the English source, making the French version more specific and thus not equivalent.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Votre tâche consiste à choisir le plus grand/le plus petit nombre parmi plusieurs propositions.
+
+
+      Vous ne devez indiquer que le nombre recherché.
+
+
+      Parmi les candidats suivants, sélectionnez {size} : {numbers}
+
+      '
+    to: 'Votre tâche consiste à sélectionner le nombre le plus grand ou le plus petit parmi plusieurs
+      propositions.
+
+
+      Vous ne devez indiquer que le nombre en question, écrit avec un point décimal.
+
+
+      Parmi les candidats suivants, sélectionnez le {size} nombre : {numbers}
+
+      '
+    reason: 'The phrase ''le plus grand/le plus petit'' in the first sentence creates ambiguity because
+      it presents both options simultaneously, while the task requires selecting either the largest or
+      smallest depending on {size}. The English source uses ''largest/smallest'' as a placeholder to be
+      replaced contextually, but the French draft does not handle this conditionality and instead lists
+      both forms literally, which could confuse the solver about whether both choices are active. This
+      inconsistency violates task clarity. Additionally, in the third sentence, ''{size}'' is inserted
+      as ''le plus grand'' or ''le plus petit'', but the article ''le'' causes a gender agreement issue
+      when placed after ''sélectionnez'', resulting in an awkward construction. A natural phrasing would
+      require restructuring, such as using ''nombre'' explicitly: ''sélectionnez le {size} nombre''. Furthermore,
+      the phrase ''le nombre recherché'' in the second paragraph back-translates correctly but may imply
+      ''the number we are looking for'' rather than ''the number in question'', potentially adding slight
+      interpretive bias. While minor, these issues collectively affect clarity and naturalness.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Votre tâche consiste à sélectionner le nombre le plus grand ou le plus petit parmi plusieurs
+      propositions.
+
+
+      Vous ne devez indiquer que le nombre en question, écrit avec un point décimal.
+
+
+      Parmi les candidats suivants, sélectionnez le {size} nombre : {numbers}
+
+      '
+    to: 'Votre tâche consiste à sélectionner le plus grand ou le plus petit nombre parmi plusieurs propositions.
+
+
+      Vous ne devez indiquer que le nombre en question, tel qu''il est écrit dans la liste (avec un point
+      décimal et sans reformater les séparateurs de milliers).
+
+
+      Parmi les candidats suivants, sélectionnez {size} nombre : {numbers}
+
+      '
+    reason: The French draft incorrectly uses 'le le plus grand' and 'le le plus petit' due to a double
+      article when {size} is replaced (e.g., 'le {size} nombre' becomes 'le le plus grand nombre'). This
+      is ungrammatical. The placeholder {size} is expected to be either 'le plus grand' or 'le plus petit',
+      so the template should not include an additional 'le'. The correct form should be 'sélectionnez
+      le {size} nombre' → 'sélectionnez le plus grand nombre', but with the current structure, it results
+      in a repeated article. Additionally, the instruction says 'écrit avec un point décimal' which is
+      correct, but the back-translation and original English emphasize that the answer must be one of
+      the candidates *as given*, including their notation — this nuance is slightly weakened in French,
+      though not lost. However, the grammatical error in the example outputs (double article) makes this
+      unacceptable.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Votre tâche consiste à sélectionner le plus grand ou le plus petit nombre parmi plusieurs
+  propositions.
+
+
+  Vous ne devez indiquer que le nombre en question, tel qu''il est écrit dans la liste (avec un point
+  décimal et sans reformater les séparateurs de milliers).
+
+
+  Parmi les candidats suivants, sélectionnez {size} nombre : {numbers}
+
+  '
+size_largest: le plus grand
+size_smallest: le plus petit

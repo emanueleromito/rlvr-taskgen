@@ -1,0 +1,215 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: day_question_templates[0], day_question_templates[1], day_question_templates[2],
+    day_question_templates[3], day_question_templates[4], day_question_templates[5], day_question_templates[6],
+    day_question_templates[7], day_question_templates[8], leap_year_note.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[0]
+    from: Responda com o nome do dia da semana (por exemplo, Monday, Tuesday, etc.).
+    to: Responda com o nome do dia da semana em inglês (por exemplo, Monday, Tuesday, etc.).
+    reason: The instruction says to answer with the Portuguese weekday name, but the scorer expects the
+      English name (e.g., 'Monday'). The phrase '(por exemplo, Monday, Tuesday, etc.)' incorrectly suggests
+      using English names, creating confusion. It should explicitly state to write the answer as the English
+      weekday name.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[1]
+    from: Indique o nome completo do dia da semana.
+    to: Indique o nome completo do dia da semana em inglês.
+    reason: The phrase 'nome completo do dia da semana' implies the full name in Portuguese, but the scorer
+      expects the English weekday name. The instruction does not specify that the answer must be in English,
+      which is required.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[2]
+    from: Diga o dia da semana (Monday a Sunday).
+    to: Diga o dia da semana em inglês (Monday a Sunday).
+    reason: The example range '(Monday a Sunday)' uses English names, but the instruction is in Portuguese.
+      This inconsistency may mislead the student. The instruction should clarify that the answer must
+      be given in English.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[3]
+    from: Forneça o nome completo do dia da semana.
+    to: Forneça o nome completo do dia da semana em inglês.
+    reason: 'Same issue: ''nome completo do dia da semana'' refers to the Portuguese name, but the scorer
+      expects English. No mention of answering in English.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[4]
+    from: Responda apenas com o nome do dia da semana.
+    to: Responda apenas com o nome do dia da semana em inglês.
+    reason: The instruction does not specify that the weekday name must be in English. The scorer requires
+      English names like 'Monday', not Portuguese.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[5]
+    from: Escreva o nome completo do dia da semana.
+    to: Escreva o nome completo do dia da semana em inglês.
+    reason: 'Same problem: ''nome completo do dia da semana'' refers to Portuguese. The instruction fails
+      to state that the answer must be in English.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[6]
+    from: Responda com o dia da semana (Monday a Sunday).
+    to: Responda com o dia da semana em inglês (Monday a Sunday).
+    reason: The range '(Monday a Sunday)' uses English, but the instruction doesn't specify that the answer
+      must be in English. This creates ambiguity.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[7]
+    from: Responda usando o nome completo do dia da semana.
+    to: Responda usando o nome completo do dia da semana em inglês.
+    reason: The phrase 'nome completo do dia da semana' implies Portuguese. The instruction must explicitly
+      require the English name.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[8]
+    from: Nomeie o dia da semana por extenso.
+    to: Nomeie o dia da semana em inglês por extenso.
+    reason: '''por extenso'' means ''in full'' in Portuguese, but the scorer expects the English name.
+      The instruction does not specify language, leading to potential error.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: leap_year_note
+    from: Responda com Yes ou No.
+    to: Responda com a palavra Yes ou No em inglês.
+    reason: 'The instruction says ''Responda com Yes ou No.'' but ''Yes'' and ''No'' are English words.
+      While the scorer expects English, the phrasing should be clearer to avoid confusion. However, since
+      it directly matches the required output and is unambiguous, it could be considered acceptable. But
+      strictly speaking, mixing English words in a Portuguese instruction without quotation or emphasis
+      is slightly unnatural. Still, given the context and exact match to scorer input, this is borderline.
+      However, to be safe and consistent with clarity expectations, we mark it as problematic: the instruction
+      should ideally say ''a palavra Yes ou No em inglês'' to be fully clear. Thus, ''ok'': false due
+      to insufficient clarity in language specification.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+weekday_names:
+- Segunda-feira
+- Terça-feira
+- Quarta-feira
+- Quinta-feira
+- Sexta-feira
+- Sábado
+- Domingo
+weekday_names_plural:
+- Segundas-feiras
+- Terças-feiras
+- Quartas-feiras
+- Quintas-feiras
+- Sextas-feiras
+- Sábados
+- Domingos
+month_names:
+- Janeiro
+- Fevereiro
+- Março
+- Abril
+- Maio
+- Junho
+- Julho
+- Agosto
+- Setembro
+- Outubro
+- Novembro
+- Dezembro
+ordinal_names:
+- primeiro
+- segundo
+- terceiro
+- quarto
+- último
+day_question_templates:
+- Responda com o nome do dia da semana em inglês (por exemplo, Monday, Tuesday, etc.).
+- Indique o nome completo do dia da semana em inglês.
+- Diga o dia da semana em inglês (Monday a Sunday).
+- Forneça o nome completo do dia da semana em inglês.
+- Responda apenas com o nome do dia da semana em inglês.
+- Escreva o nome completo do dia da semana em inglês.
+- Responda com o dia da semana em inglês (Monday a Sunday).
+- Responda usando o nome completo do dia da semana em inglês.
+- Nomeie o dia da semana em inglês por extenso.
+count_question_templates:
+- Responda com um número.
+- Forneça a contagem como um número.
+- Responda apenas com o número.
+- Escreva o número total.
+- Indique a contagem numericamente.
+- Diga a quantidade como um número.
+- Responda com o valor numérico.
+- Expresse a sua resposta como um número.
+offset_forward_templates:
+- 'Se hoje é {weekday}, {day} de {month} de {year}, que dia da semana será daqui a {offset, plural, one
+  {# dia} other {# dias}}? '
+- 'Partindo de {weekday}, {day} de {month} de {year}, qual dia da semana cairá após um salto de {offset,
+  plural, one {# dia} other {# dias}}? '
+- 'Conte {offset, plural, one {# dia} other {# dias}} a partir de {weekday}, {day} de {month} de {year}
+  — qual é o dia da semana? '
+offset_backward_templates:
+- 'Se hoje é {weekday}, {day} de {month} de {year}, que dia da semana era há {offset, plural, one {# dia}
+  other {# dias}}? '
+- 'Partindo de {weekday}, {day} de {month} de {year}, qual era o dia da semana {offset, plural, one {#
+  dia} other {# dias}} antes? '
+- 'Conte {offset, plural, one {# dia} other {# dias}} para trás a partir de {weekday}, {day} de {month}
+  de {year} — qual é o dia da semana? '
+weekday_of_date_templates:
+- Que dia da semana foi {day} de {month} de {year}?
+- Em que dia da semana caiu {day} de {month} de {year}?
+- Indique o dia da semana da data {date_numeric}.
+first_day_templates:
+- 'Se o primeiro dia do ano foi uma {first_day}, que dia da semana será {day} de {month}? '
+- 'Sabendo que 1 de Janeiro caiu numa {first_day}, que dia da semana ocorre em {day} de {month}? '
+- 'Num ano em que 1 de Janeiro é {first_day}, qual é o dia da semana de {day} de {month}? '
+recurring_event_templates:
+- 'Se uma reunião está marcada para a {ordinal} {weekday} de {month} de {year}, em que dia do mês ela
+  ocorre? '
+- 'Em {month} de {year}, se um evento se repete na {ordinal} {weekday}, qual é a data (dia do mês) do
+  evento? '
+- 'Determine o dia do mês da {ordinal} {weekday} em {month} de {year}. '
+recurring_event_note: Responda com -1 se o ordinal não existir no mês.
+count_days_templates:
+- 'Quantas {weekday_plural} há de {start_weekday}, {start_day} de {start_month} de {year} até {end_weekday},
+  {end_day} de {end_month} de {year} (inclusive ambas as datas)? '
+- 'Conte as ocorrências de {weekday} de {start_weekday}, {start_day} de {start_month} até {end_weekday},
+  {end_day} de {end_month} de {year} (incluindo as datas de início e fim). '
+- 'Entre {start_weekday}, {start_day} de {start_month} de {year} e {end_weekday}, {end_day} de {end_month}
+  de {year} (contando ambas as datas), quantas vezes ocorre {weekday}? '
+count_business_days_templates:
+- 'Quantos dias úteis (segunda a sexta-feira) há de {start_weekday}, {start_day} de {start_month} de {year}
+  até {end_weekday}, {end_day} de {end_month} de {year} (inclusive ambas as datas)? '
+- 'Conte os dias da semana (excluindo fins de semana) de {start_weekday}, {start_day} de {start_month}
+  até {end_weekday}, {end_day} de {end_month} de {year} (incluindo as datas de início e fim). '
+- 'Entre {start_weekday}, {start_day} de {start_month} de {year} e {end_weekday}, {end_day} de {end_month}
+  de {year} (contando ambas as datas), qual é o total de dias úteis (segunda a sexta-feira)? '
+leap_year_templates:
+- 'Determine se o ano {year} é bissexto. '
+- 'O ano {year} é bissexto? '
+- 'Diga-me se {year} é um ano bissexto. '
+leap_year_note: Responda com a palavra Yes ou No em inglês.

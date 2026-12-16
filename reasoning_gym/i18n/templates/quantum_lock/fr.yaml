@@ -1,0 +1,136 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    state_any: The French word 'toujours' means 'always', but the intended meaning is 'in any state' or
+      'regardless of state'. In context, 'any' refers to the light state, so 'any' should be translated
+      as 'n'importe quel état' or simply 'tout état'. Using 'toujours' incorrectly suggests temporal persistence
+      ('always') rather than state independence. The back-translation 'always' confirms this misinterpretation.
+      The examples show 'toujours' in isolation, which does not form a grammatical phrase in context (e.g.,
+      'quand toujours' is incorrect). Correct phrasing would be 'dans n'importe quel état' or 'tout état'.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: button_template, question_templates[0], state_any.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Vous avez devant vous des boutons, une lumière et un nombre. La lumière passe du rouge au vert
+      (et inversement) à chaque fois que vous appuyez sur un bouton. Chaque bouton effectue une opération
+      mathématique sur le nombre, mais cette opération peut dépendre de l’état de la lumière.
+
+      Vous devez appuyer sur la séquence la plus courte de boutons pour atteindre la valeur cible. Votre
+      réponse doit être une suite de boutons séparés par « → », par exemple : A → B → C
+
+
+      Départ : {initial_value} ({initial_state})
+
+      Cible : {target_value}
+
+      Boutons :
+
+      {buttons}'
+    to: 'Vous avez devant vous des boutons, une lumière et un nombre. La lumière alterne entre rouge et
+      verte à chaque appui sur un bouton. Chaque bouton effectue une opération mathématique sur le nombre,
+      mais cette opération peut dépendre de l’état de la lumière.
+
+      Vous devez appuyer sur la séquence la plus courte de boutons pour atteindre la valeur cible. Votre
+      réponse doit être une suite de boutons séparés par « → », par exemple : A → B → C
+
+
+      Départ : {initial_value} ({initial_state})
+
+      Cible : {target_value}
+
+      Boutons :
+
+      {buttons}'
+    reason: 'The French draft uses ''passe du rouge au vert (et inversement)'' which implies a unidirectional
+      toggle (from red to green and back), but the original English states that the light toggles between
+      red and green on every press, meaning it simply alternates without specifying initial direction
+      beyond starting red. The phrase ''et inversement'' is redundant and slightly misleading. More importantly,
+      in the examples, the color ''verte'' is used for green, but in the initial state it is given as
+      ''rouge'' (feminine agreement) — the noun ''lumière'' is feminine, so ''rouge'' is correct, but
+      ''verte'' must also be used consistently. However, the back-translation shows ''green'' correctly,
+      and the French uses ''verte'', which is grammatically correct. The real issue is in button_template:
+      ''quand la lumière est {state}'' — when {state}=''verte'', it becomes ''est verte'' (correct), but
+      when {state}=''rouge'', it''s ''est rouge'' (correct). However, for {state_any}, ''n’importe quel
+      état'' is acceptable but slightly wordy; more critically, in the button description, using ''quand
+      la lumière est n’importe quel état'' is awkward and unnatural in French. A more natural phrasing
+      would be ''dans n’importe quel état'' or ''quel que soit l’état de la lumière''. Thus, the phrase
+      ''quand la lumière est n’importe quel état'' is unnatural and should be ''dans n’importe quel état''.
+      Therefore, state_any’s French causes an unnatural construction in context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: button_template
+    from: '{name} : {operation} {value} (quand la lumière est {state})'
+    to: '{name} : {operation} {value} (dans {state})'
+    reason: 'The phrase ''quand la lumière est {state}'' becomes ungrammatical or unnatural when {state}
+      = ''n’importe quel état'': ''quand la lumière est n’importe quel état'' is incorrect French. It
+      should be ''dans n’importe quel état'' or ''quel que soit l’état de la lumière''. The current version
+      forces a literal translation that does not work syntactically.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: button_template
+    from: '{name} : {operation} {value} (dans {state})'
+    to: '{name} : {operation} {value} (quand {state})'
+    reason: The French preposition 'dans' is incorrect in this context. The phrase '(dans {state})' implies
+      'in state', but the intended meaning is 'when the light is {state}'. The correct natural phrasing
+      would be '(quand {state})' or '(lorsque {state})'. Using 'dans' suggests location rather than condition,
+      which changes the meaning and could mislead the solver.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: state_any
+    from: n’importe quel état
+    to: toujours
+    reason: 'The phrase ''n’importe quel état'' is grammatically correct but unnecessarily wordy and slightly
+      unnatural in this technical context. A more concise and natural phrasing would be ''n’importe quand''
+      or simply ''tous les états'', but the best fit for the context is ''dans tous les états'' or better
+      yet, to match the expected brevity, just ''tout état''. However, since the instruction requires
+      consistency with the state words ''rouge'' and ''verte'', using a full noun phrase like ''n’importe
+      quel état'' breaks parallelism. The expected form should be an adjective like ''rouge'', ''verte'',
+      so ''tout état'' or better ''n’importe quel'' alone would not match. The correct solution would
+      be a single-word or hyphenated form like ''tout-état'' or standard ''n’importe'' is too long. Best
+      practice: use ''tout état'' or better, redefine to use ''toujours'' (meaning ''always''), which
+      is commonly used in such puzzles. Thus, ''n’importe quel état'' is not the most appropriate choice
+      for consistency and register.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Vous avez devant vous des boutons, une lumière et un nombre. La lumière alterne entre rouge et verte
+  à chaque appui sur un bouton. Chaque bouton effectue une opération mathématique sur le nombre, mais
+  cette opération peut dépendre de l’état de la lumière.
+
+  Vous devez appuyer sur la séquence la plus courte de boutons pour atteindre la valeur cible. Votre réponse
+  doit être une suite de boutons séparés par « → », par exemple : A → B → C
+
+
+  Départ : {initial_value} ({initial_state})
+
+  Cible : {target_value}
+
+  Boutons :
+
+  {buttons}'
+button_template: '{name} : {operation} {value} (quand {state})'
+operation_add: Ajouter
+operation_subtract: Soustraire
+operation_multiply: Multiplier par
+state_red: rouge
+state_green: verte
+state_any: toujours

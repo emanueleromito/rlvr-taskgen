@@ -1,0 +1,66 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: incircle_radius_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: incircle_radius_templates[0]
+    from: Obravnavaj trikotnik ABC s koordinatami točk A={A}, B={B} in C={C}. Izračunaj polmer njegove
+      včrtane krožnice. {format_instructions}
+    to: Dani so trikotnik ABC s koordinatami točk A={A}, B={B} in C={C}. Izračunaj polmer njegove včrtane
+      krožnice. {format_instructions}
+    reason: '"Obravnavaj" is unnatural and too formal for an instructional prompt; a teacher would typically
+      use "Dani so trikotnik" or "Imamo trikotnik" instead. The verb "obravnavaj" (imperative) sounds
+      like a command to ''discuss'' or ''treat'' rather than ''consider'', and is not idiomatic in this
+      context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: incircle_radius_templates[0]
+    from: Dani so trikotnik ABC s koordinatami točk A={A}, B={B} in C={C}. Izračunaj polmer njegove včrtane
+      krožnice. {format_instructions}
+    to: Dan je trikotnik ABC s koordinatami točk A={A}, B={B} in C={C}. Izračunaj polmer njegove včrtane
+      krožnice. {format_instructions}
+    reason: The phrase 'Dani so trikotnik ABC' is grammatically incorrect. It should be 'Dan je trikotnik
+      ABC' (singular 'je' instead of plural 'so') to agree with the singular noun 'trikotnik'. This error
+      makes the sentence sound unnatural and would not be written by a native Slovenian speaker or teacher.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+format_instructions: 'Za vse geometrijske probleme:
+
+  1. Koordinate podaj v obliki (x, y)
+
+  2. Odgovore z decimalnimi števili zaokroži na 3 decimalke
+
+  3. Za kote uporabi znak za stopinje °
+
+  4. V odgovoru navedi samo kot, koordinate ali polmer.
+
+  '
+orthocenter_templates:
+- Dano imamo trikotnik ABC s koordinatami točk A={A}, B={B} in C={C}. Določi koordinate njegovega ortocentra.
+  {format_instructions}
+- Za trikotnik s oglišči A={A}, B={B} in C={C} ugotovi ortocenter (presečišče višin). {format_instructions}
+incircle_radius_templates:
+- Dan je trikotnik ABC s koordinatami točk A={A}, B={B} in C={C}. Izračunaj polmer njegove včrtane krožnice.
+  {format_instructions}
+- Določi polmer včrtane krožnice trikotnika ABC, katerega oglišča so A={A}, B={B} in C={C}. {format_instructions}
+angle_measure_templates:
+- V trikotniku ABC s koordinatami točk A={A}, B={B} in C={C} določi velikost kota ABC v stopinjah. {format_instructions}
+- Za trikotnik z oglišči A={A}, B={B} in C={C} izračunaj kot pri oglišču B v stopinjah. {format_instructions}

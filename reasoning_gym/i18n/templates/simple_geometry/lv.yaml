@@ -1,0 +1,206 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: 'The phrase ''ar {n_sides, plural, zero {# malām} one {# malu} other {# malām}}''
+      incorrectly uses the locative case ''malām'' for zero and other forms, but the construction ''dots
+      ... ar # malām'' (given with # sides) requires the instrumental or genitive case depending on context.
+      The correct form should be ''ar # malām'' only if it''s instrumental, but ''ar'' typically governs
+      the instrumental case, and ''malām'' (plural locative/instrumental) is acceptable here. However,
+      the plural form ''malām'' is used for both zero and other, which is incorrect because ''zero'' should
+      not appear in this context (n_sides is 3 to 6). Since {n_sides} is always at least 3, the plural
+      form ''malām'' is appropriate, but the inclusion of ''zero'' case is unnecessary and misleading.
+      Also, in the example with 3 sides: ''ar 3 malām'' is correct, but the plural handling is overcomplicated.
+      More importantly, the phrase ''pirmie {n_minus_1} iekšējie leņķi'' — when n_minus_1=1 — becomes
+      ''pirmie 1 iekšējie leņķi'', which is grammatically incorrect because ''pirmie'' (plural) clashes
+      with ''1'' (singular). The correct form should be ''pirmais 1 iekšējais leņķis'' for n_minus_1=1.
+      Hence, the plural agreement is broken in the Latvian draft when n_minus_1=1. Example: ''pirmie 2
+      iekšējie leņķi'' is correct, but ''pirmie 1 iekšējie leņķi'' would be wrong. Therefore, the pluralization
+      is not properly integrated with the noun phrase it modifies.'
+    question_templates[1]: 'The phrase ''ar {n_sides, plural, zero {# malām} one {# malu} other {# malām}}
+      malām'' is incorrect because it redundantly includes ''malām'' after the pluralized placeholder.
+      This results in ''ar 3 malām malām'' in the example, which is a grammatical error — ''malām'' appears
+      twice. The structure should be either ''ar # malām'' or the plural block should replace the entire
+      noun phrase, not add to it. The current form creates a double occurrence of the word ''malām'',
+      making it unnatural and incorrect. This is evident in the examples provided, where ''Izliekts daudzstūris
+      ar 3 malām malām'' clearly repeats ''malām''.'
+    question_templates[2]: The term '{n_sides}-stūri' is not standard Latvian. While 'daudzstūris' is
+      the correct word for polygon, the construction '{n_sides}-stūris' (e.g., '3-stūri') is not idiomatic
+      in Latvian. The correct term is 'trijstūris', 'četrstūris', etc., but forming a numeral compound
+      with a hyphen and 'stūri' is not natural in this context. Native Latvian would use 'izliektu trijstūri'
+      for triangle, not '3-stūri'. Although this might be understood, it's not how a teacher would phrase
+      it. Additionally, the phrase 'atlikušā leņķa' (remaining angle) drops 'iekšējā' (interior), which
+      is present in the source. While context may imply it, the original specifies 'interior angle', and
+      omitting it slightly reduces precision. However, the main issue is the unnatural 'n-stūri' construction.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Dots izliekts daudzstūris ar {n_sides, plural, zero {} one {# malu} other {# malām}}, kura
+      pirmās {n_minus_1, plural, zero {} one {# iekšējā leņķa} other {# iekšējo leņķu}} lielumi ir: {angle_list}.
+      Kāds ir atlikušā iekšējā leņķa lielums (grādos)?Atgriez tikai leņķi kā atbildi.Neuzrādiet mērvienības
+      atbildē.'
+    to: 'Dots izliekts daudzstūris ar {n_sides, plural, zero {} one {# malu} other {# malām}}, kura pirmie
+      {n_minus_1, plural, zero {} one {# iekšējais leņķis} other {# iekšējie leņķi}} ir: {angle_list}.
+      Kāds ir atlikušā iekšējā leņķa lielums?Atgriez tikai leņķi kā atbildi. Neuzrādiet mērvienības atbildē.'
+    reason: 'The phrase ''kura pirmās {n_minus_1} iekšējo leņķu lielumi ir'' uses the genitive plural
+      ''iekšējo leņķu'' which is correct, but the construction ''pirmās ... lielumi'' is awkward and unnatural
+      in Latvian. The word order and case agreement feel forced. A more natural phrasing would use ''pirmie
+      ... leņķi'' in nominative or restructure the sentence. Additionally, in the example with 3 sides,
+      ''ar 3 malām'' is incorrect — it should be ''ar 3 malām'' only if using dative, but ''ar 3 malām''
+      implies ''with 3 sides'' in a way that''s not standard; ''ar 3 malām'' is acceptable but ''ar 3
+      malām'' is not the best choice — ''ar 3 malām'' is dative plural, but the expected construction
+      is ''ar 3 malām'' (correct form) though ''malām'' is dative plural, which is acceptable after ''ar'',
+      but the adjective agreement is missing. However, the main issue is ''pirmās ... iekšējo leņķu''
+      — ''pirmās'' (feminine plural) does not agree with ''leņķu'' (masculine plural genitive). This is
+      a grammatical error: ''pirmās'' should be ''pirmos'' or rephrased. Hence, incorrect agreement: ''pirmās''
+      (feminine) cannot modify ''iekšējo leņķu'' (masculine).'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Izliektam daudzstūrim ir {n_sides, plural, zero {} one {# mala} other {# malas}}. Pirmo {n_minus_1,
+      plural, zero {} one {# iekšējā leņķa} other {# iekšējo leņķu}} lielumi ir: {angle_list}. Atrast
+      pēdējā iekšējā leņķa lielumu.Atgriez tikai leņķi kā atbildi.Neuzrādiet mērvienības atbildē.'
+    to: 'Izliekts daudzstūris, kam ir {n_sides, plural, zero {} one {# mala} other {# malas}}, un kura
+      pirmie {n_minus_1, plural, zero {} one {# iekšējais leņķis} other {# iekšējie leņķi}} ir: {angle_list}.
+      Atrast pēdējā iekšējā leņķa lielumu.Atgriez tikai leņķi kā atbildi. Neuzrādiet mērvienības atbildē.'
+    reason: 'The phrase ''Izliektam daudzstūrim ir {n_sides} malas'' uses nominative plural ''malas''
+      after ''ir'', which is correct for ''there is/are'' constructions with plural subjects. However,
+      the issue is in the example: ''Izliektam daudzstūrim ir 3 malas'' — here, ''malas'' is nominative
+      plural, but the subject of ''ir'' should be in nominative, and ''daudzstūrim'' is dative, which
+      is incorrect. The correct construction would be ''Izliekts daudzstūris ir ar {n_sides} malām'' or
+      ''...tam ir...'', but ''Izliektam daudzstūrim ir'' treats ''daudzstūrim'' as dative, implying ''to
+      the polygon there are sides'', which is not standard in Latvian. It should be ''Izliekts daudzstūris
+      ar {n_sides} malām'' or ''Izliektam daudzstūrim ir {n_sides} malas'' — this latter form is actually
+      acceptable in spoken Latvian, but formally, the dative subject construction is marginal. More critically,
+      ''Pirmo {n_minus_1} iekšējo leņķu lielumi ir'' — ''Pirmo'' is genitive plural, modifying ''iekšējo
+      leņķu'', which is correct, but ''pirmo'' should be ''pirmie'' if it''s nominative subject. Actually,
+      ''lielumi'' is the subject, so ''pirmo iekšējo leņķu'' is genitive attribute — correct. But ''Pirmo
+      2 iekšējo leņķu lielumi ir'' — ''pirmo'' is genitive plural, which is correct. However, the verb
+      ''ir'' agrees with plural ''lielumi'', which is correct. Still, the construction ''Izliektam daudzstūrim
+      ir 3 malas'' is awkward — better would be ''Izliekts daudzstūris, kuram ir 3 malas''. So, while
+      not entirely wrong, the register is slightly off and could mislead. But the main flaw is minor.
+      However, upon closer inspection, ''Izliektam daudzstūrim ir 3 malas'' is acceptable in Latvian (dative
+      subject with ''ir''), so this might be acceptable. But in formal writing, it''s better avoided.
+      Still, it''s used. The bigger issue is in agreement: ''pirmo {n_minus_1} iekšējo leņķu'' — when
+      n_minus_1=1, it becomes ''pirmo 1 iekšējā leņķa'', but in the draft, it uses ''one {# iekšējā leņķa}''
+      which is correct genitive singular. So it handles singular correctly. Overall, this one is borderline,
+      but the construction is acceptable. However, the instruction ''Atrast'' is imperative singular,
+      which is acceptable for general instructions. So perhaps it''s ok. But let''s compare to the first
+      one. Actually, this one is better. But in the example, ''Izliektam daudzstūrim ir 3 malas'' — ''malas''
+      is correct nominative plural. ''Izliektam'' is dative, which is acceptable with ''ir'' for possession.
+      So this might be acceptable. But in standard Latvian, ''tam ir'' is preferred. However, it''s not
+      incorrect. So perhaps ok. But let''s see the third one.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Aplūko izliektu {n_sides, plural, zero {} one {#-stūri} other {#-stūri}}, kura pirmo {n_minus_1,
+      plural, zero {} one {# iekšējā leņķa} other {# iekšējo leņķu}} lielumi ir: {angle_list}. Noteikt
+      atlikušā leņķa lielumu.Atgriez tikai leņķi kā atbildi.Neuzrādiet mērvienības atbildē.'
+    to: 'Aplūko izliektu daudzstūri ar {n_sides, plural, zero {} one {# malu} other {# malām}}, kura pirmie
+      {n_minus_1, plural, zero {} one {# iekšējais leņķis} other {# iekšējie leņķi}} ir: {angle_list}.
+      Noteikt atlikušā leņķa lielumu.Atgriez tikai leņķi kā atbildi. Neuzrādiet mērvienības atbildē.'
+    reason: The word '{n_sides}-stūri' is formed by appending '-stūri' to a number, which is not standard
+      in Latvian. While 'trīsstūris', 'četrstūris' are common, forms like '5-stūris' or '6-stūris' are
+      not used in Latvian; instead, 'daudzstūris ar 5 malām' is preferred. The construction '5-stūri'
+      is artificial and not natural Latvian. It's understandable, but a teacher would not write it that
+      way. Hence, unnatural and incorrect register. The rest is acceptable, but this key term is problematic.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Dots izliekts daudzstūris ar {n_sides, plural, zero {} one {# malu} other {# malām}}, kura
+      pirmie {n_minus_1, plural, zero {} one {# iekšējais leņķis} other {# iekšējie leņķi}} ir: {angle_list}.
+      Kāds ir atlikušā iekšējā leņķa lielums?Atgriez tikai leņķi kā atbildi. Neuzrādiet mērvienības atbildē.'
+    to: 'Dots izliekts daudzstūris ar {n_sides, plural, zero {# malām} one {# malu} other {# malām}},
+      kura pirmie {n_minus_1, plural, zero {# iekšējie leņķi} one {# iekšējais leņķis} other {# iekšējie
+      leņķi}} ir: {angle_list}. Kāds ir atlikušā iekšējā leņķa lielums grādos? Atgrieziet tikai leņķi
+      kā atbildi. Neuzrādiet mērvienības atbildē.'
+    reason: 'The phrase ''ar {n_sides, plural, zero {} one {# malu} other {# malām}}'' uses the dative
+      case ''malām'' (sides) which is incorrect here; it should be the instrumental case ''ar # malām''
+      meaning ''with # sides'', but in Latvian, the correct construction is ''ar # malu'' for singular
+      and ''ar # malām'' for plural — however, the preposition ''ar'' requires the instrumental case,
+      and while ''malām'' is dative, the correct instrumental plural of ''mala'' is ''malām'' (same form
+      as dative in this case). But the bigger issue is agreement: ''dots izliekts daudzstūris ar 3 malām''
+      — ''ar 3 malām'' literally means ''with 3 sides'', but ''malām'' is plural and correct for 3, yet
+      the phrasing ''ar # malām'' is not idiomatic in this context. The natural way is ''ar # malām''
+      only if the number is plural, but the plural block uses ''other {# malām}'' which is correct for
+      n>1. However, ''ar 3 malām'' is grammatically correct but slightly unnatural; native phrasing tends
+      to use ''ar # malām'' only when emphasizing ''sides'', but here it''s acceptable. However, the main
+      issue is in the example: ''dots izliekts daudzstūris ar 3 malām'' — ''malām'' is plural, but ''3
+      malām'' is correct. Still, the bigger problem is that ''atlikušā iekšējā leņķa'' uses the genitive
+      singular, which is correct, but the instruction ''Kāds ir atlikušā iekšējā leņķa lielums?'' is worded
+      passively and slightly awkward. More critically, the back-translation shows ''remaining interior
+      angle'', but the original English says ''remaining interior angle (in degrees)'', which is missing
+      in the Latvian, but the instruction about units is separate, so it''s acceptable. However, the phrase
+      ''Atgriez tikai leņķi kā atbildi'' uses imperative ''Atgriez'' (singular informal), which is inappropriate
+      in instructional text — should be formal or neutral. It should be ''Atgrieziet'' or rephrased impersonally.
+      This register error makes it unsuitable for a formal task prompt.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: 'Izliekts daudzstūris, kam ir {n_sides, plural, zero {} one {# mala} other {# malas}}, un kura
+      pirmie {n_minus_1, plural, zero {} one {# iekšējais leņķis} other {# iekšējie leņķi}} ir: {angle_list}.
+      Atrast pēdējā iekšējā leņķa lielumu.Atgriez tikai leņķi kā atbildi. Neuzrādiet mērvienības atbildē.'
+    to: 'Izliekts daudzstūris ar {n_sides, plural, zero {# malām} one {# malu} other {# malām}} malām.
+      Tā pirmo {n_minus_1, plural, zero {# iekšējo leņķu} one {# iekšējā leņķa} other {# iekšējo leņķu}}
+      lielumi ir: {angle_list}. Nosakiet pēdējā iekšējā leņķa lielumu. Atgrieziet tikai leņķi kā atbildi.
+      Neuzrādiet mērvienības atbildē.'
+    reason: 'The sentence ''Izliekts daudzstūris, kam ir {n_sides} malas'' — for n_sides=3, ''3 malas''
+      is nominative plural, which is correct, but the construction ''kam ir # malas'' is acceptable. However,
+      the main issue is the verb ''Atrast'' (infinitive) used as a command. In Latvian, task prompts typically
+      use imperative or a full sentence. Using an infinitive like ''Atrast pēdējā iekšējā leņķa lielumu''
+      is unnatural and ungrammatical in this context — it should be ''Nosakiet'' or ''Apreiķiniet''. The
+      use of infinitive for instruction is incorrect register. Additionally, ''Atgriez'' again uses singular
+      informal imperative; should be ''Atgrieziet'' or rephrased. These register issues make the draft
+      unsuitable.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Aplūko izliektu daudzstūri ar {n_sides, plural, zero {} one {# malu} other {# malām}}, kura
+      pirmie {n_minus_1, plural, zero {} one {# iekšējais leņķis} other {# iekšējie leņķi}} ir: {angle_list}.
+      Noteikt atlikušā leņķa lielumu.Atgriez tikai leņķi kā atbildi. Neuzrādiet mērvienības atbildē.'
+    to: 'Aplūkojiet izliektu {n_sides}-stūri, kura pirmie {n_minus_1, plural, zero {# iekšējie leņķi}
+      one {# iekšējais leņķis} other {# iekšējie leņķi}} ir: {angle_list}. Nosakiet atlikušā leņķa lielumu.
+      Atgrieziet tikai leņķi kā atbildi. Neuzrādiet mērvienības atbildē.'
+    reason: The verb 'Aplūko' is imperative singular informal (equivalent to 'Look at'), which is inappropriate
+      for a formal task prompt — should be 'Aplūkojiet' (plural/formal) or rephrased impersonally. Using
+      'Aplūko' gives a childish or commanding tone, not suitable for academic context. Also, 'Noteikt'
+      is an infinitive used as a command, which is incorrect syntax — should be 'Nosakiet' (imperative).
+      The phrase 'atlikušā leņķa' drops 'iekšējā', which is acceptable if context is clear, but since
+      the earlier part specifies 'iekšējie leņķi', it's okay. However, the use of informal imperative
+      and infinitive verbs in instructions makes the register wrong. Also, 'Atgriez' again uses singular
+      informal — consistent error across templates.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 3
+question_templates:
+- 'Dots izliekts daudzstūris ar {n_sides, plural, zero {# malām} one {# malu} other {# malām}}, kura pirmie
+  {n_minus_1, plural, zero {# iekšējie leņķi} one {# iekšējais leņķis} other {# iekšējie leņķi}} ir: {angle_list}.
+  Kāds ir atlikušā iekšējā leņķa lielums grādos? Atgrieziet tikai leņķi kā atbildi. Neuzrādiet mērvienības
+  atbildē.'
+- 'Izliekts daudzstūris ar {n_sides, plural, zero {# malām} one {# malu} other {# malām}} malām. Tā pirmo
+  {n_minus_1, plural, zero {# iekšējo leņķu} one {# iekšējā leņķa} other {# iekšējo leņķu}} lielumi ir:
+  {angle_list}. Nosakiet pēdējā iekšējā leņķa lielumu. Atgrieziet tikai leņķi kā atbildi. Neuzrādiet mērvienības
+  atbildē.'
+- 'Aplūkojiet izliektu {n_sides}-stūri, kura pirmie {n_minus_1, plural, zero {# iekšējie leņķi} one {#
+  iekšējais leņķis} other {# iekšējie leņķi}} ir: {angle_list}. Nosakiet atlikušā leņķa lielumu. Atgrieziet
+  tikai leņķi kā atbildi. Neuzrādiet mērvienības atbildē.'

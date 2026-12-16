@@ -1,0 +1,149 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    animal_one.beetle: The plural form 'buba' in the 'other' category is incorrect; it should be 'bube'
+      for numbers greater than 1. The current form 'buba' is only correct for singular (1), but used incorrectly
+      for 'other' (which includes plural counts like 12), leading to a mismatch in number agreement. Example
+      '12 buba' is ungrammatical in Croatian; it should be '12 bube'.
+    animal_other.beetle: The singular form 'buba' is used in the 'one' category, which is correct, but
+      the 'few' and 'other' categories both use 'buba' incorrectly. For 'few' and 'other', the plural
+      'bube' should be used. The current form results in ungrammatical output like '12 buba' instead of
+      '12 bube'. The plural block does not correctly reflect Croatian declension rules for numbers.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: animal_one.beetle, animal_other.beetle.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.beetle
+    from: '{count, plural, one {{count} kornjaš} few {{count} kornjaša} other {{count} kornjaša}}'
+    to: '{count, plural, one {{count} bubamara} few {{count} bubamare} other {{count} bubamara}}'
+    reason: '''kornjaš'' is not the correct translation for ''beetle''; ''kornjaš'' means ''turtle'' or
+      ''tortoise'' in Croatian. The correct word for ''beetle'' is ''bubamar'' or more specifically ''bubamara''
+      (feminine noun). Using ''kornjaš'' is a serious error as it refers to a completely different animal.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.beetle
+    from: '{count, plural, one {{count} kornjaš} few {{count} kornjaša} other {{count} kornjaša}}'
+    to: '{count, plural, one {{count} bubamara} few {{count} bubamare} other {{count} bubamara}}'
+    reason: 'Same error as animal_one.beetle: ''kornjaš'' means ''turtle'', not ''beetle''. The correct
+      translation for ''beetle'' is ''bubamara''. Using ''kornjaš'' is incorrect and misleading.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.beetle
+    from: '{count, plural, one {{count} bubamara} few {{count} bubamare} other {{count} bubamara}}'
+    to: '{count, plural, one {{count} buba} few {{count} bube} other {{count} buba}}'
+    reason: The Croatian word 'bubamara' means 'ladybug', not 'beetle'. This is a wrong meaning; the correct
+      general term for 'beetle' in Croatian is 'buba' or more specifically 'tvrdokrilac'. Using 'bubamara'
+      inaccurately narrows the animal to a specific type (ladybug), which does not match the English source.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.beetle
+    from: '{count, plural, one {{count} bubamara} few {{count} bubamare} other {{count} bubamara}}'
+    to: '{count, plural, one {{count} buba} few {{count} bube} other {{count} buba}}'
+    reason: The Croatian word 'bubamara' means 'ladybug', not 'beetles'. This is a wrong meaning; the
+      intended animal is 'beetle' in general, which should be translated as 'buba' or 'tvrdokrilac'. The
+      use of 'bubamara' is too specific and incorrect in this context.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: 'Tvoj je zadatak izračunati ukupan broj nogu kada je dan popis životinja.
+
+
+  Koliko ukupno ima nogu ako imaš {animals}?
+
+  '
+animal_separator: ', '
+animal_one:
+  snake: '{count, plural, one {{count} zmija} few {{count} zmije} other {{count} zmija}}'
+  sea slug: '{count, plural, one {{count} morski puž} few {{count} morska puža} other {{count} morskih
+    puževa}}'
+  jellyfish: '{count, plural, one {{count} meduza} few {{count} meduze} other {{count} meduza}}'
+  flatworm: '{count, plural, one {{count} ploštić} few {{count} ploštića} other {{count} ploštića}}'
+  leech: '{count, plural, one {{count} pijavica} few {{count} pijavice} other {{count} pijavica}}'
+  chicken: '{count, plural, one {{count} kokoš} few {{count} kokoši} other {{count} kokoši}}'
+  bird: '{count, plural, one {{count} ptica} few {{count} ptice} other {{count} ptica}}'
+  human: '{count, plural, one {{count} čovjek} few {{count} čovjeka} other {{count} ljudi}}'
+  duck: '{count, plural, one {{count} patka} few {{count} patke} other {{count} pataka}}'
+  dog: '{count, plural, one {{count} pas} few {{count} psa} other {{count} pasa}}'
+  cat: '{count, plural, one {{count} mačka} few {{count} mačke} other {{count} mačaka}}'
+  cow: '{count, plural, one {{count} krava} few {{count} krave} other {{count} krava}}'
+  horse: '{count, plural, one {{count} konj} few {{count} konja} other {{count} konja}}'
+  lion: '{count, plural, one {{count} lav} few {{count} lava} other {{count} lavova}}'
+  elephant: '{count, plural, one {{count} slon} few {{count} slona} other {{count} slonova}}'
+  giraffe: '{count, plural, one {{count} žirafa} few {{count} žirafe} other {{count} žirafa}}'
+  tiger: '{count, plural, one {{count} tigar} few {{count} tigra} other {{count} tigrova}}'
+  deer: '{count, plural, one {{count} jelen} few {{count} jelena} other {{count} jelena}}'
+  sheep: '{count, plural, one {{count} ovca} few {{count} ovce} other {{count} ovaca}}'
+  starfish: '{count, plural, one {{count} zvjezdača} few {{count} zvjezdače} other {{count} zvjezdača}}'
+  insect: '{count, plural, one {{count} kukac} few {{count} kukca} other {{count} kukaca}}'
+  ant: '{count, plural, one {{count} mrav} few {{count} mrava} other {{count} mrava}}'
+  butterfly: '{count, plural, one {{count} leptir} few {{count} leptira} other {{count} leptira}}'
+  beetle: '{count, plural, one {{count} buba} few {{count} bube} other {{count} buba}}'
+  bee: '{count, plural, one {{count} pčela} few {{count} pčele} other {{count} pčela}}'
+  wasp: '{count, plural, one {{count} osa} few {{count} ose} other {{count} osa}}'
+  grasshopper: '{count, plural, one {{count} skakavac} few {{count} skakavca} other {{count} skakavaca}}'
+  cricket: '{count, plural, one {{count} cvrčak} few {{count} cvrčka} other {{count} cvrčaka}}'
+  cockroach: '{count, plural, one {{count} žohar} few {{count} žohara} other {{count} žohara}}'
+  praying mantis: '{count, plural, one {{count} bogomoljka} few {{count} bogomoljke} other {{count} bogomoljaka}}'
+  firefly: '{count, plural, one {{count} krijesnica} few {{count} krijesnice} other {{count} krijesnica}}'
+  spider: '{count, plural, one {{count} pauk} few {{count} pauka} other {{count} paukova}}'
+  scorpion: '{count, plural, one {{count} škorpion} few {{count} škorpiona} other {{count} škorpiona}}'
+  crab: '{count, plural, one {{count} rak} few {{count} raka} other {{count} rakova}}'
+  lobster: '{count, plural, one {{count} jastog} few {{count} jastoga} other {{count} jastoga}}'
+  shrimp: '{count, plural, one {{count} kozica} few {{count} kozice} other {{count} kozica}}'
+  woodlouse: '{count, plural, one {{count} mokrica} few {{count} mokrice} other {{count} mokrica}}'
+animal_other:
+  snake: '{count, plural, one {{count} zmija} few {{count} zmije} other {{count} zmija}}'
+  sea slug: '{count, plural, one {{count} morski puž} few {{count} morska puža} other {{count} morskih
+    puževa}}'
+  jellyfish: '{count, plural, one {{count} meduza} few {{count} meduze} other {{count} meduza}}'
+  flatworm: '{count, plural, one {{count} ploštić} few {{count} ploštića} other {{count} ploštića}}'
+  leech: '{count, plural, one {{count} pijavica} few {{count} pijavice} other {{count} pijavica}}'
+  chicken: '{count, plural, one {{count} kokoš} few {{count} kokoši} other {{count} kokoši}}'
+  bird: '{count, plural, one {{count} ptica} few {{count} ptice} other {{count} ptica}}'
+  human: '{count, plural, one {{count} čovjek} few {{count} čovjeka} other {{count} ljudi}}'
+  duck: '{count, plural, one {{count} patka} few {{count} patke} other {{count} pataka}}'
+  dog: '{count, plural, one {{count} pas} few {{count} psa} other {{count} pasa}}'
+  cat: '{count, plural, one {{count} mačka} few {{count} mačke} other {{count} mačaka}}'
+  cow: '{count, plural, one {{count} krava} few {{count} krave} other {{count} krava}}'
+  horse: '{count, plural, one {{count} konj} few {{count} konja} other {{count} konja}}'
+  lion: '{count, plural, one {{count} lav} few {{count} lava} other {{count} lavova}}'
+  elephant: '{count, plural, one {{count} slon} few {{count} slona} other {{count} slonova}}'
+  giraffe: '{count, plural, one {{count} žirafa} few {{count} žirafe} other {{count} žirafa}}'
+  tiger: '{count, plural, one {{count} tigar} few {{count} tigra} other {{count} tigrova}}'
+  deer: '{count, plural, one {{count} jelen} few {{count} jelena} other {{count} jelena}}'
+  sheep: '{count, plural, one {{count} ovca} few {{count} ovce} other {{count} ovaca}}'
+  starfish: '{count, plural, one {{count} zvjezdača} few {{count} zvjezdače} other {{count} zvjezdača}}'
+  insect: '{count, plural, one {{count} kukac} few {{count} kukca} other {{count} kukaca}}'
+  ant: '{count, plural, one {{count} mrav} few {{count} mrava} other {{count} mrava}}'
+  butterfly: '{count, plural, one {{count} leptir} few {{count} leptira} other {{count} leptira}}'
+  beetle: '{count, plural, one {{count} buba} few {{count} bube} other {{count} buba}}'
+  bee: '{count, plural, one {{count} pčela} few {{count} pčele} other {{count} pčela}}'
+  wasp: '{count, plural, one {{count} osa} few {{count} ose} other {{count} osa}}'
+  grasshopper: '{count, plural, one {{count} skakavac} few {{count} skakavca} other {{count} skakavaca}}'
+  cricket: '{count, plural, one {{count} cvrčak} few {{count} cvrčka} other {{count} cvrčaka}}'
+  cockroach: '{count, plural, one {{count} žohar} few {{count} žohara} other {{count} žohara}}'
+  praying mantis: '{count, plural, one {{count} bogomoljka} few {{count} bogomoljke} other {{count} bogomoljaka}}'
+  firefly: '{count, plural, one {{count} krijesnica} few {{count} krijesnice} other {{count} krijesnica}}'
+  spider: '{count, plural, one {{count} pauk} few {{count} pauka} other {{count} paukova}}'
+  scorpion: '{count, plural, one {{count} škorpion} few {{count} škorpiona} other {{count} škorpiona}}'
+  crab: '{count, plural, one {{count} rak} few {{count} raka} other {{count} rakova}}'
+  lobster: '{count, plural, one {{count} jastog} few {{count} jastoga} other {{count} jastoga}}'
+  shrimp: '{count, plural, one {{count} kozica} few {{count} kozice} other {{count} kozica}}'
+  woodlouse: '{count, plural, one {{count} mokrica} few {{count} mokrice} other {{count} mokrica}}'

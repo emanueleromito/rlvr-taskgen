@@ -1,0 +1,73 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'ordladdern' incorrectly uses the definite form 'laddern' (the ladder)
+      when the source refers to the specific word transformation task, not a physical ladder. The correct
+      term should be 'ordladda' without the definite article or suffix. Additionally, 'svenskt ord' contradicts
+      the instruction since the original specifies 'English word', but the task context implies the target
+      language should be named — however, in this case, Swedish was specified incorrectly as the language
+      for valid words, which may be wrong if the actual task language is English. Given the instruction
+      requires naming the target language, if the target language is actually English, then 'svenskt ord'
+      is factually wrong. Even if the target were Swedish, 'ordladdern' remains unnatural.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Gör en ordstege från ''{start}'' till ''{end}'' genom att ändra en bokstav i taget.
+
+      Svara med en kommaavdelad följd av ord i versaler utan mellanslag.
+
+      Varje steg måste vara ett giltigt svenskt ord.'
+    to: 'Förvandla ordstegen ''{start}'' till ''{end}'' genom att ändra en bokstav i taget.
+
+      Svara med en kommaavgränsad följd av ord i versaler utan mellanslag.
+
+      Varje steg måste vara ett giltigt ord på målspråket.'
+    reason: The Swedish draft incorrectly specifies 'svenskt ord' (Swedish word) instead of the target
+      language, which may not be Swedish. The instruction should refer to the target language of the words
+      '{start}' and '{end}', not specifically Swedish, to match the English source that says 'English
+      word' as a placeholder for the target language. This creates a mismatch in scope and may mislead
+      the solver.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Förvandla ordstegen ''{start}'' till ''{end}'' genom att ändra en bokstav i taget.
+
+      Svara med en kommaavgränsad följd av ord i versaler utan mellanslag.
+
+      Varje steg måste vara ett giltigt ord på målspråket.'
+    to: 'Förvandla ordladdern ''{start}'' till ''{end}'' genom att ändra en bokstav i taget.
+
+      Svara med en kommaavgränsad följd av ord i versaler utan mellanslag.
+
+      Varje steg måste vara ett giltigt svenskt ord.'
+    reason: The phrase 'ordstegen' is incorrect; the correct term should be 'ordladdern' or simply 'ordladder'
+      to match the concept of 'word ladder'. 'Ordstegen' translates to 'the word steps', which is not
+      a natural or accurate rendering of 'word ladder' in Swedish. Additionally, 'på målspråket' ('in
+      the target language') is correct and improves upon the English source, but the error in 'ordstegen'
+      makes the instruction confusing. The example with 'COLD' to 'WARM' inherits this error, making the
+      entire instruction misleading.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Förvandla ordladdern ''{start}'' till ''{end}'' genom att ändra en bokstav i taget.
+
+  Svara med en kommaavgränsad följd av ord i versaler utan mellanslag.
+
+  Varje steg måste vara ett giltigt svenskt ord.'

@@ -1,0 +1,119 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    side_line: 'The German draft uses ''die {side}e Seite'', which forces an incorrect inflection: the
+      placeholder {side} is being treated as if it can be declined like a German adjective or noun stem,
+      but the instruction requires that the {side} placeholder remain in its base form without modification.
+      In the example ''- die vornee Seite in rot'', ''vornee'' is not a valid German word; ''vorne'' is
+      the correct form, but ''vornee'' results from incorrectly adding an -e suffix. The correct phrasing
+      should keep {side} uninflected. Additionally, ''in {color}'' is less natural than ''farbene'' or
+      ''in der Farbe'' but more importantly, the structure must not alter {color} or {side}. The back-translation
+      matches, but the German is ungrammatical when instantiated.'
+    rotations[4]: 'The German draft uses ''die {side}e Seite'', which again leads to an ungrammatical
+      form when the placeholder is replaced (e.g., ''vornee'', ''linkse''). The correct form should be
+      ''die {side}-Seite'' or ''die Seite {side}'' to avoid inflection. The phrase ''nach oben gedreht,
+      sodass sie zur Oberseite wird'' is redundant: ''wird nach oben gedreht'' already implies becoming
+      the top face. However, the main issue is the incorrect inflection of {side}, which breaks grammaticality
+      in the examples. The structure must allow {side} to remain in its base form without added endings.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, rotations[4], side_line.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: side_line
+    from: '- eine {side}-Seite in {color}'
+    to: '- eine {side}-Seite der Farbe {color}'
+    reason: '''eine {side}-Seite in {color}'' is unnatural and incorrect because ''{side}-Seite'' (like
+      ''vorne-Seite'') is not a standard compound and ''in rot'' implies color as a substance rather than
+      an attribute; should be ''eine {side}-Seite in der Farbe {color}'' or better restructured to avoid
+      hyphenation and prepositional awkwardness'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: Als Nächstes wird die {side}-Seite nach oben gedreht.
+    to: Als Nächstes wird der Würfel so gedreht, dass die {side}-Seite oben liegt.
+    reason: '''die {side}-Seite nach oben gedreht'' incorrectly suggests rotating the side itself rather
+      than the cube; should be ''der Würfel wird gedreht, sodass die {side}-Seite oben liegt'' to match
+      meaning of rotating the cube to reposition a side'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: Gib nur die Farbe in der angegebenen Form als Antwort an.
+    to: Gib nur den Farbnamen genau wie in der Liste als Antwort an.
+    reason: '''in der angegebenen Form'' is vague and not clearly referring to the list form; better would
+      be ''genau wie in der Liste angegeben'' or similar to ensure clarity that the answer must match
+      exactly the color word from the list'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: side_line
+    from: '- eine {side}-Seite der Farbe {color}'
+    to: '- die {side}e Seite in {color}'
+    reason: The phrase 'eine {side}-Seite der Farbe {color}' uses a hyphenated construction '{side}-Seite'
+      which is unnatural in German when {side} is a noun like 'vorne' or 'links'; such adverbial side
+      indicators do not compound with 'Seite' using a hyphen in standard German. A correct phrasing would
+      use 'die {side}e Seite' or 'die Seite, die {side} liegt', but the current form creates a malformed
+      noun phrase. Example '- eine vorne-Seite der Farbe rot' is ungrammatical.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[4]
+    from: Als Nächstes wird der Würfel so gedreht, dass die {side}-Seite oben liegt.
+    to: Als Nächstes wird die {side}e Seite nach oben gedreht, sodass sie zur Oberseite wird.
+    reason: 'The German sentence changes the meaning: it says ''the cube is rotated so that the {side}
+      side is on top'', but the English original says ''the {side} side is rotated to become the top face'',
+      which focuses on the movement of the side itself. The German version shifts agency to the cube rather
+      than describing the rotation of the side, altering the task instruction slightly. Also, ''{side}-Seite''
+      in the example ''vorne-Seite'' is again hyphenated incorrectly.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+intro: 'Ein Würfel hat:'
+side_line: '- die {side}e Seite in {color}'
+rotations:
+- Der Würfel wird so gedreht, dass die Seite, die vorher {side} war, nun oben liegt.
+- Dann wird der Würfel gedreht, um die {side}-Seite nach oben zu bringen.
+- Anschließend wird der Würfel so gewendet, dass die {side}-Seite nach oben zeigt.
+- Nun wird der Würfel gedreht, um die {side}-Seite nach oben zu legen.
+- Als Nächstes wird die {side}e Seite nach oben gedreht, sodass sie zur Oberseite wird.
+question: Welche Farbe hat jetzt die {side}-Seite des Würfels?
+answer_instruction: Gib nur den Farbnamen genau wie in der Liste als Antwort an.
+colors:
+  red: rot
+  green: grün
+  blue: blau
+  yellow: gelb
+  white: weiß
+  orange: orange
+  purple: lila
+  pink: rosa
+  brown: braun
+  gray: grau
+  cyan: türkis
+  magenta: magenta
+  gold: gold
+  silver: silber
+  indigo: indigo
+  violet: violett
+sides:
+  top: oben
+  right: rechts
+  front: vorne
+  left: links
+  back: hinten
+  bottom: unten

@@ -1,0 +1,128 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{num_courses, plural, one {Imate skupno # predmet, označen od 0 do {last_index}.} two {Imate
+      skupno # predmeta, označena od 0 do {last_index}.} few {Imate skupno # predmete, označene od 0 do
+      {last_index}.} other {Imate skupno # predmetov, označenih od 0 do {last_index}.}}
+
+
+      Dano je naslednje seznam pogojnih predmetov, kjer prerequisites[i] = (a_i, b_i) pomeni, da morate
+      najprej opraviti predmet b_i, če želite opraviti predmet a_i:
+
+      {prerequisites}
+
+
+      Vrnite True, če lahko opravite vse predmete glede na pogoje, ali False, če tega ni mogoče. Odgovor
+      mora biti ena od teh dveh besed.
+
+      '
+    to: '{num_courses, plural, one {Imate skupno # predmet, označen od 0 do {last_index}.} two {Imate
+      skupno # predmeta, označena od 0 do {last_index}.} few {Imate skupno # predmete, označene od 0 do
+      {last_index}.} other {Imate skupno # predmetov, označenih od 0 do {last_index}.}}
+
+
+      Dano je naslednji seznam predpogojev, kjer prerequisites[i] = (a_i, b_i) pomeni, da morate najprej
+      opraviti predmet b_i, če želite opraviti predmet a_i:
+
+      {prerequisites}
+
+
+      Vrnite True, če lahko opravite vse predmete glede na predpogoje, ali False sicer. Odgovor mora biti
+      ena od teh dveh besed.
+
+      '
+    reason: 'The phrase ''naslednje seznam pogojnih predmetov'' has a grammatical error: ''seznam'' is
+      masculine, so the adjective ''naslednje'' (neuter plural) should be ''naslednji'' (masculine plural)
+      to agree in gender and number. It should be ''naslednji seznam''. This makes the sentence unnatural
+      and incorrect in Slovenian. Additionally, ''pogojnih predmetov'' (conditional subjects) is an inaccurate
+      translation of ''prerequisites'' in this context; the correct term should be ''predpogojev'' or
+      ''predpogoje'' to reflect ''prerequisites'' as a technical term. The phrase ''če tega ni mogoče''
+      is slightly awkward; better would be ''sicer vrni False'' or ''v nasprotnem primeru False'', but
+      this is minor. The main issue is the agreement error in ''naslednje seznam''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '{num_courses, plural, one {Imate skupno # predmet, označen od 0 do {last_index}.} two {Imate
+      skupno # predmeta, označena od 0 do {last_index}.} few {Imate skupno # predmete, označene od 0 do
+      {last_index}.} other {Imate skupno # predmetov, označenih od 0 do {last_index}.}}
+
+
+      Dano je naslednji seznam predpogojev, kjer prerequisites[i] = (a_i, b_i) pomeni, da morate najprej
+      opraviti predmet b_i, če želite opraviti predmet a_i:
+
+      {prerequisites}
+
+
+      Vrnite True, če lahko opravite vse predmete glede na predpogoje, ali False sicer. Odgovor mora biti
+      ena od teh dveh besed.
+
+      '
+    to: '{num_courses, plural, one {Skupno morate opraviti # predmet, označen od 0 do {last_index}.} two
+      {Skupno morate opraviti # predmeta, označena od 0 do {last_index}.} few {Skupno morate opraviti
+      # predmete, označene od 0 do {last_index}.} other {Skupno morate opraviti # predmetov, označenih
+      od 0 do {last_index}.}}
+
+
+      Podan je seznam predpogojev, kjer prerequisites[i] = (a_i, b_i) pomeni, da morate najprej opraviti
+      predmet b_i, če želite opraviti predmet a_i:
+
+      {prerequisites}
+
+
+      Vrnite True, če lahko opravite vse predmete glede na predpogoje, ali False v nasprotnem primeru.
+      Odgovor mora biti ena od teh dveh besed.
+
+      '
+    reason: 'The phrase ''naslednji seznam predpogojev'' uses the masculine singular form ''naslednji''
+      which does not agree in number and gender with ''seznam'' (masculine singular) but the noun ''seznam''
+      is masculine singular, so ''naslednji'' is correct. However, the bigger issue is ''Dano je naslednji
+      seznam...'' — the verb ''je'' is singular, which is correct, but the construction ''Dano je'' is
+      awkward and less natural in Slovenian. A more natural phrasing would be ''Podan je...''. Additionally,
+      ''Vrnite True... ali False sicer'' uses ''sicer'' which is acceptable but slightly informal; ''v
+      nasprotnem primeru'' would be more standard in instructional contexts. However, the main problem
+      is in the examples: in the first example, ''Imate skupno 4 predmete, označene od 0 do 3.'' — here,
+      ''4 predmete'' is accusative plural, but after ''skupno'' (an adverb) and a number, the correct
+      form should be genitive plural ''predmetov'' regardless of the number. The plural block uses ''few''
+      for 4, which triggers accusative in some contexts, but in ''skupno # predmetov'', the correct form
+      is always genitive after ''skupno'' with a number. Thus, ''4 predmete'' is grammatically incorrect
+      — it should be ''4 predmetov''. This error appears in the example and stems from the template. Therefore,
+      the draft fails on grammatical agreement in real usage.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: '{num_courses, plural, one {Skupno morate opraviti # predmet, označen od 0 do {last_index}.}
+  two {Skupno morate opraviti # predmeta, označena od 0 do {last_index}.} few {Skupno morate opraviti
+  # predmete, označene od 0 do {last_index}.} other {Skupno morate opraviti # predmetov, označenih od
+  0 do {last_index}.}}
+
+
+  Podan je seznam predpogojev, kjer prerequisites[i] = (a_i, b_i) pomeni, da morate najprej opraviti predmet
+  b_i, če želite opraviti predmet a_i:
+
+  {prerequisites}
+
+
+  Vrnite True, če lahko opravite vse predmete glede na predpogoje, ali False v nasprotnem primeru. Odgovor
+  mora biti ena od teh dveh besed.
+
+  '

@@ -1,0 +1,131 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'označený číslem 0 až {last_index}' in the singular case is incorrect
+      when {num_courses} > 1; it should be plural 'čísly' for multiple courses. In the example with 4
+      courses, the sentence reads 'označené čísly 0 až 3' which is correct, but the singular form 'označený
+      číslem' for one course is not properly declined — it should be 'označený číslem 0' or 'označené
+      číslo 0', but the current construction 'označený číslem 0 až {last_index}' implies a range, which
+      doesn't make sense for a single course. Thus, the singular case creates a grammatical inconsistency
+      when {num_courses}=1. Also, 'Dostali jste' is slightly informal and imperative; 'Je dána' or 'Je
+      uveden' would be more natural in a mathematical context. However, the main issue is the mismatch
+      in number agreement in the singular case.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{num_courses, plural, one {Máte celkem # kurz, který musíte absolvovat, označený od 0 do {last_index}.}
+      few {Máte celkem # kurzy, které musíte absolvovat, označené od 0 do {last_index}.} other {Máte celkem
+      # kurzů, které musíte absolvovat, označených od 0 do {last_index}.}}
+
+
+      Dostali jste následující seznam předpokladů, kde prerequisites[i] = (a_i, b_i) znamená, že kurz
+      b_i musíte absolvovat před kurzem a_i:
+
+      {prerequisites}
+
+
+      Vraťte True, pokud je možné absolvovat všechny kurzy s ohledem na dané předpoklady, jinak False.
+      Odpověď musí být jedno z těchto dvou slov.
+
+      '
+    to: '{num_courses, plural, one {Máte celkem # kurz, který musíte absolvovat, označený čísly 0 až {last_index}.}
+      few {Máte celkem # kurzy, které musíte absolvovat, označené čísly 0 až {last_index}.} other {Máte
+      celkem # kurzů, které musíte absolvovat, označené čísly 0 až {last_index}.}}
+
+
+      Dostali jste následující seznam předpokladů, kde prerequisites[i] = (a_i, b_i) znamená, že kurz
+      b_i musíte absolvovat před kurzem a_i:
+
+      {prerequisites}
+
+
+      Vraťte True, pokud je možné absolvovat všechny kurzy s ohledem na dané předpoklady, jinak False.'
+    reason: 'The phrase ''označený od 0 do {last_index}'' (singular) in the ''one'' case does not agree
+      with the plural ''kurzy'' in the ''few'' and ''other'' cases. In the example with 4 courses, it
+      correctly uses ''označené'' (plural) — but the template uses ''označený'' (singular) for the singular
+      form of ''kurz'', which is correct, but the range ''od 0 do {last_index}'' implies multiple labels,
+      so even for one course, the labeling description should be grammatically consistent. However, more
+      importantly, the back-translation shows ''labeled from 0 to {last_index}'' as a range, which for
+      {num_courses}=1 would be ''0 to 0'' — still valid, but the Czech ''označený od 0 do 0'' with singular
+      ''označený'' modifying ''kurz'' is acceptable. The real issue is in the instruction: ''Vraťte True,
+      ... jinak False. Odpověď musí být jedno z těchto dvou slov.'' — this adds ''Odpověď musí být jedno
+      z těchto dvou slov.'' which is not in the English source. This addition, while not incorrect in
+      meaning, adds a requirement not present in the original and thus changes the instruction slightly.
+      Since the task specifies to keep the instruction identical in meaning and not add anything, this
+      addition makes it non-conforming. Furthermore, the English source says ''Return True if... or False
+      otherwise'' — the Czech correctly mirrors this, but the extra sentence about the answer being one
+      of the two words is redundant and not in the source. Therefore, the draft is not fully faithful
+      to the source.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '{num_courses, plural, one {Máte celkem # kurz, který musíte absolvovat, označený čísly 0 až
+      {last_index}.} few {Máte celkem # kurzy, které musíte absolvovat, označené čísly 0 až {last_index}.}
+      other {Máte celkem # kurzů, které musíte absolvovat, označené čísly 0 až {last_index}.}}
+
+
+      Dostali jste následující seznam předpokladů, kde prerequisites[i] = (a_i, b_i) znamená, že kurz
+      b_i musíte absolvovat před kurzem a_i:
+
+      {prerequisites}
+
+
+      Vraťte True, pokud je možné absolvovat všechny kurzy s ohledem na dané předpoklady, jinak False.'
+    to: '{num_courses, plural, one {Máte celkem # kurz, který musíte absolvovat, označený číslem 0 až
+      {last_index}.} few {Máte celkem # kurzy, které musíte absolvovat, označené čísly 0 až {last_index}.}
+      other {Máte celkem # kurzů, které musíte absolvovat, označené čísly 0 až {last_index}.}}
+
+
+      Dostali jste následující seznam předpokladů, kde prerequisites[i] = (a_i, b_i) znamená, že kurz
+      b_i musíte absolvovat před kurzem a_i:
+
+      {prerequisites}
+
+
+      Vraťte True, pokud je možné absolvovat všechny kurzy s ohledem na dané předpoklady, jinak False.
+
+      '
+    reason: The phrase "označené čísly 0 až {last_index}" is incorrect because 'čísly' (instrumental plural)
+      does not agree with the singular 'číslo' when {last_index} is 0; it should be 'čísly 0 až {last_index}'
+      only if the range includes multiple numbers, but Czech grammar requires consistent case and number
+      agreement across all plural forms. In the singular case (one course, labeled 0), it should be 'označený
+      číslem 0', but the current template uses plural form 'čísly' even in the 'one' case, leading to
+      a grammatical mismatch. For example, when {num_courses}=1, the sentence becomes 'Máte celkem 1 kurz,
+      který musíte absolvovat, označený čísly 0 až 0.' — 'čísly' (plural) clashes with 'kurz' (singular)
+      and 'označený' (singular masculine). The correct phrasing should adjust the entire noun phrase to
+      match number, e.g., 'označený číslem 0' for one course. Thus, the current Czech draft fails on grammatical
+      agreement in the singular case.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '{num_courses, plural, one {Máte celkem # kurz, který musíte absolvovat, označený číslem
+  0 až {last_index}.} few {Máte celkem # kurzy, které musíte absolvovat, označené čísly 0 až {last_index}.}
+  other {Máte celkem # kurzů, které musíte absolvovat, označené čísly 0 až {last_index}.}}
+
+
+  Dostali jste následující seznam předpokladů, kde prerequisites[i] = (a_i, b_i) znamená, že kurz b_i
+  musíte absolvovat před kurzem a_i:
+
+  {prerequisites}
+
+
+  Vraťte True, pokud je možné absolvovat všechny kurzy s ohledem na dané předpoklady, jinak False.
+
+  '

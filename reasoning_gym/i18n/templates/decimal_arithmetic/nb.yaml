@@ -1,0 +1,72 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase "rund av etter regelen «rund halvparten opp»" is an unnatural and incorrect
+      translation of 'rounding up from the half'. The correct and natural way to express 'rounding half
+      up' in Norwegian is "rund av til nærmeste verdi, med halvparten opp" or simply "rund av med halvparten
+      opp". The current wording may confuse students. Additionally, the instruction says 'med desimalpunkt'
+      which is redundant since decimal numbers inherently use a decimal point, but more importantly, the
+      original English does not explicitly mention the decimal point in the answer format – it only implies
+      it by example. However, the requirement states that the instruction *must* say explicitly that the
+      answer uses a decimal point, so this part is actually compliant. Still, the unnatural phrasing of
+      the rounding rule makes the draft inaccurate.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Vennligst løs denne oppgaven med maksimalt {precision} gjeldende siffer, og rund av oppover
+      ved fem eller mer. Oppgi kun det endelige svaret med desimaltegn.
+
+      {problem}'
+    to: 'Vennligst løs denne oppgaven med maksimalt {precision} gjeldende siffer, og rund av etter regelen
+      «rund opp ved halvparten». Oppgi kun det endelige svaret med desimalpunktum.
+
+      {problem}'
+    reason: The phrase 'rund av oppover ved fem eller mer' incorrectly translates 'rounding half up' as
+      'round up from five or more', which implies rounding up whenever the digit is 5 or more, rather
+      than specifically rounding half up (i.e. when the discarded part is exactly 0.5 or more in the context
+      of significant digits). This misrepresents the rounding rule. The correct instruction should reflect
+      'rounding half up' as a standard rule applied to the digit beyond the precision limit, not a condition
+      based on the digit 5 in isolation. Also, 'med desimaltegn' is redundant since decimal notation is
+      already implied, but not incorrect. The main issue is the inaccurate description of rounding.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Vennligst løs denne oppgaven med maksimalt {precision} gjeldende siffer, og rund av etter regelen
+      «rund opp ved halvparten». Oppgi kun det endelige svaret med desimalpunktum.
+
+      {problem}'
+    to: 'Beregn dette uttrykket med maksimalt {precision} gjeldende siffer, og rund av etter regelen «rund
+      halvparten opp». Oppgi kun det endelige svaret med desimalpunkt.
+
+      {problem}'
+    reason: The phrase "rund av etter regelen «rund opp ved halvparten»" is an incorrect and unnatural
+      translation of "rounding up from the half". The correct interpretation should be 'round half up',
+      a standard rounding rule, but the phrasing «rund opp ved halvparten» is awkward and not standard
+      in Norwegian. A more natural and accurate phrasing would be "rund av ved halv opp" or "rund halvparten
+      opp", but as written, it introduces confusion. Additionally, 'desimalpunktum' is correct, but the
+      instruction could be more naturally phrased as 'bruk desimalpunkt' for better fluency. The example
+      sentences are grammatically correct but inherit the unnatural phrasing.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Beregn dette uttrykket med maksimalt {precision} gjeldende siffer, og rund av etter
+  regelen «rund halvparten opp». Oppgi kun det endelige svaret med desimalpunkt.
+
+  {problem}'

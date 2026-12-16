@@ -1,0 +1,266 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    count_days_templates[1]: The phrase '{weekday} {start_weekday}' in the example creates a nonsensical
+      sequence (e.g., 'Tuesday Sunday') because {weekday} and {start_weekday} are both full weekday names
+      and are incorrectly concatenated. The Hungarian draft incorrectly places {weekday} before the date
+      range, leading to confusion. The structure 'Számold meg, hányszor esik {weekday}' is grammatically
+      correct, but the placement of {weekday} right after 'esik' without a preposition or proper syntactic
+      link to the range makes the sentence awkward and ambiguous. The back-translation shows 'occurs between',
+      but the Hungarian does not clearly express that {weekday} is the target of counting within the interval.
+      Also, the use of 'és ... között' is correct, but the subject {weekday} should not be placed immediately
+      after 'esik'. A better structure would be 'hányszor esik {weekday} ...' within the time phrase.
+      However, the current version risks misinterpretation due to word order and lack of clarity in argument
+      structure.
+    recurring_event_templates[0]: The phrase '{month} havának' is ungrammatical. The correct possessive
+      form for month names in Hungarian is '{month} hava' (e.g., 'április hava'), but even that is unnatural.
+      The natural way is 'április hónapjának' or simply '{month} hónapjának'. Using 'havának' without
+      the full noun 'hónap' is incorrect and sounds artificial. In the examples, 'April havának' is not
+      valid Hungarian; it should be 'április hónapjának'. Also, month names should be in Hungarian (e.g.,
+      'április', not 'April') unless the task specifies English month names. The draft uses English month
+      names like 'April', which breaks consistency and naturalness in Hungarian.
+    recurring_event_templates[1]: 'Same issue as recurring_event_templates[0]: ''{month} havában'' is
+      incorrect. It should be ''{month} hónapjában'' or the Hungarian month name with correct possessive.
+      Also, ''havában'' is not a valid word; ''hónapjában'' is required. The use of English month names
+      like ''April'' instead of ''április'' makes the sentence unnatural. Furthermore, ''a {ordinal} {weekday}
+      napján'' is acceptable, but the whole construction would be more natural with proper Hungarian month
+      names and full noun ''hónap''.'
+    recurring_event_templates[2]: 'Same problems: ''{month} havának'' is incorrect and ungrammatical.
+      Should be ''hónapjának''. Also uses English month names like ''April'' instead of ''április'', which
+      is unnatural in Hungarian. The possessive construction requires the full noun ''hónap'' to be present
+      or implied correctly. ''Havának'' alone is not acceptable.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: count_days_templates[1], count_days_templates[2], count_question_templates[1],
+    day_question_templates[8], recurring_event_templates[0], recurring_event_templates[1], recurring_event_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[8]
+    from: Nevezd meg a hét napját teljes angol névvel.
+    to: Írd le a hét napjának teljes angol nevét (Monday, Tuesday, ...).
+    reason: same as item [3] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_question_templates[1]
+    from: Add meg a számot számmal.
+    to: Add meg a választ számmal.
+    reason: '"Add meg a számot számmal." is unnatural and redundant; saying "számmal" twice is awkward
+      in Hungarian. Better: "Add meg a számot." or "Válaszolj számmal."'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: recurring_event_templates[0]
+    from: 'Ha egy találkozó {month} {year} {ordinal} {weekday}jén van, melyik napra esik a hónapban? '
+    to: '{year} {month} havának {ordinal} {weekday}{weekday_cases[{weekday}][suffix_with_day]} melyik
+      napjára esik a találkozó? '
+    reason: 'The phrase "{ordinal} {weekday}jén" combines ordinal and weekday with a suffix that assumes
+      a specific grammatical case or possessive form. However, in Hungarian, the correct suffix depends
+      on the actual word: e.g., "második keddEn", "harmadik szerdÁN". The draft uses a fixed "jén", which
+      is incorrect for all weekdays. This construction is grammatically invalid when instantiated. Example:
+      "last Tuesdayjén" → should be "utolsó keddEn", not "utolsó Tuesdayjén".'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: recurring_event_templates[1]
+    from: '{month} {year} hónapban, ha egy esemény a {ordinal} {weekday}jén ismétlődik, melyik dátumra
+      (a hónap hányadik napjára) esik az esemény? '
+    to: '{year} {month} havában, ha egy esemény a {ordinal} {weekday}{weekday_cases[{weekday}][suffix_with_day]}
+      ismétlődik, a hónap hányadik napjára esik? '
+    reason: 'Same issue: "{ordinal} {weekday}jén" is a malformed construction. The suffix "jén" is incorrectly
+      attached to the English weekday name. In Hungarian, the weekday must be in Hungarian and take the
+      correct case suffix (e.g., "kedden"). Using "Tuesdayjén" is ungrammatical.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: recurring_event_templates[2]
+    from: Határozd meg a hónap napját {month} {year} hónap {ordinal} {weekday}jére.
+    to: 'Határozd meg, hogy {year} {month} havának {ordinal} {weekday}{weekday_cases[{weekday}][suffix]}
+      napja a hónap hányadik napjára esik. '
+    reason: The phrase "{ordinal} {weekday}jére" again incorrectly appends a Hungarian suffix to the English
+      weekday name. It should be the Hungarian weekday in proper form (e.g., "kedd" → "keddE", with correct
+      case). Using "Tuesdayjére" is invalid.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_days_templates[1]
+    from: 'Számold meg, hányszor esik {weekday} {start_weekday}, {start_month} {start_day}. és {end_weekday},
+      {end_month} {end_day}. {year} közé (a kezdő- és végdátumot is beleértve). '
+    to: 'Számold meg, hányszor esik {weekday}{weekday_cases[{weekday}][suffix]} {year}. {start_month}
+      {start_day}. és {year}. {end_month} {end_day}. között (a kezdő- és végdátumot is beleértve). '
+    reason: The phrase "hányszor esik {weekday}" inserts an English weekday name (e.g., Tuesday) into
+      a Hungarian sentence without translation. The weekday must be in Hungarian (e.g., "kedd") for grammatical
+      correctness. Using "Tuesday" here breaks agreement and case marking.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_days_templates[2]
+    from: '{start_weekday}, {start_month} {start_day}. {year} és {end_weekday}, {end_month} {end_day}.
+      {year} között (a kezdő- és végdátumot is beleértve) hányszor fordul elő {weekday}? '
+    to: '{year}. {start_month} {start_day}. és {year}. {end_month} {end_day}. között (a kezdő- és végdátumot
+      is beleértve) hányszor fordul elő {weekday}{weekday_cases[{weekday}][suffix]}?'
+    reason: 'Same issue: "{weekday}" is an English name (e.g., Tuesday) inserted directly, but Hungarian
+      grammar requires the Hungarian form (e.g., "kedd"). The sentence cannot be parsed correctly with
+      English words embedded.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_days_templates[1]
+    from: 'Számold meg, hányszor esik {weekday}{weekday_cases[{weekday}][suffix]} {year}. {start_month}
+      {start_day}. és {year}. {end_month} {end_day}. között (a kezdő- és végdátumot is beleértve). '
+    to: 'Számold meg, hányszor esik {weekday} {start_weekday}, {start_month} {start_day}. és {end_weekday},
+      {end_month} {end_day}. között {year}-ban (a kezdő- és végdátumot is beleértve). '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'weekday', 'weekday_cases[{weekday}][suffix]',
+      'year'] != English ['end_day', 'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday',
+      'weekday', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_days_templates[2]
+    from: '{year}. {start_month} {start_day}. és {year}. {end_month} {end_day}. között (a kezdő- és végdátumot
+      is beleértve) hányszor fordul elő {weekday}{weekday_cases[{weekday}][suffix]}?'
+    to: '{year}-ban {start_weekday}, {start_month} {start_day}. és {end_weekday}, {end_month} {end_day}.
+      között (a kezdő- és végdátumot is beleértve) hányszor fordul elő {weekday}?'
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'weekday', 'weekday_cases[{weekday}][suffix]',
+      'year'] != English ['end_day', 'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday',
+      'weekday', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: recurring_event_templates[0]
+    from: '{year} {month} havának {ordinal} {weekday}{weekday_cases[{weekday}][suffix_with_day]} melyik
+      napjára esik a találkozó? '
+    to: '{year} {month} havának {ordinal} {weekday} napján melyik hónapnapra esik a találkozó? '
+    reason: placeholders ['month', 'ordinal', 'weekday', 'weekday_cases[{weekday}][suffix_with_day]',
+      'year'] != English ['month', 'ordinal', 'weekday', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: recurring_event_templates[1]
+    from: '{year} {month} havában, ha egy esemény a {ordinal} {weekday}{weekday_cases[{weekday}][suffix_with_day]}
+      ismétlődik, a hónap hányadik napjára esik? '
+    to: '{year} {month} havában, ha egy esemény a {ordinal} {weekday} napján ismétlődik, a hónap hányadik
+      napjára esik?'
+    reason: placeholders ['month', 'ordinal', 'weekday', 'weekday_cases[{weekday}][suffix_with_day]',
+      'year'] != English ['month', 'ordinal', 'weekday', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: recurring_event_templates[2]
+    from: 'Határozd meg, hogy {year} {month} havának {ordinal} {weekday}{weekday_cases[{weekday}][suffix]}
+      napja a hónap hányadik napjára esik. '
+    to: 'Határozd meg, hogy {year} {month} havának {ordinal} {weekday} napja a hónap hányadik napjára
+      esik. '
+    reason: placeholders ['month', 'ordinal', 'weekday', 'weekday_cases[{weekday}][suffix]', 'year'] !=
+      English ['month', 'ordinal', 'weekday', 'year'] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 4
+weekday_names:
+- hétfő
+- kedd
+- szerda
+- csütörtök
+- péntek
+- szombat
+- vasárnap
+weekday_names_plural:
+- hétfők
+- keddek
+- szerdák
+- csütörtökök
+- péntekek
+- szombatok
+- vasárnapok
+month_names:
+- január
+- február
+- március
+- április
+- május
+- június
+- július
+- augusztus
+- szeptember
+- október
+- november
+- december
+ordinal_names:
+- első
+- második
+- harmadik
+- negyedik
+- utolsó
+day_question_templates:
+- Válaszolj a hét napjának angol nevével (pl. Monday, Tuesday stb.).
+- Add meg a hét napjának teljes angol nevét.
+- Írd le a hét napját angolul (Monday–Sunday).
+- Nevezd meg a hét napját teljes angol névvel.
+- Válaszolj csak a hét napjának angol nevével.
+- Írd ki a hét napjának teljes angol nevét.
+- A válasz legyen a hét napjának angol neve (Monday–Sunday).
+- Válaszolj a hét napjának teljes angol nevével.
+- Írd le a hét napjának teljes angol nevét (Monday, Tuesday, ...).
+count_question_templates:
+- Válaszolj számmal.
+- Add meg a választ számmal.
+- Válaszolj csak a számmal.
+- Írd le a teljes számot.
+- Add meg a darabszámot számmal.
+- A válasz legyen számmal.
+- Válaszolj a számértékkel.
+- A válaszod legyen szám.
+offset_forward_templates:
+- 'Ha ma {weekday}, {month} {day}. {year}, melyik napra esik {offset} nap múlva? '
+- '{weekday}, {month} {day}. {year} napjától számítva {offset} nap után melyik hét napja lesz? '
+- 'Számolj előre {offset} napot {weekday}, {month} {day}. {year} napjától – melyik hét napja lesz? '
+offset_backward_templates:
+- 'Ha ma {weekday}, {month} {day}. {year}, melyik nap volt {offset} napja? '
+- '{weekday}, {month} {day}. {year} napjától számítva {offset} nappal korábban melyik hét napja volt? '
+- 'Számolj vissza {offset} napot {weekday}, {month} {day}. {year} napjától – melyik hét napja volt? '
+weekday_of_date_templates:
+- Melyik hét napja volt {month} {day}. {year}?
+- '{month} {day}. {year} melyik hét napjára esett?'
+- 'Nevezd meg a hét napját a következő dátumra: {date_numeric}.'
+first_day_templates:
+- 'Ha az év első napja {first_day} volt, melyik hét napja lesz {month} {day}.? '
+- 'Amennyiben január 1-je {first_day} volt, melyik hét napja lesz {month} {day}.? '
+- 'Abban az évben, amikor január 1-je {first_day} volt, melyik hét napja lesz {month} {day}.? '
+recurring_event_templates:
+- '{year} {month} havának {ordinal} {weekday} napján melyik hónapnapra esik a találkozó? '
+- '{year} {month} havában, ha egy esemény a {ordinal} {weekday} napján ismétlődik, a hónap hányadik napjára
+  esik?'
+- 'Határozd meg, hogy {year} {month} havának {ordinal} {weekday} napja a hónap hányadik napjára esik. '
+recurring_event_note: Válaszolj -1-gyel, ha a megadott sorszám nem létezik a hónapban.
+count_days_templates:
+- 'Hány {weekday_plural} van {start_weekday}, {start_month} {start_day}. {year} és {end_weekday}, {end_month}
+  {end_day}. {year} között (a kezdő- és végdátumot is beleértve)? '
+- 'Számold meg, hányszor esik {weekday} {start_weekday}, {start_month} {start_day}. és {end_weekday},
+  {end_month} {end_day}. között {year}-ban (a kezdő- és végdátumot is beleértve). '
+- '{year}-ban {start_weekday}, {start_month} {start_day}. és {end_weekday}, {end_month} {end_day}. között
+  (a kezdő- és végdátumot is beleértve) hányszor fordul elő {weekday}?'
+count_business_days_templates:
+- 'Hány munkanap (hétfőtől péntekig) van {start_weekday}, {start_month} {start_day}. {year} és {end_weekday},
+  {end_month} {end_day}. {year} között (a kezdő- és végdátumot is beleértve)? '
+- 'Számold meg a hétköznapokat (a hétvégéket kihagyva) {start_weekday}, {start_month} {start_day}. és
+  {end_weekday}, {end_month} {end_day}. {year} között (a kezdő- és végdátumot is beleértve). '
+- '{start_weekday}, {start_month} {start_day}. {year} és {end_weekday}, {end_month} {end_day}. {year}
+  között (a kezdő- és végdátumot is beleértve) hány munkanap (hétfőtől péntekig) van összesen? '
+leap_year_templates:
+- 'Állapítsd meg, hogy {year} szökőév-e. '
+- '{year} szökőév? '
+- 'Mondd meg, hogy {year} szökőév-e. '
+leap_year_note: Válaszolj Yes vagy No szavakkal.

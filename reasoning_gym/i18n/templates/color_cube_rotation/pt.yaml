@@ -1,0 +1,74 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: rotations[2], rotations[4].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[2]
+    from: Depois, o cubo é virado para que a face {side} fique voltada para cima.
+    to: Depois, o cubo é virado para que o lado {side} fique na parte superior.
+    reason: '"a face {side}" may be less consistent than "o lado {side}" used in other rotations; while
+      understandable, "face" and "lado" are used interchangeably here, which could cause confusion. The
+      English uses ''side'' throughout, so maintaining ''lado'' would ensure consistency.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: A seguir, o lado {side} é rodado para ficar na face superior.
+    to: A seguir, o cubo é rodado para que o lado {side} fique na parte superior.
+    reason: '"o lado {side} é rodado" implies rotating the side itself, which is physically misleading
+      — it''s the cube that is rotated, not the side. The English says ''the {side} side is rotated'',
+      but this passive construction is awkward in Portuguese and misrepresents the action. Should be ''o
+      cubo é rodado'' as in previous steps.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+intro: 'Um cubo tem:'
+side_line: '- um lado {side} de cor {color}'
+rotations:
+- O cubo é rodado de modo que o lado que antes estava na posição {side} fique agora em cima.
+- Em seguida, o cubo é rodado para levar o lado {side} para cima.
+- Depois, o cubo é virado para que o lado {side} fique na parte superior.
+- Agora, o cubo é rodado para colocar o lado {side} em cima.
+- A seguir, o cubo é rodado para que o lado {side} fique na parte superior.
+question: Qual é agora a cor do lado {side} do cubo?
+answer_instruction: Forneça apenas o nome da cor como resposta final, na forma indicada na lista.
+colors:
+  red: vermelho
+  green: verde
+  blue: azul
+  yellow: amarelo
+  white: branco
+  orange: laranja
+  purple: roxo
+  pink: rosa
+  brown: marrom
+  gray: cinza
+  cyan: ciano
+  magenta: magenta
+  gold: dourado
+  silver: prateado
+  indigo: anil
+  violet: violeta
+sides:
+  top: superior
+  right: direito
+  front: frontal
+  left: esquerdo
+  back: traseiro
+  bottom: inferior

@@ -1,0 +1,94 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Розглянемо опуклий {n_sides}-кут, у якого перші {n_minus_1, plural, one {# внутрішній кут}
+      few {# внутрішні кути} many {# внутрішніх кутів} other {# внутрішніх кутів}} дорівнюють: {angle_list}.
+      Визначте міру кута, що залишився.Поверніть лише значення кута як відповідь.Не вказуйте одиниці виміру
+      у відповіді.'
+    to: 'Розглянемо опуклий {n_sides, plural, one {трикутник} few {чотирикутник} many {п’ятикутник} other
+      {шестикутник}}, у якого перші {n_minus_1, plural, one {# внутрішній кут} few {# внутрішні кути}
+      many {# внутрішніх кутів} other {# внутрішніх кутів}} дорівнюють: {angle_list}. Визначте міру кута,
+      що залишився. Поверніть лише значення кута як відповідь. Не вказуйте одиниці виміру у відповіді.'
+    reason: The term '{n_sides}-кут' is unnatural and incorrect in Ukrainian. While 'трикутник', 'чотирикутник'
+      etc. are standard, the pattern '{n}-кут' (e.g. '5-кут', '6-кут') is not used in mathematical or
+      natural Ukrainian. Native speakers would say 'п'ятикутник', 'шестикутник', etc., but even then,
+      using a numeral prefix like '5-' with '-кут' in this templated way is artificial and not idiomatic.
+      The construction feels like a direct calque from English '-gon' and is not appropriate in Ukrainian
+      pedagogical language. The rest of the sentence is grammatically correct, but this key term makes
+      the entire prompt unnatural.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Розглянемо опуклий {n_sides, plural, one {трикутник} few {чотирикутник} many {п’ятикутник}
+      other {шестикутник}}, у якого перші {n_minus_1, plural, one {# внутрішній кут} few {# внутрішні
+      кути} many {# внутрішніх кутів} other {# внутрішніх кутів}} дорівнюють: {angle_list}. Визначте міру
+      кута, що залишився. Поверніть лише значення кута як відповідь. Не вказуйте одиниці виміру у відповіді.'
+    to: 'Розглянемо опуклий {n_sides}-кутник, у якого перші {n_minus_1, plural, one {# внутрішній кут}
+      few {# внутрішні кути} many {# внутрішніх кутів} other {# внутрішніх кутів}} дорівнюють: {angle_list}.
+      Визначте міру кута, що залишився. Поверніть лише значення кута як відповідь. Не вказуйте одиниці
+      виміру у відповіді.'
+    reason: 'The Ukrainian draft incorrectly uses plural forms for ''п’ятикутник'' and ''шестикутник''
+      in the pluralization block: `{n_sides, plural, one {трикутник} few {чотирикутник} many {п’ятикутник}
+      other {шестикутник}}`. In Ukrainian, the word for polygon based on side count should not change
+      according to plural rules of ''n_sides'' as a number; rather, it should be a fixed term derived
+      from the number. Here, ''чотирикутник'' (quadrilateral) is used for ''few'', but ''few'' in Ukrainian
+      pluralization refers to 2-4 in some contexts, which conflicts with the actual meaning of {n_sides}
+      as a count from 3 to 6. The correct approach is to use a single term ''{n_sides}-кутник'' constructed
+      via number substitution, as implied by Template 3 saying ''{n_sides}-gon''. Instead of hardcoding
+      different polygon names with incorrect plural categories, it should be dynamic like ''{n_sides}-кутник''.
+      This makes the current draft inaccurate and unnatural. Additionally, in the third example, ''перші
+      5 внутрішніх кутів'' is ungrammatical because ''перші'' (first) is plural nominative, but ''внутрішніх
+      кутів'' is genitive plural — case mismatch. It should be ''перші 5 внутрішніх кутів'' only if ''кутів''
+      is governed by a preposition or construction requiring genitive, but here ''перші'' requires agreement
+      in case and number with the noun in nominative. Correct form would be ''перші 5 внутрішніх кутів''
+      only if ''кутів'' were in nominative, but it''s not — ''внутрішні'' is nominative plural, while
+      ''внутрішніх'' is genitive. So ''перші 5 внутрішніх кутів'' mixes nominative ''перші'' with genitive
+      ''внутрішніх кутів'', which is incorrect. The correct form should be ''перші 5 внутрішніх кутів''
+      only if ''кутів'' were in the right case; actually, it should be ''перші 5 внутрішніх кутів'' →
+      no, ''перші'' governs the noun in the same case — nominative plural — so it should be ''внутрішні'',
+      not ''внутрішніх''. Therefore, ''внутрішніх кутів'' is wrong; it should be ''внутрішні кути'' for
+      ''5'' (since 5 triggers genitive plural in Ukrainian, but ''перші'' is plural and requires the noun
+      to be in nominative? No — in Ukrainian, when using numerals like 5, the noun must be in genitive
+      plural, and adjectives must agree in genitive plural. ''Перші'' is an adjective meaning ''first'',
+      and with 5 it must be in genitive plural: ''перших''. So ''перші 5'' is incorrect — it should be
+      ''перших 5''. Therefore, the phrase ''перші {n_minus_1, plural, ...}'' fails for n_minus_1 >=5 because
+      it uses ''many'' and ''other'' categories with ''внутрішніх кутів'' but keeps ''перші'', which doesn''t
+      agree. The correct form should use ''перших'' for 5 and above. The draft uses ''перші'' for all
+      cases, which is incorrect for numbers >=5. Thus, the agreement is broken in the examples, making
+      the sentence ungrammatical. Therefore, the draft fails both in polygon naming and in noun-adjective
+      agreement.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Дано опуклий многокутник з {n_sides, plural, one {# стороною} few {# сторонами} many {# сторонами}
+  other {# сторонами}}. Його перші {n_minus_1, plural, one {# внутрішній кут} few {# внутрішні кути} many
+  {# внутрішніх кутів} other {# внутрішніх кутів}} дорівнюють: {angle_list}. Яка міра останнього внутрішнього
+  кута (у градусах)?Поверніть лише значення кута як відповідь.Не вказуйте одиниці виміру у відповіді.'
+- 'Опуклий многокутник має {n_sides, plural, one {# сторону} few {# сторони} many {# сторін} other {#
+  сторін}}. Міри перших {n_minus_1, plural, one {# внутрішнього кута} few {# внутрішніх кутів} many {#
+  внутрішніх кутів} other {# внутрішніх кутів}} становлять: {angle_list}. Знайдіть міру останнього внутрішнього
+  кута.Поверніть лише значення кута як відповідь.Не вказуйте одиниці виміру у відповіді.'
+- 'Розглянемо опуклий {n_sides}-кутник, у якого перші {n_minus_1, plural, one {# внутрішній кут} few {#
+  внутрішні кути} many {# внутрішніх кутів} other {# внутрішніх кутів}} дорівнюють: {angle_list}. Визначте
+  міру кута, що залишився. Поверніть лише значення кута як відповідь. Не вказуйте одиниці виміру у відповіді.'

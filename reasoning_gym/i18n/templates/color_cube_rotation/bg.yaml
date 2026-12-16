@@ -1,0 +1,187 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    side_line: The example '- отпред страна е червено' has incorrect word order and grammar. In Bulgarian,
+      'отпред' is an adverb meaning 'in front', not a noun, so 'отпред страна' is ungrammatical. The correct
+      form should use a noun like 'предна' (front) as an adjective. The structure '{side} страна' implies
+      that {side} is an adjective or noun modifying 'страна', but the placeholder {side} contains values
+      like 'отпред' which cannot grammatically modify 'страна' in this way. This leads to ungrammatical
+      phrases when values are inserted.
+    rotations[1]: The example 'отпред страна' is ungrammatical for the same reason as above. 'отпред'
+      is an adverb and cannot directly modify 'страна' as a noun adjunct. The phrase 'да стане {side}
+      страна горна' expects {side} to be an adjective (like 'предна'), but if {side} is 'отпред', it fails
+      syntactically.
+    rotations[2]: 'Same issue: ''{side} страна'' with {side}=отпред or ляво produces ungrammatical constructions.
+      ''ляво страна'' is incorrect because ''ляво'' is an adjective or adverb, not a noun, and cannot
+      directly combine with ''страна'' without proper agreement or nominalization.'
+    rotations[3]: The possessive 'му' is awkwardly placed and the construction '{side} му страна' is ungrammatical
+      when {side} is an adverb like 'отпред'. Example 'отпред му страна' is not valid Bulgarian syntax.
+      The structure fails when placeholders are replaced.
+    rotations[4]: Again, '{side} страна' with values like 'отпред' or 'ляво' results in ungrammatical
+      phrases. 'отпред страна' and 'ляво страна' are not correct noun phrases in Bulgarian. The syntax
+      requires adjectives (e.g. 'предна', 'лява') agreeing in gender with 'страна', not adverbs or mismatched
+      forms.
+    question: The example 'отпред страна на куба' is ungrammatical. 'отпред' cannot modify 'страна' directly.
+      The correct form would require an adjective like 'предна страна'. Since the placeholder {side} is
+      used in a noun phrase requiring agreement, and the values appear to be adverbs or non-adjectival
+      forms, the resulting sentence is ungrammatical.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question, rotations[0], rotations[1], rotations[2], rotations[3],
+    rotations[4], side_line.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: side_line
+    from: '- страна {side}: {color}'
+    to: '- {color} страна от {side}'
+    reason: 'The phrase ''- страна {side}: {color}'' uses a colon and reverses the expected order compared
+      to the English ''- a {color} {side} side''. This changes the structure and may confuse the solver
+      about which is the color and which is the side. Also, in Bulgarian, ''страна отпред: червено'' is
+      unnatural — it should be ''червена страна отпред'' or similar. The current form implies labeling
+      rather than description, altering the task presentation.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[0]
+    from: Кубът се завърта така, че страната, която преди е била от {side}, да стане отгоре.
+    to: Кубът се завърта така, че страната, която преди е била {side}, да стане отгоре.
+    reason: The phrase 'от {side}' (e.g. 'от отпред') is ungrammatical. The correct prepositional form
+      should be 'отпред' alone or 'на {side}' depending on case. 'от ляво' is incorrect — 'ляво' is an
+      adjective used attributively, but 'лява страна' would be needed if specifying side; here, 'ляво'
+      as a direction is acceptable, but 'от ляво' is not standard. The correct form would be 'която преди
+      е била {side}' without preposition for directional sides.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[1]
+    from: След това кубът се завърта, за да се постави страната {side} отгоре.
+    to: След това кубът се завърта, за да се постави {side} страна отгоре.
+    reason: The phrase 'страната {side}' (e.g. 'страната отпред') is incorrect because 'отпред' is not
+      a noun and cannot be used as a noun phrase complement. It should be 'страната отпред' only if 'отпред'
+      is a fixed side name, but even then, 'страната срещу отпред' or better 'предната страна' would be
+      expected. Using bare directional adverbs like 'отпред', 'ляво' as if they were proper names for
+      sides is confusing and ungrammatical in this construction.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[2]
+    from: После кубът се обръща, за да се насочи страната {side} нагоре.
+    to: После кубът се обръща, за да стане {side} страна горна.
+    reason: The verb 'да се насочи' (to orient) is somewhat technical and less natural in this context.
+      Also, 'страната {side}' with {side} as a bare adverb like 'отпред' or 'ляво' is ungrammatical. The
+      construction expects a noun, not an adverb. This leads to unidiomatic phrases like 'страната отпред'
+      or 'страната ляво', which are not valid noun phrases in Bulgarian.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[3]
+    from: Сега кубът се завърта, за да се постави страната му {side} отгоре.
+    to: Сега кубът се завърта, за да се постави {side} му страна отгоре.
+    reason: 'Same issue as rotations[1]: ''страната му {side}'' with {side} being a directional adverb
+      like ''отпред'' or ''ляво'' creates an ungrammatical construction. ''страната му отпред'' implies
+      ''its front side'', but ''отпред'' alone cannot modify ''страна'' without proper agreement or article.
+      The phrase is syntactically flawed.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: Накрая страната {side} се завърта, за да стане горна.
+    to: Накрая кубът се завърта така, че {side} страна да стане горна.
+    reason: The phrase 'страната {side}' is again used incorrectly. 'Накрая страната отпред се завърта'
+      implies that the front side itself rotates, which is physically incorrect — it's the cube that rotates.
+      Also, 'страната {side}' with {side} as an adverb is ungrammatical. Moreover, 'се завърта' applied
+      to a side rather than the cube is misleading and incorrect.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question
+    from: Какъв цвят има сега страната {side} на куба?
+    to: Какъв е сега цветът на {side} страна на куба?
+    reason: The phrase 'страната {side}' with {side} as a directional adverb like 'отпред' or 'ляво' is
+      ungrammatical. In Bulgarian, you cannot say 'страната отпред' as a fixed phrase without proper agreement.
+      It should be 'предната страна' or similar. Using bare adverbs in place of noun modifiers leads to
+      ungrammatical and confusing constructions.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: side_line
+    from: '- {color} страна от {side}'
+    to: '- {side} страна е {color}'
+    reason: 'The phrase ''{color} страна от {side}'' is unnatural and incorrect. The word order and preposition
+      are wrong. ''от'' implies origin or material, not position. The example ''- червено страна от отпред''
+      is ungrammatical: ''червено'' should agree in gender with ''страна'' (feminine), so it should be
+      ''червена'', but more importantly, ''от отпред'' is redundant and incorrect. The correct way to
+      express ''a {color} {side} side'' would be something like ''- {color} страна, гледаща към {side}''
+      or simply ''- {side} страна — {color}'', but as written, it fails both grammatically and semantically.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[1]
+    from: След това кубът се завърта, за да се постави {side} страна отгоре.
+    to: След това кубът се завърта, за да стане {side} страна горна.
+    reason: The phrase '{side} страна' in the example 'отпред страна' is ungrammatical. 'отпред' is an
+      adverb (meaning 'in front'), not an adjective, so it cannot modify a noun directly. You cannot say
+      'отпред страна' — it's like saying 'front side' using an adverb instead of an adjective. The correct
+      form would require a noun or adjective that agrees with 'страна', such as 'предната страна'. The
+      Bulgarian draft incorrectly uses adverbs (like 'отпред', 'ляво') as pre-nominal modifiers, which
+      is ungrammatical.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[3]
+    from: Сега кубът се завърта, за да се постави {side} му страна отгоре.
+    to: Сега кубът се завърта, за да стане {side} му страна горна.
+    reason: The phrase '{side} му страна' as in 'отпред му страна' is ungrammatical. 'му' is a possessive
+      clitic meaning 'its', but 'отпред' is an adverb and cannot modify 'страна'. The correct form would
+      be 'предната му страна', but 'отпред му страна' is nonsensical. The use of adverbs directly before
+      nouns is incorrect in Bulgarian.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 6
+intro: 'Кубът има:'
+side_line: '- {side} страна е {color}'
+rotations:
+- Кубът се завърта така, че страната, която преди е била {side}, да стане отгоре.
+- След това кубът се завърта, за да стане {side} страна горна.
+- После кубът се обръща, за да стане {side} страна горна.
+- Сега кубът се завърта, за да стане {side} му страна горна.
+- Накрая кубът се завърта така, че {side} страна да стане горна.
+question: Какъв е сега цветът на {side} страна на куба?
+answer_instruction: Отговорете само с цвета, както е посочен в списъка.
+colors:
+  red: червено
+  green: зелено
+  blue: синьо
+  yellow: жълто
+  white: бяло
+  orange: оранжево
+  purple: лилаво
+  pink: розово
+  brown: кафяво
+  gray: сиво
+  cyan: светлосиньо
+  magenta: пурпурно
+  gold: златно
+  silver: сребърно
+  indigo: индиго
+  violet: виолетово
+sides:
+  top: горе
+  right: дясно
+  front: отпред
+  left: ляво
+  back: отзад
+  bottom: долу

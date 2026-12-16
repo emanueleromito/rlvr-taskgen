@@ -1,0 +1,99 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Bulgarian draft uses 'десетична запетая' which means 'decimal comma', but the
+      task requires a decimal point (not comma) as per English notation. This contradicts the requirement
+      that the answer must use a decimal point. The phrase 'десетична запетая' is incorrect in this context
+      and will mislead the student to use comma instead of point.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Задачата ви е да пресметнете степенуване на число.
+
+
+      Пресметнете {base}^{exponent}. Отговора дайте с точност до 3 значещи цифри.
+
+      Представете резултата в експоненциален запис с означението ''e'' (напр. 1.23e+4), като използвате
+      десетична точка.
+
+      '
+    to: 'Задачата ви е да пресметнете степенуване на число.
+
+
+      Пресметнете {base}^{exponent}. Дайте крайния си отговор с точност до 3 значещи цифри.
+
+      Представете резултата в експоненциален запис с означението ''e'' (напр. 1.23e+4).
+
+      '
+    reason: The Bulgarian draft adds 'като използвате десетична точка' which is not in the original English
+      instruction. While the requirement to use a decimal point is mentioned in the task description,
+      the English source does not explicitly state it in the prompt itself — only in the meta-instructions.
+      Since the prompt must mirror the English source exactly in content and the addition is not present
+      in the source, this constitutes an addition that could affect consistency. Furthermore, the phrase
+      'Отговора дайте' is slightly more direct/informal than the neutral tone of 'Return your final answer';
+      a more natural match would be 'Дайте крайния си отговор'. However, the main issue is the added specification
+      about the decimal point in the prompt, which was not in the original.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Задачата ви е да пресметнете степенуване на число.
+
+
+      Пресметнете {base}^{exponent}. Дайте крайния си отговор с точност до 3 значещи цифри.
+
+      Представете резултата в експоненциален запис с означението ''e'' (напр. 1.23e+4).
+
+      '
+    to: 'Задачата ви е да пресметнете израза {base}^{exponent}.
+
+
+      Пресметнете {base}^{exponent} и дайте резултата с точност до 3 значещи цифри.
+
+      Отговора запишете в експоненциален формат с десетична запетая и означение ''e'' (напр. 1.23e+4).
+
+      '
+    reason: The Bulgarian draft uses 'степенуване на число' which back-translates to 'exponentiation of
+      a number', but the original English refers to computing a specific expression {base}^{exponent},
+      not a general operation. While the instruction is mostly clear, the phrase 'степенуване на число'
+      is vague and does not precisely match the task of computing base^exponent. Furthermore, in the examples,
+      the expression '{base}^{exponent}' is rendered as '278.8536^0' and '-922.8963^-2' — these are mathematically
+      correct, but in Bulgarian, when inserting negative numbers like -922.8963 into formulas, it would
+      be clearer to parenthesize them (e.g. (-922.8963)^-2) to avoid misreading the minus sign. Its absence
+      may lead to ambiguity, though it's common in informal writing. More importantly, the instruction
+      says 'Дайте крайния си отговор с точност до 3 значещи цифри' — 'give your final answer with precision
+      to 3 significant digits' — which is acceptable, but the English original says 'correct to 3 significant
+      figures', a standard phrase in scientific contexts. The Bulgarian version is close but slightly
+      less precise in wording. However, the main issue is that the Bulgarian draft does not explicitly
+      state that the answer must use a decimal point, as required. The instruction says 'Представете резултата
+      в експоненциален запис с означението 'e'', which means 'present the result in exponential notation
+      using the symbol 'e'', but it does not explicitly mention the decimal point in the answer format,
+      which is required per the task description. This omission makes the instruction incomplete. Therefore,
+      'ok' is false because a required detail (decimal point in the answer) is missing.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Задачата ви е да пресметнете израза {base}^{exponent}.
+
+
+  Пресметнете {base}^{exponent} и дайте резултата с точност до 3 значещи цифри.
+
+  Отговора запишете в експоненциален формат с десетична запетая и означение ''e'' (напр. 1.23e+4).
+
+  '

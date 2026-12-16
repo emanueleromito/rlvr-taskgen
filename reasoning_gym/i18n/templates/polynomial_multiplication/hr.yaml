@@ -1,0 +1,68 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: '
+
+      Prilikom izvođenja računskih operacija, pridržavaj se sljedećih uputa:
+
+      1. Koristi ** umjesto ^ za označavanje eksponenata. Na primjer, piši 7*X**2 umjesto 7*X^2.
+
+      2. Uvijek stavi znak * za sve operacije množenja u postupku rješavanja. Na primjer, piši `-3*X**3*sin(X)
+      - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` umjesto `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x)
+      + C`.
+
+      '
+    to: '
+
+      Prilikom izvođenja izračuna, pridržavaj se sljedećih pravila:
+
+      1. Koristi ** umjesto ^ za označavanje eksponenata. Na primjer, piši `7*X**2` umjesto `7*X^2`.
+
+      2. U svakom koraku razmišljanja uvijek uključi znak * za sve operacije množenja. Na primjer, piši
+      `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` umjesto `-3x3sin(x) - 9x2cos(x) +
+      18xsin(x) + 18cos(x) + C`.
+
+      '
+    reason: The phrase "stavi znak *" in rule 2 is imperative and less formal than the English 'include
+      the * symbol'; while understandable, it sounds slightly unnatural or overly direct in Croatian academic
+      context. A more natural phrasing would be 'uključi znak *' or 'koristi znak *'. Additionally, 'u
+      postupku rješavanja' (in the solution process) does not fully match the English 'in your reasoning
+      steps', which refers more specifically to intermediate steps in logical derivation rather than just
+      the solving process. This could lead to ambiguity. The example contrast is correct, but the instructional
+      wording is slightly off in register and precision.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Pojednostavi sljedeći izraz: {polynomial_expr}'
+- 'Izračunaj sljedeće: {polynomial_expr}'
+answer_instruction: '
+
+  Prilikom izvođenja izračuna, pridržavaj se sljedećih pravila:
+
+  1. Koristi ** umjesto ^ za označavanje eksponenata. Na primjer, piši `7*X**2` umjesto `7*X^2`.
+
+  2. U svakom koraku razmišljanja uvijek uključi znak * za sve operacije množenja. Na primjer, piši `-3*X**3*sin(X)
+  - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` umjesto `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x)
+  + C`.
+
+  '

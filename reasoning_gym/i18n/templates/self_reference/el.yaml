@@ -1,0 +1,92 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: statement_1, statement_2, statement_3, statement_4, statement_5.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_5
+    from: 'Δήλωση 5: ''Είτε η Δήλωση 3 είτε η Δήλωση 4 {is_true, plural, one {είναι αληθής} other {είναι
+      αληθής}}, αλλά όχι και οι δύο.'''
+    to: 'Δήλωση 5: ''Είτε η Δήλωση 3 είτε η Δήλωση 4 είναι αληθής, αλλά όχι και οι δύο.'''
+    reason: placeholders ['is_true'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_1
+    from: 'Δήλωση 1: ''Τουλάχιστον {a} από αυτές τις 7 δηλώσεις {a, plural, one {είναι αληθής} other {είναι
+      αληθείς}}.'''
+    to: 'Δήλωση 1: ''Τουλάχιστον {a} από αυτές τις 7 δηλώσεις είναι αληθείς.'''
+    reason: 'The Greek pluralization clause {a, plural, one {είναι αληθής} other {είναι αληθείς}} is problematic
+      because it uses a CLDR-style plural rule inline, which is not valid Greek syntax and would not appear
+      in natural language. Moreover, in the examples, when {a}=1, the phrase ''Τουλάχιστον 1 από αυτές
+      τις 7 δηλώσεις είναι αληθής'' uses singular ''αληθής'', which is grammatically correct, but the
+      construction ''από αυτές τις 7 δηλώσεις'' (feminine plural) requires agreement with the noun. ''δηλώσεις''
+      is feminine plural, so the adjective must be plural: ''αληθείς''. Even for ''one'', in Greek, when
+      ''one of these'' refers to a plural noun, the verb and adjective typically remain plural in formal
+      logic contexts. Using singular ''είναι αληθής'' for {a}=1 is thus unnatural and potentially incorrect
+      in this context. The correct form should consistently use plural: ''είναι αληθείς'' regardless of
+      number, as is standard in such logical puzzles. Hence, the conditional pluralization is wrong and
+      misleading.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_2
+    from: 'Δήλωση 2: ''Το πολύ {b} από αυτές τις 7 δηλώσεις {b, plural, one {είναι ψευδής} other {είναι
+      ψευδείς}}.'''
+    to: 'Δήλωση 2: ''Το πολύ {b} από αυτές τις 7 δηλώσεις είναι ψευδείς.'''
+    reason: 'Same issue as statement_1: the pluralization rule {b, plural, one {είναι ψευδής} other {είναι
+      ψευδείς}} leads to singular ''ψευδής'' when {b}=1. However, just like in statement_1, when referring
+      to ''one of these 7 statements'', the predicate should still be plural in Greek for grammatical
+      agreement with ''δηλώσεις''. The example ''Το πολύ 1 από αυτές τις 7 δηλώσεις είναι ψευδής'' uses
+      singular ''ψευδής'', which is grammatically incorrect; it should be ''ψευδείς''. The use of singular
+      breaks agreement and is unnatural in formal Greek. Thus, the pluralization logic is wrong.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_3
+    from: 'Δήλωση 3: ''Ακριβώς {c} από αυτές τις 7 δηλώσεις {c, plural, one {είναι αληθής} other {είναι
+      αληθείς}}.'''
+    to: 'Δήλωση 3: ''Ακριβώς {c} από αυτές τις 7 δηλώσεις είναι αληθείς.'''
+    reason: 'Same error as in statement_1 and 2: the pluralization rule {c, plural, one {είναι αληθής}
+      other {είναι αληθείς}} incorrectly uses singular ''αληθής'' when {c}=1. But ''από αυτές τις 7 δηλώσεις''
+      requires plural agreement. The example ''Ακριβώς 1 από αυτές τις 7 δηλώσεις είναι αληθής'' is ungrammatical;
+      it should be ''είναι αληθείς''. The singular form is incorrect in this construction. The plural
+      form must be used regardless of the number.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_4
+    from: 'Δήλωση 4: ''Ακριβώς {d} από αυτές τις 7 δηλώσεις {d, plural, one {είναι ψευδής} other {είναι
+      ψευδείς}}.'''
+    to: 'Δήλωση 4: ''Ακριβώς {d} από αυτές τις 7 δηλώσεις είναι ψευδείς.'''
+    reason: 'Same issue: {d, plural, one {είναι ψευδής} other {είναι ψευδείς}} leads to singular ''ψευδής''
+      for {d}=1, but the correct form must agree with the plural feminine subject implied by ''δηλώσεις''.
+      The example ''Ακριβώς 1 από αυτές τις 7 δηλώσεις είναι ψευδής'' is ungrammatical. It must be ''είναι
+      ψευδείς''. The singular is incorrect.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_intro: "Δεδομένης της αλήθειας των παρακάτω δηλώσεων, παρακαλώ πείτε μου τον αριθμό των πιθανών\
+  \ λύσεων: \n"
+statement_1: 'Δήλωση 1: ''Τουλάχιστον {a} από αυτές τις 7 δηλώσεις είναι αληθείς.'''
+statement_2: 'Δήλωση 2: ''Το πολύ {b} από αυτές τις 7 δηλώσεις είναι ψευδείς.'''
+statement_3: 'Δήλωση 3: ''Ακριβώς {c} από αυτές τις 7 δηλώσεις είναι αληθείς.'''
+statement_4: 'Δήλωση 4: ''Ακριβώς {d} από αυτές τις 7 δηλώσεις είναι ψευδείς.'''
+statement_5: 'Δήλωση 5: ''Είτε η Δήλωση 3 είτε η Δήλωση 4 είναι αληθής, αλλά όχι και οι δύο.'''
+statement_6: 'Δήλωση 6: ''Ο αριθμός των αληθών δηλώσεων είναι πρώτος αριθμός.'''
+statement_7: 'Δήλωση 7: ''Ο αριθμός των ψευδών δηλώσεων είναι σύνθετος αριθμός.'''

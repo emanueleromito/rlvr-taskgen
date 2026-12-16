@@ -1,0 +1,66 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Ríomh an fréamhshamhail: ∫ {integrand} dx'
+    to: 'Aimsigh an t-inteagrál neamhchinnteach: ∫ {integrand} dx'
+    reason: '''fréamhshamhail'' is not a standard or widely understood term for ''antiderivative'' in
+      Irish; it is obscure and not commonly used in mathematical contexts. The more standard and widely
+      accepted term is ''inteagrál neamhchinnteach''. This phrasing would confuse students and does not
+      align with typical Irish mathematical terminology.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Múch an t-inteagrál neamhchinnteach: ∫ {integrand} dx'
+    to: 'Ríomh an t-inteagrál neamhchinnteach: ∫ {integrand} dx'
+    reason: '''Múch'' means ''extinguish'' or ''put out'' (e.g., a fire), which is completely inappropriate
+      in this mathematical context. The correct verb should be ''ríomh'' (calculate) or ''aimsigh'' (find).
+      The word ''múch'' distorts the meaning and is nonsensical here.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: 'Aimsigh an t-inteagrál neamhchinnteach: ∫ {integrand} dx'
+    to: 'Aimsigh an frithdheirivéad: ∫ {integrand} dx'
+    reason: same as item [0] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Aimsigh an t-inteagrál neamhchinnteach: ∫ {integrand} dx'
+- 'Aimsigh an frithdheirivéad: ∫ {integrand} dx'
+- 'Ríomh an t-inteagrál neamhchinnteach: ∫ {integrand} dx'
+answer_instruction: '
+
+  Ag déanamh na ríomhanna, lean na treoirlínte seo a leanas:
+
+  Úsáid na siombailí athróige mar atá tugtha sa cheist
+
+  1. Bain úsáid as ** in ionad ^ chun slánaíocht a léiriú. Mar shampla, scríobh 7*X**2 in ionad 7*X^2.
+
+  2. Cuir an tsiombail * isteach i ngach oibríocht iolrú i do chéimeanna réasúna. Mar shampla, scríobh
+  `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` in ionad `-3x3sin(x) - 9x2cos(x) + 18xsin(x)
+  + 18cos(x) + C`.
+
+  3. Úsáid `exp(x)` nó `E**(x)` don fheidhm easpónantúil (i.e. bain úsáid as E mór do uimhir Euler).
+
+  '

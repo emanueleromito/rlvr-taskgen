@@ -1,0 +1,36 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{expression} = – angiv det endelige resultat med et decimalkomma.'
+    to: 'Beregn resultatet af følgende regnestykke, og skriv svaret med et decimalpunkt: {expression}
+      ='
+    reason: The Danish draft uses 'decimalkomma' (decimal comma), which is incorrect in Danish since Danish
+      uses a decimal point (not comma) for decimal numbers. This contradicts the instruction that numbers
+      use English notation with a decimal point. The correct term should be 'decimalseparator' or 'punktum',
+      but more importantly, the instruction should say 'med et decimalpunkt' to match the actual notation
+      used. Furthermore, the phrasing 'angiv det endelige resultat' is slightly off in register and word
+      order; it would be more natural as 'Skriv resultatet med et decimalpunkt.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Beregn resultatet af følgende regnestykke, og skriv svaret med et decimalpunkt: {expression}
+  ='

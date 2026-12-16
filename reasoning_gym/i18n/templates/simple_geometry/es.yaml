@@ -1,0 +1,86 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[2]: The word '{n_sides}-gono' is incorrect; it should be '{n_sides}-gono' with
+      proper Spanish morphology. In Spanish, the correct form is '{n_sides}-gono' (e.g., '3-gono', '5-gono')
+      but the suffix '-gono' is not standard in Spanish; the correct term is '-gono' borrowed from Greek,
+      but typically written as 'polígono de {n_sides} lados' or using the form '{n_sides}-látero', though
+      'n-gono' is sometimes used in technical contexts. However, the main issue is that 'gono' is not
+      natural in Spanish; it's a calque from English. A more natural and correct phrasing would be 'un
+      polígono convexo de {n_sides} lados'. Additionally, the plural agreement in 'cuyos primeros {n_minus_1}
+      {n_minus_1, plural, one {ángulo interior} other {ángulos interiores}}' is redundant because {n_minus_1}
+      already controls the plural, making the CLDR plural block unnecessary and awkward. The phrase 'ángulo
+      restante' is acceptable, but 'el ángulo restante' would be more natural with the definite article.
+      Furthermore, 'Devuelve solo el ángulo como respuesta' is slightly unnatural; 'Da solo el ángulo
+      como respuesta' or 'Proporciona solo el ángulo' would be better. The instruction 'No indiques las
+      unidades' is correct but slightly formal; however, acceptably clear. Overall, the use of '{n_sides}-gono'
+      is the most critical error, as it's not standard Spanish and would confuse students.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Considera un {n_sides}-gono convexo cuyos primeros {n_minus_1} {n_minus_1, plural, one {ángulo
+      interior} other {ángulos interiores}} son: {angle_list}. Determina la medida del ángulo restante.Devuelve
+      solo el ángulo como respuesta.No indiques las unidades en tu respuesta.'
+    to: 'Considera un polígono convexo de {n_sides} {n_sides, plural, one {lado} other {lados}} cuyos
+      primeros {n_minus_1} {n_minus_1, plural, one {ángulo interior} other {ángulos interiores}} son:
+      {angle_list}. Determina la medida del ángulo restante. Devuelve solo el ángulo como respuesta. No
+      indiques las unidades en tu respuesta.'
+    reason: The term "{n_sides}-gono" is incorrect in Spanish; the correct form is "{n_sides}-gono" only
+      if the number is written in digits followed by "-gono", but in Spanish, it's more natural and standard
+      to use the full word like "polígono de {n_sides} lados". While "n-gono" is understood in mathematical
+      contexts, "3-gono", "5-gono", etc., are not conventional in Spanish educational language and may
+      confuse students. The example "Considera un 3-gono convexo" is unnatural and not typical in Spanish;
+      it should be "polígono de 3 lados" or similar. Thus, the phrasing fails the naturalness and register
+      criterion.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Considera un polígono convexo de {n_sides} {n_sides, plural, one {lado} other {lados}} cuyos
+      primeros {n_minus_1} {n_minus_1, plural, one {ángulo interior} other {ángulos interiores}} son:
+      {angle_list}. Determina la medida del ángulo restante. Devuelve solo el ángulo como respuesta. No
+      indiques las unidades en tu respuesta.'
+    to: 'Considera un {n_sides}-gono convexo cuyos primeros {n_minus_1} {n_minus_1, plural, one {ángulo
+      interior} other {ángulos interiores}} son: {angle_list}. Determina la medida del ángulo restante.
+      Devuelve solo el ángulo como respuesta. No indiques las unidades en tu respuesta.'
+    reason: The phrase '{n_sides} {n_sides, plural, one {lado} other {lados}}' is unnecessarily complex
+      and unnatural in Spanish when translated literally; in natural Spanish, one would say 'un {n_sides}-gono
+      convexo' or 'un polígono convexo de {n_sides} lados', but the current construction mixes both forms
+      awkwardly. Moreover, the back-translation reveals that the English source uses the concise '{n_sides}-gon'
+      (e.g., 'pentagon'), but the Spanish draft avoids this standard form and instead spells out 'polígono
+      de {n_sides} lados', which, while not incorrect, diverges from the source's intended concise naming
+      convention (Template 3 specifies '{n_sides}-gon'). This leads to a mismatch in phrasing style and
+      precision. Additionally, in the examples, 'polígono convexo de 3 lados' is grammatically correct
+      but less standard than 'triángulo convexo'; however, the main issue is the deviation from the template's
+      expected '{n_sides}-gon' format, which should be preserved for consistency.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Dado un polígono convexo de {n_sides} {n_sides, plural, one {lado} other {lados}}, sus primeros {n_minus_1}
+  {n_minus_1, plural, one {ángulo interior} other {ángulos interiores}} son: {angle_list}. ¿Cuál es la
+  medida del ángulo interior restante (en grados)?Devuelve solo el ángulo como respuesta.No indiques las
+  unidades en tu respuesta.'
+- 'Un polígono convexo tiene {n_sides} {n_sides, plural, one {lado} other {lados}}. Las medidas de sus
+  primeros {n_minus_1} {n_minus_1, plural, one {ángulo interior} other {ángulos interiores}} son: {angle_list}.
+  Halla la medida del último ángulo interior.Devuelve solo el ángulo como respuesta.No indiques las unidades
+  en tu respuesta.'
+- 'Considera un {n_sides}-gono convexo cuyos primeros {n_minus_1} {n_minus_1, plural, one {ángulo interior}
+  other {ángulos interiores}} son: {angle_list}. Determina la medida del ángulo restante. Devuelve solo
+  el ángulo como respuesta. No indiques las unidades en tu respuesta.'

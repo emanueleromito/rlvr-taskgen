@@ -1,0 +1,120 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'pikën si presje dhjetore' is incorrect terminology; in Albanian, the
+      decimal separator is properly called 'presja dhjetore', not 'presje dhjetore'. The word 'presje'
+      alone means 'cut' or 'pause', whereas 'presja' is the correct noun for 'comma' or 'decimal point'
+      in this context. The correct term should be 'presjen dhjetore' or better yet, 'presjen dhjetore
+      (.)'. Additionally, 'radhiti' is acceptable but 'renditi' is more standard for 'sort' in this context.
+      Also, 'Përgjigjja jote duhet të jetë një listë numrash' is awkward and unnatural; a more natural
+      phrasing would be 'Përgjigjja juaj duhet të jetë një listë e numrave'. The examples show that the
+      placeholder {direction} is correctly replaced with 'rritës' and 'zbritës', which are correct for
+      'ascending' and 'descending', respectively.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Radhiti këto numra në rend {direction}: {numbers}
+
+      Zbato udhëzimet e mëposhtme:
+
+      ## 1. Përgjigja jote duhet të jetë një listë numrash. Në vend që t’i shkruash numrat si -69, -13,
+      1, 7, 11, 43, 59, 61, përdor këtë format: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61'']
+
+      ## 2. Shndërro të gjithë numrat brenda kllapave katrore në vargje. Për shembull: [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      Numrat përdorin pikën si ndarës dhjetor.
+
+      '
+    to: 'Radhiti këto numra në rend {direction}: {numbers}
+
+      Zbato udhëzimet e mëposhtme:
+
+      ## 1. Përgjigju me një listë të numrave si vargje. Për shembull, në vend të -69, -13, 1, 7, 11,
+      43, 59, 61, përdor këtë format: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Të gjithë numrat në listë duhet të jenë si vargje, me pikë si ndarës dhjetor. Për shembull:
+      [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: The phrase 'Përgjigja jote duhet të jetë një listë numrash' incorrectly specifies the answer
+      as a list of numbers, but the required format is a list of strings. The instruction contradicts
+      itself by later saying to convert numbers to strings, yet initially framing the answer as numbers.
+      This creates confusion. Additionally, 'Shndërro të gjithë numrat brenda kllapave katrore në vargje'
+      is misleading because it suggests converting numbers already inside square brackets, which is not
+      accurate—the solver must create such a list. The correct instruction should emphasize outputting
+      strings from the start. Also, the sentence 'Numrat përdorin pikën si ndarës dhjetor.' is added in
+      the draft but not in the original, which may seem helpful but introduces content not in the source,
+      violating fidelity.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Radhiti këto numra në rend {direction}: {numbers}
+
+      Zbato udhëzimet e mëposhtme:
+
+      ## 1. Përgjigju me një listë të numrave si vargje. Për shembull, në vend të -69, -13, 1, 7, 11,
+      43, 59, 61, përdor këtë format: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Të gjithë numrat në listë duhet të jenë si vargje, me pikë si ndarës dhjetor. Për shembull:
+      [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Radhiti këto numra në {direction}: {numbers}
+
+      Zbato udhëzimet e mëposhtme:
+
+      ## 1. Përgjigjja jote duhet të jetë një listë numrash. Për shembull, në vend të -69, -13, 1, 7,
+      11, 43, 59, 61, përdor këtë format: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Të gjithë numrat në listë të paraqiten si vargje karakteresh, duke përdorur pikën si presje
+      dhjetore. Për shembull: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: '"rend {direction}" is unnatural; the correct Albanian phrase for ''ascending/descending order''
+      would be ''rreshtim në rritje/zbritje'' or ''në rend të rritur/zvogëluar''. ''Rend'' alone does
+      not convey ''order'' in this context properly. Also, ''me pikë si ndarës dhjetor'' is technically
+      correct but overly literal and not idiomatic in Albanian; native phrasing would be ''duke përdorur
+      pikën si presje dhjetore'' or simply ''me presje dhjetore''. Furthermore, the instruction says ''Përgjigju
+      me një listë të numrave si vargje'' which back-translates to ''Respond with a list of numbers as
+      strings'', but the original English says ''Let all your answers be a list of numbers'', which is
+      more general. The Albanian version imposes a response format too early and slightly alters the tone.
+      The examples are grammatically correct but the phrase ''në rend rritës'' and ''në rend zbritës''
+      in the examples, while understandable, are still not the most natural phrasing—''në rritje'' or
+      ''në zvogëlim'' would be better. The phrase ''duhet të jenë si vargje'' (''must be as strings'')
+      is awkward; better: ''të jenë vargje karkteresh'' or ''të paraqiten si vargje''. Overall, the meaning
+      is mostly preserved but the phrasing is unnatural and slightly inaccurate in key parts.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Radhiti këto numra në {direction}: {numbers}
+
+  Zbato udhëzimet e mëposhtme:
+
+  ## 1. Përgjigjja jote duhet të jetë një listë numrash. Për shembull, në vend të -69, -13, 1, 7, 11,
+  43, 59, 61, përdor këtë format: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  ## 2. Të gjithë numrat në listë të paraqiten si vargje karakteresh, duke përdorur pikën si presje dhjetore.
+  Për shembull: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  '
+direction_ascending: rritës
+direction_descending: zbritës

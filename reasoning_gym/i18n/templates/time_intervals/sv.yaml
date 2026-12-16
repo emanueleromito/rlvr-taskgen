@@ -1,0 +1,98 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[4], question_templates[5], question_templates[6],
+    question_templates[7], question_templates[8], question_templates[9].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[4]
+    from: En systemoperation påbörjades klockan {start} och avslutades klockan {end}. Hur lång var operationens
+      varaktighet? Svara i {format}.
+    to: En systemoperation påbörjades {start} och avslutades {end}. Hur lång var operationens varaktighet?
+      Svara i {format}.
+    reason: '"påbörjades klockan {start}" – the word "klockan" is inappropriate when {start} may be a
+      full date or datetime; it forces a time-only interpretation and does not fit values like "2282-01-29
+      (Sunday)" or "Sat Dec 22 2677". The same issue occurs with "avslutades klockan {end}". This mismatch
+      makes the sentence ungrammatical or confusing when placeholders are replaced.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[5]
+    from: En databasförfrågan startade klockan {start} och avslutades klockan {end}. Hur lång tid tog
+      förfrågan? Svara i {format}.
+    to: En databasförfrågan startade {start} och avslutades {end}. Hur lång tid tog förfrågan? Svara i
+      {format}.
+    reason: '"startade klockan {start}" and "avslutades klockan {end}" – same problem as in [4]: "klockan"
+      implies a time-of-day, but {start} and {end} may be dates or datetimes, not just times. This leads
+      to unnatural or incorrect phrasing when values like "2282-01-29 (Sunday)" are inserted.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[6]
+    from: Ett flyg avgick klockan {start} och anlände klockan {end}. Hur lång var flygtiden? Svara i {format}.
+    to: Ett flyg avgick {start} och anlände {end}. Hur lång var flygtiden? Svara i {format}.
+    reason: '"avgick klockan {start}" and "anlände klockan {end}" – again, "klockan" assumes a time, but
+      {start} and {end} can be dates or datetimes. This creates a mismatch when non-time values are inserted,
+      making the sentence ungrammatical or misleading.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[7]
+    from: Ett videosamtal började klockan {start} och avslutades klockan {end}. Hur länge varade samtalet?
+      Svara i {format}.
+    to: Ett videosamtal började {start} och avslutades {end}. Hur länge varade samtalet? Svara i {format}.
+    reason: '"började klockan {start}" and "avslutades klockan {end}" – same issue: "klockan" does not
+      work with date-only or datetime values, leading to incorrect syntax when placeholders are replaced.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[8]
+    from: En systemsäkerhetskopiering påbörjades klockan {start} och avslutades klockan {end}. Hur lång
+      var säkerhetskopieringens totala varaktighet? Svara i {format}.
+    to: En systemsäkerhetskopiering påbörjades {start} och avslutades {end}. Hur lång var säkerhetskopieringens
+      totala varaktighet? Svara i {format}.
+    reason: '"påbörjades klockan {start}" and "avslutades klockan {end}" – the use of "klockan" is incorrect
+      when {start} and {end} are not times. This results in ungrammatical constructions when full dates
+      or datetimes are inserted.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[9]
+    from: En telefonkonferens startade klockan {start} och avslutades klockan {end}. Hur länge varade
+      konferensen? Svara i {format}.
+    to: En telefonkonferens började {start} och avslutades {end}. Hur länge varade konferensen? Svara
+      i {format}.
+    reason: '"startade klockan {start}" and "avslutades klockan {end}" – again, "klockan" forces a time
+      interpretation, which does not match the possible date or datetime values of {start} and {end},
+      making the sentence unnatural or incorrect in context.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- Hur lång är tidsperioden mellan {start} och {end}? Svara i {format}.
+- Beräkna tidsdifferensen mellan {start} och {end}. Ange resultatet i {format}.
+- Hur mycket tid förflöt från {start} till {end}? Ge ditt svar i {format}.
+- Ett möte började klockan {start} och avslutades klockan {end}. Hur länge varade mötet? Svara i {format}.
+- En systemoperation påbörjades {start} och avslutades {end}. Hur lång var operationens varaktighet? Svara
+  i {format}.
+- En databasförfrågan startade {start} och avslutades {end}. Hur lång tid tog förfrågan? Svara i {format}.
+- Ett flyg avgick {start} och anlände {end}. Hur lång var flygtiden? Svara i {format}.
+- Ett videosamtal började {start} och avslutades {end}. Hur länge varade samtalet? Svara i {format}.
+- En systemsäkerhetskopiering påbörjades {start} och avslutades {end}. Hur lång var säkerhetskopieringens
+  totala varaktighet? Svara i {format}.
+- En telefonkonferens började {start} och avslutades {end}. Hur länge varade konferensen? Svara i {format}.

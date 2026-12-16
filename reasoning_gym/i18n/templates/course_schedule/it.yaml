@@ -1,0 +1,73 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{num_courses, plural, one {È presente in totale # corso che devi seguire, etichettato da 0
+      a {last_index}.} other {Sono presenti in totale # corsi che devi seguire, etichettati da 0 a {last_index}.}}
+
+
+      Ti viene fornito il seguente elenco di prerequisiti, dove prerequisites[i] = (a_i, b_i) indica che
+      devi aver già seguito il corso b_i per poter seguire il corso a_i:
+
+      {prerequisites}
+
+
+      Restituisci True se puoi completare tutti i corsi rispettando i prerequisiti, altrimenti restituisci
+      False. La risposta deve essere una di queste due parole.
+
+      '
+    to: 'Sono presenti in totale {num_courses} corsi che devi seguire, etichettati da 0 a {last_index}.
+
+
+      Ti viene fornito il seguente elenco di prerequisiti, dove prerequisites[i] = (a_i, b_i) indica che
+      devi aver già seguito il corso b_i per poter seguire il corso a_i:
+
+      {prerequisites}
+
+
+      Restituisci True se puoi completare tutti i corsi rispettando i prerequisiti, altrimenti False.'
+    reason: The phrase ‘La risposta deve essere una di queste due parole’ is an addition not present in
+      the English source, which could confuse the student by over-specifying the output format. The original
+      instruction simply says ‘Return True if... or False otherwise’ without emphasizing that the answer
+      ‘must be one of these two words’. This addition, while not incorrect in meaning, alters the tone
+      and adds a prescriptive note not in the source, making it slightly different in instruction. Furthermore,
+      in one of the examples, the placeholder {last_index} is correctly replaced (e.g., 3, 5), but the
+      plural agreement in Italian is correct only if the plural handling in the CLDR block works as intended;
+      however, the draft uses ‘etichettati’ (plural) even in the singular case (which would be incorrect
+      if {num_courses} = 1, though {num_courses} is at least 4). Since {num_courses} is always 4 or more,
+      the singular form will never be used, making the plural form appropriate in practice, but the structure
+      includes a singular option that would be incorrect if ever triggered. Thus, including a singular
+      branch in the plural rule is misleading given the task constraints (4 to 10 or more), so the plural-only
+      form should be used. The unnecessary singular case and the added instruction about the answer format
+      make the draft deviate from the source.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Sono presenti in totale {num_courses} corsi che devi seguire, etichettati da 0 a {last_index}.
+
+
+  Ti viene fornito il seguente elenco di prerequisiti, dove prerequisites[i] = (a_i, b_i) indica che devi
+  aver già seguito il corso b_i per poter seguire il corso a_i:
+
+  {prerequisites}
+
+
+  Restituisci True se puoi completare tutti i corsi rispettando i prerequisiti, altrimenti False.'

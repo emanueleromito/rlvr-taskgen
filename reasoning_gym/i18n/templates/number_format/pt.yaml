@@ -1,0 +1,102 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Portuguese draft adds a restriction not present in the English source: ''(com
+      ponto decimal, não vírgulas)''. The English source says the answer must be one of the candidates
+      written with a decimal point (implying the original formatting should be preserved as-is), but it
+      does not instruct the solver to avoid commas or to rewrite numbers. The draft incorrectly implies
+      that numbers with commas must be avoided or converted, which alters the task. The instruction should
+      clarify that the output must be one of the candidates exactly as presented (including comma separators
+      if present), not that commas should be avoided.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'A sua tarefa é escolher o maior/menor número entre várias opções.
+
+
+      A sua resposta deve ser apenas o número de interesse.
+
+
+      Agora, escolha o {size} dos seguintes candidatos: {numbers}
+
+
+      Lembre-se de que a resposta é um dos candidatos, escrito com ponto decimal (as vírgulas nos candidatos
+      são separadores de milhares).
+
+      '
+    to: 'A sua tarefa é escolher o maior/menor número entre várias opções.
+
+
+      A sua resposta deve ser apenas o número de interesse.
+
+
+      Agora, escolha o {size} dos seguintes candidatos: {numbers}
+
+      '
+    reason: 'The Portuguese draft adds a sentence not present in the English source: ''Lembre-se de que
+      a resposta é um dos candidatos, escrito com ponto decimal (as vírgulas nos candidatos são separadores
+      de milhares).'' This instruction is important, but since it is not in the original English source,
+      including it makes the task instruction different. The requirement was to keep the same instruction
+      as the English source, neither adding nor omitting content. Thus, the addition makes the task not
+      fully aligned.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'A sua tarefa é escolher o maior/menor número entre várias opções.
+
+
+      A sua resposta deve ser apenas o número de interesse.
+
+
+      Agora, escolha o {size} dos seguintes candidatos: {numbers}
+
+      '
+    to: 'A sua tarefa é escolher o maior/menor número entre várias opções.
+
+
+      A sua resposta deve ser apenas o número de interesse, exatamente como apresentado (com ponto decimal,
+      não vírgulas).
+
+
+      Agora, escolha o {size} dos seguintes números: {numbers}
+
+      '
+    reason: The phrase 'dos seguintes candidatos' is problematic because 'candidatos' (candidates) does
+      not naturally collocate with numbers in this context in Portuguese. The term sounds unnatural and
+      may confuse students; 'opções' or 'números' would be more appropriate. Additionally, the back-translation
+      shows 'among the following candidates', but the instruction should emphasize that the answer must
+      be one of the listed numbers, exactly as written (with decimal point, not commas). The current wording
+      does not explicitly clarify that the output must retain the original format, which is a key requirement.
+      Thus, the instruction is slightly ambiguous and not fully aligned with the English source.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'A sua tarefa é escolher o maior/menor número entre várias opções.
+
+
+  A sua resposta deve ser apenas o número de interesse, exatamente como apresentado (com ponto decimal,
+  não vírgulas).
+
+
+  Agora, escolha o {size} dos seguintes números: {numbers}
+
+  '
+size_largest: maior
+size_smallest: menor

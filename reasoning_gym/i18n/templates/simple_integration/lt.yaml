@@ -1,0 +1,47 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Išsprendę neapibrėžtinį integralą gaukite: ∫ {integrand} dx'
+    to: 'Apskaičiuokite neapibrėžtinį integralą: ∫ {integrand} dx'
+    reason: '"Išsprendę neapibrėžtinį integralą gaukite" incorrectly changes the meaning: the English
+      asks to evaluate the integral, but the Lithuanian implies first solving something ("išsprendę")
+      and then obtaining a result, which alters the instruction. The phrase "gaukite" (obtain) is also
+      less standard than "raskite" or "apskaičiuokite" for this context. The back-translation shows a
+      mismatch: "By solving... obtain" is not equivalent to "Evaluate".'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Raskite neapibrėžtinį integralą: ∫ {integrand} dx'
+- 'Apskaičiuokite pirmykštę funkciją: ∫ {integrand} dx'
+- 'Apskaičiuokite neapibrėžtinį integralą: ∫ {integrand} dx'
+answer_instruction: '
+
+  Atlikdami skaičiavimus, laikykitės šių taisyklių:
+
+  1. Laipsniams žymėti naudokite ** vietoj ^. Pavyzdžiui, rašykite 7*X**2, o ne 7*X^2.
+
+  2. Visada naudokite * ženklą daugybai žymėti visose skaičiavimo grandyse. Pavyzdžiui, rašykite `-3*X**3*sin(X)
+  - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C`, o ne `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x)
+  + C`.
+
+  '

@@ -1,0 +1,55 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'lopullinen vastaus' (final answer) is redundant and not idiomatic in
+      this context in Finnish. The word 'lopullinen' is unnecessary because 'vastaus' already implies
+      the result. Additionally, 'desimaalipistettä käyttäen' is awkward and unnatural phrasing; a more
+      natural way would be 'käyttäen desimaalipistettä' or better yet, integrate it more smoothly like
+      'desimaalilukuna'. The instruction also fails to explicitly state that the answer must be written
+      with a decimal point in a clear and direct way, which is required. The back-translation adds 'using
+      a decimal point' which is not clearly or naturally conveyed in the Finnish draft.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{expression} = – Laske tehtävän lopputulos ja kirjoita vastaus desimaalipilkun avulla.'
+    to: '{expression} = – Laske tehtävän lopputulos ja kirjoita vastaus desimaalipistettä käyttäen.'
+    reason: The Finnish draft uses 'desimaalipilkun avulla' (using a decimal comma), which contradicts
+      the requirement that numbers use English notation with a decimal point. The instruction should specify
+      'desimaalipistettä käyttäen' or similar to match the correct format. Additionally, the back-translation
+      confirms the error by rendering it as 'decimal comma', which is incorrect per task requirements.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '{expression} = – Laske tehtävän lopputulos ja kirjoita vastaus desimaalipistettä käyttäen.'
+    to: 'Ilmoita seuraavan laskutoimituksen lopullinen vastaus desimaalipistettä käyttäen: {expression}
+      ='
+    reason: 'The Finnish draft starts with ''{expression} = –'', which places the expression before the
+      instruction, while the English source starts with the instruction and ends with ''{expression} =''.
+      This reordering changes the structure and emphasis. Additionally, the Finnish uses ''Laske tehtävän
+      lopputulos'' (calculate the final result of the problem), but the English says ''State the final
+      answer'', which is a different action: ''state'' does not require recalculating, just providing
+      the answer. The phrase ''kirjoita vastaus desimaalipistettä käyttäen'' is correct and matches ''write
+      the answer using a decimal point'', but the overall instruction differs in both task action and
+      structure.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Ilmoita seuraavan laskutoimituksen lopullinen vastaus desimaalipistettä käyttäen:
+  {expression} ='

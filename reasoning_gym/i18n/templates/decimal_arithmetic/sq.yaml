@@ -1,0 +1,77 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'rrumbullakimin sipas rregullës së gjysmës' is an unnatural and inaccurate
+      translation of 'rounding half up'. It back-translates to 'rounding according to the half rule',
+      which is ambiguous and does not clearly convey the standard 'round half up' convention. The correct
+      and natural phrasing in Albanian should be 'rrumbullakim me përgjysmë në shtim' or 'rrumbullakim
+      në më të madhin nga gjysma'. Additionally, 'me saktësi deri në maksimum' is awkward; a more natural
+      phrasing would be 'deri në maksimum {precision} shifra domethënëse' without 'me saktësi'. The instruction
+      also fails to explicitly state that the answer must use a decimal point, as required.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Zgjidhni këtë problem me maksimum {precision} shifra domethënëse, duke e rrumbullakosur nga
+      gjysma e lartë. Përgjigjuni vetëm me vlerën përfundimtare, duke përdorur pikën dhjetore.
+
+      {problem}'
+    to: 'Zgjidhni këtë problem me maksimum {precision, plural, one {shifër domethënëse} other {shifra
+      domethënëse}}, duke përdorur rrumbullakimin gjysmë-lart. Përgjigjuni vetëm me vlerën përfundimtare,
+      duke përdorur presjen dhjetore.
+
+      {problem}'
+    reason: The phrase 'duke e rrumbullakosur nga gjysma e lartë' is an incorrect translation of 'rounding
+      half up'. It literally means 'rounding from the halfway point up', which is confusing and not the
+      standard term for 'rounding half up' in mathematical contexts. The correct and natural phrasing
+      should be 'rrumbullakosni në më të afërmën më të lartë kur është gjysma' or a standard equivalent.
+      Additionally, 'pikën dhjetore' is correct but could be more naturally phrased as 'presjen dhjetore',
+      though this is acceptable. The main issue is the inaccurate rendering of the rounding instruction.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Zgjidhni këtë problem me maksimum {precision, plural, one {shifër domethënëse} other {shifra
+      domethënëse}}, duke përdorur rrumbullakimin gjysmë-lart. Përgjigjuni vetëm me vlerën përfundimtare,
+      duke përdorur presjen dhjetore.
+
+      {problem}'
+    to: 'Zgjidhni këtë problem me saktësi deri në maksimum {precision} shifra domethënëse, duke përdorur
+      rrumbullakimin sipas rregullës së gjysmës. Përgjigjuni vetëm me vlerën përfundimtare.
+
+      {problem}'
+    reason: 'The phrase ''{precision, plural, one {shifër domethënëse} other {shifra domethënëse}}'' does
+      not correctly decline the numeral placeholder in Albanian. The correct plural form should use the
+      definite plural ''shifrave domethënëse'' in a genitive construction after ''maksimum'', and the
+      plural logic is misapplied: it should be ''një shifër domethënëse'' vs. ''shifra domethënëse'' (without
+      article in singular), but the structure ''me maksimum X'' requires the partitive genitive in plural:
+      ''me maksimum {precision} shifra domethënëse''. However, the current form ''shifra domethënëse''
+      (nominative plural) is incorrect here. Also, ''rrumbullakimin gjysmë-lart'' is an unnatural calque;
+      the natural term is ''rrumbullakim në më të madhin'' or ''rrumbullakim sipas rregullës së gjysmës''.
+      Furthermore, ''duke përdorur presjen dhjetore'' is redundant and awkward; the instruction to use
+      a decimal point is already implied by the notation in {problem}, and explicitly stating it sounds
+      unnatural in Albanian. The back-translation confirms a slightly off rendering (''using round half-up''
+      vs. ''rounding up from the half''), and the examples show ungrammatical constructs when {precision}
+      is inserted (e.g., ''me maksimum shifra domethënëse'' lacks a number and has incorrect form).'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Zgjidhni këtë problem me saktësi deri në maksimum {precision} shifra domethënëse,
+  duke përdorur rrumbullakimin sipas rregullës së gjysmës. Përgjigjuni vetëm me vlerën përfundimtare.
+
+  {problem}'

@@ -1,0 +1,80 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: statement_1, statement_2, statement_3, statement_4.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_1
+    from: '1. állítás: ''Ezen 7 állítás közül legalább {a} {a, plural, one {igaz} other {igaz}}.'''
+    to: '1. állítás: ''Ezen 7 állítás közül legalább {a} igaz.'''
+    reason: The phrase '{a, plural, one {igaz} other {igaz}}' is incorrectly using a pluralization rule
+      that does not change based on the value of {a}. In Hungarian, the word 'igaz' (true) is an adjective
+      and does not inflect for number, but the noun it modifies (e.g., 'állítás') would. However, here
+      the structure omits the noun entirely, which is acceptable in informal contexts, but the plural
+      selector is redundant and misleading. More importantly, in the example 'legalább 1 igaz', it reads
+      as 'at least 1 true', which is acceptable, but the use of plural formatting in the template is unnatural
+      and technically incorrect since no actual plural form exists for 'igaz'. It should simply be 'igaz'
+      regardless of number. The current implementation suggests a morphological change that doesn't exist,
+      making it misleading in a formal logic context.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_2
+    from: '2. állítás: ''Ezen 7 állítás közül legfeljebb {b} {b, plural, one {hamis} other {hamis}}.'''
+    to: '2. állítás: ''Ezen 7 állítás közül legfeljebb {b} hamis.'''
+    reason: 'Same issue as statement_1: ''{b, plural, one {hamis} other {hamis}}'' — the plural rule is
+      present but both branches output ''hamis''. Hungarian does not inflect adjectives like ''hamis''
+      (false) for number, so this is technically acceptable in meaning, but the use of a plural selector
+      with identical outputs is redundant and unnatural in Hungarian. Worse, it implies a grammatical
+      variation that doesn''t exist. In examples like ''legfeljebb 3 hamis'', it''s understandable, but
+      the template structure is misleading and unidiomatic. The correct approach would be to simply write
+      ''hamis'' without plural logic.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_3
+    from: '3. állítás: ''Ezen 7 állítás közül pontosan {c} {c, plural, one {igaz} other {igaz}}.'''
+    to: '3. állítás: ''Ezen 7 állítás közül pontosan {c} igaz.'''
+    reason: 'Same problem as statement_1: ''{c, plural, one {igaz} other {igaz}}'' — again, the plural
+      form is included but outputs ''igaz'' in all cases. While the sentence ''pontosan 4 igaz'' is grammatically
+      acceptable in Hungarian (omitting the noun), the use of a pluralization macro here is incorrect
+      and unnatural because ''igaz'' does not change form. This creates a false impression of grammatical
+      variation and is not how a native speaker or teacher would write it. The plural selector should
+      be omitted entirely.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_4
+    from: '4. állítás: ''Ezen 7 állítás közül pontosan {d} {d, plural, one {hamis} other {hamis}}.'''
+    to: '4. állítás: ''Ezen 7 állítás közül pontosan {d} hamis.'''
+    reason: 'Same issue: ''{d, plural, one {hamis} other {hamis}}'' — identical to statement_2. The word
+      ''hamis'' does not change with number, and the plural rule is redundant and unnatural. Although
+      the examples are understandable, the template misuses i18n plural constructs in a way that doesn''t
+      reflect Hungarian grammar, making it inappropriate for a formal logic puzzle.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_intro: "A következő állítások igazságtartalmát figyelembe véve, kérlek, add meg, hány lehetséges\
+  \ megoldás van: \n"
+statement_1: '1. állítás: ''Ezen 7 állítás közül legalább {a} igaz.'''
+statement_2: '2. állítás: ''Ezen 7 állítás közül legfeljebb {b} hamis.'''
+statement_3: '3. állítás: ''Ezen 7 állítás közül pontosan {c} igaz.'''
+statement_4: '4. állítás: ''Ezen 7 állítás közül pontosan {d} hamis.'''
+statement_5: '5. állítás: ''Vagy a 3. állítás, vagy a 4. állítás igaz, de nem mindkettő.'''
+statement_6: '6. állítás: ''Az igaz állítások száma prímszám.'''
+statement_7: '7. állítás: ''A hamis állítások száma összetett szám.'''

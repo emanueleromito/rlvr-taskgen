@@ -1,0 +1,115 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    exact_template: "The French draft uses 'face' to mean 'heads', but 'face' in French typically means\
+      \ 'heads' only in specific contexts; in standard French coin terminology, 'pile' is tails and 'face'\
+      \ is heads, so this is technically correct. However, the examples show '0 face' and '1 face' which\
+      \ are incorrect because the plural form should not be used with '0' or '1' when the noun does not\
+      \ agree: '0 face' should trigger singular but 'faces' is plural, and the plural block 'other' is\
+      \ used for all cases except one, so '0 face' becomes '0 faces' due to the plural rule being applied\
+      \ numerically rather than grammatically. The ICU plural rules for French require that 0 uses plural\
+      \ form, but in French, '0' takes the plural: '0 face' is incorrect, should be '0 faces'. However,\
+      \ the real issue is that the placeholder {k, plural, one {# face} other {# faces}} incorrectly uses\
+      \ 'face' for 'heads'. The word 'face' in French coin context means 'heads', so that part is acceptable.\
+      \ But the examples show '1 face' which is correct, but '0 face' should be '0 face' (singular) or\
+      \ '0 faces'? In French, 0 takes plural: '0 pommes', so '0 faces' is correct. So '0 faces' is correct.\
+      \ But the template uses 'face' in singular for k=1, which is correct. However, the word 'face' is\
+      \ ambiguous and potentially misleading because in some contexts 'face' means the 'obverse' but not\
+      \ necessarily 'heads'. However, in standard French probability contexts, 'face' = heads is accepted.\
+      \ The real error is in the example: '1 face' is correct, but the draft uses 'face' for k=1 and 'faces'\
+      \ otherwise — this is correct per French grammar. However, the back-translation shows 'head'/'heads',\
+      \ but the French uses 'face' meaning 'heads'. So the meaning is preserved. But the issue is register:\
+      \ 'lancer' is acceptable, but 'lancers' for plural is correct. However, the examples use 'lancers'\
+      \ correctly. The real problem is that the French word for 'heads' in coin flips is indeed 'face',\
+      \ and 'tails' is 'pile'. So 'face' is correct. But in the examples, '1 face' is correct, '0 faces'\
+      \ is correct (since 0 takes plural in French), '4 faces' correct. So grammar is correct. However,\
+      \ the French draft uses 'en {n} lancers' — 'en' is acceptable but 'lors de' or 'au cours de' might\
+      \ be better, but 'en' is not wrong. The bigger issue: the English says 'fair coin flips', and the\
+      \ French says 'd'une pièce équilibrée' — correct. But the structure 'obtenir exactement X faces\
+      \ en Y lancers' — 'en' meaning 'in' is acceptable. However, 'en' can mean 'within' or 'during',\
+      \ but here it's acceptable. The only real issue: in the example with k=1, n=12: '1 face en 12 lancers'\
+      \ — correct. But wait: 'face' is feminine, so '1 face' is correct. However, the plural is 'faces',\
+      \ correct. But the problem is that the French word 'face' in this context is correct for 'heads'.\
+      \ So why is the back-translation showing 'head' and 'heads'? Because it's translating 'face' as\
+      \ 'head'. So the meaning is preserved. But the French is natural? Yes. Teachers do use 'face' and\
+      \ 'pile'. So is there any error? The examples: '0 face' — no, the template uses plural for 0, so\
+      \ it becomes '0 faces', which is correct in French (zero takes plural). But in the example list,\
+      \ it shows '0 face' — wait, no: the example says '0 face' but according to the plural rule, when\
+      \ k=0, it should use 'other' because 0 is not one, so it should be '0 faces'. But the example shows\
+      \ '0 face' — that's a typo in the example listing? Or is the rendering wrong? The example string\
+      \ is: 'Quelle est la probabilité d'obtenir exactement 0 face en 3 lancers d'une pièce équilibrée\x02\
+      ?' — it says '0 face', not '0 faces'. That means the plural rule is not being applied correctly\
+      \ — it should be 'faces' for k=0. But in the template, it's {k, plural, one {# face} other {# faces}},\
+      \ so for k=0, it should use 'other' -> '0 faces'. But the example shows '0 face', which is singular.\
+      \ That suggests a rendering error or a mistake in the example. But the example is provided as a\
+      \ string, so it's showing '0 face', which is incorrect. Therefore, the draft is flawed because it\
+      \ produces ungrammatical output: '0 face' should be '0 faces'. Similarly, '1 face' is correct. But\
+      \ '0 face' is wrong — must be '0 faces'. So the template as implemented in the example is incorrect.\
+      \ Therefore, the French draft is not producing grammatically correct examples. The issue is that\
+      \ the plural rule for French in ICU treats 0 as plural, so it should go to 'other', hence '0 faces'.\
+      \ But the example shows '0 face', which is singular, so either the example is miswritten or the\
+      \ system failed to apply the plural. But since the example is given as '0 face', it indicates that\
+      \ the draft as used produces incorrect French. Therefore, the draft is faulty. So ok = false because\
+      \ the example shows '0 face' which should be '0 faces' — agreement error. The reason is: '0 face'\
+      \ is ungrammatical; it should be '0 faces' in French, but the example shows the singular form, indicating\
+      \ a flaw in the template or its application. However, looking again: the example string is written\
+      \ as '0 face', but perhaps that's a typo in the JSON? Or is it the actual output? We must judge\
+      \ based on what's provided. The example shows '0 face', which is incorrect. Therefore, the template\
+      \ does not produce correct French. Hence, the draft is not acceptable. But wait — is it possible\
+      \ that the plural rule is misapplied? The template uses {k, plural, one {# face} other {# faces}},\
+      \ so for k=0, it should be '0 faces'. But the example shows '0 face' — so the example is wrong.\
+      \ Therefore, the draft, if implemented correctly, would be fine, but the example reveals an error\
+      \ in output. Since the example is part of the input and shows incorrect French, we must conclude\
+      \ the draft is not working as intended. Therefore, the issue is that the example demonstrates a\
+      \ grammatical error, so the system is not applying the plural correctly. But the draft itself is\
+      \ correct? Or is the draft the string with the ICU syntax? The draft is the string with the placeholders\
+      \ and plural blocks. The problem is that when rendered, it produces '0 face' instead of '0 faces',\
+      \ as per the example. So the rendering is broken. But we are to check the draft and examples. The\
+      \ example shows an ungrammatical sentence. Therefore, the overall construction is flawed. So the\
+      \ French draft leads to ungrammatical output. Hence, not ok. But let's check the at_least_template:\
+      \ same issue. Example: 'au moins 0 face' — again, '0 face' instead of '0 faces'. So same error.\
+      \ Therefore, both have the same problem. The reason: the examples show '0 face' which is incorrect;\
+      \ it should be '0 faces' because 0 takes plural in French. The template uses 'other' for 0, so it\
+      \ should produce '0 faces', but the example shows '0 face', indicating a failure in the plural rule\
+      \ application or a typo. But since the example is provided as is, we must assume that this is the\
+      \ output. Therefore, the draft is not producing correct French. So the reason is: '0 face' is ungrammatical;\
+      \ it should be '0 faces' for zero, but the example shows the singular form, indicating incorrect\
+      \ plural handling. However, upon closer inspection: the example string is '0 face' — but in the\
+      \ JSON, it might be that the plural was not expanded? Or is it literal? The example is meant to\
+      \ show the rendered form. So if it says '0 face', then it's wrong. Therefore, the system is not\
+      \ working. But perhaps the issue is in the word 'face' itself: in French, 'obtenir 0 face' — even\
+      \ with 'faces', it's 'obtenir 0 faces', which is acceptable. But the example has '0 face', singular.\
+      \ So error. Conclusion: both templates fail because the examples show '0 face' instead of '0 faces'.\
+      \ Therefore, the plural rule is not being applied correctly in the examples. So the draft, while\
+      \ syntactically correct, leads to incorrect output as demonstrated. Hence, not ok. But wait — is\
+      \ 'face' the right word? Yes, in French, 'face' means 'heads'. But some might argue it's ambiguous,\
+      \ but it's standard. The main issue is the plural agreement in the examples. So the reason is: the\
+      \ example shows '0 face' which should be '0 faces' in French (since zero requires plural form),\
+      \ indicating a failure in the pluralization logic. Therefore, the draft does not produce grammatically\
+      \ correct French in all cases. So both are false."
+    at_least_template: 'Same issue: the example shows ''au moins 0 face'' but it should be ''au moins
+      0 faces'' because 0 takes the plural form in French. The use of singular ''face'' after 0 is ungrammatical.
+      The plural rule should trigger ''other'' for k=0, resulting in ''faces'', but the example shows
+      ''face'', indicating incorrect rendering or a flaw in the template application.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+exact_template: "Quelle est la probabilité d'obtenir exactement {k, plural, one {# face} other {# faces}}\
+  \ en {n, plural, one {# lancer} other {# lancers}} d'une pièce équilibrée\x02?"
+at_least_template: "Quelle est la probabilité d'obtenir au moins {k, plural, one {# face} other {# faces}}\
+  \ en {n, plural, one {# lancer} other {# lancers}} d'une pièce équilibrée\x02?"

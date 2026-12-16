@@ -1,0 +1,168 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    side_line: 'The Albanian draft ''- një {side} {color}'' reverses the word order of the English source
+      ''- a {color} {side} side''. In the English, ''{color}'' modifies ''{side}'', implying an adjective-noun
+      structure. However, in Albanian, adjectives typically follow the noun, so ''{side} {color}'' (e.g.,
+      ''para kuqe'') is correct only if ''kuqe'' is the adjective form. But the instruction requires the
+      color to be a base-form noun (e.g., ''kuqe'' as a noun, not adjective ''kuq''). The example ''-
+      një para kuqe'' uses ''kuqe'' (feminine form of ''red''), which is an adjective, not a noun. This
+      creates a mismatch: the color list must contain base-form nouns (like ''kuq'', not ''kuqe''), but
+      the grammar forces agreement. Thus, using ''{side} {color}'' with adjectives breaks the requirement
+      that colors be plain base-form words without inflection. The structure should preserve the color
+      as a standalone noun to avoid agreement issues.'
+    colors.cyan: The Albanian word 'cian' is not a standard or widely recognized Albanian word for 'cyan'.
+      The correct and commonly used term is 'ciyan' or 'bluçi' (light blue), but 'cian' appears to be
+      a direct transliteration that may not be understood or used in practice. It fails to represent a
+      natural, dictionary-base-form color name in Albanian.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colors.blue, colors.cyan, colors.white, side_line.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: side_line
+    from: '- një faqe {side} me ngjyrë {color}'
+    to: '- një faqe {side} {color}'
+    reason: The phrase '- një faqe {side} me ngjyrë {color}' changes the structure from 'a {color} {side}
+      side' to a periphrastic construction with 'me ngjyrë', which is less direct and may not preserve
+      the slot substitution naturally. The word order and structure should allow direct insertion of {side}
+      and {color} without prepositions. A more natural and structurally matching version would be '- një
+      faqe {side} {color}' or similar. The current form risks awkwardness when values are inserted, e.g.
+      'një faqe para me ngjyrë kuqe' is grammatical but less concise and deviates from the original pattern.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: Më pas, faqja {side} rrotullohet për t’u bërë faqja e sipërme.
+    to: Më pas, kubi rrotullohet në mënyrë që faqja {side} të bëhet faqja e sipërme.
+    reason: 'The phrase ''faqja {side} rrotullohet'' incorrectly attributes rotation to the face itself,
+      while in English ''the {side} side is rotated to become the top face'' refers to rotating the whole
+      cube. This changes the meaning: the cube is rotated, not the face. The Albanian version suggests
+      the face spins on its own, which is physically inaccurate. The correct subject should be ''kubi''
+      as in previous entries.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colors.blue
+    from: blu
+    to: kaltër
+    reason: The word 'blu' is a loanword and not the standard Albanian term for blue. The correct native
+      word is 'blu' only in informal or borrowed contexts; standard Albanian uses 'kalter' or 'kaltër'.
+      However, since 'blu' is used consistently in examples and may be accepted in technical contexts,
+      it's borderline. But given that all other colors use native terms, and 'blu' stands out as unnatural,
+      it fails the 'natural Albanian' criterion.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colors.white
+    from: e bardhë
+    to: bardhë
+    reason: The term 'e bardhë' is an adjective and includes a definite article form. The instruction
+      requires the color name to be a single plain word in base dictionary form. 'Bardhë' without the
+      article 'e' would be correct. Using 'e bardhë' forces a grammatical agreement that may interfere
+      with slot substitution and is not a standalone noun-like color name.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colors.cyan
+    from: cijan
+    to: qelibar
+    reason: '''cijan'' is a direct transliteration of ''cyan'' and not a standard Albanian color term.
+      The correct and more natural term would be ''qelur'' or ''kijani'', but ''cijan'' as given is not
+      commonly used and sounds artificial. It fails the ''natural Albanian'' requirement.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: side_line
+    from: '- një faqe {side} {color}'
+    to: '- një {side} {color}'
+    reason: The Albanian draft '- një faqe {side} {color}' reverses the word order compared to the English
+      'a {color} {side} side'. In Albanian, placing the color after the side ('faqe para kuqe') results
+      in an unnatural construction. Normally, adjectives in Albanian follow the noun, but color terms
+      used attributively typically come after the noun *only* when part of a fixed phrase or when emphasis
+      is intended. However, in labeling contexts like this (e.g., 'a red front side'), the more natural
+      and standard phrasing would be '{color} faqe {side}' (e.g., 'kuqe faqe para') or at least a structure
+      that avoids ambiguity. The current form may confuse the reader about which word modifies what. Also,
+      'faqe {side}' is redundant since {side} already means 'side'; better would be just '{side} {color}'
+      or structured as '{color} {side} faqe'. Example 'një faqe para kuqe' sounds like 'a side front red',
+      which is awkward and ambiguous.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[4]
+    from: Më pas, kubi rrotullohet në mënyrë që faqja {side} të bëhet faqja e sipërme.
+    to: Më pas, faqja {side} rrotullohet për t’u bërë faqja e sipërme.
+    reason: 'The phrase ''kubi rrotullohet në mënyrë që faqja {side} të bëhet faqja e sipërme'' means
+      ''the cube is rotated so that the {side} side becomes the top face''. However, this does not match
+      the English source ''Next, the {side} side is rotated to become the top face.'' The English specifies
+      that the *side* is rotated (i.e., the cube is rotated *around* that side or *bringing that side
+      to the top*), but the Albanian says the *cube* is rotated so that the side moves — which changes
+      the subject and agency. This could mislead solvers into thinking the entire cube rotates arbitrarily
+      rather than a specific rotation relative to the {side}. Also, ''faqja {side}'' assumes {side} is
+      an adjective (like ''front''), but if {side} is a noun like ''left'', then ''faqja e majtë'' would
+      require possessive form, which is not guaranteed here. The construction lacks grammatical agreement
+      in the examples: ''faqja para'' should be ''faqja e përparme'' for ''front side''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colors.cyan
+    from: qelibar
+    to: cian
+    reason: The word 'qelibar' is not a standard or widely recognized color name in Albanian for 'cyan'.
+      It appears to be a rare or poetic term, possibly referring to a bluish-green hue, but it is not
+      commonly used in everyday or educational contexts. The standard term for 'cyan' in Albanian, especially
+      in technical or color-wheel contexts, is 'cian' (a direct loanword) or sometimes 'gjelbërt-blur'
+      (green-blue), but 'qelibar' is obscure and may not be understood by most speakers. This could lead
+      to confusion during answer matching, as students may not respond with 'qelibar' even if it's the
+      intended answer. Therefore, it fails the requirement that color names be plain, standard, and recognizable
+      words in their base dictionary form.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+intro: 'Një kub ka:'
+side_line: '- një {side} {color}'
+rotations:
+- Kubi rrotullohet në mënyrë që faqja që më parë ishte në {side} të jetë tani në krye.
+- Pastaj kubi rrotullohet për të sjellë faqen {side} në krye.
+- Më pas kubi kthehet për të bërë që faqja {side} të jetë në krye.
+- Tani kubi rrotullohet për të vendosur faqen {side} në krye.
+- Më pas, faqja {side} rrotullohet për t’u bërë faqja e sipërme.
+question: Cila është tani ngjyra e faqes {side} të kubit?
+answer_instruction: Jepni vetëm emrin e ngjyrës si përgjigje përfundimtare.
+colors:
+  red: kuqe
+  green: gjelbër
+  blue: kaltër
+  yellow: verdhë
+  white: bardhë
+  orange: portokalli
+  purple: vjollcë
+  pink: rozë
+  brown: kafe
+  gray: gri
+  cyan: cian
+  magenta: magenta
+  gold: artë
+  silver: argjend
+  indigo: indigo
+  violet: violetë
+sides:
+  top: sipërme
+  right: e djathtë
+  front: para
+  left: e majtë
+  back: mbrapa
+  bottom: poshtme

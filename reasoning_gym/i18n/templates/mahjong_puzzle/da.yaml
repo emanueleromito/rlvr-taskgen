@@ -1,0 +1,118 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    article_a: The Danish word 'en' is incorrect for the context. In Danish, 'en' means 'a' for common
+      gender nouns, but 'kort' (card) is neuter, so the correct indefinite article should be 'et'. Using
+      'en' before a neuter noun like 'kort' is grammatically incorrect. The back-translation 'a' is correct,
+      but the actual Danish article must match the gender of 'kort'. Therefore, 'en' should be 'et' to
+      be both grammatically correct and consistent with 'article_an' which is also 'et'. This creates
+      a conflict since both 'a' and 'an' map to 'et', but in Danish, unlike English, there is no distinction
+      between 'a' and 'an' based on sound; instead, it's based solely on gender. However, since the system
+      requires two separate keys (article_a and article_an), and both are used before 'kort', which is
+      neuter, both should be 'et'. But having two different keys with the same value is acceptable if
+      the logic is preserved. However, 'en' is simply wrong here because it's the wrong gender. Thus,
+      'article_a' should be 'et', not 'en'.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: article_a, article_an.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_a
+    from: ''
+    to: et
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_an
+    from: ''
+    to: et
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: 'Runde {round}: Tilføj {add_article} {add}-kort og fjern {remove_article} {remove}-kort.'
+    to: 'Runde {round}: Tilføj {add}-kortet og fjern {remove}-kortet.'
+    reason: The Danish template uses "-kort" (e.g., "H-kort"), which is not standard Danish phrasing for
+      this context; it should be "et H-kort" or similar to be natural. However, the placeholder {add_article}
+      is meant to handle 'a'/'an' equivalents, but in the Danish draft, it is placed before {add}-kort
+      without a space or proper article integration. Since Danish does not use 'a/an' articles in the
+      same way as English, and the instruction allows leaving article_a/article_an out, the current structure
+      forces an unnatural construction. The phrase "{add_article} {add}-kort" results in incorrect or
+      awkward phrasing when filled (e.g., "Tilføj a H-kort" if article_a='a'), because Danish would not
+      use 'a' or 'an' here. Even though the specification allows harmless words or empty strings for article_a/an,
+      the current template assumes their presence and placement, leading to ungrammatical output if filled.
+      A natural Danish version would simply say "Tilføj et H-kort" or "Tilføj H-kortet", but the template
+      relies on external filling of articles that don't fit Danish grammar. Thus, the template is structurally
+      unsound for Danish despite appearing superficially correct.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: round_template
+    from: 'Runde {round}: Tilføj {add}-kortet og fjern {remove}-kortet.'
+    to: 'Runde {round}: Tilføj {add_article} {add}-kort og fjern {remove_article} {remove}-kort.'
+    reason: placeholders ['add', 'remove', 'round'] != English ['add', 'add_article', 'remove', 'remove_article',
+      'round'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: article_a
+    from: et
+    to: en
+    reason: The Danish word "et" is incorrect for the English "a" when preceding a consonant-initial letter
+      name. In Danish, "en" should be used before consonants, while "et" is used for neuter nouns or before
+      vowel sounds in some contexts. Since the purpose is to match the English article usage based on
+      the following letter ("a" before consonants, "an" before vowels), using "et" for both "a" and "an"
+      leads to incorrect and unnatural Danish. The correct Danish indefinite article before most capital
+      letters (which are pronounced with a vowel or consonant sound) should be "en" for consonants (B,
+      C, D, etc.) and "et" only before letters pronounced with a vowel sound (A, E, I, O, U). However,
+      since the system requires two distinct tokens article_a and article_an to be mapped, and they must
+      depend on the following letter, mapping both to "et" is clearly wrong. Thus, "article_a" should
+      be "en", not "et".
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Der er flere bogstavkort, og spillets regler er som følger:
+
+  1. Til at begynde med er der 13 kort.
+
+  2. Hver gang tilføjes et nyt kort, og et resultat afgøres. Derefter fjernes et kort.
+
+  3. Hvis der er to ens kort på hånden, og det nytilførte kort er det samme som disse to, er resultatet
+  "Peng".
+
+  4. Hvis der er to kort på hånden, så det nytilførte kort kan danne en på hinanden følgende bogstavrække
+  med dem, er resultatet "Chi". Eksempler: ABC, BCD, CDE osv.
+
+  5. Hvis det nytilførte kort ikke opfylder betingelserne i punkt 3 og 4, er resultatet "Pass".
+
+  6. "Peng" går forud for "Chi".
+
+  7. Det kort, der fjernes, har ingen indflydelse på resultatet i den aktuelle runde.
+
+
+  Dit svar skal være ét af følgende: Peng, Chi eller Pass.
+
+
+  Givet de indledende kort {cards}, hvad er resultatet efter at have udført følgende runder:
+
+  {operations}
+
+  '
+round_template: 'Runde {round}: Tilføj {add_article} {add}-kort og fjern {remove_article} {remove}-kort.'
+article_a: en
+article_an: et

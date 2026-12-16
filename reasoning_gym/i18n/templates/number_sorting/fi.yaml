@@ -1,0 +1,115 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'desimaalipistettä käyttäen' (using a decimal point) is placed in a
+      way that suggests the strings themselves must use a decimal point, but it is awkwardly positioned
+      and could be misinterpreted. The correct and natural phrasing would be 'desimaalipistettä käyttäen'
+      as part of describing the number format, but here it modifies 'merkkijonoina' (as strings) in a
+      way that feels unnatural. A better phrasing would be 'jossa luvut on esitetty merkkijonoina, käyttäen
+      desimaalipistettä' to clearly and naturally indicate that the string representation uses a decimal
+      point. Additionally, the instruction says 'Anna vastauksesi aina...' (Always give your answer...)
+      but the original English does not use 'always', which adds emphasis not present in the source and
+      slightly changes the register. The examples are grammatically correct but inherit the awkward phrasing.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Järjestä nämä luvut {direction}-järjestykseen: {numbers}
+
+      Noudata seuraavia ohjeita:
+
+      ## 1. Anna vastauksesi aina lukulistana. Esitä vastaus muodossa [''-69'', ''-13'', ''1'', ''7'',
+      ''11'', ''43'', ''59'', ''61''] sen sijaan, että kirjoittaisit -69, -13, 1, 7, 11, 43, 59, 61
+
+      ## 2. Muunna kaikki luvut listassa merkkijonoiksi. Käytä desimaalipistettä. Esimerkki: [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Järjestä luvut {direction} järjestykseen: {numbers}
+
+      Noudata seuraavia ohjeita:
+
+      ## 1. Anna vastauksesi aina Python-tyylisenä lukulistana merkkijonoina. Käytä desimaalipistettä.
+      Esitä vastaus muodossa [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61''] sen sijaan,
+      että kirjoittaisit -69, -13, 1, 7, 11, 43, 59, 61
+
+      ## 2. Muunna kaikki luvut listassa merkkijonoiksi. Esimerkki: [''-69'', ''-13'', ''1'', ''7'', ''11'',
+      ''43'', ''59'', ''61'']
+
+      '
+    reason: 'The phrase ''nämä luvut'' (these numbers) is used, but the placeholder {numbers} is not properly
+      integrated in the Finnish draft as a natural list; in the examples, the numbers are correctly inserted,
+      but the instruction ''Järjestä nämä luvut {direction}-järjestykseen: {numbers}'' results in awkward
+      repetition of the colon and list when {numbers} is substituted. The structure after the colon should
+      be a direct list, but the current form with both a colon and the placeholder {numbers} creates a
+      redundant and ungrammatical structure when instantiated. Example: ''Järjestä nämä luvut nousevaan-järjestykseen:
+      -95.0, -51.0, 47.29, 48.13'' — the word ''nämä'' (these) is unnecessary and unnatural when the numbers
+      are already listed. Better: ''Järjestä luvut {direction} järjestykseen: {numbers}'' without ''nämä''
+      and with proper spacing around the placeholder {direction}.'''
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Järjestä luvut {direction} järjestykseen: {numbers}
+
+      Noudata seuraavia ohjeita:
+
+      ## 1. Anna vastauksesi aina Python-tyylisenä lukulistana merkkijonoina. Käytä desimaalipistettä.
+      Esitä vastaus muodossa [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61''] sen sijaan,
+      että kirjoittaisit -69, -13, 1, 7, 11, 43, 59, 61
+
+      ## 2. Muunna kaikki luvut listassa merkkijonoiksi. Esimerkki: [''-69'', ''-13'', ''1'', ''7'', ''11'',
+      ''43'', ''59'', ''61'']
+
+      '
+    to: 'Järjestä nämä luvut {direction} järjestykseen: {numbers}
+
+      Noudata seuraavia ohjeita:
+
+      ## 1. Anna vastauksesi aina Pythonin listamuodossa, jossa luvut esitetään merkkijonoina desimaalipistettä
+      käyttäen. Esimerkiksi: [''-69'', ''-13'', ''1'', ''7''] sen sijaan, että kirjoittaisit -69, -13,
+      1, 7
+
+      ## 2. Varmista, että kaikki listan luvut ovat merkkijonoja. Esimerkki: [''-69'', ''-13'', ''1'',
+      ''7'']
+
+      '
+    reason: The phrase 'Python-tyylisenä lukulistana merkkijonoina' is awkward and not standard Finnish
+      phrasing; 'lukulistana' (number list) and 'merkkijonoina' (as strings) are in conflict — it should
+      be clearer that the list contains strings representing numbers. A more natural and precise formulation
+      would be 'Pythonin listamuodossa, jossa luvut ovat merkkijonoja'. Additionally, 'Käytä desimaalipistettä'
+      is correct but feels tacked on; it would read more naturally if integrated earlier. The example
+      sentence with real numbers shows that 'nousevaan järjestykseen' and 'laskevaan järjestykseen' are
+      correctly used, but the instruction's phrasing is overly complex and slightly unnatural for a teacher-written
+      prompt.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Järjestä nämä luvut {direction} järjestykseen: {numbers}
+
+  Noudata seuraavia ohjeita:
+
+  ## 1. Anna vastauksesi aina Pythonin listamuodossa, jossa luvut esitetään merkkijonoina desimaalipistettä
+  käyttäen. Esimerkiksi: [''-69'', ''-13'', ''1'', ''7''] sen sijaan, että kirjoittaisit -69, -13, 1,
+  7
+
+  ## 2. Varmista, että kaikki listan luvut ovat merkkijonoja. Esimerkki: [''-69'', ''-13'', ''1'', ''7'']
+
+  '
+direction_ascending: nousevaan
+direction_descending: laskevaan

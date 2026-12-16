@@ -1,0 +1,82 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    story_married: The Slovenian draft 'sta poročena' implies both are male (masculine plural form), but
+      'poročena' should agree with the gender of the individuals. Since the names are uninflected and
+      could be any gender, using a gender-neutral or grammatically correct form is necessary. The correct
+      form should be 'sta poročeni' (feminine plural if both female) or 'sta poročena' only if both are
+      male. However, without knowing the gender of the names, the safest natural and grammatically correct
+      form in Slovenian would be 'sta poročena' only if both are male, otherwise it's incorrect. For mixed-gender
+      couples, the masculine plural is traditionally used, but in modern usage, agreement with both genders
+      is expected. The form 'sta poročena' does not work for a female-male pair naturally. The correct
+      and natural gender-inclusive or context-neutral phrasing would require 'sta poročena' only if both
+      are male, 'sta poročeni' if both female, and 'sta poročena' (masculine) for mixed, which is traditional
+      but increasingly seen as outdated. Since the template uses uninflected names and no gender is specified,
+      the sentence must not assume gender. The current draft fails for mixed or female couples. Therefore,
+      it's not reliably correct across all inputs.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: story_married.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_married
+    from: '{person1} je poročen/a s {person2}.'
+    to: '{person1} je poročen_ z {person2}.'
+    reason: The placeholder {person1} may be male or female, but the Slovenian draft uses 'poročen/a'
+      which forces gender marking. The solver must not have to choose between 'poročen' and 'poročena'
+      based on the name. The English source is gender-neutral, so the Slovenian should avoid inflected
+      forms. This adds grammatical complexity not in the source.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_married
+    from: '{person1} je poročen_ z {person2}.'
+    to: '{person1} in {person2} sta poročena.'
+    reason: The word 'poročen_' requires a gender form (masculine/feminine) in Slovenian, but the placeholder
+      does not specify gender. The draft uses 'poročen_' (masculine) which will be incorrect when {person1}
+      is female (e.g., 'Isabella je poročena z Edward.'). The translation must agree in gender with {person1},
+      but the current form is incomplete and inflexible. A correct solution would need to either use a
+      gender-neutral construction or handle inflection dynamically, which is not possible with a fixed
+      string. Therefore, the draft fails to produce grammatically correct sentences for both genders.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- Kakšno sorodstvo ima {person1} do {person2}? Odgovori samo z eno besedo, ki opisuje njuno razmerje.
+- Kako je {person1} v sorodu s {person2}? Navedi sorodstvo z eno besedo.
+- Kakšno je sorodstvo med {person1} in {person2}? Odgovori z eno besedo.
+story_married: '{person1} in {person2} sta poročena.'
+story_child: Imata otroka z imenom {child}.
+story_children: Imata otroke z imeni {first} in {last}.
+relationships:
+  mother: mati
+  father: oče
+  sister: sestra
+  brother: brat
+  daughter: hči
+  son: sin
+  wife: žena
+  husband: mož
+  grandmother: babica
+  grandfather: dedek
+  aunt: teta
+  uncle: stric
+  niece: nečakinja
+  nephew: nečak
+  mother-in-law: tašča
+  father-in-law: tast
+  daughter-in-law: snaha
+  son-in-law: zet

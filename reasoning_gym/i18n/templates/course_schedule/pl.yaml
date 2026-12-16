@@ -1,0 +1,162 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Polish verb 'odbyć' is inappropriate in this context. 'Odbyć kurs' implies
+      'to attend' or 'to complete' a course in a ceremonial or event-like sense, which is unnatural in
+      an academic scheduling context. The correct and more natural term would be 'zaliczyć' (to pass)
+      or 'wykonać' (to complete) or simply 'wziąć' (to take). The back-translation uses 'take', which
+      aligns with the English source, but 'odbyć' introduces a subtle mismatch in register and meaning.
+      Additionally, 'oznaczonych numerami' should be 'ponumerowanych od 0 do {last_index}' or 'oznaczonych
+      liczbami' for better naturalness. The plural forms in the plural block are correct, but the overall
+      phrasing feels stilted due to verb choice.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{num_courses, plural, one {Masz do ukończenia # kurs, oznaczony od 0 do {last_index}.} few
+      {Masz do ukończenia # kursy, oznaczone od 0 do {last_index}.} many {Masz do ukończenia # kursów,
+      oznaczone od 0 do {last_index}.} other {Masz do ukończenia # kursy, oznaczone od 0 do {last_index}.}}
+
+
+      Dostajesz następującą listę wymagań wstępnych, gdzie prerequisites[i] = (a_i, b_i) oznacza, że musisz
+      najpierw ukończyć kurs b_i, aby móc zapisać się na kurs a_i:
+
+      {prerequisites}
+
+
+      Zwróć True, jeśli możesz ukończyć wszystkie kursy z uwzględnieniem wymagań wstępnych, lub False
+      w przeciwnym razie.
+
+      '
+    to: '{num_courses, plural, one {Masz do zaliczenia # kurs, oznaczony od 0 do {last_index}.} few {Masz
+      do zaliczenia # kursy, oznaczone od 0 do {last_index}.} many {Masz do zaliczenia # kursów, oznaczone
+      od 0 do {last_index}.} other {Masz do zaliczenia # kursy, oznaczone od 0 do {last_index}.}}
+
+
+      Dostajesz następującą listę wymagań wstępnych, gdzie prerequisites[i] = (a_i, b_i) oznacza, że musisz
+      najpierw zaliczyć kurs b_i, jeśli chcesz zaliczyć kurs a_i:
+
+      {prerequisites}
+
+
+      Zwróć True, jeśli możesz zaliczyć wszystkie kursy z uwzględnieniem wymagań wstępnych, lub False
+      w przeciwnym razie.
+
+      '
+    reason: The Polish draft uses 'ukończyć kurs b_i, aby móc zapisać się na kurs a_i' which means 'complete
+      course b_i in order to enroll in course a_i'. However, the original English only states 'must first
+      take course b_i if you want to take course a_i', without specifying enrollment. The addition of
+      'zapisać się na kurs' (enroll in the course) introduces a new concept not present in the source,
+      potentially changing the interpretation. Also, 'ukończyć' (complete) is stronger than 'take' in
+      the source, which may imply only starting or attending. This shifts the meaning. Furthermore, in
+      the example with num_courses=4, the plural form 'kursy' is used correctly, but the back-translation
+      shows inconsistency in plural handling across languages. The instruction should reflect neutral
+      'take' rather than 'complete' or 'enroll'.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '{num_courses, plural, one {Masz do zaliczenia # kurs, oznaczony od 0 do {last_index}.} few
+      {Masz do zaliczenia # kursy, oznaczone od 0 do {last_index}.} many {Masz do zaliczenia # kursów,
+      oznaczone od 0 do {last_index}.} other {Masz do zaliczenia # kursy, oznaczone od 0 do {last_index}.}}
+
+
+      Dostajesz następującą listę wymagań wstępnych, gdzie prerequisites[i] = (a_i, b_i) oznacza, że musisz
+      najpierw zaliczyć kurs b_i, jeśli chcesz zaliczyć kurs a_i:
+
+      {prerequisites}
+
+
+      Zwróć True, jeśli możesz zaliczyć wszystkie kursy z uwzględnieniem wymagań wstępnych, lub False
+      w przeciwnym razie.
+
+      '
+    to: '{num_courses, plural, one {Masz do odbycia # kurs, oznaczony numerami od 0 do {last_index}.}
+      few {Masz do odbycia # kursy, oznaczone numerami od 0 do {last_index}.} many {Masz do odbycia #
+      kursów, oznaczonych numerami od 0 do {last_index}.} other {Masz do odbycia # kursów, oznaczonych
+      numerami od 0 do {last_index}.}}
+
+
+      Dostajesz następującą listę wymagań wstępnych, gdzie prerequisites[i] = (a_i, b_i) oznacza, że musisz
+      najpierw odbyć kurs b_i, jeśli chcesz odbyć kurs a_i:
+
+      {prerequisites}
+
+
+      Zwróć True, jeśli możesz odbyć wszystkie kursy z uwzględnieniem wymagań wstępnych, lub False w przeciwnym
+      razie.
+
+      '
+    reason: 'The Polish draft uses ''zaliczyć'' which is more appropriate for passing/exams in an academic
+      context, but ''zaliczenie kursu'' may not be the best collocation here. The more natural term in
+      Polish for ''taking a course'' in a scheduling context would be ''wybrać'' or ''odbyć'', though
+      ''zaliczyć'' is understandable. However, the main issue is with the plural forms: the plural block
+      uses ''kurs'' for singular, ''kursy'' for few, ''kursów'' for many — this is correct, but in the
+      ''few'' case, the form ''oznaczone'' (feminine plural past participle) does not agree with ''kursy''
+      (masculine personal plural). It should be ''oznaczone'' only if the noun is neuter or feminine;
+      ''kursy'' is masculine personal, so the correct past participle form should be ''oznaczone'' only
+      if treated as non-personal — but in practice, ''kursy'' as a countable masculine personal noun should
+      take masculine personal agreement. However, in Polish, ''oznaczone'' is used for neuter/feminine,
+      while masculine personal plural would require ''oznaczone'' only if the adjective is inanimate —
+      but ''oznaczone'' is correct for neuter plural. The actual problem: ''kursy, oznaczone'' — ''kursy''
+      is masculine personal, but ''oznaczone'' is neuter/feminine plural form. It should be ''oznaczone''
+      only for neuter plural; for masculine personal plural, it should be ''oznaczone'' only if treated
+      as inanimate — but course numbers are labels, so neuter is acceptable. However, in practice, this
+      construction is often treated as neuter. Still, a more serious issue is that the back-translation
+      shows ''numbered from 0 to {last_index}'' while the Polish says ''oznaczone od 0 do {last_index}''
+      — ''oznaczone'' means ''labeled'', which is acceptable, but ''numbered'' is more precise. However,
+      the main grammatical flaw is in the example: ''Masz do zaliczenia 4 kursy'' — here, the numeral
+      4 requires the genitive plural ''kursów'', not ''kursy''. This is a critical error: after numerals
+      2–4 (and higher in some contexts), Polish requires the genitive plural, not nominative. So ''4 kursy''
+      is incorrect; it should be ''4 kursy'' only if it were 1, but for 2–4 it''s ''dwa kursy'', ''trzy
+      kursy'', ''cztery kursy'' — wait: actually, for 2–4, the noun is in the nominative plural, not genitive!
+      Correction: in Polish, for numerals ending in 2, 3, 4 (except 12–14), the noun is in the nominative
+      plural, not genitive. So ''4 kursy'' is correct. But for 5 and above, it''s genitive plural: ''5
+      kursów''. The plural category ''many'' is used for 5+, so ''kursów'' is correct. However, in the
+      ''few'' category, it uses ''kursy'' and ''oznaczone'' — ''oznaczone'' is neuter/feminine plural,
+      but ''kursy'' is masculine personal, so the participle should be masculine personal plural: ''oznaczone''
+      is not correct for masculine personal. The past participle ''oznaczone'' is for neuter or feminine
+      plural; for masculine personal plural, it should be ''oznaczone'' only if the verb is impersonal
+      — but ''oznaczone'' is the same form for all genders in past passive participle? No: in Polish,
+      past passive participle agrees in gender and number. ''Oznaczone'' is correct for neuter plural
+      and feminine plural, but for masculine personal plural, it should be ''oznaczone'' — wait, actually,
+      the past passive participle of ''oznaczyć'' is ''oznaczony'' (masc. sg.), ''oznaczona'' (fem. sg.),
+      ''oznaczone'' (neut. sg. and plural for neuter and feminine), and for masculine personal plural,
+      it is ''oznaczeni'', not ''oznaczone''. So ''kursy oznaczone'' is incorrect because ''kursy'' is
+      masculine personal plural and requires ''oznaczeni'', not ''oznaczone''. Therefore, ''oznaczone''
+      is grammatically incorrect here — it should be ''oznaczeni'' to agree with ''kursy''. This agreement
+      error makes the sentence unnatural and incorrect. Hence, the draft is flawed.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '{num_courses, plural, one {Masz do odbycia # kurs, oznaczony numerami od 0 do {last_index}.}
+  few {Masz do odbycia # kursy, oznaczone numerami od 0 do {last_index}.} many {Masz do odbycia # kursów,
+  oznaczonych numerami od 0 do {last_index}.} other {Masz do odbycia # kursów, oznaczonych numerami od
+  0 do {last_index}.}}
+
+
+  Dostajesz następującą listę wymagań wstępnych, gdzie prerequisites[i] = (a_i, b_i) oznacza, że musisz
+  najpierw odbyć kurs b_i, jeśli chcesz odbyć kurs a_i:
+
+  {prerequisites}
+
+
+  Zwróć True, jeśli możesz odbyć wszystkie kursy z uwzględnieniem wymagań wstępnych, lub False w przeciwnym
+  razie.
+
+  '

@@ -1,0 +1,115 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'waarbij de getallen een decimaal punt gebruiken' is incorrect because
+      it implies that the numbers themselves are actively using a decimal point, which is unnatural in
+      Dutch. The correct phrasing should be passive or descriptive, such as 'met een decimaal punt' or
+      'waarbij een decimaal punt wordt gebruikt'. Additionally, in the context of the example, the instruction
+      says 'gebruik in plaats van -69, -13, ... de notatie [...]', but the numbers in the example do not
+      contain decimal points, while the placeholder {numbers} may include decimal numbers (like -95.0,
+      47.29). This creates confusion because the instruction mentions decimal points but the example does
+      not reflect them. The requirement to use decimal points must be clearly and correctly tied to the
+      actual format of the numbers in the list.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Zet deze getallen in {direction} volgorde: {numbers}
+
+      Volg hierbij onderstaande instructie:
+
+      ## 1. Geef je antwoord altijd als een lijst van getallen. In plaats van je antwoord te noteren als
+      -69, -13, 1, 7, 11, 43, 59, 61, gebruik je [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61'']
+
+      ## 2. Zet alle getallen in de vierkante haken als strings. Gebruik bijvoorbeeld [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61''] en houd er rekening mee dat getallen een decimaalpunt
+      gebruiken
+
+      '
+    to: 'Zet deze getallen in {direction} volgorde: {numbers}
+
+      Volg hierbij onderstaande instructie:
+
+      ## 1. Geef je antwoord altijd als een lijst van getallen. In plaats van je antwoord te noteren als
+      -69, -13, 1, 7, 11, 43, 59, 61, gebruik je [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61'']
+
+      ## 2. Zet alle getallen in de vierkante haken als strings. Bijvoorbeeld: [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: The Dutch draft adds 'en houd er rekening mee dat getallen een decimaalpunt gebruiken' (and
+      note that numbers use a decimal point), which is not present in the English source and introduces
+      new information not in the original instruction. This addition could mislead the solver into thinking
+      decimal points are exceptional or need special attention, altering the task's framing. The examples
+      also include this extra phrase, making the instruction longer and slightly different in emphasis.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Zet deze getallen in {direction} volgorde: {numbers}
+
+      Volg hierbij onderstaande instructie:
+
+      ## 1. Geef je antwoord altijd als een lijst van getallen. In plaats van je antwoord te noteren als
+      -69, -13, 1, 7, 11, 43, 59, 61, gebruik je [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61'']
+
+      ## 2. Zet alle getallen in de vierkante haken als strings. Bijvoorbeeld: [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Sorteer deze getallen in {direction} volgorde: {numbers}
+
+      Volg hierbij onderstaande instructie:
+
+      ## 1. Geef altijd je antwoord als een lijst met getallen. Gebruik in plaats van -69, -13, 1, 7,
+      11, 43, 59, 61 de notatie [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61''], waarbij
+      de getallen een decimaal punt gebruiken
+
+      ## 2. Schrijf alle getallen in de lijst als strings. Bijvoorbeeld: [''-69'', ''-13'', ''1'', ''7'',
+      ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: '''Zet deze getallen in {direction} volgorde'' uses ''zet'' which is less standard than ''sorteer''
+      for sorting tasks in educational contexts; ''volgorde'' is correct but ''oplopende/aflopende'' should
+      be ''stijgende/dalende'' for more natural and technically accurate Dutch in this context. Additionally,
+      ''geef je antwoord altijd als een lijst van getallen'' is slightly unnatural; ''geef altijd je antwoord
+      als een lijst met getallen'' would be more fluent. The phrase ''zet alle getallen in de vierkante
+      haken als strings'' is awkward and unclear; ''zet'' is not the best verb for conversion to strings,
+      and ''in de vierkante haken'' is misleading since the brackets are part of the output format, not
+      containers to put numbers into. The back-translation shows minor deviations in phrasing that preserve
+      meaning but the Dutch formulation lacks the precision and natural flow expected by a teacher.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Sorteer deze getallen in {direction} volgorde: {numbers}
+
+  Volg hierbij onderstaande instructie:
+
+  ## 1. Geef altijd je antwoord als een lijst met getallen. Gebruik in plaats van -69, -13, 1, 7, 11,
+  43, 59, 61 de notatie [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61''], waarbij de getallen
+  een decimaal punt gebruiken
+
+  ## 2. Schrijf alle getallen in de lijst als strings. Bijvoorbeeld: [''-69'', ''-13'', ''1'', ''7'',
+  ''11'', ''43'', ''59'', ''61'']
+
+  '
+direction_ascending: oplopende
+direction_descending: aflopende

@@ -1,0 +1,98 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Rezolvă următoarea problemă.
+
+
+      Scrie răspunsul tău sub forma unei liste de cuvinte separate prin virgulă, cu un spațiu după fiecare
+      virgulă.
+
+
+      Inversează ordinea următoarei liste de cuvinte: {words}
+
+      '
+    to: 'Rezolvați următoarea problemă.
+
+
+      Furnizați răspunsul ca o listă de cuvinte separate prin virgulă, cu un spațiu după fiecare virgulă.
+
+
+      Inversați ordinea cuvintelor din lista următoare: {words}
+
+      '
+    reason: '"Scrie răspunsul tău" uses informal possessive ''tău'', which is too informal for a task
+      prompt in an educational context; should use formal ''dumneavoastră'' or impersonal construction.
+      Also, ''sub forma unei liste'' is less natural than ''în formatul unei liste'' or simply ''ca o
+      listă''. Furthermore, ''Inversează ordinea următoarei liste de cuvinte'' incorrectly implies that
+      the list itself is being reversed as an object, rather than the order of words — back-translation
+      shows ''Reverse the order of the following list'', but the intended meaning is ''Reverse the order
+      of the words in the list''. The phrase should clearly refer to reversing the sequence of the words.
+      Finally, the instruction ''cu un spațiu după fiecare virgulă'' is correct and matches the required
+      format, but the overall phrasing is slightly awkward and not how a native teacher would typically
+      write it.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Rezolvați următoarea problemă.
+
+
+      Furnizați răspunsul ca o listă de cuvinte separate prin virgulă, cu un spațiu după fiecare virgulă.
+
+
+      Inversați ordinea cuvintelor din lista următoare: {words}
+
+      '
+    to: 'Rezolvați următoarea problemă.
+
+
+      Dați răspunsul ca o listă de cuvinte separate prin virgulă, cu un spațiu după fiecare virgulă.
+
+
+      Inversați ordinea cuvintelor din lista: {words}
+
+      '
+    reason: '"Furnizați răspunsul" is less natural in this context; a more typical phrasing would be "Furnizați
+      răspunsul dumneavoastră" or "Dați răspunsul". However, the main issue is that the English source
+      has a typo: "Provide you answer" should be "Provide your answer". The Romanian draft correctly conveys
+      the intended meaning despite the upstream typo, but it uses a slightly formal register ("Furnizați")
+      where a simpler verb like "Dați" would be more natural in instructional contexts. Still, the instruction
+      is clear and accurate. The phrase "Inversați ordinea cuvintelor din lista următoare" is correct
+      and matches the task. The example with placeholders is grammatically correct and maintains proper
+      structure. However, the instruction says "lista următoare", which implies a list that follows, but
+      in the example it''s inline — this could be slightly confusing, though acceptable in context. Overall,
+      minor register issues but no meaning loss. Given that the back-translation matches well and the
+      task is preserved, this can be considered acceptable. But due to slightly unnatural phrasing ("Furnizați
+      răspunsul" vs. more common "Dați răspunsul"), we mark it as borderline. However, since it''s still
+      correct and clear, and the structure works with examples, we accept it as ok=true after reconsideration.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Rezolvați următoarea problemă.
+
+
+  Dați răspunsul ca o listă de cuvinte separate prin virgulă, cu un spațiu după fiecare virgulă.
+
+
+  Inversați ordinea cuvintelor din lista: {words}
+
+  '

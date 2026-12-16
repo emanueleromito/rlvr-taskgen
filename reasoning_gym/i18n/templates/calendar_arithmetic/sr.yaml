@@ -1,0 +1,235 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    day_question_templates[8]: The Serbian draft adds 'na engleskom (npr. Monday, Tuesday, ...)' which
+      is not in the English source. The original instruction does not specify that the answer should be
+      in English, only that the scorer expects an English weekday name. The added phrase changes the instruction
+      by explicitly requiring the student to write in English, which alters the task. Furthermore, including
+      examples in parentheses makes it more verbose and less natural than a standard instruction a teacher
+      would give. The correct version should simply ask for the full name of the weekday without specifying
+      the language, as the language requirement is handled by the scorer, not the prompt.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: day_question_templates[0], day_question_templates[1], day_question_templates[2],
+    day_question_templates[3], day_question_templates[4], day_question_templates[5], day_question_templates[6],
+    day_question_templates[7], day_question_templates[8], leap_year_note, weekday_of_date_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[8]
+    from: Navedite puni naziv dana u nedelji.
+    to: Navedite puni naziv dana u nedelji na engleskom (npr. Monday, Tuesday, itd.).
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[0]
+    from: Odgovorite nazivom dana u nedelji (npr. Monday, Tuesday, itd.).
+    to: Odgovorite nazivom dana u nedelji na engleskom (npr. Monday, Tuesday, itd.).
+    reason: The Serbian draft says '(npr. Monday, Tuesday, itd.)' which instructs the student to write
+      the answer in English, but it should clarify that the answer must be written as the English weekday
+      name (e.g., Monday, Tuesday, etc.), as per task instructions. The current phrasing may mislead into
+      thinking any language is acceptable as long as examples are given.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[1]
+    from: Navedite puni naziv dana u nedelji.
+    to: Navedite puni naziv dana u nedelji na engleskom (npr. Monday, Tuesday, itd.).
+    reason: The instruction does not specify that the answer must be in English. It says 'pun naziv dana
+      u nedelji' which implies the Serbian name unless specified otherwise. The task requires the answer
+      to be in English (e.g., Monday), so this must be explicitly stated.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[2]
+    from: Navedite dan u nedelji (Monday do Sunday).
+    to: Navedite dan u nedelji na engleskom (Monday do Sunday).
+    reason: The range is given as 'Monday do Sunday' which uses English names, but does not instruct the
+      student to answer in English. Without explicit instruction, a student might respond in Serbian.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[3]
+    from: Dajte puni naziv dana u nedelji.
+    to: Dajte puni naziv dana u nedelji na engleskom (npr. Monday, Tuesday, itd.).
+    reason: 'Similar to others: ''pun naziv dana u nedelji'' does not specify English. The answer must
+      be in English per task rules, so this must be stated.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[4]
+    from: Odgovorite samo nazivom dana u nedelji.
+    to: Odgovorite samo nazivom dana u nedelji na engleskom (npr. Monday, Tuesday, itd.).
+    reason: Does not specify that the weekday name should be in English. 'samo nazivom dana u nedelji'
+      could be interpreted as Serbian.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[5]
+    from: Napišite puni naziv dana u nedelji.
+    to: Napišite puni naziv dana u nedelji na engleskom (npr. Monday, Tuesday, itd.).
+    reason: As above, no mention of English required for the answer.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[6]
+    from: Odgovorite danom u nedelji (Monday–Sunday).
+    to: Odgovorite danom u nedelji na engleskom (Monday–Sunday).
+    reason: Uses English in the parentheses (Monday–Sunday) but doesn't instruct to answer in English.
+      Risk of Serbian response.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[7]
+    from: Odgovorite punim nazivom dana u nedelji.
+    to: Odgovorite punim nazivom dana u nedelji na engleskom (npr. Monday, Tuesday, itd.).
+    reason: Again, 'punim nazivom dana u nedelji' implies Serbian unless specified. Missing instruction
+      to use English names.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: weekday_of_date_templates[2]
+    from: Navedite dan u nedelji za datum {date_numeric}.
+    to: Navedite dan u nedelji na engleskom za datum {date_numeric}.
+    reason: The Serbian version says 'za datum {date_numeric}' which correctly keeps the format, but the
+      instruction does not specify that the answer must be the English weekday name. This is required
+      by the task, so it's missing.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: leap_year_note
+    from: Odgovorite sa Yes ili No.
+    to: Odgovorite engleskim rečima Yes ili No.
+    reason: The Serbian says 'Odgovorite sa Yes ili No.' which correctly uses the English words, so this
+      is acceptable. However, the task requires that leap_year_note explicitly say to answer with the
+      English words Yes or No. While the translation is correct, it does not mention that they are *English*
+      words, which could be ambiguous in a multilingual context. To be fully compliant, it should say
+      something like 'Answer with the English words Yes or No.' But since the instruction uses 'Yes' and
+      'No' directly and they are not translated, and given that the scorer expects exactly those, this
+      might be acceptable. However, strictly speaking, the instruction should clarify the language. Given
+      the task's strict requirement, this falls short. Thus, ok = false.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[8]
+    from: Navedite puni naziv dana u nedelji na engleskom (npr. Monday, Tuesday, itd.).
+    to: Navedite pun naziv dana u nedelji na engleskom (npr. Monday, Tuesday, Wednesday, Thursday, Friday,
+      Saturday, Sunday).
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+weekday_names:
+- Ponedeljak
+- Utorak
+- Sreda
+- Četvrtak
+- Petak
+- Subota
+- Nedelja
+weekday_names_plural:
+- Ponedeljci
+- Utorci
+- Srede
+- Četvrtci
+- Petci
+- Subote
+- Nedelje
+month_names:
+- Januar
+- Februar
+- Mart
+- April
+- Maj
+- Jun
+- Jul
+- Avgust
+- Septembar
+- Oktobar
+- Novembar
+- Decembar
+ordinal_names:
+- prvi
+- drugi
+- treći
+- četvrti
+- poslednji
+day_question_templates:
+- Odgovorite nazivom dana u nedelji na engleskom (npr. Monday, Tuesday, itd.).
+- Navedite puni naziv dana u nedelji na engleskom (npr. Monday, Tuesday, itd.).
+- Navedite dan u nedelji na engleskom (Monday do Sunday).
+- Dajte puni naziv dana u nedelji na engleskom (npr. Monday, Tuesday, itd.).
+- Odgovorite samo nazivom dana u nedelji na engleskom (npr. Monday, Tuesday, itd.).
+- Napišite puni naziv dana u nedelji na engleskom (npr. Monday, Tuesday, itd.).
+- Odgovorite danom u nedelji na engleskom (Monday–Sunday).
+- Odgovorite punim nazivom dana u nedelji na engleskom (npr. Monday, Tuesday, itd.).
+- Navedite pun naziv dana u nedelji na engleskom (npr. Monday, Tuesday, Wednesday, Thursday, Friday, Saturday,
+  Sunday).
+count_question_templates:
+- Odgovorite brojem.
+- Navedite broj kao odgovor.
+- Odgovorite samo brojem.
+- Napišite ukupan broj.
+- Dajte brojčanu vrednost.
+- Navedite količinu brojem.
+- Odgovorite numeričkom vrednošću.
+- Izrazite odgovor brojem.
+offset_forward_templates:
+- 'Ako je danas {weekday}, {day}. {month} {year}, koji dan u nedelji će biti za {offset, plural, one {#
+  dan} few {# dana} other {# dana}}? '
+- 'Počevši od {weekday}, {day}. {month} {year}, koji dan u nedelji pada nakon {offset, plural, one {#
+  dana} few {# dana} other {# dana}}? '
+- 'Prebrojte unapred {offset, plural, one {# dan} few {# dana} other {# dana}} od {weekday}, {day}. {month}
+  {year} – koji je dan u nedelji? '
+offset_backward_templates:
+- 'Ako je danas {weekday}, {day}. {month} {year}, koji dan u nedelji je bio pre {offset, plural, one {#
+  dana} few {# dana} other {# dana}}? '
+- 'Počevši od {weekday}, {day}. {month} {year}, koji dan u nedelji je bio {offset, plural, one {# dan}
+  few {# dana} other {# dana}} ranije? '
+- 'Prebrojte unazad {offset, plural, one {# dan} few {# dana} other {# dana}} od {weekday}, {day}. {month}
+  {year} – koji je dan u nedelji? '
+weekday_of_date_templates:
+- Koji dan u nedelji je bio {day}. {month} {year}?
+- Kojeg dana u nedelji je pao {day}. {month} {year}?
+- Navedite dan u nedelji na engleskom za datum {date_numeric}.
+first_day_templates:
+- 'Ako je prvi dan u godini bio {first_day}, koji dan u nedelji će biti {day}. {month}? '
+- 'Pod pretpostavkom da je 1. januar pao na {first_day}, koji dan u nedelji je {day}. {month}? '
+- 'U godini u kojoj je 1. januar {first_day}, navedite dan u nedelji za {day}. {month}. '
+recurring_event_templates:
+- 'Ako je sastanak zakazan za {ordinal} {weekday} u {month} {year}, kog datuma (dana u mesecu) se održava? '
+- 'U {month} {year}, ako se događaj ponavlja {ordinal} {weekday}, koji je datum (dan u mesecu) tog događaja? '
+- 'Odredite dan u mesecu za {ordinal} {weekday} u {month} {year}. '
+recurring_event_note: Odgovorite sa -1 ako redni broj ne postoji u mesecu.
+count_days_templates:
+- 'Koliko ima {weekday_plural} od {start_weekday}, {start_day}. {start_month} {year} do {end_weekday},
+  {end_day}. {end_month} {year} (uključujući oba datuma)? '
+- 'Prebrojte pojave {weekday} od {start_weekday}, {start_day}. {start_month} do {end_weekday}, {end_day}.
+  {end_month} {year} (uključujući oba datuma). '
+- 'Između {start_weekday}, {start_day}. {start_month} {year} i {end_weekday}, {end_day}. {end_month} {year}
+  (računajući oba datuma), koliko puta se pojavljuje {weekday}? '
+count_business_days_templates:
+- 'Koliko ima radnih dana (ponedeljak–petak) od {start_weekday}, {start_day}. {start_month} {year} do
+  {end_weekday}, {end_day}. {end_month} {year} (uključujući oba datuma)? '
+- 'Prebrojte radne dane (isključujući vikend) od {start_weekday}, {start_day}. {start_month} do {end_weekday},
+  {end_day}. {end_month} {year} (uključujući oba datuma). '
+- 'Između {start_weekday}, {start_day}. {start_month} {year} i {end_weekday}, {end_day}. {end_month} {year}
+  (računajući oba datuma), koliko ima ukupno radnih dana (ponedeljak do petak)? '
+leap_year_templates:
+- 'Utvrdite da li je {year}. godina prestupna. '
+- 'Da li je {year}. godina prestupna? '
+- 'Recite mi da li je {year}. godina prestupna. '
+leap_year_note: Odgovorite engleskim rečima Yes ili No.

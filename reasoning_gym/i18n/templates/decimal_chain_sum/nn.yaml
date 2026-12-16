@@ -1,0 +1,51 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''dette rekneoppgåva'' has grammatical error: ''rekneoppgåva'' is neuter
+      singular (''eit rekneoppgåve''), so the correct form should be ''dette rekneoppgåvet'' or ''dette
+      rekneoppgåva'' only if ''rekneoppgåva'' were masculine, which it is not. The correct form would
+      be ''dette rekneoppgåvet'' or better ''denne rekneoppgåva'' to match feminine gender. Also, ''Kva
+      er det endelege svaret'' is less natural than ''Kva blir svaret'' or ''Rekn ut svaret på''. The
+      phrasing is awkward and not typical of how a teacher would write in Norwegian Nynorsk.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{expression} = kva blir svaret? Skriv svaret med desimalpunktum.'
+    to: '{expression} = gje det endelege svaret. Skriv svaret med desimalpunktum.'
+    reason: '"kva blir svaret?" changes the instruction from a directive (''State the final answer'')
+      to a question, altering the task format. The original instructs to state the answer, while the draft
+      asks a question and then repeats the instruction to write with a decimal point, which duplicates
+      the directive. This deviates from the imperative tone of the source and is not a direct equivalent.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '{expression} = gje det endelege svaret. Skriv svaret med desimalpunktum.'
+    to: Kva er det endelege svaret på dette rekneoppgåva? {expression} = Skriv svaret med desimalpunktum.
+    reason: 'The draft starts with ''{expression} ='', which places the equals sign before the instruction,
+      implying the answer should go before the instruction text. This is confusing and reverses the expected
+      order. The instruction should follow the expression, not precede it. Additionally, ''gje det endelege
+      svaret'' is imperative but placed after the equation, creating a disjointed structure. The correct
+      order should be: ''{expression} = [answer]'', with the instruction telling the student to provide
+      the answer. The current phrasing disrupts the natural flow and could mislead the student about where
+      to place the answer.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: Kva er det endelege svaret på dette rekneoppgåva? {expression} = Skriv svaret med desimalpunktum.

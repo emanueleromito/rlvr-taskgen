@@ -1,0 +1,64 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The example 'ток -> кот' is problematic because 'ток' is not a common Bulgarian
+      word; it appears to be a borrowing (e.g., 'ток' meaning 'current') and not a standard, common word
+      in everyday use. The reversal 'кот' is not a valid Bulgarian word either, but that is acceptable
+      since the task is about letter reversal. However, the main issue is that the example uses a word
+      that is not clearly common or appropriate for a basic language task. A better, common Bulgarian
+      word like 'нос' (nose) reversed to 'сон' would be more suitable. Additionally, 'ток' may be ambiguous
+      or misunderstood. The instruction itself is otherwise clear and natural, but the example undermines
+      correctness.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Напишете тази дума на обратно (пример: кот -> ток): {word}'
+    to: 'Напишете тази дума на обратно (пример: нос -> сон): {word}'
+    reason: The example 'кот -> ток' is incorrect because reversing 'кот' letter by letter should result
+      in 'ток' only if the original word ends with 'т' and starts with 'к', but 'кот' reversed is 'ток'
+      — which coincidentally works, however 'кот' is not a valid Bulgarian word. The example uses a made-up
+      word instead of a real common Bulgarian word, which undermines the instruction's clarity and correctness.
+      A valid example should use a real word like 'нос' -> 'сон'.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Напишете тази дума на обратно (пример: нос -> сон): {word}'
+    to: 'Напишете думата в обратен ред (пример: ток -> кот): {word}'
+    reason: 'The example ''нос -> сон'' is incorrect because reversing ''нос'' letter by letter should
+      result in ''сон'', which is correct, but ''нос'' is not a valid Bulgarian word. The word ''нос''
+      means ''nose'' in Bulgarian, but the reversal ''сон'' is not a real word and is used correctly as
+      an example of reversal; however, the issue is that the instruction uses ''на обратно'', which can
+      be ambiguous—more naturally, ''наобратно'' or ''в обратен ред'' would be expected. However, the
+      main problem is that the example word ''нос'' reversed to ''сон'' is misleading because ''сон''
+      looks like the Russian word for ''sleep'', but in Bulgarian, it''s not a word. While the reversal
+      is technically correct, the example word pair may confuse learners. More importantly, the instruction
+      should use a real, common Bulgarian word whose reverse is clearly non-word. However, the critical
+      error is that the example uses ''нос'' which reversed is ''сон'' — while letter reversal is accurate,
+      ''нос'' is a valid word, but ''сон'' is not a Bulgarian word — which is fine for the task. The real
+      issue is register: ''Напишете тази дума на обратно'' is understandable but slightly unnatural; a
+      more natural phrasing would be ''Напишете думата в обратен ред''. Additionally, ''на обратно'' is
+      an adverbial construction that is less precise here. Thus, the phrasing is slightly unnatural and
+      could mislead. Also, the back-translation matches, but the example word choice, while not required
+      to be meaningful when reversed, should not resemble a foreign word. However, the main reason is
+      unnatural phrasing: ''на обратно'' is not the most natural way to say ''backwards'' in this context.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Напишете думата в обратен ред (пример: ток -> кот): {word}'

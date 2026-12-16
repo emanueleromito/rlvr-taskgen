@@ -1,0 +1,107 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'i formatet som använder decimalpunkt' is unnatural and overly literal;
+      native Swedish would use 'med decimalpunkt' or rephrase to 'där talen har decimalpunkt'. Additionally,
+      the instruction conflates two requirements (list of strings, decimal point usage) in a way that
+      is not clearly separated, unlike the English source which has two distinct points. The example format
+      in the Swedish text includes decimal numbers like -95.0, 47.29 in the explanation, but the required
+      output format uses integers as strings (e.g. '-69'), which may cause confusion. The Swedish version
+      does not clearly communicate that only the final answer format matters, not the input format. Also,
+      'anges som strängar' is redundant after 'Ditt svar ska vara en lista med tal... som strängar'. The
+      repetition and awkward phrasing reduce clarity.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Sortera dessa tal i {direction} ordning: {numbers}
+
+      Följ instruktionerna nedan:
+
+      ## 1. Svara alltid med en lista av tal. Istället för att skriva ditt svar som -69, -13, 1, 7, 11,
+      43, 59, 61, skriv [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Alla tal inom hakparenteserna ska vara strängar. Använd decimalpunkt i talen, till exempel
+      [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Sortera dessa tal i {direction} ordning: {numbers}
+
+      Följ instruktionerna nedan:
+
+      ## 1. Ditt svar ska vara en lista med tal i formatet [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'',
+      ''59'', ''61'']
+
+      ## 2. Ange alla tal som strängar i listan, till exempel [''-69'', ''-13'', ''1'', ''7'']
+
+      '
+    reason: The Swedish draft adds 'Använd decimalpunkt i talen' (Use decimal point in numbers) which
+      is not in the original English instruction and introduces a new requirement not present in the source.
+      The original English does not instruct to 'use decimal point'—it only specifies the output format
+      with examples that already include decimal points. This addition could confuse the solver by implying
+      a transformation might be needed, when in fact the numbers should be kept as given. Additionally,
+      the phrase 'Alla tal inom hakparenteserna ska vara strängar' is redundant with point 1 and slightly
+      misaligned in emphasis; the original focuses on the format of the entire answer, not just numbers
+      within brackets. The examples are grammatically correct but the added instruction distorts fidelity
+      to the source.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Sortera dessa tal i {direction} ordning: {numbers}
+
+      Följ instruktionerna nedan:
+
+      ## 1. Ditt svar ska vara en lista med tal i formatet [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'',
+      ''59'', ''61'']
+
+      ## 2. Ange alla tal som strängar i listan, till exempel [''-69'', ''-13'', ''1'', ''7'']
+
+      '
+    to: 'Sortera dessa tal i {direction} ordning: {numbers}
+
+      Följ instruktionerna nedan:
+
+      ## 1. Ditt svar ska vara en lista med tal i formatet som använder decimalpunkt (t.ex. -95.0, 47.29)
+      och anges som strängar, exempelvis [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Konvertera alla tal till strängar i listan, till exempel [''-69'', ''-13'', ''1'', ''7'']
+
+      '
+    reason: The Swedish draft does not explicitly state that numbers must use a decimal point, which is
+      a required part of the instruction according to the task description. The English source emphasizes
+      this by example and expects it in the instruction, but the Swedish version omits any mention of
+      decimal points. Additionally, the phrase 'Ange alla tal som strängar i listan' is slightly unnatural;
+      'konvertera alla tal till strängar' would be more precise and natural in this context. The examples
+      also show decimal numbers (e.g., -95.0, 47.29), but the instruction does not clarify that the decimal
+      point must be preserved, which could lead to ambiguity.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Sortera dessa tal i {direction} ordning: {numbers}
+
+  Följ instruktionerna nedan:
+
+  ## 1. Ditt svar ska vara en lista med tal i formatet som använder decimalpunkt (t.ex. -95.0, 47.29)
+  och anges som strängar, exempelvis [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  ## 2. Konvertera alla tal till strängar i listan, till exempel [''-69'', ''-13'', ''1'', ''7'']
+
+  '
+direction_ascending: stigande
+direction_descending: fallande

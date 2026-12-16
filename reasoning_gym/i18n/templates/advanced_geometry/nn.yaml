@@ -1,0 +1,74 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: angle_measure_templates[1], incircle_radius_templates[1], orthocenter_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: orthocenter_templates[1]
+    from: For trekanten med hjørne A={A}, B={B} og C={C}, avgjer kva for koordinatar ortosenteret (skjeringspunktet
+      mellom høgdene) har. {format_instructions}
+    to: For trekanten med hjørna A={A}, B={B} og C={C}, avgjer koordinatane til ortosenteret (skjeringspunktet
+      mellom høgdene). {format_instructions}
+    reason: 'The phrase ''hjørne'' is incorrect here; it should be ''hjørna'' or ''punkta'' (plural) since
+      three vertices are listed. Using singular ''hjørne'' with multiple points is ungrammatical and unnatural
+      in Norwegian Nynorsk. Example sentence: ''For trekanten med hjørne A=(-7, -10), B=(-2, -3) og C=(-3,
+      -6)'' incorrectly implies only one vertex. This affects grammatical agreement and clarity.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: incircle_radius_templates[1]
+    from: Finn radiusen til innsirkelen i trekanten ABC med hjørne A={A}, B={B} og C={C}. {format_instructions}
+    to: Finn radiusen til innsirkelen i trekanten ABC med hjørna A={A}, B={B} og C={C}. {format_instructions}
+    reason: The word 'hjørne' is again used in singular when referring to multiple vertices. It should
+      be plural 'hjørna' or 'punkta'. The phrase 'med hjørne A={A}, B={B} og C={C}' is ungrammatical.
+      A correct formulation would use 'med hjørna' or 'der hjørna er'. This error appears in both examples
+      and makes the sentence read unnaturally.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: angle_measure_templates[1]
+    from: Gitt ein trekant med hjørne A={A}, B={B} og C={C}, avgjer vinkelen ved B i grader. {format_instructions}
+    to: Gitt ein trekant med hjørna A={A}, B={B} og C={C}, avgjer vinkelen ved B i grader. {format_instructions}
+    reason: 'Same issue: ''hjørne'' is singular but refers to three points. The phrase ''med hjørne A={A},
+      B={B} og C={C}'' is grammatically incorrect. It must be ''med hjørna'' or ''der hjørna er'' to match
+      plural subjects. This mistake recurs and undermines the naturalness and correctness of the instruction
+      in Nynorsk.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+format_instructions: 'For alle geometrioppgåver:
+
+  1. Oppgi koordinatar på forma (x, y)
+
+  2. Rund av desimaltal til 3 desimalar
+
+  3. Bruk gradeteiknet ° for vinklar
+
+  4. Lever berre vinkelen, koordinatane eller radiusen som svar.
+
+  '
+orthocenter_templates:
+- Gitt trekanten ABC med koordinatar A={A}, B={B} og C={C}, finn koordinatane til ortosenteret. {format_instructions}
+- For trekanten med hjørna A={A}, B={B} og C={C}, avgjer koordinatane til ortosenteret (skjeringspunktet
+  mellom høgdene). {format_instructions}
+incircle_radius_templates:
+- Sjå på trekanten ABC med koordinatar A={A}, B={B} og C={C}. Rekn ut radiusen til innsirkelen. {format_instructions}
+- Finn radiusen til innsirkelen i trekanten ABC med hjørna A={A}, B={B} og C={C}. {format_instructions}
+angle_measure_templates:
+- I trekanten ABC med koordinatar A={A}, B={B} og C={C}, finn storleiken (i grader) på vinkel ABC. {format_instructions}
+- Gitt ein trekant med hjørna A={A}, B={B} og C={C}, avgjer vinkelen ved B i grader. {format_instructions}

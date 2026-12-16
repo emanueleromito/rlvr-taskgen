@@ -1,0 +1,127 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Votre tâche consiste à remettre dans l''ordre les lettres de chaque mot d''une phrase.
+
+
+      Les lettres de chaque mot d''une phrase ont pu être mélangées de façon aléatoire. Vous devez retrouver
+      les mots d''origine.
+
+
+      L''ordre des mots dans la phrase est conservé. De plus, le style de la phrase est préservé (ponctuation,
+      majuscules, sauts de ligne, etc.).
+
+
+      Vous devez rendre une phrase avec les mots remis dans le bon ordre.
+
+
+      À vous maintenant de remettre ces mots dans l''ordre : {words}
+
+      '
+    to: 'Votre tâche consiste à désanagrammer les mots d''une phrase.
+
+
+      Les lettres de chaque mot d''une phrase ont pu être mélangées de façon aléatoire. Vous devez reconstituer
+      les mots d''origine.
+
+
+      L''ordre des mots dans la phrase est conservé. De plus, le style de la phrase est préservé (ponctuation,
+      majuscules, sauts de ligne, etc.).
+
+
+      Vous devez rendre une phrase avec les mots désanagrammés.
+
+
+      À vous maintenant de désanagrammer ces mots : {words}
+
+      '
+    reason: The phrase 'remettre dans l'ordre les lettres de chaque mot' incorrectly implies reordering
+      letters within words, but the actual task is to unscramble shuffled letters to form correct words,
+      not just reorder them. The correct concept is 'reconstituer les mots' or 'désanagrammer les mots'.
+      'Remettre dans l'ordre' is ambiguous and could be interpreted as sorting letters alphabetically.
+      Additionally, 'À vous maintenant de remettre ces mots dans l'ordre' uses 'mots' instead of 'lettres',
+      which compounds the confusion — it suggests reordering whole words, not unscrambling letters within
+      them.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Votre tâche consiste à désanagrammer les mots d''une phrase.
+
+
+      Les lettres de chaque mot d''une phrase ont pu être mélangées de façon aléatoire. Vous devez reconstituer
+      les mots d''origine.
+
+
+      L''ordre des mots dans la phrase est conservé. De plus, le style de la phrase est préservé (ponctuation,
+      majuscules, sauts de ligne, etc.).
+
+
+      Vous devez rendre une phrase avec les mots désanagrammés.
+
+
+      À vous maintenant de désanagrammer ces mots : {words}
+
+      '
+    to: 'Votre tâche consiste à remettre dans le bon ordre les lettres de chaque mot d''une phrase.
+
+
+      Les lettres de chaque mot d''une phrase ont pu être mélangées de façon aléatoire. Vous devez retrouver
+      les mots corrects.
+
+
+      L''ordre des mots dans la phrase est conservé. De plus, le style de la phrase est préservé (ponctuation,
+      majuscules, sauts de ligne, etc.).
+
+
+      Vous devez rendre une phrase avec les mots reconstitués.
+
+
+      À vous maintenant de retrouver ces mots : {words}
+
+      '
+    reason: '''désanagrammer'' is not a standard French word; it is an unnatural coinage. While ''reconstituer
+      les mots d''origine'' conveys the idea, the use of ''désanagrammer'' and ''désanagrammés'' is awkward
+      and not idiomatic in French. A more natural phrasing would use ''remettre dans le bon ordre'' or
+      ''retrouver les mots corrects''. The back-translation ''de-anagram'' also confirms this is an unnatural
+      term. Native French instructional language would avoid this neologism.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Votre tâche consiste à remettre dans le bon ordre les lettres de chaque mot d''une
+  phrase.
+
+
+  Les lettres de chaque mot d''une phrase ont pu être mélangées de façon aléatoire. Vous devez retrouver
+  les mots corrects.
+
+
+  L''ordre des mots dans la phrase est conservé. De plus, le style de la phrase est préservé (ponctuation,
+  majuscules, sauts de ligne, etc.).
+
+
+  Vous devez rendre une phrase avec les mots reconstitués.
+
+
+  À vous maintenant de retrouver ces mots : {words}
+
+  '

@@ -1,0 +1,36 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: subtract_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: subtract_template
+    from: 'Trekk fra de komplekse tallene: ({a}) - ({b})'
+    to: 'Subtraher de komplekse tallene: ({a}) - ({b})'
+    reason: '"Trekk fra de komplekse tallene" is unnatural and ambiguous in Norwegian. The phrase "trekk
+      fra" typically means "subtract from" and implies a direction (e.g., subtract b from a), but here
+      it''s used impersonally with plural objects, which is awkward. A natural instruction would be "Trekk
+      fra ({b}) fra ({a})" or better, use "Subtraher" as a direct equivalent to ''Subtract''. The current
+      phrasing does not clearly assign the operation and misleads the reader.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+add_template: 'Legg sammen de komplekse tallene: ({a}) + ({b})'
+subtract_template: 'Subtraher de komplekse tallene: ({a}) - ({b})'
+multiply_template: 'Multipliser de komplekse tallene: ({a}) × ({b})'
+divide_template: 'Divider de komplekse tallene: ({a}) ÷ ({b})'

@@ -1,0 +1,134 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    exact_template: 'The word ''cap'' is incorrect for ''head'' in the context of coin flips; the correct
+      term is ''stemă'' when referring to the side of a coin, but in Romanian, for coin flip contexts,
+      ''cap'' (head) and ''pajură'' (tail) are commonly used. However, ''cap'' as a singular for ''heads''
+      in probability contexts is acceptable in Romanian colloquial usage. The real issue is that the plural
+      form in Romanian for ''cap'' should not change to ''capete'' — in Romanian, ''cap'' remains invariant
+      in number in this specific context (like ''un cap'', ''două cap''), similar to how ''sheep'' is
+      invariant in English. Using ''capete'' is grammatically incorrect in this context because ''cap''
+      here is a countable noun borrowed into a technical context and should not take the regular plural.
+      Thus, ''exact {k} cap'' should be used for all values of k, not just k=1. The pluralization rule
+      applied here is wrong: ''capete'' is not used for multiple heads in coin flips. This leads to unnatural
+      and incorrect phrasing in the examples like ''exact 4 capete''. The correct form should consistently
+      be ''cap''. Therefore, the pluralization introduces an error in meaning and register.'
+    at_least_template: 'Same issue as in exact_template: the use of ''capete'' for plural values of {k}
+      is incorrect. In Romanian, when counting heads in coin flips, the word ''cap'' does not take the
+      regular plural form ''capete''. Using ''capete'' (e.g., ''cel puțin 4 capete'') is unnatural and
+      grammatically incorrect in this context. The correct and natural phrasing would use ''cap'' for
+      all values of {k}, regardless of number. The back-translation shows ''head(s)'', but Romanian does
+      not require pluralization here. The examples confirm the error: ''cel puțin 0 capete'' and ''cel
+      puțin 4 capete'' are incorrect; they should be ''cel puțin 0 cap'' and ''cel puțin 4 cap''. This
+      misuse makes the sentence sound non-native and confusing to a Romanian speaker.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: at_least_template, exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: '{n, plural, one {Care este probabilitatea de a obține exact {k} cap în {n} aruncare a unei
+      monede corecte?} few {Care este probabilitatea de a obține exact {k} capete în {n} aruncări ale
+      unei monede corecte?} other {Care este probabilitatea de a obține exact {k} de capete în {n} de
+      aruncări ale unei monede corecte?}}'
+    to: '{k, plural, one {Care este probabilitatea de a obține exact # cap în {n} aruncări ale unei monede
+      corecte?} few {Care este probabilitatea de a obține exact # capete în {n} aruncări ale unei monede
+      corecte?} other {Care este probabilitatea de a obține exact # capete în {n} aruncări ale unei monede
+      corecte?}}'
+    reason: The word 'cap' in the singular form is incorrect; it should be 'cap' only for k=1, but the
+      template uses {k} without plural handling for 'capete'. In the example with k=1, it incorrectly
+      says '1 capete' which is ungrammatical. The noun 'cap' (head) must agree with {k}, not just {n}.
+      The current Romanian draft does not pluralize 'cap' based on {k}, leading to errors like '1 capete'
+      instead of '1 cap'. The plural logic must depend on {k}, not {n}.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: at_least_template
+    from: '{n, plural, one {Care este probabilitatea de a obține cel puțin {k} cap în {n} aruncare a unei
+      monede corecte?} few {Care este probabilitatea de a obține cel puțin {k} capete în {n} aruncări
+      ale unei monede corecte?} other {Care este probabilitatea de a obține cel puțin {k} de capete în
+      {n} de aruncări ale unei monede corecte?}}'
+    to: '{k, plural, one {Care este probabilitatea de a obține cel puțin # cap în {n} aruncări ale unei
+      monede corecte?} few {Care este probabilitatea de a obține cel puțin # capete în {n} aruncări ale
+      unei monede corecte?} other {Care este probabilitatea de a obține cel puțin # capete în {n} aruncări
+      ale unei monede corecte?}}'
+    reason: 'Same issue as exact_template: ''cap'' vs ''capete'' must depend on {k}, not {n}. In the example
+      with k=1, it says ''1 capete'' which is ungrammatical. The plural form of ''cap'' is not correctly
+      conditioned on {k}, leading to incorrect noun agreement. The current pluralization is tied to {n},
+      which controls ''aruncări'', but ''capete'' should depend on {k}.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: exact_template
+    from: '{k, plural, one {Care este probabilitatea de a obține exact # cap în {n} aruncări ale unei
+      monede corecte?} few {Care este probabilitatea de a obține exact # capete în {n} aruncări ale unei
+      monede corecte?} other {Care este probabilitatea de a obține exact # capete în {n} aruncări ale
+      unei monede corecte?}}'
+    to: '{k, plural, one {Care este probabilitatea de a obține exact {k} cap în {n} aruncări cu o monedă
+      echilibrată?} few {Care este probabilitatea de a obține exact {k} capete în {n} aruncări cu o monedă
+      echilibrată?} other {Care este probabilitatea de a obține exact {k} capete în {n} aruncări cu o
+      monedă echilibrată?}}'
+    reason: 'The word ''cap'' in singular should be ''cap'' only for k=1, but in Romanian, the expected
+      form for exactly one head is ''un cap'' or ''un singur cap'', however the pluralization block uses
+      ''cap'' which is correct in form, but the example with k=1: ''exact 1 cap'' is unnatural. In Romanian,
+      while ''cap'' is the singular, it is more natural to say ''exact un cap'' rather than ''exact 1
+      cap'' when spelled out. However, the instruction says to write numbers with digits, so ''1'' is
+      acceptable. The real issue is that in the example ''exact 1 cap în 12 aruncări'', the noun ''cap''
+      is correct for k=1, but the plural block uses ''capete'' for few and other, which is correct. However,
+      in Romanian, the singular ''cap'' is used only for k=1, and ''capete'' otherwise, which matches.
+      But the back-translation shows ''head'' instead of ''heads'' for one, which is correct. The main
+      issue is that ''aruncări ale unei monede corecte'' is a bit unnatural; the more natural phrase would
+      be ''aruncări cu o monedă corectă'' or ''aruncări ale unei monede echilibrate''. However, ''corecte''
+      as a translation of ''fair'' is acceptable but less common; ''echilibrată'' is more typical. Still,
+      ''corecte'' is understandable. The bigger issue is in the example: ''exact 0 capete'' — in Romanian,
+      0 triggers plural, so ''capete'' is correct, but ''0 capete'' is acceptable. However, ''exact 0
+      capete'' is logically odd because 0 is exact by default, but mathematically acceptable. The main
+      flaw is that ''monede corecte'' — ''corecte'' is feminine plural, but ''monedă'' is singular, so
+      ''unei monede corecte'' is correct (feminine genitive singular), so agreement is fine. However,
+      ''monedă corectă'' is not the standard term; ''monedă echilibrată'' is preferred in probability
+      contexts. Using ''corectă'' may confuse students as it more often means ''correct'' rather than
+      ''fair''. This leads to ambiguity. Thus, the translation is technically understandable but uses
+      a misleading word (''corectă'') for ''fair''. This makes the prompt potentially confusing. Therefore,
+      not fully accurate in meaning.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: at_least_template
+    from: '{k, plural, one {Care este probabilitatea de a obține cel puțin # cap în {n} aruncări ale unei
+      monede corecte?} few {Care este probabilitatea de a obține cel puțin # capete în {n} aruncări ale
+      unei monede corecte?} other {Care este probabilitatea de a obține cel puțin # capete în {n} aruncări
+      ale unei monede corecte?}}'
+    to: '{k, plural, one {Care este probabilitatea de a obține cel puțin {k} cap în {n} aruncări cu o
+      monedă echilibrată?} few {Care este probabilitatea de a obține cel puțin {k} capete în {n} aruncări
+      cu o monedă echilibrată?} other {Care este probabilitatea de a obține cel puțin {k} capete în {n}
+      aruncări cu o monedă echilibrată?}}'
+    reason: 'Same issue as exact_template: ''monede corecte'' uses ''corectă'', which means ''correct''
+      rather than ''fair'' in Romanian. The more accurate term in probability contexts is ''echilibrată''.
+      Also, in the example ''cel puțin 0 capete'', while grammatically correct, ''0 capete'' is plural,
+      which is fine, but again ''corecte'' is misleading. The plural handling of ''cap'' vs ''capete''
+      is correct: ''cap'' for k=1, ''capete'' otherwise. But the use of ''corectă'' for ''fair coin''
+      is the main problem — it''s a false friend. Thus, the meaning is not fully accurate.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+exact_template: '{k, plural, one {Care este probabilitatea de a obține exact {k} cap în {n} aruncări cu
+  o monedă echilibrată?} few {Care este probabilitatea de a obține exact {k} capete în {n} aruncări cu
+  o monedă echilibrată?} other {Care este probabilitatea de a obține exact {k} capete în {n} aruncări
+  cu o monedă echilibrată?}}'
+at_least_template: '{k, plural, one {Care este probabilitatea de a obține cel puțin {k} cap în {n} aruncări
+  cu o monedă echilibrată?} few {Care este probabilitatea de a obține cel puțin {k} capete în {n} aruncări
+  cu o monedă echilibrată?} other {Care este probabilitatea de a obține cel puțin {k} capete în {n} aruncări
+  cu o monedă echilibrată?}}'

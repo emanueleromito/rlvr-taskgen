@@ -1,0 +1,88 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Ваш задатак је да израчунате степеновање броја.
+
+
+      Израчунајте {base}^{exponent}. Добијени резултат наведите тачно на 3 значајне цифре.
+
+      Одговор дајте у научном запису користећи ознаку ''e'' (нпр. 1.23e+4), при чему се децимални зарез
+      пише као тачка.
+
+      '
+    to: 'Ваш задатак је да израчунате степеновање броја.
+
+
+      Израчунајте {base}^{exponent}. Добијени резултат наведите тачно на 3 значајне цифре.
+
+      Одговор дајте у научном запису користећи ознаку ''e'' (нпр. 1.23e+4), при чему се децимална тачка
+      пише као тачка.
+
+      '
+    reason: The phrase 'децимални зарез пише као тачка' is incorrect because it uses 'зарез' (comma) instead
+      of 'тачка' (dot) in the context of decimal notation. In Serbian, the decimal separator is a comma
+      in standard writing, but the instruction explicitly requires the answer to use a decimal point (ASCII
+      dot). By saying 'децимални зарез пише као тачка' (decimal comma is written as a dot), the draft
+      confuses the student, implying a transformation from comma to dot, which is misleading. It should
+      clearly state that the decimal point (not comma) must be used, matching the English specification.
+      The correct phrasing should use 'тачка' for the decimal point throughout. This error affects clarity
+      and correctness of the instruction.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Ваш задатак је да израчунате степеновање броја.
+
+
+      Израчунајте {base}^{exponent}. Добијени резултат наведите тачно на 3 значајне цифре.
+
+      Одговор дајте у научном запису користећи ознаку ''e'' (нпр. 1.23e+4), при чему се децимална тачка
+      пише као тачка.
+
+      '
+    to: 'Ваш задатак је да израчунате степеновање броја.
+
+
+      Израчунајте {base}^{exponent}. Резултат наведите заокружен на 3 значајне цифре у научном запису
+      користећи ознаку ''e'' (нпр. 1.23e+4).
+
+      '
+    reason: The Serbian draft adds 'при чему се децимална тачка пише као тачка' (meaning 'with the decimal
+      point written as a dot'), which is not in the original English and introduces redundancy. While
+      technically correct, this addition is unnecessary and not present in the source instruction. Moreover,
+      the phrase 'децимална тачка пише као тачка' is awkward and unnatural in Serbian (repetitive use
+      of 'тачка'). The correct and natural way to refer to the decimal point is 'тачка', but saying it
+      must be written as a dot is pedantic and not in the original. The instruction should not add details
+      not present in the English version. Additionally, the phrase 'наведите тачно на 3 значајне цифре'
+      slightly misrepresents 'correct to 3 significant figures' — 'тачно на' suggests exact count rather
+      than rounding, which could be misleading. A better phrasing would be 'заокружен на 3 значајне цифре'
+      or 'с тачно 3 значајне цифре'. The examples are grammatically correct but inherit the awkwardness.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Ваш задатак је да израчунате степеновање броја.
+
+
+  Израчунајте {base}^{exponent}. Резултат наведите заокружен на 3 значајне цифре у научном запису користећи
+  ознаку ''e'' (нпр. 1.23e+4).
+
+  '

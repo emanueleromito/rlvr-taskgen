@@ -1,0 +1,99 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: button_template, operation_add, operation_multiply, operation_subtract,
+    state_any.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: button_template
+    from: '{name}: {value} {operation} (ışık {state} iken)'
+    to: '{name}: {operation} {value} (ışık {state} iken)'
+    reason: 'The word order in the Turkish button template is unnatural: ''{value} {operation}'' puts
+      the number before the verb, but in Turkish mathematical commands, the verb typically comes first
+      in imperative form (e.g., ''2 ekle'' not ''ekle 2''). However, in this case, the template uses ''{value}
+      {operation}'', which reverses the natural order. The correct and natural form would be ''{operation}
+      {value}'' (e.g., ''Çarp 2'', not ''2 çarp''). This makes the phrasing sound awkward and unidiomatic
+      for a command instruction.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: operation_add
+    from: ekle
+    to: Ekle
+    reason: The verb 'ekle' is in infinitive form, but in imperative context (as in button labels), it
+      should be in imperative mood. For consistency with commands like 'Add 2', the Turkish should use
+      the imperative form 'Ekle' (capitalized as it starts the phrase). Using lowercase 'ekle' is grammatically
+      incorrect in this context because it's not a complete sentence and appears as a label. The correct
+      form should be 'Ekle' to match the command register.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: operation_subtract
+    from: çıkar
+    to: Çıkar
+    reason: 'Same issue as ''operation_add'': ''çıkar'' is in infinitive form. In a command/button context,
+      it should be the imperative ''Çıkar'' (capitalized). Using ''çıkar'' makes it sound like a noun
+      or abstract action, not a command. The correct form for a button label should be ''Çıkar''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: operation_multiply
+    from: çarp
+    to: Çarp
+    reason: 'Same issue: ''çarp'' is infinitive; in a command context it should be imperative ''Çarp''.
+      The form ''çarp'' alone is not appropriate for a button label that gives an instruction. It must
+      be capitalized imperative: ''Çarp''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_any
+    from: herhangi bir durumda
+    to: her durumda
+    reason: '''herhangi bir durumda'' means ''in any state'', which is correct in meaning, but it''s wordy
+      and slightly unnatural in the context of a concise button label. More natural and concise alternatives
+      would be ''her durumda'' or simply ''her zaman'' (colloquially accepted). However, the bigger issue
+      is consistency: while ''kırmızı'' and ''yeşil'' are simple nouns, ''herhangi bir durumda'' is a
+      full phrase, creating imbalance. A better match would be a shorter equivalent like ''tümünde'' or
+      ''her halükârda'', but most critically, the structure should be parallel. Since the English uses
+      simple words (''red'', ''green'', ''any''), the Turkish should ideally use equally simple terms.
+      ''Herhangi bir durumda'' breaks register and conciseness.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Önünde birkaç düğme, bir ışık ve bir sayı var. Bir düğmeye bastığında ışık kırmızı ile yeşil arasında
+  değişecek. Her düğme sayıya matematiksel bir işlem uygular, ancak bu işlem ışığın durumuna bağlı olabilir.
+
+  Hedef değere ulaşmak için en kısa doğru düğme sırasını bulmalısın. Cevabın, düğmeleri ''→'' ile ayırarak
+  yazılmalı, örneğin: A → B → C
+
+
+  Başlangıç: {initial_value} ({initial_state})
+
+  Hedef: {target_value}
+
+  Düğmeler:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (ışık {state} iken)'
+operation_add: Ekle
+operation_subtract: Çıkar
+operation_multiply: Çarp
+state_red: kırmızı
+state_green: yeşil
+state_any: her durumda

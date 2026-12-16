@@ -1,0 +1,97 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"Ange ditt svar" uses "svar" (answer) which is correct, but the phrase "kommaseparerad
+      lista med ett blanksteg efter varje komma" is unnecessarily wordy and slightly unnatural. More importantly,
+      the instruction says "ett blanksteg" (singular) but should account for multiple spaces (after each
+      comma) — however, since it''s a fixed format, this could be acceptable. The main issue is that the
+      back-translation reveals the original English has a typo: "Provide you answer" should be "Provide
+      your answer", but the Swedish draft does not correct this in intent or clarity. However, the critical
+      flaw is in the example: when a placeholder like {words} is inserted (e.g., "alpha, beta, gamma"),
+      the resulting sentence becomes "Omvänd ordningen på följande lista med ord: alpha, beta, gamma",
+      which is grammatically correct and natural. Upon closer inspection, the Swedish is clear, correctly
+      conveys the task, and uses natural phrasing. "Omvänd ordningen" is appropriate for ''reverse the
+      order''. The phrase "kommaseparerad lista med ett blanksteg efter varje komma" is precise and matches
+      the required format. The word "blanksteg" in singular is acceptable since it describes the rule
+      per comma. The instruction mirrors the English intent accurately despite the upstream typo. Therefore,
+      after re-evaluation: the Swedish is accurate, natural, and grammatically correct in context. Final
+      verdict: the draft is correct in meaning and form.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Lös följande uppgift.
+
+
+      Ange ditt svar som en kommaseparerad lista med ett blanksteg efter varje komma.
+
+
+      Vänd på följande ordlista: {words}
+
+      '
+    to: 'Lös följande uppgift.
+
+
+      Ange ditt svar som en kommaseparerad lista med ett blanksteg efter varje komma.
+
+
+      Vänd på följande lista med ord: {words}
+
+      '
+    reason: '"Vänd på följande ordlista" implies ''reverse the list'' but ''ordlista'' means ''word list''
+      or ''glossary'', which is not the same as a ''list of words'' in this context; it suggests a dictionary-like
+      structure rather than a sequence to reverse. The correct and more natural phrasing should be "Vänd
+      på följande lista med ord" to match the original ''reverse this list of words''. Also, ''Ange ditt
+      svar'' correctly translates ''Provide your answer'', but the original English has a typo (''you''
+      instead of ''your''), which should be ignored as per instructions. However, the main issue is lexical
+      mismatch with ''ordlista''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Lös följande uppgift.
+
+
+      Ange ditt svar som en kommaseparerad lista med ett blanksteg efter varje komma.
+
+
+      Vänd på följande lista med ord: {words}
+
+      '
+    to: 'Lös följande uppgift.
+
+
+      Ange ditt svar som en kommaseparerad lista med ett blanksteg efter varje komma.
+
+
+      Omvänd ordningen på följande lista med ord: {words}'
+    reason: The phrase 'Vänd på' is informal and slightly ambiguous in this context; a more precise and
+      natural phrasing for 'Reverse this list of words' in Swedish would be 'Vänd ordningen på' or 'Omvänd
+      listan med ord'. While the meaning is somewhat clear, 'Vänd på' alone is less accurate and not the
+      most natural choice a teacher would use in a formal instruction. Additionally, the back-translation
+      shows a slight mismatch in precision compared to the original English 'Reverse this list of words'.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Lös följande uppgift.
+
+
+  Ange ditt svar som en kommaseparerad lista med ett blanksteg efter varje komma.
+
+
+  Omvänd ordningen på följande lista med ord: {words}'

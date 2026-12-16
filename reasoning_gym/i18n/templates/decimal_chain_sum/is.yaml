@@ -1,0 +1,51 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Icelandic draft adds 'með punkti sem aukastaf' (with a dot as the decimal separator),
+      which is not in the original English instruction. While this information is relevant, it is an addition
+      not present in the source, making the instruction not fully equivalent. The original only asks to
+      state the final answer without specifying how to write the decimal point, even though the note says
+      numbers use English notation. The instruction should not introduce new requirements not in the source.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Reiknaðu út lokasvarið í eftirfarandi dæmi og skrifaðu það með kommu: {expression}
+      =} other {Reiknið út lokasvarið í eftirfarandi dæmi og skrifið það með kommu: {expression} =}}'
+    to: 'Reiknaðu út lokasvarið í eftirfarandi reikningsdæmi og skrifaðu það með punkti sem aukastaf:
+      {expression} ='
+    reason: placeholders ['expression', 'n'] != English ['expression'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Reiknaðu út lokasvarið í eftirfarandi reikningsdæmi og skrifaðu það með punkti sem aukastaf:
+      {expression} ='
+    to: 'Skrifaðu lokasvarið við eftirfarandi reikningsdæmi með punkti sem aukastaf: {expression} ='
+    reason: 'The Icelandic draft adds ''og skrifaðu það með punkti sem aukastaf'' (and write it with a
+      period as decimal separator), which is not in the English source. The instruction to use a decimal
+      point is required by the task description, but the English source does not include it, so the Icelandic
+      version must include it explicitly per task instructions. However, the English source says ''State
+      the final answer'', while the Icelandic says ''Reiknaðu út'' (Calculate), which changes the instruction
+      from stating to computing. This alters the task: the solver might not show understanding that the
+      computation could be done already. Thus, the meaning is not the same.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Skrifaðu lokasvarið við eftirfarandi reikningsdæmi með punkti sem aukastaf: {expression}
+  ='

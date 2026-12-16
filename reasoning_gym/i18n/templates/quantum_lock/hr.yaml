@@ -1,0 +1,98 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], state_green.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Pred vama su neki gumbi, svjetlo i broj. Svjetlo će se prebacivati između crvene i zelene boje
+      svaki put kad pritisnete gumb. Svaki gumb izvodi matematičku operaciju nad brojem, ali operacija
+      može ovisiti o stanju svjetla.
+
+      Morate pritisnuti najkraći ispravan niz gumba kako biste došli do ciljne vrijednosti. Vaš odgovor
+      treba biti niz gumba odvojenih znakom ''→'', primjerice: A → B → C
+
+
+      Početak: {initial_value} ({initial_state})
+
+      Cilj: {target_value}
+
+      Gumbi:
+
+      {buttons}'
+    to: 'Pred vama su neki gumbi, svjetlo i broj. Svjetlo će se prebacivati između crvenog i zelenog stanja
+      svaki put kad pritisnete gumb. Svaki gumb izvodi matematičku operaciju nad brojem, ali operacija
+      može ovisiti o stanju svjetla.
+
+      Morate pritisnuti najkraći ispravan niz gumba kako biste došli do ciljne vrijednosti. Vaš odgovor
+      treba biti niz gumba odvojenih znakom ''→'', primjerice: A → B → C
+
+
+      Početak: {initial_value} ({initial_state})
+
+      Cilj: {target_value}
+
+      Gumbi:
+
+      {buttons}'
+    reason: 'The Croatian draft uses ''crvene i zelene boje'' (feminine form) but the placeholders {initial_state}
+      and {state} are given as ''crveno'' (neuter) and ''zelena'' (feminine), which creates a gender mismatch.
+      In the example, ''crveno'' is used in parentheses as (crveno), which is neuter, but in the main
+      text it''s ''crvene'' (feminine genitive plural) — this inconsistency affects agreement and naturalness.
+      The light is referred to as ''svjetlo'' (neuter), so color adjectives must agree in gender. ''Crvene
+      boje'' implies ''of red color'' with feminine agreement, but ''crveno'' is neuter. To be consistent
+      and grammatically correct, it should use neuter forms: ''između crvenog i zelenog'' or ''crvenog
+      i zelenog stanja''. Also, ''kad je svjetlo {state}'' in button_template expects {state} to be an
+      adjective (crveno, zelena), but ''bilo koje'' is used for ''any'', which is neuter singular and
+      acceptable, but ''zelena'' is feminine — mismatched with neuter ''svjetlo''. Thus, ''zelena'' should
+      be ''zeleno'' to match neuter ''svjetlo''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_green
+    from: zelena
+    to: zeleno
+    reason: The value 'zelena' is feminine, but 'svjetlo' is neuter, so it should be 'zeleno' to agree
+      in gender. Using 'zelena' creates a grammatical error when used in 'svjetlo zelena'. The correct
+      form is 'zeleno'.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Pred vama su neki gumbi, svjetlo i broj. Svjetlo će se prebacivati između crvenog i zelenog stanja
+  svaki put kad pritisnete gumb. Svaki gumb izvodi matematičku operaciju nad brojem, ali operacija može
+  ovisiti o stanju svjetla.
+
+  Morate pritisnuti najkraći ispravan niz gumba kako biste došli do ciljne vrijednosti. Vaš odgovor treba
+  biti niz gumba odvojenih znakom ''→'', primjerice: A → B → C
+
+
+  Početak: {initial_value} ({initial_state})
+
+  Cilj: {target_value}
+
+  Gumbi:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (kad je svjetlo {state})'
+operation_add: Dodaj
+operation_subtract: Oduzmi
+operation_multiply: Pomnoži
+state_red: crveno
+state_green: zeleno
+state_any: bilo koje

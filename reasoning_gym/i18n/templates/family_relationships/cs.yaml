@@ -1,0 +1,110 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    story_married: The form 'ženatý/á' is a mix of masculine and feminine gender (ženatý = married man,
+      ženatá = married woman), but Czech grammar requires choosing the correct form based on the gender
+      of {person1}. Since the placeholder {person1} is a name and the gender may vary, using 'ženatý/á'
+      with a slash is unnatural in a fluent sentence and would not appear in natural Czech writing. Instead,
+      the sentence should use a gender-neutral construction. For example, 'je v manželství s' or 'je provdaná
+      za' (for women) / 'je ženatý s' (for men) — but the mixed form with slash is inappropriate in a
+      natural-language context. The example sentences would thus be ungrammatical or awkward when filled
+      in, depending on the gender of the person.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1], story_children, story_married.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: Jak je {person1} příbuzný/á s {person2}? Uveďte vztah jedním slovem.
+    to: Jaký je vztah mezi {person1} a {person2}? Uveďte ho jedním slovem.
+    reason: The word 'příbuzný/á' is gendered and requires agreement; using '/á' creates an awkward, unnatural
+      construct. The placeholder {person1} could be any gender, so this form is both grammatically incorrect
+      and stylistically poor in formal prompts. Should use gender-neutral phrasing like 'příbuzný s' or
+      rephrase entirely.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_married
+    from: '{person1} je ženatý/vdaná za {person2}.'
+    to: '{person1} je v manželství s {person2}.'
+    reason: The phrase 'je ženatý/vdaná za' forces gendered agreement with {person1}, but the placeholder
+      {person1} is a name without grammatical gender cues. In Czech, 'ženatý' is for men, 'vdaná' for
+      women. Since the name alone doesn't signal gender, this construction will lead to incorrect agreement
+      unless context is known. Should use a gender-neutral alternative like 'je v manželství s'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_children
+    from: Mají děti jménem {first} a {last}.
+    to: Jejich děti se jmenují {first} a {last}.
+    reason: The example 'Mají děti jménem Noah, Patricia a Charlotte.' uses a list with more than two
+      names, but the Czech sentence structure with 'jménem' implies a single name or a coordinated pair.
+      The construction 'jménem {first} a {last}' does not naturally accommodate a comma-separated list
+      in {first}. Should use 'jména' or rephrase to allow multiple names naturally.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: Jaký je vztah mezi {person1} a {person2}? Uveďte ho jedním slovem.
+    to: Jaký vztah má {person1} k {person2}? Odpovězte jedním slovem.
+    reason: The phrase 'Jaký je vztah mezi {person1} a {person2}?' implies a symmetric relationship and
+      does not clearly specify the direction (from {person1} to {person2}), which is essential for correct
+      interpretation in family-tree logic. The original English asks 'How is {person1} related to {person2}?',
+      which correctly frames the directional relationship. The Czech version may lead students to misunderstand
+      whether they should answer from the perspective of {person1} to {person2} or vice versa. Additionally,
+      'mezi' (between) suggests mutual relation, while the task requires a unidirectional answer (e.g.,
+      'mother', not 'parent').
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_married
+    from: '{person1} je v manželství s {person2}.'
+    to: '{person1} je ženatý/á s {person2}.'
+    reason: The phrase 'v manželství s' is grammatically correct but slightly unnatural in this context.
+      The more natural and common Czech phrasing would be '{person1} je ženatý s {person2}' (for men)
+      or '{person1} je provdaná za {person2}' (for women). Using 'v manželství s' is overly formal and
+      less idiomatic in everyday or textbook contexts. Also, it avoids gender agreement, but since names
+      are English-style and not inflected, the construction should still reflect natural syntax — 'je
+      v manželství s' sounds translated and stiff.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- Jaký je vztah {person1} k {person2}? Odpovězte pouze jedním slovem.
+- Jaký vztah má {person1} k {person2}? Odpovězte jedním slovem.
+- Jaký příbuzenský vztah má {person1} k {person2}? Odpovězte jedním slovem.
+story_married: '{person1} je ženatý/á s {person2}.'
+story_child: Mají dítě jménem {child}.
+story_children: Jejich děti se jmenují {first} a {last}.
+relationships:
+  mother: matka
+  father: otec
+  sister: sestra
+  brother: bratr
+  daughter: dcera
+  son: syn
+  wife: manželka
+  husband: manžel
+  grandmother: babička
+  grandfather: dědeček
+  aunt: teta
+  uncle: strýc
+  niece: neteř
+  nephew: synovec
+  mother-in-law: tchýně
+  father-in-law: tchán
+  daughter-in-law: snacha
+  son-in-law: zeť

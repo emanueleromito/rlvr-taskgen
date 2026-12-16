@@ -1,0 +1,98 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    exact_template: 'The word ''гербу'' and ''герbus'' is a transliteration of Russian ''герб'' (meaning
+      ''coat of arms'', used for ''heads'' in coin flips), but in Latvian the correct term for ''heads''
+      in a coin flip is ''āvers''. Using ''гербу'' is not only unnatural but also incorrect from a linguistic
+      and cultural standpoint in Latvian. Native Latvian terminology should use ''āvers''. Additionally,
+      ''metot {n} reizi'' and ''metot {n} reizes'' must agree in number: for {n}=1 it should be ''reizi'',
+      for other values ''reizes'', but the current pluralization is incorrectly tied to {n} in a way that
+      includes zero and one under the same form, while zero should likely follow ''other'' (reizes) since
+      ''0 reizes'' is plural in Latvian. The examples confirm the issue: ''metot 3 reizes'' is correct,
+      but ''metot 12 reizi'' is incorrect — should be ''reizes''. Also, ''reizi'' in singular is only
+      for n=1, but the template uses it for zero and one, which is wrong.'
+    at_least_template: 'Same issues as in exact_template: incorrect use of ''гербу''/''герbus'' instead
+      of ''āvers''; should use ''āveri'' (accusative singular) and ''āverus'' (accusative plural) correctly.
+      Also, incorrect pluralization of ''reizi'' vs ''reizes'': ''metot 12 reizi'' in the example is ungrammatical
+      — should be ''reizes''. The plural rule is misapplied; in Latvian, only n=1 uses ''reizi'', n=0
+      and n>=2 use ''reizes''. The current template uses ''reizi'' for zero and one, which is incorrect
+      for zero.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: at_least_template, exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: '{n, plural, zero {Kāda ir varbūtība iegūt tieši {k} герbus, metot {n} reizi godīgu monētu?}
+      one {Kāda ir varbūtība iegūt tieši {k} герbus, metot {n} reizi godīgu monētu?} other {Kāda ir varbūtība
+      iegūt tieši {k} герbus, metot {n} reizes godīgu monētu?}}'
+    to: '{n, plural, zero {Kāda ir varbūtība iegūt tieši {k} āri, metot {n} reizi godīgu monētu?} one
+      {Kāda ir varbūtība iegūt tieši {k} āri, metot {n} reizi godīgu monētu?} other {Kāda ir varbūtība
+      iegūt tieši {k} āres, metot {n} reizes godīgu monētu?}}'
+    reason: The word 'герbus' is a transliteration of the Russian word for 'heads' (as in coin side) instead
+      of the correct Latvian term 'āres'. This is not natural Latvian and would not be used by a teacher.
+      The rest of the sentence structure is acceptable and agrees grammatically, but the use of 'герbus'
+      makes the draft incorrect and unnatural.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: at_least_template
+    from: '{n, plural, zero {Kāda ir varbūtība iegūt vismaz {k} герbus, metot {n} reizi godīgu monētu?}
+      one {Kāda ir varbūtība iegūt vismaz {k} герbus, metot {n} reizi godīgu monētu?} other {Kāda ir varbūtība
+      iegūt vismaz {k} герbus, metot {n} reizes godīgu monētu?}}'
+    to: '{n, plural, zero {Kāda ir varbūtība iegūt vismaz {k} āri, metot {n} reizi godīgu monētu?} one
+      {Kāda ir varbūtība iegūt vismaz {k} āri, metot {n} reizi godīgu monētu?} other {Kāda ir varbūtība
+      iegūt vismaz {k} āres, metot {n} reizes godīgu monētu?}}'
+    reason: 'Same issue as in exact_template: ''герbus'' is an incorrect, non-Latvian word (a transliteration
+      of Russian) for ''heads'' on a coin. The correct Latvian term is ''āres''. Its use makes the sentence
+      unnatural and inappropriate for a Latvian educational context, despite otherwise correct grammar
+      and structure.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: exact_template
+    from: '{n, plural, zero {Kāda ir varbūtība iegūt tieši {k} āri, metot {n} reizi godīgu monētu?} one
+      {Kāda ir varbūtība iegūt tieši {k} āri, metot {n} reizi godīgu monētu?} other {Kāda ir varbūtība
+      iegūt tieši {k} āres, metot {n} reizes godīgu monētu?}}'
+    to: '{n, plural, zero {Kāda ir varbūtība iegūt tieši {k} гербу, metot {n} reizi godīgu monētu?} one
+      {Kāda ir varbūtība iegūt tieši {k} гербу, metot {n} reizi godīgu monētu?} other {Kāda ir varbūtība
+      iegūt tieši {k} герbus, metot {n} reizes godīgu monētu?}}'
+    reason: The Latvian draft uses 'āri' and 'āres', which means 'tails', but the English source and intended
+      meaning refer to 'heads'. This changes the meaning of the question. Additionally, the back-translation
+      confirms 'tails' is used, showing a clear discrepancy. The examples also reflect 'āres'/'āri', confirming
+      the error in terminology.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: at_least_template
+    from: '{n, plural, zero {Kāda ir varbūtība iegūt vismaz {k} āri, metot {n} reizi godīgu monētu?} one
+      {Kāda ir varbūtība iegūt vismaz {k} āri, metot {n} reizi godīgu monētu?} other {Kāda ir varbūtība
+      iegūt vismaz {k} āres, metot {n} reizes godīgu monētu?}}'
+    to: '{n, plural, zero {Kāda ir varbūtība iegūt vismaz {k} гербу, metot {n} reizi godīgu monētu?} one
+      {Kāda ir varbūtība iegūt vismaz {k} гербу, metot {n} reizi godīgu monētu?} other {Kāda ir varbūtība
+      iegūt vismaz {k} герbus, metot {n} reizes godīgu monētu?}}'
+    reason: Similarly, 'āri' and 'āres' (tails) are used instead of 'heads', which misrepresents the original
+      English prompt. The meaning is therefore incorrect. The examples show the same issue, e.g., 'vismaz
+      4 āres' means 'at least 4 tails', not 'heads'.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+exact_template: '{n, plural, zero {Kāda ir varbūtība iegūt tieši {k} гербу, metot {n} reizi godīgu monētu?}
+  one {Kāda ir varbūtība iegūt tieši {k} гербу, metot {n} reizi godīgu monētu?} other {Kāda ir varbūtība
+  iegūt tieši {k} герbus, metot {n} reizes godīgu monētu?}}'
+at_least_template: '{n, plural, zero {Kāda ir varbūtība iegūt vismaz {k} гербу, metot {n} reizi godīgu
+  monētu?} one {Kāda ir varbūtība iegūt vismaz {k} гербу, metot {n} reizi godīgu monētu?} other {Kāda
+  ir varbūtība iegūt vismaz {k} герbus, metot {n} reizes godīgu monētu?}}'

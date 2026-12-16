@@ -1,0 +1,58 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: story_children.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_children
+    from: У них є діти на ім’я {first} та {last}.
+    to: 'У них є діти: {first} і {last}.'
+    reason: The phrase 'на ім’я {first} та {last}' does not handle lists with more than two names correctly.
+      In the example 'У них є діти на ім’я Noah, Patricia та Charlotte.', the structure implies that 'на
+      ім’я' applies only to the first name, making it sound like only Noah is named, which is grammatically
+      incorrect. The construction should allow for a natural list reading with 'and' before the last name.
+      A better version would use 'і' before the last name or restructure to support multiple names naturally.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- Ким є {person1} для {person2}? Дайте відповідь одним словом, що описує їхні родинні зв’язки.
+- Як {person1} пов’язаний(а) з {person2}? Назвіть родинний зв’язок одним словом.
+- Яке родинне відношення має {person1} до {person2}? Відповідь дайте одним словом.
+story_married: '{person1} одружений(а) з {person2}.'
+story_child: У них є дитина на ім’я {child}.
+story_children: 'У них є діти: {first} і {last}.'
+relationships:
+  mother: мати
+  father: батько
+  sister: сестра
+  brother: брат
+  daughter: донька
+  son: син
+  wife: дружина
+  husband: чоловік
+  grandmother: бабуся
+  grandfather: дідусь
+  aunt: тітка
+  uncle: дядько
+  niece: племінниця
+  nephew: племінник
+  mother-in-law: свекруха
+  father-in-law: свекор
+  daughter-in-law: невістка
+  son-in-law: зять

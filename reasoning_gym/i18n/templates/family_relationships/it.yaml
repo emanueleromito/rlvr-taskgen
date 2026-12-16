@@ -1,0 +1,86 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    story_married: The use of '/a' in 'sposato/a' is unnatural in Italian; it should be either 'sposato'
+      (masculine) or 'sposata' (feminine) depending on the gender of {person1}. Since the placeholder
+      {person1} is a given name and the gender is known, the draft should not use a slash to combine forms.
+      This creates an artificial and ungrammatical form that would not appear in natural Italian. The
+      correct form must agree in gender with {person1}, so the template must dynamically choose 'sposato'
+      or 'sposata'. Using both with a slash is incorrect and unprofessional.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: In che modo {person1} è imparentato/a con {person2}? Fornisci il grado di parentela in una sola
+      parola.
+    to: Che rapporto di parentela c'è tra {person1} e {person2}? Rispondi con una sola parola.
+    reason: '''imparentato/a'' is awkward and gendered; the slash makes it clunky in formal writing. While
+      understandable, it''s not natural in Italian prose. Better to use a gender-neutral construction
+      like ''è legato a'' or rephrase entirely. Also, ''grado di parentela'' is more technical than ''relazione''
+      or ''rapporto di parentela'', which are more common in everyday language.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_married
+    from: '{person1} è sposato/a con {person2}.'
+    to: '{person1} è coniugato con {person2}.'
+    reason: The suffix '/a' in 'sposato/a' creates an artificial and unnatural form in writing. While
+      meant to handle gender, this construction is not standard in fluent Italian. Instead, context usually
+      clarifies gender, or both forms are written out separately. For a gender-neutral narrative, consider
+      restructuring (e.g., '{person1} è sposato con {person2}' without marking gender on the adjective,
+      relying on names for context), but here it breaks natural flow.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_married
+    from: '{person1} è coniugato con {person2}.'
+    to: '{person1} è sposato/a con {person2}.'
+    reason: '''è coniugato con'' implies a gendered form that does not match all names; ''coniugato''
+      is masculine singular, so it fails when {person1} is female (e.g. ''Isabella è coniugato con Edward''
+      is ungrammatical). The correct form should be gender-neutral or agree in gender (e.g. ''coniugata''
+      for females). Using ''è sposato/a con'' or ''è sposato con'' with gender agreement would be better,
+      but the current version lacks agreement and produces incorrect grammar with female subjects.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- Che relazione ha {person1} con {person2}? Rispondi solo con la parola che descrive il loro legame.
+- Che rapporto di parentela c'è tra {person1} e {person2}? Rispondi con una sola parola.
+- Qual è il rapporto di parentela tra {person1} e {person2}? Rispondi con una sola parola.
+story_married: '{person1} è sposato/a con {person2}.'
+story_child: Hanno un figlio chiamato {child}.
+story_children: Hanno dei figli chiamati {first} e {last}.
+relationships:
+  mother: madre
+  father: padre
+  sister: sorella
+  brother: fratello
+  daughter: figlia
+  son: figlio
+  wife: moglie
+  husband: marito
+  grandmother: nonna
+  grandfather: nonno
+  aunt: zia
+  uncle: zio
+  niece: nipote
+  nephew: nipote
+  mother-in-law: suocera
+  father-in-law: suocero
+  daughter-in-law: nuora
+  son-in-law: genero

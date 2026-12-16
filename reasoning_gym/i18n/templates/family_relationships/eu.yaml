@@ -1,0 +1,85 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    story_children: 'The phrase ''izeneko seme-alabak dituzte'' implies ''children named'' but the structure
+      ''Noah, Patricia eta Charlotte izeneko seme-alabak'' is awkward and ungrammatical in Basque. The
+      correct way to express ''children called X and Y'' would require a relative clause or apposition
+      that integrates the names naturally. In the example, listing multiple names with commas and then
+      ''eta'' before the last one does not work with ''izeneko'' construction — it leads to confusion
+      about whether all names modify ''izeneko''. A natural Basque formulation would use a structure like
+      ''{first} eta {last} seme-alabak dituzte'' or ''honako hauek diren seme-alabak: {first} eta {last}'',
+      but the current draft forces an unnatural syntactic structure when instantiated, especially with
+      more than two names. The use of ''izeneko'' here is incorrect for fluent, natural Basque.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_children
+    from: Bikoteak {first} eta {last} izeneko seme-alabak dituzte.
+    to: 'Bikoteak {first} eta {last} izeneko seme-alabak dituzte: {first} eta {last}.'
+    reason: 'The phrase ''{first} eta {last}'' will not produce a natural list when {first} contains multiple
+      names. In the example ''Noah, Patricia eta Charlotte'', the Basque sentence becomes ''Bikoteak Noah,
+      Patricia eta Charlotte izeneko seme-alabak dituzte'', which incorrectly repeats ''eta'' after the
+      comma. The structure should use an ''eta'' only before the last item, but the current template does
+      not handle serial lists correctly because {first} already includes commas. The correct phrasing
+      should avoid inserting ''eta'' directly after a comma-separated list. A better construction would
+      be to use a relative clause that integrates the list naturally, such as ''Bikoteak honako seme-alabak
+      dituzte: {first} eta {last}'', or rephrase to avoid stacking ''eta'' after commas.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_children
+    from: 'Bikoteak {first} eta {last} izeneko seme-alabak dituzte: {first} eta {last}.'
+    to: Bikoteak {first} eta {last} izeneko seme-alabak dituzte.
+    reason: 'The repetition of ''{first} eta {last}'' after the colon is redundant and unnatural. The
+      back-translation shows it repeats the names unnecessarily, which is not in the original English.
+      The phrase '': {first} eta {last}'' adds no new information and mimics a list presentation not present
+      in the source. This makes the sentence awkward and less natural in Basque. Additionally, in the
+      example with three names (''Noah, Patricia eta Charlotte''), the structure implies all are children,
+      but the template expects only two placeholders ({first} and {last}), suggesting {first} may contain
+      multiple names. The current Basque version does not handle this gracefully, leading to repetition
+      and confusion.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- '{person1} eta {person2}ren arteko harremana zein da? Erantzun harreman hori izendatzen duen hitz batekin
+  soilik.'
+- '{person1} zein ahaidetza du {person2}rekin? Harremana hitz bakar batean adierazi.'
+- '{person1} zein senidetasun du {person2}rekin? Erantzun hitz bakar batekin.'
+story_married: '{person1} eta {person2} ezkonduta daude.'
+story_child: Bikoteak {child} izeneko seme-alaba bat dute.
+story_children: Bikoteak {first} eta {last} izeneko seme-alabak dituzte.
+relationships:
+  mother: ama
+  father: aita
+  sister: ahizpa
+  brother: anaia
+  daughter: alaba
+  son: seme
+  wife: emazte
+  husband: senar
+  grandmother: amona
+  grandfather: aitona
+  aunt: izeba
+  uncle: osaba
+  niece: iloba
+  nephew: iloba
+  mother-in-law: amaginarreba
+  father-in-law: aitaginarreba
+  daughter-in-law: errain
+  son-in-law: suhi

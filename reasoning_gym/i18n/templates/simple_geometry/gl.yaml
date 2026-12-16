@@ -1,0 +1,69 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Considera un {n_sides, plural, one {#-gon convexo} other {polígono convexo de # lados}} cuxos
+      primeiros {n_minus_1, plural, one {# ángulo interior} other {# ángulos interiores}} son: {angle_list}.
+      Determina a medida do ángulo restante. Return only the angle as your answer. Do not give the units
+      in your answer.'
+    to: 'Considera un {n_sides}-gon convexo cuxos primeiros {n_minus_1, plural, one {# ángulo interior}
+      other {# ángulos interiores}} son: {angle_list}. Determina a medida do ángulo restante. Return only
+      the angle as your answer. Do not give the units in your answer.'
+    reason: '"{n_sides, plural, one {#-gon convexo} other {polígono convexo de # lados}}" does not match
+      the English source: the source uses "{n_sides}-gon" consistently, but the Galician draft replaces
+      it with "polígono convexo de # lados" for plurals, losing the "-gon" format specified in the task.
+      This deviates from the instruction to keep the "{n_sides}-gon" template. Additionally, "#-gon convexo"
+      is not a valid Galician construction; it''s a calque of English that would not be used naturally
+      in Galician.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Considera un {n_sides}-gon convexo cuxos primeiros {n_minus_1, plural, one {# ángulo interior}
+      other {# ángulos interiores}} son: {angle_list}. Determina a medida do ángulo restante. Return only
+      the angle as your answer. Do not give the units in your answer.'
+    to: 'Considera un polígono convexo de {n_sides} lados cuxos primeiros {n_minus_1} ángulos interiores
+      son: {angle_list}. Determina a medida do ángulo restante. Return only the angle as your answer.
+      Do not give the units in your answer.'
+    reason: The phrase '{n_minus_1, plural, one {# ángulo interior} other {# ángulos interiores}}' uses
+      an incorrect pluralization structure in Galician. The correct form should use Galician's pluralization
+      rules with 'un' for singular and 'uns' for plural, but more importantly, the placeholder syntax
+      '{n_minus_1, plural, ...}' is not valid in Galician natural language context and appears to be a
+      direct carryover from ICU message formatting, which makes it unnatural. A natural Galician formulation
+      would avoid this syntax and integrate the number agreement smoothly, e.g., 'os primeiros {n_minus_1}
+      ángulos interiores' (since {n_minus_1} is always 2 or more in context) or properly inflected with
+      Galician morphology. Furthermore, in the example with n_minus_1=2, '2 ángulos interiores' is correct,
+      but the template fails to handle agreement naturally due to the embedded plural logic syntax, which
+      is not standard in Galician. This makes the sentence feel machine-generated rather than teacher-written.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Dado un polígono convexo con {n_sides, plural, one {# lado} other {# lados}}, os seus primeiros {n_minus_1,
+  plural, one {# ángulo interior} other {# ángulos interiores}} son: {angle_list}. Cal é a medida do ángulo
+  interior restante (en graos)? Return only the angle as your answer. Do not give the units in your answer.'
+- 'Un polígono convexo ten {n_sides, plural, one {# lado} other {# lados}}. As medidas dos seus primeiros
+  {n_minus_1, plural, one {# ángulo interior} other {# ángulos interiores}} son: {angle_list}. Calcula
+  a medida do último ángulo interior. Return only the angle as your answer. Do not give the units in your
+  answer.'
+- 'Considera un polígono convexo de {n_sides} lados cuxos primeiros {n_minus_1} ángulos interiores son:
+  {angle_list}. Determina a medida do ángulo restante. Return only the angle as your answer. Do not give
+  the units in your answer.'

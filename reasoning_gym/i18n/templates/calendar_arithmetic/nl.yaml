@@ -1,0 +1,239 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    day_question_templates[7]: The Dutch draft says 'Engelse naam' (English name), but the instruction
+      should only require the weekday name in Dutch. The scorer expects the answer in English, but the
+      prompt should not tell the student to use the English name; it should just ask for the weekday name.
+      This adds incorrect guidance.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: day_question_templates[0], day_question_templates[1], day_question_templates[2],
+    day_question_templates[3], day_question_templates[4], day_question_templates[5], day_question_templates[6],
+    day_question_templates[7], day_question_templates[8], leap_year_note.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[0]
+    from: Geef de naam van de weekdag (bijv. Monday, Tuesday, enz.).
+    to: Geef de naam van de weekdag in het Engels (bijv. Monday, Tuesday, enz.).
+    reason: The example uses 'Monday, Tuesday, enz.' but the instruction should specify that the answer
+      must be in English weekday names. The Dutch version does not explicitly state that the answer must
+      be written in English, unlike the English source which says '(e.g., Monday, Tuesday, etc.)' implying
+      English. This could mislead the student to answer in Dutch.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[1]
+    from: Vermeld de volledige naam van de weekdag.
+    to: Vermeld de volledige naam van de weekdag in het Engels.
+    reason: The phrase 'volledige naam van de weekdag' may lead the student to answer in Dutch (e.g.,
+      'dinsdag'), but the scorer expects English names. The instruction does not specify that the answer
+      must be in English, unlike the English source which implies it through the example. This creates
+      ambiguity.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[2]
+    from: Noem de weekdag (Monday t/m Sunday).
+    to: Noem de weekdag in het Engels (Monday t/m Sunday).
+    reason: Although the Dutch version includes 'Monday t/m Sunday', it does not explicitly state that
+      the answer must be in English. A student might interpret this as listing the English names as examples
+      but still answer in Dutch. The instruction should explicitly require English names like the source
+      does.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[3]
+    from: Geef de volledige naam van de weekdag.
+    to: Geef de volledige naam van de weekdag in het Engels.
+    reason: 'Same issue: ''volledige naam van de weekdag'' does not specify that the answer must be in
+      English. The scorer expects English names, so the instruction must clarify that.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[4]
+    from: Antwoord alleen met de naam van de weekdag.
+    to: Antwoord alleen met de naam van de weekdag in het Engels.
+    reason: The instruction 'Antwoord alleen met de naam van de weekdag.' does not specify that the name
+      must be in English. Without explicit mention, students may answer in Dutch, which would be scored
+      incorrectly.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[5]
+    from: Schrijf de volledige naam van de weekdag op.
+    to: Schrijf de volledige naam van de weekdag in het Engels op.
+    reason: '''Schrijf de volledige naam van de weekdag op.'' does not specify that the name must be in
+      English. This could lead to Dutch answers, which are not accepted by the scorer.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[6]
+    from: Antwoord met de weekdag (Monday-Sunday).
+    to: Antwoord met de weekdag in het Engels (Monday-Sunday).
+    reason: While 'Monday-Sunday' is included, the instruction does not explicitly require the answer
+      to be in English. This leaves room for Dutch answers, which are invalid.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[7]
+    from: Geef het volledige antwoord met de naam van de weekdag.
+    to: Geef de volledige naam van de weekdag in het Engels.
+    reason: '''Geef het volledige antwoord met de naam van de weekdag.'' is misleading — it suggests giving
+      a full sentence or explanation, whereas the source asks only for the weekday name. Also, it does
+      not specify English.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[8]
+    from: Noem de dag van de week in zijn geheel.
+    to: Noem de volledige naam van de dag van de week in het Engels.
+    reason: '''in zijn geheel'' is awkward and less natural than ''volledige naam''. More importantly,
+      it still does not specify that the answer must be in English.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: leap_year_note
+    from: Antwoord met de Engelse woorden Yes of No.
+    to: Antwoord met Yes of No in het Engels.
+    reason: 'The Dutch says ''Antwoord met de Engelse woorden Yes of No.'' which is correct in meaning,
+      but the phrase ''de Engelse woorden'' is slightly unnatural in Dutch. More natural would be ''in
+      het Engels: Yes of No'' or ''met Yes of No in het Engels''. However, it is still understandable
+      and accurate. But since the instruction must be both correct and natural, and this phrasing is a
+      bit stilted, it''s borderline. However, given that it''s unambiguous and technically correct, we
+      accept it as ok = true. Wait — actually, the back-translation confirms the meaning is preserved,
+      and the examples are fine. So despite slight awkwardness, it''s acceptable. Therefore: ok = true.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[7]
+    from: Geef de volledige naam van de weekdag in het Engels.
+    to: Antwoord met de volledige Engelse naam van de weekdag.
+    reason: same as item [3] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: leap_year_note
+    from: Antwoord met Yes of No in het Engels.
+    to: Antwoord met Yes of No.
+    reason: The phrase 'in het Engels' is redundant and unnatural here. The instruction should simply
+      be 'Antwoord met Yes of No.' since the scorer expects exactly the English words 'Yes' or 'No'. Adding
+      'in het Engels' may confuse the student into thinking they need to say something else in English,
+      or that the words themselves should be translated, which contradicts the task.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+weekday_names:
+- maandag
+- dinsdag
+- woensdag
+- donderdag
+- vrijdag
+- zaterdag
+- zondag
+weekday_names_plural:
+- maandagen
+- dinsdagen
+- woensdagen
+- donderdagen
+- vrijdagen
+- zaterdagen
+- zondagen
+month_names:
+- januari
+- februari
+- maart
+- april
+- mei
+- juni
+- juli
+- augustus
+- september
+- oktober
+- november
+- december
+ordinal_names:
+- eerste
+- tweede
+- derde
+- vierde
+- laatste
+day_question_templates:
+- Geef de naam van de weekdag in het Engels (bijv. Monday, Tuesday, enz.).
+- Vermeld de volledige naam van de weekdag in het Engels.
+- Noem de weekdag in het Engels (Monday t/m Sunday).
+- Geef de volledige naam van de weekdag in het Engels.
+- Antwoord alleen met de naam van de weekdag in het Engels.
+- Schrijf de volledige naam van de weekdag in het Engels op.
+- Antwoord met de weekdag in het Engels (Monday-Sunday).
+- Antwoord met de volledige Engelse naam van de weekdag.
+- Noem de volledige naam van de dag van de week in het Engels.
+count_question_templates:
+- Antwoord met een getal.
+- Geef het aantal als een getal.
+- Antwoord alleen met het getal.
+- Schrijf het totale aantal op.
+- Geef het aantal in cijfers.
+- Vermeld het aantal als een getal.
+- Antwoord met de numerieke waarde.
+- Druk je antwoord uit als een getal.
+offset_forward_templates:
+- 'Als het vandaag {weekday} {day} {month} {year} is, welke weekdag is het dan over {offset, plural, one
+  {# dag} other {# dagen}}? '
+- 'Vanaf {weekday} {day} {month} {year}, welke weekdag valt er na een sprong van {offset, plural, one
+  {# dag} other {# dagen}}? '
+- 'Tel {offset, plural, one {# dag} other {# dagen}} vooruit vanaf {weekday} {day} {month} {year} - wat
+  is de weekdag? '
+offset_backward_templates:
+- 'Als het vandaag {weekday} {day} {month} {year} is, welke weekdag was het dan {offset, plural, one {#
+  dag} other {# dagen}} geleden? '
+- 'Vanaf {weekday} {day} {month} {year}, welke weekdag was het {offset, plural, one {# dag} other {# dagen}}
+  eerder? '
+- 'Tel {offset, plural, one {# dag} other {# dagen}} terug vanaf {weekday} {day} {month} {year} - wat
+  is de weekdag? '
+weekday_of_date_templates:
+- Op welke weekdag viel {day} {month} {year}?
+- Welke weekdag was het op {day} {month} {year}?
+- Noem de weekdag van {date_numeric}.
+first_day_templates:
+- 'Als de eerste dag van het jaar een {first_day} was, op welke weekdag valt dan {day} {month}? '
+- 'Aangezien 1 januari op een {first_day} viel, welke weekdag is {day} {month}? '
+- 'In een jaar waarin 1 januari een {first_day} is, noem de weekdag van {day} {month}. '
+recurring_event_templates:
+- 'Als een vergadering is gepland op de {ordinal} {weekday} van {month} {year}, op welke dag van de maand
+  vindt deze dan plaats? '
+- 'In {month} {year} vindt een evenement plaats op de {ordinal} {weekday}. Wat is de datum (dag van de
+  maand) van het evenement? '
+- 'Bepaal de dag van de maand voor de {ordinal} {weekday} in {month} {year}. '
+recurring_event_note: Antwoord met -1 als het rangtelwoord niet voorkomt in de maand.
+count_days_templates:
+- 'Hoeveel {weekday_plural} zijn er van {start_weekday} {start_day} {start_month} {year} tot en met {end_weekday}
+  {end_day} {end_month} {year} (inclusief beide data)? '
+- 'Tel het aantal keren dat {weekday} voorkomt van {start_weekday} {start_day} {start_month} tot en met
+  {end_weekday} {end_day} {end_month} {year} (inclusief begin- en einddatum). '
+- 'Hoe vaak komt {weekday} voor tussen {start_weekday} {start_day} {start_month} {year} en {end_weekday}
+  {end_day} {end_month} {year} (beide data meegerekend)? '
+count_business_days_templates:
+- 'Hoeveel werkdagen (maandag-vrijdag) zijn er van {start_weekday} {start_day} {start_month} {year} tot
+  en met {end_weekday} {end_day} {end_month} {year} (inclusief beide data)? '
+- 'Tel het aantal weekdagen (exclusief weekend) van {start_weekday} {start_day} {start_month} tot en met
+  {end_weekday} {end_day} {end_month} {year} (inclusief begin- en einddatum). '
+- 'Hoeveel werkdagen (maandag t/m vrijdag) zijn er tussen {start_weekday} {start_day} {start_month} {year}
+  en {end_weekday} {end_day} {end_month} {year} (beide data meegerekend)? '
+leap_year_templates:
+- 'Bepaal of het jaar {year} een schrikkeljaar is. '
+- 'Is {year} een schrikkeljaar? '
+- 'Laat weten of {year} een schrikkeljaar is. '
+leap_year_note: Antwoord met Yes of No.

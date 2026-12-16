@@ -1,0 +1,201 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    side_line: 'The phrase ''{side} strane boje {color}'' is unnatural in Bosnian. The correct and natural
+      phrasing would be ''{color} {side} strana'' to match the meaning ''- a {color} {side} side''. Also,
+      the example ''- prednja strane boje crvena'' is ungrammatical: ''prednja strane'' should be ''prednja
+      strana'', and word order should prioritize the color first for naturalness and grammaticality.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colors.violet, rotations[1], rotations[2], rotations[3], rotations[4],
+    side_line, sides.back, sides.bottom, sides.front, sides.left, sides.right, sides.top.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: side_line
+    from: '- {side} strana je {color}'
+    to: '- {side} boje {color}'
+    reason: 'The example ''prednjoj strana je crvena'' has a case agreement error: ''prednjoj'' is dative/locative
+      feminine singular, but ''strana'' is nominative feminine singular, so it should be ''prednja strana''.
+      The draft uses ''{side} strana'' which forces incorrect form because the placeholder {side} already
+      includes the case ending. This leads to ungrammatical constructions when filled. Should be rephrased
+      to avoid double case marking.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[1]
+    from: Zatim se kocka okrene tako da {side} strana dođe na vrh.
+    to: Zatim se kocka okrene tako da {side} bude na vrhu.
+    reason: 'In the example: ''Zatim se kocka okrene tako da prednjoj strana dođe na vrh.'' — ''prednjoj''
+      is locative, but it should be nominative ''prednja'' to match ''strana''. The placeholder {side}
+      already includes the grammatical case ending, so combining it with ''strana'' causes agreement error.
+      The structure ''{side} strana'' is ungrammatical in Bosnian because adjectives must agree in case,
+      gender, and number with the noun. Here, the side names are given in inflected form (e.g. ''prednjoj''),
+      so they cannot be used attributively without causing mismatch.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[2]
+    from: Poslije toga kocka se okreće da {side} strana bude okrenuta prema vrhu.
+    to: Poslije toga kocka se okreće tako da {side} bude okrenuta prema vrhu.
+    reason: 'Same issue: ''da prednjoj strana bude okrenuta'' — ''prednjoj'' is locative, ''strana'' is
+      nominative. Mismatch in case agreement. The construction ''{side} strana'' is ungrammatical when
+      {side} is already inflected. The placeholder should either be base form or the whole phrase should
+      be restructured.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[3]
+    from: Sada se kocka okreće tako da {side} strana bude na vrhu.
+    to: Sada se kocka okreće tako da {side} bude na vrhu.
+    reason: 'Same problem: ''da prednjoj strana bude na vrhu'' — case mismatch between ''prednjoj'' (locative)
+      and ''strana'' (nominative). The phrase ''{side} strana'' is incorrect when {side} is an inflected
+      form like ''prednjoj''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: Zatim se {side} strana okreće da postane gornja strana.
+    to: Zatim se kocka okreće tako da {side} postane gornja strana.
+    reason: 'In ''Zatim se prednjoj strana okreće da postane gornja strana.'', ''prednjoj strana'' again
+      has case disagreement. Also, the subject of ''okreće se'' should be neuter singular (kocka), but
+      ''strana'' is feminine — so ''se'' attached to the verb implies reflexive action on the side, not
+      the cube. This changes meaning: it suggests rotating *the side itself*, not the cube. Unnatural
+      and incorrect syntax.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colors.violet
+    from: ljubičasta2
+    to: ljubičasta
+    reason: 'The value ''ljubičasta2'' is not a valid word in Bosnian. The number ''2'' makes it artificial
+      and non-dictionary form. Also, ''violet'' should not be translated as a variant of ''ljubičasta''
+      if ''purple'' already uses it — but the bigger issue is the form: must be plain word. Using numbered
+      duplicates violates the requirement for distinct, natural color names in base form.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.top
+    from: vrhu
+    to: gornja
+    reason: The value 'vrhu' is locative singular (correct for 'on the top'), but it's used as a label
+      for the side. However, in other contexts like 'desnoj', 'prednjoj', etc., the side names are given
+      in locative form, which forces incorrect grammar when combined with nouns like 'strana'. The root
+      issue is that the side names should be provided in base (nominative) form so they can be correctly
+      inflected in sentences. Using inflected forms like 'vrhu', 'desnoj', 'prednjoj' in placeholders
+      leads to grammatical errors when inserted into phrases.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.right
+    from: desnoj
+    to: desna
+    reason: '''desnoj'' is locative form, but it''s used as a standalone label. When inserted into phrases
+      like ''{side} strana'', it causes case mismatch. Should be base form ''desna'' so it can be properly
+      declined in context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.front
+    from: prednjoj
+    to: prednja
+    reason: '''prednjoj'' is locative, not base form. Should be ''prednja'' to allow correct inflection
+      in different contexts.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.left
+    from: lijevoj
+    to: lijeva
+    reason: '''lijevoj'' is locative; should be base form ''lijeva''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.back
+    from: zadnjoj
+    to: zadnja
+    reason: '''zadnjoj'' is locative; should be base form ''zadnja''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.bottom
+    from: dnu
+    to: donja
+    reason: '''dnu'' is locative of ''dno'', but ''dno'' means ''bottom'', so the base form should be
+      used. Also, ''dnu'' is neuter noun in locative, not an adjective. Inconsistency: other sides use
+      adjectives (''desnoj'', ''prednjoj''), but ''dnu'' is a noun. This creates register and grammatical
+      inconsistency.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: side_line
+    from: '- {side} boje {color}'
+    to: '- {side} strane boje {color}'
+    reason: The example '- prednja boje crvena' is ungrammatical in Bosnian. The correct word order should
+      be 'boje {color} {side}' or '{side} strane boje {color}' to be natural and grammatical. As written,
+      '{side} boje {color}' results in incorrect syntax when filled (e.g. 'prednja boje crvena' lacks
+      proper agreement and article usage). The structure forces a noun-adjective mismatch and does not
+      reflect natural Bosnian phrasing for describing a side's color.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colors.violet
+    from: ljubičasta
+    to: ljubičasto
+    reason: The word 'ljubičasta' is an adjective form, but the requirement specifies that color names
+      must be in their base dictionary form as plain words. The expected form should be a noun like 'ljubičasta'
+      only if it's standardly used as a standalone noun in Bosnian. However, in practice, 'ljubičasta'
+      (feminine adjective) is not a standalone noun; the correct base form should be 'ljubičasto' (neuter)
+      or preferably a noun such as 'ljubičasta boja' — but this violates the 'one plain word' rule. A
+      better choice would be a recognized color noun like 'ljubičasta' only if accepted as such in standard
+      Bosnian. Given constraints, it's borderline, but since it's commonly used attributively and not
+      as a standalone noun, it fails the 'plain word in base form' requirement.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+intro: 'Kocka ima:'
+side_line: '- {side} strane boje {color}'
+rotations:
+- Kocka se okrene tako da strana koja je prije bila na {side} sada bude na vrhu.
+- Zatim se kocka okrene tako da {side} bude na vrhu.
+- Poslije toga kocka se okreće tako da {side} bude okrenuta prema vrhu.
+- Sada se kocka okreće tako da {side} bude na vrhu.
+- Zatim se kocka okreće tako da {side} postane gornja strana.
+question: Koja je sada boja {side} strane kocke?
+answer_instruction: Navedite samo boju kao konačan odgovor, u obliku datom na spisku.
+colors:
+  red: crvena
+  green: zelena
+  blue: plava
+  yellow: žuta
+  white: bijela
+  orange: narandžasta
+  purple: ljubičasta
+  pink: roza
+  brown: smeđa
+  gray: siva
+  cyan: cijan
+  magenta: magenta
+  gold: zlatna
+  silver: srebrna
+  indigo: indigo
+  violet: ljubičasto
+sides:
+  top: gornja
+  right: desna
+  front: prednja
+  left: lijeva
+  back: zadnja
+  bottom: donja

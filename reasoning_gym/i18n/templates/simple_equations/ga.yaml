@@ -1,0 +1,50 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Bain amach cén luach atá ag {variable} a shásaíonn: {equation}'
+    to: '{variable} a shásóidh an chothromóid seo a leanas, faigh a luach: {equation}'
+    reason: '''cén luach atá ag {variable}'' implies ''what value is at {variable}'', which is an unnatural
+      construction in Irish for this context; the correct phrasing should focus on the value *of* the
+      variable, not possession ''at''. The phrase ''luach {variable}'' is standard, so using ''cén luach
+      atá ag'' introduces a possessive structure that is both awkward and misleading. The examples confirm
+      the grammatical strain: ''cén luach atá ag u'' incorrectly suggests u possesses the value rather
+      than u being the variable whose value is sought.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: '{variable} a shásóidh an chothromóid seo a leanas, faigh a luach: {equation}'
+    to: 'Faigh luach {variable} a shásaíonn an chothromóid seo: {equation}'
+    reason: The Irish draft starts with '{variable} a shásóidh...', which is a relative clause fragment
+      and not a complete imperative instruction. It should be a command to the student, but instead it
+      begins with a grammatical structure that expects a main verb. The phrase 'faigh a luach' comes after,
+      making the sentence structure awkward and unidiomatic. A natural Irish instruction would begin with
+      a verb like 'Faigh' or 'Roghnaigh'. Additionally, in the examples, the structure 'u a shásóidh an
+      chothromóid...' reads as ungrammatical and stilted, not how a teacher would phrase it. The back-translation
+      shows a misalignment in syntax and register.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Aimsigh luach {variable} sa chothromóid seo a leanas: {equation}'
+- 'Réitigh chun {variable} a aimsiú: {equation}'
+- 'Faigh luach {variable} a shásaíonn an chothromóid seo: {equation}'

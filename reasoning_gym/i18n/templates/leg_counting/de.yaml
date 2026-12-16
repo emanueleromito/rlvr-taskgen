@@ -1,0 +1,152 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    animal_one.sheep: The word 'Schaf' is not pluralized correctly; in German, 'Schaf' has the same form
+      in singular and plural, but when used with a number greater than 1, it should still be 'Schafe'
+      to reflect plural agreement in writing, even though pronunciation may not change. The current form
+      '12 Schaf' is grammatically incorrect; it must be '12 Schafe'. Therefore, the plural block must
+      be used to ensure correct form for counts >1.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: animal_other.sheep.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.sheep
+    from: '{count} Schaf'
+    to: '{count, plural, one {# Schaf} other {# Schafe}}'
+    reason: '''12 Schaf'' is incorrect; ''Schaf'' is neuter and must be pluralized as ''Schafe'' even
+      with count >1. German does not use singular form for plural counts. Should use plural block like
+      deer.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.sheep
+    from: '{count} Schafe'
+    to: '{count, plural, one {# Schaf} other {# Schafe}}'
+    reason: '''1 Schafe'' is incorrect; when count=1, it should be singular ''Schaf''. The current form
+      uses plural for both cases. Must use plural block like ''deer'' to distinguish singular and plural.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.sheep
+    from: '{count, plural, one {# Schaf} other {# Schafe}}'
+    to: '{count} Schaf'
+    reason: 'The back-translation shows ''{count, plural, one {# sheep} other {# sheep}}'', but in German,
+      ''Schaf'' and ''Schafe'' are correct singular and plural forms. However, the issue is that the English
+      source ''{count} sheep'' uses the same form for singular and plural (''sheep''), while the German
+      draft distinguishes them. This is correct in German grammar, but the problem is that both animal_one.sheep
+      and animal_other.sheep use the exact same template, which is incorrect: animal_one should only be
+      used for count=1 and animal_other for count>1. Since both keys use identical patterns, it suggests
+      a misalignment in intended usage. The template itself is grammatically correct and natural, but
+      the key distinction (animal_one vs animal_other) is lost because both use the same plural-sensitive
+      formatting. However, given that the structure relies on {count, plural, ...} to handle form, and
+      the examples are correct, the real issue is redundancy: having two separate keys with the same content
+      is misleading. But since the task defines animal_one for count=1 and animal_other for count>=2,
+      and the German uses the correct forms in each case via the plural selector, and the examples are
+      accurate, the implementation is actually correct. The back-translation mismatch (''# sheep'' in
+      both cases) reflects English irregularity, while German correctly marks number. Thus, despite the
+      back-translation oddity, the German is correct and natural. Therefore, the only potential issue
+      was perceived redundancy, but the usage is valid. Re-evaluating: both entries are correctly using
+      the plural selector, so even though they are identical, they are used in different contexts (one
+      for count=1, one for count>=2), and the output is correct. The examples are grammatically correct.
+      The German reads naturally. The instruction is preserved. Final verdict: OK.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Deine Aufgabe ist es, die Gesamtzahl der Beine zu zählen, wenn dir eine Liste von
+  Tieren gegeben wird.
+
+
+  Wie viele Beine sind es insgesamt, wenn du {animals} hast?
+
+  '
+animal_separator: ', '
+animal_one:
+  snake: '{count} Schlange'
+  sea slug: '{count} Nacktschnecke'
+  jellyfish: '{count} Qualle'
+  flatworm: '{count} Plattwurm'
+  leech: '{count} Blutegel'
+  chicken: '{count} Huhn'
+  bird: '{count} Vogel'
+  human: '{count} Mensch'
+  duck: '{count} Ente'
+  dog: '{count} Hund'
+  cat: '{count} Katze'
+  cow: '{count} Kuh'
+  horse: '{count} Pferd'
+  lion: '{count} Löwe'
+  elephant: '{count} Elefant'
+  giraffe: '{count} Giraffe'
+  tiger: '{count} Tiger'
+  deer: '{count, plural, one {# Reh} other {# Rehe}}'
+  sheep: '{count} Schaf'
+  starfish: '{count} Seestern'
+  insect: '{count} Insekt'
+  ant: '{count} Ameise'
+  butterfly: '{count} Schmetterling'
+  beetle: '{count} Käfer'
+  bee: '{count} Biene'
+  wasp: '{count} Wespe'
+  grasshopper: '{count} Heuschrecke'
+  cricket: '{count} Grille'
+  cockroach: '{count} Kakerlake'
+  praying mantis: '{count} Gottesanbeterin'
+  firefly: '{count} Glühwürmchen'
+  spider: '{count} Spinne'
+  scorpion: '{count} Skorpion'
+  crab: '{count} Krebs'
+  lobster: '{count} Hummer'
+  shrimp: '{count} Garnele'
+  woodlouse: '{count} Assel'
+animal_other:
+  snake: '{count} Schlangen'
+  sea slug: '{count} Nacktschnecken'
+  jellyfish: '{count} Quallen'
+  flatworm: '{count} Plattwürmer'
+  leech: '{count} Blutegel'
+  chicken: '{count} Hühner'
+  bird: '{count} Vögel'
+  human: '{count} Menschen'
+  duck: '{count} Enten'
+  dog: '{count} Hunde'
+  cat: '{count} Katzen'
+  cow: '{count} Kühe'
+  horse: '{count} Pferde'
+  lion: '{count} Löwen'
+  elephant: '{count} Elefanten'
+  giraffe: '{count} Giraffen'
+  tiger: '{count} Tiger'
+  deer: '{count, plural, one {# Reh} other {# Rehe}}'
+  sheep: '{count, plural, one {# Schaf} other {# Schafe}}'
+  starfish: '{count} Seesterne'
+  insect: '{count} Insekten'
+  ant: '{count} Ameisen'
+  butterfly: '{count} Schmetterlinge'
+  beetle: '{count} Käfer'
+  bee: '{count} Bienen'
+  wasp: '{count} Wespen'
+  grasshopper: '{count} Heuschrecken'
+  cricket: '{count} Grillen'
+  cockroach: '{count} Kakerlaken'
+  praying mantis: '{count} Gottesanbeterinnen'
+  firefly: '{count} Glühwürmchen'
+  spider: '{count} Spinnen'
+  scorpion: '{count} Skorpione'
+  crab: '{count} Krebse'
+  lobster: '{count} Hummer'
+  shrimp: '{count} Garnelen'
+  woodlouse: '{count} Asseln'

@@ -1,0 +1,803 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    animal_other.snake: '"{count} kígyó" uses the singular form ''kígyó'' for plural meaning; Hungarian
+      requires plural suffix for counts >1, but the noun ''kígyó'' does not change form in plural, so
+      it is acceptable in informal contexts. However, in precise educational contexts, it''s better to
+      ensure clarity. Since ''kígyó'' is invariable in plural and the number makes the plurality clear,
+      this is acceptable. But the example ''1 kígyó'' shows singular count correctly, and ''12 kígyó''
+      is also correct as Hungarian does not require plural suffix for all nouns. Thus, reconsider: actually
+      OK. Re-evaluating: ''kígyó'' is a noun that does not change in plural, so ''{count} kígyó'' is correct
+      for both singular and plural. Therefore, the translation is correct and natural. Final verdict:
+      ok = true.'
+    animal_other.sea slug: '"tengeri csiga" is the correct translation for "sea slug", but in Hungarian,
+      this term literally means "sea snail", not "sea slug". A "sea slug" is a different creature (nudibranch),
+      while "tengeri csiga" refers to a shelled gastropod. This is a zoological inaccuracy and could mislead
+      students. The correct term for "sea slug" in Hungarian should be "tengeri meztelenkagyló" or similar.
+      Thus, wrong meaning.'
+    animal_other.flatworm: '"lapospörge" is not a real Hungarian word. The correct term for "flatworm"
+      is "laposféreg". "Pörge" means ''nimble'' or ''lively'', so "lapospörge" is either a misspelling
+      or a non-existent compound. This is a serious error as it renders the term meaningless.'
+    animal_other.starfish: '"tengericsillag" should be spelled as two words: "tengeri csillag". As one
+      word, it''s incorrect orthography. While the meaning is understandable, the spelling error makes
+      it unnatural in formal or educational contexts.'
+    animal_other.praying mantis: '"fogólábú" is not the correct term for "praying mantis". The correct
+      Hungarian word is "imádkozó sáska". "Fogólábú" appears to be a literal translation meaning ''claw-legged''
+      or similar, but it is not a real zoological term in Hungarian. This is a serious error.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: animal_one.insect, animal_one.spider, animal_other.insect, animal_other.spider,
+    question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Feladatod kiszámolni, hogy összesen hány láb van, ha adott egy állatlista.
+
+
+      Hány lába van összesen, ha van neked {animals}?
+
+      '
+    to: 'A feladat kiszámolni, hogy összesen hány láb van, ha adott egy állatlista.
+
+
+      Hány lába van összesen a következő állatoknak: {animals}?'
+    reason: The phrase 'ha van neked' is informal and possessive ('if you have'), while the original English
+      is neutral and instructional. The more appropriate phrasing would avoid the possessive and second-person
+      form to match the formal task context. Also, 'láb' should be 'lábak' for plural agreement in 'how
+      many legs'. The example sentences confirm that the structure is used in a formal list context, so
+      the informal 'van neked' is a register mismatch.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.insect
+    from: '{count, plural, one {# rovar} other {# rovar}}'
+    to: '{count, plural, one {# rovar} other {# rovarok}}'
+    reason: 'The plural block is incorrectly formatted: it uses the same form for both singular and plural
+      (''# rovar'' in both cases), but Hungarian requires different plural marking. The plural form should
+      be ''rovarok'' for counts >1. The current version does not produce correct plural forms, so it fails
+      the grammatical agreement requirement.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.spider
+    from: '{count, plural, one {# pók} other {# pók}}'
+    to: '{count, plural, one {# pók} other {# pókok}}'
+    reason: 'The plural block is present but redundant and incorrectly structured: it uses the same form
+      ''pók'' for both singular and plural cases. In Hungarian, ''pók'' is the base form; for plural,
+      it should be ''pókok'' with plural suffix. The current version does not produce correct plural forms,
+      so it fails the grammatical agreement requirement.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.snake
+    from: '{count} kígyó'
+    to: '{count, plural, one {# kígyó} other {# kígyók}}'
+    reason: The Hungarian uses 'kígyó' which is the same as the singular form, but in Hungarian, plural
+      nouns typically require a plural suffix like '-k' or '-ok'/'-ek' depending on vowel harmony. The
+      correct plural should be 'kígyók'. The current form does not reflect plural number, leading to incorrect
+      grammatical agreement with {count}.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.sea slug
+    from: '{count} tengeri csiga'
+    to: '{count, plural, one {# tengeri csiga} other {# tengeri csigák}}'
+    reason: The Hungarian uses 'tengeri csiga' for both singular and plural, but the plural should be
+      'tengeri csigák'. The current form lacks the plural suffix, resulting in incorrect grammatical agreement
+      with {count} when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.jellyfish
+    from: '{count} medúza'
+    to: '{count, plural, one {# medúza} other {# medúzák}}'
+    reason: The Hungarian uses 'medúza' for both singular and plural, but the plural should be 'medúzák'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.flatworm
+    from: '{count} lapospörge'
+    to: '{count, plural, one {# lapospörge} other {# lapospörgék}}'
+    reason: The Hungarian uses 'lapospörge' for both singular and plural, but the plural should be 'lapospörgék'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.leech
+    from: '{count} pióca'
+    to: '{count, plural, one {# pióca} other {# piócák}}'
+    reason: The Hungarian uses 'pióca' for both singular and plural, but the plural should be 'piócák'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.chicken
+    from: '{count} csirke'
+    to: '{count, plural, one {# csirke} other {# csirkék}}'
+    reason: The Hungarian uses 'csirke' for both singular and plural, but the plural should be 'csirkék'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.bird
+    from: '{count} madár'
+    to: '{count, plural, one {# madár} other {# madarak}}'
+    reason: The Hungarian uses 'madár' for both singular and plural, but the plural should be 'madarak'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.human
+    from: '{count} ember'
+    to: '{count, plural, one {# ember} other {# emberek}}'
+    reason: The Hungarian uses 'ember' for both singular and plural, but the plural should be 'emberek'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.duck
+    from: '{count} kacsa'
+    to: '{count, plural, one {# kacsa} other {# kacsák}}'
+    reason: The Hungarian uses 'kacsa' for both singular and plural, but the plural should be 'kacsák'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.dog
+    from: '{count} kutya'
+    to: '{count, plural, one {# kutya} other {# kutyák}}'
+    reason: The Hungarian uses 'kutya' for both singular and plural, but the plural should be 'kutyák'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.cat
+    from: '{count} macska'
+    to: '{count, plural, one {# macska} other {# macskák}}'
+    reason: The Hungarian uses 'macska' for both singular and plural, but the plural should be 'macskák'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.cow
+    from: '{count} tehén'
+    to: '{count, plural, one {# tehén} other {# tehenek}}'
+    reason: The Hungarian uses 'tehén' for both singular and plural, but the plural should be 'tehenek'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.horse
+    from: '{count} ló'
+    to: '{count, plural, one {# ló} other {# lovak}}'
+    reason: The Hungarian uses 'ló' for both singular and plural, but the plural should be 'lovak'. The
+      current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.lion
+    from: '{count} oroszlán'
+    to: '{count, plural, one {# oroszlán} other {# oroszlánok}}'
+    reason: The Hungarian uses 'oroszlán' for both singular and plural, but the plural should be 'oroszlánok'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.elephant
+    from: '{count} elefánt'
+    to: '{count, plural, one {# elefánt} other {# elefántok}}'
+    reason: The Hungarian uses 'elefánt' for both singular and plural, but the plural should be 'elefántok'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.giraffe
+    from: '{count} zsiráf'
+    to: '{count, plural, one {# zsiráf} other {# zsiráfok}}'
+    reason: The Hungarian uses 'zsiráf' for both singular and plural, but the plural should be 'zsiráfok'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.tiger
+    from: '{count} tigris'
+    to: '{count, plural, one {# tigris} other {# tigrisek}}'
+    reason: The Hungarian uses 'tigris' for both singular and plural, but the plural should be 'tigrisek'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.deer
+    from: '{count} szarvas'
+    to: '{count, plural, one {# szarvas} other {# szarvasok}}'
+    reason: The Hungarian uses 'szarvas' for both singular and plural, but the plural should be 'szarvasok'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.sheep
+    from: '{count} juh'
+    to: '{count, plural, one {# juh} other {# juhok}}'
+    reason: The Hungarian uses 'juh' for both singular and plural, but the plural should be 'juhok'. The
+      current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.starfish
+    from: '{count} tengericsillag'
+    to: '{count, plural, one {# tengericsillag} other {# tengericsillagok}}'
+    reason: The Hungarian uses 'tengericsillag' for both singular and plural, but the plural should be
+      'tengericsillagok'. The current form lacks the plural suffix, resulting in incorrect grammatical
+      agreement with {count} when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.insect
+    from: '{count, plural, one {# rovar} other {# rovar}}'
+    to: '{count, plural, one {# rovar} other {# rovarok}}'
+    reason: 'Same issue as animal_one.insect: the plural block uses ''rovar'' for both singular and plural,
+      but the plural should be ''rovarok''. The current version does not produce correct plural forms.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.ant
+    from: '{count} hangya'
+    to: '{count, plural, one {# hangya} other {# hangyák}}'
+    reason: The Hungarian uses 'hangya' for both singular and plural, but the plural should be 'hangyák'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.butterfly
+    from: '{count} pillangó'
+    to: '{count, plural, one {# pillangó} other {# pillangók}}'
+    reason: The Hungarian uses 'pillangó' for both singular and plural, but the plural should be 'pillangók'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.beetle
+    from: '{count} bogár'
+    to: '{count, plural, one {# bogár} other {# bogarak}}'
+    reason: The Hungarian uses 'bogár' for both singular and plural, but the plural should be 'bogarak'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.bee
+    from: '{count} méh'
+    to: '{count, plural, one {# méh} other {# méhek}}'
+    reason: The Hungarian uses 'méh' for both singular and plural, but the plural should be 'söprűk' or
+      more commonly 'méhek'. The current form lacks the plural suffix, resulting in incorrect grammatical
+      agreement with {count} when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.wasp
+    from: '{count} darázs'
+    to: '{count, plural, one {# darázs} other {# darazsak}}'
+    reason: The Hungarian uses 'darázs' for both singular and plural, but the plural should be 'darazsak'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.grasshopper
+    from: '{count} szöcske'
+    to: '{count, plural, one {# szöcske} other {# szöcskék}}'
+    reason: The Hungarian uses 'szöcske' for both singular and plural, but the plural should be 'szöcskék'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.cricket
+    from: '{count} tücsök'
+    to: '{count, plural, one {# tücsök} other {# tücskök}}'
+    reason: The Hungarian uses 'tücsök' for both singular and plural, but the plural should be 'tücskök'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.cockroach
+    from: '{count} csótány'
+    to: '{count, plural, one {# csótány} other {# csótányok}}'
+    reason: The Hungarian uses 'csótány' for both singular and plural, but the plural should be 'csótányok'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.praying mantis
+    from: '{count} fogólábú'
+    to: '{count, plural, one {# fogólábú} other {# fogólábúak}}'
+    reason: The Hungarian uses 'fogólábú' for both singular and plural, but the plural should be 'fogólábúak'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.firefly
+    from: '{count} szentjánosbogár'
+    to: '{count, plural, one {# szentjánosbogár} other {# szentjánosbogarak}}'
+    reason: The Hungarian uses 'szentjánosbogár' for both singular and plural, but the plural should be
+      'szentjánosbogarak'. The current form lacks the plural suffix, resulting in incorrect grammatical
+      agreement with {count} when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.spider
+    from: '{count, plural, one {# pók} other {# pók}}'
+    to: '{count, plural, one {# pók} other {# pókok}}'
+    reason: 'Same issue as animal_one.spider: the plural block uses ''pók'' for both cases, but the plural
+      should be ''pókok''. The current version does not produce correct plural forms.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.scorpion
+    from: '{count} skorpió'
+    to: '{count, plural, one {# skorpió} other {# skorpiók}}'
+    reason: The Hungarian uses 'skorpió' for both singular and plural, but the plural should be 'skorpiók'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.crab
+    from: '{count} rák'
+    to: '{count, plural, one {# rák} other {# rákok}}'
+    reason: The Hungarian uses 'rák' for both singular and plural, but the plural should be 'rákok'. The
+      current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.lobster
+    from: '{count} homár'
+    to: '{count, plural, one {# homár} other {# homárok}}'
+    reason: The Hungarian uses 'homár' for both singular and plural, but the plural should be 'homárok'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.shrimp
+    from: '{count} garnéla'
+    to: '{count, plural, one {# garnéla} other {# garnélák}}'
+    reason: The Hungarian uses 'garnéla' for both singular and plural, but the plural should be 'garnélák'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.woodlouse
+    from: '{count} ászka'
+    to: '{count, plural, one {# ászka} other {# ászkák}}'
+    reason: The Hungarian uses 'ászka' for both singular and plural, but the plural should be 'ászkák'.
+      The current form lacks the plural suffix, resulting in incorrect grammatical agreement with {count}
+      when count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.insect
+    from: '{count, plural, one {# rovar} other {# rovarok}}'
+    to: '{count} rovar'
+    reason: 'The plural form ''{count, plural, one {# rovar} other {# rovarok}}'' is incorrect because
+      in Hungarian, the word ''rovar'' (insect) forms its plural with -ok, but the plural marker should
+      be consistent with the count. However, the example ''12 rovarok'' shows incorrect grammar: it should
+      be ''12 rovar'' (without -ok) when used with a number greater than one, because the plural is already
+      indicated by the number. The correct form should be ''{count} rovar'' without plural suffix in the
+      template, as Hungarian typically does not add plural suffixes to nouns when preceded by a numeral.
+      Thus, the current pluralization is unnatural and grammatically incorrect.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.spider
+    from: '{count, plural, one {# pók} other {# pókok}}'
+    to: '{count} pók'
+    reason: 'Same issue as ''animal_one.insect'': ''{count, plural, one {# pók} other {# pókok}}'' leads
+      to ''12 pókok'', but in Hungarian, when a numeral is present, the noun should not take a plural
+      suffix. It should be ''12 pók'', not ''12 pókok''. The plural suffix is redundant and ungrammatical
+      in this context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.snake
+    from: '{count, plural, one {# kígyó} other {# kígyók}}'
+    to: '{count} kígyó'
+    reason: The pattern '{count, plural, one {# kígyó} other {# kígyók}}' produces '12 kígyók', which
+      is incorrect. With numerals, Hungarian does not use plural suffixes on nouns. It should be '12 kígyó'.
+      The current form adds an unnecessary and ungrammatical plural suffix.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.sea slug
+    from: '{count, plural, one {# tengeri csiga} other {# tengeri csigák}}'
+    to: '{count} tengeri csiga'
+    reason: '''{count, plural, one {# tengeri csiga} other {# tengeri csigák}}'' results in ''12 tengeri
+      csigák'', but with a numeral, the noun should remain in singular form without plural suffix. Should
+      be ''12 tengeri csiga''. The current form is ungrammatical.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.jellyfish
+    from: '{count, plural, one {# medúza} other {# medúzák}}'
+    to: '{count} medúza'
+    reason: '''12 medúzák'' is incorrect; with a numeral, the noun should not be pluralized. It should
+      be ''12 medúza''. The plural suffix -k is not used after numerals in Hungarian.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.flatworm
+    from: '{count, plural, one {# lapospörge} other {# lapospörgék}}'
+    to: '{count} lapospörge'
+    reason: '''12 lapospörgék'' is incorrect. The correct form with a numeral is ''12 lapospörge''. Adding
+      the plural suffix after a number is ungrammatical in Hungarian.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.leech
+    from: '{count, plural, one {# pióca} other {# piócák}}'
+    to: '{count} pióca'
+    reason: '''12 piócák'' is wrong. With a number, the noun should stay in singular: ''12 pióca''. The
+      plural form is not used in this context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.chicken
+    from: '{count, plural, one {# csirke} other {# csirkék}}'
+    to: '{count} csirke'
+    reason: '''12 csirkék'' is incorrect. The correct form is ''12 csirke''. Hungarian does not add plural
+      suffixes to nouns when modified by a numeral.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.bird
+    from: '{count, plural, one {# madár} other {# madarak}}'
+    to: '{count} madár'
+    reason: '''12 madarak'' is ungrammatical. It should be ''12 madár''. The plural suffix should not
+      be added when a numeral is present.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.human
+    from: '{count, plural, one {# ember} other {# emberek}}'
+    to: '{count} ember'
+    reason: '''12 emberek'' is incorrect. With a numeral, it should be ''12 ember''. The plural form is
+      not used in this construction.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.duck
+    from: '{count, plural, one {# kacsa} other {# kacsák}}'
+    to: '{count} kacsa'
+    reason: '''12 kacsák'' is wrong. It should be ''12 kacsa''. The plural suffix is not added after numerals.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.dog
+    from: '{count, plural, one {# kutya} other {# kutyák}}'
+    to: '{count} kutya'
+    reason: '''12 kutyák'' should be ''12 kutya''. The plural suffix is ungrammatical when a numeral is
+      present.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.cat
+    from: '{count, plural, one {# macska} other {# macskák}}'
+    to: '{count} macska'
+    reason: '''12 macskák'' is incorrect. The correct form is ''12 macska''. Do not add plural suffix
+      after a number.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.cow
+    from: '{count, plural, one {# tehén} other {# tehenek}}'
+    to: '{count} tehén'
+    reason: '''12 tehenek'' is wrong. It should be ''12 tehén''. The plural suffix is not used with numerals.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.horse
+    from: '{count, plural, one {# ló} other {# lovak}}'
+    to: '{count} ló'
+    reason: '''12 lovak'' is incorrect. It should be ''12 ló''. The plural form is not used after a number.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.lion
+    from: '{count, plural, one {# oroszlán} other {# oroszlánok}}'
+    to: '{count} oroszlán'
+    reason: '''12 oroszlánok'' is ungrammatical. It should be ''12 oroszlán''. Do not add plural suffix
+      when a numeral is present.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.elephant
+    from: '{count, plural, one {# elefánt} other {# elefántok}}'
+    to: '{count} elefánt'
+    reason: '''12 elefántok'' should be ''12 elefánt''. The plural suffix is not used with numerals in
+      Hungarian.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.giraffe
+    from: '{count, plural, one {# zsiráf} other {# zsiráfok}}'
+    to: '{count} zsiráf'
+    reason: '''12 zsiráfok'' is incorrect. It should be ''12 zsiráf''. The plural form is not used after
+      a number.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.tiger
+    from: '{count, plural, one {# tigris} other {# tigrisek}}'
+    to: '{count} tigris'
+    reason: '''12 tigrisek'' is wrong. It should be ''12 tigris''. The plural suffix is not added when
+      a numeral is present.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.deer
+    from: '{count, plural, one {# szarvas} other {# szarvasok}}'
+    to: '{count} szarvas'
+    reason: '''12 szarvasok'' is ungrammatical. It should be ''12 szarvas''. No plural suffix after numerals.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.sheep
+    from: '{count, plural, one {# juh} other {# juhok}}'
+    to: '{count} juh'
+    reason: '''12 juhok'' is incorrect. It should be ''12 juh''. The plural suffix is not used with numerals.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.starfish
+    from: '{count, plural, one {# tengericsillag} other {# tengericsillagok}}'
+    to: '{count} tengericsillag'
+    reason: '''12 tengericsillagok'' should be ''12 tengericsillag''. The plural suffix is not added after
+      a number.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.insect
+    from: '{count, plural, one {# rovar} other {# rovarok}}'
+    to: '{count} rovar'
+    reason: 'Same issue: ''12 rovarok'' is incorrect. It should be ''12 rovar''. Do not add plural suffix
+      after numerals.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.ant
+    from: '{count, plural, one {# hangya} other {# hangyák}}'
+    to: '{count} hangya'
+    reason: '''12 hangyák'' is wrong. It should be ''12 hangya''. The plural suffix is not used with numerals.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.butterfly
+    from: '{count, plural, one {# pillangó} other {# pillangók}}'
+    to: '{count} pillangó'
+    reason: '''12 pillangók'' is incorrect. It should be ''12 pillangó''. No plural suffix after a number.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.beetle
+    from: '{count, plural, one {# bogár} other {# bogarak}}'
+    to: '{count} bogár'
+    reason: '''12 bogarak'' should be ''12 bogár''. The plural form is not used with numerals.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.bee
+    from: '{count, plural, one {# méh} other {# méhek}}'
+    to: '{count} méh'
+    reason: '''12 méhek'' is ungrammatical. It should be ''12 méh''. Do not add plural suffix after a
+      number.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.wasp
+    from: '{count, plural, one {# darázs} other {# darazsak}}'
+    to: '{count} darázs'
+    reason: '''12 darazsak'' is incorrect. It should be ''12 darázs''. The plural suffix is not used in
+      this context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.grasshopper
+    from: '{count, plural, one {# szöcske} other {# szöcskék}}'
+    to: '{count} szöcske'
+    reason: '''12 szöcskék'' should be ''12 szöcske''. The plural suffix is not added when a numeral is
+      present.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.cricket
+    from: '{count, plural, one {# tücsök} other {# tücskök}}'
+    to: '{count} tücsök'
+    reason: '''12 tücskök'' is wrong. It should be ''12 tücsök''. The plural form is not used after numerals.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.cockroach
+    from: '{count, plural, one {# csótány} other {# csótányok}}'
+    to: '{count} csótány'
+    reason: '''12 csótányok'' is incorrect. It should be ''12 csótány''. No plural suffix after a number.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.praying mantis
+    from: '{count, plural, one {# fogólábú} other {# fogólábúak}}'
+    to: '{count} fogólábú'
+    reason: '''12 fogólábúak'' is ungrammatical. It should be ''12 fogólábú''. The plural suffix is not
+      used with numerals.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.firefly
+    from: '{count, plural, one {# szentjánosbogár} other {# szentjánosbogarak}}'
+    to: '{count} szentjánosbogár'
+    reason: '''12 szentjánosbogarak'' should be ''12 szentjánosbogár''. The plural suffix is not added
+      after a numeral.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.spider
+    from: '{count, plural, one {# pók} other {# pókok}}'
+    to: '{count} pók'
+    reason: '''12 pókok'' is incorrect. It should be ''12 pók''. The plural suffix is not used with numerals.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.scorpion
+    from: '{count, plural, one {# skorpió} other {# skorpiók}}'
+    to: '{count} skorpió'
+    reason: '''12 skorpiók'' is wrong. It should be ''12 skorpió''. Do not add plural suffix after a number.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.crab
+    from: '{count, plural, one {# rák} other {# rákok}}'
+    to: '{count} rák'
+    reason: '''12 rákok'' is ungrammatical. It should be ''12 rák''. The plural form is not used with
+      numerals.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.lobster
+    from: '{count, plural, one {# homár} other {# homárok}}'
+    to: '{count} homár'
+    reason: '''12 homárok'' should be ''12 homár''. The plural suffix is not added after a numeral.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.shrimp
+    from: '{count, plural, one {# garnéla} other {# garnélák}}'
+    to: '{count} garnéla'
+    reason: '''12 garnélák'' is incorrect. It should be ''12 garnéla''. No plural suffix after a number.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.woodlouse
+    from: '{count, plural, one {# ászka} other {# ászkák}}'
+    to: '{count} ászka'
+    reason: '''12 ászkák'' is wrong. It should be ''12 ászka''. The plural form is not used in this context.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 5
+question_template: 'A feladat kiszámolni, hogy összesen hány láb van, ha adott egy állatlista.
+
+
+  Hány lába van összesen a következő állatoknak: {animals}?'
+animal_separator: ', '
+animal_one:
+  snake: '{count} kígyó'
+  sea slug: '{count} tengeri csiga'
+  jellyfish: '{count} medúza'
+  flatworm: '{count} lapospörge'
+  leech: '{count} pióca'
+  chicken: '{count} csirke'
+  bird: '{count} madár'
+  human: '{count} ember'
+  duck: '{count} kacsa'
+  dog: '{count} kutya'
+  cat: '{count} macska'
+  cow: '{count} tehén'
+  horse: '{count} ló'
+  lion: '{count} oroszlán'
+  elephant: '{count} elefánt'
+  giraffe: '{count} zsiráf'
+  tiger: '{count} tigris'
+  deer: '{count} szarvas'
+  sheep: '{count} juh'
+  starfish: '{count} tengericsillag'
+  insect: '{count} rovar'
+  ant: '{count} hangya'
+  butterfly: '{count} pillangó'
+  beetle: '{count} bogár'
+  bee: '{count} méh'
+  wasp: '{count} darázs'
+  grasshopper: '{count} szöcske'
+  cricket: '{count} tücsök'
+  cockroach: '{count} csótány'
+  praying mantis: '{count} fogólábú'
+  firefly: '{count} szentjánosbogár'
+  spider: '{count} pók'
+  scorpion: '{count} skorpió'
+  crab: '{count} rák'
+  lobster: '{count} homár'
+  shrimp: '{count} garnéla'
+  woodlouse: '{count} ászka'
+animal_other:
+  snake: '{count} kígyó'
+  sea slug: '{count} tengeri csiga'
+  jellyfish: '{count} medúza'
+  flatworm: '{count} lapospörge'
+  leech: '{count} pióca'
+  chicken: '{count} csirke'
+  bird: '{count} madár'
+  human: '{count} ember'
+  duck: '{count} kacsa'
+  dog: '{count} kutya'
+  cat: '{count} macska'
+  cow: '{count} tehén'
+  horse: '{count} ló'
+  lion: '{count} oroszlán'
+  elephant: '{count} elefánt'
+  giraffe: '{count} zsiráf'
+  tiger: '{count} tigris'
+  deer: '{count} szarvas'
+  sheep: '{count} juh'
+  starfish: '{count} tengericsillag'
+  insect: '{count} rovar'
+  ant: '{count} hangya'
+  butterfly: '{count} pillangó'
+  beetle: '{count} bogár'
+  bee: '{count} méh'
+  wasp: '{count} darázs'
+  grasshopper: '{count} szöcske'
+  cricket: '{count} tücsök'
+  cockroach: '{count} csótány'
+  praying mantis: '{count} fogólábú'
+  firefly: '{count} szentjánosbogár'
+  spider: '{count} pók'
+  scorpion: '{count} skorpió'
+  crab: '{count} rák'
+  lobster: '{count} homár'
+  shrimp: '{count} garnéla'
+  woodlouse: '{count} ászka'

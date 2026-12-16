@@ -1,0 +1,68 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    subtract_template: The verb 'Vonj ki' is imperative singular, which is acceptable, but 'komplex számokat'
+      (complex numbers) as a direct object implies a plural indefinite object, which makes the instruction
+      sound like 'subtract complex numbers' in general rather than 'subtract the two given complex numbers'.
+      This changes the meaning slightly, suggesting a general operation instead of a specific calculation.
+      A natural and precise Hungarian instruction would be 'Vond ki a következő komplex számokat:' or
+      better yet 'Vond ki a második komplex számot az elsőből:', but as written, it's ambiguous and slightly
+      unnatural in a mathematical context. The examples confirm the grammatical correctness but reinforce
+      the misinterpretation risk.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: add_template, subtract_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: add_template
+    from: 'Add meg a komplex számokat: ({a}) + ({b})'
+    to: 'Add össze a komplex számokat: ({a}) + ({b})'
+    reason: The verb 'Add meg' means 'Provide' or 'Give' rather than 'Perform addition on'; it incorrectly
+      shifts the meaning from carrying out the operation to supplying the numbers. The correct imperative
+      for 'Add' in this context should be 'Add össze'. Also, 'a komplex számokat' (the complex numbers)
+      implies adding the numbers as entities rather than performing addition between them, which is ambiguous.
+      The examples show correct syntax but the instruction itself misrepresents the task.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: subtract_template
+    from: 'Vond ki a komplex számokat: ({a}) - ({b})'
+    to: 'Vond ki ({b})-t ({a})-ból: ({a}) - ({b})'
+    reason: 'The verb ''Vond ki'' is correct for ''Subtract'', but ''a komplex számokat'' (the complex
+      numbers) as a direct object suggests subtracting the entire set of numbers rather than computing
+      ({a}) - ({b}). The phrasing would be more accurate as ''Kivonás: ({a}) - ({b})'' or ''Vond ki ({b})-t
+      ({a})-ból'', but as written, it implies subtracting both numbers rather than performing the binary
+      operation as intended. This creates ambiguity in the task.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: subtract_template
+    from: 'Vond ki ({b})-t ({a})-ból: ({a}) - ({b})'
+    to: 'Vonj ki komplex számokat: ({a}) - ({b})'
+    reason: The Hungarian draft 'Vond ki ({b})-t ({a})-ból' changes the instruction from a general 'subtract
+      the complex numbers' to a specific 'subtract ({b}) from ({a})', which alters the task by introducing
+      an order not emphasized in the original. The English source presents a neutral operation expression,
+      while the Hungarian version imposes a grammatical case structure (accusative -t and elative -ból)
+      that specifies a fixed order, making it less general. This could mislead the solver into thinking
+      the order is fixed or part of the operation definition, whereas the original template is symmetric
+      in presentation. Thus, it does not convey the same neutral instruction as the English.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+add_template: 'Add össze a komplex számokat: ({a}) + ({b})'
+subtract_template: 'Vonj ki komplex számokat: ({a}) - ({b})'
+multiply_template: 'Szorozd össze a komplex számokat: ({a}) × ({b})'
+divide_template: 'Oszd el a komplex számokat: ({a}) ÷ ({b})'

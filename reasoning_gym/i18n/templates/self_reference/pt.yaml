@@ -1,0 +1,131 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    statement_1: '''destas 7 afirmações são verdadeiras'' has subject-verb agreement error: ''afirmações''
+      is plural, but the verb ''são'' is correct; however, the quantifier ''pelo menos {a}'' could lead
+      to number disagreement when {a} is 1. In Portuguese, when ''pelo menos 1'' is used, the noun phrase
+      should be singular. The example ''Pelo menos 1 destas 7 afirmações são verdadeiras'' is ungrammatical
+      because ''1'' requires singular ''afirmação'' and ''é''. The draft does not adjust for number agreement
+      with the placeholder, making it incorrect in example contexts.'
+    statement_2: 'Same issue as statement_1: ''No máximo {b} destas 7 afirmações são falsas.'' When {b}
+      is 1, it should be singular ''afirmação'' and ''é falsa'', but the draft uses plural ''afirmações''
+      and ''são falsas'' regardless of {b}. This leads to ungrammatical examples like ''No máximo 1 destas
+      7 afirmações são falsas.'''
+    statement_3: 'Same problem: ''Exatamente {c} destas 7 afirmações são verdadeiras.'' When {c} = 1,
+      it should be ''afirmação é verdadeira'', but the draft forces plural form. The example ''Exatamente
+      1 destas 7 afirmações são verdadeiras'' is ungrammatical due to number disagreement.'
+    statement_4: 'Same error: ''Exatamente {d} destas 7 afirmações são falsas.'' For {d}=1, it should
+      be singular. The example ''Exatamente 1 destas 7 afirmações são falsas.'' is ungrammatical. The
+      draft fails to account for singular/plural agreement with the placeholder value.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: statement_1, statement_2, statement_3, statement_4.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_1
+    from: 'Afirmação 1: ''Pelo menos {a} {a, plural, one {desta destas 7 afirmações é} other {destas 7
+      afirmações são}} verdadeira{s}.'''
+    to: 'Afirmação 1: ''Pelo menos {a} {a, plural, one {destas 7 afirmações é verdadeira} other {destas
+      7 afirmações são verdadeiras}}.'''
+    reason: placeholders ['a', 's'] != English ['a'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_2
+    from: 'Afirmação 2: ''No máximo {b} {b, plural, one {desta destas 7 afirmações é} other {destas 7
+      afirmações são}} falsa{s}.'''
+    to: 'Afirmação 2: ''No máximo {b} {b, plural, one {destas 7 afirmações é falsa} other {destas 7 afirmações
+      são falsas}}.'''
+    reason: placeholders ['b', 's'] != English ['b'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_3
+    from: 'Afirmação 3: ''Exatamente {c} {c, plural, one {desta destas 7 afirmações é} other {destas 7
+      afirmações são}} verdadeira{s}.'''
+    to: 'Afirmação 3: ''Exatamente {c} {c, plural, one {destas 7 afirmações é verdadeira} other {destas
+      7 afirmações são verdadeiras}}.'''
+    reason: placeholders ['c', 's'] != English ['c'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_4
+    from: 'Afirmação 4: ''Exatamente {d} {d, plural, one {desta destas 7 afirmações é} other {destas 7
+      afirmações são}} falsa{s}.'''
+    to: 'Afirmação 4: ''Exatamente {d} {d, plural, one {destas 7 afirmações é falsa} other {destas 7 afirmações
+      são falsas}}.'''
+    reason: placeholders ['d', 's'] != English ['d'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_1
+    from: 'Afirmação 1: ''Pelo menos {a} {a, plural, one {destas 7 afirmações é verdadeira} other {destas
+      7 afirmações são verdadeiras}}.'''
+    to: 'Afirmação 1: ''Pelo menos {a} destas 7 afirmações são verdadeiras.'''
+    reason: The phrase '{a, plural, one {destas 7 afirmações é verdadeira} other {destas 7 afirmações
+      são verdadeiras}}' creates a grammatical mismatch when used with the placeholder {a}. In Portuguese,
+      the verb agreement must depend on the noun phrase as a whole, not on the numeral alone. The current
+      construction leads to incorrect agreement in examples like 'Pelo menos 1 destas 7 afirmações é verdadeira'
+      — while singular 'é' might seem correct for '1', the full noun phrase 'destas 7 afirmações' is plural,
+      and standard Portuguese grammar expects plural verb agreement in such constructions. A natural and
+      correct version would use plural verb regardless of the numeral, e.g., 'são verdadeiras', even for
+      {a}=1. Hence, the conditional plural is unnatural and misleading.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_2
+    from: 'Afirmação 2: ''No máximo {b} {b, plural, one {destas 7 afirmações é falsa} other {destas 7
+      afirmações são falsas}}.'''
+    to: 'Afirmação 2: ''No máximo {b} destas 7 afirmações são falsas.'''
+    reason: 'Same issue as statement_1: the conditional plural leads to ''é falsa'' for {b}=1, as in ''No
+      máximo 1 destas 7 afirmações é falsa'', which is grammatically awkward and non-standard. In Portuguese,
+      collective or quantified expressions like ''no máximo 1 das afirmações'' still typically take plural
+      verb agreement in formal registers, especially when the noun is plural. Using singular ''é falsa''
+      here is stilted and incorrect in context. Should consistently use plural ''são falsas''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_3
+    from: 'Afirmação 3: ''Exatamente {c} {c, plural, one {destas 7 afirmações é verdadeira} other {destas
+      7 afirmações são verdadeiras}}.'''
+    to: 'Afirmação 3: ''Exatamente {c} destas 7 afirmações são verdadeiras.'''
+    reason: 'The conditional plural causes the same agreement problem: ''Exatamente 1 destas 7 afirmações
+      é verdadeira'' uses singular ''é'', but the subject ''destas 7 afirmações'' is plural, requiring
+      plural verb ''são''. The construction forces unnatural grammar. Even with ''exactly one'', standard
+      Portuguese in such logical contexts uses plural verb agreement when the noun is plural. Thus, the
+      pluralization rule makes the sentence ungrammatical in example cases.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_4
+    from: 'Afirmação 4: ''Exatamente {d} {d, plural, one {destas 7 afirmações é falsa} other {destas 7
+      afirmações são falsas}}.'''
+    to: 'Afirmação 4: ''Exatamente {d} destas 7 afirmações são falsas.'''
+    reason: 'Same grammatical agreement issue: ''Exatamente 1 destas 7 afirmações é falsa'' uses singular
+      ''é'', but should use plural ''são'' to agree with the plural noun ''afirmações''. The conditional
+      plural based on the numeral is inappropriate here because the noun phrase is inherently plural.
+      This leads to incorrect and unnatural sentences in the examples.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 4
+question_intro: "Dada a veracidade destas afirmações, indique o número de soluções possíveis: \n"
+statement_1: 'Afirmação 1: ''Pelo menos {a} destas 7 afirmações são verdadeiras.'''
+statement_2: 'Afirmação 2: ''No máximo {b} destas 7 afirmações são falsas.'''
+statement_3: 'Afirmação 3: ''Exatamente {c} destas 7 afirmações são verdadeiras.'''
+statement_4: 'Afirmação 4: ''Exatamente {d} destas 7 afirmações são falsas.'''
+statement_5: 'Afirmação 5: ''Ou a Afirmação 3 ou a Afirmação 4 é verdadeira, mas não ambas.'''
+statement_6: 'Afirmação 6: ''O número de afirmações verdadeiras é um número primo.'''
+statement_7: 'Afirmação 7: ''O número de afirmações falsas é um número composto.'''

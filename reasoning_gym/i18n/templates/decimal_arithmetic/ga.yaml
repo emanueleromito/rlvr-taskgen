@@ -1,0 +1,75 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase "ag slánú chuig an leath" means ''rounding to the nearest half'', but
+      the original English says ''rounding half up'', which is a specific rounding rule (e.g., 0.5 rounds
+      up to 1). The Irish phrase misrepresents the rounding method. Also, ''rounding to the nearest half''
+      is not equivalent to ''rounding half up''. The instruction should specify ''rounding half up'' (commonly
+      understood as ''round half away from zero'') but does not. Additionally, the back-translation confirms
+      this error: ''rounding to the nearest half'' instead of ''rounding up from the half''. This changes
+      the task''s meaning.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{precision, plural, one {Réitigh an fhadhb seo le huaslíon de # digit shuntasach amháin, ag
+      déanamh comhaireamh suas ón leath. Freagair leis an luach deiridh amháin agus bain úsáid as ponc
+      deachúil.}
+
+      {problem} other {Réitigh an fhadhb seo le huaslíon de # ndigit shuntasacha, ag déanamh comhaireamh
+      suas ón leath. Freagair leis an luach deiridh amháin agus bain úsáid as ponc deachúil.}
+
+      {problem}}'
+    to: 'Réitigh an fhadhb seo le huaslíon de {precision} digit shuntasach, ag déanamh comhaireamh suas
+      ón leath. Freagair leis an luach deiridh amháin agus bain úsáid as ponc deachúil.
+
+      {problem}'
+    reason: 'bad format string: bad plural block for ''precision'' near ''\n{problem} other {Réitigh an
+      fhadhb seo le huaslíon de # ndigit shuntasacha, ag déanamh comhaireamh suas ón leath. Freagair leis
+      an luach deiridh amháin agus bain úsáid as ponc deachúil.}\n{problem}'': ''{precision, plural, one
+      {Réitigh an fhadhb seo le huaslíon de # digit shuntasach amháin, ag déanamh comhaireamh suas ón
+      leath. Freagair leis an luach deiridh amháin agus bain úsáid as ponc deachúil.}\n{problem} other
+      {Réitigh an fhadhb seo le huaslíon de # ndigit shuntasacha, ag déanamh comhaireamh suas ón leath.
+      Freagair leis an luach deiridh amháin agus bain úsáid as ponc deachúil.}\n{problem}}'''
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Réitigh an fhadhb seo le huaslíon de {precision} digit shuntasach, ag déanamh comhaireamh suas
+      ón leath. Freagair leis an luach deiridh amháin agus bain úsáid as ponc deachúil.
+
+      {problem}'
+    to: 'Réitigh an fhadhb seo le hardteorainn de {precision} digit shuntasach, ag slánú chuig an leath.
+      Freagair leis an luach deiridh amháin agus úsáid ponc deachúil.
+
+      {problem}'
+    reason: The phrase 'ag déanamh comhaireamh suas ón leath' incorrectly translates 'rounding up from
+      the half' — the correct mathematical instruction should be 'rounding half up', but 'comhaireamh
+      suas ón leath' implies always rounding up from .5, which is misleading. The correct term should
+      be 'slándáil chuig an gceathrú' or 'slándáil de réir an drimilliúin' to reflect standard rounding
+      rules. Additionally, 'uaslíon' is not a standard term for 'maximum'; 'ardteorainn' or 'ardmhuinéal'
+      would be more accurate. The phrase 'bain úsáid as ponc deachúil' is acceptable but awkward; a more
+      natural phrasing would be 'úsáid ponc deachúil'. The examples are grammatically correct but inherit
+      the inaccuracies above.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Réitigh an fhadhb seo le hardteorainn de {precision} digit shuntasach, ag slánú chuig
+  an leath. Freagair leis an luach deiridh amháin agus úsáid ponc deachúil.
+
+  {problem}'

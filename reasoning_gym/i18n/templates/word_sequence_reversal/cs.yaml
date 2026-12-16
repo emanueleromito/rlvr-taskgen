@@ -1,0 +1,99 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Czech draft contains a typo in the English source instruction: ''Provide you
+      answer'' should be corrected to ''Provide your answer'' in the target language. The Czech version
+      translates this as ''Odpověď zadejte'', which is correct and natural, but the instruction about
+      the answer format must explicitly match the corrected version. However, the phrase ''jako seznam
+      slov oddělených čárkou a mezerou'' is slightly less precise than the required ''comma-separated
+      list of words with one space after each comma'', which implies a strict format. The current Czech
+      formulation could be interpreted as allowing just one space after the first comma, not necessarily
+      after each. This may lead to ambiguity in machine-checking. Thus, the instruction does not fully
+      and precisely match the required answer format.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Vyřeš následující úlohu.
+
+
+      Zapiš odpověď jako seznam slov oddělených čárkou a mezerou.
+
+
+      Otoč pořadí slov v tomto seznamu: {words}
+
+      '
+    to: 'Vyřeš následující úlohu.
+
+
+      Zadej odpověď jako seznam slov oddělených čárkou, přičemž za každou čárkou následuje mezera.
+
+
+      Otoč pořadí slov v tomto seznamu: {words}
+
+      '
+    reason: The Czech draft contains 'Zapiš odpověď jako seznam slov oddělených čárkou a mezerou.' which
+      back-translates to 'Write the answer as a list of words separated by comma and space.' However,
+      the English source says 'Provide you answer as a comma-separated list of words with a space after
+      the comma.' The Czech instruction should match the exact required format description. Additionally,
+      'čárkou a mezerou' (comma and space) is less precise than 'čárkou a mezerou za každou čárkou' or
+      better 'čárkou, následovanou mezerou' to reflect 'comma-separated list ... with a space after the
+      comma'. The current phrasing may lead to ambiguity in formatting. Also, the English source has a
+      typo ('you' instead of 'your') which should be corrected in the Czech translation, but isn't addressed
+      properly in the draft.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Vyřeš následující úlohu.
+
+
+      Zadej odpověď jako seznam slov oddělených čárkou, přičemž za každou čárkou následuje mezera.
+
+
+      Otoč pořadí slov v tomto seznamu: {words}
+
+      '
+    to: 'Vyřešte následující úlohu.
+
+
+      Odpověď zadejte jako seznam slov oddělených čárkou a mezerou.
+
+
+      Otočte pořadí slov v tomto seznamu: {words}
+
+      '
+    reason: The phrase 'Zadej odpověď' uses an imperative which is slightly too direct; a more natural
+      Czech phrasing in an instructional context would be 'Odpověď zadejte' or 'Zadejte odpověď' (using
+      the formal 'you'). Additionally, 'přičemž za každou čárkou následuje mezera' is grammatically correct
+      but unnecessarily wordy and unnatural in Czech; a smoother version would be 'oddělených čárkou a
+      mezerou' or similar. The back-translation shows fidelity to meaning, but the Czech draft does not
+      read as naturally as it should in a teacher-written prompt. The example sentence is grammatically
+      correct, but the overall register remains slightly off for standard educational Czech.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Vyřešte následující úlohu.
+
+
+  Odpověď zadejte jako seznam slov oddělených čárkou a mezerou.
+
+
+  Otočte pořadí slov v tomto seznamu: {words}
+
+  '

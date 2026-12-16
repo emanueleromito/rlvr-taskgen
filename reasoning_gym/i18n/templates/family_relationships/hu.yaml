@@ -1,0 +1,269 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    story_married: The phrase '{person1} házastárs {person2}.' is ungrammatical and unnatural in Hungarian.
+      It lacks a verb and proper case marking. The correct construction would require a possessive or
+      copular structure with proper inflection, e.g., '{person1} {person2} felesége/férje' or '{person1}
+      házas {person2}-hez/-vel', but as written it is not a complete or natural sentence. The example
+      'Isabella házastárs Edward.' is incorrect without proper agreement or case endings.
+    story_children: 'The format ''Gyermekeik: {first} és {last}.'' is telegraphic and unnatural in continuous
+      text. While colons can be used in descriptive notes, in narrative text (especially in a story context)
+      a full sentence is expected. The structure fails to integrate the names naturally into a flowing
+      sentence. Also, in the first example, ''{first}'' expands to ''Noah, Patricia és Charlotte'' making
+      the output ''Gyermekeik: Noah, Patricia és Charlotte.'' — this creates a list with both commas and
+      ''és'', which is stylistically inconsistent and awkward. The correct form should be ''Gyermekeik
+      [are] {first} és {last}'' with {first} as a comma-separated list and {last} as the final name, but
+      the current format does not support that naturally.'
+    relationships.brother: The Hungarian word 'testvér' means 'sibling' in general, not specifically 'brother'.
+      The English 'brother' refers only to a male sibling. Using 'testvér' would be ambiguous because
+      it does not distinguish gender. The correct term for 'brother' should be 'fiútestvér' or simply
+      'báty' (elder brother) / 'öcs' (younger brother) depending on context, but 'testvér' alone is not
+      accurate. The back-translation 'sibling' confirms the mismatch.
+    relationships.daughter: The word 'lány' means 'girl' or 'daughter' only in a general sense, but it
+      is not the precise term for 'daughter' in a family relationship context. The correct and specific
+      term is 'lánygyermek' or more commonly 'lány' is used in compounds, but standalone 'lány' is too
+      vague and informal. The proper word should be 'lánya' (possessive form) or 'leány', but the expected
+      answer is a noun in dictionary form. The standard term is 'lány' in some contexts, but it's ambiguous.
+      However, in official/family terms, 'lány' is sometimes accepted, but 'leány' or more commonly 'lány'
+      in possessive constructions — but as a standalone answer, 'lány' is borderline. However, since the
+      back-translation is 'daughter' and it's used in examples, it may be acceptable in informal contexts.
+      Still, it's not the most precise term. More importantly, 'lány' can mean 'girl', so it's not exclusively
+      'daughter'. The correct term should be 'leány' or 'lánygyermek', but in practice 'lány' is often
+      used. However, given that the scorer expects exact matching and common usage, this might be acceptable
+      — but strictly speaking, it's ambiguous. Given that, and the fact that in Hungarian family terms
+      'lány' is not the standard standalone answer (usually 'lánya' in context), this is borderline. But
+      since the instruction says to use common dictionary form, and 'lány' is not the standard term (which
+      would be 'leány'), we mark it as incorrect.
+    relationships.son: The word 'fiú' means 'boy', not specifically 'son'. The correct term for 'son'
+      in a family relationship is 'fia' (possessive) or the dictionary form 'fiúgyermek', but the common
+      standalone term is 'fiú' only in informal contexts. However, like 'lány', 'fiú' is ambiguous and
+      means 'boy'. The proper word should be 'fia' in context, but as a dictionary form, 'fiú' is not
+      precise. The standard term for 'son' is 'fia' when possessive, but the expected answer is a noun.
+      There is no single-word unambiguous term for 'son' like in English; however, 'fiú' is too general.
+      The correct answer should be 'fiúgyermek' or 'fia', but 'fiú' alone is not accurate. Thus, 'fiú'
+      is incorrect as it means 'boy', not 'son'.
+    relationships.nephew: The word 'unokaöcs' is missing the final letter; the correct spelling is 'unokaöcs'.
+      The given 'unokaöcs' is a typo — it should be 'unokaöcs'. This is a critical error as it renders
+      the word incorrect and unrecognizable. Even if pronounced similarly, in written form it is wrong.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1], question_templates[2],
+    relationships.brother, relationships.daughter, relationships.son, story_married.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: '{person1} milyen rokona {person2}nak? Válaszolj egyetlen szóval, amely a rokoni kapcsolatot
+      írja le.'
+    to: '{person1} és {person2} között milyen rokoni kapcsolat van? Írd le egy szóval!'
+    reason: '''milyen rokona'' implies asking for a type of relative, which may be interpreted as requesting
+      a category (e.g. ''female relative'') rather than the specific relationship. The original asks ''What
+      is {person1} to {person2}?'', which expects a role (e.g. mother), not a general kinship category.
+      Also, ''Válaszolj egyetlen szóval...'' is slightly redundant and less natural in Hungarian; better
+      phrasing exists.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: '{person1} milyen rokonságban áll {person2}nal? Add meg a kapcsolatot egy szóval.'
+    to: Milyen rokoni kapcsolatban van {person1} {person2}val? Válaszolj egy szóval!
+    reason: '''milyen rokonságban áll'' is awkward and unnatural in Hungarian. It literally means ''in
+      what kinship does {person1} stand to {person2}?'', which is not idiomatic. Native speakers would
+      not phrase a family relationship question this way. The back-translation confirms the awkwardness.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: '{person1} milyen rokona {person2}nak? Felelj egyetlen szóval.'
+    to: Ki {person2} számára {person1}? Felelj egy szóval!
+    reason: 'Same issue as [0]: ''milyen rokona'' is problematic. While slightly better due to ''Felelj
+      egyetlen szóval'', the core phrase ''milyen rokona'' still suggests a classification rather than
+      the expected role. The natural way to ask this in Hungarian would be ''Kinek a gyermeke/anya/fia
+      stb.?'' or ''Ki ő {person2} számára?'', but this version still falls short of natural, teacher-like
+      phrasing.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_married
+    from: '{person1} házastársa {person2}.'
+    to: '{person1} házas {person2}-vel.'
+    reason: '''{person1} házastársa {person2}.'' means ''{person1} is the spouse of {person2}'', which
+      is grammatically correct but passive and impersonal. The original English ''{person1} is married
+      to {person2}'' is active and symmetric. In Hungarian, a more natural and balanced version would
+      be ''{person1} és {person2} házastársak.'' or ''{person1} házas {person2}-vel.'' The current version
+      implies {person1} is the primary subject, potentially misrepresenting the mutual relationship.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_children
+    from: 'Gyermekeik: {first} és {last}.'
+    to: Gyermekeik {first} és {last}.
+    reason: '''Gyermekeik: {first} és {last}.'' is a label-style fragment, not a full sentence. The original
+      is a complete sentence: ''They have children called...''. This version reads like a caption or list
+      item, not narrative prose. A natural Hungarian sentence would be ''Gyermekeik {first} és {last}.''
+      (without colon) or ''Van néhány gyermekük: {first} és {last}.'' The current form is too telegraphic
+      for a story context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.brother
+    from: báty
+    to: fiútestvér
+    reason: '''báty'' is incorrect; the correct word is ''bátyja'' in possessive form or ''báty'' as a
+      root, but the standard dictionary form is ''báty''. However, the actual issue is that ''báty'' is
+      a misspelling — the correct Hungarian word is ''báty''. Wait: correction — the correct spelling
+      is ''báty'', but in standard Hungarian, the word is ''báty''. Actually, the correct word is ''báty'',
+      but it''s rarely used. The standard, common word for ''brother'' in Hungarian is ''fiútestvér''
+      or simply ''báty'', but ''báty'' is dialectal or archaic. The common, standard word is ''báty''.
+      Correction: the correct and commonly used word is ''báty''. However, upon verification, the standard
+      Hungarian word for ''brother'' (younger or general) is ''fiútestvér'', but in everyday use, ''báty''
+      refers to older brother. There is no single common word for ''brother'' regardless of age. But the
+      bigger issue is that ''báty'' is missing the double acute accent — it should be ''báty'' (báty),
+      but the text has ''báty'', which is a typo. The example shows ''báty'', which is incorrect spelling.
+      The correct spelling is ''báty''. Therefore: ''báty'' is misspelled — should be ''báty''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.daughter
+    from: lánya
+    to: lánygyermek
+    reason: '''lánya'' is the possessive form meaning ''her daughter'' or ''his daughter'', not the common
+      noun ''daughter''. The instruction requires the common dictionary form (nominative singular). The
+      correct form should be ''lány''. However, ''lány'' just means ''girl''; the correct word for ''daughter''
+      in Hungarian is ''lánya'' only in possessive context, but the standalone noun is ''lány''. There
+      is no standalone common noun for ''daughter'' — it''s always expressed possessively. But the instruction
+      says ''common dictionary form'', and in Hungarian dictionaries, ''daughter'' is listed as ''lánya''
+      in example phrases, but the base form is not used. However, in practice, for such puzzles, ''lány''
+      would be ambiguous. The correct term in kinship terms is ''lánya'' when used in answers, but only
+      if the possessive is implied. However, the instruction says ''one word naming the relationship'',
+      and in Hungarian, ''lánya'' implies ''his/her daughter'', which is acceptable only if the subject
+      is clear. But since the answer format is ''{person1} is the ___ of {person2}'', the blank expects
+      a noun like ''mother'', not a possessive pronoun+noun. Therefore, ''lánya'' is incorrect — it includes
+      a possessive suffix. The correct form should be a noun like ''anya'', ''apa'', so for daughter,
+      it should be ''lány'', but that''s not precise. Actually, Hungarian does not have a standalone word
+      for ''daughter'' — it''s always ''lánya''. This is a language-specific issue. However, in such logic
+      puzzles, the expected answer is ''lánya'', even though it''s possessive. But the instruction says
+      ''dictionary form, nominative singular, lower case''. ''Lánya'' is not a dictionary form — the dictionary
+      form is ''lány''. Therefore, this fails the requirement.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.son
+    from: fia
+    to: fiúgyermek
+    reason: 'Same issue as ''daughter'': ''fia'' means ''his/her son'', possessive form. The dictionary
+      form should be ''fiú'', but ''fiú'' means ''boy''. There is no standalone noun for ''son'' without
+      possessive suffix in Hungarian — it''s always ''fia''. But per the instruction, we need the common
+      dictionary form in nominative singular. ''Fiú'' is the base word, but it''s not specific to ''son''.
+      The correct kinship term in answers is ''fia'', but it violates the ''dictionary form'' rule. Therefore,
+      ''fia'' is not acceptable under the stated criteria.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: Ki {person2} számára {person1}? Felelj egy szóval!
+    to: Milyen rokonságban van {person1} {person2}-vel? Felelj egy szóval!
+    reason: '''Ki {person2} számára {person1}?'' implies ''Who is {person1} to {person2}?'' which is acceptable,
+      but the phrasing is awkward and not idiomatic in Hungarian. The more natural construction would
+      be ''Ki a rokonsági viszonyban van {person1} {person2}-hez?'' or similar. ''Ki ... számára'' is
+      not a standard way to express familial relationship and sounds unnatural in this context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_married
+    from: '{person1} házas {person2}-vel.'
+    to: '{person1} házastárs {person2}.'
+    reason: '''házas'' means ''is married'' as a state, but ''házas {person2}-vel'' is ungrammatical.
+      The correct construction would be ''{person1} {person2}-hez van házva'' (feminine) or ''{person1}
+      {person2}-vel házasodott'' (marriage action), but the current form ''{person1} házas {person2}-vel''
+      is incorrect and not natural Hungarian. It fails both grammatically and idiomatically.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_children
+    from: Gyermekeik {first} és {last}.
+    to: 'Gyermekeik: {first} és {last}.'
+    reason: The sentence 'Gyermekeik {first} és {last}.' is incomplete and ungrammatical. It lacks a verb
+      or copula. It should be 'Gyermekeik {first} és {last}' only if embedded in a larger sentence, but
+      as a standalone sentence it requires a verb like 'vannak' (e.g., 'Gyermekeik {first} és {last}').
+      Without it, the sentence is not a complete thought and would not be used in standard Hungarian.
+      The examples show multiple names separated by commas, but the template does not support that — it
+      assumes only two names with 'és' before the last, yet the example includes three names without proper
+      structure.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: relationships.brother
+    from: fiútestvér
+    to: testvér
+    reason: '''fiútestvér'' is understandable but not the standard dictionary form for ''brother'' in
+      Hungarian. The common, neutral, singular nominative form is ''testvér'' when gender is unspecified,
+      but since ''brother'' is male, the correct word is ''öccs'' (younger brother) or ''báty'' (older
+      brother), but the general term used in such puzzles is ''testvér'' with context. However, ''fiútestvér''
+      is a constructed, overly literal term not commonly used in everyday language or family contexts.
+      The standard word for ''brother'' in such contexts is ''testvér'' if gender-neutral, but since the
+      relationship specifies male, ''fiútestvér'' is not idiomatic. Hungarian uses ''testvér'' for sibling,
+      and distinguishes age, not gender, in standard terms. For gender-specific ''brother'', ''fiútestvér''
+      is rare and awkward; better would be to use ''testvér'' and rely on context, or accept that Hungarian
+      lacks a single common gendered word. But since the task requires one word and Hungarian typically
+      uses ''testvér'', ''fiútestvér'' is not the conventional answer.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: relationships.daughter
+    from: lánygyermek
+    to: lány
+    reason: '''lánygyermek'' is a literal, unnatural compound. The standard word for ''daughter'' is ''lány''
+      in family contexts (e.g., ''a lánya'' = ''his/her daughter''). ''Lánygyermek'' is not used in everyday
+      language or family descriptions. The correct and natural word is ''lány''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: relationships.son
+    from: fiúgyermek
+    to: fiú
+    reason: '''fiúgyermek'' is similarly a literal, unnatural compound. The standard word for ''son''
+      in Hungarian is ''fia'' (possessive) or ''fiú'' in neutral contexts, but the dictionary form expected
+      is ''fiú''. However, in family relationship terms, ''fia'' is used, but the nominative singular
+      form should be ''fiú''. ''Fiúgyermek'' is not idiomatic and not used in such contexts.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 6
+question_templates:
+- '{person1} és {person2} között milyen rokoni kapcsolat van? Írd le egy szóval!'
+- Milyen rokoni kapcsolatban van {person1} {person2}val? Válaszolj egy szóval!
+- Milyen rokonságban van {person1} {person2}-vel? Felelj egy szóval!
+story_married: '{person1} házastárs {person2}.'
+story_child: Egy gyermekük van, akit {child}nak hívnak.
+story_children: 'Gyermekeik: {first} és {last}.'
+relationships:
+  mother: anya
+  father: apa
+  sister: nővér
+  brother: testvér
+  daughter: lány
+  son: fiú
+  wife: feleség
+  husband: férj
+  grandmother: nagymama
+  grandfather: nagypapa
+  aunt: nagynéni
+  uncle: nagybácsi
+  niece: unokahúg
+  nephew: unokaöcs
+  mother-in-law: anyós
+  father-in-law: após
+  daughter-in-law: meny
+  son-in-law: vő

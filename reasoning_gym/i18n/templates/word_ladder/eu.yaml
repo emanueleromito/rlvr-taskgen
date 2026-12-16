@@ -1,0 +1,71 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'letra larriz osatutako segida gisa eman' incorrectly translates to
+      'answer as a sequence composed of uppercase letters', which refers to individual letters rather
+      than words. The original requires a sequence of uppercase *words*, not letters. This misrepresents
+      the task. Additionally, 'benetako hitza' is less standard than 'baliozko hitz' or 'hitz egokia'
+      for 'valid word' in this context, though not entirely wrong. The example with 'COLD' and 'WARM'
+      inherits this error, making the instruction misleading.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Aldatu hitza ''{start}'' hitzetik ''{end}'' hitzeraino letra bat aldatuz aldi bakoitzean.
+
+      Erantzuna letra larriz osatutako segida gisa eman, komaz banatuta eta hutsunerik gabe.
+
+      Aldi bakoitzean euskarazko hitza izan behar da.'
+    to: 'Aldatu hitza ''{start}'' hitzetik ''{end}'' hitzeraino letra bat aldatuz aldi bakoitzean.
+
+      Erantzuna letra larriz osatutako segida gisa eman, komaz banatuta eta hutsunerik gabe.
+
+      Aldi bakoitzean ingelesezko hitza izan behar da.'
+    reason: 'The phrase ''euskara-ko hitza izan behar da'' incorrectly specifies that each step must be
+      a valid Basque word, while the original English requires valid English words. This changes the task''s
+      language requirement and misleads the solver. The back-translation confirms this error: ''Each step
+      must be a Basque word'' instead of ''English word''. The instruction must refer to the target language
+      of the words, which in context is English, not Basque.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Aldatu hitza ''{start}'' hitzetik ''{end}'' hitzeraino letra bat aldatuz aldi bakoitzean.
+
+      Erantzuna letra larriz osatutako segida gisa eman, komaz banatuta eta hutsunerik gabe.
+
+      Aldi bakoitzean ingelesezko hitza izan behar da.'
+    to: 'Aldatu hitza ''{start}'' hitzetik ''{end}'' hitzeraino letra bat aldatuz aldi bakoitzean.
+
+      Erantzuna letra larriz osatutako segida gisa eman, komaz banatuta eta hutsunerik gabe.
+
+      Aldi bakoitzean benetako hitza izan behar da.'
+    reason: The phrase "ingelesezko hitza izan behar da" means 'must be an English word', but the instruction
+      should refer to the target language, not specifically English. Since the task is about Basque wording
+      and the placeholder {start} and {end} are in the target language (which may not be English), the
+      requirement for each step to be a valid word must name the target language dynamically, not fix
+      it to English. The current Basque version hardcodes 'English' (ingelesezko), which misrepresents
+      the general instruction. This is a wrong meaning.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Aldatu hitza ''{start}'' hitzetik ''{end}'' hitzeraino letra bat aldatuz aldi bakoitzean.
+
+  Erantzuna letra larriz osatutako segida gisa eman, komaz banatuta eta hutsunerik gabe.
+
+  Aldi bakoitzean benetako hitza izan behar da.'

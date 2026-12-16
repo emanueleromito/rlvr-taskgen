@@ -1,0 +1,109 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Následující emoji obsahuje zakódovanou větu.
+
+
+      Dekódujte z tohoto emoje následující větu: {sentence}
+
+
+      {hint_function}
+
+
+      Napište tajnou větu jako svou konečnou odpověď.
+
+      '
+    to: 'Následující emoji obsahuje zakódovanou větu.
+
+
+      Dekódujte z tohoto emoji následující větu: {sentence}
+
+
+      {hint_function}
+
+
+      Napište tajnou větu jako svou konečnou odpověď.
+
+      '
+    reason: The word 'emoje' is incorrect; the correct Czech word for 'emoji' is 'emoji' (used as a loanword).
+      'Emoje' is a malformed plural or incorrect declension, making it unnatural and confusing. The phrase
+      'z tohoto emoje' should be 'z tohoto emoji'.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Následující emoji obsahuje zakódovanou větu.
+
+
+      Dekódujte z tohoto emoji následující větu: {sentence}
+
+
+      {hint_function}
+
+
+      Napište tajnou větu jako svou konečnou odpověď.
+
+      '
+    to: 'V následujícím emoji je ukryta tajná věta.
+
+
+      Z emoji {sentence} dekódujte skrytou větu.
+
+
+      {hint_function}
+
+
+      Jako svou konečnou odpověď uveďte tajnou větu.
+
+      '
+    reason: The Czech draft uses 'Dekódujte z tohoto emoji následující větu', which implies decoding a
+      sentence that is already visible or known ('následující větu' = 'the following sentence'), but the
+      task is to decode a hidden sentence from the emoji. The English original says 'Decode the following
+      sentence from the emoji', which correctly refers to the sentence being hidden inside the emoji.
+      The Czech version misrepresents the task by suggesting the sentence is external and merely needs
+      translation or extraction, rather than being secretly encoded. This could confuse the solver about
+      what is to be decoded. Additionally, 'následující větu' appears twice, creating redundancy and potential
+      confusion. The phrase 'z tohoto emoji' also introduces a slight shift in focus from the general
+      instruction in the first sentence. The back-translation preserves meaning, but the Czech formulation
+      is less precise and could lead to misunderstanding.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'V následujícím emoji je ukryta tajná věta.
+
+
+  Z emoji {sentence} dekódujte skrytou větu.
+
+
+  {hint_function}
+
+
+  Jako svou konečnou odpověď uveďte tajnou větu.
+
+  '
+hint_function: "Zde je nápověda:\n```python\ndef variance_selector_to_byte(variation_selector):\n    variation_selector_codepoint\
+  \ = ord(variation_selector)\n    if 0xFE00 <= variation_selector_codepoint <= 0xFE0F:\n        return\
+  \ variation_selector_codepoint - 0xFE00\n    elif 0xE0100 <= variation_selector_codepoint <= 0xE01EF:\n\
+  \        return variation_selector_codepoint - 0xE0100 + 16\n    else:\n        return None\n\ndef decode(encoded_sentence):\n\
+  \    decoded_bytes = []\n    variation_selectors_part = encoded_sentence[1:]\n    for char in variation_selectors_part:\n\
+  \        byte_val = variance_selector_to_byte(char)\n        if byte_val is not None:\n            decoded_bytes.append(byte_val)\n\
+  \    return bytes(decoded_bytes).decode('utf-8')\n```\n"

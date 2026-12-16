@@ -1,0 +1,234 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colors.violet, rotations[0], rotations[1], rotations[2], rotations[3],
+    rotations[4], sides.back, sides.bottom, sides.front, sides.left, sides.right, sides.top.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[0]
+    from: Kocka se okrene tako da strana koja je pre bila na {side} sada bude na vrhu.
+    to: Kocka se okrene tako da strana koja je ranije bila na {side} bude na vrhu.
+    reason: 'The example uses ''na prednjoj'' and ''na levoj'', but ''na'' requires the locative case,
+      which is correct, however the phrase ''strana koja je pre bila na {side}'' is redundant and awkward.
+      More importantly, ''pre bila'' is informal and less precise; ''ranije bila'' would be better. But
+      the main issue is in the example: ''na prednjoj'' — ''prednjoj'' is correct for locative feminine,
+      but the placeholder {side} must be in locative form, which is acceptable if the list provides it,
+      but the instruction assumes correct case form in the variable. However, the Serbian draft uses ''na
+      {side}'' which expects the locative, and the examples use ''prednjoj'', ''levoj'' — which are correct
+      locative forms. So the structure is acceptable. However, ''sada bude na vrhu'' uses subjunctive
+      ''bude'' which is correct for purpose clauses, but ''da bude'' would be more natural than ''da sada
+      bude''. The word order ''sada bude'' is awkward. Better: ''da bude na vrhu''. So ''sada'' is misplaced.
+      This makes the sentence unnatural.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[1]
+    from: Zatim se kocka okrene da {side} strana bude na vrhu.
+    to: Zatim se kocka okrene tako da prednja strana bude na {side}.
+    reason: 'The example ''da prednjoj strana bude na vrhu'' has incorrect word order and agreement: ''prednjoj''
+      is locative/dative, but here it modifies ''strana'' which is nominative, so it should be ''prednja''.
+      The placeholder {side} must be in the base form (nominative) to fit as an adjective before ''strana'',
+      but the example uses ''prednjoj'' (dative/locative), which is incorrect. The draft assumes {side}
+      is in oblique case, but it should be in base form. This causes grammatical error in the example.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[3]
+    from: Sada se kocka okreće da {side} strana bude na vrhu.
+    to: Sada se kocka okreće tako da {side} strana bude na vrhu.
+    reason: 'Same problem: ''da {side} strana bude na vrhu'' — example uses ''prednjoj strana'', but ''prednjoj''
+      does not agree with nominative ''strana''. Should be ''prednja''. The {side} placeholder is being
+      used in oblique case, but it needs to be in nominative to modify ''strana'' correctly.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: Zatim se {side} strana okreće tako da postane gornja strana.
+    to: Zatim se kocka okreće tako da {side} strana postane gornja strana.
+    reason: The phrase 'Zatim se {side} strana okreće' treats {side} as an adjective modifying 'strana',
+      but in the example, '{side}' is replaced with 'prednjoj', which is dative/locative, not nominative.
+      'Prednjoj strana' is ungrammatical; it should be 'prednja strana'. The placeholder must be in base
+      form, but the example uses a case form, indicating mismatch. Also, 'strana' is feminine, so the
+      adjective must match in gender and case. The draft incorrectly assumes the side name is in oblique
+      case, but it should be in base (nominative) form.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colors.violet
+    from: ljubičasta2
+    to: violet
+    reason: The value 'ljubičasta2' is not a valid Serbian word. It appears to be an attempt to disambiguate
+      from 'ljubičasta' (purple), but '2' is not part of a word. This will not be recognized as a color
+      name. The color 'violet' should have a distinct, correct Serbian name, such as 'tamno ljubičasta'
+      or 'violetska', but not with a number. Also, it must be a single word. This fails the requirement
+      of being a plain, single word in base form.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.top
+    from: vrhu
+    to: vrh
+    reason: The value 'vrhu' is in locative case singular ('na vrhu'), but it should be the base form
+      'vrh' so it can be declined properly in different contexts. Using 'vrhu' limits its use to locative
+      only, but the placeholder {side} is used in various grammatical cases. The side names must be in
+      base (nominative) form to allow correct agreement.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.right
+    from: desnoj
+    to: desna
+    reason: The value 'desnoj' is dative/locative form, but it should be the base form 'desna' (feminine)
+      to match 'strana'. Using 'desnoj' forces the word into oblique case, which causes agreement errors
+      when used attributively in nominative context.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.front
+    from: prednjoj
+    to: prednja
+    reason: The value 'prednjoj' is in oblique case (dative/locative), but it should be the base form
+      'prednja' to allow proper grammatical agreement with 'strana' in any case. This leads to errors
+      in phrases where nominative is required.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.left
+    from: levoj
+    to: leva
+    reason: The value 'levoj' is dative/locative, but should be base form 'leva' (feminine) to modify
+      'strana' correctly in nominative. This causes agreement errors.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.back
+    from: zadnjoj
+    to: zadnja
+    reason: The value 'zadnjoj' is in oblique case, but should be base form 'zadnja' to be used flexibly
+      in different grammatical contexts.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.bottom
+    from: donjoj
+    to: donja
+    reason: The value 'donjoj' is dative/locative, but should be base form 'donja' to agree with 'strana'
+      in nominative. This causes grammatical errors in attributive use.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[0]
+    from: Kocka se okrene tako da strana koja je ranije bila na {side} bude na vrhu.
+    to: Kocka se okrene tako da strana koja je pre bila na {side} strani sada bude na vrhu.
+    reason: The Serbian draft uses 'ranije bila na {side}' which back-translates to 'previously on {side}',
+      but the English original specifies 'which was before at the {side}' — the preposition 'at' is more
+      precise than 'on' in this spatial context. In Serbian, 'na' can mean both 'on' and 'at', but here
+      it creates ambiguity because 'na prednja' or 'na leva' (from examples) is ungrammatical — 'prednja',
+      'leva' are adjectives and require a noun. The phrase '{side}' is being used as a noun (e.g., 'the
+      front') but in Serbian it must agree in gender and case. The correct form should use a noun like
+      'strana' after the adjective. As written, 'na prednja' is incorrect — should be 'na prednjoj strani'
+      (feminine locative). Thus, the example 'na prednja' is ungrammatical.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[1]
+    from: Zatim se kocka okrene tako da prednja strana bude na {side}.
+    to: Zatim se kocka okrene tako da {side} strana dođe na vrh.
+    reason: The Serbian draft says 'tako da prednja strana bude na {side}', which means 'so that the front
+      side is on {side}'. But the English original says 'to bring the {side} side to the top', meaning
+      the variable is the moving side, not the target position. The Serbian version incorrectly fixes
+      the moving side as 'front' and rotates it to a variable position, reversing the logic. This changes
+      the task entirely. Also, 'na {side}' is problematic — 'na leva' is ungrammatical; should be 'na
+      levoj strani' (locative).
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[2]
+    from: Posle toga se kocka okreće tako da {side} strana bude okrenuta prema vrhu.
+    to: Posle toga se kocka okreće tako da {side} strana bude na vrhu.
+    reason: The Serbian draft uses '{side} strana bude okrenuta prema vrhu' — while structurally correct,
+      'okrenuta prema vrhu' (facing toward the top) is less standard than 'na vrhu' (on top). More critically,
+      the examples show '{side}' as 'prednja' or 'leva', which are adjectives. In Serbian, 'prednja strana'
+      is correct, but '{side} strana' with {side}=prednja becomes 'prednja strana' — redundant and awkward.
+      Also, the rotation descriptions must consistently refer to positions, not sides. The phrasing is
+      ambiguous about whether {side} refers to a side name or a position. The structure assumes {side}
+      is an adjective, but in context it's a placeholder for a noun-like direction, which doesn't align
+      with Serbian grammar.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colors.violet
+    from: violet
+    to: ljubičasta
+    reason: The Serbian draft is 'violet', but in Serbian, the word for the color violet is typically
+      'ljubičasta' (feminine) or 'ljubičasti' (masculine). 'Violet' is an English loanword and not standard
+      in Serbian color vocabulary. Using 'violet' will not match a Serbian speaker's expectation and may
+      not be recognized. The correct native term should be used. Thus, 'violet' is not an acceptable color
+      name in Serbian.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: sides.top
+    from: vrh
+    to: gornja
+    reason: The Serbian draft is 'vrh', which means 'top' as a noun. However, in the context of cube sides,
+      'gornja strana' (upper side) is more typical. More critically, in other entries like rotations[3],
+      'na vrhu' is used, which is correct (locative of 'vrh'). But the placeholder {side} is supposed
+      to be a single word that fits in noun phrases like '{side} strana'. 'vrh' cannot be used in '{side}
+      strana' because 'vrh strana' would mean 'top side' as in 'peak side', not 'upper side'. The word
+      'vrh' is not an adjective and cannot modify 'strana' in 'vrh strana'. The other side names like
+      'prednja', 'leva' are adjectives. So 'vrh' is not parallel — it's a noun, while others are adjectives.
+      This creates a grammatical mismatch. The correct adjective for 'top' in this context should be 'gornja'
+      to match 'donja', 'prednja', etc.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+intro: 'Kocka ima:'
+side_line: '- {side} strana je {color}'
+rotations:
+- Kocka se okrene tako da strana koja je pre bila na {side} strani sada bude na vrhu.
+- Zatim se kocka okrene tako da {side} strana dođe na vrh.
+- Posle toga se kocka okreće tako da {side} strana bude na vrhu.
+- Sada se kocka okreće tako da {side} strana bude na vrhu.
+- Zatim se kocka okreće tako da {side} strana postane gornja strana.
+question: Koja je sada boja {side} strane kocke?
+answer_instruction: Navedite samo boju kao konačan odgovor, u obliku datom u listi.
+colors:
+  red: crvena
+  green: zelena
+  blue: plava
+  yellow: žuta
+  white: bela
+  orange: narandžasta
+  purple: ljubičasta
+  pink: roza
+  brown: braon
+  gray: siva
+  cyan: cijan
+  magenta: magenta
+  gold: zlatna
+  silver: srebrna
+  indigo: indigo
+  violet: ljubičasta
+sides:
+  top: gornja
+  right: desna
+  front: prednja
+  left: leva
+  back: zadnja
+  bottom: donja

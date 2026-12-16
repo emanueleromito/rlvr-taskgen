@@ -1,0 +1,129 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: operation_add, question_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Pred tabo so gumbi, lučka in številka. Lučka se ob vsakem pritisku gumba preklopi med rdečo
+      in zeleno. Vsak gumb izvede matematično operacijo nad številko, vendar lahko operacija odvisna od
+      stanja lučke.
+
+      Pritisnite najkrajše pravilno zaporedje gumbov, da dosežete ciljno vrednost. Odgovor naj bo zaporedje
+      gumbov, ločenih s ''→'', na primer: A → B → C
+
+
+      Začetek: {initial_value} ({initial_state})
+
+      Cilj: {target_value}
+
+      Gumbi:
+
+      {buttons}'
+    to: 'Pred tabo so gumbi, lučka in številka. Lučka se ob vsakem pritisku gumba preklopi med rdečo in
+      zeleno. Vsak gumb izvede matematično operacijo nad številko, vendar je operacija lahko odvisna od
+      stanja lučke.
+
+      Pritisnite najkrajše pravilno zaporedje gumbov, da dosežete ciljno vrednost. Odgovor naj bo zaporedje
+      gumbov, ločenih s ''→'', na primer: A → B → C
+
+
+      Začetek: {initial_value} ({initial_state})
+
+      Cilj: {target_value}
+
+      Gumbi:
+
+      {buttons}'
+    reason: The phrase 'lahko operacija odvisna' is ungrammatical and unnatural in Slovenian; it should
+      be something like 'lahko je operacija odvisna' or 'je operacija lahko odvisna'. The current form
+      lacks a verb and creates a sentence fragment.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: operation_add
+    from: Pridrui
+    to: Prištej
+    reason: The word 'Pridrui' is incorrect and not a valid Slovenian word. It appears to be a typo or
+      corruption of 'Prištej'. The correct imperative form for 'Add' in Slovenian is 'Prištej'.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Pred tabo so gumbi, lučka in številka. Lučka se ob vsakem pritisku gumba preklopi med rdečo
+      in zeleno. Vsak gumb izvede matematično operacijo nad številko, vendar je operacija lahko odvisna
+      od stanja lučke.
+
+      Pritisnite najkrajše pravilno zaporedje gumbov, da dosežete ciljno vrednost. Odgovor naj bo zaporedje
+      gumbov, ločenih s ''→'', na primer: A → B → C
+
+
+      Začetek: {initial_value} ({initial_state})
+
+      Cilj: {target_value}
+
+      Gumbi:
+
+      {buttons}'
+    to: 'Pred tabo so gumbi, luč in število. Luč se ob vsakem pritisku gumba preklopi med rdečo in zeleno.
+      Vsak gumb izvede matematično operacijo nad številom, vendar je operacija lahko odvisna od stanja
+      luči.
+
+      Pritisnite najkrajše pravilno zaporedje gumbov, da dosežete ciljno vrednost. Odgovor naj bo zaporedje
+      gumbov, ločenih s ''→'', na primer: A → B → C
+
+
+      Začetek: {initial_value} ({initial_state})
+
+      Cilj: {target_value}
+
+      Gumbi:
+
+      {buttons}'
+    reason: 'The Slovenian draft uses ''številka'' which is an unnatural and diminutive form for ''number''
+      in this context; should be ''število'' for a mathematical context. Also, ''lučka'' is a diminutive
+      of ''light'' and sounds too informal or childish for an instruction; ''luč'' would be more appropriate
+      and neutral. The phrase ''Odgovor naj bo zaporedje gumbov'' is slightly awkward; better would be
+      ''Odgovor naj bo zaporedje pritiskov gumbov'' or similar for clarity. The example sentences confirm
+      the case agreement issues: ''rdeča'' is correctly used with feminine noun, but ''lučka'' is still
+      stylistically inappropriate.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Pred tabo so gumbi, luč in število. Luč se ob vsakem pritisku gumba preklopi med rdečo in zeleno. Vsak
+  gumb izvede matematično operacijo nad številom, vendar je operacija lahko odvisna od stanja luči.
+
+  Pritisnite najkrajše pravilno zaporedje gumbov, da dosežete ciljno vrednost. Odgovor naj bo zaporedje
+  gumbov, ločenih s ''→'', na primer: A → B → C
+
+
+  Začetek: {initial_value} ({initial_state})
+
+  Cilj: {target_value}
+
+  Gumbi:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (ko je lučka {state})'
+operation_add: Prištej
+operation_subtract: Odštej
+operation_multiply: Pomnoži
+state_red: rdeča
+state_green: zelena
+state_any: v vsakem stanju

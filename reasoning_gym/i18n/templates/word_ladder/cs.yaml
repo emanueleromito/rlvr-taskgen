@@ -1,0 +1,72 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'postupnou změnou jednoho písmene najednou' is awkward and unnatural
+      Czech; 'najednou' (at once) contradicts the intended meaning of changing one letter at a time sequentially.
+      The correct phrasing should reflect step-by-step change. Also, 'slovo' (word) is singular, but the
+      process involves multiple words; 'slovo' should be 'slova' or rephrased to avoid confusion. The
+      example inherits this issue. A natural Czech formulation would use something like 'měňte jedno písmeno
+      najednou' or 'postupně, po jednom písmenu'. Furthermore, 'platné slovo v cílovém jazyce' is correct
+      in meaning but slightly formal; however, acceptably natural in context.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Přetvořte slovní žebřík z ''{start}'' na ''{end}'' tak, že vždy změníte jedno písmeno.
+
+      Uveďte odpověď jako posloupnost slov velkými písmeny oddělených čárkami bez mezer.
+
+      Každý krok musí být platné české slovo.'
+    to: 'Přeměňte slovo ''{start}'' na ''{end}'' postupnou změnou jednoho písmene najednou.
+
+      Uveďte odpověď jako posloupnost slov velkými písmeny oddělených čárkami bez mezer.
+
+      Každý krok musí být platné české slovo.'
+    reason: The phrase 'slovní žebřík' is an incorrect translation of 'word ladder' in this context; the
+      correct and commonly used term is 'přeměna slova' or 'přesmyčka', but 'slovní žebřík' is not standard
+      and sounds unnatural in Czech. Additionally, 'platné české slovo' correctly specifies the target
+      language, which is good, but the initial error in 'slovní žebřík' makes the instruction misleading
+      and unidiomatic.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Přeměňte slovo ''{start}'' na ''{end}'' postupnou změnou jednoho písmene najednou.
+
+      Uveďte odpověď jako posloupnost slov velkými písmeny oddělených čárkami bez mezer.
+
+      Každý krok musí být platné české slovo.'
+    to: 'Přeměňte slovo ''{start}'' na ''{end}'' postupnou změnou jednoho písmene najednou.
+
+      Uveďte odpověď jako posloupnost slov velkými písmeny oddělených čárkami bez mezer.
+
+      Každý krok musí být platné slovo v cílovém jazyce.'
+    reason: 'The phrase ''platné české slovo'' incorrectly specifies ''Czech'' word, but the task should
+      require valid words in the target language, which is not necessarily Czech. The instruction in English
+      says ''English word'', but in the Czech version, it must reflect the target language of the task,
+      not assume it is Czech. This creates a mismatch in scope and correctness. Furthermore, the back-translation
+      confirms this error: it says ''Czech word'' instead of ''target language word''. The instruction
+      should be language-agnostic or refer to the correct target language dynamically.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Přeměňte slovo ''{start}'' na ''{end}'' postupnou změnou jednoho písmene najednou.
+
+  Uveďte odpověď jako posloupnost slov velkými písmeny oddělených čárkami bez mezer.
+
+  Každý krok musí být platné slovo v cílovém jazyce.'

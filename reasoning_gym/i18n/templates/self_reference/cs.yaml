@@ -1,0 +1,152 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    statement_1: The word 'jsou' (are) does not agree with the subject 'výroků' (statements) when the
+      placeholder {a} is 1. In Czech, 'aspoň 1 z těchto 7 výroků' requires singular verb form 'je', not
+      'jsou'. The example 'Aspoň 1 z těchto 7 výroků jsou pravdivé' is ungrammatical. Correct form should
+      use a singular verb for {a}=1, but the current draft uses plural 'jsou' regardless of number.
+    statement_2: 'Same issue as statement_1: ''nejvýš {b} z těchto 7 výroků jsou nepravdivé'' uses plural
+      verb ''jsou'' which fails when {b}=1. For example, ''nejvýš 1 z těchto 7 výroků jsou nepravdivé''
+      is ungrammatical. The verb should be singular ''je'' when {b}=1, but the draft uses plural ''jsou''
+      in all cases.'
+    statement_3: 'Same grammatical error: ''přesně {c} z těchto 7 výroků jsou pravdivé'' uses plural verb
+      ''jsou''. When {c}=1, e.g., ''přesně 1 z těchto 7 výroků jsou pravdivé'', the sentence is ungrammatical.
+      The verb should be singular ''je'' for singular count, but the draft forces plural agreement.'
+    statement_4: 'Same problem: ''přesně {d} z těchto 7 výroků jsou nepravdivé'' uses plural ''jsou''.
+      For {d}=1, this yields ''přesně 1 z těchto 7 výroků jsou nepravdivé'', which is incorrect. The verb
+      must agree with the number in Czech, so singular ''je'' is needed for {d}=1.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: statement_1, statement_2, statement_3, statement_4, statement_5.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_5
+    from: 'Výrok 5: ''Buď výrok 3, nebo výrok 4 {a, plural, one {je} few {jsou} other {je}} pravdivý,
+      ale ne oba.'''
+    to: 'Výrok 5: ''Buď výrok 3, nebo výrok 4 je pravdivý, ale ne oba.'''
+    reason: placeholders ['a'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_1
+    from: 'Výrok 1: ''Aspoň {a} z těchto 7 výroků {a, plural, one {je} few {jsou} other {je}} pravdivých.'''
+    to: 'Výrok 1: ''Aspoň {a} z těchto 7 výroků {a, plural, one {je} few {jsou} other {jsou}} pravdivých.'''
+    reason: 'The phrase ''{a, plural, one {je} few {jsou} other {je}}'' is incorrectly used with ''pravdivých'',
+      which is an adjective in genitive plural. The verb agreement should match the noun it refers to,
+      but here the construction ''z těchto 7 výroků'' governs genitive plural, so the correct form should
+      be ''jsou'' regardless of {a}. However, Czech grammar requires the verb to agree with the subject
+      in number, and ''aspoň {a}'' acts as a plural subject when {a} ≥ 2. But the bigger issue is case
+      agreement: ''pravdivých'' is correct (genitive plural after ''z''), but the verb should still agree
+      with the numeral. For numerals 1, 2–4, 5+, different rules apply. Specifically, with ''aspoň {a}'',
+      the verb should be singular only if {a} is 1, plural otherwise. However, the current plural handling
+      is flawed: ''other'' maps to ''je'' (singular), which is incorrect for {a} ≥ 5 — it should be ''jsou''.
+      The plural form should be: one {je}, few {jsou}, many {jsou}. But in Czech, ''few'' typically covers
+      2–4, and ''many'' 5–7. The current use of ''other'' for ''5 and more'' incorrectly assigns singular
+      ''je''. Example: ''Aspoň 5 z těchto 7 výroků je pravdivých'' — ''je'' is singular, but should be
+      ''jsou'' because ''5'' triggers plural. Thus, the verb agreement is wrong for {a} ≥ 5. Also, ''pravdivých''
+      is correct (adjective in genitive plural), but the verb must match the numeral''s grammatical number.
+      So the issue is: ''other {je}'' leads to ungrammatical sentences for {a} ≥ 5.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_2
+    from: 'Výrok 2: ''Nejvýš {b} z těchto 7 výroků {b, plural, one {je} few {jsou} other {je}} nepravdivých.'''
+    to: 'Výrok 2: ''Nejvýš {b} z těchto 7 výroků {b, plural, one {je} few {jsou} other {jsou}} nepravdivých.'''
+    reason: 'Same issue as statement_1: ''{b, plural, one {je} few {jsou} other {je}}'' incorrectly uses
+      ''je'' for ''other'' (i.e., 5+), but numerals 5 and above require plural verb ''jsou'' in Czech
+      when followed by genitive plural. Example: ''Nejvýš 5 z těchto 7 výroků je nepravdivých'' — ''je''
+      is singular, but should be ''jsou''. The verb must be plural for b ≥ 2. In Czech, after numerals
+      5 and more, the noun and verb are plural. So ''other {je}'' is wrong. Should be ''many {jsou}''
+      or similar. The plural handling is incorrect.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_3
+    from: 'Výrok 3: ''Přesně {c} z těchto 7 výroků {c, plural, one {je} few {jsou} other {je}} pravdivých.'''
+    to: 'Výrok 3: ''Přesně {c} z těchto 7 výroků {c, plural, one {je} few {jsou} other {jsou}} pravdivých.'''
+    reason: 'Same grammatical error: ''{c, plural, one {je} few {jsou} other {je}}'' — the ''other {je}''
+      leads to singular ''je'' for c = 5,6,7, but should be plural ''jsou''. Example: ''Přesně 5 z těchto
+      7 výroků je pravdivých'' — incorrect, should be ''jsou''. The verb must agree with the numeral:
+      1 → singular, 2–4 → plural (but with special case agreement), 5+ → plural. So for c ≥ 2, it should
+      be ''jsou''. The use of ''other {je}'' is ungrammatical for c ≥ 5.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_4
+    from: 'Výrok 4: ''Přesně {d} z těchto 7 výroků {d, plural, one {je} few {jsou} other {je}} nepravdivých.'''
+    to: 'Výrok 4: ''Přesně {d} z těchto 7 výroků {d, plural, one {je} few {jsou} other {jsou}} nepravdivých.'''
+    reason: 'Same issue: ''{d, plural, one {je} few {jsou} other {je}}'' — ''other {je}'' produces singular
+      ''je'' for d ≥ 5, but should be plural ''jsou''. Example: ''Přesně 6 z těchto 7 výroků je nepravdivých''
+      — incorrect, should be ''jsou''. The verb must be plural for d ≥ 2. So the plural logic is flawed.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_1
+    from: 'Výrok 1: ''Aspoň {a} z těchto 7 výroků {a, plural, one {je} few {jsou} other {jsou}} pravdivých.'''
+    to: 'Výrok 1: ''Aspoň {a} z těchto 7 výroků jsou pravdivé.'''
+    reason: The phrase '{a, plural, one {je} few {jsou} other {jsou}}' is incorrectly used with 'pravdivých',
+      which is an adjective in genitive plural. The verb agreement must match the subject in number, but
+      'z těchto 7 výroků' is always plural, so the verb should always be 'jsou'. However, the plural handling
+      here is based on {a}, which is incorrect — the verb should not depend on {a} but on the noun phrase.
+      In the example 'Aspoň 1 z těchto 7 výroků je pravdivých.', the verb 'je' is singular, but 'pravdivých'
+      is genitive plural, creating a grammatical mismatch. Correct form should use plural verb regardless
+      of {a}, e.g., 'jsou pravdivé'. Also, 'pravdivých' is in the wrong case; it should be in the nominative
+      plural 'pravdivé' as predicate adjective. The correct structure would be '...jsou pravdivé' consistently.
+      Thus, the current form is both grammatically incorrect and misleading.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_2
+    from: 'Výrok 2: ''Nejvýš {b} z těchto 7 výroků {b, plural, one {je} few {jsou} other {jsou}} nepravdivých.'''
+    to: 'Výrok 2: ''Nejvýš {b} z těchto 7 výroků jsou nepravdivé.'''
+    reason: 'Same issue as statement_1: ''{b, plural, one {je} few {jsou} other {jsou}}'' incorrectly
+      varies the verb based on {b}, but the subject ''z těchto 7 výroků'' is always plural, requiring
+      plural verb ''jsou''. Additionally, ''nepravdivých'' is genitive plural, but should be nominative
+      plural ''nepravdivé'' as predicate. Example ''Nejvýš 3 z těchto 7 výroků jsou nepravdivých.'' uses
+      ''jsou'' correctly as plural, but ''nepravdivých'' should be ''nepravdivé''. The use of genitive
+      case here is ungrammatical — it should be ''jsou nepravdivé''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_3
+    from: 'Výrok 3: ''Přesně {c} z těchto 7 výroků {c, plural, one {je} few {jsou} other {jsou}} pravdivých.'''
+    to: 'Výrok 3: ''Přesně {c} z těchto 7 výroků jsou pravdivé.'''
+    reason: 'Same grammatical error: ''{c, plural, one {je} few {jsou} other {jsou}}'' is misapplied.
+      The verb should be plural ''jsou'' because the subject is ''z těchto 7 výroků'' (plural), regardless
+      of {c}. Also, ''pravdivých'' should be ''pravdivé'' (nominative plural). Example ''Přesně 4 z těchto
+      7 výroků jsou pravdivých.'' has incorrect case: ''pravdivých'' is genitive, but should be nominative
+      ''pravdivé''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_4
+    from: 'Výrok 4: ''Přesně {d} z těchto 7 výroků {d, plural, one {je} few {jsou} other {jsou}} nepravdivých.'''
+    to: 'Výrok 4: ''Přesně {d} z těchto 7 výroků jsou nepravdivé.'''
+    reason: 'Same issue: verb agreement based on {d} is wrong — should always be ''jsou'' for plural subject.
+      ''nepravdivých'' is in genitive, but should be nominative ''nepravdivé''. Example ''Přesně 1 z těchto
+      7 výroků je nepravdivých.'' has singular verb ''je'' with plural predicate ''nepravdivých'', which
+      is ungrammatical. Should be ''jsou nepravdivé''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 4
+question_intro: "S ohledem na pravdivost těchto výroků mi uveďte počet možných řešení: \n"
+statement_1: 'Výrok 1: ''Aspoň {a} z těchto 7 výroků jsou pravdivé.'''
+statement_2: 'Výrok 2: ''Nejvýš {b} z těchto 7 výroků jsou nepravdivé.'''
+statement_3: 'Výrok 3: ''Přesně {c} z těchto 7 výroků jsou pravdivé.'''
+statement_4: 'Výrok 4: ''Přesně {d} z těchto 7 výroků jsou nepravdivé.'''
+statement_5: 'Výrok 5: ''Buď výrok 3, nebo výrok 4 je pravdivý, ale ne oba.'''
+statement_6: 'Výrok 6: ''Počet pravdivých výroků je prvočíslo.'''
+statement_7: 'Výrok 7: ''Počet nepravdivých výroků je složené číslo.'''

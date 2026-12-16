@@ -1,0 +1,76 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'заокружувајќи нагоре при половина' translates to 'rounding up at half'
+      but the original instruction says 'rounding half up', which is a specific rounding rule (round half
+      up towards positive infinity). The Macedonian version inaccurately suggests always rounding up when
+      exactly at 0.5, rather than using the standard 'round half up' rule. This changes the meaning. Additionally,
+      'нагоре при половина' is not the standard way to express 'round half up' in Macedonian; a more accurate
+      phrasing would be 'заокружи кон горе ако е половина' or similar. The rest of the translation is
+      natural and grammatically correct, including agreement in examples.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Ве молиме да го решите следниот проблем со најмногу {precision} значајни цифри, заокружувајќи
+      на половина нагоре. Одговорете само со крајната вредност, користејќи децимална точка.
+
+      {problem}'
+    to: 'Ве молиме да го решите следниот проблем со прецизност до {precision, plural, one {# значајна
+      цифра} other {# значајни цифри}}, со заокружување нагоре при половина. Одговорете само со крајната
+      вредност, користејќи децимална точка.
+
+      {problem}'
+    reason: The phrase 'заокружувајќи на половина нагоре' is an incorrect translation of 'rounding up
+      from the half' or 'rounding half up'. The correct term should be 'заокружување нагоре од половината'
+      or 'заокружување нагоре при 0.5', but 'на половина нагоре' suggests 'half up' in a reversed and
+      unnatural word order, leading to confusion. Additionally, 'најмногу {precision} значајни цифри'
+      implies 'at most', which may be acceptable, but the standard phrasing for significant digits precision
+      is better rendered as 'до {precision} значајни цифри'. The addition of 'користејќи децимална точка'
+      is good and necessary, but the overall instruction is slightly unnatural and potentially ambiguous
+      in technical phrasing.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Ве молиме да го решите следниот проблем со прецизност до {precision, plural, one {# значајна
+      цифра} other {# значајни цифри}}, со заокружување нагоре при половина. Одговорете само со крајната
+      вредност, користејќи децимална точка.
+
+      {problem}'
+    to: 'Ве молиме да го решите следниот проблем со најмногу {precision, plural, one {# значајна цифра}
+      other {# значајни цифри}}, заокружувајќи нагоре при половина. Одговорете само со крајната вредност,
+      користејќи децимална точка.
+
+      {problem}'
+    reason: The phrase 'со заокружување нагоре при половина' incorrectly translates 'rounding half up'
+      as 'rounding up from the half', which implies always rounding up when at .5, but the standard 'rounding
+      half up' rule is more precisely described as rounding .5 up, not 'from' it. The preposition 'при'
+      (at) is less accurate than a formulation that captures the exact condition of 'half'. Additionally,
+      'со заокружување нагоре при половина' is awkward and not idiomatic in Macedonian. A more natural
+      and precise phrasing would be 'со заокружување нагоре при половина или повеќе' or 'заокружи нагоре
+      ако цифрата е 5 или повеќе'. The rest of the sentence is grammatically correct and natural, and
+      the examples are syntactically sound with the placeholder values.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Ве молиме да го решите следниот проблем со најмногу {precision, plural, one {# значајна
+  цифра} other {# значајни цифри}}, заокружувајќи нагоре при половина. Одговорете само со крајната вредност,
+  користејќи децимална точка.
+
+  {problem}'

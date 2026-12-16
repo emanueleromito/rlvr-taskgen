@@ -1,0 +1,61 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Je taak is het berekenen van een machtsverheffing.
+
+
+      Bereken {base}^{exponent}. Geef je eindantwoord in drie significante cijfers.
+
+      Geef je antwoord in wetenschappelijke notatie met de ''e''-notatie (bijvoorbeeld 1.23e+4), waarbij
+      je een decimale punt gebruikt.
+
+      '
+    to: 'Je taak is het berekenen van een machtsverheffing.
+
+
+      Bereken {base}^{exponent}. Geef je eindantwoord in drie significante cijfers, nauwkeurig afgerond.
+
+      Geef je antwoord in wetenschappelijke notatie met de ''e''-notatie (bijvoorbeeld 1.23e+4).
+
+      '
+    reason: The Dutch draft incorrectly refers to '{exponent}' as a decimal in the example '278.8536^0',
+      but the specification states that {exponent} is an integer from -8 to 8. While this does not affect
+      the grammar, the phrase 'Geef je eindantwoord in drie significante cijfers' is slightly less precise
+      than 'correct to 3 significant figures' because 'in drie significante cijfers' may be interpreted
+      as exactly three digits, not 'correct to'. However, the main issue is the instruction 'waarbij je
+      een decimale punt gebruikt' — this is redundant and awkward because 'e'-notation by definition uses
+      a decimal point, and the requirement for a decimal point is already implied. More importantly, the
+      English source does not include this extra clarification, so the Dutch version adds information
+      not present in the original, violating the requirement to keep the same instruction. Additionally,
+      the back-translation shows added text ('using a decimal point') not in the original English, confirming
+      an addition. Thus, the Dutch version adds detail not in the source, altering the instruction slightly.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Je taak is het berekenen van een machtsverheffing.
+
+
+  Bereken {base}^{exponent}. Geef je eindantwoord in drie significante cijfers, nauwkeurig afgerond.
+
+  Geef je antwoord in wetenschappelijke notatie met de ''e''-notatie (bijvoorbeeld 1.23e+4).
+
+  '

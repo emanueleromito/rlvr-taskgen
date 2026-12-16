@@ -1,0 +1,139 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1], question_templates[2],
+    question_templates[3], question_templates[4], question_templates[5], question_templates[6], question_templates[7],
+    question_templates[8], question_templates[9].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: X'inhi d-durata bejn {start} u {end}? Stenna t-tweġiba f'{format}.
+    to: X'inhi d-durata bejn {start} u {end}? Agħti t-tweġiba f'{format}.
+    reason: The Maltese word 'Stenna' means 'Wait' or 'Expect', which changes the meaning from a request
+      to provide an answer to an instruction to wait for it. This does not match the English 'Please answer'.
+      The correct verb should be something like 'Ibgħat' (Send) or 'Agħti' (Give). Thus, the instruction
+      is misleading.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: Ħares il-ħin li għadda bejn {start} u {end}. Ippreżenta r-riżultat f'{format}.
+    to: Ħaddan id-differenza ta' żmien bejn {start} u {end}. Ippreżenta r-riżultat f'{format}.
+    reason: The Maltese verb 'Ħares' means 'Look at' or 'Observe', which does not convey the instruction
+      to 'Calculate'. The task is to compute, not just observe. This changes the nature of the instruction
+      and would not prompt the solver to perform a calculation.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: Kemm ħin għadda minn {start} sa {end}? Aġġorna t-tweġiba f'{format}.
+    to: Kemm ħin għadda minn {start} sa {end}? Agħti t-tweġiba f'{format}.
+    reason: The word 'Aġġorna' means 'Update', which is incorrect in this context. The English says 'Give
+      your answer', not 'Update the answer'. 'Aġġorna' implies modifying existing data, not providing
+      a new response.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[3]
+    from: Laqgħa bdiet fis-siegħa {start} u spiċċat fis-siegħa {end}. Kemm damet il-laqgħa? Stenna t-tweġiba
+      f'{format}.
+    to: Laqgħa bdiet fi {start} u spiċċat fi {end}. Kemm damet il-laqgħa? Agħti t-tweġiba f'{format}.
+    reason: The phrase 'fis-siegħa' (at the hour) is inappropriate when {start} and {end} can be full
+      dates or date-times, not just times. For example, '2282-01-29 (Sunday)' is not a 'siegħa'. This
+      creates a grammatical mismatch in the examples and misrepresents the data type.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[4]
+    from: Operazzjoni tas-sistema bdiet fis-siegħa {start} u temmet fis-siegħa {end}. X'inhi d-durata
+      tal-operazzjoni? Aġġorna f'{format}.
+    to: Operazzjoni tas-sistema bdiet fi {start} u temmet fi {end}. X'inhi d-durata tal-operazzjoni? Agħti
+      t-tweġiba f'{format}.
+    reason: The phrase 'fis-siegħa' is used again, which is incorrect for non-time values like dates.
+      Also, 'Aġġorna f'{format}' means 'Update in {format}', not 'Answer in {format}'. 'Aġġorna' is the
+      wrong verb, as it means 'Update', not 'Provide' or 'Give'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[5]
+    from: Stqarrija fuq il-bażi tad-dejta bdiet fis-siegħa {start} u spiċċat fis-siegħa {end}. Kemm damet
+      l-istqarrija? Aġġorna t-tweġiba f'{format}.
+    to: Stqarrija fuq il-bażi tad-dejta bdiet fi {start} u spiċċat fi {end}. Kemm damet l-istqarrija?
+      Agħti t-tweġiba f'{format}.
+    reason: Again, 'fis-siegħa' incorrectly assumes {start} and {end} are times, not dates or date-times.
+      Also, 'Aġġorna t-tweġiba' means 'Update the answer', not 'Give your answer'. The verb is wrong and
+      changes the instruction.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[6]
+    from: Voloġġ itellaq fis-siegħa {start} u wasal fis-siegħa {end}. Kemm dam il-voloġġ? Stenna t-tweġiba
+      f'{format}.
+    to: Voloġġ itellaq fi {start} u wasal fi {end}. Kemm dam il-voloġġ? Agħti t-tweġiba f'{format}.
+    reason: '''fis-siegħa'' is used for both {start} and {end}, which is incorrect when values are dates
+      or date-times. A flight departure or arrival is not necessarily ''at the hour'' — this introduces
+      a factual inaccuracy and grammatical mismatch.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[7]
+    from: Chiamata vidjo bdiet fis-siegħa {start} u spiċċat fis-siegħa {end}. Kemm damet il-chiamata?
+      Aġġorna t-tweġiba f'{format}.
+    to: Chiamata vidjo bdiet fi {start} u spiċċat fi {end}. Kemm damet il-chiamata? Agħti t-tweġiba f'{format}.
+    reason: The phrase 'fis-siegħa' is again used, which is invalid for date or date-time values. Also,
+      'Aġġorna t-tweġiba' uses the wrong verb 'Aġġorna' (Update), not 'Give' or 'Provide'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[8]
+    from: Backup tas-sistema beda fis-siegħa {start} u temm fis-siegħa {end}. X'inhi d-durata totali tal-backup?
+      Stenna t-tweġiba f'{format}.
+    to: Backup tas-sistema beda fi {start} u temm fi {end}. X'inhi d-durata totali tal-backup? Agħti t-tweġiba
+      f'{format}.
+    reason: '''fis-siegħa'' is used, which is incorrect for non-time values. The phrase should be neutral
+      like ''fil-'' or ''fi'' without specifying ''siegħa''. Also, ''Stenna t-tweġiba'' means ''Wait for
+      the answer'', not ''Answer in''. This fails to instruct the solver to respond.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[9]
+    from: Konferenza telefonika bdiet fis-siegħa {start} u spiċċat fis-siegħa {end}. Kemm damet il-konferenza?
+      Aġġorna t-tweġiba f'{format}.
+    to: Konferenza telefonika bdiet fi {start} u spiċċat fi {end}. Kemm damet il-konferenza? Agħti t-tweġiba
+      f'{format}.
+    reason: '''fis-siegħa'' is used again, which is invalid when {start} and {end} are dates or date-times.
+      Also, ''Aġġorna t-tweġiba'' means ''Update the answer'', not ''Give your answer''. The verb is incorrect
+      and changes the task.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- X'inhi d-durata bejn {start} u {end}? Agħti t-tweġiba f'{format}.
+- Ħaddan id-differenza ta' żmien bejn {start} u {end}. Ippreżenta r-riżultat f'{format}.
+- Kemm ħin għadda minn {start} sa {end}? Agħti t-tweġiba f'{format}.
+- Laqgħa bdiet fi {start} u spiċċat fi {end}. Kemm damet il-laqgħa? Agħti t-tweġiba f'{format}.
+- Operazzjoni tas-sistema bdiet fi {start} u temmet fi {end}. X'inhi d-durata tal-operazzjoni? Agħti t-tweġiba
+  f'{format}.
+- Stqarrija fuq il-bażi tad-dejta bdiet fi {start} u spiċċat fi {end}. Kemm damet l-istqarrija? Agħti
+  t-tweġiba f'{format}.
+- Voloġġ itellaq fi {start} u wasal fi {end}. Kemm dam il-voloġġ? Agħti t-tweġiba f'{format}.
+- Chiamata vidjo bdiet fi {start} u spiċċat fi {end}. Kemm damet il-chiamata? Agħti t-tweġiba f'{format}.
+- Backup tas-sistema beda fi {start} u temm fi {end}. X'inhi d-durata totali tal-backup? Agħti t-tweġiba
+  f'{format}.
+- Konferenza telefonika bdiet fi {start} u spiċċat fi {end}. Kemm damet il-konferenza? Agħti t-tweġiba
+  f'{format}.

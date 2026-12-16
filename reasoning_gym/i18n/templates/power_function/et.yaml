@@ -1,0 +1,99 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'arvu astendamine' means 'exponentiation of a number' but is too vague
+      and does not clearly convey the computational task of raising a base to an exponent. The English
+      original specifies computing {base}^{exponent}, while the Estonian draft uses 'arvuta {base}^{exponent}'
+      correctly, but the introductory phrase misrepresents the task slightly. More importantly, the phrase
+      'kolme tähtsa numbri täpsusega' ("with three significant digits precision") is awkward and unnatural
+      in Estonian; the more natural phrasing would be 'kolmekohalise täpsusega' or 'kolme tähtsaja numbri
+      võrra'. Additionally, 'teaduslikus notatsioonis, kasutades 'e'-märki' is acceptable but slightly
+      awkward; the back-translation shows it's understandable, but the example phrase 'nt 1.23e+4' uses
+      a period as decimal separator which is correct, however the instruction should explicitly mention
+      the decimal point as required by the task. The instruction fails to explicitly state that the answer
+      must use a decimal point, as required.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Sinu ülesanne on arvutada astendamine.
+
+
+      Arvuta {base}^{exponent}. Vasta lõplik tulemus kolme tähtsusega numbri täpsusega.
+
+      Esita vastus teaduslikus notatsioonis, kasutades ''e''-märki (nt 1.23e+4). Vastuses kasutatakse
+      koma asemel punkti.
+
+      '
+    to: 'Sinu ülesanne on arv astendada.
+
+
+      Arvuta {base}^{exponent}. Vasta lõplik tulemus kolme tähtsa numbri täpsusega.
+
+      Esita vastus teaduslikus notatsioonis, kasutades ''e''-märki (nt 1.23e+4) ja punkti kümnendmärgina.
+
+      '
+    reason: The phrase 'kolme tähtsusega numbri täpsusega' is unnatural and incorrect; it should be 'kolme
+      tähtsa numbri järgi' or 'kolme tähtsa numbri täpsusega' to correctly convey 'to 3 significant figures'.
+      Additionally, the instruction adds 'Vastuses kasutatakse koma asemel punkti' which is not in the
+      original and, while clarifying, makes the translation longer and slightly deviates from the source
+      by adding information. The original does not explicitly state to use a decimal point — it assumes
+      it — but the task description requires that the instruction must say explicitly that the answer
+      uses a decimal point. However, the Estonian version incorrectly introduces this as a separate sentence
+      with 'koma asemel', implying a contrast with comma, which is not in the original and may confuse.
+      The correct way would be to integrate it naturally, e.g., 'kasutades punkti kui kümnismärki'. Furthermore,
+      'astendamine' is acceptable but less common; 'astendada arv' would be more natural. The example
+      sentences are grammatically correct but inherit the same issues.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Sinu ülesanne on arv astendada.
+
+
+      Arvuta {base}^{exponent}. Vasta lõplik tulemus kolme tähtsa numbri täpsusega.
+
+      Esita vastus teaduslikus notatsioonis, kasutades ''e''-märki (nt 1.23e+4) ja punkti kümnendmärgina.
+
+      '
+    to: 'Sinu ülesanne on arvu astendamine.
+
+
+      Arvuta {base}^{exponent}. Vasta lõplik tulemus kolme tähtsa numbri täpsusega teaduslikus notatsioonis,
+      kasutades ''e''-märki (nt 1.23e+4).
+
+      '
+    reason: The Estonian draft says 'arv astendada' which means 'a number to exponentiate' but the correct
+      mathematical phrasing should be 'arvu astendamine' or 'astendada arvu'; however, more importantly,
+      the phrase 'arvuta {base}^{exponent}' with circumflex ^ is not natural in Estonian mathematical
+      context — it should use the word 'astmes' or similar, but since the instruction specifies to keep
+      the '^' symbol and placeholders as-is, that part is acceptable. However, the draft adds 'ja punkti
+      kümnendmärgina' (and period as decimal mark), which is not present in the English source and adds
+      extra detail. While this clarification might seem helpful, it alters the instruction by adding information
+      not in the original, violating the requirement that nothing be added or lost. Thus, the instruction
+      is not identical.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Sinu ülesanne on arvu astendamine.
+
+
+  Arvuta {base}^{exponent}. Vasta lõplik tulemus kolme tähtsa numbri täpsusega teaduslikus notatsioonis,
+  kasutades ''e''-märki (nt 1.23e+4).
+
+  '

@@ -1,0 +1,57 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Irish draft adds 'i bhfoirm dheachúil' (in decimal form) which is not in the
+      English source, and the instruction to 'write it with a decimal point' is redundant since decimal
+      notation is standard. The phrase 'scríobh é le ponc deachúil' is unnecessarily explicit and not
+      natural in this context. The English source simply asks for the final answer without specifying
+      format beyond the decimal point in the number itself. The added detail changes the tone and specificity
+      of the instruction, making it less natural and more wordy than a typical teacher would write.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Scríobh an freagra deiridh don fhadhb uimhríochta seo a leanas: {expression}
+      =} two {Scríobh an freagra deiridh don fhadhb uimhríochta seo a leanas: {expression} =} few {Scríobh
+      an freagra deiridh don fhadhb uimhríochta seo a leanas: {expression} =} many {Scríobh an freagra
+      deiridh don fhadhb uimhríochta seo a leanas: {expression} =} other {Scríobh an freagra deiridh don
+      fhadhb uimhríochta seo a leanas: {expression} =}} Tá ort an freagra a scríobh le ponc deachúil.'
+    to: 'Scríobh an freagra deiridh don fhadhb uimhríochta seo a leanas, ag baint úsáide as ponc deachúil:
+      {expression} ='
+    reason: placeholders ['expression', 'n'] != English ['expression'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Scríobh an freagra deiridh don fhadhb uimhríochta seo a leanas, ag baint úsáide as ponc deachúil:
+      {expression} ='
+    to: 'Tabhair an freagra deiridh don fhadhb uimhríochta seo a leanas i bhfoirm dheachúil, agus scríobh
+      é le ponc deachúil: {expression} ='
+    reason: The phrase 'ag baint úsáide as ponc deachúil' (using a decimal point) is not explicit enough
+      about writing the answer with a decimal point; it could be misinterpreted as merely allowing or
+      mentioning the use of a decimal point rather than requiring the answer to be in decimal form. The
+      English original explicitly says 'the answer is written with a decimal point', so the Irish should
+      clearly reflect that the final answer must be presented using a decimal point. Additionally, 'ponc
+      deachúil' is acceptable for 'decimal point', but 'scríobh an freagra deiridh' does not sufficiently
+      emphasize that the answer itself must be in decimal notation. A better phrasing would stress that
+      the answer is to be given in decimal form.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Tabhair an freagra deiridh don fhadhb uimhríochta seo a leanas i bhfoirm dheachúil,
+  agus scríobh é le ponc deachúil: {expression} ='

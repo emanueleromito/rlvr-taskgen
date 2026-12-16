@@ -1,0 +1,48 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The instruction does not explicitly state that the answer must be written with
+      a decimal point, as required. The phrase 'Indica il risultato finale' conveys the general idea but
+      omits the crucial detail about decimal point notation, which is mandatory according to the task
+      description.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Scrivi il risultato finale del seguente problema aritmetico: {expression}
+      =} other {Scrivete il risultato finale del seguente problema aritmetico: {expression} =}} Ricorda
+      di usare il punto decimale nella risposta.'
+    to: 'Calcola il risultato finale del seguente problema aritmetico: {expression} =. Scrivi la risposta
+      utilizzando il punto decimale.'
+    reason: placeholders ['expression', 'n'] != English ['expression'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Calcola il risultato finale del seguente problema aritmetico: {expression} =. Scrivi la risposta
+      utilizzando il punto decimale.'
+    to: 'Indica il risultato finale del seguente problema aritmetico: {expression} ='
+    reason: The Italian draft adds 'Scrivi la risposta utilizzando il punto decimale.' which is not in
+      the English source, making the instruction more explicit than the original. The source only asks
+      to state the final answer, while the draft instructs how to write it. This addition changes the
+      instruction by specifying the format, which was not required in the original. Therefore, the task
+      is not the same.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Indica il risultato finale del seguente problema aritmetico: {expression} ='

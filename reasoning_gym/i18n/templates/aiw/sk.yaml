@@ -1,0 +1,119 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    colleagues_templates[0]: The Slovak sentence 'Okrem týchto ľudí má {male_name} ešte jednu ďalšiu kolegyňu,
+      Matildu...' changes the logic of the original. The original states that Matilda is part of {female_name}'s
+      circle and is a colleague of both {male_name} and {female_name}, but does not say that {male_name}
+      has her in addition to his circle. The phrase 'ešte jednu ďalšiu' (one additional) incorrectly implies
+      she is outside the previously mentioned group around {male_name}, while in fact she is the connecting
+      person already included in both circles. This alters the logical structure needed to solve the riddle.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colleagues_templates[0], siblings_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[1]
+    from: '{female_name} má {num_sisters, plural, one {# sestru} few {# sestry} other {# sestier}} a tiež
+      {num_brothers, plural, one {# brata} few {# bratia} other {# bratov}}. Koľko sestier má brat {male_name}?'
+    to: '{female_name} má {num_sisters, plural, one {# sestru} few {# sestry} other {# sestier}} a tiež
+      {num_brothers, plural, one {# brata} few {# bratov} other {# bratov}}. Koľko sestier má brat {male_name}a?'
+    reason: 'The back-translation shows that the Slovak version incorrectly implies that {male_name} is
+      {female_name}''s brother, but the English original does not state this relationship. The Slovak
+      sentence ''Koľko sestier má brat {male_name}?'' asks about the brother of {male_name}, not about
+      a brother belonging to someone else. However, the English asks about {male_name}''s brother, meaning
+      the brother of {male_name}, which requires the possessive form ''brat {male_name}'' to be correct.
+      But in the example, ''brat John'' is used, which in Slovak grammar would mean ''the brother who
+      is John'', not ''John''s brother''. This is a critical error in meaning: ''brat Johna'' would be
+      needed to mean ''John''s brother''. Since the draft uses ''{male_name}'' without correct possessive
+      declension (should be genitive case), it misrepresents the logic. The phrase ''brat {male_name}''
+      is ungrammatical when {male_name} is a masculine name like John — it must be ''brat Johna'' (genitive).
+      The placeholder does not allow for case inflection, so the construction fails. Thus, the structure
+      is both unnatural and logically incorrect.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: siblings_templates[1]
+    from: '{female_name} má {num_sisters, plural, one {# sestru} few {# sestry} other {# sestier}} a tiež
+      {num_brothers, plural, one {# brata} few {# bratov} other {# bratov}}. Koľko sestier má brat {male_name}a?'
+    to: '{female_name} má {num_sisters, plural, one {# sestru} few {# sestry} other {# sestier}} a tiež
+      {num_brothers, plural, one {# brata} few {# bratov} other {# bratov}}. Koľko sestier má brat {male_name}?'
+    reason: The possessive construction '{male_name}a' in 'brat {male_name}a' is incorrect for standard
+      Slovak. The correct genitive form should be '{male_name}'s brother' translated as 'brat {male_name}',
+      without adding the genitive suffix to the name. In Slovak, foreign names typically do not decline
+      in possessive constructions like this, especially in formal or educational contexts. The example
+      'brat Johna' incorrectly implies that 'John' is declined as if it were a Slovak masculine noun,
+      which is unnatural and misleading. It should be 'brat John' or better, rephrased to 'brat muža menom
+      {male_name}' or kept as 'brat {male_name}' without inflection. This misinflection makes the sentence
+      ungrammatical and confusing.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colleagues_templates[0]
+    from: '{female_name} má {num_male_colleagues_alice_circle, plural, one {# mužského kolegu} few {#
+      mužských kolegov} other {# mužských kolegov}} a tiež {num_female_colleagues_alice_circle, plural,
+      one {# ženskú kolegyňu} few {# ženské kolegyne} other {# ženských kolegýň}}. To sú všetci kolegovia,
+      ktorých {female_name} má. Všetci spomenutí ľudia okolo {female_name} sú navzájom kolegovia. {male_name}
+      má celkovo {num_male_colleagues_bob_circle, plural, one {# mužského kolegu} few {# mužských kolegov}
+      other {# mužských kolegov}} a {num_female_colleagues_bob_circle, plural, one {# ženskú kolegyňu}
+      few {# ženské kolegyne} other {# ženských kolegýň}}. Všetci spomenutí ľudia okolo {male_name} sú
+      navzájom kolegovia. Ľudia v kruhu okolo {male_name} nemajú okrem Matildy žiadnych ďalších kolegov.
+      Matilda je kolegyňa {male_name} a zároveň kolegyňa {female_name}, pričom patrí do kruhu {female_name}.
+      Všetci spomenutí ľudia nemajú okrem už opísanej skupiny žiadnych ďalších kolegov. Koľko ženských
+      kolegýň má Matilda?'
+    to: '{female_name} má {num_male_colleagues_alice_circle, plural, one {# mužského kolegu} few {# mužských
+      kolegov} other {# mužských kolegov}} a tiež {num_female_colleagues_alice_circle, plural, one {#
+      ženskú kolegyňu} few {# ženské kolegyne} other {# ženských kolegýň}}. To sú všetci kolegovia, ktorých
+      {female_name} má. Všetci spomenutí ľudia okolo {female_name} sú navzájom kolegovia. {male_name}
+      má celkovo {num_male_colleagues_bob_circle, plural, one {# mužského kolegu} few {# mužských kolegov}
+      other {# mužských kolegov}} a {num_female_colleagues_bob_circle, plural, one {# ženskú kolegyňu}
+      few {# ženské kolegyne} other {# ženských kolegýň}}. Všetci spomenutí ľudia okolo {male_name} sú
+      navzájom kolegovia. Okrem týchto ľudí má {male_name} ešte jednu ďalšiu kolegyňu, Matildu, ktorá
+      je tiež kolegyňou {female_name} a patrí do jej kruhu. Všetci spomenutí ľudia nemajú okrem už opísanej
+      skupiny žiadnych ďalších kolegov. Koľko ženských kolegýň má Matilda?'
+    reason: The sentence 'Ľudia v kruhu okolo {male_name} nemajú okrem Matildy žiadnych ďalších kolegov.'
+      incorrectly implies that Matilda is *not* one of the colleagues of the people in the circle, but
+      rather an exception *outside* the group. However, the English original states that Matilda *is*
+      part of the circle and *is* a colleague, but she is the only one who also connects to the other
+      group. The Slovak phrasing makes it sound like Matilda is excluded from the set of colleagues, which
+      contradicts the logic. The phrase 'okrem Matildy' (besides Matilda) suggests she is not included
+      among the colleagues, but she should be included. A better phrasing would be 'Ľudia v kruhu okolo
+      {male_name} majú žiadnych ďalších kolegov okrem Matildy' — but even that is ambiguous. The structure
+      fails to convey that Matilda *is* a colleague of {male_name} and also of {female_name}, and that
+      she is the *only additional* colleague beyond the described circles. The logic is distorted, leading
+      to confusion.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+siblings_templates:
+- '{female_name} má {num_brothers, plural, one {# brata} few {# bratia} other {# bratov}} a tiež {num_sisters,
+  plural, one {# sestru} few {# sestry} other {# sestier}}. Koľko sestier má brat {female_name}?'
+- '{female_name} má {num_sisters, plural, one {# sestru} few {# sestry} other {# sestier}} a tiež {num_brothers,
+  plural, one {# brata} few {# bratov} other {# bratov}}. Koľko sestier má brat {male_name}?'
+friends_templates:
+- '{female_name} má {num_male, plural, one {# mužského priateľa} few {# mužských priateľov} other {# mužských
+  priateľov}} a tiež {num_female, plural, one {# ženskú priateľku} few {# ženské priateľky} other {# ženských
+  priateliek}}. Všetci sú priatelia navzájom a nemajú žiadnych ďalších priateľov. Koľko ženských priateliek
+  má {male_name}, mužský priateľ {female_name}?'
+colleagues_templates:
+- '{female_name} má {num_male_colleagues_alice_circle, plural, one {# mužského kolegu} few {# mužských
+  kolegov} other {# mužských kolegov}} a tiež {num_female_colleagues_alice_circle, plural, one {# ženskú
+  kolegyňu} few {# ženské kolegyne} other {# ženských kolegýň}}. To sú všetci kolegovia, ktorých {female_name}
+  má. Všetci spomenutí ľudia okolo {female_name} sú navzájom kolegovia. {male_name} má celkovo {num_male_colleagues_bob_circle,
+  plural, one {# mužského kolegu} few {# mužských kolegov} other {# mužských kolegov}} a {num_female_colleagues_bob_circle,
+  plural, one {# ženskú kolegyňu} few {# ženské kolegyne} other {# ženských kolegýň}}. Všetci spomenutí
+  ľudia okolo {male_name} sú navzájom kolegovia. Okrem týchto ľudí má {male_name} ešte jednu ďalšiu kolegyňu,
+  Matildu, ktorá je tiež kolegyňou {female_name} a patrí do jej kruhu. Všetci spomenutí ľudia nemajú okrem
+  už opísanej skupiny žiadnych ďalších kolegov. Koľko ženských kolegýň má Matilda?'

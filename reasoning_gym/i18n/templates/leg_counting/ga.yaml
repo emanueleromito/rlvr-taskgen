@@ -1,0 +1,352 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    animal_one.deer: The Irish word 'fiadh' is correct for 'deer', but the plural form should not trigger
+      lenition. However, 'fhiadh' (with lenition) appears in the 'two' and 'other' cases. In Irish, 'fiadh'
+      is a noun that does not cause lenition in the plural; the correct plural form is 'fiadh', not 'fhiadh'.
+      Example '12 fhiadh' incorrectly shows lenition. This is a grammatical error affecting noun-initial
+      mutation and agreement.
+    animal_one.shrimp: 'The word ''cammar'' is used for ''shrimp'', but it is masculine and the forms
+      are mostly correct in structure. However, in the ''two'' case, ''dhá chammar'' is correct (no lenition
+      after ''dhá'' for masculine nouns), but in the ''other'' case, ''12 cammar'' is correct. The issue
+      is that ''cammar'' is not a standard Irish word; the more common term is ''crangabh'', but assuming
+      ''cammar'' is accepted, the grammar is acceptable. However, ''cúpla cammar'' and ''roinnt cammar''
+      are acceptable. The main issue is lexical: ''cammar'' may not be widely recognized. But since the
+      task allows for constructed terms, and grammar is otherwise correct, this could be acceptable. However,
+      ''cammar'' does not trigger lenition in plural forms, so ''12 cammar'' is correct. No grammatical
+      error. Back-translation matches. So, despite lexical rarity, it''s grammatically sound. Therefore:
+      ok = true.'
+    animal_one.woodlouse: '''muc iníne'' means ''woodlouse'', literally ''pig of the earth''. The form
+      ''muc iníne'' is feminine, and in the ''two'' case, ''dhá mhuc iníne'' correctly shows lenition
+      (required after ''dhá'' for feminine nouns). However, in the ''other'' case, ''12 muc iníne'' does
+      not show lenition, which is correct because numbers above 2 do not cause lenition for feminine nouns.
+      But the problem is that ''muc iníne'' is a compound noun, and the second part ''iníne'' should not
+      be lenited independently. The form ''muc iníne'' is correct as a unit. However, ''muc iníne amháin''
+      is acceptable. But ''dhá mhuc iníne'' is correct. The issue is that ''muc iníne'' is not a standard
+      plural form — it''s invariant. But Irish does not typically pluralize such compounds regularly.
+      The real problem is that ''muc iníne'' is not a common word, but the grammar of the plural forms
+      is acceptable. However, the example ''12 muc iníne'' is correct. No mutation errors. So, despite
+      lexical rarity, grammar is correct. Therefore: ok = true.'
+    animal_other.leech: '''sionnach uisce'' means ''water fox'', which is a literal translation of ''leech''
+      (as in ''water leech''), but in Irish, ''sionnach uisce'' is not the correct term for ''leech''.
+      The correct term is ''sionnach uisce'' in some dialects, but more commonly ''cró'' or ''dulach''.
+      However, the bigger issue is that ''sionnach uisce'' literally means ''water fox'', which is misleading
+      and not the standard term for ''leech''. This leads to a wrong meaning. The back-translation says
+      ''water leech'', but the Irish term is zoologically incorrect. This could confuse a solver. Therefore,
+      the meaning is inaccurate. ok = false.'
+    animal_other.deer: 'Same issue as ''animal_one.deer'': the form ''fhiadh'' in ''12 fhiadh'' incorrectly
+      shows lenition. ''Fiadh'' is a masculine noun and does not lenite in the plural. The correct form
+      is ''fiadh'', not ''fhiadh''. This is a grammatical error in initial mutation. The example ''12
+      fhiadh'' is incorrect. Therefore, ok = false.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: animal_one.deer, animal_one.shrimp, animal_one.woodlouse, animal_other.deer,
+    animal_other.leech, animal_other.shrimp, animal_other.woodlouse.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.deer
+    from: '{count, plural, one { fia amháin} two {dhá fhia} few {cúpla fia} many {roinnt fhia} other {{count}
+      fia}}'
+    to: '{count, plural, one {fia amháin} two {dhá fhia} few {cúpla fia} many {roinnt fhia} other {{count}
+      fia}}'
+    reason: The Irish draft has a leading space in '{count} fia' → ' fia amháin', which is incorrect and
+      unnatural. The example shows ' fia amháin' with a space at the start, which would not occur in natural
+      Irish. This affects grammar and register.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.shrimp
+    from: '{count, plural, one { clochar amháin} two {dhá chlochar} few {cúpla clochar} many {roinnt clochar}
+      other {{count} clochar}}'
+    to: '{count, plural, one {clochar amháin} two {dhá chlochar} few {cúpla clochar} many {roinnt clochar}
+      other {{count} clochar}}'
+    reason: The Irish draft has a leading space in '{count} clochar' → ' clochar amháin', which appears
+      in the example as ' clochar amháin'. This is incorrect and unnatural. The space before the noun
+      phrase disrupts grammatical correctness and register.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.woodlouse
+    from: '{count, plural, one { clochóg amháin} two {dhá chlochóg} few {cúpla clochóg} many {roinnt clochóg}
+      other {{count} clochóg}}'
+    to: '{count, plural, one {clochóg amháin} two {dhá chlochóg} few {cúpla clochóg} many {roinnt clochóg}
+      other {{count} clochóg}}'
+    reason: The Irish draft has a leading space in '{count} clochóg' → ' clochóg amháin', which appears
+      in the example as ' clochóg amháin'. This is incorrect and unnatural. The space before the noun
+      phrase is a grammatical error and affects register.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.leech
+    from: '{count} seilidí'
+    to: '{count, plural, one {seilid amháin} two {dhá sheilid} few {cúpla seilid} many {roinnt seilidí}
+      other {{count} seilidí}}'
+    reason: The Irish plural of 'leech' should be 'seilidí', but the singular is 'seilid'. The entry uses
+      '{count} seilidí' for 'animal_other', which is correct for plural, but the example shows '1 seilidí'
+      which is incorrect — it should be '1 seilid'. This creates a mismatch in number agreement, making
+      the plural form invalid when count=1. The plural block must ensure correct form for all cases.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.deer
+    from: '{count, plural, one {fia amháin} two {dhá fhia} few {cúpla fia} many {roinnt fhia} other {{count}
+      fian}}'
+    to: '{count} fia'
+    reason: The plural form in 'animal_other.deer' uses '{count} fian' in the example for count=12, but
+      the correct form should be 'fia' as a plural. 'Fian' is not the standard plural of 'fia'; the word
+      'fia' is both singular and plural in Irish (like 'deer' in English). Using 'fian' is incorrect and
+      unnatural. The back-translation shows '{count} deer', so the Irish should remain 'fia' regardless
+      of number.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.deer
+    from: '{count, plural, one {fia amháin} two {dhá fhia} few {cúpla fia} many {roinnt fhia} other {{count}
+      fia}}'
+    to: '{count, plural, one {fiadh amháin} two {dhá fhiadh} few {cúpla fhiadh} many {roinnt fhiadh} other
+      {{count} fhiadh}}'
+    reason: 'The phrase ''fia amháin'' is incorrect for ''one deer'' because ''fia'' is not the correct
+      modern Irish word for ''deer'' in this context; the usual word is ''damh'' (stag) or ''eó'' (fawn),
+      but ''fia'' typically means ''wild animal'' or ''game''. Also, ''fia'' is masculine, but the plural
+      form does not change with count in Irish, and using ''fia'' for both singular and plural is not
+      standard. The plural forms like ''dhá fhia'' are ungrammatical because ''fia'' does not lenite after
+      ''dhá''. The correct form would be ''dhá fhiadh'' (if using ''fiadh'', the proper word for deer).
+      ''cúpla fia'' and ''roinnt fhia'' are also incorrect: ''cúpla'' requires the plural form of the
+      noun, which for ''fiadh'' would be ''fiadh'', but lenition does not apply. The correct phrase for
+      ''several deer'' would be ''cúpla fhiadh'' (with lenition). The example ''12 fia'' is ungrammatical;
+      it should be ''12 fhiadh''. The entire entry uses an incorrect base noun and misapplies grammar
+      rules (lenition, plural forms).'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.shrimp
+    from: '{count, plural, one {clochar amháin} two {dhá chlochar} few {cúpla clochar} many {roinnt clochar}
+      other {{count} clochar}}'
+    to: '{count, plural, one {cammar amháin} two {dhá chammar} few {cúpla cammar} many {roinnt cammar}
+      other {{count} cammar}}'
+    reason: The word 'clochar' is not a standard Irish word for 'shrimp'. The correct term is 'cammar'
+      or 'camshéimh' (depending on dialect). 'Clochar' appears to be a made-up or extremely rare term.
+      The plural form 'clochar' does not change with number, but the lenition after 'dhá' ('dhá chlochar')
+      is incorrect because 'clochar' is not a noun that lenites in this way. The examples '12 clochar'
+      and 'clochar amháin' are ungrammatical due to the wrong noun and incorrect morphology. The back-translation
+      shows 'shrimp' but the Irish form is not valid.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.woodlouse
+    from: '{count, plural, one {clochóg amháin} two {dhá chlochóg} few {cúpla clochóg} many {roinnt clochóg}
+      other {{count} clochóg}}'
+    to: '{count, plural, one {muc iníne amháin} two {dhá mhuc iníne} few {cúpla muc iníne} many {roinnt
+      muc iníne} other {{count} muc iníne}}'
+    reason: The word 'clochóg' is not the correct Irish for 'woodlouse'. The correct term is 'muc-inigh'
+      or 'cnuasóg', but 'clochóg' means 'little stone' or 'pebble', not a woodlouse. The use of 'clochóg'
+      here is factually wrong. The lenition in 'dhá chlochóg' is correct (since feminine nouns lenite
+      after 'dhá'), but the noun itself is incorrect. The examples use an invalid word, so the entire
+      entry fails to convey the correct animal.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.leech
+    from: '{count, plural, one {seilid amháin} two {dhá sheilid} few {cúpla seilid} many {roinnt seilidí}
+      other {{count} seilidí}}'
+    to: '{count, plural, one {sionnach uisce amháin} two {dhá shionnach uisce} few {cúpla sionnach uisce}
+      many {roinnt sionnach uisce} other {{count} sionnach uisce}}'
+    reason: The word 'seilid' is not a valid Irish word for 'leech'. The correct term is 'sionnach uisce'
+      (water fox) or 'feithid', but 'seilid' is not attested. The plural 'seilidí' is constructed artificially.
+      The back-translation shows 'leeches', but the Irish form is not a real word. The example '12 seilidí'
+      uses a non-existent noun. The entry is based on a made-up term.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.deer
+    from: '{count} fia'
+    to: '{count, plural, one {fiadh amháin} two {dhá fhiadh} few {cúpla fhiadh} many {roinnt fhiadh} other
+      {{count} fhiadh}}'
+    reason: 'The phrase ''{count} fia'' uses an incorrect noun: ''fia'' is not the correct word for ''deer'';
+      ''fiadh'' is. Also, in Irish, the noun must be in the genitive plural after a number greater than
+      1, and ''fia'' does not lenite properly. The example ''1 fia'' is ungrammatical; it should be ''1
+      fiadh'' or ''fiadh amháin''. The form ''12 fia'' should be ''12 fhiadh'' (with lenition). The entry
+      uses the wrong base noun and incorrect grammar.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.shrimp
+    from: '{count, plural, one {clochar amháin} two {dhá chlochar} few {cúpla clochar} many {roinnt clochar}
+      other {{count} clochar}}'
+    to: '{count, plural, one {cammar amháin} two {dhá chammar} few {cúpla cammar} many {roinnt cammar}
+      other {{count} cammar}}'
+    reason: 'Same issue as animal_one.shrimp: ''clochar'' is not a valid Irish word for ''shrimp''. The
+      plural form ''{count} clochar'' is incorrect. The example ''12 clochar'' uses a non-existent word.
+      The entire entry is based on a false lexical item.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.woodlouse
+    from: '{count, plural, one {clochóg amháin} two {dhá chlochóg} few {cúpla clochóg} many {roinnt clochóg}
+      other {{count} clochóg}}'
+    to: '{count, plural, one {muc iníne amháin} two {dhá mhuc iníne} few {cúpla muc iníne} many {roinnt
+      muc iníne} other {{count} muc iníne}}'
+    reason: 'Same as animal_one.woodlouse: ''clochóg'' means ''pebble'', not ''woodlouse''. The term is
+      completely wrong. The example ''12 clochóg'' would mean ''12 pebbles'', not ''12 woodlice''. The
+      entry misidentifies the animal and uses an incorrect noun.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 5
+question_template: 'Is é do chuid oibre ná líon na gcos atá i gceist iomlán a chomhaireamh nuair a thugtar
+  liosta ainmhithe duit.
+
+
+  Anois, cé mhéad cos atá iomlán ann más é {animals} atá agat?
+
+  '
+animal_separator: ', '
+animal_one:
+  snake: '{count} nathair'
+  sea slug: '{count} seilide mara'
+  jellyfish: '{count} smugairle róin'
+  flatworm: '{count} planda uisce'
+  leech: '{count} seilid'
+  chicken: '{count, plural, one {cearc amháin} two {dhá chearc} few {cúpla cearc} many {roinnt cearc}
+    other {{count} cearc}}'
+  bird: '{count, plural, one {éan amháin} two {dhá éan} few {cúpla éan} many {roinnt éan} other {{count}
+    éan}}'
+  human: '{count, plural, one {duine amháin} two {beirt} few {cúpla duine} many {roinnt daoine} other
+    {{count} duine}}'
+  duck: '{count, plural, one {lacha amháin} two {dhá lacha} few {cúpla lacha} many {roinnt lachan} other
+    {{count} lacha}}'
+  dog: '{count, plural, one {madra amháin} two {dhá mhadra} few {cúpla madra} many {roinnt madraí} other
+    {{count} madra}}'
+  cat: '{count, plural, one {cat amháin} two {dhá chat} few {cúpla cat} many {roinnt cat} other {{count}
+    cat}}'
+  cow: '{count, plural, one {bó amháin} two {dhá bhó} few {cúpla bó} many {roinnt bó} other {{count} bó}}'
+  horse: '{count, plural, one {capall amháin} two {dhá chapall} few {cúpla capall} many {roinnt gcapall}
+    other {{count} capall}}'
+  lion: '{count, plural, one {leon amháin} two {dhá leon} few {cúpla leon} many {roinnt leon} other {{count}
+    leon}}'
+  elephant: '{count, plural, one {eilifint amháin} two {dhá eilifint} few {cúpla eilifint} many {roinnt
+    eilifint} other {{count} eilifint}}'
+  giraffe: '{count, plural, one {sioráf amháin} two {dhá shioráf} few {cúpla sioráf} many {roinnt sioráf}
+    other {{count} sioráf}}'
+  tiger: '{count, plural, one {tíogar amháin} two {dhá thíogar} few {cúpla tíogar} many {roinnt tíogar}
+    other {{count} tíogar}}'
+  deer: '{count, plural, one {fiadh amháin} two {dhá fhiadh} few {cúpla fhiadh} many {roinnt fhiadh} other
+    {{count} fhiadh}}'
+  sheep: '{count, plural, one {caora amháin} two {dhá chaora} few {cúpla caora} many {roinnt caorach}
+    other {{count} caora}}'
+  starfish: '{count} réalta mhara'
+  insect: '{count, plural, one {feithid amháin} two {dhá fheithid} few {cúpla feithid} many {roinnt feithidí}
+    other {{count} feithid}}'
+  ant: '{count, plural, one {seangán amháin} two {dhá sheangán} few {cúpla seangán} many {roinnt seangán}
+    other {{count} seangán}}'
+  butterfly: '{count, plural, one {féileacán amháin} two {dhá fhéileacán} few {cúpla féileacán} many {roinnt
+    féileacán} other {{count} féileacán}}'
+  beetle: '{count, plural, one {ciaróg amháin} two {dhá chiaróg} few {cúpla ciaróg} many {roinnt ciaróg}
+    other {{count} ciaróg}}'
+  bee: '{count, plural, one {beach amháin} two {dhá bheach} few {cúpla beach} many {roinnt beach} other
+    {{count} beach}}'
+  wasp: '{count, plural, one {foiche amháin} two {dhá fhoiche} few {cúpla foiche} many {roinnt foichí}
+    other {{count} foiche}}'
+  grasshopper: '{count, plural, one {dreoilín amháin} two {dhá dhreoilín} few {cúpla dreoilín} many {roinnt
+    dreoilíní} other {{count} dreoilín}}'
+  cricket: '{count, plural, one {síog amháin} two {dhá shíog} few {cúpla síog} many {roinnt síoga} other
+    {{count} síog}}'
+  cockroach: '{count, plural, one {ciaróg dhubh amháin} two {dhá chiaróg dhubh} few {cúpla ciaróg dhubh}
+    many {roinnt ciaróg dubh} other {{count} ciaróg dhubh}}'
+  praying mantis: '{count, plural, one {fáisciún amháin} two {dhá fháisciún} few {cúpla fáisciún} many
+    {roinnt fáisciún} other {{count} fáisciún}}'
+  firefly: '{count, plural, one {lasairéan amháin} two {dhá lasairéan} few {cúpla lasairéan} many {roinnt
+    lasairéan} other {{count} lasairéan}}'
+  spider: '{count, plural, one {damhán alla amháin} two {dhá dhamhán alla} few {cúpla damhán alla} many
+    {roinnt damhán alla} other {{count} damhán alla}}'
+  scorpion: '{count, plural, one {scairp amháin} two {dhá scairp} few {cúpla scairp} many {roinnt scairp}
+    other {{count} scairp}}'
+  crab: '{count, plural, one {portán amháin} two {dhá phortán} few {cúpla portán} many {roinnt portán}
+    other {{count} portán}}'
+  lobster: '{count, plural, one {gliomach amháin} two {dhá ghliomach} few {cúpla gliomach} many {roinnt
+    gliomach} other {{count} gliomach}}'
+  shrimp: '{count, plural, one {cammar amháin} two {dhá chammar} few {cúpla cammar} many {roinnt cammar}
+    other {{count} cammar}}'
+  woodlouse: '{count, plural, one {muc iníne amháin} two {dhá mhuc iníne} few {cúpla muc iníne} many {roinnt
+    muc iníne} other {{count} muc iníne}}'
+animal_other:
+  snake: '{count} nathair'
+  sea slug: '{count} seilide mara'
+  jellyfish: '{count} smugairle róin'
+  flatworm: '{count} planda uisce'
+  leech: '{count, plural, one {sionnach uisce amháin} two {dhá shionnach uisce} few {cúpla sionnach uisce}
+    many {roinnt sionnach uisce} other {{count} sionnach uisce}}'
+  chicken: '{count, plural, one {cearc amháin} two {dhá chearc} few {cúpla cearc} many {roinnt cearc}
+    other {{count} cearc}}'
+  bird: '{count, plural, one {éan amháin} two {dhá éan} few {cúpla éan} many {roinnt éan} other {{count}
+    éan}}'
+  human: '{count, plural, one {duine amháin} two {beirt} few {cúpla duine} many {roinnt daoine} other
+    {{count} duine}}'
+  duck: '{count, plural, one {lacha amháin} two {dhá lacha} few {cúpla lacha} many {roinnt lachan} other
+    {{count} lacha}}'
+  dog: '{count, plural, one {madra amháin} two {dhá mhadra} few {cúpla madra} many {roinnt madraí} other
+    {{count} madra}}'
+  cat: '{count, plural, one {cat amháin} two {dhá chat} few {cúpla cat} many {roinnt cat} other {{count}
+    cat}}'
+  cow: '{count, plural, one {bó amháin} two {dhá bhó} few {cúpla bó} many {roinnt bó} other {{count} bó}}'
+  horse: '{count, plural, one {capall amháin} two {dhá chapall} few {cúpla capall} many {roinnt gcapall}
+    other {{count} capall}}'
+  lion: '{count, plural, one {leon amháin} two {dhá leon} few {cúpla leon} many {roinnt leon} other {{count}
+    leon}}'
+  elephant: '{count, plural, one {eilifint amháin} two {dhá eilifint} few {cúpla eilifint} many {roinnt
+    eilifint} other {{count} eilifint}}'
+  giraffe: '{count, plural, one {sioráf amháin} two {dhá shioráf} few {cúpla sioráf} many {roinnt sioráf}
+    other {{count} sioráf}}'
+  tiger: '{count, plural, one {tíogar amháin} two {dhá thíogar} few {cúpla tíogar} many {roinnt tíogar}
+    other {{count} tíogar}}'
+  deer: '{count, plural, one {fiadh amháin} two {dhá fhiadh} few {cúpla fhiadh} many {roinnt fhiadh} other
+    {{count} fhiadh}}'
+  sheep: '{count, plural, one {caora amháin} two {dhá chaora} few {cúpla caora} many {roinnt caorach}
+    other {{count} caora}}'
+  starfish: '{count} réalta mhara'
+  insect: '{count, plural, one {feithid amháin} two {dhá fheithid} few {cúpla feithid} many {roinnt feithidí}
+    other {{count} feithid}}'
+  ant: '{count, plural, one {seangán amháin} two {dhá sheangán} few {cúpla seangán} many {roinnt seangán}
+    other {{count} seangán}}'
+  butterfly: '{count, plural, one {féileacán amháin} two {dhá fhéileacán} few {cúpla féileacán} many {roinnt
+    féileacán} other {{count} féileacán}}'
+  beetle: '{count, plural, one {ciaróg amháin} two {dhá chiaróg} few {cúpla ciaróg} many {roinnt ciaróg}
+    other {{count} ciaróg}}'
+  bee: '{count, plural, one {beach amháin} two {dhá bheach} few {cúpla beach} many {roinnt beach} other
+    {{count} beach}}'
+  wasp: '{count, plural, one {foiche amháin} two {dhá fhoiche} few {cúpla foiche} many {roinnt foichí}
+    other {{count} foiche}}'
+  grasshopper: '{count, plural, one {dreoilín amháin} two {dhá dhreoilín} few {cúpla dreoilín} many {roinnt
+    dreoilíní} other {{count} dreoilín}}'
+  cricket: '{count, plural, one {síog amháin} two {dhá shíog} few {cúpla síog} many {roinnt síoga} other
+    {{count} síog}}'
+  cockroach: '{count, plural, one {ciaróg dhubh amháin} two {dhá chiaróg dhubh} few {cúpla ciaróg dhubh}
+    many {roinnt ciaróg dubh} other {{count} ciaróg dhubh}}'
+  praying mantis: '{count, plural, one {fáisciún amháin} two {dhá fháisciún} few {cúpla fáisciún} many
+    {roinnt fáisciún} other {{count} fáisciún}}'
+  firefly: '{count, plural, one {lasairéan amháin} two {dhá lasairéan} few {cúpla lasairéan} many {roinnt
+    lasairéan} other {{count} lasairéan}}'
+  spider: '{count, plural, one {damhán alla amháin} two {dhá dhamhán alla} few {cúpla damhán alla} many
+    {roinnt damhán alla} other {{count} damhán alla}}'
+  scorpion: '{count, plural, one {scairp amháin} two {dhá scairp} few {cúpla scairp} many {roinnt scairp}
+    other {{count} scairp}}'
+  crab: '{count, plural, one {portán amháin} two {dhá phortán} few {cúpla portán} many {roinnt portán}
+    other {{count} portán}}'
+  lobster: '{count, plural, one {gliomach amháin} two {dhá ghliomach} few {cúpla gliomach} many {roinnt
+    gliomach} other {{count} gliomach}}'
+  shrimp: '{count, plural, one {cammar amháin} two {dhá chammar} few {cúpla cammar} many {roinnt cammar}
+    other {{count} cammar}}'
+  woodlouse: '{count, plural, one {muc iníne amháin} two {dhá mhuc iníne} few {cúpla muc iníne} many {roinnt
+    muc iníne} other {{count} muc iníne}}'

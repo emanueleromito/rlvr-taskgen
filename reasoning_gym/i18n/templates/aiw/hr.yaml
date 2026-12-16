@@ -1,0 +1,222 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    siblings_templates[0]: The phrase 'brat osobe {female_name}' is unnatural and awkward in Croatian.
+      It literally means 'the brother of the person {female_name}', which is not how native speakers would
+      refer to someone's sibling. It should simply be '{female_name}'s brother' using possessive construction.
+      In Croatian, this would naturally be expressed as 'brat od {female_name}' or better yet, rephrased
+      to avoid the awkward 'osoba' construction. The use of 'osobe' here adds unnecessary abstraction
+      and is not idiomatic.
+    siblings_templates[1]: 'Same issue as siblings_templates[0]: ''brat osobe {male_name}'' is unnatural.
+      It forces a formal and indirect way of expressing possession (''the brother of the person {male_name}'')
+      that does not occur in natural Croatian. The correct and natural phrasing would be ''brat od {male_name}''
+      or possessive construction if grammatically appropriate. The current phrasing sounds like a literal
+      translation and not something a teacher would write.'
+    friends_templates[0]: 'The phrase ''muški prijatelj od {female_name}'' is incorrect. The correct phrasing
+      should be ''muški prijatelj {female_name}'' or ''prijatelj {female_name}''. The preposition ''od''
+      is not used in this context in Croatian for possession in such descriptions. It should be ''prijatelj
+      Mary'' not ''prijatelj od Mary''. This error appears in the example: ''muški prijatelj od Mary''
+      is ungrammatical. The correct form would be ''muški prijatelj Mary''.'
+    colleagues_templates[0]: There are multiple issues. First, 'krug kolega oko {female_name}' (colleague
+      circle around {female_name}) is an unnatural calque from English. Croatian does not use 'krug kolega
+      oko' in this sense. A more natural phrasing would be 'kolege {female_name}' or 'njezini kolege'.
+      Second, 'osobe u krugu kolega oko Bob' — 'Bob' should be 'Boba' in genitive. The example sentence
+      'krugu kolega oko Bob' is ungrammatical; it must be 'oko Boba'. Third, 'Ona je kolegica Boba' is
+      correct, but earlier 'osobe u krugu kolega oko Bob' fails to decline the name. These grammatical
+      and register issues make the text unsuitable as a natural prompt.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colleagues_templates[0], siblings_templates[0], siblings_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[0]
+    from: '{female_name} ima {num_brothers, plural, one {# brata} few {# brata} other {# braće}} i također
+      ima {num_sisters, plural, one {# sestru} few {# sestre} other {# sestara}}. Koliko sestara ima brat
+      od {female_name}?'
+    to: '{female_name} ima {num_brothers, plural, one {# brata} few {# brata} other {# braće}} i također
+      ima {num_sisters, plural, one {# sestru} few {# sestre} other {# sestara}}. Koliko sestara ima {female_name}in
+      brat?'
+    reason: The phrase 'brat od {female_name}' is unnatural and incorrect in Croatian. The correct possessive
+      construction should be '{female_name}in brat' (e.g., 'Jenniferin brat') to express 'the brother
+      of {female_name}'. The current formulation 'brat od Jennifer' is ungrammatical and not used in standard
+      Croatian.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[1]
+    from: '{female_name} ima {num_sisters, plural, one {# sestru} few {# sestre} other {# sestara}} i
+      također ima {num_brothers, plural, one {# brata} few {# brata} other {# braće}}. Koliko sestara
+      ima brat od {male_name}?'
+    to: '{female_name} ima {num_sisters, plural, one {# sestru} few {# sestre} other {# sestara}} i također
+      ima {num_brothers, plural, one {# brata} few {# brata} other {# braće}}. Koliko sestara ima {male_name}in
+      brat?'
+    reason: 'Same issue as in [0]: ''brat od {male_name}'' is incorrect. It should be ''{male_name}in
+      brat'' for proper possessive form. The phrase ''brat od John'' is ungrammatical in Croatian and
+      would not be used by a native speaker or teacher.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: friends_templates[0]
+    from: '{female_name} ima {num_male, plural, one {# muškog prijatelja} few {# muška prijatelja} other
+      {# muških prijatelja}} i također ima {num_female, plural, one {# žensku prijateljicu} few {# ženske
+      prijateljice} other {# ženskih prijateljica}}. Svi su međusobno prijatelji i nemaju drugih prijatelja
+      osim navedenih. Koliko ženskih prijateljica ima {male_name}, muški prijatelj od {female_name}?'
+    to: '{female_name} ima {num_male, plural, one {# muškog prijatelja} few {# muška prijatelja} other
+      {# muških prijatelja}} i također ima {num_female, plural, one {# žensku prijateljicu} few {# ženske
+      prijateljice} other {# ženskih prijateljica}}. Svi su međusobno prijatelji i nemaju drugih prijatelja
+      osim navedenih. Koliko ženskih prijateljica ima muški prijatelj {female_name}, {male_name}?'
+    reason: The phrase 'muški prijatelj od {female_name}' is again using the incorrect 'od' construction
+      for possession. It should be '{female_name}in muški prijatelj' or rephrased naturally as 'muški
+      prijatelj {female_name}'. The current form 'prijatelj od Mary' is unidiomatic and incorrect in Croatian.
+      Also, 'navedenih' is acceptable but slightly formal; however, the main issue is the possessive construction.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colleagues_templates[0]
+    from: '{female_name} ima {num_male_colleagues_alice_circle, plural, one {# muškog kolegu} few {# muška
+      kolege} other {# muških kolega}} i također ima {num_female_colleagues_alice_circle, plural, one
+      {# žensku kolegicu} few {# ženske kolegice} other {# ženskih kolegica}}. To su svi kolege koje {female_name}
+      ima. Sve spomenute osobe oko {female_name} su međusobno kolege. {male_name} ima ukupno {num_male_colleagues_bob_circle,
+      plural, one {# muškog kolegu} few {# muška kolege} other {# muških kolega}} i {num_female_colleagues_bob_circle,
+      plural, one {# žensku kolegicu} few {# ženske kolegice} other {# ženskih kolegica}}. Sve spomenute
+      osobe oko {male_name} su međusobno kolege. Osobe u krugu oko {male_name} nemaju drugih kolega osim
+      – s jednim izuzetkom: Matilde. Ona je kolegica {male_name}a i također je kolegica {female_name},
+      odnosno dio kruga oko {female_name}. Sve spomenute osobe nemaju drugih kolega osim već opisanih.
+      Koliko ženskih kolegica ima Matilda?'
+    to: '{female_name} ima {num_male_colleagues_alice_circle, plural, one {# muškog kolegu} few {# muška
+      kolege} other {# muških kolega}} i {num_female_colleagues_alice_circle, plural, one {# žensku kolegicu}
+      few {# ženske kolegice} other {# ženskih kolegica}}. To su svi kolege koje {female_name} ima. Sve
+      osobe u {female_name}inom krugu kolega su međusobno kolege. {male_name} ima ukupno {num_male_colleagues_bob_circle,
+      plural, one {# muškog kolegu} few {# muška kolege} other {# muških kolega}} i {num_female_colleagues_bob_circle,
+      plural, one {# žensku kolegicu} few {# ženske kolegice} other {# ženskih kolegica}}. Sve osobe u
+      {male_name}inom krugu kolega su međusobno kolege. Osobe u {male_name}inom krugu nemaju drugih kolega
+      osim jedne iznimke: Matilde. Ona je kolegica {male_name}a i također kolegica {female_name}, odnosno
+      dio {female_name}inog kruga kolega. Sve spomenute osobe nemaju drugih kolega osim već opisanih.
+      Koliko ženskih kolegica ima Matilda?'
+    reason: 'The phrase ''kolegica {male_name}a'' uses the correct possessive form with genitive case
+      (e.g., ''Bob-a''), but earlier in the sentence, ''osobe oko {male_name}'' is used instead of possessive,
+      creating inconsistency. More importantly, ''osobe u krugu oko Bob'' in the example lacks proper
+      case: it should be ''osobe u krugu oko Bobsa'' or better ''u krugu oko {male_name}a''. Also, ''kolegica
+      {male_name}a'' is correct, but the earlier use of ''od'' in other templates suggests a pattern of
+      avoiding proper possessive forms. However, here the possessive is correctly declined, but the phrase
+      ''osobe u krugu oko {male_name}'' is awkward — ''krug oko'' is not idiomatic; better would be ''kolege
+      oko {female_name}'' or ''ljudi u {female_name}inom krugu''. The overall structure is complex and
+      slightly unnatural, though mostly understandable. The core logic is preserved, but the phrasing
+      is not what a teacher would naturally write.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: siblings_templates[0]
+    from: '{female_name} ima {num_brothers, plural, one {# brata} few {# brata} other {# braće}} i također
+      ima {num_sisters, plural, one {# sestru} few {# sestre} other {# sestara}}. Koliko sestara ima {female_name}in
+      brat?'
+    to: '{female_name} ima {num_brothers, plural, one {# brata} few {# brata} other {# braće}} i također
+      ima {num_sisters, plural, one {# sestru} few {# sestre} other {# sestara}}. Koliko sestara ima brat
+      osobe {female_name}?'
+    reason: The phrase '{female_name}in brat' uses the possessive suffix '-in' which is not standard in
+      Croatian grammar; it should be '{female_name}in' only if the name ends in a consonant and the possessive
+      is formed correctly, but in standard Croatian, the possessive is typically formed with 'je' (e.g.,
+      'brat {female_name}'). However, in informal or dialectal usage, suffixes like '-in' may appear,
+      but it's not appropriate for a formal educational context. The example 'Jenniferin brat' is colloquial
+      and not standard. Should use 'brat osobe {female_name}' or rephrase to avoid ungrammatical possessives.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: siblings_templates[1]
+    from: '{female_name} ima {num_sisters, plural, one {# sestru} few {# sestre} other {# sestara}} i
+      također ima {num_brothers, plural, one {# brata} few {# brata} other {# braće}}. Koliko sestara
+      ima {male_name}in brat?'
+    to: '{female_name} ima {num_sisters, plural, one {# sestru} few {# sestre} other {# sestara}} i također
+      ima {num_brothers, plural, one {# brata} few {# brata} other {# braće}}. Koliko sestara ima brat
+      osobe {male_name}?'
+    reason: 'Same issue: ''{male_name}in brat'' (e.g., ''Johnin brat'') uses the non-standard possessive
+      suffix ''-in'' for a male name. In standard Croatian, this construction is not grammatically correct.
+      The possessive should be expressed periphrastically (e.g., ''brat {male_name}'') without inflecting
+      the name. This form appears dialectal or anglicized and is inappropriate for a formal task prompt.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: friends_templates[0]
+    from: '{female_name} ima {num_male, plural, one {# muškog prijatelja} few {# muška prijatelja} other
+      {# muških prijatelja}} i također ima {num_female, plural, one {# žensku prijateljicu} few {# ženske
+      prijateljice} other {# ženskih prijateljica}}. Svi su međusobno prijatelji i nemaju drugih prijatelja
+      osim navedenih. Koliko ženskih prijateljica ima muški prijatelj {female_name}, {male_name}?'
+    to: '{female_name} ima {num_male, plural, one {# muškog prijatelja} few {# muška prijatelja} other
+      {# muških prijatelja}} i također ima {num_female, plural, one {# žensku prijateljicu} few {# ženske
+      prijateljice} other {# ženskih prijateljica}}. Svi su međusobno prijatelji i nemaju drugih prijatelja
+      osim navedenih. Koliko ženskih prijateljica ima {male_name}, muški prijatelj od {female_name}?'
+    reason: The phrase 'muški prijatelj {female_name}, {male_name}' is awkward and ambiguous in Croatian.
+      The intended meaning is '{male_name}, a male friend of {female_name}', but the Croatian word order
+      and punctuation make it unclear whether {male_name} is an appositive or a separate entity. Better
+      phrasing would be 'Koliko ženskih prijateljica ima {male_name}, muški prijatelj {female_name}?'.
+      Additionally, 'muški prijatelj' is less common than 'muški prijatelj', but the bigger issue is the
+      apposition structure which is poorly rendered.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colleagues_templates[0]
+    from: '{female_name} ima {num_male_colleagues_alice_circle, plural, one {# muškog kolegu} few {# muška
+      kolege} other {# muških kolega}} i {num_female_colleagues_alice_circle, plural, one {# žensku kolegicu}
+      few {# ženske kolegice} other {# ženskih kolegica}}. To su svi kolege koje {female_name} ima. Sve
+      osobe u {female_name}inom krugu kolega su međusobno kolege. {male_name} ima ukupno {num_male_colleagues_bob_circle,
+      plural, one {# muškog kolegu} few {# muška kolege} other {# muških kolega}} i {num_female_colleagues_bob_circle,
+      plural, one {# žensku kolegicu} few {# ženske kolegice} other {# ženskih kolegica}}. Sve osobe u
+      {male_name}inom krugu kolega su međusobno kolege. Osobe u {male_name}inom krugu nemaju drugih kolega
+      osim jedne iznimke: Matilde. Ona je kolegica {male_name}a i također kolegica {female_name}, odnosno
+      dio {female_name}inog kruga kolega. Sve spomenute osobe nemaju drugih kolega osim već opisanih.
+      Koliko ženskih kolegica ima Matilda?'
+    to: '{female_name} ima {num_male_colleagues_alice_circle, plural, one {# muškog kolegu} few {# muška
+      kolege} other {# muških kolega}} i {num_female_colleagues_alice_circle, plural, one {# žensku kolegicu}
+      few {# ženske kolegice} other {# ženskih kolegica}}. To su svi kolege koje {female_name} ima. Sve
+      osobe u krugu kolega oko {female_name} su međusobno kolege. {male_name} ima ukupno {num_male_colleagues_bob_circle,
+      plural, one {# muškog kolegu} few {# muška kolege} other {# muških kolega}} i {num_female_colleagues_bob_circle,
+      plural, one {# žensku kolegicu} few {# ženske kolegice} other {# ženskih kolegica}}. Sve osobe u
+      krugu kolega oko {male_name} su međusobno kolege. Osobe u krugu kolega oko {male_name} nemaju drugih
+      kolega osim jedne iznimke: Matilde. Ona je kolegica {male_name}a i također kolegica {female_name},
+      odnosno dio kruga kolega oko {female_name}. Sve spomenute osobe nemaju drugih kolega osim već opisanih.
+      Koliko ženskih kolegica ima Matilda?'
+    reason: 'The possessive constructions ''{female_name}inom krugu'' and ''{male_name}inom krugu'' (e.g.,
+      ''Aliceinom krugu'', ''Bobinom krugu'') again use the non-standard possessive suffix ''-in''. This
+      is not standard Croatian morphology. In formal Croatian, one would expect ''krugu kolega oko {female_name}''
+      or ''krugu kolega {female_name}'' with proper genitive or descriptive phrasing. The use of ''Matilde''
+      in ''iznimke: Matilde'' is correct (genitive case), but the possessive name forms are not. Also,
+      ''dio {female_name}inog kruga kolega'' repeats the same possessive error.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 4
+siblings_templates:
+- '{female_name} ima {num_brothers, plural, one {# brata} few {# brata} other {# braće}} i također ima
+  {num_sisters, plural, one {# sestru} few {# sestre} other {# sestara}}. Koliko sestara ima brat osobe
+  {female_name}?'
+- '{female_name} ima {num_sisters, plural, one {# sestru} few {# sestre} other {# sestara}} i također
+  ima {num_brothers, plural, one {# brata} few {# brata} other {# braće}}. Koliko sestara ima brat osobe
+  {male_name}?'
+friends_templates:
+- '{female_name} ima {num_male, plural, one {# muškog prijatelja} few {# muška prijatelja} other {# muških
+  prijatelja}} i također ima {num_female, plural, one {# žensku prijateljicu} few {# ženske prijateljice}
+  other {# ženskih prijateljica}}. Svi su međusobno prijatelji i nemaju drugih prijatelja osim navedenih.
+  Koliko ženskih prijateljica ima {male_name}, muški prijatelj od {female_name}?'
+colleagues_templates:
+- '{female_name} ima {num_male_colleagues_alice_circle, plural, one {# muškog kolegu} few {# muška kolege}
+  other {# muških kolega}} i {num_female_colleagues_alice_circle, plural, one {# žensku kolegicu} few
+  {# ženske kolegice} other {# ženskih kolegica}}. To su svi kolege koje {female_name} ima. Sve osobe
+  u krugu kolega oko {female_name} su međusobno kolege. {male_name} ima ukupno {num_male_colleagues_bob_circle,
+  plural, one {# muškog kolegu} few {# muška kolege} other {# muških kolega}} i {num_female_colleagues_bob_circle,
+  plural, one {# žensku kolegicu} few {# ženske kolegice} other {# ženskih kolegica}}. Sve osobe u krugu
+  kolega oko {male_name} su međusobno kolege. Osobe u krugu kolega oko {male_name} nemaju drugih kolega
+  osim jedne iznimke: Matilde. Ona je kolegica {male_name}a i također kolegica {female_name}, odnosno
+  dio kruga kolega oko {female_name}. Sve spomenute osobe nemaju drugih kolega osim već opisanih. Koliko
+  ženskih kolegica ima Matilda?'

@@ -1,0 +1,84 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'så hvert trin er et gyldigt dansk ord' incorrectly specifies 'dansk
+      ord' (Danish word) instead of the target language, which should be dynamically inserted like 'English'.
+      This makes the instruction language-specific rather than adaptable to the target language, deviating
+      from the source instruction which refers generically to the target language (e.g., 'valid English
+      word'). The draft hardcodes 'dansk' where it should reflect the actual target language of the task.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Forvandl ordstigen ''{start}'' til ''{end}'' ved at ændre ét bogstav ad gangen.
+
+      Angiv dit svar som en kommaadskilt række af ord i store bogstaver uden mellemrum.
+
+      Hvert trin skal være et gyldigt dansk ord.'
+    to: 'Forvandl ordstigen fra ''{start}'' til ''{end}'' ved at ændre ét bogstav ad gangen.
+
+      Angiv dit svar som en kommasepareret række af ord i store bogstaver uden mellemrum.
+
+      Hvert trin skal være et gyldigt dansk ord.'
+    reason: The phrase 'ordstigen' is incorrect; 'ordstige' should be used instead, as 'stige' is the
+      correct Danish term for 'ladder' in this context. 'Ordstigen' appears to be a malformed compound.
+      Additionally, 'kommaadskilt række af ord' is less natural; 'kommasepareret liste af ord' or simply
+      'kommasepareret række' would be more idiomatic. Furthermore, the back-translation shows 'from...to'
+      which is not in the original English, suggesting a slight over-specification in the Danish. The
+      instruction also says 'dansk ord' (Danish word), which correctly replaces 'English word', so that
+      part is accurate.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Forvandl ordstigen fra ''{start}'' til ''{end}'' ved at ændre ét bogstav ad gangen.
+
+      Angiv dit svar som en kommasepareret række af ord i store bogstaver uden mellemrum.
+
+      Hvert trin skal være et gyldigt dansk ord.'
+    to: 'Forvandl ordet ''{start}'' til ''{end}'' ved at ændre ét bogstav ad gangen, så hvert trin er
+      et gyldigt dansk ord.
+
+      Angiv dit svar som en kommasepareret række af ord i store bogstaver uden mellemrum.'
+    reason: 'The English source says ''Transform the word ladder \''{start}\'' to \''{end}\'''', which
+      implies starting from {start} and ending at {end}, while the Danish draft uses ''fra \''{start}\''
+      til \''{end}\'''', which is acceptable, but the phrase ''ordstigen'' (the word ladder) is misleading
+      — it suggests that ''word ladder'' is a predefined object, rather than a puzzle type. More critically,
+      the English source says ''each step a real word'' and specifies ''English word'', but the Danish
+      correctly replaces ''English'' with ''dansk'', which is good. However, the instruction ''kommasepareret
+      række af ord i store bogstaver uden mellemrum'' does not match the required answer format: ''uppercase
+      letters'' in the English refers to words in uppercase, not letters, but ''store bogstaver'' could
+      be misread as ''uppercase letters'' (i.e. individual letters), though in context it''s likely understood
+      as ''words in uppercase''. Still, the bigger issue is that the Danish says ''række af ord'' (sequence
+      of words), which matches, but the required format is strict: ''words in upper case, separated by
+      commas, no spaces''. The Danish formulation is close, but ''kommasepareret række ... uden mellemrum''
+      is acceptable. However, the original English says ''Transform the word ladder \''{start}\'' to \''{end}\'''',
+      which treats ''{start}'' and ''{end}'' as the endpoints of a ladder, while the Danish says ''Forvandl
+      ordstigen fra ...'', literally ''transform the word ladder from ...'', implying that ''the word
+      ladder'' is an entity being transformed, which is unnatural. A better phrasing would be ''Forvandl
+      ordet \''{start}\'' til \''{end}\'' skridt for skridt...'' or similar. The term ''ordstigen'' is
+      not standard and sounds like a false calque of ''word ladder'' as a countable noun, whereas in Danish
+      it would be more natural to describe the task without reifying ''the word ladder''. Thus, the phrasing
+      is unnatural and slightly misleading.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Forvandl ordet ''{start}'' til ''{end}'' ved at ændre ét bogstav ad gangen, så hvert
+  trin er et gyldigt dansk ord.
+
+  Angiv dit svar som en kommasepareret række af ord i store bogstaver uden mellemrum.'

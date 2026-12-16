@@ -1,0 +1,100 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1], relationships.husband,
+    relationships.wife.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: Mis sugulus on {person1} ja {person2} vahel? Vasta üheainsa sõnaga.
+    to: Kes on {person1} {person2} jaoks?
+    reason: The phrase 'Mis sugulus' is ungrammatical and unnatural in Estonian. The correct expression
+      would be 'Mis sugulussuhtes' or 'Kes on ... kelleks?'. 'Sugulus' is a noun meaning 'kinship' but
+      cannot be used in this syntactic construction. The back-translation suggests a meaning close to
+      the original, but the actual phrasing is not something a native speaker or teacher would use.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: Kuidas on {person1} {person2}-ga suguluses? Too välja sugulus üks sõna.
+    to: Kuidas on {person1} {person2}-ga suguluses? Vasta ühe sõnaga.
+    reason: '''Too välja sugulus üks sõna'' is awkward and unnatural word order. The correct phrasing
+      would be ''Vasta ühe sõnaga'' or ''Anna vastus ühe sõnaga''. ''Too välja sugulus üks sõna'' translates
+      literally to ''State relation one word'', which is not idiomatic. The structure fails to form a
+      proper imperative and misplaces the object.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.wife
+    from: abikaasa
+    to: naine
+    reason: '''abikaasa'' means ''spouse'' and is gender-neutral. However, ''wife'' should be translated
+      as ''naine'' in this context to distinguish from ''husband''. Using ''abikaasa'' for both ''wife''
+      and ''husband'' loses the gender distinction required by the English terms. The relationship map
+      expects distinct words for ''wife'' and ''husband''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.husband
+    from: abikaasa
+    to: mees
+    reason: 'Same issue as ''wife'': ''abikaasa'' is gender-neutral. ''Husband'' should be ''mees'' (in
+      the sense of ''the man in a marriage'') or more precisely ''mehespoeg'' is not used, but standard
+      term is ''mees'' in familial context. However, common word is ''mees'', though sometimes ''abikaasa
+      (mees)''. But best distinct term for ''husband'' as opposed to ''wife'' is ''mees'', while ''naine''
+      for wife. Using ''abikaasa'' for both causes ambiguity.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: Kes on {person1} {person2} jaoks?
+    to: Mis sugulussuhtes on {person1} {person2}ga? Vasta ainult ühe sõnaga, mis kirjeldab nende sugulust.
+    reason: The Estonian 'Kes on {person1} {person2} jaoks?' translates to 'Who is {person1} for {person2}?'
+      which changes the meaning. It asks for identity ('who') rather than relationship type ('what').
+      The original asks for a relationship word (e.g. 'mother'), not a person. This could mislead the
+      solver into naming a role incorrectly or thinking about agency. The phrase 'jaoks' ('for') is unnatural
+      in this context.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- Mis sugulussuhtes on {person1} {person2}ga? Vasta ainult ühe sõnaga, mis kirjeldab nende sugulust.
+- Kuidas on {person1} {person2}-ga suguluses? Vasta ühe sõnaga.
+- Mis sugulussuhtes on {person1} {person2}-ga? Vasta ühe sõnaga.
+story_married: '{person1} on abielus {person2}-ga.'
+story_child: Neil on laps, kelle nimi on {child}.
+story_children: Neil on lapsed, kelle nimed on {first} ja {last}.
+relationships:
+  mother: ema
+  father: isa
+  sister: õde
+  brother: vend
+  daughter: tütar
+  son: poeg
+  wife: naine
+  husband: mees
+  grandmother: vanaema
+  grandfather: vanaisa
+  aunt: tädi
+  uncle: onu
+  niece: vennatütar
+  nephew: vennapoeg
+  mother-in-law: ämm
+  father-in-law: äi
+  daughter-in-law: minia
+  son-in-law: väimees

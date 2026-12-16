@@ -1,0 +1,106 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    story_children: '"Imaju djecu zvane {first} i {last}." uses the plural form "zvane" which agrees with
+      feminine plural or mixed group, but in Croatian, when referring to children of unspecified or mixed
+      gender, the masculine plural form "zvani" is typically used as a neutral default. Moreover, the
+      construction "djecu zvane" is grammatically awkward: "djeca" (children) is a neuter plural noun,
+      and the adjective "zvani" should agree in gender and number. The correct form should be "Imaju djecu
+      zvana {first} i {last}." (neuter plural). The example "Imaju djecu zvane Noah, Patricia i Charlotte."
+      incorrectly uses feminine plural, leading to agreement error.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], story_children.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: Kakav je odnos {person1} prema {person2}? Odgovori samo jednom riječju koja opisuje njihov odnos.
+    to: Što je {person1} {person2}? Odgovori samo jednom riječju koja označava njihov obiteljski odnos.
+    reason: The phrase 'Kakav je odnos' uses 'odnos' which typically means 'relationship' in a general
+      or abstract sense (e.g., diplomatic or emotional), not specifically 'family relationship'. This
+      could confuse the solver. The back-translation 'What is the relationship of {person1} towards {person2}?'
+      also misrepresents the original 'What is {person1} to {person2}?', which is more direct and idiomatic
+      in family contexts. A better phrasing would use 'rodbina' or 'srodstvo'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_children
+    from: Oni imaju djecu po imenima {first} i {last}.
+    to: 'Oni imaju djecu: {first} i {last}.'
+    reason: 'The phrase ''po imenima {first} i {last}'' is unnatural when {first} contains multiple names.
+      For example, ''Oni imaju djecu po imenima Noah, Patricia i Charlotte'' is awkward. The correct construction
+      would be ''po imenu {name}'' for one child, but for multiple it''s better to say ''čije su djeca
+      zovu {list}'' or restructure entirely. A more natural phrasing would be ''Oni imaju djecu: {first}
+      i {last}.'' or ''Oni imaju djecu čija su imena {first} i {last}.'''
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: Što je {person1} {person2}? Odgovori samo jednom riječju koja označava njihov obiteljski odnos.
+    to: Tko je {person1} za {person2}? Odgovori samo jednom riječju koja označava njihov obiteljski odnos.
+    reason: The Croatian draft uses 'Što je {person1} {person2}?' which literally means 'What is {person1}
+      to {person2}?' but in Croatian this phrasing is ambiguous and unnatural. The correct and natural
+      way to ask for a relationship is 'Kakav je odnos između {person1} i {person2}?' or 'Tko je {person1}
+      za {person2}?'. The current phrasing 'Što je {person1} {person2}?' incorrectly implies that a person
+      is being categorized as another person (like a definition), which is semantically wrong and confusing.
+      This could mislead the solver into thinking the question is asking 'What is X to Y?' in a philosophical
+      or abstract sense, rather than requesting a kinship term.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_children
+    from: 'Oni imaju djecu: {first} i {last}.'
+    to: Imaju djecu zvane {first} i {last}.
+    reason: 'The Croatian draft uses ''Oni imaju djecu: {first} i {last}.'' which uses a colon and a list
+      format. While understandable, it is less natural in Croatian narrative style. The more natural and
+      grammatically appropriate phrasing would be ''Imaju djecu zvanu {first} i {last}.'' or ''Imaju djecu:
+      {first} i {last}.'' with proper handling of the list. However, the example ''Oni imaju djecu: Noah,
+      Patricia i Charlotte.'' shows a problem: the placeholder {first} already includes multiple names
+      joined by commas, so the structure ''Oni imaju djecu: {first} i {last}.'' results in a redundant
+      ''i'' (e.g., ''Noah, Patricia i Charlotte'' becomes ''Noah, Patricia i Charlotte i Eleanor'' if
+      not handled). The current structure does not integrate the list naturally with ''and {last}'' as
+      required. It should use a construction like ''Oni imaju djecu zvane {first} i {last}.'' to ensure
+      grammatical agreement (plural ''zvane'') and natural flow. The current version lacks proper case
+      agreement and natural enumeration style.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- Tko je {person1} za {person2}? Odgovori samo jednom riječju koja označava njihov obiteljski odnos.
+- Kako je {person1} u rodu s {person2}? Navedi odnos jednom riječju.
+- Kakvo je srodstvo {person1} s {person2}? Odgovori jednom riječju.
+story_married: '{person1} je u braku s {person2}.'
+story_child: Oni imaju jedno dijete po imenu {child}.
+story_children: Imaju djecu zvane {first} i {last}.
+relationships:
+  mother: majka
+  father: otac
+  sister: sestra
+  brother: brat
+  daughter: kći
+  son: sin
+  wife: supruga
+  husband: suprug
+  grandmother: baka
+  grandfather: djed
+  aunt: teta
+  uncle: stric
+  niece: nećakinja
+  nephew: nećak
+  mother-in-law: svekrva
+  father-in-law: punac
+  daughter-in-law: snaha
+  son-in-law: zet

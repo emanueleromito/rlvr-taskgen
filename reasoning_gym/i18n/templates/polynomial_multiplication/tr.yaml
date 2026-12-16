@@ -1,0 +1,121 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    answer_instruction: 'In the second rule, the Turkish draft says ''...yerine ... yazmayınız'' which
+      means ''instead of ... do not write'', but the intended meaning is to show the correct format by
+      example. The back-translation reveals that the correct format should be presented as the positive
+      instruction (write this, not that). However, the Turkish version incorrectly uses ''yerine'' (instead
+      of) in a negated construction ''...yazmayınız'', creating confusion: it literally says ''do not
+      write A instead of B'', which is illogical. It should be ''...gibi yazın'' or ''...olarak yazın''
+      to match the English structure. Also, the example order is reversed: the correct form is listed
+      first, then the incorrect one with ''yerine'', but the English presents the incorrect form after
+      ''instead of''. This inversion, combined with the negation, makes the instruction unclear and potentially
+      misleading.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Aşağıdaki ifadeyi açarak sadeleştiriniz: {polynomial_expr}'
+    to: 'Bu ifadeyi sadeleştiriniz: {polynomial_expr}'
+    reason: The Turkish draft 'Aşağıdaki ifadeyi açarak sadeleştiriniz' translates to 'Expand and simplify
+      the following expression', but the English source is 'Simplify this expression'. The addition of
+      'açarak' (expand) introduces an extra instruction not present in the original. While expanding may
+      be part of simplification, the Turkish version makes it explicit, changing the scope. This could
+      mislead students into thinking expansion is required even when not necessary. Also, 'aşağıdaki'
+      ('the following') is not in the English source, which uses 'this expression'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: '
+
+      Hesaplamalarınızı yaparken lütfen aşağıdaki kurallara uyunuz:
+
+      1. Üsleri belirtmek için ^ yerine ** kullanınız. Örneğin, 7*X^2 yerine 7*X**2 yazınız.
+
+      2. Çarpma işlemlerinin tümünde * sembolünü kullanınız. Örneğin, `-3*X**3*sin(X) - 9*X**2*cos(X)
+      + 18*X*sin(X) + 18*cos(X) + C` yerine `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C` yazmayınız.
+
+      '
+    to: '
+
+      Hesaplamalarınızı yaparken lütfen aşağıdaki kurallara uyunuz:
+
+      1. Üsleri belirtmek için ^ yerine ** kullanınız. Örneğin, 7*X^2 yerine 7*X**2 yazınız.
+
+      2. Çarpma işlemlerinin tümünde * sembolünü kullanınız. Örneğin, `-3x3sin(x) - 9x2cos(x) + 18xsin(x)
+      + 18cos(x) + C` yerine `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` yazınız.
+
+      '
+    reason: 'In point 2, the Turkish says: ''...yerine ... yazmayınız'' (''do not write ...'') and then
+      gives the poorly formatted version as the thing not to write. However, the example it warns against
+      (`-3x3sin(x) - 9x2cos(x) + ...`) is presented *after* the correct version, which reverses the intended
+      emphasis. The English original correctly warns against omitting * and using lowercase variables
+      by contrasting bad vs good, but the Turkish phrasing may confuse because it says ''use X, sin, cos,
+      etc. with *'' and then says ''instead of writing [correct-looking version] write [incorrect version]'',
+      which is backwards. Specifically, ''...yerine ... yazmayınız'' implies that the second (incorrect)
+      expression is the one to avoid, but the sentence structure suggests the first (correct) one is being
+      rejected. This creates ambiguity. The correct structure should be: ''do not write [bad] — write
+      [good] instead''. Also, the Turkish version uses backticks inconsistently in the example presentation.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: '
+
+      Hesaplamalarınızı yaparken lütfen aşağıdaki kurallara uyunuz:
+
+      1. Üsleri belirtmek için ^ yerine ** kullanınız. Örneğin, 7*X^2 yerine 7*X**2 yazınız.
+
+      2. Çarpma işlemlerinin tümünde * sembolünü kullanınız. Örneğin, `-3x3sin(x) - 9x2cos(x) + 18xsin(x)
+      + 18cos(x) + C` yerine `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` yazınız.
+
+      '
+    to: '
+
+      Hesaplamalarınızı ve adımlarınızı yazarken lütfen aşağıdaki kurallara uyunuz:
+
+      1. Üsleri belirtmek için ^ yerine ** kullanınız. Örneğin, 7*X^2 yerine 7*X**2 yazınız.
+
+      2. Tüm çarpma işlemlerinde * sembolünü her zaman kullanınız. Örneğin, `-3*X**3*sin(X) - 9*X**2*cos(X)
+      + 18*X*sin(X) + 18*cos(X) + C` yerine `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C` yazmayınız.
+
+      '
+    reason: In the second rule, the phrase "Çarpma işlemlerinin tümünde * sembolünü kullanınız" translates
+      to "Use the * symbol in all multiplication operations", but the original English specifies "Always
+      include the * symbol for all multiplication operations in your reasoning steps." The Turkish version
+      omits the emphasis on "reasoning steps", which is a key part of the instruction. Additionally, the
+      example in the Turkish version uses lowercase variables like `x` in the incorrect form (`-3x3sin(x)`),
+      while the correct form uses uppercase `X` and explicit `*`, creating inconsistency in variable naming
+      convention that could confuse the solver. This deviates from the required machine-read notation.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Bu ifadeyi sadeleştiriniz: {polynomial_expr}'
+- 'Şu ifadeyi hesaplayınız: {polynomial_expr}'
+answer_instruction: '
+
+  Hesaplamalarınızı ve adımlarınızı yazarken lütfen aşağıdaki kurallara uyunuz:
+
+  1. Üsleri belirtmek için ^ yerine ** kullanınız. Örneğin, 7*X^2 yerine 7*X**2 yazınız.
+
+  2. Tüm çarpma işlemlerinde * sembolünü her zaman kullanınız. Örneğin, `-3*X**3*sin(X) - 9*X**2*cos(X)
+  + 18*X*sin(X) + 18*cos(X) + C` yerine `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C` yazmayınız.
+
+  '

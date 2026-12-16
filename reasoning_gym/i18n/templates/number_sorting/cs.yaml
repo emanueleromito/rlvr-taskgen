@@ -1,0 +1,101 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"uváděj jako seznam čísel" implies a list of numbers in a mathematical sense,
+      but the required format is specifically a Python-style list of strings; the instruction must clarify
+      that numbers are strings and use a decimal point, which is not explicitly stated. Also, the example
+      in the Czech version uses integers without decimal points, while the task requires decimal notation
+      (e.g. -95.0), so the example does not reflect the required format accurately. The phrase "zapiš
+      jako řetězce" is correct, but the overall instruction fails to emphasize that even decimal numbers
+      must be represented as strings with a decimal point, which is critical for machine reading.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Seřaď tato čísla vzestupně nebo sestupně podle zadání: {numbers}
+
+      Postupuj podle následujících pokynů:
+
+      ## 1. Výsledek zapiš jako seznam čísel. Místo zápisu -69, -13, 1, 7, 11, 43, 59, 61 použij [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Všechny čísla v hranatých závorkách zapiš jako řetězce. Použij desetinnou tečku. Příklad:
+      [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Seřaď tato čísla v {direction} pořadí: {numbers}
+
+      Postupuj podle následujících pokynů:
+
+      ## 1. Výsledek zapiš jako seznam čísel. Místo zápisu -69, -13, 1, 7, 11, 43, 59, 61 použij [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Všechny čísla v hranatých závorkách zapiš jako řetězce. Čísla používej s desetinnou tečkou.
+      Příklad: [''-69'', ''-13'', ''1'', ''7'']
+
+      '
+    reason: placeholders ['numbers'] != English ['direction', 'numbers'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Seřaď tato čísla v {direction} pořadí: {numbers}
+
+      Postupuj podle následujících pokynů:
+
+      ## 1. Výsledek zapiš jako seznam čísel. Místo zápisu -69, -13, 1, 7, 11, 43, 59, 61 použij [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Všechny čísla v hranatých závorkách zapiš jako řetězce. Čísla používej s desetinnou tečkou.
+      Příklad: [''-69'', ''-13'', ''1'', ''7'']
+
+      '
+    to: 'Seřaď tato čísla v {direction} pořadí: {numbers}
+
+      Postupuj podle následujících pokynů:
+
+      ## 1. Všechny své odpovědi uváděj jako seznam čísel. Místo zápisu -69, -13, 1, 7, 11, 43, 59, 61
+      použij [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Všechny čísla v hranatých závorkách zapiš jako řetězce. Příklad: [''-69'', ''-13'', ''1'',
+      ''7'']
+
+      '
+    reason: The Czech draft adds 'Čísla používej s desetinnou tečkou.' (Use numbers with a decimal point)
+      which is not in the original English instruction. While the format does require decimal points,
+      this specific instruction is absent from the source and introduces new information not present in
+      the English version. Additionally, the phrase 'Výsledek zapiš jako seznam čísel' (Write the result
+      as a list of numbers) slightly rephrases the original 'Let all your answers be a list of numbers',
+      changing the imperative tone and potentially implying only the final result, not all answers. The
+      examples confirm that this addition is consistently present, making the instruction broader than
+      the source.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Seřaď tato čísla v {direction} pořadí: {numbers}
+
+  Postupuj podle následujících pokynů:
+
+  ## 1. Všechny své odpovědi uváděj jako seznam čísel. Místo zápisu -69, -13, 1, 7, 11, 43, 59, 61 použij
+  [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  ## 2. Všechny čísla v hranatých závorkách zapiš jako řetězce. Příklad: [''-69'', ''-13'', ''1'', ''7'']
+
+  '
+direction_ascending: vzestupném
+direction_descending: sestupném

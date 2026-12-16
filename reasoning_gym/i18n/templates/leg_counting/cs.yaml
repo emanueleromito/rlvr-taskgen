@@ -1,0 +1,204 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    animal_one.insect: 'The word ''hmyz'' is a mass noun in Czech and does not have a singular form that
+      changes with count; using ''{count} hmyz'' for count=1 is grammatically incorrect. The correct form
+      for singular should be ''hmyz'' only when count=1, but the plural should not be ''hmyzu'' as in
+      the other entry. The correct plural genitive form after numbers should be ''hmyzu'' due to Czech
+      grammar rules (after 2, 3, 4 a special form is used, but for higher numbers it''s genitive plural).
+      However, ''hmyz'' is invariable in singular, and the form ''hmyzu'' is correct only in genitive
+      (e.g. after numbers 2 and above), but the singular form should not be used with plural logic. The
+      example ''1 hmyz'' is acceptable, but ''12 hmyz'' would be incorrect — it should be ''12 hmyzu''.
+      Yet the current ''animal_one.insect'' uses ''hmyz'' for singular which is acceptable, but ''animal_other.insect''
+      uses ''hmyzu'' which is correct for plural. However, in Czech, ''hmyz'' does not have a distinct
+      plural form; it''s a collective noun. The correct usage is: 1 hmyz, 2 hmyzu, 5 hmyzu, etc. So the
+      singular template should be used only for count=1, and the plural template for count≥2. But the
+      problem is that ''hmyz'' in Czech does not change form in plural — it''s always ''hmyz'' as a subject,
+      but after numerals greater than 1, the genitive ''hmyzu'' is required. Therefore, the correct forms
+      are: ''1 hmyz'', ''2 hmyzu'', ''5 hmyzu'', etc. So the current ''animal_one.insect'' with ''{count}
+      hmyz'' is incorrect for count=1 because it includes the count before the noun — in Czech, it should
+      be ''jeden hmyz'' for ''1 hmyz'', but the template assumes the count is inserted as a number. The
+      structure ''{count} hmyz'' with literal number substitution (e.g. ''1 hmyz'') is acceptable in technical
+      contexts, but ''1 hmyz'' is unnatural — it should be ''jeden hmyz''. However, since the task uses
+      placeholders and expects literal substitution, and such phrasing is common in math problems, it
+      may be tolerated. But the bigger issue is that ''hmyzu'' in ''animal_other.insect'' is correct for
+      counts ≥2, but the singular form ''{count} hmyz'' for count=1 is not standard because ''1'' should
+      trigger the nominative singular ''hmyz'', which is correct, but the form ''12 hmyz'' (from animal_one
+      with count=12) would be wrong. The system relies on using animal_one for count=1 and animal_other
+      for count≥2. So for count=1: ''{count} hmyz'' → ''1 hmyz'' — acceptable in this context. For count≥2:
+      ''{count} hmyzu'' → ''12 hmyzu'' — correct. However, in Czech, ''hmyz'' is not countable — you don''t
+      say ''12 hmyzu'' meaning 12 insects; you say ''12 hmyzů'' if you mean 12 individual insects. But
+      ''hmyz'' as a category is uncountable. The real issue is semantic: ''insect'' as a countable noun
+      in English (''12 insects'') should be ''12 hmyzů'' in Czech, not ''12 hmyzu''. ''Hmyzu'' is the
+      genitive of ''hmyz'', which is a mass noun, so ''12 hmyzu'' means ''12 of insect (mass)'', not ''12
+      insects''. To mean 12 individual insects, it should be ''12 hmyzů''. Therefore, both translations
+      are incorrect. The correct forms should be: for count=1: ''{count} hmyz'' → ''1 hmyz'' (if meaning
+      the substance), but for individual animals, it should be ''hmyz'' with a count noun. But Czech does
+      not use ''hmyz'' for individual insects — it uses ''brouk'' (beetle), ''včela'' (bee), etc. ''Hmyz''
+      is a category. So the correct translation for ''12 insects'' as 12 individual bugs is ''12 hmyzů''.
+      Therefore, ''animal_one.insect'' should be ''jeden hmyz'' → ''1 hmyz'' (but unnatural), or better
+      ''1 hmyz'' is not used. The proper way is to use ''hmyz'' only as a mass noun. Since the task treats
+      ''insect'' as a countable animal, the Czech should reflect that. Thus, the correct forms are: animal_one:
+      ''{count} hmyz'' → ''1 hmyz'' — incorrect; should be ''1 hmyz'' only if mass, but for countable,
+      it should be ''1 hmyz'' is not used. The correct countable form is ''hmyz'' doesn''t have one. We
+      must use ''hmyz'' as uncountable. But the task assumes it''s countable. Given the confusion, the
+      standard way in such math problems is to use ''hmyz'' for singular and ''hmyzu'' for plural after
+      numbers, but this is incorrect. The correct plural form for ''insect'' as countable is ''hmyzů''
+      in genitive plural. So ''12 hmyzů''. Therefore, ''animal_other.insect'' should be ''{count} hmyzů'',
+      not ''hmyzu''. ''Hmyzu'' is genitive singular or mass noun genitive, but for plural countable, it''s
+      ''hmyzů''. So the draft uses ''hmyzu'' which is wrong — it should be ''hmyzů''. Also, ''animal_one.insect''
+      ''{count} hmyz'' is acceptable for ''1 hmyz'' if we consider it mass, but for countable, it should
+      be ''jeden hmyz'', but with placeholder, ''1 hmyz'' is used. The main error is in animal_other:
+      ''hmyzu'' should be ''hmyzů''. Therefore, both entries are flawed. The example ''12 hmyzu'' is incorrect;
+      it should be ''12 hmyzů''. Hence, the reason is: ''The plural form "hmyzu" is incorrect; it should
+      be "hmyzů" for countable plural insects. The word "hmyz" as a countable noun requires genitive plural
+      "hmyzů" after numbers greater than one. "Hmyzu" is the genitive singular or mass form, not the plural
+      countable.'''
+    animal_other.insect: The form "hmyzu" is incorrect for plural countable insects. After a number greater
+      than one, the genitive plural of 'hmyz' must be 'hmyzů', not 'hmyzu'. 'Hmyzu' is the genitive singular
+      or mass form, but for '12 insects', the correct Czech is '12 hmyzů'. The example '12 hmyzu' is ungrammatical.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: animal_one.insect, animal_other.insect.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.insect
+    from: '{count, plural, one {{count} hmyz} few {{count} hmyzy} other {{count} hmyzů}}'
+    to: '{count, plural, one {{count} hmyz} few {{count} hmyzy} other {{count} hmyzu}}'
+    reason: '"hmyz" is a collective noun and does not have a regular plural; "hmyzy" is a rare and possibly
+      incorrect plural form. The correct plural genitive should be "hmyzu", not "hmyzů". The form "hmyzů"
+      is incorrect. The correct declension for "hmyz" (which is a masculine inanimate noun) in genitive
+      plural is "hmyzu", not "hmyzů". Therefore, "other {{count} hmyzů}" is wrong. It should be "other
+      {{count} hmyzu}". Example: "12 hmyzu" is correct, not "12 hmyzů".'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.insect
+    from: '{count, plural, one {{count} hmyz} few {{count} hmyzy} other {{count} hmyzů}}'
+    to: '{count, plural, one {{count} hmyz} few {{count} hmyzy} other {{count} hmyzu}}'
+    reason: 'Same issue as animal_one.insect: "hmyzů" is incorrect. The correct form is "hmyzu" in genitive
+      plural. So "other {{count} hmyzů" should be "other {{count} hmyzu}".'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.insect
+    from: '{count, plural, one {{count} hmyz} few {{count} hmyzy} other {{count} hmyzu}}'
+    to: '{count} hmyz'
+    reason: The word 'hmyz' is an uncountable noun in Czech and does not have a regular plural form like
+      'hmyzy' or 'hmyzu'. The forms 'hmyzy' (few) and 'hmyzu' (other) are incorrect and unnatural. The
+      correct pluralization for countable contexts would require a different phrasing, such as 'hmyz'
+      for all forms or using a quantifier with a measure word, but not inflected forms like 'hmyzy' or
+      'hmyzu'. The example '12 hmyzu' is ungrammatical; it should be '12 druhů hmyzu' or simply 'hmyz'
+      if mass noun usage is intended. Since the task requires correct agreement and natural usage, this
+      draft fails.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.insect
+    from: '{count, plural, one {{count} hmyz} few {{count} hmyzy} other {{count} hmyzu}}'
+    to: '{count} hmyzu'
+    reason: 'Same issue as ''animal_one.insect'': ''hmyz'' is an uncountable noun and should not be inflected
+      as ''hmyzy'' or ''hmyzu''. The plural forms are incorrect and unnatural. The example ''12 hmyzu''
+      is ungrammatical in standard Czech. The correct form would retain ''hmyz'' or use a partitive construction,
+      but not inflected plurals.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: 'Tvým úkolem je spočítat, kolik nohou mají dohromady zadaná zvířata.
+
+
+  Kolik nohou mají dohromady tato zvířata: {animals}?
+
+  '
+animal_separator: ', '
+animal_one:
+  snake: '{count, plural, one {{count} had} few {{count} hadi} other {{count} hadů}}'
+  sea slug: '{count, plural, one {{count} mořský slimák} few {{count} mořští slimáci} other {{count} mořských
+    slimáků}}'
+  jellyfish: '{count, plural, one {{count} medúza} few {{count} medúzy} other {{count} medúz}}'
+  flatworm: '{count, plural, one {{count} ploštěnka} few {{count} ploštěnky} other {{count} ploštěnek}}'
+  leech: '{count, plural, one {{count} pijavka} few {{count} pijavky} other {{count} pijavek}}'
+  chicken: '{count, plural, one {{count} kuře} few {{count} kuřata} other {{count} kuřat}}'
+  bird: '{count, plural, one {{count} pták} few {{count} ptáci} other {{count} ptáků}}'
+  human: '{count, plural, one {{count} člověk} few {{count} lidé} other {{count} lidí}}'
+  duck: '{count, plural, one {{count} kachna} few {{count} kachny} other {{count} kachen}}'
+  dog: '{count, plural, one {{count} pes} few {{count} psi} other {{count} psů}}'
+  cat: '{count, plural, one {{count} kočka} few {{count} kočky} other {{count} koček}}'
+  cow: '{count, plural, one {{count} kráva} few {{count} krávy} other {{count} krav}}'
+  horse: '{count, plural, one {{count} kůň} few {{count} koně} other {{count} koní}}'
+  lion: '{count, plural, one {{count} lev} few {{count} lvi} other {{count} lvů}}'
+  elephant: '{count, plural, one {{count} slon} few {{count} sloni} other {{count} slonů}}'
+  giraffe: '{count, plural, one {{count} žirafa} few {{count} žirafy} other {{count} žiraf}}'
+  tiger: '{count, plural, one {{count} tygr} few {{count} tygři} other {{count} tygrů}}'
+  deer: '{count, plural, one {{count} jelen} few {{count} jeleni} other {{count} jelenů}}'
+  sheep: '{count, plural, one {{count} ovce} few {{count} ovce} other {{count} ovcí}}'
+  starfish: '{count, plural, one {{count} hvězdice} few {{count} hvězdice} other {{count} hvězdic}}'
+  insect: '{count} hmyz'
+  ant: '{count, plural, one {{count} mravenec} few {{count} mravenci} other {{count} mravenců}}'
+  butterfly: '{count, plural, one {{count} motýl} few {{count} motýli} other {{count} motýlů}}'
+  beetle: '{count, plural, one {{count} brouk} few {{count} brouci} other {{count} brouků}}'
+  bee: '{count, plural, one {{count} včela} few {{count} včely} other {{count} včel}}'
+  wasp: '{count, plural, one {{count} vosa} few {{count} vosy} other {{count} vos}}'
+  grasshopper: '{count, plural, one {{count} kobylka} few {{count} kobylky} other {{count} kobylek}}'
+  cricket: '{count, plural, one {{count} cvrček} few {{count} cvrčci} other {{count} cvrčků}}'
+  cockroach: '{count, plural, one {{count} šváb} few {{count} švábi} other {{count} švábů}}'
+  praying mantis: '{count, plural, one {{count} kudlanka} few {{count} kudlanky} other {{count} kudlanek}}'
+  firefly: '{count, plural, one {{count} světluška} few {{count} světlušky} other {{count} světlušek}}'
+  spider: '{count, plural, one {{count} pavouk} few {{count} pavouci} other {{count} pavouků}}'
+  scorpion: '{count, plural, one {{count} štír} few {{count} štíři} other {{count} štírů}}'
+  crab: '{count, plural, one {{count} krab} few {{count} krabi} other {{count} krabů}}'
+  lobster: '{count, plural, one {{count} humr} few {{count} humři} other {{count} humrů}}'
+  shrimp: '{count, plural, one {{count} kreveta} few {{count} krevety} other {{count} krevet}}'
+  woodlouse: '{count, plural, one {{count} stínka} few {{count} stínky} other {{count} stínek}}'
+animal_other:
+  snake: '{count, plural, one {{count} had} few {{count} hadi} other {{count} hadů}}'
+  sea slug: '{count, plural, one {{count} mořský slimák} few {{count} mořští slimáci} other {{count} mořských
+    slimáků}}'
+  jellyfish: '{count, plural, one {{count} medúza} few {{count} medúzy} other {{count} medúz}}'
+  flatworm: '{count, plural, one {{count} ploštěnka} few {{count} ploštěnky} other {{count} ploštěnek}}'
+  leech: '{count, plural, one {{count} pijavka} few {{count} pijavky} other {{count} pijavek}}'
+  chicken: '{count, plural, one {{count} kuře} few {{count} kuřata} other {{count} kuřat}}'
+  bird: '{count, plural, one {{count} pták} few {{count} ptáci} other {{count} ptáků}}'
+  human: '{count, plural, one {{count} člověk} few {{count} lidé} other {{count} lidí}}'
+  duck: '{count, plural, one {{count} kachna} few {{count} kachny} other {{count} kachen}}'
+  dog: '{count, plural, one {{count} pes} few {{count} psi} other {{count} psů}}'
+  cat: '{count, plural, one {{count} kočka} few {{count} kočky} other {{count} koček}}'
+  cow: '{count, plural, one {{count} kráva} few {{count} krávy} other {{count} krav}}'
+  horse: '{count, plural, one {{count} kůň} few {{count} koně} other {{count} koní}}'
+  lion: '{count, plural, one {{count} lev} few {{count} lvi} other {{count} lvů}}'
+  elephant: '{count, plural, one {{count} slon} few {{count} sloni} other {{count} slonů}}'
+  giraffe: '{count, plural, one {{count} žirafa} few {{count} žirafy} other {{count} žiraf}}'
+  tiger: '{count, plural, one {{count} tygr} few {{count} tygři} other {{count} tygrů}}'
+  deer: '{count, plural, one {{count} jelen} few {{count} jeleni} other {{count} jelenů}}'
+  sheep: '{count, plural, one {{count} ovce} few {{count} ovce} other {{count} ovcí}}'
+  starfish: '{count, plural, one {{count} hvězdice} few {{count} hvězdice} other {{count} hvězdic}}'
+  insect: '{count} hmyzu'
+  ant: '{count, plural, one {{count} mravenec} few {{count} mravenci} other {{count} mravenců}}'
+  butterfly: '{count, plural, one {{count} motýl} few {{count} motýli} other {{count} motýlů}}'
+  beetle: '{count, plural, one {{count} brouk} few {{count} brouci} other {{count} brouků}}'
+  bee: '{count, plural, one {{count} včela} few {{count} včely} other {{count} včel}}'
+  wasp: '{count, plural, one {{count} vosa} few {{count} vosy} other {{count} vos}}'
+  grasshopper: '{count, plural, one {{count} kobylka} few {{count} kobylky} other {{count} kobylek}}'
+  cricket: '{count, plural, one {{count} cvrček} few {{count} cvrčci} other {{count} cvrčků}}'
+  cockroach: '{count, plural, one {{count} šváb} few {{count} švábi} other {{count} švábů}}'
+  praying mantis: '{count, plural, one {{count} kudlanka} few {{count} kudlanky} other {{count} kudlanek}}'
+  firefly: '{count, plural, one {{count} světluška} few {{count} světlušky} other {{count} světlušek}}'
+  spider: '{count, plural, one {{count} pavouk} few {{count} pavouci} other {{count} pavouků}}'
+  scorpion: '{count, plural, one {{count} štír} few {{count} štíři} other {{count} štírů}}'
+  crab: '{count, plural, one {{count} krab} few {{count} krabi} other {{count} krabů}}'
+  lobster: '{count, plural, one {{count} humr} few {{count} humři} other {{count} humrů}}'
+  shrimp: '{count, plural, one {{count} kreveta} few {{count} krevety} other {{count} krevet}}'
+  woodlouse: '{count, plural, one {{count} stínka} few {{count} stínky} other {{count} stínek}}'

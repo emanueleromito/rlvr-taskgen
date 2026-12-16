@@ -1,0 +1,123 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'записане з десятковою крапкою; коми в числах є роздільниками розрядів'
+      is redundant and potentially confusing because it implies the solver must rewrite the number with
+      a decimal point, but the instruction says to output the number as-is. The candidates already include
+      different notations (with commas, scientific notation, etc.), and the instruction must clarify that
+      the answer should be one of the original candidates, not reformatted. However, specifying 'з десятковою
+      крапкою' suggests only numbers with decimal points are acceptable, which contradicts the presence
+      of scientific notation (e.g., '5.200209612750000e+08') as valid output. This creates ambiguity about
+      whether scientific notation is allowed in the output. The back-translation confirms this misdirection
+      by adding an interpretation not in the original English. Thus, the Ukrainian version adds unintended
+      constraints and may mislead the solver.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template, size_largest, size_smallest.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: size_largest
+    from: '{0, plural, one {найбільше} few {найбільші} many {найбільших} other {найбільше}}'
+    to: найбільше
+    reason: 'bad format string: unexpected ''{'' in field name'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: size_smallest
+    from: '{0, plural, one {найменше} few {найменші} many {найменших} other {найменше}}'
+    to: найменше
+    reason: 'bad format string: unexpected ''{'' in field name'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Ваше завдання — вибрати найбільше/найменше число з кількох варіантів.
+
+
+      У відповіді вкажіть лише шукане число.
+
+
+      Отже, визначте {size} число серед таких кандидатів: {numbers}
+
+      '
+    to: 'Ваше завдання — вибрати найбільше або найменше число з кількох варіантів.
+
+
+      У відповіді вкажіть лише це число (одне з наведених кандидатів, записане з десятковою крапкою; коми
+      в числах є роздільниками розрядів).
+
+
+      Отже, виберіть {size} число серед таких кандидатів: {numbers}
+
+      '
+    reason: 'The phrase ''шукане число'' in the second sentence implies ''the number being sought'' which
+      may not align with both ''largest'' and ''smallest'' contexts — it assumes a single predefined target,
+      which weakens neutrality when both extremes are mentioned in the first sentence. Additionally, ''визначте''
+      (''determine'') is slightly more abstract than ''pick'', and while acceptable, the instruction should
+      consistently use ''найбільше/найменше'' in the first sentence and match that duality in tone. More
+      critically, the placeholder {size} must grammatically agree with Ukrainian case and gender: ''найбільше
+      число'' (neuter singular) is correct, but the phrase ''число серед таких кандидатів'' may require
+      the superlative form to be in the correct grammatical form depending on how {size} is implemented.
+      The current draft assumes {size} will be inflected correctly (e.g., ''найбільше'' or ''найменше''),
+      but the instruction does not guarantee that — if {size} is replaced with a phrase like ''the smallest'',
+      it must be in the proper grammatical form. Also, the draft does not explicitly state that the answer
+      must be written with a decimal point and that commas are thousand separators — a key instruction
+      missing compared to the English source.'''
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Ваше завдання — вибрати найбільше або найменше число з кількох варіантів.
+
+
+      У відповіді вкажіть лише це число (одне з наведених кандидатів, записане з десятковою крапкою; коми
+      в числах є роздільниками розрядів).
+
+
+      Отже, виберіть {size} число серед таких кандидатів: {numbers}
+
+      '
+    to: 'Ваше завдання — вибрати найбільше/найменше число з кількох варіантів.
+
+
+      У відповіді вкажіть лише це число (одне з наведених кандидатів, записане з десятковою крапкою; коми
+      в числах є роздільниками розрядів).
+
+
+      Отже, виберіть {size} число серед таких кандидатів: {numbers}
+
+      '
+    reason: The Ukrainian draft says 'найбільше або найменше' (largest or smallest), but the English source
+      requires naming both 'largest/smallest' while staying consistent with the {size} placeholder. Since
+      {size} will be replaced with either 'найбільше' or 'найменше', the initial phrase must not combine
+      both forms. Including both in the first sentence creates ambiguity and contradicts the requirement
+      to stay consistent with the {size} parameter. The instruction should refer to 'largest/smallest'
+      in a way that aligns with the dynamic insertion of {size}, not state both options unconditionally.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Ваше завдання — вибрати найбільше/найменше число з кількох варіантів.
+
+
+  У відповіді вкажіть лише це число (одне з наведених кандидатів, записане з десятковою крапкою; коми
+  в числах є роздільниками розрядів).
+
+
+  Отже, виберіть {size} число серед таких кандидатів: {numbers}
+
+  '
+size_largest: найбільше
+size_smallest: найменше

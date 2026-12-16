@@ -1,0 +1,62 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The original English instruction does not explicitly mention using a decimal point
+      in the answer format, but the Albanian draft adds 'duke përdorur pikën si ndarës dhjetor', which
+      introduces a requirement not present in the source. This makes the instruction different in expectation,
+      even though decimal point notation is implied by the number format. To be faithful, the Albanian
+      should not add formatting instructions unless the English does. The phrase itself is natural and
+      grammatical, but it adds information not in the original.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Shkruani përgjigjen përfundimtare të kësaj veprimi aritmetik: {expression} = (përdorni pikën
+      si ndarës dhjetor)'
+    to: 'Shkruani përgjigjen përfundimtare të këtij problemi aritmetik: {expression} = (përdorni pikën
+      si ndarës dhjetor)'
+    reason: 'The phrase ''kësaj veprimi aritmetik'' has a grammatical error: ''veprimi'' is masculine
+      singular, but the possessive ''kësaj'' is feminine singular ("this arithmetic operation"). It should
+      be ''këtij veprimi aritmetik'' to agree in gender and case. Additionally, the instruction to use
+      the decimal point is added in parentheses, which is not in the original English, making the Albanian
+      version more explicit than the source. While this addition is helpful, it changes the instruction
+      slightly by including extra guidance not present in the source, thus not matching exactly. Therefore,
+      the instruction is not fully equivalent and contains a grammatical error.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Shkruani përgjigjen përfundimtare të këtij problemi aritmetik: {expression} = (përdorni pikën
+      si ndarës dhjetor)'
+    to: 'Caktoni përgjigjen përfundimtare të këtij problemi aritmetik, duke përdorur pikën si ndarës dhjetor:
+      {expression} ='
+    reason: The Albanian draft adds an instruction '(përdorni pikën si ndarës dhjetor)' which is not present
+      in the English source. While the task requires specifying the decimal point in the answer, the English
+      source does not explicitly state this within the prompt itself — it only instructs to 'state the
+      final answer'. Since the requirement about decimal point notation must be included explicitly per
+      the task description, the omission in the English source is not the issue; rather, the Albanian
+      draft incorrectly adds this detail in parentheses, which alters the structure and adds information
+      not present in the original. A correct version should integrate the decimal point instruction directly
+      and naturally in the main sentence, not as a parenthetical note. Additionally, the phrase 'përdorni
+      pikën si ndarës dhjetor' is redundant if the example numbers already use decimal points, and its
+      placement feels tacked on, reducing naturalness.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Caktoni përgjigjen përfundimtare të këtij problemi aritmetik, duke përdorur pikën
+  si ndarës dhjetor: {expression} ='

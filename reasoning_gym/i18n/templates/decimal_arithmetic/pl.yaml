@@ -1,0 +1,73 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: "{precision, plural, one {Proszę rozwiązać to zadanie z dokładnością do # cyfry znaczącej, zaokrąglając\
+      \ w górę od połowy. Odpowiedz tylko końcową wartością.}\n few {Proszę rozwiązać to zadanie z dokładnością\
+      \ do # cyfr znaczących, zaokrąglając w górę od połowy. Odpowiedz tylko końcową wartością.}\n many\
+      \ {Proszę rozwiązać to zadanie z dokładnością do # cyfr znaczących, zaokrąglając w górę od połowy.\
+      \ Odpowiedz tylko końcową wartością.}\n other {Proszę rozwiązać to zadanie z dokładnością do # cyfr\
+      \ znaczących, zaokrąglając w górę od połowy. Odpowiedz tylko końcową wartością.}}\nUwaga: odpowiedź\
+      \ podaj z użyciem kropki dziesiętnej.\n{problem}"
+    to: 'Proszę rozwiązać poniższe zadanie, zachowując maksymalnie {precision, plural, one {# cyfrę znaczącą}
+      few {# cyfry znaczące} many {# cyfr znaczących} other {# cyfr znaczących}}, zaokrąglając pół w górę.
+      Odpowiedź podaj wyłącznie w postaci ostatecznej wartości, używając kropki dziesiętnej.
+
+      {problem}'
+    reason: The phrase 'zaokrąglając w górę od połowy' is incorrect; it should be 'zaokrąglając do góry
+      od połowy' or more naturally 'zaokrąglając pół w górę'. The current wording 'w górę od połowy' suggests
+      'up from the half' but in a way that is not idiomatic in Polish. Additionally, the instruction about
+      the decimal point is separated into a 'Uwaga' note, which weakens its integration into the main
+      instruction and could lead to confusion. The original English requires that the instruction explicitly
+      state the use of a decimal point, but here it is downplayed as a note. Furthermore, 'Odpowiedz tylko
+      końcową wartością' is slightly unnatural; more natural would be 'Podaj tylko ostateczną wartość'
+      or 'Odpowiedź powinna zawierać wyłącznie końcową wartość'.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Proszę rozwiązać poniższe zadanie, zachowując maksymalnie {precision, plural, one {# cyfrę
+      znaczącą} few {# cyfry znaczące} many {# cyfr znaczących} other {# cyfr znaczących}}, zaokrąglając
+      pół w górę. Odpowiedź podaj wyłącznie w postaci ostatecznej wartości, używając kropki dziesiętnej.
+
+      {problem}'
+    to: 'Rozwiąż poniższe zadanie, zachowując maksymalnie {precision, plural, one {# cyfrę znaczącą} few
+      {# cyfry znaczące} many {# cyfr znaczących} other {# cyfr znaczących}}, zaokrąglając w górę od połowy.
+      Podaj tylko ostateczną wartość, używając kropki jako separatora dziesiętnego.
+
+      {problem}'
+    reason: 'The phrase ''zaokrąglając pół w górę'' is incorrect and unnatural. The correct Polish expression
+      for ''rounding half up'' is ''zaokrąglając w górę od połowy'' or ''zaokrąglając pół w górę do wyższego'',
+      but ''pół w górę'' alone is not idiomatic in this context. The back-translation shows a mismatch
+      in precision: ''rounding up from the half'' vs. ''rounding half up'' — the former is ambiguous,
+      the latter is the standard term. Additionally, ''odpowiedź podaj wyłącznie w postaci ostatecznej
+      wartości'' is wordy and slightly unnatural; a more natural phrasing would be ''podaj tylko ostateczną
+      wartość''. Furthermore, the instruction to ''use a decimal point'' is correctly included, but it
+      could be more naturally phrased as ''używając kropki jako separatora dziesiętnego'' for clarity.
+      The examples are grammatically correct but inherit the unnatural phrasing.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Rozwiąż poniższe zadanie, zachowując maksymalnie {precision, plural, one {# cyfrę
+  znaczącą} few {# cyfry znaczące} many {# cyfr znaczących} other {# cyfr znaczących}}, zaokrąglając w
+  górę od połowy. Podaj tylko ostateczną wartość, używając kropki jako separatora dziesiętnego.
+
+  {problem}'

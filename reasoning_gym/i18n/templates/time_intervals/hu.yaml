@@ -1,0 +1,119 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[3], question_templates[4], question_templates[5],
+    question_templates[6], question_templates[7], question_templates[8], question_templates[9].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[3]
+    from: 'Egy értekezlet {start}-kor kezdődött és {end}-kor ért véget. Milyen hosszú volt az értekezlet?
+      Válaszát a következő formátumban adja meg: {format}.'
+    to: 'Egy értekezlet {start} időpontban kezdődött és {end} időpontban ért véget. Milyen hosszú volt
+      az értekezlet? Válaszát a következő formátumban adja meg: {format}.'
+    reason: '''{start}-kor'' and ''{end}-kor'' are incorrect when attached to non-time values like dates
+      or date-times with timezone; the suffix ''-kor'' implies a time-of-day and does not fit with full
+      dates or timestamps such as ''2282-01-29 (Sunday)'' or ''2620-09-08 22:30:59 -0100''. This leads
+      to ungrammatical and unnatural constructions in the examples.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[4]
+    from: 'Egy rendszerművelet {start}-kor kezdődött és {end}-kor fejeződött be. Mennyi ideig tartott
+      a művelet? Válaszát a következő formátumban adja meg: {format}.'
+    to: 'Egy rendszerművelet {start} időpontban kezdődött és {end} időpontban fejeződött be. Mennyi ideig
+      tartott a művelet? Válaszát a következő formátumban adja meg: {format}.'
+    reason: '''{start}-kor'' and ''{end}-kor'' suffer from the same issue as in template 3: ''-kor'' is
+      only appropriate for clock times, not for dates or complex timestamps. It creates grammatical errors
+      when used with values like ''2282-01-29 (Sunday)'' or ''2620-09-08 22:30:59 -0100''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[5]
+    from: 'Egy adatbázis-lekérdezés {start}-kor kezdődött és {end}-kor fejeződött be. Mennyi ideig tartott
+      a lekérdezés? Válaszát a következő formátumban adja meg: {format}.'
+    to: 'Egy adatbázis-lekérdezés {start} időpontban kezdődött és {end} időpontban fejeződött be. Mennyi
+      ideig tartott a lekérdezés? Válaszát a következő formátumban adja meg: {format}.'
+    reason: 'Same problem: ''{start}-kor'' and ''{end}-kor'' incorrectly apply the time-specific suffix
+      ''-kor'' to date and datetime expressions that are not simple times, making the sentence ungrammatical
+      in the examples.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[6]
+    from: 'Egy járat {start}-kor indult és {end}-kor érkezett meg. Mennyi ideig tartott a repülőút? Válaszát
+      a következő formátumban adja meg: {format}.'
+    to: 'Egy járat {start} időpontban indult és {end} időpontban érkezett meg. Mennyi ideig tartott a
+      repülőút? Válaszát a következő formátumban adja meg: {format}.'
+    reason: The use of '{start}-kor' and '{end}-kor' is inappropriate for non-clock-time values. For example,
+      '2282-01-29 (Sunday)-kor' is ungrammatical in Hungarian because '-kor' cannot attach to a full date.
+      This makes the sentence unnatural and incorrect in context.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[7]
+    from: 'Egy videóhívás {start}-kor kezdődött és {end}-kor ért véget. Milyen hosszú volt a hívás? Válaszát
+      a következő formátumban adja meg: {format}.'
+    to: 'Egy videóhívás {start} időpontban kezdődött és {end} időpontban ért véget. Milyen hosszú volt
+      a hívás? Válaszát a következő formátumban adja meg: {format}.'
+    reason: '''{start}-kor'' and ''{end}-kor'' wrongly assume that all {start} and {end} values are times
+      of day. When applied to dates or datetimes, this results in ungrammatical forms, e.g., ''2282-01-29
+      (Sunday)-kor'', which is not valid Hungarian.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[8]
+    from: 'Egy rendszermentés {start}-kor kezdődött és {end}-kor fejeződött be. Mennyi ideig tartott a
+      mentés összesen? Válaszát a következő formátumban adja meg: {format}.'
+    to: 'Egy rendszermentés {start} időpontban kezdődött és {end} időpontban fejeződött be. Mennyi ideig
+      tartott a mentés összesen? Válaszát a következő formátumban adja meg: {format}.'
+    reason: Again, '{start}-kor' and '{end}-kor' are used, which only work with time-of-day expressions.
+      They fail when {start} or {end} is a date or datetime, leading to incorrect Hungarian, such as '2282-01-29
+      (Sunday)-kor'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[9]
+    from: 'Egy konferenciahívás {start}-kor kezdődött és {end}-kor ért véget. Milyen hosszú volt a konferencia?
+      Válaszát a következő formátumban adja meg: {format}.'
+    to: 'Egy konferenciahívás {start} időpontban kezdődött és {end} időpontban ért véget. Milyen hosszú
+      volt a konferencia? Válaszát a következő formátumban adja meg: {format}.'
+    reason: The suffix '-kor' on '{start}' and '{end}' is only suitable for times, not dates or datetimes.
+      Its use here leads to ungrammatical phrases like '2282-01-29 (Sunday)-kor', making the sentence
+      incorrect in real usage.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Mennyi idő telt el {start} és {end} között? Kérjük, válaszoljon a következő formátumban: {format}.'
+- 'Számítsa ki az időtartamot {start} és {end} között. Adja meg az eredményt a következő formátumban:
+  {format}.'
+- 'Mennyi idő telt el {start}-tól {end}-ig? Válaszát a következő formátumban adja meg: {format}.'
+- 'Egy értekezlet {start} időpontban kezdődött és {end} időpontban ért véget. Milyen hosszú volt az értekezlet?
+  Válaszát a következő formátumban adja meg: {format}.'
+- 'Egy rendszerművelet {start} időpontban kezdődött és {end} időpontban fejeződött be. Mennyi ideig tartott
+  a művelet? Válaszát a következő formátumban adja meg: {format}.'
+- 'Egy adatbázis-lekérdezés {start} időpontban kezdődött és {end} időpontban fejeződött be. Mennyi ideig
+  tartott a lekérdezés? Válaszát a következő formátumban adja meg: {format}.'
+- 'Egy járat {start} időpontban indult és {end} időpontban érkezett meg. Mennyi ideig tartott a repülőút?
+  Válaszát a következő formátumban adja meg: {format}.'
+- 'Egy videóhívás {start} időpontban kezdődött és {end} időpontban ért véget. Milyen hosszú volt a hívás?
+  Válaszát a következő formátumban adja meg: {format}.'
+- 'Egy rendszermentés {start} időpontban kezdődött és {end} időpontban fejeződött be. Mennyi ideig tartott
+  a mentés összesen? Válaszát a következő formátumban adja meg: {format}.'
+- 'Egy konferenciahívás {start} időpontban kezdődött és {end} időpontban ért véget. Milyen hosszú volt
+  a konferencia? Válaszát a következő formátumban adja meg: {format}.'

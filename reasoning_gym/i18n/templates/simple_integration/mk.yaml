@@ -1,0 +1,55 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Решете го неопределениот интеграл: ∫ {integrand} dx'
+    to: '
+
+      Пресметајте го неопределениот интеграл: ∫ {integrand} dx
+
+      '
+    reason: '''Решете го'' implies ''solve the equation'' or ''work out the problem'' in a broader sense,
+      but ''Evaluate the indefinite integral'' is more precise and technical. The verb ''решете'' (solve)
+      is less accurate here compared to ''пресметајте'' (calculate) or ''оцени'' (evaluate), making it
+      slightly misleading. While understandable, it''s not the best match for ''evaluate'' in this mathematical
+      context.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Опредете го неопределениот интеграл: ∫ {integrand} dx'
+- 'Израчунајте ја примитивната функција: ∫ {integrand} dx'
+- '
+
+  Пресметајте го неопределениот интеграл: ∫ {integrand} dx
+
+  '
+answer_instruction: '
+
+  При пресметувањето, следете ги овие упатства:
+
+  1. Користете ** наместо ^ за означување на степени. На пример, пишете 7*X**2 наместо 7*X^2.
+
+  2. Секогаш вклучувајте го симболот * за сите операции на множење во вашите чекори. На пример, пишете
+  `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` наместо `-3x3sin(x) - 9x2cos(x) + 18xsin(x)
+  + 18cos(x) + C`.
+
+  '

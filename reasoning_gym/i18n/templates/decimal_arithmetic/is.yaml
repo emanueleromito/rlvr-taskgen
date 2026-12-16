@@ -1,0 +1,74 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'námundaðu upp við hálf' means 'round up at the half', but the original
+      instruction says 'rounding half up', which is a specific rounding rule (round to nearest, with ties
+      rounded up), not simply 'always round up when reaching the half'. The Icelandic phrasing could be
+      misinterpreted as always rounding up when halfway, rather than using standard 'round half up' convention.
+      The correct phrasing should reflect 'round half up' as the rounding rule, not 'round up at the half'.
+      Additionally, 'upp við hálf' is unnatural and ambiguous in Icelandic in this context. The correct
+      and natural phrasing would be 'námundaðu samkvæmt hálfundaupprundun' or similar precise term. Furthermore,
+      'tugabrotaskil (punkt)' is correct but slightly technical; however, it's acceptable as it's clear.
+      The rest of the sentence is natural and grammatically correct, and the examples are well-formed.
+      However, due to the incorrect rounding instruction, the overall instruction is not equivalent.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Leystu þetta dæmi með allt að {precision} markverðum tölustöfum og námunduðu upp frá hálfu.
+      Svarið skal vera með tugabrotaskildu (punkti). Svaraðu eingöngu með lokagildinu.
+
+      {problem}'
+    to: 'Reiknaðu út gildi þessa stærðfræðidæmis með allt að {precision} markverðum tölustöfum og námundaðu
+      að hálfu upp. Svarið skal nota tugabrotaskil (punkt). Svaraðu eingöngu með lokagildinu.
+
+      {problem}'
+    reason: 'The phrase ''námunduðu upp frá hálfu'' incorrectly translates ''rounding half up'' as ''round
+      up from half'', which means always rounding up when the digit is 5 or higher, but in standard rounding
+      terminology, ''rounding half up'' is a specific rule, not simply ''up from half''. The Icelandic
+      wording suggests a different rounding method than intended. The correct instruction should reflect
+      ''rounding half up'' as a defined rule, not just ''up from half''. Additionally, ''með allt að {precision}
+      markverðum tölustöfum'' is acceptable, but the combination with ''námunduðu upp frá hálfu'' creates
+      ambiguity about how rounding is applied. The back-translation confirms this misinterpretation: ''rounded
+      up from half'' does not match the standard meaning of ''rounding half up''. This could lead to incorrect
+      rounding behavior.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Reiknaðu út gildi þessa stærðfræðidæmis með allt að {precision} markverðum tölustöfum og námundaðu
+      að hálfu upp. Svarið skal nota tugabrotaskil (punkt). Svaraðu eingöngu með lokagildinu.
+
+      {problem}'
+    to: 'Reiknaðu út gildi þessa stærðfræðidæmis með allt að {precision} markverðum tölustöfum og námundaðu
+      upp við hálf. Svarið skal nota tugabrotaskil (punkt). Svaraðu eingöngu með lokagildinu.
+
+      {problem}'
+    reason: The phrase 'námundaðu að hálfu upp' is incorrect and unnatural. It back-translates to 'round
+      up to the nearest half' which misrepresents the intended instruction 'rounding half up' (i.e., standard
+      rounding where 0.5 rounds up). The correct term should be 'námundaðu upp við hálf' or 'námundaðu
+      að hálfri eðli' following Icelandic rounding conventions. As written, it suggests rounding to the
+      nearest half unit rather than standard 'round half up' to significant digits. This changes the meaning
+      of the rounding instruction.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Reiknaðu út gildi þessa stærðfræðidæmis með allt að {precision} markverðum tölustöfum
+  og námundaðu upp við hálf. Svarið skal nota tugabrotaskil (punkt). Svaraðu eingöngu með lokagildinu.
+
+  {problem}'

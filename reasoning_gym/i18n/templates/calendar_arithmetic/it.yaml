@@ -1,0 +1,175 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    first_day_templates[1]: The example shows '{day} {month}' as '5 April', but in Italian, the day should
+      precede the month and both should be in Italian format; however, '{month}' is expected to be an
+      English month name (from the template) and remains untranslated. The structure 'il {day} {month}'
+      is incorrect because {month} is in English (e.g., 'April') and not inflected, making the phrase
+      ungrammatical in Italian. It should be 'il {day} di {month}' to be grammatically correct when inserting
+      an English month name. Thus, 'il 5 April' is incorrect; it should be 'il 5 di April' or the month
+      should be translated. Since the task requires {month} to come from the English list and not be translated,
+      the preposition 'di' is needed for grammaticality.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: day_question_templates[2], first_day_templates[1], leap_year_note.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[2]
+    from: Scrivi il giorno della settimana (Monday-Domenica).
+    to: Indica il giorno della settimana (Monday, Tuesday, ..., Sunday).
+    reason: The Italian version uses 'Monday-Domenica' which mixes English 'Monday' with Italian 'Domenica',
+      creating inconsistency. It should use either all Italian or all English. Since the instruction requires
+      the answer to be in English, the example should use English names consistently. Therefore, 'Monday-Domenica'
+      is incorrect; it should be 'Monday-Sunday' as in the source.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: first_day_templates[1]
+    from: 'Sapendo che il 1° gennaio cadeva di {first_day}, quale giorno della settimana sarà il {day}
+      {month}? '
+    to: 'Sapendo che il 1° gennaio era un {first_day}, quale giorno della settimana cade il {day} {month}? '
+    reason: The Italian uses 'cadeva di {first_day}' which is ungrammatical. The preposition 'di' is incorrect
+      here. It should be 'cadeva un {first_day}' or 'era un {first_day}'. The phrase 'cadeva di Thursday'
+      is not correct Italian. It should be 'cadeva di giovedì' if using Italian, but the placeholder {first_day}
+      is in English. This creates a language mismatch. The template expects the weekday name in English
+      (as per task), but 'di' cannot be followed by an English word in natural Italian. This makes the
+      sentence unnatural and confusing.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[2]
+    from: Indica il giorno della settimana (Monday, Tuesday, ..., Sunday).
+    to: Indica il giorno della settimana scrivendo il nome in inglese (Monday, Tuesday, ... Sunday).
+    reason: The Italian draft uses English weekday names (Monday, Tuesday, ..., Sunday) instead of instructing
+      to write the answer as an English weekday name. According to the task instructions, it must specify
+      that the answer should be written using the English weekday names (e.g., 'as the English weekday
+      name (Monday, Tuesday, ...)') to match the scorer's expectations. The current phrasing may mislead
+      the student into thinking Italian names are acceptable.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: leap_year_note
+    from: Rispondi con Yes o No.
+    to: Rispondi con le parole inglesi Yes o No.
+    reason: The Italian draft uses 'Yes o No' which retains the English words, but according to the task
+      instructions, it must explicitly say to answer with the English words 'Yes' or 'No'. The current
+      version does not clarify that the response must be in English; it just uses the words without instruction.
+      This could lead to answers in Italian ('Sì' or 'No'). It should state something like 'Rispondi con
+      le parole inglesi Yes o No' to be compliant.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+weekday_names:
+- lunedì
+- martedì
+- mercoledì
+- giovedì
+- venerdì
+- sabato
+- domenica
+weekday_names_plural:
+- lunedì
+- martedì
+- mercoledì
+- giovedì
+- venerdì
+- sabati
+- domeniche
+month_names:
+- gennaio
+- febbraio
+- marzo
+- aprile
+- maggio
+- giugno
+- luglio
+- agosto
+- settembre
+- ottobre
+- novembre
+- dicembre
+ordinal_names:
+- primo
+- secondo
+- terzo
+- quarto
+- ultimo
+day_question_templates:
+- Rispondi con il nome del giorno della settimana (ad esempio, Monday, Tuesday, ecc.).
+- Indica il nome completo del giorno della settimana.
+- Indica il giorno della settimana scrivendo il nome in inglese (Monday, Tuesday, ... Sunday).
+- Fornisci il nome completo del giorno della settimana.
+- Rispondi solo con il nome del giorno della settimana.
+- Scrivi per esteso il nome del giorno della settimana.
+- Rispondi con il giorno della settimana (Monday-Sunday).
+- Rispondi utilizzando il nome completo del giorno della settimana.
+- Indica il nome del giorno della settimana per esteso.
+count_question_templates:
+- Rispondi con un numero.
+- Fornisci il conteggio come numero.
+- Rispondi solo con il numero.
+- Scrivi il numero totale.
+- Indica il conteggio in cifre.
+- Esprimi la quantità come numero.
+- Rispondi con il valore numerico.
+- Esprimi la risposta come numero.
+offset_forward_templates:
+- 'Se oggi è {weekday}, {day} {month} {year}, che giorno della settimana sarà tra {offset, plural, one
+  {# giorno} other {# giorni}}? '
+- 'Partendo da {weekday}, {day} {month} {year}, quale giorno della settimana cade dopo un salto di {offset,
+  plural, one {# giorno} other {# giorni}}? '
+- 'Conta in avanti {offset, plural, one {# giorno} other {# giorni}} da {weekday}, {day} {month} {year}:
+  qual è il giorno della settimana? '
+offset_backward_templates:
+- 'Se oggi è {weekday}, {day} {month} {year}, che giorno della settimana era {offset, plural, one {# giorno}
+  other {# giorni}} fa? '
+- 'Partendo da {weekday}, {day} {month} {year}, quale giorno della settimana era {offset, plural, one
+  {# giorno} other {# giorni}} prima? '
+- 'Conta indietro {offset, plural, one {# giorno} other {# giorni}} da {weekday}, {day} {month} {year}:
+  qual è il giorno della settimana? '
+weekday_of_date_templates:
+- Che giorno della settimana era il {day} {month} {year}?
+- In quale giorno della settimana cadeva il {day} {month} {year}?
+- Indica il giorno della settimana per la data {date_numeric}.
+first_day_templates:
+- 'Se il primo giorno dell''anno era un {first_day}, che giorno della settimana sarà il {day} {month}? '
+- 'Sapendo che il 1° gennaio era un {first_day}, quale giorno della settimana cade il {day} {month}? '
+- 'In un anno in cui il 1° gennaio è {first_day}, indica il giorno della settimana del {day} {month}. '
+recurring_event_templates:
+- 'Se una riunione è fissata per il {ordinal} {weekday} di {month} {year}, in quale giorno del mese cade? '
+- 'Nel {month} {year}, se un evento si ripete il {ordinal} {weekday}, qual è la data (giorno del mese)
+  dell''evento? '
+- 'Determina il giorno del mese del {ordinal} {weekday} nel {month} {year}. '
+recurring_event_note: Rispondi con -1 se l'ordinale non esiste nel mese.
+count_days_templates:
+- 'Quanti {weekday_plural} ci sono dal {start_weekday} {start_day} {start_month} {year} al {end_weekday}
+  {end_day} {end_month} {year} (compresi entrambi i giorni)? '
+- 'Conta le occorrenze di {weekday} dal {start_weekday} {start_day} {start_month} al {end_weekday} {end_day}
+  {end_month} {year} (includendo entrambe le date). '
+- 'Tra il {start_weekday} {start_day} {start_month} {year} e il {end_weekday} {end_day} {end_month} {year}
+  (contando entrambe le date), quante volte ricorre {weekday}? '
+count_business_days_templates:
+- 'Quanti giorni lavorativi (dal lunedì al venerdì) ci sono dal {start_weekday} {start_day} {start_month}
+  {year} al {end_weekday} {end_day} {end_month} {year} (compresi entrambi i giorni)? '
+- 'Conta i giorni feriali (esclusi i fine settimana) dal {start_weekday} {start_day} {start_month} al
+  {end_weekday} {end_day} {end_month} {year} (includendo entrambe le date). '
+- 'Tra il {start_weekday} {start_day} {start_month} {year} e il {end_weekday} {end_day} {end_month} {year}
+  (contando entrambe le date), qual è il numero totale di giorni lavorativi (dal lunedì al venerdì)? '
+leap_year_templates:
+- 'Determina se l''anno {year} è bisestile. '
+- 'L''anno {year} è bisestile? '
+- 'Dimmi se l''anno {year} è bisestile. '
+leap_year_note: Rispondi con le parole inglesi Yes o No.

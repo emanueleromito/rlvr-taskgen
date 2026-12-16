@@ -1,0 +1,102 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase '{size} olanı seçin' does not correctly reflect the intended meaning
+      of 'the {size} number'. The placeholder {size} is either 'size_largest' or 'size_smallest', which
+      in Turkish should be 'en büyük' or 'en küçük'. However, the instruction uses both 'en büyük/en küçük'
+      in the first sentence but then switches to '{size} olanı' in the third, which breaks consistency
+      and clarity when the placeholder is replaced. In the examples, this results in redundant phrasing
+      like 'en büyük olanı seçin' — while grammatically acceptable, it fails to match the required structure
+      that explicitly refers to 'the ... number' as stated in the task description. Moreover, the instruction
+      must explicitly state that the answer is one of the candidates and must be written with a decimal
+      point (not commas), but this critical detail is missing in the Turkish draft. The omission of this
+      key instruction makes the draft inadequate.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Göreviniz, verilen seçenekler arasından en büyük/en küçük sayıyı seçmektir.
+
+
+      Çıktınız yalnızca ilgili sayı olmalıdır.
+
+
+      Şimdi, aşağıdaki adaylar arasından {size} sayıyı seçiniz: {numbers}
+
+
+      (Cevap, adaylardan biri olmalı ve ondalık noktasıyla yazılmalıdır; virgüller binlik ayırıcıdır.)
+
+      '
+    to: 'Göreviniz, verilen seçenekler arasından en büyük/en küçük sayıyı seçmektir.
+
+
+      Çıktınız yalnızca ilgili sayı olmalıdır.
+
+
+      Şimdi, aşağıdaki adaylar arasından {size} sayıyı seçin: {numbers}
+
+      '
+    reason: 'The Turkish draft adds an explanatory sentence in parentheses that is not present in the
+      English source: ''(Cevap, adaylardan biri olmalı ve ondalık noktasıyla yazılmalıdır; virgüller binlik
+      ayırıcıdır.)''. This addition changes the instruction by explicitly stating formatting requirements
+      not mentioned in the original, which could affect how the solver interprets the task. The instruction
+      must not add information beyond the source.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Göreviniz, verilen seçenekler arasından en büyük/en küçük sayıyı seçmektir.
+
+
+      Çıktınız yalnızca ilgili sayı olmalıdır.
+
+
+      Şimdi, aşağıdaki adaylar arasından {size} sayıyı seçin: {numbers}
+
+      '
+    to: 'Göreviniz, verilen seçenekler arasından en büyük/en küçük sayıyı seçmektir.
+
+
+      Çıktınız yalnızca ilgili sayı olmalıdır.
+
+
+      Şimdi, aşağıdaki sayılardan {size} olanı seçin: {numbers}
+
+      '
+    reason: The phrase 'adaylar arasından' implies that the candidates are separate entities or people,
+      which is unnatural when referring to numbers; 'aday' is not the correct term for numerical candidates
+      in this context. The more appropriate and natural phrasing in Turkish would be 'aşağıdaki sayılardan'
+      or 'verilen sayılardan' instead of 'adaylar arasından'. Additionally, the placeholder {size} is
+      replaced with 'en büyük' or 'en küçük', but in the phrase '{size} sayıyı seçin', the resulting expression
+      'en büyük sayıyı seçin' or 'en küçük sayıyı seçin' is grammatically correct and natural. However,
+      the use of 'aday' for numbers makes the overall instruction slightly misleading and unnatural in
+      Turkish academic context.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Göreviniz, verilen seçenekler arasından en büyük/en küçük sayıyı seçmektir.
+
+
+  Çıktınız yalnızca ilgili sayı olmalıdır.
+
+
+  Şimdi, aşağıdaki sayılardan {size} olanı seçin: {numbers}
+
+  '
+size_largest: en büyük
+size_smallest: en küçük

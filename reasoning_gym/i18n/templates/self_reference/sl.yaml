@@ -1,0 +1,102 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_intro, statement_1, statement_2, statement_3, statement_4.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_1
+    from: 'Izjava 1: ''Vsaj {a, plural, one {# izmed teh 7 izjav je resnična} other {# izmed teh 7 izjav
+      sta resnični} few {# izmed teh 7 izjav so resnične} other {# izmed teh 7 izjav je resničnih}}.'''
+    to: 'Izjava 1: ''Vsaj {a, plural, one {# izmed teh 7 izjav je resnična} two {# izmed teh 7 izjav sta
+      resnični} few {# izmed teh 7 izjav so resnične} other {# izmed teh 7 izjav je resničnih}}.'''
+    reason: 'bad format string: plural block for ''a'' repeats ''other'': "Izjava 1: ''Vsaj {a, plural,
+      one {# izmed teh 7 izjav je resnična} other {# izmed teh 7 izjav sta resnični} few {# izmed teh
+      7 izjav so resnične} other {# izmed teh 7 izjav je resničnih}}.''"'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_2
+    from: 'Izjava 2: ''Največ {b, plural, one {# izmed teh 7 izjav je napačna} other {# izmed teh 7 izjav
+      sta napačni} few {# izmed teh 7 izjav so napačne} other {# izmed teh 7 izjav je napačnih}}.'''
+    to: 'Izjava 2: ''Največ {b, plural, one {# izmed teh 7 izjav je napačna} two {# izmed teh 7 izjav
+      sta napačni} few {# izmed teh 7 izjav so napačne} other {# izmed teh 7 izjav je napačnih}}.'''
+    reason: 'bad format string: plural block for ''b'' repeats ''other'': "Izjava 2: ''Največ {b, plural,
+      one {# izmed teh 7 izjav je napačna} other {# izmed teh 7 izjav sta napačni} few {# izmed teh 7
+      izjav so napačne} other {# izmed teh 7 izjav je napačnih}}.''"'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_3
+    from: 'Izjava 3: ''Točno {c, plural, one {# izmed teh 7 izjav je resnična} other {# izmed teh 7 izjav
+      sta resnični} few {# izmed teh 7 izjav so resnične} other {# izmed teh 7 izjav je resničnih}}.'''
+    to: 'Izjava 3: ''Točno {c, plural, one {# izmed teh 7 izjav je resnična} two {# izmed teh 7 izjav
+      sta resnični} few {# izmed teh 7 izjav so resnične} other {# izmed teh 7 izjav je resničnih}}.'''
+    reason: 'bad format string: plural block for ''c'' repeats ''other'': "Izjava 3: ''Točno {c, plural,
+      one {# izmed teh 7 izjav je resnična} other {# izmed teh 7 izjav sta resnični} few {# izmed teh
+      7 izjav so resnične} other {# izmed teh 7 izjav je resničnih}}.''"'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_4
+    from: 'Izjava 4: ''Točno {d, plural, one {# izmed teh 7 izjav je napačna} other {# izmed teh 7 izjav
+      sta napačni} few {# izmed teh 7 izjav so napačne} other {# izmed teh 7 izjav je napačnih}}.'''
+    to: 'Izjava 4: ''Točno {d, plural, one {# izmed teh 7 izjav je napačna} two {# izmed teh 7 izjav sta
+      napačni} few {# izmed teh 7 izjav so napačne} other {# izmed teh 7 izjav je napačnih}}.'''
+    reason: 'bad format string: plural block for ''d'' repeats ''other'': "Izjava 4: ''Točno {d, plural,
+      one {# izmed teh 7 izjav je napačna} other {# izmed teh 7 izjav sta napačni} few {# izmed teh 7
+      izjav so napačne} other {# izmed teh 7 izjav je napačnih}}.''"'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_intro
+    from: "Ob predpostavkah resničnosti teh izjav mi povejte, koliko možnih rešitev obstaja: \n"
+    to: "Ob upoštevanju resničnosti teh izjav določite število možnih rešitev: \n"
+    reason: The Slovenian draft uses 'Ob predpostavkah resničnosti' which means 'Under the assumptions
+      of truthfulness', implying that the truth of the statements is given, while the English source asks
+      to consider possible truth assignments and count solutions. This changes the meaning from exploring
+      possibilities to assuming a fixed truth state. Also, 'mi povejte' is slightly informal (like 'tell
+      me') for a formal task prompt; 'najdite' or 'določite' would be more appropriate. The back-translation
+      confirms a mismatch in meaning.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_intro
+    from: "Ob upoštevanju resničnosti teh izjav določite število možnih rešitev: \n"
+    to: "Glede na resnične vrednosti teh izjav mi povejte število možnih rešitev: \n"
+    reason: The Slovenian draft uses 'resničnosti', which translates to 'truthfulness', but the back-translation
+      and intended meaning prefer 'truth values' (resnične vrednosti) for precision in logic contexts.
+      While not entirely incorrect, 'resničnosti' is less precise and slightly unnatural in this technical
+      context; a teacher would more likely use 'resnične vrednosti izjav' to clearly mean the truth values
+      (true/false assignments) of the statements. The phrase 'Ob upoštevanju' also leans toward 'considering'
+      rather than 'given', which is slightly softer than the imperative tone of the original. A more accurate
+      phrasing would better match the logical task.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_intro: "Glede na resnične vrednosti teh izjav mi povejte število možnih rešitev: \n"
+statement_1: 'Izjava 1: ''Vsaj {a, plural, one {# izmed teh 7 izjav je resnična} two {# izmed teh 7 izjav
+  sta resnični} few {# izmed teh 7 izjav so resnične} other {# izmed teh 7 izjav je resničnih}}.'''
+statement_2: 'Izjava 2: ''Največ {b, plural, one {# izmed teh 7 izjav je napačna} two {# izmed teh 7 izjav
+  sta napačni} few {# izmed teh 7 izjav so napačne} other {# izmed teh 7 izjav je napačnih}}.'''
+statement_3: 'Izjava 3: ''Točno {c, plural, one {# izmed teh 7 izjav je resnična} two {# izmed teh 7 izjav
+  sta resnični} few {# izmed teh 7 izjav so resnične} other {# izmed teh 7 izjav je resničnih}}.'''
+statement_4: 'Izjava 4: ''Točno {d, plural, one {# izmed teh 7 izjav je napačna} two {# izmed teh 7 izjav
+  sta napačni} few {# izmed teh 7 izjav so napačne} other {# izmed teh 7 izjav je napačnih}}.'''
+statement_5: 'Izjava 5: ''Ali izjava 3 ali izjava 4 je resnična, vendar ne obe hkrati.'''
+statement_6: 'Izjava 6: ''Število resničnih izjav je praštevilo.'''
+statement_7: 'Izjava 7: ''Število napačnih izjav je sestavljeno število.'''

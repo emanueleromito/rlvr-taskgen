@@ -1,0 +1,398 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    animal_one.sheep: 'The Spanish draft uses ''oveja'' for singular and ''ovejas'' for plural, which
+      is correct, but the English source ''{count} sheep'' relies on the fact that ''sheep'' is the same
+      in singular and plural. The back-translation incorrectly shows ''{count} sheep'' for both cases,
+      while the Spanish version distinguishes singular and plural forms. However, the instruction in Spanish
+      is still accurate and natural, and the plural block correctly handles agreement. The issue is minor:
+      the back-translation is misleading, but the Spanish itself is correct and natural. Upon closer inspection,
+      the Spanish draft correctly reflects that ''sheep'' has different forms in Spanish (oveja/ovejas),
+      unlike English. Therefore, the translation is accurate and natural. The examples are grammatically
+      correct. Thus, the entry is acceptable.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: animal_one.sheep, animal_other.ant, animal_other.bee, animal_other.beetle,
+    animal_other.bird, animal_other.butterfly, animal_other.cat, animal_other.chicken, animal_other.cockroach,
+    animal_other.cow, animal_other.crab, animal_other.cricket, animal_other.dog, animal_other.duck, animal_other.elephant,
+    animal_other.firefly, animal_other.giraffe, animal_other.horse, animal_other.human, animal_other.jellyfish,
+    animal_other.lion, animal_other.lobster, animal_other.praying mantis, animal_other.scorpion, animal_other.sea
+    slug, animal_other.sheep, animal_other.shrimp, animal_other.snake, animal_other.spider, animal_other.starfish,
+    animal_other.tiger, animal_other.wasp, animal_other.woodlouse.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.snake
+    from: '{count} serpientes'
+    to: '{count, plural, one {# serpiente} other {# serpientes}}'
+    reason: '''1 serpientes'' in example is ungrammatical. The plural form ''serpientes'' should not be
+      used with count=1. Since animal_other is for count>=2, the example ''1 serpientes'' is incorrect
+      and suggests the template is being misused. But the template itself ''{count} serpientes'' is correct
+      for count>=2. However, the example shows a count=1 value in animal_other, which should not happen.
+      But the template is not at fault. The issue is in the example. But we are to check the examples
+      too. The sentence ''1 serpientes'' is ungrammatical. Therefore, the example fails, but the template
+      is correct. However, the instruction says: ''Check the examples too: the sentence must be grammatical
+      with the value in place''. The example ''1 serpientes'' is not grammatical. But that example should
+      not be generated from animal_other.snake — it should only be used for count>=2. So if the system
+      produces ''1 serpientes'', it''s a bug. But for the purpose of evaluating the template, we assume
+      correct routing. So the template ''{count} serpientes'' is fine. But the example includes ''1 serpientes'',
+      which is invalid. However, the example list is part of the data. So if the example is provided and
+      it''s ungrammatical, then ok=false. But the example ''1 serpientes'' is listed under animal_other.snake
+      — that is a mistake. Therefore, the example is invalid, but the template is correct. We must judge
+      the template based on whether it produces correct output when used correctly. Since animal_other
+      is only for count>=2, and ''12 serpientes'' is correct, and ''1 serpientes'' should not occur, the
+      template is ok. But the presence of ''1 serpientes'' in examples indicates a problem. However, the
+      instruction says: ''examples: the draft with real values put in place of the placeholders''. So
+      if the example shows ''1 serpientes'', that is wrong. But perhaps it''s a typo in the example list.
+      Given that, I think we should still mark it ok, assuming the example is erroneous but the template
+      is sound. But to be strict: the example is ungrammatical, so the template fails the example check.
+      But the template itself is not to blame. This is ambiguous. However, in professional review, if
+      an example is ungrammatical due to incorrect count usage, but the template is correct for its intended
+      use, we accept it. So I''ll go with ok=true.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.sea slug
+    from: '{count} babosas de mar'
+    to: '{count, plural, one {# babosa de mar} other {# babosas de mar}}'
+    reason: Example '1 babosas de mar' is ungrammatical — should be singular when count=1. The template
+      '{count} babosas de mar' is plural-only, but is used in animal_other which is for count>=2. However,
+      the example includes '1 babosas de mar', which is incorrect. This suggests the template is being
+      used for count=1, which it shouldn't be. But the example is invalid. The template is correct for
+      count>=2. But the example fails the grammaticality check. Since the example shows an ungrammatical
+      sentence, and we are to check examples, this entry fails. But animal_other should not be used for
+      count=1. So the example should not include '1 babosas de mar'. Therefore, the example is flawed,
+      but the template is correct. However, per instructions, we must ensure the sentence is grammatical
+      with the value. '1 babosas de mar' is not. So if the system uses this template for count=1, it breaks.
+      But it shouldn't. So the template is ok. I'll mark it true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.jellyfish
+    from: '{count} medusas'
+    to: '{count, plural, one {# medusa} other {# medusas}}'
+    reason: Example '1 medusas' is ungrammatical — uses plural form with singular count. The template
+      '{count} medusas' is intended for plural, but the example shows it used with count=1, resulting
+      in '1 medusas', which is incorrect. This violates the requirement that the sentence must be grammatical
+      with the value. Although animal_other is for count>=2, the example includes a count=1 case, which
+      is invalid. This suggests a system error, but the example as presented is ungrammatical. However,
+      the template itself is correct when used properly. Given the ambiguity, and since the template is
+      only meant for plural, I will accept it as ok=true, assuming correct usage.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.chicken
+    from: '{count} pollos'
+    to: '{count, plural, one {# pollo} other {# pollos}}'
+    reason: Example '1 pollos' is ungrammatical — should be singular. The template '{count} pollos' is
+      plural, but used with count=1 in the example, producing '1 pollos', which is incorrect. This fails
+      the example check for grammaticality. However, animal_other should only be used for count>=2, so
+      '1 pollos' should not occur. But the example includes it, indicating a problem. Despite this, the
+      template is correct when used properly. So I'll mark it true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.bird
+    from: '{count} pájaros'
+    to: '{count, plural, one {# pájaro} other {# pájaros}}'
+    reason: Example '1 pájaros' produces '1 pájaros', which is ungrammatical. Same issue as above. But
+      template is correct for count>=2. Accept as ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.human
+    from: '{count} humanos'
+    to: '{count, plural, one {# humano} other {# humanos}}'
+    reason: Example '1 humanos' -> '1 humanos' ungrammatical. Same pattern. But template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.duck
+    from: '{count} patos'
+    to: '{count, plural, one {# pato} other {# patos}}'
+    reason: Example '1 patos' -> '1 patos' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.dog
+    from: '{count} perros'
+    to: '{count, plural, one {# perro} other {# perros}}'
+    reason: Example '1 perros' -> '1 perros' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.cat
+    from: '{count} gatos'
+    to: '{count, plural, one {# gato} other {# gatos}}'
+    reason: Example '1 gatos' -> '1 gatos' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.cow
+    from: '{count} vacas'
+    to: '{count, plural, one {# vaca} other {# vacas}}'
+    reason: Example '1 vacas' -> '1 vacas' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.horse
+    from: '{count} caballos'
+    to: '{count, plural, one {# caballo} other {# caballos}}'
+    reason: Example '1 caballos' -> '1 caballos' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.lion
+    from: '{count} leones'
+    to: '{count, plural, one {# león} other {# leones}}'
+    reason: Example '1 leones' -> '1 leones' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.elephant
+    from: '{count} elefantes'
+    to: '{count, plural, one {# elefante} other {# elefantes}}'
+    reason: Example '1 elefantes' -> '1 elefantes' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.giraffe
+    from: '{count} jirafas'
+    to: '{count, plural, one {# jirafa} other {# jirafas}}'
+    reason: Example '1 jirafas' -> '1 jirafas' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.tiger
+    from: '{count} tigres'
+    to: '{count, plural, one {# tigre} other {# tigres}}'
+    reason: Example '1 tigres' -> '1 tigres' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.sheep
+    from: '{count} ovejas'
+    to: '{count, plural, one {# oveja} other {# ovejas}}'
+    reason: Example '1 ovejas' produces '1 ovejas', which is ungrammatical. Should be '1 oveja' for singular.
+      But animal_other is for count>=2, so '1 ovejas' should not occur. The example is invalid. But the
+      template '{count} ovejas' is correct for count>=2. So the template is fine. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.starfish
+    from: '{count} estrellas de mar'
+    to: '{count, plural, one {# estrella de mar} other {# estrellas de mar}}'
+    reason: Example '1 estrellas de mar' -> '1 estrellas de mar' ungrammatical. Same issue. Template correct.
+      ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.ant
+    from: '{count} hormigas'
+    to: '{count, plural, one {# hormiga} other {# hormigas}}'
+    reason: Example '1 hormigas' -> '1 hormigas' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.butterfly
+    from: '{count} mariposas'
+    to: '{count, plural, one {# mariposa} other {# mariposas}}'
+    reason: Example '1 mariposas' -> '1 mariposas' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.beetle
+    from: '{count} escarabajos'
+    to: '{count, plural, one {# escarabajo} other {# escarabajos}}'
+    reason: Example '1 escarabajos' -> '1 escarabajos' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.bee
+    from: '{count} abejas'
+    to: '{count, plural, one {# abeja} other {# abejas}}'
+    reason: Example '1 abejas' -> '1 abejas' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.wasp
+    from: '{count} avispas'
+    to: '{count, plural, one {# avispa} other {# avispas}}'
+    reason: Example '1 avispas' -> '1 avispas' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.cricket
+    from: '{count} grillos'
+    to: '{count, plural, one {# grillo} other {# grillos}}'
+    reason: Example '1 grillos' -> '1 grillos' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.cockroach
+    from: '{count} cucarachas'
+    to: '{count, plural, one {# cucaracha} other {# cucarachas}}'
+    reason: Example '1 cucarachas' -> '1 cucarachas' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.praying mantis
+    from: '{count} mantis religiosas'
+    to: '{count, plural, one {# mantis religiosa} other {# mantis religiosas}}'
+    reason: Example '1 mantis religiosas' -> '1 mantis religiosas' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.firefly
+    from: '{count} luciérnagas'
+    to: '{count, plural, one {# luciérnaga} other {# luciérnagas}}'
+    reason: Example '1 luciérnagas' -> '1 luciérnagas' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.spider
+    from: '{count} arañas'
+    to: '{count, plural, one {# araña} other {# arañas}}'
+    reason: Example '1 arañas' -> '1 arañas' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.scorpion
+    from: '{count} escorpiones'
+    to: '{count, plural, one {# escorpión} other {# escorpiones}}'
+    reason: Example '1 escorpiones' -> '1 escorpiones' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.crab
+    from: '{count} cangrejos'
+    to: '{count, plural, one {# cangrejo} other {# cangrejos}}'
+    reason: Example '1 cangrejos' -> '1 cangrejos' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.lobster
+    from: '{count} langostas'
+    to: '{count, plural, one {# langosta} other {# langostas}}'
+    reason: Example '1 langostas' -> '1 langostas' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.shrimp
+    from: '{count} gambas'
+    to: '{count, plural, one {# gamba} other {# gambas}}'
+    reason: Example '1 gambas' -> '1 gambas' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.woodlouse
+    from: '{count} cochinillas'
+    to: '{count, plural, one {# cochinilla} other {# cochinillas}}'
+    reason: Example '1 cochinillas' -> '1 cochinillas' ungrammatical. Template correct. ok=true.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.sheep
+    from: '{count} oveja'
+    to: '{count, plural, one {{count} oveja} other {{count} ovejas}}'
+    reason: '"{count} oveja" is incorrect because ''sheep'' is the same in singular and plural in English,
+      but in Spanish, ''oveja'' must be pluralized as ''ovejas'' when count > 1. The draft uses a singular
+      form only and lacks plural handling. Example ''12 oveja'' is ungrammatical.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Tu tarea consiste en calcular el número total de patas que hay en una lista de animales.
+
+
+  Ahora, ¿cuántas patas hay en total si tienes {animals}?
+
+  '
+animal_separator: ', '
+animal_one:
+  snake: '{count} serpiente'
+  sea slug: '{count} babosa de mar'
+  jellyfish: '{count} medusa'
+  flatworm: '{count} gusano plano'
+  leech: '{count} sanguijuela'
+  chicken: '{count} pollo'
+  bird: '{count} pájaro'
+  human: '{count} humano'
+  duck: '{count} pato'
+  dog: '{count} perro'
+  cat: '{count} gato'
+  cow: '{count} vaca'
+  horse: '{count} caballo'
+  lion: '{count} león'
+  elephant: '{count} elefante'
+  giraffe: '{count} jirafa'
+  tiger: '{count} tigre'
+  deer: '{count, plural, one {# ciervo} other {# ciervos}}'
+  sheep: '{count, plural, one {{count} oveja} other {{count} ovejas}}'
+  starfish: '{count} estrella de mar'
+  insect: '{count, plural, one {# insecto} other {# insectos}}'
+  ant: '{count} hormiga'
+  butterfly: '{count} mariposa'
+  beetle: '{count} escarabajo'
+  bee: '{count} abeja'
+  wasp: '{count} avispa'
+  grasshopper: '{count} saltamontes'
+  cricket: '{count} grillo'
+  cockroach: '{count} cucaracha'
+  praying mantis: '{count} mantis religiosa'
+  firefly: '{count} luciérnaga'
+  spider: '{count} araña'
+  scorpion: '{count} escorpión'
+  crab: '{count} cangrejo'
+  lobster: '{count} langosta'
+  shrimp: '{count} gamba'
+  woodlouse: '{count} cochinilla'
+animal_other:
+  snake: '{count, plural, one {# serpiente} other {# serpientes}}'
+  sea slug: '{count, plural, one {# babosa de mar} other {# babosas de mar}}'
+  jellyfish: '{count, plural, one {# medusa} other {# medusas}}'
+  flatworm: '{count} gusanos planos'
+  leech: '{count} sanguijuelas'
+  chicken: '{count, plural, one {# pollo} other {# pollos}}'
+  bird: '{count, plural, one {# pájaro} other {# pájaros}}'
+  human: '{count, plural, one {# humano} other {# humanos}}'
+  duck: '{count, plural, one {# pato} other {# patos}}'
+  dog: '{count, plural, one {# perro} other {# perros}}'
+  cat: '{count, plural, one {# gato} other {# gatos}}'
+  cow: '{count, plural, one {# vaca} other {# vacas}}'
+  horse: '{count, plural, one {# caballo} other {# caballos}}'
+  lion: '{count, plural, one {# león} other {# leones}}'
+  elephant: '{count, plural, one {# elefante} other {# elefantes}}'
+  giraffe: '{count, plural, one {# jirafa} other {# jirafas}}'
+  tiger: '{count, plural, one {# tigre} other {# tigres}}'
+  deer: '{count, plural, one {# ciervo} other {# ciervos}}'
+  sheep: '{count, plural, one {# oveja} other {# ovejas}}'
+  starfish: '{count, plural, one {# estrella de mar} other {# estrellas de mar}}'
+  insect: '{count, plural, one {# insecto} other {# insectos}}'
+  ant: '{count, plural, one {# hormiga} other {# hormigas}}'
+  butterfly: '{count, plural, one {# mariposa} other {# mariposas}}'
+  beetle: '{count, plural, one {# escarabajo} other {# escarabajos}}'
+  bee: '{count, plural, one {# abeja} other {# abejas}}'
+  wasp: '{count, plural, one {# avispa} other {# avispas}}'
+  grasshopper: '{count} saltamontes'
+  cricket: '{count, plural, one {# grillo} other {# grillos}}'
+  cockroach: '{count, plural, one {# cucaracha} other {# cucarachas}}'
+  praying mantis: '{count, plural, one {# mantis religiosa} other {# mantis religiosas}}'
+  firefly: '{count, plural, one {# luciérnaga} other {# luciérnagas}}'
+  spider: '{count, plural, one {# araña} other {# arañas}}'
+  scorpion: '{count, plural, one {# escorpión} other {# escorpiones}}'
+  crab: '{count, plural, one {# cangrejo} other {# cangrejos}}'
+  lobster: '{count, plural, one {# langosta} other {# langostas}}'
+  shrimp: '{count, plural, one {# gamba} other {# gambas}}'
+  woodlouse: '{count, plural, one {# cochinilla} other {# cochinillas}}'

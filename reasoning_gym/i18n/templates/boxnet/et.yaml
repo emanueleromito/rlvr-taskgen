@@ -1,0 +1,358 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Estonian draft has a typo in the JSON example inside the code fence: the second
+      closing brace in the first dictionary is missing a second ''}'' (it has ''}'' instead of ''}}''),
+      which breaks the required escaping for Python str.format. This would cause a formatting error when
+      the template is rendered. Additionally, in the example section, the same issue appears: ''}}'' is
+      incorrectly rendered as ''}'' in the JSON, which violates the requirement that literal curly braces
+      in the JSON must be doubled ({{ and }}). This affects correctness because the generated code would
+      be syntactically invalid. Also, ''Kuuluge tegevusplaani ainult need agendid...'' is unnatural; ''Kuuluge''
+      is an imperative from ''kuuluma'', but it''s misused here. The correct phrasing should be ''Võtke
+      kaasa tegevusplaani ainult need agendid...'' or ''Ärge kaasake tegevusplaani kui mitte ainult need...''.
+      The back-translation shows ''Include in the action plan only those agents...'', but the Estonian
+      uses a form that sounds like ''Hear in the action plan only those agents...'' which is nonsensical.
+      The word ''kuuluge'' is therefore a wrong register and wrong meaning.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Olete keskne planeerija, kelle ülesanne on juhtida agente ruudustikulises väljas värviliste kastide
+      paigutamiseks vastavavärviliste sihtmärkide juurde.
+
+      Iga agent hõivab 1x1 suuruse ruudu ja saab toimida ainult objektidega oma ruudus. Agendid saavad
+      kasti liigutada kõrvalolevasse ruutu või
+
+      otse samavärvilisse sihtmärgi ruutu. Ühes ruudus võib olla mitu kasti ja sihtmärki. Ruudud on tähistatud
+      nende keskpunkti koordinaatidega (nt square[0.5, 0.5]). Tegevused on vormindatud järgmiselt: move(box_color,
+      destination), kus box_color on kasti värv ja
+
+      destination on kas samavärviline sihtmärk või kõrvalolev ruut. Teie eesmärk on koostada tegevuste
+      jada, mis juhendab iga agenti paigutama kõik kastid vastavavärviliste sihtmärkide juurde võimalikult
+      tõhusalt.
+
+
+      Järgige tegevusplaani koostamisel järgmisi reegleid:
+
+      1. Üks tegevus agendi kohta: Määrake igale agendile korraga ainult üks tegevus. Lõppvastus peab
+      siiski olema mitme sammu tegevusplaanide loend.
+
+      2. Unikaalsed agendi võtmed: Kasutage iga agendi jaoks JSON-vormingus tegevusplaani unikaalseid
+      võtmeid. Võti peab olema agendi koordinaadid kujul "Agent[x, y]".
+
+      3. Prioriteetsed kasti-sihtmärgi sobitused: Andke alati eelistus tegevustele, mis sobitavad kasti
+      sihtmärgiga, mitte kastide liigutamisele kõrvalolevasse ruutu.
+
+      4. Järjestikune tegevusplaanimine: Kogu tagastatav vastus peab olema mitme sammu tegevusplaanide
+      loend, mitte ainult ühe sammu plaan.
+
+      5. Selge vorming: Veenduge, et tegevusplaan on JSON-vormingus selgelt vormistatud ning iga agendi
+      tegevus on määratud võti-väärtus paarina.
+
+      6. Konflikti vältimine: Veenduge, et kahele agendile ei määrata tegevusi, mis omavahel segavad.
+
+      7. Tõhususe optimeerimine: Püüdke minimeerida käikude arvu, mis on vajalik kõigi kastide sobitamiseks
+      sihtmärkidega.
+
+
+      Teie tegevusplaani vorming peab olema järgmine:
+
+      Andke oma lõppvastus tegevusloendina.
+
+      Näiteks:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Lisa tegevusplaani ainult need agendid, kellel on järgmine ülesanne.
+
+
+
+      Praegused allesjäänud kastid ja agendid on: {state_update_prompt}
+
+      '
+    to: '
+
+      Olete keskne planeerija, kelle ülesanne on juhtida agente ruudustikulises väljas värviliste kastide
+      paigutamiseks vastavavärviliste sihtmärkide juurde.
+
+      Iga agent hõivab 1x1 suuruse ruudu ja saab toimida ainult objektidega oma ruudus. Agendid saavad
+      kasti liigutada kõrvalolevasse ruutu või
+
+      otse samavärvilisse sihtmärgi ruutu. Ühes ruudus võib olla mitu kasti ja sihtmärki. Ruudud on tähistatud
+      nende keskpunkti koordinaatidega (nt square[0.5, 0.5]). Tegevused on vormindatud järgmiselt: move(box_color,
+      destination), kus box_color on kasti värv ja
+
+      destination on kas samavärviline sihtmärk või kõrvalolev ruut. Teie eesmärk on koostada tegevuste
+      jada, mis juhendab iga agenti paigutama kõik kastid vastavavärviliste sihtmärkide juurde võimalikult
+      tõhusalt.
+
+
+      Järgige tegevusplaani koostamisel järgmisi reegleid:
+
+      1. Üks tegevus agendi kohta: Määrake igale agendile korraga ainult üks tegevus. Lõppvastus peab
+      siiski olema mitme sammu tegevusplaanide loend.
+
+      2. Unikaalsed agendi võtmed: Kasutage iga agendi jaoks JSON-vormingus tegevusplaani unikaalseid
+      võtmeid. Võti peab olema agendi koordinaadid kujul "Agent[x, y]".
+
+      3. Prioriteetsed kasti-sihtmärgi sobitused: Andke alati eelistus tegevustele, mis sobitavad kasti
+      sihtmärgiga, mitte kastide liigutamisele kõrvalolevasse ruutu.
+
+      4. Järjestikune tegevusplaanimine: Kogu tagastatav vastus peab olema mitme sammu tegevusplaanide
+      loend, mitte ainult ühe sammu plaan.
+
+      5. Selge vorming: Veenduge, et tegevusplaan on JSON-vormingus selgelt vormistatud ning iga agendi
+      tegevus on määratud võti-väärtus paarina.
+
+      6. Konfliktide lahendamine: Veenduge, et kahele agendile ei määrata tegevusi, mis omavahel konfliktis
+      on või omavahel segavad.
+
+      7. Tõhususe optimeerimine: Püüdke minimeerida käikude arvu, mis on vajalik kõigi kastide sobitamiseks
+      sihtmärkidega.
+
+
+      Teie tegevusplaani vorming peab olema järgmine:
+
+      Andke oma lõppvastus tegevusloendina.
+
+      Näiteks:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Lisa tegevusplaani ainult need agendid, kellel on järgmine ülesanne.
+
+
+
+      Praegused allesjäänud kastid ja agendid on: {state_update_prompt}
+
+      '
+    reason: In rule 6, 'Konflikti vältimine' (Conflict avoidance) incorrectly translates the original
+      'Conflict Resolution'. The original rule emphasizes resolving or preventing conflicting actions
+      between agents, not merely avoiding conflict in a general sense. 'Vältimine' means 'avoidance' and
+      does not convey the proactive resolution aspect. The correct term should be 'Konfliktide lahendamine'
+      or 'Konfliktide lahendus' to match 'Conflict Resolution'. This changes the meaning and weakens the
+      instruction.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Olete keskne planeerija, kelle ülesanne on juhtida agente ruudustikulises väljas värviliste kastide
+      paigutamiseks vastavavärviliste sihtmärkide juurde.
+
+      Iga agent hõivab 1x1 suuruse ruudu ja saab toimida ainult objektidega oma ruudus. Agendid saavad
+      kasti liigutada kõrvalolevasse ruutu või
+
+      otse samavärvilisse sihtmärgi ruutu. Ühes ruudus võib olla mitu kasti ja sihtmärki. Ruudud on tähistatud
+      nende keskpunkti koordinaatidega (nt square[0.5, 0.5]). Tegevused on vormindatud järgmiselt: move(box_color,
+      destination), kus box_color on kasti värv ja
+
+      destination on kas samavärviline sihtmärk või kõrvalolev ruut. Teie eesmärk on koostada tegevuste
+      jada, mis juhendab iga agenti paigutama kõik kastid vastavavärviliste sihtmärkide juurde võimalikult
+      tõhusalt.
+
+
+      Järgige tegevusplaani koostamisel järgmisi reegleid:
+
+      1. Üks tegevus agendi kohta: Määrake igale agendile korraga ainult üks tegevus. Lõppvastus peab
+      siiski olema mitme sammu tegevusplaanide loend.
+
+      2. Unikaalsed agendi võtmed: Kasutage iga agendi jaoks JSON-vormingus tegevusplaani unikaalseid
+      võtmeid. Võti peab olema agendi koordinaadid kujul "Agent[x, y]".
+
+      3. Prioriteetsed kasti-sihtmärgi sobitused: Andke alati eelistus tegevustele, mis sobitavad kasti
+      sihtmärgiga, mitte kastide liigutamisele kõrvalolevasse ruutu.
+
+      4. Järjestikune tegevusplaanimine: Kogu tagastatav vastus peab olema mitme sammu tegevusplaanide
+      loend, mitte ainult ühe sammu plaan.
+
+      5. Selge vorming: Veenduge, et tegevusplaan on JSON-vormingus selgelt vormistatud ning iga agendi
+      tegevus on määratud võti-väärtus paarina.
+
+      6. Konfliktide lahendamine: Veenduge, et kahele agendile ei määrata tegevusi, mis omavahel konfliktis
+      on või omavahel segavad.
+
+      7. Tõhususe optimeerimine: Püüdke minimeerida käikude arvu, mis on vajalik kõigi kastide sobitamiseks
+      sihtmärkidega.
+
+
+      Teie tegevusplaani vorming peab olema järgmine:
+
+      Andke oma lõppvastus tegevusloendina.
+
+      Näiteks:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Lisa tegevusplaani ainult need agendid, kellel on järgmine ülesanne.
+
+
+
+      Praegused allesjäänud kastid ja agendid on: {state_update_prompt}
+
+      '
+    to: '
+
+      Olete keskne planeerija, kelle ülesanne on juhtida agente ruudustikulises väljas värviliste kastide
+      paigutamiseks vastavavärviliste sihtmärkide juurde.
+
+      Iga agent hõivab 1x1 suuruse ruudu ja saab toimida ainult objektidega oma ruudus. Agendid saavad
+      kasti liigutada kõrvalolevasse ruutu või otse samavärvilisse sihtmärgi ruutu. Ühes ruudus võib olla
+      mitu kasti ja sihtmärki. Ruudud on tähistatud nende keskpunkti koordinaatidega (nt square[0.5, 0.5]).
+      Tegevused on vormistatud järgmiselt: move(box_color, destination), kus box_color on kasti värv ja
+      destination on kas samavärviline sihtmärk või kõrvalolev ruut. Teie eesmärk on koostada tegevuste
+      jada, mis juhendab iga agenti paigutama kõik kastid vastavavärviliste sihtmärkide juurde võimalikult
+      tõhusalt.
+
+
+      Järgige tegevusplaani koostamisel järgmisi reegleid:
+
+      1. Üks tegevus agendi kohta: Määrake igale agendile korraga ainult üks tegevus. Lõppvastus peab
+      siiski olema mitmeastmeline tegevusplaanide loend.
+
+      2. Unikaalsed agendi võtmed: Kasutage iga agendi jaoks JSON-vormingus tegevusplaani unikaalseid
+      võtmeid. Võti peab olema agendi koordinaadid kujul "Agent[x, y]".
+
+      3. Prioriteetsed kasti-sihtmärgi sobitused: Andke alati eelistus tegevustele, mis sobitavad kasti
+      sihtmärgiga, mitte kastide liigutamisele kõrvalolevasse ruutu.
+
+      4. Järjestikune tegevusplaanimine: Kogu tagastatav vastus peab olema tegevusplaanide loend mitme
+      sammu jaoks, mitte ainult ühe sammu plaan.
+
+      5. Selge vorming: Veenduge, et tegevusplaan on JSON-vormingus selgelt vormistatud ning iga agendi
+      tegevus on määratud võti-väärtus paarina.
+
+      6. Konfliktide lahendamine: Veenduge, et kahele agendile ei määrata tegevusi, mis omavahel konfliktis
+      on või omavahel segavad.
+
+      7. Tõhususe optimeerimine: Püüdke minimeerida käikude arvu, mis on vajalik kõigi kastide sobitamiseks
+      sihtmärkidega.
+
+
+      Teie tegevusplaani vorming peab olema järgmine:
+
+      Andke oma lõppvastus tegevussõnastike loendina.
+
+      Näiteks:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Kuuluge tegevusplaani ainult need agendid, kellel on järgmine ülesanne.
+
+
+
+      Praegused allesjäänud kastid ja agendid on: {state_update_prompt}
+
+      '
+    reason: The Estonian draft uses 'tegevusloendina' in 'Andke oma lõppvastus tegevusloendina.' which
+      back-translates to 'as a list of actions', but the original English requires the answer to be 'a
+      list of action dictionaries' (i.e., a list of objects/maps). This misrepresents the required JSON
+      structure. The correct phrasing should emphasize that it is a list of dictionaries (JSON objects),
+      not just a list of actions. Additionally, 'Lisa tegevusplaani ainult need agendid...' uses 'Lisa'
+      (imperative 'add'), which is less natural in this context; a better phrasing would be 'Kuuluta tegevusplaani
+      ainult...' or 'Ära kuulu tegevusplaani...'. Furthermore, in rule 4, 'mitme sammu tegevusplaanide
+      loend' implies 'a list of multi-step action plans', but it should be 'a list of action plans for
+      multiple steps' — the Estonian phrasing distorts the meaning slightly by suggesting multiple plans
+      instead of multiple steps in a sequence. These issues affect both accuracy and naturalness.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Olete keskne planeerija, kelle ülesanne on juhtida agente ruudustikulises väljas värviliste kastide
+  paigutamiseks vastavavärviliste sihtmärkide juurde.
+
+  Iga agent hõivab 1x1 suuruse ruudu ja saab toimida ainult objektidega oma ruudus. Agendid saavad kasti
+  liigutada kõrvalolevasse ruutu või otse samavärvilisse sihtmärgi ruutu. Ühes ruudus võib olla mitu kasti
+  ja sihtmärki. Ruudud on tähistatud nende keskpunkti koordinaatidega (nt square[0.5, 0.5]). Tegevused
+  on vormistatud järgmiselt: move(box_color, destination), kus box_color on kasti värv ja destination
+  on kas samavärviline sihtmärk või kõrvalolev ruut. Teie eesmärk on koostada tegevuste jada, mis juhendab
+  iga agenti paigutama kõik kastid vastavavärviliste sihtmärkide juurde võimalikult tõhusalt.
+
+
+  Järgige tegevusplaani koostamisel järgmisi reegleid:
+
+  1. Üks tegevus agendi kohta: Määrake igale agendile korraga ainult üks tegevus. Lõppvastus peab siiski
+  olema mitmeastmeline tegevusplaanide loend.
+
+  2. Unikaalsed agendi võtmed: Kasutage iga agendi jaoks JSON-vormingus tegevusplaani unikaalseid võtmeid.
+  Võti peab olema agendi koordinaadid kujul "Agent[x, y]".
+
+  3. Prioriteetsed kasti-sihtmärgi sobitused: Andke alati eelistus tegevustele, mis sobitavad kasti sihtmärgiga,
+  mitte kastide liigutamisele kõrvalolevasse ruutu.
+
+  4. Järjestikune tegevusplaanimine: Kogu tagastatav vastus peab olema tegevusplaanide loend mitme sammu
+  jaoks, mitte ainult ühe sammu plaan.
+
+  5. Selge vorming: Veenduge, et tegevusplaan on JSON-vormingus selgelt vormistatud ning iga agendi tegevus
+  on määratud võti-väärtus paarina.
+
+  6. Konfliktide lahendamine: Veenduge, et kahele agendile ei määrata tegevusi, mis omavahel konfliktis
+  on või omavahel segavad.
+
+  7. Tõhususe optimeerimine: Püüdke minimeerida käikude arvu, mis on vajalik kõigi kastide sobitamiseks
+  sihtmärkidega.
+
+
+  Teie tegevusplaani vorming peab olema järgmine:
+
+  Andke oma lõppvastus tegevussõnastike loendina.
+
+  Näiteks:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+  ```
+
+  Kuuluge tegevusplaani ainult need agendid, kellel on järgmine ülesanne.
+
+
+
+  Praegused allesjäänud kastid ja agendid on: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Olen ruudus square[{row}, {column}], näen {items}, saan
+  teha {actions}
+
+  '

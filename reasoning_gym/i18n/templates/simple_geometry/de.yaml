@@ -1,0 +1,70 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Gegeben ist ein konvexes Vieleck mit {n_sides, plural, one {# Seite} other {# Seiten}}. Seine
+      ersten {n_minus_1, plural, one {# Innenwinkel} other {# Innenwinkel}} lauten: {angle_list}. Wie
+      groß ist der verbleibende Innenwinkel (in Grad)? Gib nur den Winkel als Antwort an. Gib die Einheit
+      nicht an.'
+    to: 'Gegeben ist ein konvexes {n_sides}-Eck. Seine ersten {n_minus_1} Innenwinkel sind: {angle_list}.
+      Wie groß ist der verbleibende Innenwinkel (in Grad)? Gib nur den Winkel als Antwort an. Gib die
+      Einheit nicht an.'
+    reason: The phrase '{n_sides, plural, one {# Seite} other {# Seiten}}' uses incorrect German syntax
+      for pluralization in this context; it should not mix singular and plural forms conditionally in
+      a way that breaks agreement with 'Vieleck mit'. While 'Seite' vs 'Seiten' is correct in isolation,
+      the construction 'mit 3 Seiten' is correct, but the singular 'mit 1 Seite' would be 'mit einer Seite',
+      not 'mit 1 Seite' — the placeholder formatting does not trigger proper article agreement. The example
+      shows 'mit 3 Seiten' which is correct, but if n_sides=1, it would incorrectly yield 'mit 1 Seite'
+      without the required 'einer'. Since n_sides ranges from 3 to 6, the singular case is never reached,
+      so the error does not manifest in examples. However, the template is still unsafe and unnatural
+      because it relies on a construct that would fail for n_sides=1. A natural formulation would avoid
+      conditional number formatting in noun phrases without adjusting the article. Also, 'lauten' is slightly
+      unnatural for listing angle measures; 'sind' would be more standard in mathematical contexts.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Ein konvexes Vieleck hat {n_sides, plural, one {# Seite} other {# Seiten}}. Die Größen der
+      ersten {n_minus_1, plural, one {# Innenwinkels} other {# Innenwinkel}} betragen: {angle_list}. Bestimme
+      die Größe des letzten Innenwinkels. Gib nur den Winkel als Antwort an. Gib die Einheit nicht an.'
+    to: 'Ein konvexes {n_sides}-Eck hat {n_sides} Seiten. Die Größen der ersten {n_minus_1} Innenwinkel
+      sind: {angle_list}. Bestimme die Größe des letzten Innenwinkels. Gib nur den Winkel als Antwort
+      an. Gib die Einheit nicht an.'
+    reason: 'The phrase ''{n_minus_1, plural, one {# Innenwinkels} other {# Innenwinkel}}'' is incorrect:
+      in the singular, it produces ''# Innenwinkels'', which is a possessive or genitive form ("des Innenwinkels")
+      but not the nominative/accusative required here. It should be ''Innenwinkel'' in both cases, as
+      German does not add ''s'' for singular in this context. The example shows ''2 Innenwinkel'' (correct
+      plural) but if n_minus_1=1, it would produce ''1 Innenwinkels'', which is ungrammatical. Since n_minus_1
+      ranges from 2 to 5, the singular case does not occur in practice, but the template is still flawed.
+      The rest of the sentence is natural and correct.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Gegeben ist ein konvexes {n_sides}-Eck. Seine ersten {n_minus_1} Innenwinkel sind: {angle_list}. Wie
+  groß ist der verbleibende Innenwinkel (in Grad)? Gib nur den Winkel als Antwort an. Gib die Einheit
+  nicht an.'
+- 'Ein konvexes {n_sides}-Eck hat {n_sides} Seiten. Die Größen der ersten {n_minus_1} Innenwinkel sind:
+  {angle_list}. Bestimme die Größe des letzten Innenwinkels. Gib nur den Winkel als Antwort an. Gib die
+  Einheit nicht an.'
+- 'Betrachte ein konvexes {n_sides}-Eck, dessen erste {n_minus_1, plural, one {# Innenwinkel} other {#
+  Innenwinkel}} folgende Größen haben: {angle_list}. Ermittle die Größe des verbleibenden Winkels. Gib
+  nur den Winkel als Antwort an. Gib die Einheit nicht an.'

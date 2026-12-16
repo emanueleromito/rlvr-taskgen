@@ -1,0 +1,56 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Finndu óákveðna heildið: ∫ {integrand} dx'
+    to: 'Finndu óákveðið heildi: ∫ {integrand} dx'
+    reason: The phrase "óákveðna heildið" is incorrect; the correct term in Icelandic for 'indefinite
+      integral' is "óákveðið heildi" (neuter gender, not masculine). The word 'heildið' is masculine singular
+      but should be 'heildi' (neuter) to match the gender of 'heildi'. This results in a grammatical error
+      and unnatural phrasing.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Finndu gildi óákveðna heildisins: ∫ {integrand} dx'
+    to: 'Reiknaðu óákveðið heildi: ∫ {integrand} dx'
+    reason: The phrase "gildi óákveðna heildisins" translates to 'value of the indefinite integral', which
+      is misleading. The indefinite integral is a family of functions, not a numerical value. The correct
+      instruction should ask for the integral itself, not its 'value'. This changes the meaning of the
+      task compared to the English original.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Finndu óákveðið heildi: ∫ {integrand} dx'
+- 'Reiknaðu stofnfallið: ∫ {integrand} dx'
+- 'Reiknaðu óákveðið heildi: ∫ {integrand} dx'
+answer_instruction: '
+
+  Við útreikninga skaltu fylgja eftirfarandi leiðbeiningum:
+
+  1. Notaðu ** í stað ^ til að tákna veldisvísa. Til dæmis á að skrifa 7*X**2 en ekki 7*X^2.
+
+  2. Hafðu alltaf með * tákn fyrir allar margföldunaraðgerðir í útreikningum. Til dæmis á að skrifa `-3*X**3*sin(X)
+  - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` en ekki `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x)
+  + C`.
+
+  '

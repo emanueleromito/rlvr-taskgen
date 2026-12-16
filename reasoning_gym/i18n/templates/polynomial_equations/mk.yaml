@@ -1,0 +1,60 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Решете по реално {variable}: {polynomial_expanded} = 0'
+    to: 'Најдете ги реалните вредности на {variable} за кои важи: {polynomial_expanded} = 0'
+    reason: The phrase 'по реално {variable}' is unnatural and incorrect in Macedonian. The preposition
+      'по' is not used in this context. A correct phrasing would be 'за реална променлива {variable}'
+      or simply 'најдете ги реалните вредности', but 'решете по реално {variable}' is not standard or
+      natural Macedonian. It appears to be a calque from English 'solve for'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Одредете ги реалните вредности на {variable} кои го задоволуваат изразот: {polynomial_expanded}
+      = 0'
+    to: 'Одредете ги реалните вредности на {variable} кои ја задоволуваат равенката: {polynomial_expanded}
+      = 0'
+    reason: 'The word ''изразот'' (expression) is incorrect here. The original says ''satisfies: {polynomial_expanded}
+      = 0'', which refers to an equation, not an expression. Using ''изразот'' instead of ''равенката''
+      changes the meaning and is misleading. It should be ''равенката'' to match the mathematical context
+      of an equation.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Пронајдете ги реалните вредности на {variable} во равенката: {polynomial_expanded} = 0'
+- 'Најдете ги реалните вредности на {variable} за кои важи: {polynomial_expanded} = 0'
+- 'Одредете ги реалните вредности на {variable} кои ја задоволуваат равенката: {polynomial_expanded} =
+  0'
+- 'Решете ја полиномната равенка за реално {variable}:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nПри решавање на равенки, следете ги овие упатства:\n1. Наведете ги сите решенија\
+  \ како децимални вредности одделени со запирка. Пример: \"-0.3773, 0.4005\"\n2. Доколку решенијата можат\
+  \ да се изразат во точен облик (на пр. \"u = 2 + sqrt(4560)/172\" и \"u = 2 - sqrt(4560)/172\"), претворете\
+  \ ги во децимална форма во конечниот одговор.\n3. Ако не постојат реални вредности кои го задоволуваат\
+  \ равенството, одговорете со празен стринг: \"\"\n4. Форматот на одговорот прилагодете според бројот\
+  \ на решенија:\n   - За 1 решение: една децимална вредност\n   - За 2 решенија: две децимални вредности\
+  \ одделени со запирка\n   - За 3 или повеќе решенија: сите вредности како децимални броеви одделени\
+  \ со запирка\n5. Заокружете ги сите децимални вредности на 4 децимални места (заокружување надолу кога\
+  \ петтата децимала е 5 или поголема).\n"

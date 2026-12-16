@@ -1,0 +1,57 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''en utilisant un point décimal'' is awkward and unnatural in French.
+      While it technically conveys the need to use a decimal point, it sounds like an afterthought or
+      an instruction grafted on rather than a natural part of the sentence. A more natural phrasing would
+      integrate this requirement smoothly, such as by saying ''avec un point décimal'' or rephrasing the
+      whole instruction. Additionally, the back-translation shows a structural mismatch: the original
+      English does not mention the decimal point at all, so including it explicitly in the French introduces
+      new information not in the source, which violates the requirement to keep the same instruction.
+      The instruction must mention the decimal point only if the English does — here it doesn''t, so the
+      addition is an over-specification.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Écris le résultat final du calcul suivant en utilisant une virgule comme séparateur
+      décimal : {expression} =} other {Écrivez le résultat final du calcul suivant en utilisant une virgule
+      comme séparateur décimal : {expression} =}}'
+    to: 'Écris le résultat final du calcul suivant en utilisant un point comme séparateur décimal : {expression}
+      ='
+    reason: placeholders ['expression', 'n'] != English ['expression'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Écris le résultat final du calcul suivant en utilisant un point comme séparateur décimal :
+      {expression} ='
+    to: 'Indiquez le résultat final du problème arithmétique suivant : {expression} = en utilisant un
+      point décimal.'
+    reason: 'The French draft uses ''Écris'' (imperative singular informal), which is in an informal register.
+      In a classroom or educational context, instructions are typically given in a neutral or formal register,
+      such as ''Écrivez'' (plural or formal) or a passive/impersonal construction. Additionally, the phrase
+      ''en utilisant un point comme séparateur décimal'' is correct but slightly redundant since the placeholder
+      {expression} already uses a decimal point, and the instruction to use a decimal point is covered
+      by requiring the answer to be written with a decimal point. However, the main issue is register:
+      ''Écris'' is too informal for standard task prompts in French educational materials.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Indiquez le résultat final du problème arithmétique suivant : {expression} = en utilisant
+  un point décimal.'

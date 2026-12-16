@@ -1,0 +1,209 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    animal_one.insect: The Slovak uses 'hmyz', which is a mass noun in Slovak and does not have regular
+      plural forms like 'hmyzy' or 'hmyzov'. Using 'hmyzy' and 'hmyzov' is unnatural and incorrect. The
+      correct form for any count greater than one should remain 'hmyzu' (genitive singular used for quantification),
+      e.g., '12 hmyzu'. The plural forms here are grammatically wrong and do not reflect natural Slovak
+      usage.
+    animal_other.insect: 'Same issue: ''hmyzy'' and ''hmyzov'' are incorrect plural forms. ''Hmyz'' is
+      an uncountable noun in Slovak; it should be ''hmyzu'' in the genitive singular for counts greater
+      than one. Thus, ''12 hmyzu'' is correct, not ''12 hmyzov''. The current forms are unnatural and
+      grammatically incorrect.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: animal_one.flatworm, animal_one.horse, animal_one.insect, animal_one.jellyfish,
+    animal_one.leech, animal_one.sea slug, animal_one.snake, animal_other.horse, animal_other.insect.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.snake
+    from: '{count} had'
+    to: '{count} {count, plural, one {had} few {hady} other {hadov}}'
+    reason: '"{count} had" is incorrect for count > 1; the word ''had'' is singular, but the template
+      is used for any count. It should use a plural form block like other entries to handle plural counts
+      properly.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.sea slug
+    from: '{count} morský slimák'
+    to: '{count} {count, plural, one {morský slimák} few {morské slimáky} other {morských slimákov}}'
+    reason: '"{count} morský slimák" is incorrect for count > 1; the noun does not change to plural form.
+      It should use a plural block like other similar entries to ensure correct plural forms (e.g. morské
+      slimáky, morskích slimákov).'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.jellyfish
+    from: '{count} medúza'
+    to: '{count} {count, plural, one {medúza} few {medúzy} other {medúz}}'
+    reason: '"{count} medúza" is incorrect for count > 1; the noun remains in singular form. It should
+      use a plural block to correctly decline the noun in plural (e.g. medúzy, medúz).'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.flatworm
+    from: '{count} ploskavka'
+    to: '{count} {count, plural, one {ploskavka} few {ploskavky} other {ploskaviek}}'
+    reason: '"{count} ploskavka" is incorrect for count > 1; the noun does not change to plural. It should
+      use a plural block to handle plural forms correctly.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.leech
+    from: '{count} pijavica'
+    to: '{count} {count, plural, one {pijavica} few {pijavice} other {pijavíc}}'
+    reason: '"{count} pijavica" is incorrect for count > 1; the noun remains singular. It should use a
+      plural block to correctly form plurals like pijavice, pijavíc.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.horse
+    from: '{count} {count, plural, one {kôň} few {koně} other {koní}}'
+    to: '{count} {count, plural, one {kôň} few {kone} other {koní}}'
+    reason: 'The plural form in the few category is incorrect: ''koně'' is not valid Slovak; it should
+      be ''kone''. This is a spelling error and makes the form unnatural.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.insect
+    from: '{count} {count, plural, one {hmyz} few {hmyzy} other {hmyzov}}'
+    to: '{count} hmyz'
+    reason: '"{count} hmyz" is used for singular, but ''hmyz'' is an uncountable noun in Slovak and does
+      not have regular plural forms. Using ''hmyzy'' and ''hmyzov'' is unnatural and incorrect. The noun
+      should not be pluralized this way; it should remain ''hmyz'' for all counts.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.horse
+    from: '{count} {count, plural, one {kôň} few {koně} other {koní}}'
+    to: '{count} {count, plural, one {kôň} few {kone} other {koní}}'
+    reason: The few form 'koně' is incorrect; it should be 'kone'. This is a spelling error and makes
+      the form unnatural.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.insect
+    from: '{count} {count, plural, one {hmyz} few {hmyzy} other {hmyzov}}'
+    to: '{count} hmyz'
+    reason: Using 'hmyzy' and 'hmyzov' is incorrect because 'hmyz' is an uncountable noun and should not
+      be pluralized. The correct form should be 'hmyz' for all counts.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.insect
+    from: '{count} hmyz'
+    to: '{count, plural, one {{count} hmyz} few {{count} hmyzy} other {{count} hmyzov}}'
+    reason: '"hmyz" is a mass noun in Slovak and does not change with count; using "{count} hmyz" with
+      a plural form is incorrect because "hmyz" has no plural form and cannot be used with numerals this
+      way. Should use plural block with proper forms or switch to countable phrasing like "insekt"'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.insect
+    from: '{count} hmyz'
+    to: '{count, plural, one {{count} hmyz} few {{count} hmyzy} other {{count} hmyzov}}'
+    reason: '"hmyz" is a mass noun and does not have a plural form; using it for "{count} insects" is
+      incorrect since it fails to reflect plurality and cannot combine directly with numerals in this
+      construction'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: 'Tvojou úlohou je spočítať, koľko nôh majú spolu zvieratá v zozname.
+
+
+  Koľko nôh majú spolu nasledujúce zvieratá: {animals}?
+
+  '
+animal_separator: ', '
+animal_one:
+  snake: '{count} {count, plural, one {had} few {hady} other {hadov}}'
+  sea slug: '{count} {count, plural, one {morský slimák} few {morské slimáky} other {morských slimákov}}'
+  jellyfish: '{count} {count, plural, one {medúza} few {medúzy} other {medúz}}'
+  flatworm: '{count} {count, plural, one {ploskavka} few {ploskavky} other {ploskaviek}}'
+  leech: '{count} {count, plural, one {pijavica} few {pijavice} other {pijavíc}}'
+  chicken: '{count} {count, plural, one {sliepka} few {sliepky} other {sliepok}}'
+  bird: '{count} {count, plural, one {vták} few {vtáky} other {vtákov}}'
+  human: '{count} {count, plural, one {človek} few {ľudia} other {ľudí}}'
+  duck: '{count} {count, plural, one {kačica} few {kačice} other {kačíc}}'
+  dog: '{count} {count, plural, one {pes} few {psy} other {psov}}'
+  cat: '{count} {count, plural, one {mačka} few {mačky} other {mačiek}}'
+  cow: '{count} {count, plural, one {krava} few {kravy} other {kráv}}'
+  horse: '{count} {count, plural, one {kôň} few {kone} other {koní}}'
+  lion: '{count} {count, plural, one {lev} few {levy} other {levov}}'
+  elephant: '{count} {count, plural, one {slon} few {slony} other {slonov}}'
+  giraffe: '{count} {count, plural, one {žirafa} few {žirafy} other {žiráf}}'
+  tiger: '{count} {count, plural, one {tiger} few {tigre} other {tigrov}}'
+  deer: '{count} {count, plural, one {jeleň} few {jelene} other {jeleňov}}'
+  sheep: '{count} {count, plural, one {ovca} few {ovce} other {oviec}}'
+  starfish: '{count} {count, plural, one {hviezdovka} few {hviezdovky} other {hviezdoviek}}'
+  insect: '{count, plural, one {{count} hmyz} few {{count} hmyzy} other {{count} hmyzov}}'
+  ant: '{count} {count, plural, one {mravec} few {mravce} other {mravcov}}'
+  butterfly: '{count} {count, plural, one {motýľ} few {motýle} other {motýľov}}'
+  beetle: '{count} {count, plural, one {chrobák} few {chrobáky} other {chrobákov}}'
+  bee: '{count} {count, plural, one {včela} few {včely} other {včiel}}'
+  wasp: '{count} {count, plural, one {osa} few {osy} other {os}}'
+  grasshopper: '{count} {count, plural, one {kobylka} few {kobylky} other {kobyliek}}'
+  cricket: '{count} {count, plural, one {cvrček} few {cvrčky} other {cvrčkov}}'
+  cockroach: '{count} {count, plural, one {šváb} few {šváby} other {švábov}}'
+  praying mantis: '{count} {count, plural, one {božia mriežka} few {božie mriežky} other {božích mriežok}}'
+  firefly: '{count} {count, plural, one {svätojánska muška} few {svätojánske mušky} other {svätojánskych
+    mušiek}}'
+  spider: '{count} {count, plural, one {pavúk} few {pavúky} other {pavúkov}}'
+  scorpion: '{count} {count, plural, one {škorpión} few {škorpióny} other {škorpiónov}}'
+  crab: '{count} {count, plural, one {krab} few {kraby} other {krabov}}'
+  lobster: '{count} {count, plural, one {homár} few {homáre} other {homárov}}'
+  shrimp: '{count} {count, plural, one {kreveta} few {krevety} other {kreviet}}'
+  woodlouse: '{count} {count, plural, one {stonožka} few {stonožky} other {stonožiek}}'
+animal_other:
+  snake: '{count} {count, plural, one {had} few {hady} other {hadov}}'
+  sea slug: '{count} {count, plural, one {morský slimák} few {morské slimáky} other {morských slimákov}}'
+  jellyfish: '{count} {count, plural, one {medúza} few {medúzy} other {medúz}}'
+  flatworm: '{count} {count, plural, one {ploskavka} few {ploskavky} other {ploskaviek}}'
+  leech: '{count} {count, plural, one {pijavica} few {pijavice} other {pijavíc}}'
+  chicken: '{count} {count, plural, one {sliepka} few {sliepky} other {sliepok}}'
+  bird: '{count} {count, plural, one {vták} few {vtáky} other {vtákov}}'
+  human: '{count} {count, plural, one {človek} few {ľudia} other {ľudí}}'
+  duck: '{count} {count, plural, one {kačica} few {kačice} other {kačíc}}'
+  dog: '{count} {count, plural, one {pes} few {psy} other {psov}}'
+  cat: '{count} {count, plural, one {mačka} few {mačky} other {mačiek}}'
+  cow: '{count} {count, plural, one {krava} few {kravy} other {kráv}}'
+  horse: '{count} {count, plural, one {kôň} few {kone} other {koní}}'
+  lion: '{count} {count, plural, one {lev} few {levy} other {levov}}'
+  elephant: '{count} {count, plural, one {slon} few {slony} other {slonov}}'
+  giraffe: '{count} {count, plural, one {žirafa} few {žirafy} other {žiráf}}'
+  tiger: '{count} {count, plural, one {tiger} few {tigre} other {tigrov}}'
+  deer: '{count} {count, plural, one {jeleň} few {jelene} other {jeleňov}}'
+  sheep: '{count} {count, plural, one {ovca} few {ovce} other {oviec}}'
+  starfish: '{count} {count, plural, one {hviezdovka} few {hviezdovky} other {hviezdoviek}}'
+  insect: '{count, plural, one {{count} hmyz} few {{count} hmyzy} other {{count} hmyzov}}'
+  ant: '{count} {count, plural, one {mravec} few {mravce} other {mravcov}}'
+  butterfly: '{count} {count, plural, one {motýľ} few {motýle} other {motýľov}}'
+  beetle: '{count} {count, plural, one {chrobák} few {chrobáky} other {chrobákov}}'
+  bee: '{count} {count, plural, one {včela} few {včely} other {včiel}}'
+  wasp: '{count} {count, plural, one {osa} few {osy} other {os}}'
+  grasshopper: '{count} {count, plural, one {kobylka} few {kobylky} other {kobyliek}}'
+  cricket: '{count} {count, plural, one {cvrček} few {cvrčky} other {cvrčkov}}'
+  cockroach: '{count} {count, plural, one {šváb} few {šváby} other {švábov}}'
+  praying mantis: '{count} {count, plural, one {božia mriežka} few {božie mriežky} other {božích mriežok}}'
+  firefly: '{count} {count, plural, one {svätojánska muška} few {svätojánske mušky} other {svätojánskych
+    mušiek}}'
+  spider: '{count} {count, plural, one {pavúk} few {pavúky} other {pavúkov}}'
+  scorpion: '{count} {count, plural, one {škorpión} few {škorpióny} other {škorpiónov}}'
+  crab: '{count} {count, plural, one {krab} few {kraby} other {krabov}}'
+  lobster: '{count} {count, plural, one {homár} few {homáre} other {homárov}}'
+  shrimp: '{count} {count, plural, one {kreveta} few {krevety} other {kreviet}}'
+  woodlouse: '{count} {count, plural, one {stonožka} few {stonožky} other {stonožiek}}'

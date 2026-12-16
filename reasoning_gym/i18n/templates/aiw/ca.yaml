@@ -1,0 +1,165 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    friends_templates[0]: The Catalan draft uses 'Tots són amics entre ells', which implies mutual friendship
+      but is slightly ambiguous about exclusivity. The back-translation reveals that the original specifies
+      'They all are friends with each other and have no other friends aside', but the Catalan version
+      says 'no tenen cap altra persona com a amic fora d’aquest grup' — this is correct in meaning, but
+      the phrasing 'cap altra persona com a amic' is unnecessarily wordy and slightly unnatural. More
+      importantly, in the example, the sentence 'Quantes amigues té William, un amic de Mary?' incorrectly
+      implies that William is *one* of Mary's male friends, but the original logic requires that *all*
+      the people in the group are mutual friends. The Catalan version fails to clearly establish that
+      the entire group (male and female friends) are all pairwise friends, which is essential for solving
+      the riddle. The phrase 'Tots són amics entre ells' is acceptable, but without clarifying that this
+      includes *everyone* in the combined group, it risks misinterpretation. Thus, the instruction is
+      not fully preserved.
+    colleagues_templates[0]: 'The Catalan draft says ''Les persones del cercle de {male_name} no tenen
+      cap altre col·lega, excepte Matilda, que també és col·lega seva.'' This is ambiguous: it suggests
+      Matilda is an additional colleague *of {male_name}*, but the English original clearly states that
+      Matilda is the *only exception* — meaning she is the only person outside {male_name}''s circle who
+      is a colleague to someone in it. The Catalan phrasing makes it sound like Matilda is part of {male_name}''s
+      colleague count, which contradicts the logic. Furthermore, ''i forma part del cercle de {female_name}''
+      is correct, but the sentence structure implies Matilda is only in {female_name}''s circle, while
+      the logic requires her to bridge both circles. The key nuance — that Matilda is external to {male_name}''s
+      defined group but connected to both — is not clearly preserved. Also, ''Totes les persones esmentades
+      no tenen cap altre col·lega fora del grup descrit'' is a double negative and slightly awkward; it
+      should clearly state that no one has colleagues beyond those described. The logic is fragile and
+      the Catalan version risks misinterpretation, so the instruction is not faithfully conveyed.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colleagues_templates[0], friends_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: friends_templates[0]
+    from: '{female_name} té {num_male, plural, one {# amic} other {# amics}} i també té {num_female, plural,
+      one {# amiga} other {# amigues}}. Tots són amics entre ells i no tenen cap altre amic. Quantes amigues
+      té {male_name}, un amic de {female_name}?'
+    to: '{female_name} té {num_male, plural, one {# amic} other {# amics}} i també té {num_female, plural,
+      one {# amiga} other {# amigues}}. Tots són amics entre ells i no tenen cap altre amic fora d''aquest
+      grup. Quantes amigues té {male_name}, un amic de {female_name}?'
+    reason: 'The Catalan draft says ''Tots són amics entre ells i no tenen cap altre amic'' which back-translates
+      to ''They are all friends with each other and have no other friend'' — but the original specifies
+      ''no other friends aside'', meaning no friendships outside the group. The singular ''amic'' in ''no
+      tenen cap altre amic'' incorrectly implies only one friend is excluded, rather than no additional
+      friends at all. It should be plural: ''amics''. This changes the logic of the constraint.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colleagues_templates[0]
+    from: '{female_name} té {num_male_colleagues_alice_circle, plural, one {# col·lega home} other {#
+      col·legues homes}} i també té {num_female_colleagues_alice_circle, plural, one {# col·lega dona}
+      other {# col·legues dones}}. Aquests són tots els col·legues que té {female_name}. Totes les persones
+      esmentades al voltant de {female_name} són col·legues entre elles. {male_name} té {num_male_colleagues_bob_circle,
+      plural, one {# col·lega home} other {# col·legues homes}} i {num_female_colleagues_bob_circle, plural,
+      one {# col·lega dona} other {# col·legues dones}} en total. Totes les persones esmentades al voltant
+      de {male_name} són col·legues entre elles. Les persones del cercle de {male_name} no tenen cap altre
+      col·lega, excepte Matilda. Ella és col·lega de {male_name} i també és col·lega de {female_name},
+      formant part del cercle de {female_name}. Totes les persones esmentades no tenen cap altre col·lega
+      fora del grup descrit. Quantes col·legues dones té Matilda?'
+    to: '{female_name} té {num_male_colleagues_alice_circle, plural, one {# col·lega home} other {# col·legues
+      homes}} i també té {num_female_colleagues_alice_circle, plural, one {# col·lega dona} other {# col·legues
+      dones}}. Aquests són tots els col·legues que té {female_name}. Totes les persones esmentades al
+      voltant de {female_name} són col·legues entre elles. {male_name} té {num_male_colleagues_bob_circle,
+      plural, one {# col·lega home} other {# col·legues homes}} i {num_female_colleagues_bob_circle, plural,
+      one {# col·lega dona} other {# col·legues dones}} en total. Totes les persones esmentades al voltant
+      de {male_name} són col·legues entre elles. Les persones del cercle de {male_name} no tenen cap altre
+      col·lega fora de Matilda, que és l''única excepció. Matilda és col·lega de {male_name} i també de
+      {female_name}, i forma part del cercle de {female_name}. Totes les persones esmentades no tenen
+      cap altre col·lega fora del grup descrit. Quantes col·legues dones té Matilda?'
+    reason: 'The phrase ''Les persones del cercle de {male_name} no tenen cap altre col·lega, excepte
+      Matilda'' implies that Matilda is an exception to *not having* other colleagues — i.e., they *do*
+      have Matilda as a colleague — but the structure is ambiguous and could be misread. More critically,
+      the original says Matilda is the *only* exception *among Bob''s circle* to having no other colleagues,
+      but the Catalan phrasing weakens this. Also, ''formant part del cercle de {female_name}'' is acceptable,
+      but ''sendo part del cercle'' would be more natural. However, the main issue is logical clarity:
+      the Catalan does not clearly convey that Matilda is the sole external link between the two groups,
+      which is central to the riddle.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: friends_templates[0]
+    from: '{female_name} té {num_male, plural, one {# amic} other {# amics}} i també té {num_female, plural,
+      one {# amiga} other {# amigues}}. Tots són amics entre ells i no tenen cap altre amic fora d''aquest
+      grup. Quantes amigues té {male_name}, un amic de {female_name}?'
+    to: '{female_name} té {num_male, plural, one {# amic} other {# amics}} i també té {num_female, plural,
+      one {# amiga} other {# amigues}}. Tots són amics entre ells i no tenen cap altra persona com a amic
+      fora d’aquest grup. Quantes amigues té {male_name}, un amic de {female_name}?'
+    reason: The phrase 'no tenen cap altre amic fora d'aquest grup' is incorrect because 'amic' is gender-neutral
+      here but should reflect the mixed-gender group. The correct phrasing should use a plural form that
+      includes both genders, such as 'amics ni altres amigues' or better, a gender-inclusive construction.
+      However, more critically, the Catalan draft uses 'amics' (masculine plural) as a generic plural,
+      but in the context of counting female friends specifically, the negation 'cap altre amic' (literally
+      'any other male friend') could be misinterpreted as excluding only male friends, which distorts
+      the logic. It should be 'cap altre amic o amiga' or 'cap altre persona com a amic' to be unambiguous.
+      This affects the meaning and precision of the constraint.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colleagues_templates[0]
+    from: '{female_name} té {num_male_colleagues_alice_circle, plural, one {# col·lega home} other {#
+      col·legues homes}} i també té {num_female_colleagues_alice_circle, plural, one {# col·lega dona}
+      other {# col·legues dones}}. Aquests són tots els col·legues que té {female_name}. Totes les persones
+      esmentades al voltant de {female_name} són col·legues entre elles. {male_name} té {num_male_colleagues_bob_circle,
+      plural, one {# col·lega home} other {# col·legues homes}} i {num_female_colleagues_bob_circle, plural,
+      one {# col·lega dona} other {# col·legues dones}} en total. Totes les persones esmentades al voltant
+      de {male_name} són col·legues entre elles. Les persones del cercle de {male_name} no tenen cap altre
+      col·lega fora de Matilda, que és l''única excepció. Matilda és col·lega de {male_name} i també de
+      {female_name}, i forma part del cercle de {female_name}. Totes les persones esmentades no tenen
+      cap altre col·lega fora del grup descrit. Quantes col·legues dones té Matilda?'
+    to: '{female_name} té {num_male_colleagues_alice_circle, plural, one {# col·lega home} other {# col·legues
+      homes}} i també té {num_female_colleagues_alice_circle, plural, one {# col·lega dona} other {# col·legues
+      dones}}. Aquests són tots els col·legues que té {female_name}. Totes les persones esmentades al
+      voltant de {female_name} són col·legues entre elles. {male_name} té {num_male_colleagues_bob_circle,
+      plural, one {# col·lega home} other {# col·legues homes}} i {num_female_colleagues_bob_circle, plural,
+      one {# col·lega dona} other {# col·legues dones}} en total. Totes les persones esmentades al voltant
+      de {male_name} són col·legues entre elles. Les persones del cercle de {male_name} no tenen cap altre
+      col·lega, excepte Matilda, que també és col·lega seva. Matilda és col·lega de {male_name} i també
+      de {female_name}, i forma part del cercle de {female_name}. Totes les persones esmentades no tenen
+      cap altre col·lega fora del grup descrit. Quantes col·legues dones té Matilda?'
+    reason: 'The phrase ''Les persones del cercle de {male_name} no tenen cap altre col·lega fora de Matilda,
+      que és l\''única excepció'' inaccurately translates the original. The original says that Matilda
+      is an additional colleague *to the group around {male_name}*, not that she is the only exception
+      *to having no colleagues*. The Catalan implies that Matilda is the only person outside the group
+      who is a colleague, but actually Matilda is *part of* {female_name}''s circle and *also* a colleague
+      of {male_name}, meaning she bridges the two groups. The phrasing ''fora de Matilda'' suggests ''apart
+      from Matilda'', which distorts the intended logic: it''s not that Matilda is excluded from the ''no
+      other colleagues'' rule — rather, she is the *only additional colleague* for the people in {male_name}''s
+      circle. A correct version should clarify that the people in {male_name}''s circle have no other
+      colleagues *except that Matilda is also their colleague*. The current phrasing leads to logical
+      ambiguity.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+siblings_templates:
+- '{female_name} té {num_brothers, plural, one {# germà} other {# germans}} i també té {num_sisters, plural,
+  one {# germana} other {# germanes}}. Quantes germanes té el germà de {female_name}?'
+- '{female_name} té {num_sisters, plural, one {# germana} other {# germanes}} i també té {num_brothers,
+  plural, one {# germà} other {# germans}}. Quantes germanes té el germà de {male_name}?'
+friends_templates:
+- '{female_name} té {num_male, plural, one {# amic} other {# amics}} i també té {num_female, plural, one
+  {# amiga} other {# amigues}}. Tots són amics entre ells i no tenen cap altra persona com a amic fora
+  d’aquest grup. Quantes amigues té {male_name}, un amic de {female_name}?'
+colleagues_templates:
+- '{female_name} té {num_male_colleagues_alice_circle, plural, one {# col·lega home} other {# col·legues
+  homes}} i també té {num_female_colleagues_alice_circle, plural, one {# col·lega dona} other {# col·legues
+  dones}}. Aquests són tots els col·legues que té {female_name}. Totes les persones esmentades al voltant
+  de {female_name} són col·legues entre elles. {male_name} té {num_male_colleagues_bob_circle, plural,
+  one {# col·lega home} other {# col·legues homes}} i {num_female_colleagues_bob_circle, plural, one {#
+  col·lega dona} other {# col·legues dones}} en total. Totes les persones esmentades al voltant de {male_name}
+  són col·legues entre elles. Les persones del cercle de {male_name} no tenen cap altre col·lega, excepte
+  Matilda, que també és col·lega seva. Matilda és col·lega de {male_name} i també de {female_name}, i
+  forma part del cercle de {female_name}. Totes les persones esmentades no tenen cap altre col·lega fora
+  del grup descrit. Quantes col·legues dones té Matilda?'

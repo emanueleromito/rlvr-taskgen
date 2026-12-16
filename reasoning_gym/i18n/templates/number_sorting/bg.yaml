@@ -1,0 +1,108 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''в следния формат: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'',
+      ''59'', ''61'']'' in point 1 introduces a specific example list that does not match the instruction''s
+      requirement to use the placeholder {numbers}; this may confuse the solver into using the example
+      list instead of the actual input numbers. Additionally, the instruction says ''списък от числата'',
+      implying the original numbers should be used, but then gives a fixed example, creating ambiguity.
+      The English source avoids this by referring to the format without including a concrete list in the
+      format description. Also, ''Числата се записват с десетична точка.'' is added in the Bulgarian but
+      not in the English source, which is acceptable, but it appears after the example and could be misinterpreted
+      as applying only to the example. However, the main issue is the inclusion of a fixed example list
+      in the format specification, which alters the clarity and intent of the original instruction.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Подредете следните числа в {direction} ред: {numbers}
+
+      Моля, спазвайте следните указания:
+
+      ## 1. Всички отговори трябва да бъдат списък от числа. Вместо да запишете отговора като -69, -13,
+      1, 7, 11, 43, 59, 61, използвайте [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Преобразувайте всички числа в квадратните скоби като низове. Например, [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Подредете следните числа в {direction} ред: {numbers}
+
+      Моля, спазвайте следните указания:
+
+      ## 1. Всички отговори трябва да бъдат списък от числа във формат на Python списък. Вместо да запишете
+      отговора като -69, -13, 1, 7, 11, 43, 59, 61, използвайте [''-69'', ''-13'', ''1'', ''7'', ''11'',
+      ''43'', ''59'', ''61''] (числата използват десетична точка)
+
+      ## 2. Представете всички числа в квадратните скоби като текст. Например, [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: The phrase 'като низове' is unnatural and technically inaccurate in this context. The correct
+      and natural term in Bulgarian for 'strings' (in programming sense) is 'като текст' or 'като стрингове'.
+      'Низове' is a false cognate that refers to 'threads' or 'sequences' in Bulgarian, not programming
+      strings. This could confuse students.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Подредете следните числа в {direction} ред: {numbers}
+
+      Моля, спазвайте следните указания:
+
+      ## 1. Всички отговори трябва да бъдат списък от числа във формат на Python списък. Вместо да запишете
+      отговора като -69, -13, 1, 7, 11, 43, 59, 61, използвайте [''-69'', ''-13'', ''1'', ''7'', ''11'',
+      ''43'', ''59'', ''61''] (числата използват десетична точка)
+
+      ## 2. Представете всички числа в квадратните скоби като текст. Например, [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Подредете числата в {direction} ред: {numbers}
+
+      Моля, спазвайте следните указания:
+
+      ## 1. Отговорът трябва да бъде списък от числата в следния формат: [''-69'', ''-13'', ''1'', ''7'',
+      ''11'', ''43'', ''59'', ''61'']. Числата се записват с десетична точка.
+
+      ## 2. Всички числа в списъка трябва да са оградени с кавички, т.е. да бъдат низове. Например: [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: The phrase 'във формат на Python списък' is unnecessarily technical and unnatural in Bulgarian
+      instructional language; a more natural phrasing would be expected in teacher-written instructions.
+      Additionally, 'като текст' (as text) is less precise than 'като низове' (as strings) in programming
+      context, which may lead to ambiguity. The note about decimal point is correctly included but awkwardly
+      placed in parentheses; it should be more smoothly integrated. The examples show correct grammar,
+      but the instruction wording feels translated and not idiomatic.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Подредете числата в {direction} ред: {numbers}
+
+  Моля, спазвайте следните указания:
+
+  ## 1. Отговорът трябва да бъде списък от числата в следния формат: [''-69'', ''-13'', ''1'', ''7'',
+  ''11'', ''43'', ''59'', ''61'']. Числата се записват с десетична точка.
+
+  ## 2. Всички числа в списъка трябва да са оградени с кавички, т.е. да бъдат низове. Например: [''-69'',
+  ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  '
+direction_ascending: възходящ
+direction_descending: низходящ

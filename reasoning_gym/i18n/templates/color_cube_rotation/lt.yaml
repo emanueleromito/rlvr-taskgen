@@ -1,0 +1,166 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    side_line: The Lithuanian draft '- {side} pusė yra {color}' changes the structure of the English original
+      '- a {color} {side} side' by reversing word order and adding 'yra' (is), which alters the style
+      from a noun phrase to a full sentence. This makes it less suitable as a prompt line in a list, where
+      brevity and consistency with the original format are important. Additionally, in Lithuanian, adjectives
+      must agree in case, gender, and number with the noun they modify; 'raudona' (feminine) does not
+      agree with 'pusė' (feminine), but the color name 'violetas' is masculine and would require adjustment
+      (e.g., 'violetinė') for agreement. The example '- priekis pusė yra raudona' is ungrammatical because
+      'priekis' (nominative masculine) does not agree with 'pusė' (feminine) — it should be 'priekinė
+      pusė' or similar. Thus, the structure fails both syntactically and morphologically.
+    colors.violet: The Lithuanian word 'violetas' is a masculine noun, but color adjectives in Lithuanian
+      must be in adjectival form and agree in gender and case with 'pusė', which is feminine. The correct
+      adjectival form should be 'violetinė' (feminine) to match 'pusė'. Using the noun 'violetas' results
+      in incorrect grammar when modifying a feminine noun. The back-translation 'violet' is acceptable,
+      but the form is not suitable for use as a color attribute in this context.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, colors.indigo, colors.violet, rotations[0],
+    rotations[2], rotations[4], sides.front.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: side_line
+    from: '- {side} pusė yra {color}'
+    to: '- {color} spalvos {side} pusė'
+    reason: '"- {side} pusė yra {color}" uses word order that implies the side name is an adjective (e.g.
+      ''priekio pusė'' = ''front side''), but {side} is a noun placeholder. This creates a mismatch: the
+      phrase expects a genitive form like ''priekio'', but the instruction requires the side name to be
+      used in base form without agreement. The original English uses ''{color} {side} side'', which treats
+      both as attributive nouns. A natural and correct Lithuanian version should use a structure like
+      "- {color} spalvos {side} pusė" or reorder to avoid morphological conflict.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[0]
+    from: Kubas pasukamas taip, kad pusė, kuri anksčiau buvo {side}, dabar būtų viršuje.
+    to: Kubas pasukamas taip, kad pusė, kuri anksčiau buvo {side} pusėje, dabar atsiduria viršuje.
+    reason: The phrase "pusė, kuri anksčiau buvo {side}" incorrectly uses {side} in a context requiring
+      a noun meaning 'position' (e.g. 'in front'), but {side} values like 'priekio' are genitive forms
+      meant for compound nouns, not standalone locative meanings. It should refer to 'the side that was
+      previously at the {side}' using a prepositional structure like "buvo {side} pusėje", but instead
+      inserts a noun form directly, causing grammatical mismatch. Also, "dabon būtų viršuje" uses conditional
+      mood "būtų", which is less direct than the imperative or declarative tone expected in instructions.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[2]
+    from: Po to kubas pasukamas, kad {side} pusė būtų viršuje.
+    to: Po to kubas pasukamas, kad {side} pusė atsidurtų viršuje.
+    reason: 'Same issue: "{side} pusė būtų viršuje" uses conditional mood "būtų", which is unnatural for
+      a procedural instruction. Should use indicative or infinitive construction. Also, {side} is used
+      attributively, but the placeholder is a noun in genitive form, leading to redundancy or ungrammaticality.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: Toliau {side} pusė pasukama į viršų.
+    to: Toliau kubas pasukamas taip, kad {side} pusė taptų viršutine puse.
+    reason: '"{side} pusė pasukama į viršų" incorrectly suggests that the {side} face itself is being
+      rotated, rather than the whole cube being rotated so that the {side} face comes to the top. Also,
+      "pasukama" implies active turning of the side, which is physically incorrect. Furthermore, {side}
+      is again used in a determiner role, but the placeholder is a noun form, causing agreement issues.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: Atsakykite tik spalvos pavadinimu, kaip pateikta sąraše.
+    to: Atsakymui pateikite tik spalvos pavadinimą.
+    reason: '"Atsakykite tik spalvos pavadinimu, kaip pateikta sąraše." adds "kaip pateikta sąraše" ("as
+      listed"), which is not in the English source and may confuse students by implying they must pick
+      from a visible list. The English says only to provide the color, not that it must match a provided
+      list. This addition changes the instruction subtly and could mislead.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colors.indigo
+    from: tamsiai mėlyna
+    to: indigas
+    reason: '"tamsiai mėlyna" is a descriptive phrase meaning ''dark blue'', not a single color name.
+      The task requires each color to be one plain word. This is two words and descriptive, not a base
+      dictionary form like the others. Also, may conflict with ''mėlyna'' if both are present.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.front
+    from: priekio
+    to: priekis
+    reason: '"priekio" is genitive form, but the placeholder {side} is used as a noun in attributive position
+      (e.g. ''{side} pusė''). This works morphologically only if {side} is in base form (nominative),
+      but ''priekio'' is not a standalone noun — it''s a derived form. The correct base noun should be
+      ''priekis'', then ''priekio'' is its genitive. Using ''priekio'' as the value breaks the pattern:
+      other sides like ''dešinioji'' are adjectives, not genitive forms. Inconsistent part-of-speech across
+      the list.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: side_line
+    from: '- {color} spalvos {side} pusė'
+    to: '- {side} pusė yra {color}'
+    reason: The example '- raudona spalvos priekis pusė' is ungrammatical and redundant. 'priekis pusė'
+      literally means 'front side' and 'raudona spalvos' means 'of red color', so combining them as '{color}
+      spalvos {side} pusė' results in a phrase like 'red color front side', which is awkward and repetitive
+      in Lithuanian. The correct form should use either '{color} {side} pusė' (e.g. 'raudona priekio pusė')
+      with proper case agreement, or rephrase entirely. The current structure forces incorrect syntax
+      when values are inserted.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colors.violet
+    from: violetinė
+    to: violetas
+    reason: The word 'violetinė' is an adjective (feminine form of 'violetinis'), but the requirement
+      states that each color must be a plain word or short name in its base dictionary form, and function
+      as a noun. 'Indigas' is a noun, but 'violetinė' is not; it should be replaced with a noun form like
+      'violetas' to match the required format and ensure consistency across the list.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+intro: 'Kubas turi:'
+side_line: '- {side} pusė yra {color}'
+rotations:
+- Kubas pasukamas taip, kad pusė, kuri anksčiau buvo {side} pusėje, dabar atsiduria viršuje.
+- Tada kubas pasukamas, kad {side} pusė atsidurtų viršuje.
+- Po to kubas pasukamas, kad {side} pusė atsidurtų viršuje.
+- Dabar kubas pasukamas taip, kad {side} pusė atsidurtų viršuje.
+- Toliau kubas pasukamas taip, kad {side} pusė taptų viršutine puse.
+question: Kokia dabar yra {side} pusės spalva?
+answer_instruction: Atsakymui pateikite tik spalvos pavadinimą.
+colors:
+  red: raudona
+  green: žalia
+  blue: mėlyna
+  yellow: geltona
+  white: balta
+  orange: oranžinė
+  purple: violetinė
+  pink: rožinė
+  brown: ruda
+  gray: pilka
+  cyan: žydra
+  magenta: purpurinė
+  gold: auksinė
+  silver: sidabrinė
+  indigo: indigas
+  violet: violetas
+sides:
+  top: viršutinė
+  right: dešinioji
+  front: priekis
+  left: kairioji
+  back: galinė
+  bottom: apatinė

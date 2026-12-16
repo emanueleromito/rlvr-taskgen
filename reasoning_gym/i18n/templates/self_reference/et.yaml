@@ -1,0 +1,135 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    statement_3: The phrase '{c, plural, one {tõest väidet} other {tõesi väidet}}' is incorrect in Estonian.
+      The correct partitive plural form after a numeral for 'true statements' should be 'tõesti väidet'
+      (not 'tõesi väidet'). 'Tõesi' is a grammatical error — it incorrectly uses the genitive plural form
+      instead of the partitive. Additionally, 'tõest' in the singular is the correct partitive singular,
+      but the structure 'tõest väidet' sounds awkward; it should be 'tõene väide' in nominative when used
+      with 'on täpselt üks', but with numbers greater than one, partitive plural 'tõesti väidet' is required.
+      The current form mixes cases incorrectly.
+    statement_4: The phrase '{d, plural, one {väärist väidet} other {vääri väidet}}' is incorrect. In
+      Estonian, the partitive plural of 'väär väide' is 'väärisi väiteid', not 'vääri väidet'. 'Vääri
+      väidet' is ungrammatical. The singular 'väärist väidet' (partitive singular) is correctly formed,
+      but the plural form fails to use the proper partitive plural ending. Moreover, 'vääri' is an adjective
+      in the wrong form; it should agree with 'väidet' in partitive plural as 'väärisi'. The examples
+      show 'vääri väidet', which is incorrect (e.g., '3 vääri väidet' should be '3 väärisi väidet').
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: statement_1, statement_2, statement_3, statement_4.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_1
+    from: 'Väide 1: ''Nendest 7 väitest on tõesi vähemalt {a} {a, plural, one {} other {}}.'''
+    to: 'Väide 1: ''Nendest 7 väitest on tõesi vähemalt {a} {a, plural, one {väide} other {väidet}}.''
+
+      '
+    reason: The plural handling in '{a, plural, one {} other {}}' results in a trailing space and lacks
+      proper noun form; in the examples, 'vähemalt 1 .' or 'vähemalt 4 .' ends with a space and a period
+      without a following word — the word for 'statement(s)' is missing. The correct form should include
+      'väide' or 'väidet' with correct partitive plural after a numeral, e.g., 'vähemalt {a} väidet'.
+      As written, it is ungrammatical and confusing.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_2
+    from: 'Väide 2: ''Nendest 7 väitest on väärad kõige rohkem {b} {b, plural, one {} other {}}.'''
+    to: 'Väide 2: ''Nendest 7 väitest on väärad kõige rohkem {b} {b, plural, one {väide} other {väidet}}.''
+
+      '
+    reason: 'Similar to statement_1: ''kõige rohkem {b} {b, plural, one {} other {}}'' produces ungrammatical
+      output like ''kõige rohkem 3 .'' — the word for ''statements'' is missing after the number. Should
+      be ''vähemalt {b} väidet'' or similar with correct partitive plural. The plural selector adds nothing
+      and breaks grammar.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_3
+    from: 'Väide 3: ''Nendest 7 väitest on täpselt {c} {c, plural, one {tõene} other {tõesed}}.'''
+    to: 'Väide 3: ''Nendest 7 väitest on täpselt {c} {c, plural, one {tõene väide} other {tõesi väidet}}.''
+
+      '
+    reason: 'The plural form ''{c, plural, one {tõene} other {tõesed}}'' causes agreement issues: with
+      {c}=1, ''on täpselt 1 tõene'' is incorrect because ''tõene'' is an adjective and cannot stand alone
+      as a noun; it should be ''tõene väide''. With {c}>1, ''tõesed'' is plural adjective without a noun.
+      The correct form should include ''väide'' or ''väidet'' with proper case and number agreement, e.g.,
+      ''täpselt {c} tõest väidet'' (partitive) or rephrased construction.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_4
+    from: 'Väide 4: ''Nendest 7 väitest on täpselt {d} {d, plural, one {väär} other {väärad}}.'''
+    to: 'Väide 4: ''Nendest 7 väitest on täpselt {d} {d, plural, one {väär väide} other {vääri väidet}}.''
+
+      '
+    reason: 'Same issue as statement_3: ''{d, plural, one {väär} other {väärad}}'' results in a standalone
+      adjective without a noun. ''Täpselt 1 väär'' or ''täpselt 3 väärad'' are ungrammatical — ''väär''
+      and ''väärad'' are adjectives and require a noun like ''väide''. Should be ''täpselt {d} vält väidet''
+      (partitive plural) for correctness.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_3
+    from: 'Väide 3: ''Nendest 7 väitest on täpselt {c} {c, plural, one {tõene väide} other {tõesi väidet}}.''
+
+      '
+    to: 'Väide 3: ''Nendest 7 väitest on täpselt {c} {c, plural, one {tõest väidet} other {tõesi väidet}}.''
+
+      '
+    reason: 'The phrase ''tõesi väidet'' is plural and correctly used, but the singular form in the placeholder
+      ''{c, plural, one {tõene väide} other {tõesi väidet}}'' results in ''tõene väide'' which should
+      be in partitive singular ''tõend väidet'' to match case and number agreement. In the example ''Nendest
+      7 väitest on täpselt 4 tõesi väidet'', the partitive plural is correct, but for c=1: ''täpselt 1
+      tõene väide'' is nominative singular, whereas it should be partitive singular ''üks tõend väidet''
+      — thus incorrect case. The correct form should be ''täpselt {c} {c, plural, one {tõend väidet} other
+      {tõesi väidet}}'' to maintain partitive in all cases.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_4
+    from: 'Väide 4: ''Nendest 7 väitest on täpselt {d} {d, plural, one {väär väide} other {vääri väidet}}.''
+
+      '
+    to: 'Väide 4: ''Nendest 7 väitest on täpselt {d} {d, plural, one {väärist väidet} other {vääri väidet}}.''
+
+      '
+    reason: 'Similar to statement_3, the singular form ''{d, plural, one {väär väide} other {vääri väidet}}''
+      produces ''väär väide'' for d=1, which is nominative singular. However, after ''täpselt'' and in
+      the context ''of these 7 statements'', the partitive plural is required even for quantity one. The
+      correct form should use partitive singular ''väärt väidet'' for one, but the current draft uses
+      nominative. Thus, for d=1: ''täpselt 1 väär väide'' is ungrammatical; it should be ''täpselt üks
+      väärt väidet''. The pattern should be ''{d, plural, one {väärt väidet} other {vääri väidet}}''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_intro: "Kui palju on võimalikke lahendusi, arvestades nende väidete tõesust? \n"
+statement_1: 'Väide 1: ''Nendest 7 väitest on tõesi vähemalt {a} {a, plural, one {väide} other {väidet}}.''
+
+  '
+statement_2: 'Väide 2: ''Nendest 7 väitest on väärad kõige rohkem {b} {b, plural, one {väide} other {väidet}}.''
+
+  '
+statement_3: 'Väide 3: ''Nendest 7 väitest on täpselt {c} {c, plural, one {tõest väidet} other {tõesi
+  väidet}}.''
+
+  '
+statement_4: 'Väide 4: ''Nendest 7 väitest on täpselt {d} {d, plural, one {väärist väidet} other {vääri
+  väidet}}.''
+
+  '
+statement_5: 'Väide 5: ''Kas väide 3 või väide 4 on tõene, kuid mitte mõlemad korraga.'''
+statement_6: 'Väide 6: ''Tõesete väidete arv on algarv.'''
+statement_7: 'Väide 7: ''Väärade väidete arv on kordarv.'''

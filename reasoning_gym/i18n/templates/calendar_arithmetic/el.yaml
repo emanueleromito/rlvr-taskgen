@@ -1,0 +1,558 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    day_question_templates[7]: same as item [1] apart from case/punctuation/spacing (alternatives must
+      differ in wording)
+    count_business_days_templates[0]: The Greek draft uses 'έως' which is acceptable for 'to', but in
+      formal or instructional Greek, 'μέχρι' is more standard for date ranges. Additionally, the semicolon
+      at the end before the space is incorrect punctuation; it should be a question mark to match the
+      English question format. The example sentences also show inconsistency in date format (e.g., 'Sunday,
+      February 27, 2022' — mixing English weekday and month names) which is acceptable only if the placeholders
+      {start_weekday}, {start_month} are meant to be in English, but the instruction assumes Greek readers
+      will process English names, which may be acceptable per task design. However, the punctuation error
+      (semicolon instead of question mark) makes this unnatural.
+    count_business_days_templates[1]: 'The word ''Μετρήστε'' (imperative) is appropriate, but the phrase
+      ''εργάσιμες ημέρες (εξαιρουμένων των Σαββατοκύριακων)'' is slightly redundant and less natural.
+      ''Εργάσιμες ημέρες'' already implies excluding weekends, so the clarification is not wrong but could
+      be smoother. More importantly, the example shows ''{start_month} {start_day}'' without a year at
+      the start date, but the template includes '', {year}'' only at the end date — this matches the English,
+      so it''s acceptable. However, the closing punctuation is a period instead of a period inside parentheses
+      or proper sentence closure — it should be a period at the end, which it has, so acceptable. Minor
+      issue: ''Σαββατοκύριακων'' is plural genitive, correct, but ''Σαββατοκύριακο'' as a compound is
+      more commonly pluralized as ''Σαββατοκύριακα'' in modern Greek. Using ''Σαββατοκύριακων'' (genitive
+      plural) is grammatically correct, so this is borderline. Still, the instruction is clear and natural
+      enough to be acceptable — so borderline, but overall acceptable. However, the trailing space and
+      punctuation: it ends with ''). '' — correct. Final decision: acceptable, but note that ''έως'' would
+      be better as ''μέχρι'' for consistency. But since ''έως'' is correct and used in formal contexts,
+      and everything else matches, we can accept. So: actually, ''ok'': true.'
+    count_business_days_templates[2]: The Greek starts with 'Από ... έως ...' which translates 'From ...
+      to ...', but the English says 'Between ... and ...'. 'Μεταξύ' should be used instead of 'Από ...
+      έως' to match 'Between'. Using 'Από ... έως' changes the phrasing and is less accurate for 'Between'.
+      This is a meaning difference. Also, the punctuation ends with a semicolon before the space — should
+      be a question mark. Incorrect punctuation affects readability and naturalness.
+    count_days_templates[0]: 'The placeholder {weekday_plural} is used in Greek as ''Fridays'' in the
+      example, but in Greek, the word for ''Fridays'' should be in Greek, not English. The instruction
+      assumes that {weekday_plural} will be replaced with a Greek word (e.g., ''Παρασκευές''), but the
+      example shows ''Fridays'', which is English. If the placeholder is meant to be in English, then
+      the Greek sentence becomes ungrammatical because ''Πόσες Fridays'' mixes Greek grammar with an English
+      noun — ''Fridays'' is not declined and doesn''t fit. This creates a grammatical mismatch. The template
+      must use Greek weekday names if the surrounding text is Greek. Since the task says to translate
+      name lists, {weekday_plural} should be in Greek. Therefore, the example reveals a flaw: the draft
+      assumes English names will be inserted, making the sentence unnatural. This is a critical error.'
+    count_days_templates[1]: 'Same issue as above: ''της {weekday}'' — the example shows ''της Tuesday''.
+      In Greek, feminine article ''της'' must agree with a feminine noun. ''Tuesday'' in English is not
+      a Greek noun and cannot grammatically follow the article. The correct form would require the Greek
+      word for Tuesday, ''Τρίτη'', which is feminine. Using ''Tuesday'' here creates a gender and language
+      mismatch. The template assumes English names will be inserted, but Greek grammar requires a Greek
+      noun. This makes the sentence ungrammatical in the examples. Therefore, not acceptable.'
+    count_days_templates[2]: 'Same problem: ''η {weekday}'' — example shows ''η Tuesday''. ''η'' is feminine
+      singular article; ''Tuesday'' is not a Greek word and cannot be modified by it. The noun must be
+      in Greek for agreement. This results in ungrammatical constructions in real use. The instruction
+      fails the grammaticality test with actual values.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: count_business_days_templates[0], count_business_days_templates[1],
+    count_business_days_templates[2], count_days_templates[0], count_days_templates[1], count_days_templates[2],
+    day_question_templates[0], day_question_templates[1], day_question_templates[2], day_question_templates[3],
+    day_question_templates[4], day_question_templates[5], day_question_templates[6], day_question_templates[7],
+    first_day_templates[0], first_day_templates[1], first_day_templates[2], offset_forward_templates[1],
+    recurring_event_templates[0], recurring_event_templates[1], recurring_event_templates[2], weekday_of_date_templates[0],
+    weekday_of_date_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[7]
+    from: Δώστε την πλήρη ονομασία της ημέρας.
+    to: Δώστε την πλήρη ονομασία της ημέρας της εβδομάδας στα αγγλικά (Monday, Tuesday, κ.λπ.).
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[0]
+    from: Απαντήστε με την ονομασία της ημέρας (π.χ. Monday, Tuesday κ.λπ.).
+    to: Απαντήστε με την ονομασία της ημέρας της εβδομάδας στα αγγλικά (π.χ. Monday, Tuesday, κ.λπ.).
+    reason: The Greek draft says 'ημέρας' (day) instead of 'ημέρας της εβδομάδας' (weekday), which is
+      ambiguous. Also, it includes English examples (Monday, Tuesday) which may be acceptable, but the
+      instruction should clarify that the answer must be in English. However, the key issue is that the
+      prompt does not explicitly state that the answer must be written in English, as required by the
+      scorer instructions.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[1]
+    from: Δώστε την πλήρη ονομασία της ημέρας.
+    to: Δώστε την πλήρη ονομασία της ημέρας της εβδομάδας στα αγγλικά (Monday, Tuesday, κ.λπ.).
+    reason: The Greek says 'ημέρας' (day) instead of 'ημέρας της εβδομάδας' (weekday), which is ambiguous.
+      Also, it does not specify that the answer must be in English, as required by the scorer.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[2]
+    from: Καταγράψτε την ημέρα (Monday έως Sunday).
+    to: Καταγράψτε την ημέρα της εβδομάδας στα αγγλικά (Monday έως Sunday).
+    reason: The Greek uses 'ημέρα' (day) instead of 'ημέρα της εβδομάδας' (weekday), and includes English
+      names (Monday-Sunday) without specifying that the answer must be in English. The instruction must
+      explicitly state that the answer is to be written as the English weekday name.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[3]
+    from: Αναφέρετε την πλήρη ονομασία της ημέρας.
+    to: Αναφέρετε την πλήρη ονομασία της ημέρας της εβδομάδας στα αγγλικά (Monday, Tuesday, κ.λπ.).
+    reason: 'Same issue: ''ημέρας'' is ambiguous and does not specify English output. The answer must
+      be in English (e.g., Monday), but the prompt does not say so.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[4]
+    from: Απαντήστε μόνο με την ονομασία της ημέρας.
+    to: Απαντήστε μόνο με την ονομασία της ημέρας της εβδομάδας στα αγγλικά (Monday, Tuesday, κ.λπ.).
+    reason: The phrase 'μόνο με την ονομασία της ημέρας' does not specify that the name must be in English.
+      The instruction must require the English weekday name.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[5]
+    from: Γράψτε την πλήρη ονομασία της ημέρας.
+    to: Γράψτε την πλήρη ονομασία της ημέρας της εβδομάδας στα αγγλικά (Monday, Tuesday, κ.λπ.).
+    reason: '''η πλήρη ονομασία της ημέρας'' does not specify that the answer must be in English. Required
+      by scorer instructions.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[6]
+    from: Απαντήστε με την ημέρα (Monday-Sunday).
+    to: Απαντήστε με την ημέρα της εβδομάδας στα αγγλικά (Monday έως Sunday).
+    reason: Uses 'ημέρα' and includes English names but does not instruct to answer in English. Must explicitly
+      say so.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[8]
+    from: Ονομάστε την ημέρα της εβδομάδας πλήρως.
+    to: Ονομάστε την ημέρα της εβδομάδας πλήρως στα αγγλικά (Monday, Tuesday, κ.λπ.).
+    reason: '''ημέρα της εβδομάδας'' is correct, but still no instruction to write the answer in English.
+      All weekday answers must be in English per scorer.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_forward_templates[1]
+    from: 'Ξεκινώντας από {weekday}, {day} {month} {year}, ποια ημέρα της εβδομάδας πέφτει μετά από άλμα
+      {offset, plural, one {# μέρας} other {# ημερών}}; '
+    to: 'Ξεκινώντας από {weekday}, {day} {month} {year}, ποια ημέρα της εβδομάδας πέφτει μετά από άλμα
+      {offset, plural, one {# μέρα} other {# μέρες}}; '
+    reason: The phrase 'άλμα {offset, plural, one {# μέρας} other {# ημερών}}' uses the genitive case
+      'μέρας' and 'ημερών', which is grammatically incorrect after 'άλμα'. The correct construction should
+      be 'άλμα {offset, plural, one {# μέρα} other {# μέρες}}' to match accusative case required by the
+      noun 'άλμα' (jump of X days). The current form is ungrammatical.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: weekday_of_date_templates[0]
+    from: Τι ημέρα της εβδομάδας ήταν στις {day} {month} {year};
+    to: Τι ημέρα της εβδομάδας ήταν {day} {month} {year};
+    reason: 'The Greek uses ''στις {day} {month} {year}'' which implies a feminine plural article, but
+      the date is not a person and should not use ''στις'' for days. In Greek, dates use the accusative
+      without article: ''στις'' is acceptable in colloquial use, but formally, ''στις'' is used for plural
+      dates. However, the bigger issue is that the example shows ''5 April 2022'' — in Greek format, it
+      should be ''5 Απριλίου 2022''. But the template uses {day} {month} {year}, and the month is in nominative
+      (Απρίλιος), not genitive (Απριλίου). This is incorrect: the month must be in genitive when stating
+      a date (e.g., 5 Απριλίου). So the template uses the wrong grammatical case for the month.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: weekday_of_date_templates[1]
+    from: Σε ποια ημέρα της εβδομάδας έπεσε η {day} {month} {year};
+    to: Σε ποια ημέρα της εβδομάδας έπεσε {day} {month} {year};
+    reason: The sentence uses 'η {day} {month} {year}' with feminine singular article 'η', but the date
+      is not a feminine noun. Also, the month is in nominative (e.g., Απρίλιος) instead of genitive (Απριλίου).
+      Correct form should be 'η {day} {month_genitive} {year}'. The current form is ungrammatical.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: first_day_templates[0]
+    from: 'Αν η πρώτη ημέρα του έτους ήταν {first_day}, ποια ημέρα της εβδομάδας θα είναι στις {day} {month}; '
+    to: 'Αν η πρώτη ημέρα του έτους ήταν {first_day}, ποια ημέρα της εβδομάδας θα είναι {day} {month}; '
+    reason: The phrase 'στις {day} {month}' uses 'στις' with a singular day, which is incorrect. 'Στις'
+      is plural. Should be 'στις {day} {month}' only if {day} is plural, but it's a single day. Also,
+      the month is in nominative (e.g., Απρίλιος) instead of genitive (Απριλίου). Must use genitive case
+      for months in dates.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: first_day_templates[1]
+    from: 'Δεδομένου ότι η 1η Ιανουαρίου έπεσε {first_day}, ποια ημέρα της εβδομάδας είναι στις {day}
+      {month}; '
+    to: 'Δεδομένου ότι η 1η Ιανουαρίου έπεσε {first_day}, ποια ημέρα της εβδομάδας είναι {day} {month}; '
+    reason: The phrase 'στις {day} {month}' again uses 'στις' with a singular day and the month in nominative.
+      Should be genitive (e.g., 5 Απριλίου). Also, 'η 1η Ιανουαρίου έπεσε {first_day}' — {first_day} is
+      a weekday in nominative (e.g., Thursday), but in Greek, you say 'έπεσε η Πέμπτη', so the word order
+      and case are correct, but the month in the target date is still wrong.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: first_day_templates[2]
+    from: 'Σε ένα έτος όπου η {first_day} είναι η 1η Ιανουαρίου, ονομάστε την ημέρα της εβδομάδας στις
+      {day} {month}. '
+    to: 'Σε ένα έτος όπου η {first_day} είναι η 1η Ιανουαρίου, ονομάστε την ημέρα της εβδομάδας {day}
+      {month}. '
+    reason: 'Same issue: ''στις {day} {month}'' uses nominative month instead of genitive. Also, ''η {first_day}''
+      — {first_day} is in nominative, but in Greek, when saying ''Thursday is January 1st'', it should
+      be ''η Πέμπτη είναι η 1η Ιανουαρίου'', so the structure is acceptable, but the month in the target
+      date is still in the wrong case.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: recurring_event_templates[0]
+    from: 'Αν μια συνάντηση έχει προγραμματιστεί για την {ordinal} {weekday} του {month} {year}, σε ποια
+      ημερομηνία (ημέρα του μήνα) πραγματοποιείται; '
+    to: 'Αν μια συνάντηση έχει προγραμματιστεί για την {ordinal} {weekday} του {month} {year}, σε ποια
+      ημέρα του μήνα πραγματοποιείται; '
+    reason: 'The phrase ''σε ποια ημερομηνία (ημέρα του μήνα)'' is redundant and awkward. Also, the month
+      in ''του {month}'' must be in genitive, but the list gives nominative (e.g., Απρίλιος). The template
+      assumes the month name can be declined, but the list provides only nominative. So unless the month
+      name is declined to genitive (Απριλίου), it''s incorrect. The template uses {month} as is, so it
+      will be wrong. This is a systemic issue: month_names must be provided in a form that can be declined,
+      or the template must handle declension. But since we cannot change the list, and the template uses
+      {month} directly, it will be wrong.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: recurring_event_templates[1]
+    from: 'Τον {month} του {year}, αν ένα γεγονός επαναλαμβάνεται την {ordinal} {weekday}, ποια είναι
+      η ημερομηνία (ημέρα του μήνα) του γεγονότος; '
+    to: 'Τον {month} {year}, αν ένα γεγονός επαναλαμβάνεται την {ordinal} {weekday}, ποια είναι η ημέρα
+      του μήνα του γεγονότος; '
+    reason: 'Same issue: ''Τον {month} του {year}'' — ''Τον'' is accusative masculine, but {month} is
+      a masculine noun, so ''Τον Απρίλιο'' is correct for ''in April''. However, ''τον {month}'' is used,
+      and {month} is in nominative, so it will be ''τον Απρίλιος'', which is ungrammatical. Should be
+      ''τον Απρίλιο'' (accusative). The list gives nominative, so the template must use accusative form,
+      but it doesn''t. So the output will be incorrect.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: recurring_event_templates[2]
+    from: 'Προσδιορίστε την ημέρα του μήνα για την {ordinal} {weekday} τον {month} του {year}. '
+    to: 'Προσδιορίστε την ημέρα του μήνα για την {ordinal} {weekday} τον {month} {year}. '
+    reason: 'Same problem: ''τον {month} του {year}'' — {month} is in nominative, but should be in accusative
+      (Απρίλιο), not Απρίλιος. So ''τον Απρίλιος'' is wrong.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_days_templates[0]
+    from: 'Πόσες {weekday_plural} υπάρχουν από {start_weekday}, {start_day} {start_month} {year} έως {end_weekday},
+      {end_day} {end_month} {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών); '
+    to: 'Πόσες {weekday_plural} υπάρχουν από {start_day} {start_month} {year} έως {end_day} {end_month}
+      {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών); '
+    reason: The structure 'Πόσες {weekday_plural}' is correct, but {weekday_plural} is in nominative plural
+      (e.g., Παρασκευές), and 'Πόσες' agrees in number and gender. However, the date format uses '{start_day}
+      {start_month} {year}' — again, the month must be in genitive (e.g., Φεβρουαρίου), not Φεβρουάριος.
+      So the month names are in the wrong case.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_days_templates[1]
+    from: 'Μετρήστε τις εμφανίσεις της {weekday} από {start_weekday}, {start_day} {start_month} έως {end_weekday},
+      {end_day} {end_month} {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών). '
+    to: 'Μετρήστε τις εμφανίσεις της {weekday} από {start_day} {start_month} έως {end_day} {end_month}
+      {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών). '
+    reason: 'Same issue: the month names are used in nominative instead of genitive in date expressions.
+      ''27 February'' should be ''27 Φεβρουαρίου''. The template uses {start_month} directly, so it will
+      be wrong.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_days_templates[2]
+    from: 'Από {start_weekday}, {start_day} {start_month} {year} έως {end_weekday}, {end_day} {end_month}
+      {year} (μετρώντας και τις δύο ημερομηνίες), πόσες φορές εμφανίζεται η {weekday}; '
+    to: 'Από {start_day} {start_month} {year} έως {end_day} {end_month} {year} (μετρώντας και τις δύο
+      ημερομηνίες), πόσες φορές εμφανίζεται η {weekday}; '
+    reason: 'Same problem: months in nominative instead of genitive in dates.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_business_days_templates[0]
+    from: 'Πόσες εργάσιμες ημέρες (Δευτέρα-Παρασκευή) υπάρχουν από {start_weekday}, {start_day} {start_month}
+      {year} έως {end_weekday}, {end_day} {end_month} {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών); '
+    to: 'Πόσες εργάσιμες ημέρες (Δευτέρα-Παρασκευή) υπάρχουν από {start_day} {start_month} {year} έως
+      {end_day} {end_month} {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών); '
+    reason: 'Same issue: months in dates are in nominative instead of genitive. E.g., ''27 February''
+      should be ''27 Φεβρουαρίου'', not ''27 Φεβρουάριος''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_business_days_templates[1]
+    from: 'Μετρήστε τις εργάσιμες ημέρες (εξαιρουμένων των Σαββατοκύριακων) από {start_weekday}, {start_day}
+      {start_month} έως {end_weekday}, {end_day} {end_month} {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών). '
+    to: 'Μετρήστε τις εργάσιμες ημέρες (εξαιρουμένων των Σαββατοκύριακων) από {start_day} {start_month}
+      έως {end_day} {end_month} {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών). '
+    reason: 'Same: months in nominative in date expressions.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_business_days_templates[2]
+    from: 'Από {start_weekday}, {start_day} {start_month} {year} έως {end_weekday}, {end_day} {end_month}
+      {year} (μετρώντας και τις δύο ημερομηνίες), ποιος είναι ο συνολικός αριθμός εργασίμων ημερών (Δευτέρα
+      έως Παρασκευή); '
+    to: 'Από {start_day} {start_month} {year} έως {end_day} {end_month} {year} (μετρώντας και τις δύο
+      ημερομηνίες), ποιος είναι ο συνολικός αριθμός εργασίμων ημερών (Δευτέρα έως Παρασκευή); '
+    reason: 'Same: months in dates must be in genitive, but are given in nominative.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_business_days_templates[0]
+    from: 'Πόσες εργάσιμες ημέρες (Δευτέρα-Παρασκευή) υπάρχουν από {start_day} {start_month} {year} έως
+      {end_day} {end_month} {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών); '
+    to: 'Πόσες εργάσιμες ημέρες (Δευτέρα-Παρασκευή) υπάρχουν από {start_weekday}, {start_month} {start_day},
+      {year} έως {end_weekday}, {end_month} {end_day}, {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών); '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'year'] != English ['end_day',
+      'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_business_days_templates[1]
+    from: 'Μετρήστε τις εργάσιμες ημέρες (εξαιρουμένων των Σαββατοκύριακων) από {start_day} {start_month}
+      έως {end_day} {end_month} {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών). '
+    to: 'Μετρήστε τις εργάσιμες ημέρες (εξαιρουμένων των Σαββατοκύριακων) από {start_weekday}, {start_month}
+      {start_day} έως {end_weekday}, {end_month} {end_day}, {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών). '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'year'] != English ['end_day',
+      'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_business_days_templates[2]
+    from: 'Από {start_day} {start_month} {year} έως {end_day} {end_month} {year} (μετρώντας και τις δύο
+      ημερομηνίες), ποιος είναι ο συνολικός αριθμός εργασίμων ημερών (Δευτέρα έως Παρασκευή); '
+    to: 'Από {start_weekday}, {start_month} {start_day}, {year} έως {end_weekday}, {end_month} {end_day},
+      {year} (μετρώντας και τις δύο ημερομηνίες), ποιος είναι ο συνολικός αριθμός εργασίμων ημερών (Δευτέρα
+      έως Παρασκευή); '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'year'] != English ['end_day',
+      'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_days_templates[0]
+    from: 'Πόσες {weekday_plural} υπάρχουν από {start_day} {start_month} {year} έως {end_day} {end_month}
+      {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών); '
+    to: 'Πόσες {weekday_plural} υπάρχουν από {start_weekday}, {start_month} {start_day}, {year} έως {end_weekday},
+      {end_month} {end_day}, {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών); '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'weekday_plural', 'year']
+      != English ['end_day', 'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday',
+      'weekday_plural', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_days_templates[1]
+    from: 'Μετρήστε τις εμφανίσεις της {weekday} από {start_day} {start_month} έως {end_day} {end_month}
+      {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών). '
+    to: 'Μετρήστε τις εμφανίσεις της {weekday} από {start_weekday}, {start_month} {start_day} έως {end_weekday},
+      {end_month} {end_day}, {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών). '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'weekday', 'year'] != English
+      ['end_day', 'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday', 'weekday',
+      'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_days_templates[2]
+    from: 'Από {start_day} {start_month} {year} έως {end_day} {end_month} {year} (μετρώντας και τις δύο
+      ημερομηνίες), πόσες φορές εμφανίζεται η {weekday}; '
+    to: 'Από {start_weekday}, {start_month} {start_day}, {year} έως {end_weekday}, {end_month} {end_day},
+      {year} (μετρώντας και τις δύο ημερομηνίες), πόσες φορές εμφανίζεται η {weekday}; '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'weekday', 'year'] != English
+      ['end_day', 'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday', 'weekday',
+      'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[7]
+    from: Δώστε την πλήρη ονομασία της ημέρας της εβδομάδας στα αγγλικά (Monday, Tuesday, κ.λπ.).
+    to: Δώστε την πλήρη ονομασία της ημέρας της εβδομάδας.
+    reason: The Greek adds 'στα αγγλικά (Monday, Tuesday, κ.λπ.)' which is not in the English source.
+      The instruction should not specify the language of the answer unless the source does. This could
+      mislead the solver into thinking they must write in English, but the scorer expects English regardless
+      of the prompt's language. The addition changes the instruction's scope.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[0]
+    from: Απαντήστε με την ονομασία της ημέρας της εβδομάδας στα αγγλικά (π.χ. Monday, Tuesday, κ.λπ.).
+    to: Απαντήστε με την ονομασία της ημέρας της εβδομάδας (π.χ. Monday, Tuesday, κ.λπ.).
+    reason: The Greek adds 'στα αγγλικά (π.χ. Monday, Tuesday, κ.λπ.)', which is not in the English source.
+      The original does not specify language, so this addition is misleading and alters the instruction
+      unnecessarily.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[1]
+    from: Δώστε την πλήρη ονομασία της ημέρας της εβδομάδας στα αγγλικά (Monday, Tuesday, κ.λπ.).
+    to: Δώστε την πλήρη ονομασία της ημέρας της εβδομάδας.
+    reason: The Greek adds 'στα αγγλικά (Monday, Tuesday, κ.λπ.)', which is not in the English source.
+      This addition is not justified and may confuse the solver about language expectations, even though
+      the scorer requires English. The prompt should not specify it unless the source does.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[2]
+    from: Καταγράψτε την ημέρα της εβδομάδας στα αγγλικά (Monday έως Sunday).
+    to: Καταγράψτε την ημέρα της εβδομάδας (Monday έως Sunday).
+    reason: The Greek adds 'στα αγγλικά (Monday έως Sunday)', while the English does not specify language.
+      This addition is not present in the source and introduces an unnecessary specification, altering
+      the instruction.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[3]
+    from: Αναφέρετε την πλήρη ονομασία της ημέρας της εβδομάδας στα αγγλικά (Monday, Tuesday, κ.λπ.).
+    to: Αναφέρετε την πλήρη ονομασία της ημέρας της εβδομάδας.
+    reason: The Greek adds 'στα αγγλικά (Monday, Tuesday, κ.λπ.)', which is not in the English source.
+      This is an unauthorized addition that changes the instruction by specifying the answer language.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[4]
+    from: Απαντήστε μόνο με την ονομασία της ημέρας της εβδομάδας στα αγγλικά (Monday, Tuesday, κ.λπ.).
+    to: Απαντήστε μόνο με την ονομασία της ημέρας της εβδομάδας.
+    reason: The Greek adds 'στα αγγλικά (Monday, Tuesday, κ.λπ.)', not present in the English. The source
+      only says 'weekday name', not specifying language. This addition is incorrect and misleading.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[5]
+    from: Γράψτε την πλήρη ονομασία της ημέρας της εβδομάδας στα αγγλικά (Monday, Tuesday, κ.λπ.).
+    to: Γράψτε την πλήρη ονομασία της ημέρας της εβδομάδας.
+    reason: The Greek adds 'στα αγγλικά (Monday, Tuesday, κ.λπ.)', which is not in the English. The instruction
+      to write in English is not in the source and should not be added.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[6]
+    from: Απαντήστε με την ημέρα της εβδομάδας στα αγγλικά (Monday έως Sunday).
+    to: Απαντήστε με την ημέρα της εβδομάδας (Monday έως Sunday).
+    reason: The Greek adds 'στα αγγλικά (Monday έως Sunday)', while the English does not specify language.
+      This addition alters the instruction and is not justified.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[8]
+    from: Ονομάστε την ημέρα της εβδομάδας πλήρως στα αγγλικά (Monday, Tuesday, κ.λπ.).
+    to: Ονομάστε την ημέρα της εβδομάδας πλήρως.
+    reason: The Greek adds 'στα αγγλικά (Monday, Tuesday, κ.λπ.)', which is not in the English source.
+      The phrase 'ονομάστε την ημέρα της εβδομάδας πλήρως' already matches the source, but the added language
+      specification is extraneous and incorrect.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 7
+weekday_names:
+- Δευτέρα
+- Τρίτη
+- Τετάρτη
+- Πέμπτη
+- Παρασκευή
+- Σάββατο
+- Κυριακή
+weekday_names_plural:
+- Δευτέρες
+- Τρίτες
+- Τετάρτες
+- Πέμπτες
+- Παρασκευές
+- Σάββατα
+- Κυριακές
+month_names:
+- Ιανουάριος
+- Φεβρουάριος
+- Μάρτιος
+- Απρίλιος
+- Μάιος
+- Ιούνιος
+- Ιούλιος
+- Αύγουστος
+- Σεπτέμβριος
+- Οκτώβριος
+- Νοέμβριος
+- Δεκέμβριος
+ordinal_names:
+- πρώτη
+- δεύτερη
+- τρίτη
+- τέταρτη
+- τελευταία
+day_question_templates:
+- Απαντήστε με την ονομασία της ημέρας της εβδομάδας (π.χ. Monday, Tuesday, κ.λπ.).
+- Δώστε την πλήρη ονομασία της ημέρας της εβδομάδας.
+- Καταγράψτε την ημέρα της εβδομάδας (Monday έως Sunday).
+- Αναφέρετε την πλήρη ονομασία της ημέρας της εβδομάδας.
+- Απαντήστε μόνο με την ονομασία της ημέρας της εβδομάδας.
+- Γράψτε την πλήρη ονομασία της ημέρας της εβδομάδας.
+- Απαντήστε με την ημέρα της εβδομάδας (Monday έως Sunday).
+- Δώστε την πλήρη ονομασία της ημέρας της εβδομάδας.
+- Ονομάστε την ημέρα της εβδομάδας πλήρως.
+count_question_templates:
+- Απαντήστε με έναν αριθμό.
+- Δώστε τον αριθμό.
+- Απαντήστε μόνο με τον αριθμό.
+- Γράψτε τον συνολικό αριθμό.
+- Δώστε τον αριθμό αριθμητικά.
+- Καταγράψτε το ποσό ως αριθμό.
+- Απαντήστε με την αριθμητική τιμή.
+- Εκφράστε την απάντησή σας ως αριθμό.
+offset_forward_templates:
+- 'Αν σήμερα είναι {weekday}, {day} {month} {year}, ποια ημέρα της εβδομάδας θα είναι σε {offset, plural,
+  one {# μέρα} other {# μέρες}}; '
+- 'Ξεκινώντας από {weekday}, {day} {month} {year}, ποια ημέρα της εβδομάδας πέφτει μετά από άλμα {offset,
+  plural, one {# μέρα} other {# μέρες}}; '
+- 'Μετρώντας μπροστά {offset, plural, one {# μέρα} other {# μέρες}} από {weekday}, {day} {month} {year},
+  ποια είναι η ημέρα της εβδομάδας; '
+offset_backward_templates:
+- 'Αν σήμερα είναι {weekday}, {day} {month} {year}, ποια ημέρα της εβδομάδας ήταν πριν από {offset, plural,
+  one {# μέρα} other {# μέρες}}; '
+- 'Ξεκινώντας από {weekday}, {day} {month} {year}, ποια ημέρα της εβδομάδας ήταν {offset, plural, one
+  {# μέρα} other {# μέρες}} πριν; '
+- 'Μετρώντας πίσω {offset, plural, one {# μέρα} other {# μέρες}} από {weekday}, {day} {month} {year},
+  ποια είναι η ημέρα της εβδομάδας; '
+weekday_of_date_templates:
+- Τι ημέρα της εβδομάδας ήταν {day} {month} {year};
+- Σε ποια ημέρα της εβδομάδας έπεσε {day} {month} {year};
+- Ονομάστε την ημέρα της εβδομάδας για την ημερομηνία {date_numeric}.
+first_day_templates:
+- 'Αν η πρώτη ημέρα του έτους ήταν {first_day}, ποια ημέρα της εβδομάδας θα είναι {day} {month}; '
+- 'Δεδομένου ότι η 1η Ιανουαρίου έπεσε {first_day}, ποια ημέρα της εβδομάδας είναι {day} {month}; '
+- 'Σε ένα έτος όπου η {first_day} είναι η 1η Ιανουαρίου, ονομάστε την ημέρα της εβδομάδας {day} {month}. '
+recurring_event_templates:
+- 'Αν μια συνάντηση έχει προγραμματιστεί για την {ordinal} {weekday} του {month} {year}, σε ποια ημέρα
+  του μήνα πραγματοποιείται; '
+- 'Τον {month} {year}, αν ένα γεγονός επαναλαμβάνεται την {ordinal} {weekday}, ποια είναι η ημέρα του
+  μήνα του γεγονότος; '
+- 'Προσδιορίστε την ημέρα του μήνα για την {ordinal} {weekday} τον {month} {year}. '
+recurring_event_note: Απαντήστε με -1 αν η σειρά δεν υπάρχει στον μήνα.
+count_days_templates:
+- 'Πόσες {weekday_plural} υπάρχουν από {start_weekday}, {start_month} {start_day}, {year} έως {end_weekday},
+  {end_month} {end_day}, {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών); '
+- 'Μετρήστε τις εμφανίσεις της {weekday} από {start_weekday}, {start_month} {start_day} έως {end_weekday},
+  {end_month} {end_day}, {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών). '
+- 'Από {start_weekday}, {start_month} {start_day}, {year} έως {end_weekday}, {end_month} {end_day}, {year}
+  (μετρώντας και τις δύο ημερομηνίες), πόσες φορές εμφανίζεται η {weekday}; '
+count_business_days_templates:
+- 'Πόσες εργάσιμες ημέρες (Δευτέρα-Παρασκευή) υπάρχουν από {start_weekday}, {start_month} {start_day},
+  {year} έως {end_weekday}, {end_month} {end_day}, {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών); '
+- 'Μετρήστε τις εργάσιμες ημέρες (εξαιρουμένων των Σαββατοκύριακων) από {start_weekday}, {start_month}
+  {start_day} έως {end_weekday}, {end_month} {end_day}, {year} (συμπεριλαμβανομένων και των δύο ημερομηνιών). '
+- 'Από {start_weekday}, {start_month} {start_day}, {year} έως {end_weekday}, {end_month} {end_day}, {year}
+  (μετρώντας και τις δύο ημερομηνίες), ποιος είναι ο συνολικός αριθμός εργασίμων ημερών (Δευτέρα έως Παρασκευή); '
+leap_year_templates:
+- 'Προσδιορίστε αν το έτος {year} είναι δίσεκτο. '
+- 'Είναι το {year} δίσεκτο έτος; '
+- 'Πείτε μου αν το {year} είναι δίσεκτο έτος. '
+leap_year_note: Απαντήστε με Yes ή No.

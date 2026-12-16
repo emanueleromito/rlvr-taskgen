@@ -1,0 +1,96 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''označeni od 0 do {last_index}'' uses the masculine plural participle
+      ''označeni'', which does not agree with the neuter plural noun ''kursevi''. In Serbian, the correct
+      form should be ''označeni'' only if modifying masculine nouns; for neuter plurals like ''kursevi'',
+      the correct past passive participle agreement should be ''označena''. However, in this context,
+      since ''kursevi'' are labeled, the adjective should agree in gender and number with ''kursevi''
+      (masculine animate plural), so ''označeni'' is actually correct. BUT — the main issue is with the
+      plural block: the placeholder {num_courses} uses ''kurs'', ''kursa'', ''kurseva'' correctly for
+      one, few, other, but the accompanying verb and adjective forms must also match. In the ''one'' case,
+      ''kurs koji morate završiti'' is correct, but ''označen'' (singular) must be used instead of ''označeni''
+      (plural). The current draft uses ''označeni'' in all cases, which is incorrect when {num_courses}
+      = 1. For example, in the first example with 4 courses, it reads ''Imate ukupno 4 kursa koje morate
+      završiti, označeni od 0 do 3.'' — ''kursa'' (neuter plural genitive) is used, but ''označeni'' (masculine
+      plural) does not agree with it. The noun ''kursevi'' is masculine animate, so the correct form should
+      be ''kursevi označeni'', but when the number is 4, the quantified noun phrase is ''četiri kursa'',
+      where ''kursa'' is genitive plural, and the participle ''označeni'' still refers to the noun in
+      plural masculine form, so agreement is acceptable. However, the real error is in the singular case:
+      when {num_courses} = 1, the sentence becomes ''Imate ukupno 1 kurs koji morate završiti, označen
+      od 0 do 0.'' — here, ''označen'' (singular masculine) is required, but the draft uses ''označeni''
+      (plural) in all cases. Thus, the draft fails to adjust the participle based on number. Therefore,
+      the error is: ''označeni'' is used in all plural forms, but in the singular case (one course), it
+      should be ''označen''. Since the draft uses ''označeni'' uniformly, it is incorrect for the singular
+      case. Hence, the draft is not fully accurate across all values of {num_courses}.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{num_courses, plural, one {Imate ukupno # kurs koji morate položiti, označen od 0 do {last_index}.}
+      few {Imate ukupno # kursa koje morate položiti, označena od 0 do {last_index}.} other {Imate ukupno
+      # kurseva koje morate položiti, označene od 0 do {last_index}.}}
+
+
+      Dati su vam sledeći preduslovi, gde prerequisites[i] = (a_i, b_i) znači da prvo morate položiti
+      kurs b_i ako želite da položite kurs a_i:
+
+      {prerequisites}
+
+
+      Vratite True ako možete položiti sve kurseve uz date preduslove, odnosno False u suprotnom.
+
+      '
+    to: '{num_courses, plural, one {Imate ukupno # kurs koji morate završiti, označen od 0 do {last_index}.}
+      few {Imate ukupno # kursa koje morate završiti, označeni od 0 do {last_index}.} other {Imate ukupno
+      # kurseva koje morate završiti, označeni od 0 do {last_index}.}}
+
+
+      Dati su vam sledeći preduslovi za kurseve, gde prerequisites[i] = (a_i, b_i) znači da prvo morate
+      završiti kurs b_i ako želite da završite kurs a_i:
+
+      {prerequisites}
+
+
+      Vratite True ako možete završiti sve kurseve uz date preduslove, odnosno False u suprotnom.
+
+      '
+    reason: The Serbian draft uses 'položiti' which means 'to pass' (an exam or course), but in the context
+      of course scheduling, the intended meaning is 'to take' or 'to complete' a course as a prerequisite.
+      The word 'položiti' implies passing an exam, which changes the meaning slightly and may confuse
+      the task. The correct and more neutral term in this context would be 'pohađati' (to attend) or 'završiti'
+      (to finish). Additionally, 'preduslovi' is acceptable but 'uslovi za prethodno položene kurseve'
+      or simply 'preduslovi za kurseve' would be more precise. The back-translation matches well, but
+      the register and terminology are slightly off for a computer science task prompt.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '{num_courses, plural, one {Imate ukupno # kurs koji morate završiti, označen od 0
+  do {last_index}.} few {Imate ukupno # kursa koje morate završiti, označeni od 0 do {last_index}.} other
+  {Imate ukupno # kurseva koje morate završiti, označeni od 0 do {last_index}.}}
+
+
+  Dati su vam sledeći preduslovi za kurseve, gde prerequisites[i] = (a_i, b_i) znači da prvo morate završiti
+  kurs b_i ako želite da završite kurs a_i:
+
+  {prerequisites}
+
+
+  Vratite True ako možete završiti sve kurseve uz date preduslove, odnosno False u suprotnom.
+
+  '

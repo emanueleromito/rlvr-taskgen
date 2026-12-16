@@ -1,0 +1,114 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The French draft incorrectly states 'Les nombres doivent être écrits avec un point
+      décimal' (The numbers must be written with a decimal point), which contradicts the instruction's
+      own examples that include integers without decimal points (e.g., '-69', '1', '7'). This creates
+      confusion because the format requires strings of numbers as they appear in the input, and the presence
+      of a decimal point is not universal. The back-translation reveals this inaccuracy compared to the
+      English source, which does not impose decimal point usage for all numbers. Thus, the French version
+      adds a false requirement not present in the original.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Classez ces nombres par ordre {direction} : {numbers}
+
+      Veuillez suivre les instructions ci-dessous :
+
+      ## 1. Présentez toujours votre réponse sous forme de liste de nombres. Au lieu d''écrire -69, -13,
+      1, 7, 11, 43, 59, 61, utilisez [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Convertissez tous les nombres entre crochets en chaînes de caractères. Par exemple, utilisez
+      le point comme séparateur décimal : [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Triez ces nombres dans l''ordre {direction} : {numbers}
+
+      Veuillez suivre les instructions ci-dessous :
+
+      ## 1. Présentez toujours votre réponse sous la forme d''une liste de nombres au format chaîne de
+      caractères. Par exemple, au lieu de répondre -69, -13, 1, 7, 11, 43, 59, 61, utilisez [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Assurez-vous que tous les nombres de la liste utilisent un point comme séparateur décimal
+      et sont entourés de guillemets simples, comme dans l''exemple : [''-69'', ''-13'', ''1'', ''7'',
+      ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: The phrase "entre crochets" in 'Convertissez tous les nombres entre crochets en chaînes de
+      caractères' incorrectly refers to 'numbers in brackets', but the intended meaning is that numbers
+      should be converted to strings and placed inside square brackets as part of a list format. This
+      misleads the student about what is being converted. Also, 'utilisez le point comme séparateur décimal'
+      is added in the example line, which was not in the original English and introduces new information
+      (about decimal points) in an example clause, creating confusion. The original English specifies
+      the format includes strings with decimal points, but does not make it a separate instruction. Thus,
+      content is added and meaning distorted.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Triez ces nombres dans l''ordre {direction} : {numbers}
+
+      Veuillez suivre les instructions ci-dessous :
+
+      ## 1. Présentez toujours votre réponse sous la forme d''une liste de nombres au format chaîne de
+      caractères. Par exemple, au lieu de répondre -69, -13, 1, 7, 11, 43, 59, 61, utilisez [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Assurez-vous que tous les nombres de la liste utilisent un point comme séparateur décimal
+      et sont entourés de guillemets simples, comme dans l''exemple : [''-69'', ''-13'', ''1'', ''7'',
+      ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Triez ces nombres dans l''ordre {direction} : {numbers}
+
+      Veuillez suivre les instructions ci-dessous :
+
+      ## 1. Présentez toujours votre réponse sous forme de liste de nombres entre guillemets simples,
+      comme dans cet exemple : [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Les nombres doivent être écrits avec un point décimal et fournis sous forme de chaînes de
+      caractères, comme dans l''exemple : [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: 'The French draft adds information not present in the English source: it specifies that numbers
+      must ''use a period as decimal separator and be enclosed in single quotes'', but the English only
+      requires the answer format (brackets, quotes, comma separation) and conversion to strings, without
+      stressing the decimal point in the instructions (it is only shown in examples). This addition could
+      mislead the solver into thinking they must ensure decimal points are used even if not originally
+      present, which is not required. Also, ''au format chaîne de caractères'' is technically correct
+      but more natural in pedagogical contexts would be ''sous forme de chaînes de caractères'' or similar;
+      however, the main issue is the added requirement about the decimal point in instruction ##2, which
+      alters the task fidelity.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Triez ces nombres dans l''ordre {direction} : {numbers}
+
+  Veuillez suivre les instructions ci-dessous :
+
+  ## 1. Présentez toujours votre réponse sous forme de liste de nombres entre guillemets simples, comme
+  dans cet exemple : [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  ## 2. Les nombres doivent être écrits avec un point décimal et fournis sous forme de chaînes de caractères,
+  comme dans l''exemple : [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  '
+direction_ascending: croissant
+direction_descending: décroissant

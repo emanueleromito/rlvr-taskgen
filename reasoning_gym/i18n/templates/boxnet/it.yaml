@@ -1,0 +1,380 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Italian draft contains several issues. First, in the JSON example inside the
+      code fence, the backslashes before the quotes (\") are incorrect and will break the JSON syntax
+      when processed by Python; they should be doubled as \\\" to survive the Python str.format call,
+      but in the displayed text they must appear as plain quotes. The draft incorrectly escaped the quotes,
+      which suggests a misunderstanding of how the template will be processed. Second, the phrase ''Fornisci
+      la risposta finale come una lista di dizionari di azioni'' uses ''dizionari di azioni'' which is
+      not as precise as ''dizionari di azione'' (action dictionaries) and sounds slightly unnatural. Third,
+      ''piani d''azione'' is used consistently, but in context ''piani di azione'' would be more natural
+      in Italian; however, this is a minor register issue. More critically, in rule 4, ''non restituire
+      solo un singolo passaggio'' is too informal and does not match the formal tone of the rest of the
+      instructions. Finally, the phrase ''nel passaggio corrente'' in the last sentence is acceptable,
+      but ''passaggio'' is ambiguous; ''fase'' or ''step'' (kept in English) would be clearer. The back-translation
+      shows minor deviations, but the main problem is technical: the JSON formatting with incorrect escaping
+      will lead to parser errors. The example shows the same escaping error, making the JSON invalid.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Sei un pianificatore centrale incaricato di dirigere gli agenti in un campo a griglia per spostare
+      scatole colorate verso i rispettivi obiettivi dello stesso colore.
+
+      Ogni agente occupa una casella di 1x1 e può interagire solo con gli oggetti presenti nella sua casella.
+      Gli agenti possono spostare una scatola in una casella adiacente o
+
+      direttamente in una casella obiettivo dello stesso colore. Una casella può contenere più scatole
+      e obiettivi. Le caselle sono identificate dalle coordinate del loro centro
+
+      (es. square[0.5, 0.5]). Le azioni sono formattate come: move(box_color, destination), dove box_color
+      è il colore della scatola e
+
+      destination è un obiettivo dello stesso colore o una casella adiacente. Il tuo obiettivo è creare
+      una sequenza di piani d''azione che istruisca
+
+      ogni agente a far corrispondere tutte le scatole ai rispettivi obiettivi colorati nel modo più efficiente
+      possibile.
+
+
+      Rispetta le seguenti regole quando specifichi il piano d''azione:
+
+      1. Una sola azione per agente: Assegna una sola azione a ogni agente alla volta. Tuttavia, la risposta
+      finale deve essere una lista di piani d''azione per più passaggi.
+
+      2. Chiavi univoche per gli agenti: Usa chiavi univoche per ogni agente nel formato JSON del piano
+      d''azione. La chiave deve essere le coordinate dell''agente nel formato "Agent[x, y]".
+
+      3. Dai priorità alla corrispondenza scatola-obiettivo: Dai sempre priorità alle azioni che fanno
+      corrispondere una scatola al suo obiettivo rispetto allo spostamento in una casella adiacente.
+
+      4. Pianificazione sequenziale delle azioni: L''intera risposta deve essere una lista di piani d''azione
+      per più passaggi, non restituire solo un piano per un singolo passaggio.
+
+      5. Formattazione chiara: Assicurati che il piano d''azione sia formattato chiaramente in JSON, con
+      ogni azione di un agente specificata come coppia chiave-valore.
+
+      6. Risoluzione dei conflitti: Assicurati che a nessun agente siano assegnate azioni che possano
+      interferire tra loro.
+
+      7. Ottimizza l''efficienza: Cerca di ridurre al minimo il numero di mosse necessarie per far corrispondere
+      tutte le scatole ai rispettivi obiettivi.
+
+
+      Ecco il formato per il tuo piano d''azione:
+
+      Fornisci la risposta finale come una lista di dizionari di azioni.
+
+      Ad esempio:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Includi un agente nel piano d''azione solo se ha un compito da svolgere successivamente.
+
+
+
+      Le scatole rimanenti e gli agenti attuali sono: {state_update_prompt}
+
+      '
+    to: '
+
+      Sei un pianificatore centrale incaricato di dirigere gli agenti in un campo a griglia per spostare
+      scatole colorate verso i rispettivi obiettivi dello stesso colore.
+
+      Ogni agente occupa una casella di 1x1 e può interagire solo con gli oggetti presenti nella sua casella.
+      Gli agenti possono spostare una scatola in una casella adiacente o direttamente in una casella obiettivo
+      dello stesso colore. Una casella può contenere più scatole e obiettivi. Le caselle sono identificate
+      dalle coordinate del loro centro (ad esempio, square[0.5, 0.5]). Le azioni sono formattate come:
+      move(box_color, destination), dove box_color è il colore della scatola e destination è un obiettivo
+      dello stesso colore o una casella adiacente. Il tuo obiettivo è creare una sequenza di piani d''azione
+      che indichi a ogni agente come far corrispondere tutte le scatole ai rispettivi obiettivi colorati
+      nel modo più efficiente possibile.
+
+
+      Rispetta le seguenti regole quando specifichi il piano d''azione:
+
+      1. Un''azione per agente: Ogni agente può eseguire al massimo un''azione per passo. Tuttavia, la
+      risposta finale deve essere una lista di passaggi, ciascuno contenente le azioni per tutti gli agenti
+      coinvolti.
+
+      2. Chiavi univoche per gli agenti: Usa chiavi univoche per ogni agente nel formato JSON del piano
+      d''azione. La chiave deve essere le coordinate dell''agente nel formato "Agent[x, y]".
+
+      3. Dai priorità alla corrispondenza scatola-obiettivo: Dai sempre priorità alle azioni che fanno
+      corrispondere una scatola al suo obiettivo rispetto allo spostamento in una casella adiacente.
+
+      4. Pianificazione sequenziale: La risposta deve essere una sequenza di passaggi, ognuno rappresentato
+      da un dizionario di azioni per gli agenti. Non restituire solo un singolo passaggio.
+
+      5. Formattazione chiara: Assicurati che il piano d''azione sia formattato chiaramente in JSON, con
+      ogni azione di un agente specificata come coppia chiave-valore.
+
+      6. Risoluzione dei conflitti: Assicurati che le azioni assegnate agli agenti non interferiscano
+      tra loro.
+
+      7. Ottimizza l''efficienza: Cerca di ridurre al minimo il numero di mosse necessarie per far corrispondere
+      tutte le scatole ai rispettivi obiettivi.
+
+
+      Ecco il formato per la tua risposta:
+
+      Fornisci la risposta finale come una lista di dizionari, in cui ogni dizionario rappresenta un passaggio
+      e contiene le azioni degli agenti.
+
+      Ad esempio:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}, {{...}}...]
+
+      ```
+
+      Includi un agente nel piano d''azione solo se ha un compito da svolgere nel passaggio corrente.
+
+
+      Le scatole ancora da spostare e gli agenti attuali sono: {state_update_prompt}
+
+      '
+    reason: 'In rule 1, ''Assegna una sola azione a ogni agente alla volta'' incorrectly implies that
+      only one agent can act per step, while the English allows multiple agents to act simultaneously
+      as long as each has at most one action. This changes the task logic. Also, ''lista di piani d''azione
+      per più passaggi'' in rules 1 and 4 is misleading: the English requires a list of action plans (one
+      per step), not a list of plans per agent or ambiguous ''piani d''azione''. The phrase ''non restituire
+      solo un piano per un singolo passaggio'' in rule 4 is too vague and does not clearly convey that
+      the entire answer must be a sequence of steps. Furthermore, ''dizionari di azioni'' in the example
+      description is not standard Italian and sounds unnatural; ''dizionari di azioni'' back-translates
+      awkwardly and could confuse a reader. The phrase ''Le scatole rimanenti e gli agenti attuali sono''
+      inaccurately translates ''The current left boxes and agents are'' — ''left'' here means ''remaining'',
+      but ''rimanenti'' may be acceptable; however, ''current left boxes'' is awkward even in English,
+      and better phrased as ''remaining boxes and current agents''. However, the core issue is the misrepresentation
+      of multi-agent parallel actions in rule 1, which alters task understanding.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Sei un pianificatore centrale incaricato di dirigere gli agenti in un campo a griglia per spostare
+      scatole colorate verso i rispettivi obiettivi dello stesso colore.
+
+      Ogni agente occupa una casella di 1x1 e può interagire solo con gli oggetti presenti nella sua casella.
+      Gli agenti possono spostare una scatola in una casella adiacente o direttamente in una casella obiettivo
+      dello stesso colore. Una casella può contenere più scatole e obiettivi. Le caselle sono identificate
+      dalle coordinate del loro centro (ad esempio, square[0.5, 0.5]). Le azioni sono formattate come:
+      move(box_color, destination), dove box_color è il colore della scatola e destination è un obiettivo
+      dello stesso colore o una casella adiacente. Il tuo obiettivo è creare una sequenza di piani d''azione
+      che indichi a ogni agente come far corrispondere tutte le scatole ai rispettivi obiettivi colorati
+      nel modo più efficiente possibile.
+
+
+      Rispetta le seguenti regole quando specifichi il piano d''azione:
+
+      1. Un''azione per agente: Ogni agente può eseguire al massimo un''azione per passo. Tuttavia, la
+      risposta finale deve essere una lista di passaggi, ciascuno contenente le azioni per tutti gli agenti
+      coinvolti.
+
+      2. Chiavi univoche per gli agenti: Usa chiavi univoche per ogni agente nel formato JSON del piano
+      d''azione. La chiave deve essere le coordinate dell''agente nel formato "Agent[x, y]".
+
+      3. Dai priorità alla corrispondenza scatola-obiettivo: Dai sempre priorità alle azioni che fanno
+      corrispondere una scatola al suo obiettivo rispetto allo spostamento in una casella adiacente.
+
+      4. Pianificazione sequenziale: La risposta deve essere una sequenza di passaggi, ognuno rappresentato
+      da un dizionario di azioni per gli agenti. Non restituire solo un singolo passaggio.
+
+      5. Formattazione chiara: Assicurati che il piano d''azione sia formattato chiaramente in JSON, con
+      ogni azione di un agente specificata come coppia chiave-valore.
+
+      6. Risoluzione dei conflitti: Assicurati che le azioni assegnate agli agenti non interferiscano
+      tra loro.
+
+      7. Ottimizza l''efficienza: Cerca di ridurre al minimo il numero di mosse necessarie per far corrispondere
+      tutte le scatole ai rispettivi obiettivi.
+
+
+      Ecco il formato per la tua risposta:
+
+      Fornisci la risposta finale come una lista di dizionari, in cui ogni dizionario rappresenta un passaggio
+      e contiene le azioni degli agenti.
+
+      Ad esempio:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}, {{...}}...]
+
+      ```
+
+      Includi un agente nel piano d''azione solo se ha un compito da svolgere nel passaggio corrente.
+
+
+      Le scatole ancora da spostare e gli agenti attuali sono: {state_update_prompt}
+
+      '
+    to: '
+
+      Sei un pianificatore centrale incaricato di dirigere gli agenti in un campo a griglia per spostare
+      scatole colorate verso i rispettivi obiettivi dello stesso colore.
+
+      Ogni agente occupa una casella di 1x1 e può interagire solo con gli oggetti presenti nella sua casella.
+      Gli agenti possono spostare una scatola in una casella adiacente o direttamente in una casella obiettivo
+      dello stesso colore. Una casella può contenere più scatole e obiettivi. Le caselle sono identificate
+      dalle coordinate del loro centro (ad esempio, square[0.5, 0.5]). Le azioni sono formattate come:
+      move(box_color, destination), dove box_color è il colore della scatola e destination è un obiettivo
+      dello stesso colore o una casella adiacente. Il tuo obiettivo è creare una sequenza di piani d''azione
+      che indichi a ogni agente come far corrispondere tutte le scatole ai rispettivi obiettivi colorati
+      nel modo più efficiente possibile.
+
+
+      Rispetta le seguenti regole quando specifichi il piano d''azione:
+
+      1. Un''azione per agente: Assegna una sola azione a ogni agente alla volta. Tuttavia, la risposta
+      finale deve essere una lista di piani d''azione per più passaggi.
+
+      2. Chiavi univoche per gli agenti: Usa chiavi univoche per ogni agente nel formato JSON del piano
+      d''azione. La chiave deve essere le coordinate dell''agente nel formato "Agent[x, y]".
+
+      3. Dai priorità alla corrispondenza scatola-obiettivo: Dai sempre priorità alle azioni che fanno
+      corrispondere una scatola al suo obiettivo rispetto allo spostamento in una casella adiacente.
+
+      4. Pianificazione sequenziale: L''intera risposta deve essere una lista di piani d''azione per più
+      passaggi, non restituire solo un singolo passaggio.
+
+      5. Formattazione chiara: Assicurati che il piano d''azione sia formattato chiaramente in JSON, con
+      ogni azione di un agente specificata come coppia chiave-valore.
+
+      6. Risoluzione dei conflitti: Assicurati che le azioni assegnate agli agenti non interferiscano
+      tra loro.
+
+      7. Ottimizza l''efficienza: Cerca di ridurre al minimo il numero di mosse necessarie per far corrispondere
+      tutte le scatole ai rispettivi obiettivi.
+
+
+      Ecco il formato per la tua risposta:
+
+      Fornisci la risposta finale come una lista di dizionari di azioni. Ad esempio:
+
+      ```json
+
+      [{{\"Agent[0.5, 0.5]\":\"move(box_blue, square[0.5, 1.5])\", \"Agent[1.5, 0.5]\":\"move(box_red,
+      target_red)\"}}, {{\"Agent[0.5, 1.5]\":\"move(box_blue, target_blue)\", \"Agent[2.5, 0.5]\":\"move...\"}},
+      {{...}}...]
+
+      ```
+
+      Includi un agente nel piano d''azione solo se ha un compito da svolgere nel passaggio corrente.
+
+
+      Le scatole ancora da spostare e gli agenti attuali sono: {state_update_prompt}
+
+      '
+    reason: 'The Italian draft has a critical error in the JSON code fence: it uses single curly braces
+      `{` instead of doubled ones `{{`. According to the instructions, since the template goes through
+      Python str.format, all literal curly braces in the JSON example must be doubled ({{ and }}) to survive
+      formatting. The example shows:
+
+      ```json
+
+      [{"Agent[0.5, 0.5]":...}
+
+      ```
+
+      but it should be:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":...}}
+
+      ```
+
+      This is a technical requirement for correct string formatting, and the failure to double the braces
+      will cause a Python error when the template is rendered. This makes the draft incorrect despite
+      otherwise accurate and natural translation.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Sei un pianificatore centrale incaricato di dirigere gli agenti in un campo a griglia per spostare scatole
+  colorate verso i rispettivi obiettivi dello stesso colore.
+
+  Ogni agente occupa una casella di 1x1 e può interagire solo con gli oggetti presenti nella sua casella.
+  Gli agenti possono spostare una scatola in una casella adiacente o direttamente in una casella obiettivo
+  dello stesso colore. Una casella può contenere più scatole e obiettivi. Le caselle sono identificate
+  dalle coordinate del loro centro (ad esempio, square[0.5, 0.5]). Le azioni sono formattate come: move(box_color,
+  destination), dove box_color è il colore della scatola e destination è un obiettivo dello stesso colore
+  o una casella adiacente. Il tuo obiettivo è creare una sequenza di piani d''azione che indichi a ogni
+  agente come far corrispondere tutte le scatole ai rispettivi obiettivi colorati nel modo più efficiente
+  possibile.
+
+
+  Rispetta le seguenti regole quando specifichi il piano d''azione:
+
+  1. Un''azione per agente: Assegna una sola azione a ogni agente alla volta. Tuttavia, la risposta finale
+  deve essere una lista di piani d''azione per più passaggi.
+
+  2. Chiavi univoche per gli agenti: Usa chiavi univoche per ogni agente nel formato JSON del piano d''azione.
+  La chiave deve essere le coordinate dell''agente nel formato "Agent[x, y]".
+
+  3. Dai priorità alla corrispondenza scatola-obiettivo: Dai sempre priorità alle azioni che fanno corrispondere
+  una scatola al suo obiettivo rispetto allo spostamento in una casella adiacente.
+
+  4. Pianificazione sequenziale: L''intera risposta deve essere una lista di piani d''azione per più passaggi,
+  non restituire solo un singolo passaggio.
+
+  5. Formattazione chiara: Assicurati che il piano d''azione sia formattato chiaramente in JSON, con ogni
+  azione di un agente specificata come coppia chiave-valore.
+
+  6. Risoluzione dei conflitti: Assicurati che le azioni assegnate agli agenti non interferiscano tra
+  loro.
+
+  7. Ottimizza l''efficienza: Cerca di ridurre al minimo il numero di mosse necessarie per far corrispondere
+  tutte le scatole ai rispettivi obiettivi.
+
+
+  Ecco il formato per la tua risposta:
+
+  Fornisci la risposta finale come una lista di dizionari di azioni. Ad esempio:
+
+  ```json
+
+  [{{\"Agent[0.5, 0.5]\":\"move(box_blue, square[0.5, 1.5])\", \"Agent[1.5, 0.5]\":\"move(box_red, target_red)\"}},
+  {{\"Agent[0.5, 1.5]\":\"move(box_blue, target_blue)\", \"Agent[2.5, 0.5]\":\"move...\"}}, {{...}}...]
+
+  ```
+
+  Includi un agente nel piano d''azione solo se ha un compito da svolgere nel passaggio corrente.
+
+
+  Le scatole ancora da spostare e gli agenti attuali sono: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Mi trovo in square[{row}, {column}], posso osservare {items},
+  posso eseguire {actions}
+
+  '

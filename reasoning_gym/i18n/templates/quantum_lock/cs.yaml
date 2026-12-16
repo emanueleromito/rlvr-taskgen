@@ -1,0 +1,79 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    state_any: The word 'libovolný' is an adjective and grammatically does not fit well as a standalone
+      state label like 'any'. In Czech, a more natural and contextually appropriate term for a button
+      state would be 'libovolná barva' (any color) or simply 'obojí' (both), but 'libovolný' alone sounds
+      unnatural and overly literal. It fails to match the expected register and usage in interface design
+      or puzzle instructions. Furthermore, in the examples, it is used in isolation (e.g., 'libovolný'),
+      which is ungrammatical when expecting a noun or nominal phrase for a state.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: state_any.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_any
+    from: jakémkoli stavu
+    to: při jakékoli
+    reason: The phrase 'jakémkoli stavu' means 'any state', which is correct in meaning, but in the context
+      of the button template — where consistency and parallel structure with 'při červené' and 'při zelené'
+      is expected — it breaks grammatical agreement. The preposition 'při' governs the locative case,
+      and 'červené' / 'zelené' are adjectives in the locative feminine singular. 'jakémkoli stavu' uses
+      a different noun ('stavu' – 'state') and thus does not match the form of the other two. For consistency
+      and natural phrasing in Czech, it should be 'při jakémkoli stavu' to parallel the structure, but
+      even then, the use of a noun here while the others are just adjectives creates an unnatural mismatch.
+      A better, more parallel phrasing would be 'při jakémkoli' or 'v libovolném stavu', but as it stands,
+      the current version introduces a structural inconsistency that could confuse. The examples show
+      'při červené' and 'při jakémkoli stavu' side by side, which is awkward and unbalanced in Czech.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: state_any
+    from: při jakékoli
+    to: libovolný
+    reason: The phrase 'při jakékoli' is unnatural in this context and does not match the intended meaning
+      of 'any' as a condition for button operation. In Czech, a more natural and precise expression would
+      be 'v libovolném stavu' or simply 'libovolný'. The preposition 'při' with 'jakékoli' is awkward
+      and not idiomatic when describing state conditions for button functionality. Additionally, 'při
+      jakékoli' literally back-translates to 'at any', which is less accurate than the intended 'in any
+      state'. The examples show it used in isolation, but even then, it fails to form a grammatically
+      complete or natural phrase in context.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Před vámi je několik tlačítek, světlo a číslo. Světlo se při každém stisknutí tlačítka přepne mezi
+  červenou a zelenou. Každé tlačítko provede matematickou operaci s číslem, ale tato operace může záviset
+  na stavu světla.
+
+  Vaším úkolem je stisknout nejkratší správnou posloupnost tlačítek, abyste dosáhli cílové hodnoty. Odpověď
+  zapište jako posloupnost tlačítek oddělených znakem ''→'', například: A → B → C
+
+
+  Počáteční hodnota: {initial_value} ({initial_state})
+
+  Cíl: {target_value}
+
+  Tlačítka:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (při {state})'
+operation_add: Přičti
+operation_subtract: Odečti
+operation_multiply: Vynásob
+state_red: červené
+state_green: zelené
+state_any: libovolný

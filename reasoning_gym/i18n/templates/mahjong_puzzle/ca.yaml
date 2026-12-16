@@ -1,0 +1,242 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    round_template: The phrase '{add_article} carta {add}' and '{remove_article} carta {remove}' is unnatural
+      in Catalan. In Catalan, the article should be omitted or integrated differently when referring to
+      cards by letter. The current structure forces a literal translation of English article usage (a/an),
+      but Catalan does not use indefinite articles in this context when naming cards by letter. It should
+      be 'la carta {add}' or simply '{add}' for naturalness. Additionally, 'elimina' is less common than
+      'treu' in game contexts; 'treu' is more idiomatic for 'remove'.
+    question_template: 'The phrase ''La teva resposta ha de ser exactament una de les següents: "Peng",
+      "Chi" o "Pass" (sense cometes).'' is too rigid and slightly unnatural. ''Exactament una'' introduces
+      unnecessary emphasis not present in the original and could confuse. The original English says ''should
+      be one of the following'', which is softer. Also, in the example, the placeholder {operations} inserts
+      English ''Round 1: Add a H card...'' which breaks consistency — but this is outside the Catalan
+      draft''s control. However, within the Catalan text, the instruction should match the language of
+      the operations. Since the operations are in English (per design), the prompt should remain in Catalan,
+      but the phrase ''Round {round}'' in the example shows inconsistency. The bigger issue is that the
+      Catalan draft uses ''efectuar les següents rondes d''operacions'' while the inserted operations
+      are in English, which is acceptable only if the task allows mixed language, but the instruction
+      should not imply the operations are in Catalan. However, the main flaw is in register: ''La teva
+      resposta ha de ser exactament una'' is too strong; ''hauria de ser una de les següents'' is better.
+      Also, ''compleix les condicions dels punts 3 i 4'' is correct but slightly awkward; ''els criteris
+      dels punts 3 i 4'' would be more natural. Minor issues accumulate to affect naturalness and fidelity.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: article_a, article_an, question_template, round_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_a
+    from: ''
+    to: '""'
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_an
+    from: ''
+    to: '""'
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Hi ha diverses cartes de lletres, i les regles del joc són les següents:
+
+      1. Inicialment, hi ha 13 cartes.
+
+      2. Cada vegada, s''afegeix {add_article} carta nova, es determina un resultat i, després, se n''elimina
+      {remove_article}.
+
+      3. Quan hi ha dues cartes idèntiques a la mà i la carta afegida és igual que aquestes dues, el resultat
+      és "Peng".
+
+      4. Si hi ha dues cartes a la mà amb les quals la carta nova pot formar una seqüència consecutiva
+      de lletres, el resultat és "Chi". Per exemple: ABC, BCD, CDE, etc.
+
+      5. Si la carta nova no compleix les condicions dels punts 3 i 4, el resultat és "Pass".
+
+      6. "Peng" té prioritat sobre "Chi".
+
+      7. La carta que s''elimina no afecta la determinació del resultat de la ronda actual.
+
+
+      La teva resposta ha de ser una de les següents: Peng, Chi o Pass.
+
+
+      Ara, donades les cartes inicials {cards}, quin és el resultat després d''efectuar les rondes d''operacions
+      següents:
+
+      {operations}
+
+      '
+    to: 'Hi ha diverses cartes de lletres i les regles del joc són les següents:
+
+      1. Inicialment, hi ha 13 cartes.
+
+      2. Cada vegada, s''afegeix una carta nova, es determina un resultat i després se n''elimina una.
+
+      3. Quan tens dues cartes iguals a la mà i la carta afegida és igual a aquestes dues, el resultat
+      és Peng.
+
+      4. Si tens dues cartes a la mà amb les quals la carta nova pot formar una seqüència consecutiva
+      de lletres, el resultat és Chi. Per exemple: ABC, BCD, CDE, etc.
+
+      5. Si la carta nova no compleix les condicions dels punts 3 i 4, el resultat és Pass.
+
+      6. Peng té prioritat sobre Chi.
+
+      7. La carta que s''elimina no afecta la determinació del resultat de la ronda actual.
+
+
+      La teva resposta ha de ser una de les següents: Peng, Chi o Pass.
+
+
+      Ara, donades les cartes inicials {cards}, quin és el resultat després d''efectuar les rondes d''operacions
+      següents:
+
+      {operations}
+
+      '
+    reason: placeholders ['add_article', 'cards', 'operations', 'remove_article'] != English ['cards',
+      'operations'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: 'Ronda {round}: S''afegeix {add_article} carta {add} i s''elimina {remove_article} carta {remove}.'
+    to: 'Ronda {round}: Afegeix la carta {add} i elimina la carta {remove}.'
+    reason: The phrase "S'afegeix {add_article} carta {add}" uses passive voice with impersonal 's'’,
+      which is grammatically possible but less natural in Catalan for instructions; active or periphrastic
+      constructions are preferred. Moreover, the back-translation shows a mismatch in tense ("Adding"
+      vs. imperative or future in context of a step-by-step game). The original English uses an imperative
+      mood implied by context (instructional sequence), while the Catalan draft uses a passive/impersonal
+      present that does not match the register or clarity of a game rule. A more natural and accurate
+      phrasing would use a future or imperative construction, e.g., "Es pot afegir" or "Afegiu" depending
+      on context. Also, the article placeholders {add_article} and {remove_article} are not needed in
+      Catalan since Catalan does not use 'a/an' before nouns like English; including them as non-empty
+      strings creates ungrammaticality. Even if they are replaced by empty strings, their presence in
+      the template with English-centric articles makes the structure unnatural for Catalan.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: round_template
+    from: 'Ronda {round}: Afegeix la carta {add} i elimina la carta {remove}.'
+    to: 'Ronda {round}: Afegeix {add_article} carta {add} i elimina {remove_article} carta {remove}.'
+    reason: placeholders ['add', 'remove', 'round'] != English ['add', 'add_article', 'remove', 'remove_article',
+      'round'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Hi ha diverses cartes de lletres i les regles del joc són les següents:
+
+      1. Inicialment, hi ha 13 cartes.
+
+      2. Cada vegada, s''afegeix una carta nova, es determina un resultat i després se n''elimina una.
+
+      3. Quan tens dues cartes iguals a la mà i la carta afegida és igual a aquestes dues, el resultat
+      és Peng.
+
+      4. Si tens dues cartes a la mà amb les quals la carta nova pot formar una seqüència consecutiva
+      de lletres, el resultat és Chi. Per exemple: ABC, BCD, CDE, etc.
+
+      5. Si la carta nova no compleix les condicions dels punts 3 i 4, el resultat és Pass.
+
+      6. Peng té prioritat sobre Chi.
+
+      7. La carta que s''elimina no afecta la determinació del resultat de la ronda actual.
+
+
+      La teva resposta ha de ser una de les següents: Peng, Chi o Pass.
+
+
+      Ara, donades les cartes inicials {cards}, quin és el resultat després d''efectuar les rondes d''operacions
+      següents:
+
+      {operations}
+
+      '
+    to: 'Hi ha diverses cartes de lletres i les regles del joc són les següents:
+
+      1. Inicialment, hi ha 13 cartes.
+
+      2. Cada vegada, s''afegeix una carta nova, es determina un resultat i després se n''elimina una.
+
+      3. Quan tens dues cartes iguals a la mà i la carta afegida és igual a aquestes dues, el resultat
+      és "Peng".
+
+      4. Si tens dues cartes a la mà amb les quals la carta nova pot formar una seqüència consecutiva
+      de lletres, el resultat és "Chi". Per exemple: ABC, BCD, CDE, etc.
+
+      5. Si la carta nova no compleix les condicions dels punts 3 i 4, el resultat és "Pass".
+
+      6. "Peng" té prioritat sobre "Chi".
+
+      7. La carta que s''elimina no afecta la determinació del resultat de la ronda actual.
+
+
+      La teva resposta ha de ser exactament una de les següents: "Peng", "Chi" o "Pass" (sense cometes).
+
+
+      Ara, donades les cartes inicials {cards}, quin és el resultat després d''efectuar les següents rondes
+      d''operacions:
+
+      {operations}
+
+      '
+    reason: 'In the instruction ''La teva resposta ha de ser una de les següents: Peng, Chi o Pass.'',
+      the words Peng, Chi, and Pass must appear in quotes (without quotes in the output) as in the English
+      original: "Peng", "Chi", or "Pass" (without quotes). The Catalan version omits the quotes, which
+      deviates from the required format. Additionally, the instruction should explicitly state that the
+      answer must be exactly one of these three words. Although the meaning is close, the lack of quotes
+      and the slightly informal phrasing reduce precision. Also, ''després d''efectuar les rondes d''operacions
+      següents'' is slightly awkward; ''les següents rondes d''operacions'' would be more natural. However,
+      the main issue is the missing quotes around the result words in the instruction.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: 'Hi ha diverses cartes de lletres i les regles del joc són les següents:
+
+  1. Inicialment, hi ha 13 cartes.
+
+  2. Cada vegada, s''afegeix una carta nova, es determina un resultat i després se n''elimina una.
+
+  3. Quan tens dues cartes iguals a la mà i la carta afegida és igual a aquestes dues, el resultat és
+  "Peng".
+
+  4. Si tens dues cartes a la mà amb les quals la carta nova pot formar una seqüència consecutiva de lletres,
+  el resultat és "Chi". Per exemple: ABC, BCD, CDE, etc.
+
+  5. Si la carta nova no compleix les condicions dels punts 3 i 4, el resultat és "Pass".
+
+  6. "Peng" té prioritat sobre "Chi".
+
+  7. La carta que s''elimina no afecta la determinació del resultat de la ronda actual.
+
+
+  La teva resposta ha de ser exactament una de les següents: "Peng", "Chi" o "Pass" (sense cometes).
+
+
+  Ara, donades les cartes inicials {cards}, quin és el resultat després d''efectuar les següents rondes
+  d''operacions:
+
+  {operations}
+
+  '
+round_template: 'Ronda {round}: Afegeix {add_article} carta {add} i elimina {remove_article} carta {remove}.'
+article_a: '""'
+article_an: '""'

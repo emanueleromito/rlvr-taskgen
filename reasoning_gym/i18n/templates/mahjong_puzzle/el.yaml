@@ -1,0 +1,131 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    article_a: The Greek word "μια" means "one" (feminine) and is used for counting, not as an indefinite
+      article like "a". In Greek, the indefinite article for masculine or neuter singular nouns (which
+      "card" would be perceived as) does not have a direct equivalent to "a/an" in English; it's either
+      omitted or expressed contextually. Using "μια" here implies "one card" rather than the article "a",
+      which changes the meaning. This leads to unnatural and incorrect usage in context. The correct approach
+      for article_a/an in Greek should be an empty string or a contextually appropriate word, not "μια"
+      for both.
+    article_an: 'Same issue as article_a: "μια" is incorrectly used for "an", but it means "one" (feminine),
+      not the indefinite article "an". In Greek, there is no distinction between "a" and "an", and the
+      sound-based rule does not apply. Using "μια" before vowels is not how native speakers would handle
+      this; instead, the article would be omitted or handled differently. Thus, using "μια" for both "a"
+      and "an" is misleading and incorrect in this context.'
+    round_template: 'The word order is unnatural: "Προσθέστε {add} {add_article} κάρτα" places the letter
+      {add} before the article and noun, which is ungrammatical in Greek. It should be "μια κάρτα {add}"
+      or simply "την κάρτα {add}" without an article if following natural Greek syntax. Additionally,
+      since the articles {add_article} and {remove_article} are filled with "μια" (which is incorrect
+      as explained above), the whole construction becomes misleading. Even if the articles were fixed,
+      the placement of {add} before the article is wrong. The correct structure should be: "Προσθέστε
+      μια κάρτα {add}" or better, without number/article: "Προσθέστε την κάρτα {add}".'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: article_a, article_an, round_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_a
+    from: ''
+    to: ένας
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_an
+    from: ''
+    to: ένας
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: 'Φάση {round}: Προσθήκη {add_article} κάρτας {add} και αφαίρεση {remove_article} κάρτας {remove}.'
+    to: 'Γύρος {round}: Προσθέστε {add_article} κάρτα {add} και αφαιρέστε {remove_article} κάρτα {remove}.'
+    reason: The Greek translation uses 'Φάση' which back-translates to 'Phase', but the English original
+      uses 'Round'. While the meaning is similar, 'Round' is the standard term in game contexts and should
+      be preserved for consistency. Additionally, the verb forms 'Προσθήκη' (Adding) and 'αφαίρεση' (removing)
+      are noun forms, making the sentence structure unnatural and less imperative; they should be verb
+      forms like 'Προσθέτω' or 'Προσθήκησε' for a command form. The current form is not idiomatic for
+      an instruction prompt.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: article_a
+    from: ένας
+    to: μια
+    reason: The Greek word "ένας" is masculine, but the word for 'card' (κάρτα) is feminine. Using "ένας"
+      (masculine) as a translation for 'a' before a feminine noun is grammatically incorrect. It should
+      be "μια" for feminine nouns. This leads to gender disagreement in the example sentences, making
+      it unnatural and incorrect in Greek.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: article_an
+    from: ένας
+    to: μια
+    reason: 'Same issue as article_a: "ένας" is masculine, but ''card'' (κάρτα) is feminine. The use of
+      "ένας" before vowels (like A, E, I, O, U) does not justify incorrect gender agreement. In Greek,
+      the form should be "μια" (feminine) regardless of the following letter. The current draft incorrectly
+      uses the masculine indefinite article, which will result in ungrammatical phrases like "ένας A κάρτα"
+      instead of "μια A κάρτα".'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: round_template
+    from: 'Γύρος {round}: Προσθέστε {add_article} κάρτα {add} και αφαιρέστε {remove_article} κάρτα {remove}.'
+    to: 'Γύρος {round}: Προσθέστε {add} {add_article} κάρτα και αφαιρέστε {remove} {remove_article} κάρτα.'
+    reason: The word order "κάρτα {add}" (e.g., "κάρτα A") is unnatural in Greek. The correct and natural
+      phrasing would be "{add} κάρτα", as in "A κάρτα". Additionally, because the articles article_a and
+      article_an are incorrectly translated as "ένας" (masculine) instead of the correct "μια" (feminine),
+      the full sentence will have agreement errors (e.g., "Προσθέστε ένας A κάρτα"). This makes the sentence
+      both grammatically incorrect and unnatural.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 3
+question_template: 'Υπάρχουν αρκετά γράμματα-κάρτες και οι κανόνες του παιχνιδιού είναι οι εξής:
+
+  1. Αρχικά, υπάρχουν 13 κάρτες.
+
+  2. Κάθε φορά, προστίθεται μία νέα κάρτα, προσδιορίζεται ένα αποτέλεσμα και στη συνέχεια αφαιρείται μία
+  κάρτα.
+
+  3. Όταν υπάρχουν δύο όμοιες κάρτες στο χέρι και η νέα κάρτα που προστέθηκε είναι ίδια με αυτές τις δύο,
+  το αποτέλεσμα προσδιορίζεται ως "Peng".
+
+  4. Αν υπάρχουν δύο κάρτες στο χέρι με τις οποίες η νέα κάρτα μπορεί να σχηματίσει μια διαδοχική ακολουθία
+  γραμμάτων, το αποτέλεσμα προσδιορίζεται ως "Chi". Παραδείγματα: ABC, BCD, CDE κ.λπ.
+
+  5. Αν η νέα κάρτα δεν πληροί τις προϋποθέσεις των κανόνων 3 και 4, το αποτέλεσμα προσδιορίζεται ως "Pass".
+
+  6. Το "Peng" έχει προτεραιότητα έναντι του "Chi".
+
+  7. Η κάρτα που αφαιρείται δεν επηρεάζει τον προσδιορισμό του αποτελέσματος της τρέχουσας φάσης.
+
+
+  Η απάντησή σας πρέπει να είναι μία από τις εξής: "Peng", "Chi" ή "Pass" (χωρίς εισαγωγικά).
+
+
+  Δεδομένων των αρχικών καρτών {cards}, ποιο είναι το αποτέλεσμα μετά την εκτέλεση των παρακάτω φάσεων
+  λειτουργιών:
+
+  {operations}
+
+  '
+round_template: 'Γύρος {round}: Προσθέστε {add} {add_article} κάρτα και αφαιρέστε {remove} {remove_article}
+  κάρτα.'
+article_a: μια
+article_an: μια

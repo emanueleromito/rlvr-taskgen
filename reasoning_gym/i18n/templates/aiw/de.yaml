@@ -1,0 +1,132 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colleagues_templates[0], siblings_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[1]
+    from: '{female_name} hat {num_sisters, plural, one {# Schwester} other {# Schwestern}} und außerdem
+      {num_brothers, plural, one {# Bruder} other {# Brüder}}. Wie viele Schwestern hat {male_name}s Bruder?'
+    to: '{female_name} hat {num_sisters, plural, one {# Schwester} other {# Schwestern}} und außerdem
+      {num_brothers, plural, one {# Bruder} other {# Brüder}}. Wie viele Schwestern hat der Bruder von
+      {male_name}?'
+    reason: 'The question asks about ''{male_name}s Bruder'' but the setup only describes {female_name}''s
+      siblings. There is no logical connection between {male_name} and the group mentioned, so the question
+      is ambiguous or misleading. The English source uses {male_name}''s brother without establishing
+      any relationship to {female_name}''s circle, which creates confusion. However, since the instruction
+      says ''keep the logic exactly'', and this template breaks coherence (unlike siblings_templates[0],
+      where the brother belongs to the previously mentioned person), this is a logical flaw carried into
+      German. But note: the task requires preserving the original logic, even if odd. Still, in this case,
+      the German version renders a nonsensical scenario because {male_name} is introduced without relation
+      to the described group. The phrase ''Wie viele Schwestern hat {male_name}s Bruder?'' assumes a connection
+      that isn''t established. This makes the prompt misleading — not just logically tricky, but instructionally
+      flawed. Hence, not acceptable as a clear task prompt.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: friends_templates[0]
+    from: '{female_name} hat {num_male, plural, one {# männlichen Freund} other {# männliche Freunde}}
+      und außerdem {num_female, plural, one {# weibliche Freundin} other {# weibliche Freundinnen}}. Sie
+      alle sind miteinander befreundet und haben keine weiteren Freunde. Wie viele weibliche Freundinnen
+      hat {male_name}, ein männlicher Freund von {female_name}?'
+    to: '{female_name} hat {num_male, plural, one {# männlichen Freund} other {# männliche Freunde}} und
+      außerdem {num_female, plural, one {# weibliche Freundin} other {# weibliche Freundinnen}}. Sie alle
+      sind miteinander befreundet und haben keine weiteren Freunde. Wie viele weibliche Freundinnen hat
+      ein männlicher Freund von {female_name} namens {male_name}?'
+    reason: The phrase 'ein männlicher Freund von {female_name}' implies a romantic relationship in German
+      ('Freund' = boyfriend), which changes the meaning from the neutral 'male friend' intended in English.
+      The correct term should be 'männliche*r Freund*in' in a gendered plural form or rephrased to avoid
+      ambiguity, e.g., 'ein männlicher Bekannter' or 'ein Freund unter den männlichen Freunden'. As written,
+      it introduces a register and semantic error, suggesting a boyfriend rather than a platonic friend.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colleagues_templates[0]
+    from: '{female_name} hat {num_male_colleagues_alice_circle, plural, one {# männlichen Kollegen} other
+      {# männliche Kollegen}} und außerdem {num_female_colleagues_alice_circle, plural, one {# weibliche
+      Kollegin} other {# weibliche Kolleginnen}}. Das sind alle Kollegen, die {female_name} hat. Alle
+      genannten Personen im Umfeld von {female_name} sind untereinander Kollegen. {male_name} hat insgesamt
+      {num_male_colleagues_bob_circle, plural, one {# männlichen Kollegen} other {# männliche Kollegen}}
+      und {num_female_colleagues_bob_circle, plural, one {# weibliche Kollegin} other {# weibliche Kolleginnen}}.
+      Alle genannten Personen im Umfeld von {male_name} sind untereinander Kollegen. Die Personen im Kreis
+      um {male_name} haben keine weiteren Kollegen – mit der einzigen Ausnahme von Matilda. Sie ist Kollegin
+      von {male_name} und auch Kollegin von {female_name} und gehört zum Kreis von {female_name}. Alle
+      genannten Personen haben keine Kollegen außerhalb der bereits beschriebenen Gruppe. Wie viele weibliche
+      Kolleginnen hat Matilda?'
+    to: '{female_name} hat {num_male_colleagues_alice_circle, plural, one {# männlichen Kollegen} other
+      {# männliche Kollegen}} und außerdem {num_female_colleagues_alice_circle, plural, one {# weibliche
+      Kollegin} other {# weibliche Kolleginnen}}. Das sind alle Kollegen, die {female_name} hat. Alle
+      diese Personen sind untereinander Kollegen. {male_name} hat insgesamt {num_male_colleagues_bob_circle,
+      plural, one {# männlichen Kollegen} other {# männliche Kollegen}} und {num_female_colleagues_bob_circle,
+      plural, one {# weibliche Kollegin} other {# weibliche Kolleginnen}}. Alle diese Personen sind untereinander
+      Kollegen. Die Personen in der Gruppe um {male_name} haben keine weiteren Kollegen – mit der einzigen
+      Ausnahme von Matilda. Sie ist Kollegin von {male_name} und auch Kollegin von {female_name} und gehört
+      zur Gruppe von {female_name}. Alle genannten Personen haben keine Kollegen außerhalb der bereits
+      beschriebenen Gruppe. Wie viele weibliche Kolleginnen hat Matilda?'
+    reason: The phrase 'im Umfeld von {female_name}' and 'im Umfeld von {male_name}' is unnatural and
+      vague in this context. The English original refers to 'the circle around' or 'the mentioned persons
+      around', but 'Umfeld' implies physical surroundings or social context, not a defined group of colleagues.
+      The correct and natural term would be 'Kreis' or 'Gruppe' for consistency (as later used with 'Kreis
+      um {male_name}'). Furthermore, the sentence 'Alle genannten Personen im Umfeld von {female_name}
+      sind untereinander Kollegen' is redundant and awkward — better phrased as 'Alle diese Personen sind
+      untereinander Kollegen.' The inconsistency in terminology ('Umfeld' vs. 'Kreis') and the unnatural
+      phrasing reduce clarity and professionalism expected in a task prompt.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: friends_templates[0]
+    from: '{female_name} hat {num_male, plural, one {# männlichen Freund} other {# männliche Freunde}}
+      und außerdem {num_female, plural, one {# weibliche Freundin} other {# weibliche Freundinnen}}. Sie
+      alle sind miteinander befreundet und haben keine weiteren Freunde. Wie viele weibliche Freundinnen
+      hat ein männlicher Freund von {female_name} namens {male_name}?'
+    to: '{female_name} hat {num_male, plural, one {# männlichen Freund} other {# männliche Freunde}} und
+      außerdem {num_female, plural, one {# weibliche Freundin} other {# weibliche Freundinnen}}. Sie alle
+      sind miteinander befreundet und haben keine weiteren Freunde. Wie viele weibliche Freundinnen hat
+      {male_name}, ein männlicher Freund von {female_name}?'
+    reason: The German phrase 'ein männlicher Freund von {female_name} namens {male_name}' implies that
+      {male_name} is one specific male friend of {female_name}, but the English original asks about '{male_name},
+      a male friend of {female_name}', which treats {male_name} as a named individual who is part of the
+      group. The German formulation incorrectly introduces {male_name} as being named ("namens {male_name}"),
+      which adds information not in the original and misrepresents the logical setup where {male_name}
+      is simply a member of the friend group. This could mislead the solver about the referent. The correct
+      phrasing should be something like 'Wie viele weibliche Freundinnen hat {male_name}, ein männlicher
+      Freund von {female_name}?' to preserve meaning and structure.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+siblings_templates:
+- '{female_name} hat {num_brothers, plural, one {# Bruder} other {# Brüder}} und außerdem {num_sisters,
+  plural, one {# Schwester} other {# Schwestern}}. Wie viele Schwestern hat {female_name}s Bruder?'
+- '{female_name} hat {num_sisters, plural, one {# Schwester} other {# Schwestern}} und außerdem {num_brothers,
+  plural, one {# Bruder} other {# Brüder}}. Wie viele Schwestern hat der Bruder von {male_name}?'
+friends_templates:
+- '{female_name} hat {num_male, plural, one {# männlichen Freund} other {# männliche Freunde}} und außerdem
+  {num_female, plural, one {# weibliche Freundin} other {# weibliche Freundinnen}}. Sie alle sind miteinander
+  befreundet und haben keine weiteren Freunde. Wie viele weibliche Freundinnen hat {male_name}, ein männlicher
+  Freund von {female_name}?'
+colleagues_templates:
+- '{female_name} hat {num_male_colleagues_alice_circle, plural, one {# männlichen Kollegen} other {# männliche
+  Kollegen}} und außerdem {num_female_colleagues_alice_circle, plural, one {# weibliche Kollegin} other
+  {# weibliche Kolleginnen}}. Das sind alle Kollegen, die {female_name} hat. Alle diese Personen sind
+  untereinander Kollegen. {male_name} hat insgesamt {num_male_colleagues_bob_circle, plural, one {# männlichen
+  Kollegen} other {# männliche Kollegen}} und {num_female_colleagues_bob_circle, plural, one {# weibliche
+  Kollegin} other {# weibliche Kolleginnen}}. Alle diese Personen sind untereinander Kollegen. Die Personen
+  in der Gruppe um {male_name} haben keine weiteren Kollegen – mit der einzigen Ausnahme von Matilda.
+  Sie ist Kollegin von {male_name} und auch Kollegin von {female_name} und gehört zur Gruppe von {female_name}.
+  Alle genannten Personen haben keine Kollegen außerhalb der bereits beschriebenen Gruppe. Wie viele weibliche
+  Kolleginnen hat Matilda?'

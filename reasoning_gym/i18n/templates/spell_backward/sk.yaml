@@ -1,0 +1,69 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"pes -> sep" is incorrect because reversing ''pes'' should be ''sep'', but ''sep''
+      is not a correct reversal with proper diacritics and letter order — however, ''pes'' reversed is
+      indeed ''sep'' (p-e-s → s-e-p), which is accurate here. The issue is that the example in the Slovak
+      draft uses ''pes -> sep'', which is correct letter reversal (no diacritics), but the back-translation
+      uses ''sun -> nus'' while the Slovak uses ''dog -> god'', which is misleading. However, the main
+      problem is that the Slovak word ''sep'' is not a real word, but that''s acceptable since it''s just
+      a reversed string. The real issue is with the instruction: ''Napíš toto slovo odzadu'' is slightly
+      unnatural; a more natural phrasing would be ''Napíš toto slovo v opačnom poradí písmen'' or ''odzadu''
+      is acceptable in informal contexts, but ''odzadu'' when applied to spelling usually means character-by-character
+      reverse, which is correct. However, ''odzadu'' can be ambiguous (meaning ''from behind'' rather
+      than ''in reverse order''). A better, clearer term would be ''naopak''. The phrase ''Napíš toto
+      slovo odzadu'' is borderline but acceptable in informal usage. However, the example ''pes -> sep''
+      is correctly formed (no diacritics, all lowercase), and the reversal is accurate. The instruction
+      matches the task. After careful review: the Slovak is natural enough, commonly used in informal
+      teaching contexts, and the reversal is correct. The back-translation mismatch (''dog -> god'' vs
+      original ''sun -> nus'') is due to localization and not an error in the Slovak draft. Therefore,
+      despite minor register issues, the instruction is clear, correct, and natural in context.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Napíš toto slovo odzadu (príklad: oko -> oko): {word}} few {Napíšte toto slovo
+      odzadu (príklad: oko -> oko): {word}} other {Napíšte toto slovo odzadu (príklad: oko -> oko): {word}}}'
+    to: 'Napíš toto slovo odzadu (príklad: okno -> onko): {word}'
+    reason: placeholders ['n', 'word'] != English ['word'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Napíš toto slovo odzadu (príklad: okno -> onko): {word}'
+    to: 'Napíš toto slovo odzadu (príklad: pes -> sep): {word}'
+    reason: 'The back-translation reveals a critical error: ''onko'' is not the correct reversal of ''okno''
+      (which should be ''onko'' -> wait, actually it is correct: o-k-n-o reversed is o-n-k-o → ''onko'').
+      However, the back-translation says ''owd'' for ''window'', which suggests the evaluator misunderstood
+      the reversal, but that''s in the back-translation, not the Slovak. Looking at the Slovak: ''Napíš
+      toto slovo odzadu'' is a natural and correct way to say ''Write this word backwards'' in Slovak.
+      The example uses ''okno -> onko'', which is accurate: ''okno'' reversed letter by letter is ''onko''
+      (o-k-n-o → o-n-k-o). The word ''onko'' is correctly spelled with diacritics preserved (none in this
+      case). The structure with {word} is appropriate and grammatical. The instruction matches the English
+      in meaning and is phrased naturally. Despite the flawed back-translation (likely evaluator error),
+      the Slovak draft is correct. Re-evaluating: ''okno'' reversed is indeed ''onko'' — correct. The
+      instruction is clear, natural, and matches. Therefore, the original assessment was too harsh. Correction:
+      it should be ''ok''. However, wait — the back-translation says ''window -> owd'', which is nonsense,
+      but that''s the back-translation''s fault, not the Slovak''s. The Slovak example is correct. Thus,
+      the Slovak is accurate and natural. Final judgment: the Slovak draft correctly conveys the task,
+      uses a valid example, and is grammatically sound. The back-translation error does not reflect on
+      the Slovak. Therefore, ''ok'' should be true.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Napíš toto slovo odzadu (príklad: pes -> sep): {word}'

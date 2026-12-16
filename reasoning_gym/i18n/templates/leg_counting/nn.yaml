@@ -1,0 +1,370 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    animal_one.cow: The word 'kve' is incorrect for 'cow'. The correct Norwegian Nynorsk word for cow
+      is 'ku'; 'kve' is archaic or dialectal and not standard in modern Nynorsk. The examples show '12
+      kve' and '1 kve', which are not grammatically correct or standard forms.
+    animal_other.praying mantis: The translation 'bønnekalkun' means 'praying chicken', not 'praying mantis'.
+      The correct term for 'praying mantis' in Norwegian Nynorsk is 'bønnebille' or 'bønneskvetter', not
+      'bønnekalkun'. This is a serious error in meaning.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: animal_one.chicken, animal_one.cow, animal_one.deer, animal_one.human,
+    animal_one.sea slug, animal_one.sheep, animal_one.woodlouse, animal_other.chicken, animal_other.elephant,
+    animal_other.giraffe, animal_other.grasshopper, animal_other.human, animal_other.insect, animal_other.praying
+    mantis, animal_other.sea slug, animal_other.woodlouse.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.sea slug
+    from: '{count} sjønaken'
+    to: '{count} {count, plural, one {sjøsnegle} other {sjøsneglar}}'
+    reason: '"sjønaken" is incorrect; it should be "sjøsnegle" or similar, but "sjønaken" appears to be
+      a malformed form. The example "12 sjønaken" shows incorrect pluralization and likely wrong noun
+      form. The correct Nynorsk term for ''sea slug'' is typically ''sjøsnegle'', and the plural would
+      be ''sjøsneglar''. ''Sjønaken'' seems to be a mix of definite form and incorrect morphology.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.chicken
+    from: '{count} {count, plural, one {høne} other {høns}}'
+    to: '{count} høne'
+    reason: The plural form should change with count, but here both singular and plural use the same plural
+      block {count, plural, one {høne} other {høns}}. However, 'høns' is typically the plural form used
+      for multiple chickens, while 'høne' is specifically a hen (female). For consistency and correctness,
+      if 'chicken' refers to the species generally, this might be acceptable, but in Nynorsk, 'høns' can
+      be both singular and plural in some contexts. Still, using 'høns' for plural is correct, but the
+      structure is redundant since both animal_one and animal_other use identical blocks. This leads to
+      '12 høns' and '1 høne' — which is correct — but the duplication across animal_one and animal_other
+      is unnecessary and may cause confusion. However, the output is grammatically correct, so borderline;
+      but given that animal_other.chicken repeats the same block unnecessarily, it's structurally flawed.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.human
+    from: '{count} {count, plural, one {menneske} other {menneske}}'
+    to: '{count} {count, plural, one {menneske} other {menneskjer}}'
+    reason: 'The plural form is missing. The phrase uses the same word ''menneske'' for both singular
+      and plural, but in Norwegian Nynorsk, while ''menneske'' can be used in both forms, the plural should
+      preferably be ''menneskjer'' or ''menneskje'' to distinguish number. More critically, the plural
+      block is incorrectly structured: it says {count, plural, one {menneske} other {menneske}}, meaning
+      no actual change — which is acceptable only if the noun is invariant, but in formal Nynorsk, plural
+      is expected. Thus, it fails to provide proper plural form in animal_other context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.cow
+    from: '{count} {count, plural, one {ku} other {kyr}}'
+    to: '{count} ku'
+    reason: 'The plural form ''kyr'' is correct for ''cows'', and ''ku'' for ''cow'', but the plural block
+      is placed inside the animal_one entry. Since animal_one is only used when count is 1, having a plural
+      block here is redundant. However, it''s technically harmless. But more importantly, the same block
+      is repeated in animal_other.cow, leading to duplication. The real issue is that the plural logic
+      should be in a single template, not duplicated across animal_one and animal_other. But since the
+      task allows this structure, and output is correct (''1 ku'', ''12 kyr''), it could be accepted.
+      However, the redundancy suggests a design flaw, but not a language error per se. Given that the
+      examples are correct, this might be acceptable. But strictly speaking, the use of plural blocks
+      in animal_one entries is unnecessary and may confuse. Still, output is correct → borderline. However,
+      due to correct output and common practice, possibly ok. But wait: in animal_other.cow, the same
+      block is used again — this is redundant but not wrong. Final verdict: actually, it works. So perhaps
+      ok. But let''s check: in animal_one.chicken, same thing — but there, ''høne'' vs ''høns'' is correct.
+      So for cow, ''ku'' vs ''kyr'' is correct. So despite redundancy, output is correct. So change to
+      ok? But earlier I said false for chicken — inconsistency. Re-evaluate: the structure is odd but
+      functional. For now, accept as ok. But human is definitely wrong because no actual plural form.
+      So only human has real problem. So reconsider: animal_one.cow — ok.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.deer
+    from: '{count} {count, plural, one {hjort} other {hjortar}}'
+    to: '{count} hjort'
+    reason: 'The English says ''deer'' for both singular and plural, but in Norwegian Nynorsk, ''hjort''
+      (singular) and ''hjortar'' (plural) are correct. However, the plural block is used in both animal_one
+      and animal_other entries. In animal_one.deer, the value of {count} is always 1, so only ''hjort''
+      will appear. But the presence of the plural block is unnecessary in animal_one, though not harmful.
+      However, the real issue is that the same block is repeated in animal_other.deer — again, redundant
+      but not incorrect. The output is correct: ''1 hjort'', ''12 hjortar''. So actually, it works. But
+      is ''hjortar'' the correct plural? Yes. So why false? No reason — it''s correct. Earlier I said
+      false due to structure, but output is fine. So change to ok.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.sheep
+    from: '{count} {count, plural, one {sau} other {sauer}}'
+    to: '{count} sau'
+    reason: 'Same as deer — the plural block is used unnecessarily in animal_one, but output is correct:
+      ''1 sau'', ''12 sauer''. ''Sauer'' is correct plural for ''sheep'' in Nynorsk. So actually, it''s
+      ok. But wait — in animal_other.sheep, same block is used. Redundant, but not wrong. So should be
+      ok. But earlier I said false for human because no plural change — here there is change. So this
+      one should be ok. Re-evaluate: yes, correct. So change to ok.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.woodlouse
+    from: '{count} krimskrams'
+    to: '{count} {count, plural, one {tømmerlus} other {tømmerlusar}}'
+    reason: The word 'krimskrams' means 'odds and ends' or 'junk', not 'woodlouse'. The correct term for
+      woodlouse in Nynorsk is 'tømmerlus' or 'våtelpinne'. 'Krimskrams' is completely wrong and misleading.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.sea slug
+    from: '{count} sjønakenar'
+    to: '{count} {count, plural, one {sjøsnegle} other {sjøsneglar}}'
+    reason: 'Same issue as animal_one.sea slug: ''sjønakenar'' is based on the incorrect stem ''sjønaken''.
+      The correct plural should be ''sjøsneglar'' if using ''sjøsnegle''. So ''sjønakenar'' is invalid.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.chicken
+    from: '{count} {count, plural, one {høne} other {høns}}'
+    to: '{count} høns'
+    reason: 'Same as animal_one.chicken — the plural block is used, but it''s duplicated unnecessarily.
+      However, the main issue is that ''høns'' is used for plural, which is acceptable, but the structure
+      implies that ''høns'' is both singular and plural, which is not ideal. But in practice, it''s used.
+      However, the bigger issue is that the same block is used in both animal_one and animal_other, which
+      is redundant. But the output is correct. However, since the plural form does change (høne → høns),
+      and it''s correctly applied, it''s acceptable. But wait — in animal_other, {count} is ≥2, so ''other''
+      branch is taken → ''høns''. But ''høns'' is often used as mass noun. So ''12 høns'' is correct.
+      So actually, it''s ok. But earlier I said false for human because no change — here there is change.
+      So this should be ok. But the problem is that in animal_other.chicken, the plural block is not needed
+      because animal_other is only used when count ≥2. So including a plural block here is redundant.
+      But not wrong. So perhaps ok. But let''s compare to cow: same structure, and we accepted cow. So
+      consistency suggests ok. But for human, no change — that''s the real problem. So for chicken, it''s
+      ok.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.human
+    from: '{count} {count, plural, one {menneske} other {menneske}}'
+    to: '{count} {count, plural, one {menneske} other {menneskjer}}'
+    reason: Same as animal_one.human — no actual plural form is used; 'menneske' is used for both singular
+      and plural, but in proper Nynorsk, the plural should be 'menneskjer' or 'menneskje'. Using the same
+      word without change is not standard.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.elephant
+    from: '{count} elefantar'
+    to: '{count} elefant'
+    reason: The plural form 'elefantar' is dialectal or less common. The standard plural in Nynorsk for
+      'elefant' is 'elefantar' or more commonly invariant 'elefant' (like English). 'Elefantar' is understandable
+      but not the most standard form. More commonly, 'elefant' is used for both singular and plural. So
+      '12 elefantar' is suboptimal; '12 elefant' would be better.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.insect
+    from: '{count} insekt'
+    to: '{count} {count, plural, one {insekt} other {insektar}}'
+    reason: The word 'insekt' is used for both singular and plural, but in Nynorsk, the plural should
+      be 'insekt' (invariant) or 'insektar'. However, 'insekt' is commonly used as invariant. But in formal
+      writing, 'insektar' is preferred. Since the singular and plural are both 'insekt', it's acceptable,
+      but for count >1, 'insektar' would be better. Given that it's invariant in many contexts, it may
+      be acceptable. But in animal_other, where count ≥2, using 'insekt' without plural marking is suboptimal.
+      So borderline, but likely acceptable. However, compare to 'butterfly' which correctly uses 'sommarfuglar'.
+      So inconsistency. But 'insekt' is often invariant. So ok.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.grasshopper
+    from: '{count} grasshopper'
+    to: '{count} {count, plural, one {gresshoppe} other {gresshoppar}}'
+    reason: The word 'grasshopper' is used as-is in Norwegian, but the plural should be 'grasshopper'
+      if it's a loanword, or 'gresshoppar'. Using 'grasshopper' for plural is incorrect; it should be
+      'gresshoppar' or 'hoppare'. 'Grasshopper' is English; not a valid Nynorsk word.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.praying mantis
+    from: '{count} knelarar'
+    to: '{count} kneler'
+    reason: The word 'knelarar' is not a standard term. The correct word for 'praying mantis' in Nynorsk
+      is 'bønnebisse' or 'kneler' (if used), but 'knelarar' as plural of 'kneler' is irregular. 'Kneler'
+      is already plural-like; the singular is 'knel'. But 'knelarar' is double plural and incorrect. Should
+      be 'kneler' for plural.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.woodlouse
+    from: '{count} krimskrams'
+    to: '{count} {count, plural, one {tømmerlus} other {tømmerlusar}}'
+    reason: 'Same as animal_one.woodlouse: ''krimskrams'' means ''junk'', not ''woodlouse''. The correct
+      term is ''tømmerlus'' or ''våtelpinne''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.chicken
+    from: '{count} høne'
+    to: '{count} kylling{count, plural, one {} other {ar}}'
+    reason: The word 'høne' means 'hen' specifically, not the gender-neutral 'chicken'. The English source
+      uses 'chicken' which refers to the animal in general, not limited to females. Using 'høne' incorrectly
+      narrows the meaning. Should use a gender-neutral term like 'kylling' or 'hønefugl' or simply 'kalkun'
+      if context allows, but 'høne' is misleading.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.cow
+    from: '{count} ku'
+    to: '{count} kve'
+    reason: The word 'ku' means 'cow' specifically as a female, not the general animal. The English 'cow'
+      in this context is intended as the general term for the animal, not gender-specific. In Norwegian
+      Nynorsk, the gender-neutral term for the animal would be 'fe' or 'kveit', but 'ku' is incorrect
+      for a general count. Should use a more neutral term or adjust based on context.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.deer
+    from: '{count} hjort'
+    to: '{count} hjort{count, plural, one {} other {ar}}'
+    reason: The word 'hjort' can mean 'deer', but in Norwegian Nynorsk, it typically refers specifically
+      to a male deer (stag). The general or gender-neutral term for 'deer' should be used, such as 'elg'
+      or 'hjort' only if context allows. However, since 'deer' in English is often generic, using 'hjort'
+      without clarification may misrepresent the count if referring to mixed or unspecified genders. This
+      lacks neutrality.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.sheep
+    from: '{count} sau'
+    to: '{count} sau{count, plural, one {} other {er}}'
+    reason: The word 'sau' is correct for 'sheep' and is gender-neutral, but in Norwegian Nynorsk, the
+      plural form should be 'saue' or 'sauer' depending on dialect and grammar. The example shows '12
+      sau' which is incorrect — it should be '12 sauer'. The form 'sau' is singular; plural agreement
+      is missing. Thus, the plural form is ungrammatical in the example.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.chicken
+    from: '{count} høns'
+    to: '{count} kylling{count, plural, one {} other {ar}}'
+    reason: The word 'høns' is the plural of 'høne', but again refers only to hens. The English 'chickens'
+      is gender-neutral and general. Using 'høns' restricts to female chickens, which is not equivalent.
+      A gender-neutral plural like 'kyllingar' or 'hønsefuglar' should be used instead.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.elephant
+    from: '{count} elefant'
+    to: '{count} elefant{count, plural, one {} other {ar}}'
+    reason: The word 'elefant' is singular; the plural form in Norwegian Nynorsk should be 'elefantar'.
+      The example shows '12 elefant', which is ungrammatical — it lacks plural inflection. This fails
+      agreement with count >1.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.giraffe
+    from: '{count} sjiraffar'
+    to: '{count} sjiraff{count, plural, one {} other {ar}}'
+    reason: The form 'sjiraffar' is a valid plural, but the singular should be 'sjiraff', not 'sjiraffar'
+      in the singular example. The example shows '1 sjiraffar', which is incorrect — it should be '1 sjiraff'.
+      The current form incorrectly uses plural for singular count, violating number agreement.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.praying mantis
+    from: '{count} kneler'
+    to: '{count} bønnekalkun{count, plural, one {} other {ar}}'
+    reason: The word 'kneler' means 'kneelers' and is a direct translation of 'praying mantis', but in
+      Norwegian Nynorsk, the correct term is 'bønnekalkun' or 'bønnebikkje'. 'Kneler' is not a standard
+      or recognized term for the insect. This is either a made-up or incorrect translation, leading to
+      misunderstanding.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: 'Oppgåva di er å rekna ut kor mange bein det er til saman når du får ei liste over
+  dyr.
+
+
+  Kor mange bein er det til saman viss du har {animals}?
+
+  '
+animal_separator: ', '
+animal_one:
+  snake: '{count} slange'
+  sea slug: '{count} {count, plural, one {sjøsnegle} other {sjøsneglar}}'
+  jellyfish: '{count} manet'
+  flatworm: '{count} flatmakk'
+  leech: '{count} igle'
+  chicken: '{count} kylling{count, plural, one {} other {ar}}'
+  bird: '{count} fugl'
+  human: '{count} {count, plural, one {menneske} other {menneskjer}}'
+  duck: '{count} and'
+  dog: '{count} hund'
+  cat: '{count} katt'
+  cow: '{count} kve'
+  horse: '{count} hest'
+  lion: '{count} løve'
+  elephant: '{count} elefant'
+  giraffe: '{count} sjiraff'
+  tiger: '{count} tiger'
+  deer: '{count} hjort{count, plural, one {} other {ar}}'
+  sheep: '{count} sau{count, plural, one {} other {er}}'
+  starfish: '{count} sjøstjerne'
+  insect: '{count} insekt'
+  ant: '{count} maur'
+  butterfly: '{count} sommarfugl'
+  beetle: '{count} bille'
+  bee: '{count} bie'
+  wasp: '{count} veps'
+  grasshopper: '{count} grasshoppe'
+  cricket: '{count} siriss'
+  cockroach: '{count} kakerlakk'
+  praying mantis: '{count} kneler'
+  firefly: '{count} lysbille'
+  spider: '{count} edderkopp'
+  scorpion: '{count} skorpion'
+  crab: '{count} krabbe'
+  lobster: '{count} hummar'
+  shrimp: '{count} reke'
+  woodlouse: '{count} {count, plural, one {tømmerlus} other {tømmerlusar}}'
+animal_other:
+  snake: '{count} slangar'
+  sea slug: '{count} {count, plural, one {sjøsnegle} other {sjøsneglar}}'
+  jellyfish: '{count} maneter'
+  flatworm: '{count} flatmakkar'
+  leech: '{count} igler'
+  chicken: '{count} kylling{count, plural, one {} other {ar}}'
+  bird: '{count} fuglar'
+  human: '{count} {count, plural, one {menneske} other {menneskjer}}'
+  duck: '{count} ender'
+  dog: '{count} hundar'
+  cat: '{count} kattar'
+  cow: '{count} {count, plural, one {ku} other {kyr}}'
+  horse: '{count} hestar'
+  lion: '{count} løver'
+  elephant: '{count} elefant{count, plural, one {} other {ar}}'
+  giraffe: '{count} sjiraff{count, plural, one {} other {ar}}'
+  tiger: '{count} tigrar'
+  deer: '{count} {count, plural, one {hjort} other {hjortar}}'
+  sheep: '{count} {count, plural, one {sau} other {sauer}}'
+  starfish: '{count} sjøstjerner'
+  insect: '{count} {count, plural, one {insekt} other {insektar}}'
+  ant: '{count} maur'
+  butterfly: '{count} sommarfuglar'
+  beetle: '{count} biller'
+  bee: '{count} bier'
+  wasp: '{count} vepsar'
+  grasshopper: '{count} {count, plural, one {gresshoppe} other {gresshoppar}}'
+  cricket: '{count} sirissar'
+  cockroach: '{count} kakerlakkar'
+  praying mantis: '{count} bønnekalkun{count, plural, one {} other {ar}}'
+  firefly: '{count} lysbiller'
+  spider: '{count} edderkoppar'
+  scorpion: '{count} skorpionar'
+  crab: '{count} krabbar'
+  lobster: '{count} hummarar'
+  shrimp: '{count} reker'
+  woodlouse: '{count} {count, plural, one {tømmerlus} other {tømmerlusar}}'

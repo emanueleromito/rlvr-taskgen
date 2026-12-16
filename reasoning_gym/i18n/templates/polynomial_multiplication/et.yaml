@@ -1,0 +1,63 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: '
+
+      Vastuse esitamisel järgi järgmisi reegleid:
+
+      1. Astendaja märkimiseks kasuta ** (mitte ^). Näiteks kirjuta 7*X**2, mitte 7*X^2.
+
+      2. Korrutusmärki * kasuta alati, ka avaldise sees. Näiteks kirjuta `-3*X**3*sin(X) - 9*X**2*cos(X)
+      + 18*X*sin(X) + 18*cos(X) + C`, mitte `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C`.
+
+      '
+    to: '
+
+      Kalkulatsioonide sooritamisel järgi järgmisi juhiseid:
+
+      1. Astendaja tähistamiseks kasuta ** (mitte ^). Näiteks kirjuta 7*X**2, mitte 7*X^2.
+
+      2. Korrutusmärki * kasuta alati. Näiteks kirjuta `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) +
+      18*cos(X) + C`, mitte `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C`.
+
+      '
+    reason: The phrase 'ka avaldise sees' in rule 2 is redundant and slightly unnatural in this context.
+      The instruction already says 'Always use the multiplication sign *', so adding 'including within
+      expressions' (translated as 'ka avaldise sees') is unnecessary and makes the tone less natural.
+      A more natural phrasing would be simply 'Korrutusmärki * kasuta alati.' The rest of the translation
+      is accurate, but this phrase reduces the naturalness of teacher-like instruction.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Lihtsusta järgmine avaldis: {polynomial_expr}'
+- 'Arvuta ja lihtsusta: {polynomial_expr}'
+answer_instruction: '
+
+  Kalkulatsioonide sooritamisel järgi järgmisi juhiseid:
+
+  1. Astendaja tähistamiseks kasuta ** (mitte ^). Näiteks kirjuta 7*X**2, mitte 7*X^2.
+
+  2. Korrutusmärki * kasuta alati. Näiteks kirjuta `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X)
+  + C`, mitte `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C`.
+
+  '

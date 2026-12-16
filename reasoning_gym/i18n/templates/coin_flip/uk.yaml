@@ -1,0 +1,208 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    exact_template: 'The word ''рівно'' is acceptable for ''exactly'', but the plural form for ''орел''
+      is incorrect in the example with k=1: ''1 орел'' should be used, however the plural rule maps {k}=1
+      to ''орел'' correctly, but in the example it shows ''0 орлів'' which is correct, ''4 орли'' which
+      is incorrect — should be ''орлів'' for k=4 (since 4 falls under ''few'' in Ukrainian, but the correct
+      form for ''4 heads'' is ''4 орли'', which is acceptable, but the issue is with k=1: ''1 орел'' is
+      correct, and it is used in the example, so that is okay. However, the main issue is with the noun
+      ''підкиданні'' — for n=1, it should be ''підкиданні'' (locative singular), but the plural block
+      uses ''one {# підкиданні}'' which is correct form, but in the example with n=3, it uses ''підкиданнях''
+      — which is correct (locative plural). However, the word ''підкиданні'' is not standard; the more
+      natural and commonly used term in Ukrainian for ''coin flip'' in such contexts is ''підкидання монети''
+      or simply ''кидання монети''. But the main grammatical issue is that the locative singular of ''підкидання''
+      is ''підкиданні'', which is spelled correctly, but the word ''підкиданні'' might be considered awkward
+      or less common. However, the bigger issue is in the ''at_least_template'' example with k=1: ''не
+      менше 1 орла'' — here, the plural rule uses ''one {# орла}'', which is genitive singular, and that
+      is correct because ''не менше'' governs the genitive case. So ''не менше 1 орла'' is grammatically
+      correct. But in the ''exact_template'', the phrase is ''рівно {k} орел'', and for k=1 it becomes
+      ''1 орел'' — which is correct (nominative), but ''рівно'' does not require genitive — it can take
+      nominative, so that''s acceptable. However, in Ukrainian, after ''рівно'' when counting, it''s more
+      natural to use the partitive or genitive, but ''рівно 1 орел'' is acceptable in spoken language.
+      The real issue is with k=4: in the example, it says ''4 орли'', but according to Ukrainian grammar,
+      the word ''орел'' in the sense of ''heads'' in coin flips is a masculine noun, and in the nominative
+      plural for numbers ending in 2,3,4 (but not 12,13,14) we use ''орли''. So ''4 орли'' is correct.
+      But in the plural block, it says ''few {# орли}'', which is correct. However, in the ''exact_template''
+      example with k=0: ''0 орлів'' — correct, because zero takes genitive plural. The plural rules are
+      correctly implemented. But in the ''exact_template'', the back-translation shows ''exactly {k} heads'',
+      and the Ukrainian uses ''рівно'', which is acceptable. However, in formal Ukrainian, ''точно'' might
+      be more common than ''рівно'' in this context, but ''рівно'' is also used and acceptable. The main
+      problem is with the word ''підкиданні'' — it is the locative singular of ''підкидання'', but the
+      more standard and natural word is ''кидання'' or ''підкидання монети''. But it''s not incorrect.
+      However, upon closer inspection, the phrase ''у {n} підкиданнях справедливої монети'' is grammatically
+      correct. But there is a subtle issue: in the ''exact_template'', the example with k=1 says ''1 орел'',
+      which is correct, but in the plural rule, it uses ''one {# орел}'', which is nominative, and that''s
+      correct for ''рівно''. But in the ''at_least_template'', it uses ''не менше {k} орла/орлів'', and
+      for k=1 it uses ''орла'' (genitive singular), which is correct because ''не менше'' requires genitive.
+      So both templates handle cases correctly. However, in the ''exact_template'', the plural rule for
+      ''heads'' uses ''one {# орел}'', which is correct, but in Ukrainian, when stating exact counts,
+      especially with ''рівно'', it''s more natural to use the genitive case in some contexts, but nominative
+      is acceptable in informal contexts. However, in mathematical contexts, nominative is often used.
+      So this might be acceptable. But let''s check the examples: ''рівно 4 орли'' — here, ''4 орли''
+      is nominative plural, which is correct for 4. But the issue is that in the plural rule, ''few''
+      is used for 2-4, and ''орли'' is correct. However, in the ''at_least_template'', for k=4, it says
+      ''не менше 4 орлів'' — which is genitive plural, and that is correct because ''не менше'' requires
+      genitive. So the plural rule in ''at_least_template'' uses ''few {# орлів}'', which is genitive,
+      and that''s correct. But in the ''exact_template'', the plural rule uses ''one {# орел}'' (nominative),
+      ''few {# орли}'' (nominative), which is correct for the nominative case after ''рівно''. So both
+      are grammatically correct. However, in Ukrainian, the word ''підкиданні'' is not the most natural
+      term; ''кидання монети'' is more common. But it''s not incorrect. The bigger issue is that in the
+      ''exact_template'', the example with k=1 says ''1 орел'', which is correct, but in the plural rule,
+      it''s defined as ''one {# орел}'', which is correct. But in the ''at_least_template'', for k=1,
+      it uses ''не менше 1 орла'', which is genitive singular, and that is correct. So both are grammatically
+      correct. However, upon checking standard Ukrainian usage, the term ''підкидання'' is acceptable,
+      but ''кидання монети'' is more common. But the main problem is with the word ''рівно'' — in formal
+      mathematical contexts, ''точно'' is preferred over ''рівно''. ''Рівно'' is more often used in equations
+      (e.g., 2+2=4 — ''дорівнює чотирьом'' or ''рівно чотири''), but for ''exactly k heads'', ''точно''
+      is more natural. For example, ''ймовірність отримати точно k орлів'' is more standard. Using ''рівно''
+      here is a calque from Russian and is considered less formal or even incorrect by some native speakers.
+      Therefore, ''рівно'' should be replaced with ''точно''. This makes the draft unnatural in a formal
+      educational context. Hence, ''ok'' is false because ''рівно'' is not the best choice; ''точно''
+      should be used instead for natural, formal Ukrainian.'
+    at_least_template: 'The phrase ''не менше {k} орла/орлів'' is grammatically correct, and the plural
+      rules correctly use genitive case (''орла'', ''орлів''). However, the same issue with terminology
+      exists: ''підкиданні'' is less common than ''кидання''. But more importantly, the word ''справедливої
+      монети'' is correct (genitive of ''справедлива монета''). The main issue in this template is minor,
+      but still present: the use of ''підкиданні'' instead of the more standard ''кидання монети''. However,
+      the critical error is not here. Actually, the bigger issue is consistency and naturalness. But upon
+      re-evaluation, the real problem is in the ''exact_template'' with ''рівно''. For ''at_least_template'',
+      the phrase ''не менше'' is correct and natural. However, the plural rule for ''heads'' in ''at_least_template''
+      uses ''one {# орла}'', which is genitive singular — correct. But in the example with k=1: ''не менше
+      1 орла'' — correct. With k=4: ''не менше 4 орлів'' — correct (genitive plural). So the grammar is
+      correct. But the term ''підкиданні'' is still awkward. However, the primary reason for ''ok'': false
+      in ''exact_template'' was ''рівно'', which is not ideal. For ''at_least_template'', the wording
+      is more acceptable because ''не менше'' naturally governs the genitive, and the form is correct.
+      But both templates share the same issue with ''підкиданні''. However, upon checking, ''підкидання
+      монети'' is a valid term, and ''у n підкиданнях'' is grammatically correct. The more common term
+      is ''підкидання монети'', and it''s used in educational contexts. So perhaps it''s acceptable. But
+      the decisive factor is the use of ''рівно'' in ''exact_template''. In Ukrainian, for ''exactly k
+      heads'', the standard phrasing is ''точно k орлів'', not ''рівно''. ''Рівно'' is used for equality
+      in numbers, not for exact count in combinatorial contexts. Therefore, ''рівно'' is inappropriate
+      here. In contrast, ''at_least_template'' uses ''не менше'', which is correct and natural. So ''exact_template''
+      has a lexical error making it unnatural, while ''at_least_template'' is acceptable. But wait, in
+      the ''at_least_template'', the plural rule for ''heads'' uses ''one {# орла}'', which is correct,
+      but the word ''орла'' is genitive singular, and for k=1, ''не менше 1 орла'' is correct. However,
+      in Ukrainian, when k=1, ''не менше одного орла'' would be more natural, but using digits is required,
+      so ''1'' is fine. The issue is not with the number form. The term ''підкиданні'' is acceptable.
+      Therefore, ''at_least_template'' is actually correct. But the initial assessment was that ''exact_template''
+      fails due to ''рівно''. So only ''exact_template'' should be false. But let''s confirm: in Ukrainian
+      mathematical literature, ''точно'' is used for ''exactly''. For example, ''ймовірність того, що
+      випаде точно k одиниць''. ''Рівно'' is more for equations. Therefore, ''рівно'' is a false friend
+      here. So ''exact_template'' is unnatural. ''at_least_template'' uses ''не менше'', which is correct.
+      So only ''exact_template'' has a problem. But in the ''at_least_template'', the plural rule for
+      ''heads'' uses ''one {# орла}'', which is correct, but the back-translation shows ''at least {k}
+      heads'', and the Ukrainian uses genitive, which is correct. So ''at_least_template'' is fine. However,
+      the examples for ''at_least_template'' include ''не менше 0 орлів'' — correct, ''0'' takes genitive
+      plural. ''не менше 4 орлів'' — correct. ''не менше 1 орла'' — correct. So grammar is correct. The
+      only issue is ''підкиданні'', but it''s not wrong. Therefore, ''at_least_template'' should be ''ok'':
+      true. But the initial instruction says to return false if not natural. ''Рівно'' is not natural
+      in ''exact_template''. So final decision: ''exact_template'' -> false due to ''рівно'' (should be
+      ''точно''), ''at_least_template'' -> true. But wait, in the ''exact_template'' example with k=1:
+      ''рівно 1 орел'' — is this natural? A native speaker would say ''точно 1 орел''. ''Рівно'' here
+      sounds like Russian influence. So it''s unnatural. Hence, ''exact_template'' is not natural. ''at_least_template''
+      is fine. But the answer requires a reason for false. So only ''exact_template'' is false.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: at_least_template, exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: Яка ймовірність того, що при {n, plural, one {підкиданні} few {підкиданнях} many {підкиданнях}
+      other {підкиданнях}} справедливої монети випаде рівно {k, plural, one {герб} few {герби} many {гербів}
+      other {гербів}}?
+    to: Яка ймовірність отримати рівно {k, plural, one {# герб} few {# герби} many {# гербів} other {#
+      гербів}} у {n, plural, one {# підкиданні} few {# підкиданнях} many {# підкиданнях} other {# підкиданнях}}
+      справедливої монети?
+    reason: 'The phrase ''рівно гербів'' in the example with plural values (e.g., k=2, n=5) uses ''гербів''
+      (genitive plural) after ''рівно'', but in Ukrainian, ''рівно'' should be followed by the accusative
+      case, which for masculine animate nouns like ''герб'' is the same as the genitive only in singular.
+      However, ''рівно два герби'' would be correct accusative plural, not ''рівно герби''. The current
+      pluralization block {k, plural, one {герб} few {герби} many {гербів} other {гербів}} mixes cases
+      incorrectly: ''герби'' is nominative plural, but should be accusative. For inanimate masculine nouns
+      like ''герб'', accusative = nominative, so ''герби'' is acceptable for k=2,3,4, but ''гербів'' in
+      the ''many'' and ''other'' cases is genitive, which is wrong after ''рівно''. Thus, the plural handling
+      is grammatically inconsistent. Also, ''при підкиданнях'' always uses the prepositional case, but
+      the plural form should depend on n: ''одному підкиданні'' (n=1), ''двох підкиданнях'' (n=2–4), etc.
+      The current plural block uses ''підкиданнях'' for all non-singular, but ''підкиданні'' for singular
+      — this is correct in form, but the example ''при підкиданнях'' without a quantifier is ungrammatical;
+      it must be ''при n підкиданнях''. The examples show bare ''підкиданнях'', which is incomplete and
+      ungrammatical without a number. The draft assumes the number will be inserted, but the example strings
+      are shown without numbers, making them ungrammatical. The structure relies on external number insertion,
+      but the examples reveal that without numbers, the sentence is broken. Therefore, while the intent
+      is correct, the implementation leads to ungrammatical outputs when values are inserted, due to case
+      and agreement errors.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: at_least_template
+    from: Яка ймовірність того, що при {n, plural, one {підкиданні} few {підкиданнях} many {підкиданнях}
+      other {підкиданнях}} справедливої монети випаде не менше {k, plural, one {герба} few {гербів} many
+      {гербів} other {гербів}}?
+    to: Яка ймовірність отримати не менше {k, plural, one {# герба} few {# гербів} many {# гербів} other
+      {# гербів}} у {n, plural, one {# підкиданні} few {# підкиданнях} many {# підкиданнях} other {# підкиданнях}}
+      справедливої монети?
+    reason: 'Same issues as in exact_template: the plural block for {k} uses mixed cases — ''не менше
+      герба'' (genitive singular) for k=1 is correct, ''не менше гербів'' for k>=5 is correct genitive
+      plural, but for k=2,3,4 it uses ''гербів'' in the ''few'' category, which is incorrect because the
+      plural block maps ''few'' to ''гербів'', but in Ukrainian, ''не менше'' requires genitive plural
+      for all k>1, so ''гербів'' is correct, but the ''few'' category should not use a different form.
+      However, the bigger issue is that the plural rules in Ukrainian depend on the number, and the CLDR
+      ''few'' category is for 2–4, ''many'' for 5–9, etc., but for ''герб'', the genitive plural is ''гербів''
+      for all k>1, so using different forms in ''few'' and ''many'' is unnecessary and potentially incorrect
+      if ''гербів'' is not used uniformly. Also, the example ''не менше герби'' is shown, which is impossible
+      because ''герби'' is nominative plural, not genitive; the draft uses ''гербів'' in both ''few''
+      and ''many'', so the example ''не менше герби'' must be a typo in the example list — it should be
+      ''гербів''. But the example list includes ''не менше герби'', which is incorrect. This suggests
+      a mismatch between the template and the rendered example. Additionally, the same problem with ''при
+      підкиданнях'' without a number appears — the examples lack numbers, making them ungrammatical. Thus,
+      the structure fails when instantiated.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: exact_template
+    from: Яка ймовірність отримати рівно {k, plural, one {# герб} few {# герби} many {# гербів} other
+      {# гербів}} у {n, plural, one {# підкиданні} few {# підкиданнях} many {# підкиданнях} other {# підкиданнях}}
+      справедливої монети?
+    to: Яка ймовірність отримати рівно {k, plural, one {# орел} few {# орли} many {# орлів} other {# орлів}}
+      у {n, plural, one {# підкиданні} few {# підкиданнях} many {# підкиданнях} other {# підкиданнях}}
+      справедливої монети?
+    reason: The word 'герб' is incorrect in this context. In Ukrainian, 'герб' means 'coat of arms', not
+      'heads' in a coin flip. The correct term should be 'аверс' or more commonly in such problems 'орел'
+      (eagle) for heads. Using 'герб' is a wrong meaning and not natural in the context of coin flips.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: at_least_template
+    from: Яка ймовірність отримати не менше {k, plural, one {# герба} few {# гербів} many {# гербів} other
+      {# гербів}} у {n, plural, one {# підкиданні} few {# підкиданнях} many {# підкиданнях} other {# підкиданнях}}
+      справедливої монети?
+    to: Яка ймовірність отримати не менше {k, plural, one {# орла} few {# орлів} many {# орлів} other
+      {# орлів}} у {n, plural, one {# підкиданні} few {# підкиданнях} many {# підкиданнях} other {# підкиданнях}}
+      справедливої монети?
+    reason: 'Same issue: ''герб'' is used incorrectly. It should be ''орел'' or ''аверс'' for ''heads''
+      in a coin flip. The phrase ''не менше {k} гербів'' is therefore unnatural and semantically wrong.
+      The plural forms are correctly applied, but the base noun is wrong, making the entire expression
+      misleading.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+exact_template: Яка ймовірність отримати рівно {k, plural, one {# орел} few {# орли} many {# орлів} other
+  {# орлів}} у {n, plural, one {# підкиданні} few {# підкиданнях} many {# підкиданнях} other {# підкиданнях}}
+  справедливої монети?
+at_least_template: Яка ймовірність отримати не менше {k, plural, one {# орла} few {# орлів} many {# орлів}
+  other {# орлів}} у {n, plural, one {# підкиданні} few {# підкиданнях} many {# підкиданнях} other {#
+  підкиданнях}} справедливої монети?

@@ -1,0 +1,67 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Detyra juaj është të radhitni fjalët në rend {direction} duke përdorur renditjen ASCII/Unicode.
+
+
+      Rezultati duhet të jetë një listë fjalësh të ndara me presje, p.sh. word_1, word_2, word_3
+
+
+      Tani, radhitni këto fjalë në rend {direction} (duke përdorur renditjen ASCII/Unicode) dhe kthejini
+      si listë të ndarë me presje: {words}
+
+      '
+    to: 'Detyra juaj është të radhiti fjalët në rendin {direction} sipas renditjes ASCII/Unicode.
+
+
+      Rezultati duhet të jetë një listë fjalësh të ndara me presje, p.sh. word_1, word_2, word_3.
+
+
+      Tani, radhiti këto fjalë në rendin {direction} (duke përdorur renditjen ASCII/Unicode) dhe ktheji
+      si listë të ndarë me presje: {words}.'
+    reason: 'The phrase ''në rend {direction}'' is not idiomatic in Albanian for this context. While ''rend
+      rritës'' and ''rend zbritës'' are technically understandable, the more natural and commonly used
+      expressions in Albanian for ''ascending/descending order'' are ''në rend rritës'' and ''në rend
+      zbritës'' — however, the structure ''në rend {direction}'' with variable substitution works only
+      if the values are fully compatible. The issue arises in the example sentences: ''radhitni fjalët
+      në rend rritës'' sounds slightly awkward. A more natural phrasing would be ''të radhiteni fjalët
+      në mënyrë të renditur sipas rritjes/zbritjes'' or ''në rendin rritës/zbritës''. Additionally, ''renditjen
+      ASCII/Unicode'' is acceptable, but ''renditjen'' may be misinterpreted as ''sorting'' rather than
+      ''ordering''; however, it''s close enough. The bigger issue is stylistic and naturalness: ''në rend
+      {direction}'' is not a standard collocation. A better phrasing would use ''në rendin {direction}''
+      with proper inflection. Also, ''kthejini'' is imperative plural, which may not match the singular
+      ''ju'' used earlier — inconsistency in register/person. Thus, despite correct back-translation,
+      the Albanian is not natural or consistent in register.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Detyra juaj është të radhiti fjalët në rendin {direction} sipas renditjes ASCII/Unicode.
+
+
+  Rezultati duhet të jetë një listë fjalësh të ndara me presje, p.sh. word_1, word_2, word_3.
+
+
+  Tani, radhiti këto fjalë në rendin {direction} (duke përdorur renditjen ASCII/Unicode) dhe ktheji si
+  listë të ndarë me presje: {words}.'
+directions:
+  ascending: rritës
+  descending: zbritës

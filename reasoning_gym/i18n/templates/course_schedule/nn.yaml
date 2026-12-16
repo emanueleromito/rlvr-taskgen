@@ -1,0 +1,71 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{num_courses, plural, one {Det er totalt # kurs du må ta, merka frå 0 til {last_index}.} other
+      {Det er totalt # kurs du må ta, merka frå 0 til {last_index}.}}
+
+
+      Du får følgjande liste over føresetnader, der føresetnader[i] = (a_i, b_i) tyder at du må ta kurs
+      b_i før du kan ta kurs a_i:
+
+      {prerequisites}
+
+
+      Gje svaret True viss det er mogleg å fullføra alle kursa med desse føresetnadene, elles False.
+
+      '
+    to: 'Det er totalt {num_courses, plural, one {# kurs} other {# kurs}} du må ta, merkte frå 0 til {last_index}.
+
+
+      Du får følgjande liste over føresetnader, der føresetnader[i] = (a_i, b_i) tyder at du må ta kurs
+      b_i før du kan ta kurs a_i:
+
+      {prerequisites}
+
+
+      Returner True viss det er mogleg å fullføra alle kursa med desse føresetnadene, elles False.
+
+      '
+    reason: The phrase 'Gje svaret True' is unnatural and unidiomatic in Norwegian Nynorsk; it should
+      be 'Return True' or 'Svar med True' to match the imperative instruction style. 'Gje svaret True'
+      literally means 'Give the answer True', which is awkward and not standard phrasing for programming
+      tasks. Additionally, 'elles False' is acceptable but slightly informal; however, the main issue
+      is the unnatural verb choice 'Gje svaret'. A more natural formulation would be 'Returner True' or
+      'Svar True'. Furthermore, in the examples, 'fullføra alle kursa' uses the infinitive 'fullføra'
+      where the subjunctive or infinitive construction might be expected, but this is acceptable in informal
+      Nynorsk. The main problem remains the register and phrasing of the final instruction.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Det er totalt {num_courses, plural, one {# kurs} other {# kurs}} du må ta, merkte
+  frå 0 til {last_index}.
+
+
+  Du får følgjande liste over føresetnader, der føresetnader[i] = (a_i, b_i) tyder at du må ta kurs b_i
+  før du kan ta kurs a_i:
+
+  {prerequisites}
+
+
+  Returner True viss det er mogleg å fullføra alle kursa med desse føresetnadene, elles False.
+
+  '

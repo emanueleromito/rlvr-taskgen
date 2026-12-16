@@ -1,0 +1,387 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Slovenian draft has a minor but critical error in the JSON example: it uses
+      single curly braces `{` instead of doubled ones `{{` and `}}` as required by Python str.format.
+      In the line ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", ...}}...]
+
+      ```, the draft correctly doubles the braces, so this part is fine. However, in the back-translation
+      check, the rendered example shows single braces, suggesting a possible misunderstanding or inconsistency.
+      But more importantly, in rule 4, the Slovenian says ''ne vračajte samo načrta za en korak'' which
+      back-translates to ''do not return only a one-step plan'', whereas the original says ''the whole
+      returned answer should be a list of action plans for multiple steps'', which is stronger and more
+      precise. The Slovenian version softens the instruction, potentially allowing a single-step plan
+      as long as it''s not the only one — but the original requires multiple steps explicitly. Also, ''zaporedje
+      akcijskih načrtov'' (sequence of action plans) in the task description implies multiple steps, but
+      rule 4''s phrasing is weaker than the English. This could mislead the solver to return just one
+      step. Thus, the instruction is not fully preserved.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Ste osrednji načrtovalec, ki usmerjate agente na mrežastem polju, da prestavijo barvne škatle na
+      ustrezne cilje v enaki barvi.
+
+      Vsak agent zavzema kvadrat velikosti 1x1 in lahko deluje le z predmeti znotraj svojega kvadrata.
+      Agenti lahko prestavijo škatlo na sosednji kvadrat ali
+
+      neposredno na ciljni kvadrat v enaki barvi. Kvadrat lahko vsebuje več škatel in ciljev. Kvadratom
+      so dodeljena imena po njihovih središčnih
+
+      koordinatah (npr. square[0.5, 0.5]). Dejanja so oblikovana kot: move(box_color, destination), kjer
+      je box_color barva škatle, destination
+
+      pa je bodisi cilj v enaki barvi bodisi sosednji kvadrat. Vaša naloga je pripraviti zaporedje akcijskih
+      načrtov, ki bodo vsakemu agentu
+
+      določili, kako naj v najučinkovitejšem zaporedju prestavi vse škatle na cilje v enaki barvi.
+
+
+      Pri pripravi akcijskega načrta se držite naslednjih pravil:
+
+      1. Ena akcija na agenta: Dodelite vsakemu agentu le eno akcijo naenkrat. Končni odgovor pa naj bo
+      seznam akcijskih načrtov za več korakov.
+
+      2. Enolični ključi agentov: Uporabite enolične ključe za vsakega agenta v JSON obliki akcijskega
+      načrta. Ključ naj bo koordinata agenta v obliki "Agent[x, y]".
+
+      3. Prednostna uskladitev škatel s cilji: Vedno dajte prednost akcijam, ki bodo škatlo uskladile
+      s ciljem, pred prestavljanjem škatle na sosednji kvadrat.
+
+      4. Zaporedno načrtovanje akcij: Končni odgovor naj bo seznam akcijskih načrtov za več korakov, ne
+      vračajte le načrta za en korak.
+
+      5. Jasna oblika: Zagotovite, da je akcijski načrt jasno oblikovan v JSON, pri čemer je vsaka akcija
+      agenta določena kot par ključ-vrednost.
+
+      6. Razreševanje konfliktov: Poskrbite, da nobeni dve dodeljeni akciji ne bosta motili druga drugo.
+
+      7. Optimizacija učinkovitosti: Poskusite zmanjšati število potrebnih premikov, da bodo vse škatle
+      usklajene s svojimi cilji.
+
+
+      Oblika vašega akcijskega načrta:
+
+      Končni odgovor podajte kot seznam slovarjev akcij.
+
+      Na primer:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      V akcijski načrt vključite agenta le, če ima naslednjo nalogo.
+
+
+
+      Trenutno preostale škatle in agenti so: {state_update_prompt}
+
+      '
+    to: '
+
+      Ste osrednji načrtovalec, zadolžen za usmerjanje agentov na mrežastem polju, da prestavijo barvne
+      škatle na ustrezne cilje v enaki barvi.
+
+      Vsak agent zavzema kvadrat velikosti 1x1 in lahko deluje le z predmeti znotraj svojega kvadrata.
+      Agenti lahko prestavijo škatlo na sosednji kvadrat ali
+
+      neposredno na ciljni kvadrat v enaki barvi. Kvadrat lahko vsebuje več škatel in ciljev. Kvadratom
+      so dodeljena imena po njihovih središčnih
+
+      koordinatah (npr. square[0.5, 0.5]). Dejanja so oblikovana kot: move(box_color, destination), kjer
+      je box_color barva škatle, destination
+
+      pa je bodisi cilj v enaki barvi bodisi sosednji kvadrat. Vaša naloga je pripraviti zaporedje akcijskih
+      načrtov, ki bodo vsakemu agentu
+
+      določili, kako naj na najučinkovitejši način prestavi vse škatle na cilje v enaki barvi.
+
+
+      Pri pripravi akcijskega načrta se držite naslednjih pravil:
+
+      1. Ena akcija na agenta: Dodelite vsakemu agentu le eno akcijo naenkrat. Končni odgovor pa naj bo
+      seznam akcijskih načrtov za več korakov.
+
+      2. Enolični ključi agentov: Uporabite enolične ključe za vsakega agenta v JSON obliki akcijskega
+      načrta. Ključ naj bo koordinata agenta v obliki "Agent[x, y]".
+
+      3. Prednostno postavljanje škatel na cilje: Vedno dajte prednost akcijam, ki bodo škatlo postavile
+      na njen cilj, pred prestavljanjem škatle na sosednji kvadrat.
+
+      4. Zaporedno načrtovanje akcij: Celoten vrnjen odgovor naj bo seznam akcijskih načrtov za več korakov,
+      ne vračajte samo načrta za en korak.
+
+      5. Jasna oblika: Zagotovite, da je akcijski načrt jasno oblikovan v JSON, pri čemer je vsaka akcija
+      agenta določena kot par ključ-vrednost.
+
+      6. Razreševanje konfliktov: Poskrbite, da nobeni dve dodeljeni akciji ne bosta motili druga drugo.
+
+      7. Optimizacija učinkovitosti: Poskusite zmanjšati število potrebnih premikov, da bodo vse škatle
+      postavljene na svoje cilje.
+
+
+      Oblika vašega akcijskega načrta:
+
+      Končni odgovor podajte kot seznam slovarjev akcij.
+
+      Na primer:
+
+      ```json
+
+      [{{{{Agent[0.5, 0.5]:"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}}}},
+      {{{{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move(box_green, square[2.5,
+      1.5])"}}}}}}]
+
+      ```
+
+      V akcijski načrt vključite agenta le, če ima naslednjo nalogo.
+
+
+
+      Trenutno preostale škatle in agenti so: {state_update_prompt}
+
+      '
+    reason: 'The Slovenian draft uses ''uskladile s ciljem'' (align with target) which slightly changes
+      the meaning from ''match a box to its target'' in rule 3; ''uskladiti'' implies alignment rather
+      than the more precise ''matching'' or ''placing'' a box on its target. Also, in rule 4, ''ne vračajte
+      le načrta za en korak'' is less precise than the English ''do not just return one step plan'' —
+      it could be interpreted as advising against returning only a single plan, rather than emphasizing
+      the need for a sequence. Furthermore, in the example JSON, the Slovenian draft fails to double the
+      curly braces as required: it shows `{"Agent...` instead of `{{"Agent...`, which would break Python
+      str.format. This violates the instruction that literal braces must be doubled. The draft also has
+      a typo in the example: `"move...}` instead of a complete action. Finally, the phrase ''v najučinkovitejšem
+      zaporedju'' (in the most efficient sequence) slightly misrepresents ''in the most efficient manner'',
+      which is broader than just sequence order. These issues affect correctness and machine-readability.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Ste osrednji načrtovalec, zadolžen za usmerjanje agentov na mrežastem polju, da prestavijo barvne
+      škatle na ustrezne cilje v enaki barvi.
+
+      Vsak agent zavzema kvadrat velikosti 1x1 in lahko deluje le z predmeti znotraj svojega kvadrata.
+      Agenti lahko prestavijo škatlo na sosednji kvadrat ali
+
+      neposredno na ciljni kvadrat v enaki barvi. Kvadrat lahko vsebuje več škatel in ciljev. Kvadratom
+      so dodeljena imena po njihovih središčnih
+
+      koordinatah (npr. square[0.5, 0.5]). Dejanja so oblikovana kot: move(box_color, destination), kjer
+      je box_color barva škatle, destination
+
+      pa je bodisi cilj v enaki barvi bodisi sosednji kvadrat. Vaša naloga je pripraviti zaporedje akcijskih
+      načrtov, ki bodo vsakemu agentu
+
+      določili, kako naj na najučinkovitejši način prestavi vse škatle na cilje v enaki barvi.
+
+
+      Pri pripravi akcijskega načrta se držite naslednjih pravil:
+
+      1. Ena akcija na agenta: Dodelite vsakemu agentu le eno akcijo naenkrat. Končni odgovor pa naj bo
+      seznam akcijskih načrtov za več korakov.
+
+      2. Enolični ključi agentov: Uporabite enolične ključe za vsakega agenta v JSON obliki akcijskega
+      načrta. Ključ naj bo koordinata agenta v obliki "Agent[x, y]".
+
+      3. Prednostno postavljanje škatel na cilje: Vedno dajte prednost akcijam, ki bodo škatlo postavile
+      na njen cilj, pred prestavljanjem škatle na sosednji kvadrat.
+
+      4. Zaporedno načrtovanje akcij: Celoten vrnjen odgovor naj bo seznam akcijskih načrtov za več korakov,
+      ne vračajte samo načrta za en korak.
+
+      5. Jasna oblika: Zagotovite, da je akcijski načrt jasno oblikovan v JSON, pri čemer je vsaka akcija
+      agenta določena kot par ključ-vrednost.
+
+      6. Razreševanje konfliktov: Poskrbite, da nobeni dve dodeljeni akciji ne bosta motili druga drugo.
+
+      7. Optimizacija učinkovitosti: Poskusite zmanjšati število potrebnih premikov, da bodo vse škatle
+      postavljene na svoje cilje.
+
+
+      Oblika vašega akcijskega načrta:
+
+      Končni odgovor podajte kot seznam slovarjev akcij.
+
+      Na primer:
+
+      ```json
+
+      [{{{{Agent[0.5, 0.5]:"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}}}},
+      {{{{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move(box_green, square[2.5,
+      1.5])"}}}}}}]
+
+      ```
+
+      V akcijski načrt vključite agenta le, če ima naslednjo nalogo.
+
+
+
+      Trenutno preostale škatle in agenti so: {state_update_prompt}
+
+      '
+    to: '
+
+      Ste osrednji načrtovalec, zadolžen za usmerjanje agentov na mrežastem polju, da prestavijo barvne
+      škatle na ustrezne cilje v enaki barvi.
+
+      Vsak agent zavzema kvadrat velikosti 1x1 in lahko deluje le z predmeti znotraj svojega kvadrata.
+      Agenti lahko prestavijo škatlo na sosednji kvadrat ali
+
+      neposredno na ciljni kvadrat v enaki barvi. Kvadrat lahko vsebuje več škatel in ciljev. Kvadratom
+      so dodeljena imena po njihovih središčnih
+
+      koordinatah (npr. square[0.5, 0.5]). Dejanja so oblikovana kot: move(box_color, destination), kjer
+      je box_color barva škatle, destination
+
+      pa je bodisi cilj v enaki barvi bodisi sosednji kvadrat. Vaša naloga je pripraviti zaporedje akcijskih
+      načrtov, ki bodo vsakemu agentu
+
+      določili, kako naj na najučinkovitejši način prestavi vse škatle na cilje v enaki barvi.
+
+
+      Pri pripravi akcijskega načrta se držite naslednjih pravil:
+
+      1. Ena akcija na agenta: Dodelite vsakemu agentu le eno akcijo naenkrat. Končni odgovor pa naj bo
+      seznam akcijskih načrtov za več korakov.
+
+      2. Enolični ključi agentov: Uporabite enolične ključe za vsakega agenta v JSON obliki akcijskega
+      načrta. Ključ naj bo koordinata agenta v obliki "Agent[x, y]".
+
+      3. Prednostno postavljanje škatel na cilje: Vedno dajte prednost akcijam, ki bodo škatlo postavile
+      na njen cilj, pred prestavljanjem škatle na sosednji kvadrat.
+
+      4. Zaporedno načrtovanje akcij: Celoten vrnjen odgovor naj bo seznam akcijskih načrtov za več korakov,
+      ne vračajte samo načrta za en korak.
+
+      5. Jasna oblika: Zagotovite, da je akcijski načrt jasno oblikovan v JSON, pri čemer je vsaka akcija
+      agenta določena kot par ključ-vrednost.
+
+      6. Razreševanje konfliktov: Poskrbite, da nobeni dve dodeljeni akciji ne bosta motili druga drugo.
+
+      7. Optimizacija učinkovitosti: Poskusite zmanjšati število potrebnih premikov, da bodo vse škatle
+      postavljene na svoje cilje.
+
+
+      Oblika vašega akcijskega načrta:
+
+      Končni odgovor podajte kot seznam slovarjev akcij.
+
+      Na primer:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move(box_green, square[2.5,
+      1.5])"}}]
+
+      ```
+
+      V akcijski načrt vključite agenta le, če ima naslednjo nalogo.
+
+
+
+      Trenutno preostale škatle in agenti so: {state_update_prompt}
+
+      '
+    reason: 'The Slovenian draft has a critical error in the JSON example: it uses quadruple curly braces
+      {{ {{ and }} }} instead of the required double {{ and }}. This would break the Python str.format
+      processing because the literal braces in the JSON example must be doubled, but the placeholder {state_update_prompt}
+      must remain single. In the example, we see `{{{`{Agent[0.5, 0.5]...` which results in incorrect
+      escaping and would cause a formatting error. The back-translation shows correctly doubled braces,
+      but the Slovenian version incorrectly quadruples them. This violates the instruction that ''every
+      literal curly brace in the JSON example must stay DOUBLED''. Additionally, in the Slovenian example,
+      the closing triple backticks ``` are missing, which affects formatting. These issues would prevent
+      correct parsing and execution.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Ste osrednji načrtovalec, zadolžen za usmerjanje agentov na mrežastem polju, da prestavijo barvne škatle
+  na ustrezne cilje v enaki barvi.
+
+  Vsak agent zavzema kvadrat velikosti 1x1 in lahko deluje le z predmeti znotraj svojega kvadrata. Agenti
+  lahko prestavijo škatlo na sosednji kvadrat ali
+
+  neposredno na ciljni kvadrat v enaki barvi. Kvadrat lahko vsebuje več škatel in ciljev. Kvadratom so
+  dodeljena imena po njihovih središčnih
+
+  koordinatah (npr. square[0.5, 0.5]). Dejanja so oblikovana kot: move(box_color, destination), kjer je
+  box_color barva škatle, destination
+
+  pa je bodisi cilj v enaki barvi bodisi sosednji kvadrat. Vaša naloga je pripraviti zaporedje akcijskih
+  načrtov, ki bodo vsakemu agentu
+
+  določili, kako naj na najučinkovitejši način prestavi vse škatle na cilje v enaki barvi.
+
+
+  Pri pripravi akcijskega načrta se držite naslednjih pravil:
+
+  1. Ena akcija na agenta: Dodelite vsakemu agentu le eno akcijo naenkrat. Končni odgovor pa naj bo seznam
+  akcijskih načrtov za več korakov.
+
+  2. Enolični ključi agentov: Uporabite enolične ključe za vsakega agenta v JSON obliki akcijskega načrta.
+  Ključ naj bo koordinata agenta v obliki "Agent[x, y]".
+
+  3. Prednostno postavljanje škatel na cilje: Vedno dajte prednost akcijam, ki bodo škatlo postavile na
+  njen cilj, pred prestavljanjem škatle na sosednji kvadrat.
+
+  4. Zaporedno načrtovanje akcij: Celoten vrnjen odgovor naj bo seznam akcijskih načrtov za več korakov,
+  ne vračajte samo načrta za en korak.
+
+  5. Jasna oblika: Zagotovite, da je akcijski načrt jasno oblikovan v JSON, pri čemer je vsaka akcija
+  agenta določena kot par ključ-vrednost.
+
+  6. Razreševanje konfliktov: Poskrbite, da nobeni dve dodeljeni akciji ne bosta motili druga drugo.
+
+  7. Optimizacija učinkovitosti: Poskusite zmanjšati število potrebnih premikov, da bodo vse škatle postavljene
+  na svoje cilje.
+
+
+  Oblika vašega akcijskega načrta:
+
+  Končni odgovor podajte kot seznam slovarjev akcij.
+
+  Na primer:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move(box_green, square[2.5, 1.5])"}}]
+
+  ```
+
+  V akcijski načrt vključite agenta le, če ima naslednjo nalogo.
+
+
+
+  Trenutno preostale škatle in agenti so: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Nahajam se v square[{row}, {column}], opazim {items}, lahko
+  izvedem {actions}
+
+  '

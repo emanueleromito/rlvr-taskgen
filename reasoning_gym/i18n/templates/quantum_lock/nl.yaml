@@ -1,0 +1,85 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    state_any: The Dutch word 'elk' means 'each' rather than 'any', which changes the meaning. In this
+      context, the correct Dutch word for 'any' (as in 'any state') should be 'willekeurig' or 'alle'.
+      'Elk' implies every individual state separately, not interchangeably or without restriction, and
+      thus does not convey the intended permissiveness of the button working in either state. The back-translation
+      'each' confirms this misinterpretation. Therefore, 'elk' is semantically incorrect and unnatural
+      in this context.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: button_template, state_any.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: button_template
+    from: '{name}: {operation} {value} (bij {state})'
+    to: '{name}: {operation} {value} (als {state})'
+    reason: The Dutch preposition 'bij' in '(bij {state})' is less precise than 'when'; 'bij' can mean
+      'at' or 'near', which is ambiguous in this context. The correct and natural term would be 'wanneer'
+      or 'als' to express a condition. Using 'bij' may confuse the reader about whether it refers to location
+      or state condition.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_any
+    from: elke kleur
+    to: elke
+    reason: The translation 'elke kleur' (any color) is understandable but does not match the concise,
+      technical register of the original 'any'. In the context of state conditions, 'elke kleur' is wordy
+      and slightly unnatural; the standard and more precise term in Dutch logic puzzles is 'elke' or 'willekeurig',
+      but most naturally 'in alle standen' or simply 'alle'. However, to match the brevity and clarity
+      of 'any', 'willekeurig' or 'elke stand' would be better. 'Elke kleur' focuses on color, but the
+      state is defined by color, so it's redundant and slightly off-register.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: state_any
+    from: elke
+    to: elk
+    reason: The Dutch word 'elke' means 'each' or 'every', but in the context of state_any, it should
+      mean 'any' as in 'any state'. While 'elke' can sometimes be used in contexts meaning 'any', it is
+      less natural and slightly ambiguous here. The more appropriate and natural translation for 'any'
+      in this context would be 'willekeurige' or 'alle'. The back-translation 'any' is correct, but 'elke'
+      does not fully capture the intended permissiveness of 'any state'. Furthermore, the examples show
+      'elke' repeated, but without context it fails to clearly convey that the button works regardless
+      of state. Thus, 'elke' is not the best lexical choice for 'any' in this technical context.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Voor je liggen enkele knoppen, een lampje en een getal. Het lampje springt bij elke druk op een knop
+  om tussen rood en groen. Elke knop voert een rekenkundige bewerking uit op het getal, maar de bewerking
+  kan afhangen van de kleur van het lampje.
+
+  Je moet de kortste juiste reeks knoppen indrukken om de doelwaarde te bereiken. Geef je antwoord als
+  een reeks knoppen gescheiden door ''→'', bijvoorbeeld: A → B → C
+
+
+  Start: {initial_value} ({initial_state})
+
+  Doel: {target_value}
+
+  Knoppen:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (als {state})'
+operation_add: Tel op
+operation_subtract: Trek af
+operation_multiply: Vermenigvuldig met
+state_red: rood
+state_green: groen
+state_any: elk

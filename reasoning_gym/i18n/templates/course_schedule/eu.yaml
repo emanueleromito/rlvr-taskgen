@@ -1,0 +1,113 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'Itzuli True aurretiko baldintzak betez ikastaro guztiak bukatu ditzakezun
+      ala bestela False.' is unnatural and awkward. The word order and phrasing make it hard to parse.
+      Specifically, 'aurretiko baldintzak betez' ("by satisfying prerequisites") is placed in a way that
+      disrupts the sentence flow. A more natural Basque construction would be expected, such as using
+      a conditional structure like 'it returns True if... else False'. Additionally, 'itzuli' (return)
+      is imperative but not properly structured for a clear instruction in this context. The intended
+      meaning is lost in register and clarity.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{num_courses, plural, one {Guztira {num_courses} ikastaro egin behar duzu, 0tik {last_index}ra
+      zenbakituak.} other {Guztira {num_courses} ikastaro egin behar dituzu, 0tik {last_index}ra zenbakituak.}}
+
+
+      Hurrengo aurretiko baldintzen zerrenda ematen zaizu, non prerequisites[i] = (a_i, b_i) adierazten
+      duen a_i ikastaroa egin ahal izateko lehenik b_i ikastaroa egin behar duzula:
+
+      {prerequisites}
+
+
+      Itzuli True balioa baldin eta aurretiko baldintzak kontuan hartuta ikastaro guztiak egin ditzakezula,
+      bestela False.'
+    to: 'Guztira {num_courses, plural, one {# ikastaro} other {# ikastaro}} egin behar dituzu, 0tik {last_index}ra
+      zenbakituak.
+
+
+      Hurrengo aurretiko baldintzen zerrenda ematen zaizu, non prerequisites[i] = (a_i, b_i) adierazten
+      duen a_i ikastaroa egin ahal izateko lehenik b_i ikastaroa egin behar duzula:
+
+      {prerequisites}
+
+
+      Itzuli True ikastaro guztiak aurretiko baldintzak kontuan hartuta egin badaitezke, bestela itzuli
+      False.
+
+      '
+    reason: The phrase 'itzuli True balioa baldin eta... ditzakezula, bestela False' is unnatural and
+      awkward in Basque. The correct and natural way to express this would be 'Itzuli True ikastaro guztiak
+      aurretiko baldintzak kontuan hartuta egin badaitezke, bestela itzuli False'. Additionally, 'aurretiko
+      baldintzak kontuan hartuta ikastaro guztiak egin ditzakezula' is a subordinate clause that does
+      not fit well after 'baldin eta', making the sentence structure incorrect. The back-translation shows
+      a more natural phrasing that should be mirrored in Basque.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Guztira {num_courses, plural, one {# ikastaro} other {# ikastaro}} egin behar dituzu, 0tik
+      {last_index}ra zenbakituak.
+
+
+      Hurrengo aurretiko baldintzen zerrenda ematen zaizu, non prerequisites[i] = (a_i, b_i) adierazten
+      duen a_i ikastaroa egin ahal izateko lehenik b_i ikastaroa egin behar duzula:
+
+      {prerequisites}
+
+
+      Itzuli True ikastaro guztiak aurretiko baldintzak kontuan hartuta egin badaitezke, bestela itzuli
+      False.
+
+      '
+    to: 'Guztira {num_courses, plural, one {# ikastaro} other {# ikastaro}} egin behar dituzu, 0tik {last_index}ra
+      zenbakituak.
+
+
+      Hurrengo aurretiko baldintzen zerrenda ematen zaizu, non prerequisites[i] = (a_i, b_i) adierazten
+      duen a_i ikastaroa egin ahal izateko lehenik b_i ikastaroa egin behar duzula:
+
+      {prerequisites}
+
+
+      Itzuli True aurretiko baldintzak betez ikastaro guztiak bukatu ditzakezun ala bestela False.'
+    reason: The phrase "ikastaro guztiak aurretiko baldintzak kontuan hartuta egin badaitezke" is problematic
+      because it uses a passive construction "egin badaitezke" (can be done) which is less natural in
+      Basque when referring to actions the student must perform. A more natural and active phrasing would
+      be expected, such as "ikastaro guztiak bukatu" (finish all courses), to match the English instruction
+      "you can finish all courses". Additionally, the use of "aurretiko baldintzak kontuan hartuta" (considering
+      the prerequisites) is acceptable but slightly awkward; a smoother integration with the verb would
+      improve clarity. The examples confirm the grammaticality but not the naturalness or precision of
+      the instruction. The instruction should clearly convey agency (the solver finishing courses), which
+      is weakened by the passive voice.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Guztira {num_courses, plural, one {# ikastaro} other {# ikastaro}} egin behar dituzu,
+  0tik {last_index}ra zenbakituak.
+
+
+  Hurrengo aurretiko baldintzen zerrenda ematen zaizu, non prerequisites[i] = (a_i, b_i) adierazten duen
+  a_i ikastaroa egin ahal izateko lehenik b_i ikastaroa egin behar duzula:
+
+  {prerequisites}
+
+
+  Itzuli True aurretiko baldintzak betez ikastaro guztiak bukatu ditzakezun ala bestela False.'

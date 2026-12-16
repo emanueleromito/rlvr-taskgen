@@ -1,0 +1,84 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The English source specifies 'Each step must be a valid English word', but the
+      Galician draft incorrectly states 'en galego' (in Galician), which contradicts the requirement to
+      use English words. This changes the task language and would mislead the solver. The back-translation
+      confirms this error by rendering it as 'a valid word in Galician'. The instruction must name the
+      target language of the words, which is English, not Galician.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Transforma a escada de palabras de ''{start}'' a ''{end}'' cambiando unha letra de cada vez.
+
+      Dá a túa resposta como unha secuencia de palabras en maiúsculas separadas por comas, sen espazos.
+
+      Cada paso debe ser unha palabra válida en galego.'
+    to: 'Transforma a palabra {start} en {end} cambiando unha letra de cada vez.
+
+      Dá a túa resposta como unha secuencia de palabras en maiúsculas separadas por comas, sen espazos.
+
+      Cada paso debe ser unha palabra válida en galego.'
+    reason: 'The phrase ''escada de palabras de'' is unnatural and incorrect word order in Galician; it
+      should be ''escada de palabras de'' → ''escada de palabras de'' is acceptable, but the preposition
+      ''de'' after ''transforma'' creates a wrong structure. More critically, ''Transforma a escada de
+      palabras de'' is not idiomatic — a natural phrasing would be ''Transforma a palabra inicial {start}
+      en {end} unha letra cada vez'' or similar. Additionally, the instruction says ''secuencia de palabras
+      en maiúsculas'', but the English original refers to a sequence of words (not letters), which the
+      back-translation confirms. However, the phrase ''secuencia de palabras en maiúsculas separadas por
+      comas, sen espazos'' incorrectly suggests that only the case format matters, while the original
+      requires a comma-separated list of uppercase words with no spaces — the Galician version captures
+      this but the phrasing ''Dá a túa resposta como...'' could be clearer. Most importantly, the original
+      says ''Transform the word ladder'', but ''word ladder'' is a technical term — the correct adaptation
+      should be ''Transforma a palabra {start} en {end}'' paso a paso, not ''transforma a escada de palabras'',
+      which misrepresents the task. The expression ''escada de palabras'' is a calque and not standard
+      in Galician. Also, ''cambiando unha letra de cada vez'' is acceptable, but the structure ''Transforma
+      a escada de palabras de X a Y'' is ungrammatical — it should be ''de X a Y'' only if the verb governs
+      that, but ''transformar'' takes a direct object: ''transforma X en Y''. Therefore, ''Transforma
+      a escada de palabras de ''COLD'' a ''WARM'''' is incorrect syntax — it should be ''Transforma ''COLD''
+      en ''WARM'''' paso a paso. Thus, the draft misrepresents both syntax and semantics.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Transforma a palabra {start} en {end} cambiando unha letra de cada vez.
+
+      Dá a túa resposta como unha secuencia de palabras en maiúsculas separadas por comas, sen espazos.
+
+      Cada paso debe ser unha palabra válida en galego.'
+    to: 'Transforma {start} en {end} cambiando unha letra cada vez.
+
+      Dá a túa resposta como unha secuencia de palabras en maiúsculas separadas por comas, sen espazos.
+
+      Cada paso debe ser unha palabra válida en galego.'
+    reason: The phrase 'Transforma a palabra {start} en {end}' incorrectly uses 'a palabra' (the word)
+      which implies transforming the word 'palabra' itself rather than the value of {start}; it should
+      be 'Transforma {start} en {end}' to correctly refer to the placeholder words. Additionally, 'cambiando
+      unha letra de cada vez' is slightly less precise than 'cambiando unha letra cada vez' or 'unha letra
+      por vez', though acceptable; however, the main issue is the incorrect article use with the placeholder,
+      making the sentence ungrammatical when values are inserted (e.g., 'Transforma a palabra COLD en
+      WARM' reads as if 'palabra' is part of the task). The instruction should not include 'a palabra'.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Transforma {start} en {end} cambiando unha letra cada vez.
+
+  Dá a túa resposta como unha secuencia de palabras en maiúsculas separadas por comas, sen espazos.
+
+  Cada paso debe ser unha palabra válida en galego.'

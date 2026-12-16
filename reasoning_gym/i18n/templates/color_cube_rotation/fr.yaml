@@ -1,0 +1,102 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colors.purple, question, rotations[4].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: Enfin, on fait tourner la face {side} pour qu’elle devienne la face supérieure.
+    to: Ensuite, on tourne le cube pour que la face {side} devienne la face supérieure.
+    reason: '''on fait tourner la face {side}'' implies rotating *around* the {side} face, not rotating
+      the cube so that the {side} face moves to the top. This changes the meaning: the action is no longer
+      consistent with the other rotations. The correct phrasing should involve rotating *the cube* to
+      bring the {side} face to the top, not rotating the face itself.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question
+    from: 'Quelle est maintenant la couleur de la face {side} du cube
+
+      ?'
+    to: Quelle est maintenant la couleur de la face {side} du cube?
+    reason: 'There is a line break before the question mark: ''du cube\n?'' which produces an incorrect
+      and unnatural punctuation in French. In French, a question mark must not be separated from the preceding
+      word by a line break. The correct form should be ''du cube?'' without the newline.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colors.purple
+    from: mauve
+    to: violet
+    reason: '''mauve'' is a shade of purple but is not a direct or standard translation of ''purple''
+      in this context. ''Purple'' in French color lists is typically rendered as ''violet'', and using
+      ''mauve'' may cause mismatch if ''violet'' is also in the list. Since ''violet'' is also present
+      as a separate color, this creates ambiguity and potential duplication. ''Purple'' should be translated
+      as ''violet'' and ''violet'' as ''bleu-violet'' or removed, but as is, having both ''mauve'' and
+      ''violet'' as distinct entries risks confusion and inconsistency.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[4]
+    from: Ensuite, on tourne le cube pour que la face {side} devienne la face supérieure.
+    to: Ensuite, la face {side} est tournée pour devenir la face du dessus.
+    reason: The French draft says 'on tourne le cube' (we rotate the cube) but the English source specifies
+      that the {side} side is rotated to become the top face, implying a rotation of the cube such that
+      a particular side moves to the top. The French phrasing is misleading because it suggests turning
+      the cube arbitrarily rather than reorienting it so that {side} becomes the top face. The correct
+      meaning should preserve the directional change, but here it loses precision. The back-translation
+      matches the intent but the original English implies a specific reorientation not clearly conveyed
+      in French.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+intro: 'Un cube possède :'
+side_line: '- une face {side} de couleur {color}'
+rotations:
+- On fait tourner le cube de façon à ce que la face qui était auparavant en {side} se retrouve en haut.
+- Ensuite, on fait tourner le cube pour amener la face {side} en haut.
+- Puis, on tourne le cube afin que la face {side} se retrouve en haut.
+- On fait alors tourner le cube pour placer sa face {side} en haut.
+- Ensuite, la face {side} est tournée pour devenir la face du dessus.
+question: Quelle est maintenant la couleur de la face {side} du cube?
+answer_instruction: Indiquez uniquement le nom de la couleur comme réponse finale, sous la forme donnée
+  dans la liste.
+colors:
+  red: rouge
+  green: vert
+  blue: bleu
+  yellow: jaune
+  white: blanc
+  orange: orange
+  purple: violet
+  pink: rose
+  brown: marron
+  gray: gris
+  cyan: cyan
+  magenta: magenta
+  gold: or
+  silver: argent
+  indigo: indigo
+  violet: violet
+sides:
+  top: haut
+  right: droite
+  front: avant
+  left: gauche
+  back: arrière
+  bottom: bas

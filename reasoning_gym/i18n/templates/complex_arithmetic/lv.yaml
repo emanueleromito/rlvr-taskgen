@@ -1,0 +1,56 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: divide_template, multiply_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: multiply_template
+    from: 'Reizinā kompleksos skaitļus: ({a}) × ({b})'
+    to: 'Reizini kompleksos skaitļus: ({a}) × ({b})'
+    reason: '"Reizinā" is incorrect imperative form; the correct imperative form of "reizināt" is "reizini".
+      The current form is ungrammatical and not natural Latvian.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: divide_template
+    from: 'Dali kompleksos skaitļus: ({a}) ÷ ({b})'
+    to: 'Dalī kompleksos skaitļus: ({a}) ÷ ({b})'
+    reason: '"Dali" is incorrect imperative form; the correct imperative form of "dalīt" is "dali" (which
+      is acceptable), but in standard Latvian the more precise and commonly used imperative for ''divide''
+      in mathematical context is ''dalī''. However, ''dali'' is colloquial and may be used informally,
+      but in formal instructional context ''dalī'' is preferred. Given that ''dali'' appears in examples
+      and is widely understood, it may be acceptable in informal settings, but for consistency and correctness
+      in formal education, it''s suboptimal. More critically, the verb should be ''dalī'' for second person
+      singular imperative. Thus, ''Dali'' is not standard.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: divide_template
+    from: 'Dalī kompleksos skaitļus: ({a}) ÷ ({b})'
+    to: 'Daliet kompleksos skaitļus: ({a}) ÷ ({b})'
+    reason: The verb 'Dalī' is incorrect; it appears to be a malformed imperative. The correct imperative
+      form of 'dalīt' (to divide) in Latvian is 'Dali', but even then, it should be 'Dalījiet' for formal
+      imperative plural (which is standard in instructional contexts). 'Dalī' is not a valid Latvian word
+      and renders the instruction ungrammatical and confusing.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+add_template: 'Saskaiti kompleksos skaitļus: ({a}) + ({b})'
+subtract_template: 'Atņem kompleksos skaitļus: ({a}) - ({b})'
+multiply_template: 'Reizini kompleksos skaitļus: ({a}) × ({b})'
+divide_template: 'Daliet kompleksos skaitļus: ({a}) ÷ ({b})'

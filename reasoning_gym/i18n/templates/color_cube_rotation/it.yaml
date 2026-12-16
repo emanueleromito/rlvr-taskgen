@@ -1,0 +1,206 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    side_line: The Italian draft uses 'faccia {side}' which reverses the natural modifier-head order compared
+      to the English 'a {color} {side} side'. In Italian, 'faccia frontale' is correct, but the placeholder
+      {side} is meant to be a noun (like 'front', 'top') not an adjective. The structure 'faccia {side}'
+      implies {side} is an adjective agreeing with 'faccia', but in the task, {side} is a noun (e.g.,
+      'fronte', 'retro'). Using 'faccia {side}' with a noun in {side} creates a grammatical mismatch.
+      For example, '*una faccia fronte*' would be ungrammatical; it should be 'faccia frontale' with an
+      adjective. Thus, the structure does not allow noun values for {side} without producing ungrammatical
+      Italian.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colors.violet, rotations[1], rotations[2], rotations[3], rotations[4],
+    sides.bottom, sides.left, sides.right, sides.top.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: side_line
+    from: '- una faccia {side} di colore {color}'
+    to: '- una {side} {color}'
+    reason: 'The phrase ''faccia {side} di colore {color}'' reverses the intended modifier order: in the
+      English, ''{color} {side} side'' means the color is an adjective directly modifying the noun, while
+      in Italian ''faccia {side} di colore {color}'' makes ''di colore {color}'' a separate description,
+      which is less direct and slightly unnatural. Also, ''faccia frontale di colore rosso'' sounds awkward—better
+      would be ''faccia rossa frontale'' or ''faccia frontale rossa''. However, since the instruction
+      requires no agreement and plain slot filling, this structure forces a prepositional phrase that
+      doesn''t match the simple word-for-word substitution. The form should allow inserting {side} and
+      {color} as standalone nouns without additional syntax like ''di colore''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[1]
+    from: Poi il cubo viene ruotato per portare la faccia {side} in alto.
+    to: Poi il cubo viene ruotato per portare in alto la faccia {side}.
+    reason: The phrase 'la faccia {side}' fails when {side} is a prepositional phrase like 'a sinistra'
+      or 'in alto'. For example, 'la faccia a sinistra' is correct, but 'la faccia frontale' is acceptable,
+      while 'la faccia a destra' works, but the construction assumes {side} can function as a noun modifier,
+      which it does inconsistently. However, the bigger issue is that 'faccia {side}' with {side} = 'a
+      sinistra' results in 'faccia a sinistra', which is acceptable, but the pattern breaks if {side}
+      is 'frontale' because it's an adjective. Still, the main problem is inconsistency across values.
+      More critically, in 'rotations[1]', 'portare la faccia {side} in alto' implies {side} modifies 'faccia',
+      but when {side} is 'a sinistra', 'faccia a sinistra' is okay, yet the phrase treats {side} as a
+      noun when it's a prepositional phrase or adjective. This leads to category mismatch.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[2]
+    from: Successivamente il cubo viene girato per far sì che la faccia {side} sia rivolta verso l'alto.
+    to: Successivamente il cubo viene girato per portare in alto la faccia {side}.
+    reason: 'Same issue as rotations[1]: ''la faccia {side}'' with {side} = ''a sinistra'' or ''frontale''
+      creates a noun modified by a prepositional phrase or adjective. But the deeper problem is in the
+      example: ''la faccia a sinistra'' is acceptable, but ''la faccia frontale'' is also acceptable.
+      However, the verb ''far sì che... sia rivolta verso l''alto'' is unnecessarily wordy and changes
+      the meaning slightly — it emphasizes orientation rather than position. Also, ''faccia {side}'' again
+      assumes {side} can be an attributive modifier, which fails when {side} is ''in basso'' or ''in alto''.
+      For example, ''la faccia in basso'' is correct, but ''in basso'' is an adverbial, not an adjective.
+      So the construction ''faccia {side}'' is syntactically unstable across the different {side} values.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[3]
+    from: Ora il cubo viene ruotato per posizionare la faccia {side} in alto.
+    to: Ora il cubo viene ruotato per portare in alto la faccia {side}.
+    reason: 'Same structural flaw: ''la faccia {side}'' with {side} being a prepositional phrase or adjective.
+      ''Posizionare la faccia {side} in alto'' implies moving a face defined by {side} to the top, but
+      if {side} is ''in alto'', then ''la faccia in alto'' refers to the current top, which may be ambiguous.
+      But more importantly, when {side} = ''in alto'', the phrase becomes ''la faccia in alto'', which
+      is grammatical, but when {side} = ''a sinistra'', ''faccia a sinistra'' is okay, but the construction
+      assumes uniform syntactic behavior that the {side} values do not support. The core issue is that
+      {side} values are not of the same syntactic type: some are adjectives (frontale, posteriore), others
+      are prepositional phrases (a destra, a sinistra, in alto, in basso). Thus, ''faccia {side}'' cannot
+      be a uniform pattern.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: Infine, la faccia {side} viene ruotata per diventare la faccia superiore.
+    to: Infine, il cubo viene ruotato in modo che la faccia {side} diventi la faccia superiore.
+    reason: 'The phrase ''la faccia {side} viene ruotata'' implies that the {side} face is rotated, but
+      rotation is applied to the whole cube, not a single face. Saying ''la faccia {side} viene ruotata''
+      suggests rotating just that face, which is misleading (like a Rubik''s cube move), but the context
+      is about reorienting the whole cube. So this is a meaning error: it should be ''il cubo viene ruotato
+      per portare la faccia {side} in alto''. Also, same syntactic mismatch with {side} values not being
+      uniform in form.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colors.violet
+    from: violetto
+    to: viola
+    reason: 'The Italian word ''violetto'' means ''light violet'' or ''violet'', but ''violet'' in English
+      is typically translated as ''viola'' when referring to the color in a spectrum or standard list.
+      ''Violetto'' is a diminutive and less standard; ''viola'' is the correct term. Since ''viola'' is
+      already used for ''purple'', this creates a conflict: two different English colors map to the same
+      Italian word. This violates the requirement that all 16 color names must be different. Therefore,
+      ''violetto'' is incorrect here because it either duplicates ''viola'' or misrepresents the color.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.top
+    from: in alto
+    to: superiore
+    reason: The value 'in alto' is a prepositional phrase meaning 'on top', but it is used as if it were
+      a noun or adjective to modify 'faccia'. In constructions like 'la faccia {side}', {side} must be
+      an attributive modifier. 'In alto' cannot modify a noun directly — you can't say 'faccia in alto'
+      as a noun phrase in all contexts. While 'la faccia in alto' is sometimes used, it's adverbial, not
+      adjectival. Better would be a noun like 'superiore'. The same applies to 'in basso'. These are not
+      proper side names but locative expressions. This causes grammatical issues in multiple keys.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.right
+    from: a destra
+    to: destra
+    reason: '''a destra'' means ''on the right'' and is a prepositional phrase. It cannot function as
+      an attributive adjective for ''faccia''. You can say ''la faccia a destra'', meaning ''the face
+      on the right'', but this is a locative phrase, not a named side. In the context of labeling cube
+      sides, it''s better to use ''destro'' as an adjective. The current form leads to syntactic mismatch
+      when used in ''faccia {side}'' constructions.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.left
+    from: a sinistra
+    to: sinistra
+    reason: 'Same as ''sides.right'': ''a sinistra'' is a prepositional phrase, not an adjective. It cannot
+      be used attributively without a preposition. In ''faccia {side}'', if {side} is ''a sinistra'',
+      it becomes ''faccia a sinistra'', which is acceptable only because ''a sinistra'' is inherently
+      prepositional. But it cannot be used like a noun or adjective. This causes syntactic issues in rotations
+      and question.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.bottom
+    from: in basso
+    to: inferiore
+    reason: 'Same as ''sides.top'': ''in basso'' is a prepositional adverb, not an adjective. Cannot be
+      used attributively in ''faccia {side}'' without being part of a prepositional phrase. Leads to ungrammatical
+      or awkward constructions when substituted.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: side_line
+    from: '- una {side} {color}'
+    to: '- una faccia {side} di colore {color}'
+    reason: 'The Italian draft ''- una {side} {color}'' has the word order reversed compared to the English
+      ''- a {color} {side} side''. In Italian, adjectives usually follow the noun, but here ''{side}''
+      is a noun (e.g. ''frontale'') and ''{color}'' is an adjective (e.g. ''rosso''). The example ''-
+      una frontale rosso'' is ungrammatical: ''una frontale'' is incorrect because ''faccia'' is implied
+      but not present, and ''rosso'' should agree in gender with ''faccia'' (feminine), so it should be
+      ''rossa''. However, the instruction requires no articles or agreement changes — just the plain words
+      in base form. The current form forces grammatical agreement and article usage that conflict with
+      the required slot-filling mechanism. Also, ''frontale'' is an adjective used as a noun, but ''una
+      frontale'' without ''faccia'' is unnatural in Italian. The structure should include ''faccia'' to
+      be clear and grammatical, but the template does not allow that. Thus, the format breaks with real
+      values.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+intro: 'Un cubo ha:'
+side_line: '- una faccia {side} di colore {color}'
+rotations:
+- Il cubo viene ruotato in modo che la faccia che prima si trovava {side} ora sia in alto.
+- Poi il cubo viene ruotato per portare in alto la faccia {side}.
+- Successivamente il cubo viene girato per portare in alto la faccia {side}.
+- Ora il cubo viene ruotato per portare in alto la faccia {side}.
+- Infine, il cubo viene ruotato in modo che la faccia {side} diventi la faccia superiore.
+question: Qual è ora il colore della faccia {side} del cubo?
+answer_instruction: Fornisci solo il nome del colore come risposta finale, nella forma indicata nell'elenco.
+colors:
+  red: rosso
+  green: verde
+  blue: blu
+  yellow: giallo
+  white: bianco
+  orange: arancione
+  purple: viola
+  pink: rosa
+  brown: marrone
+  gray: grigio
+  cyan: ciano
+  magenta: magenta
+  gold: oro
+  silver: argento
+  indigo: indaco
+  violet: viola
+sides:
+  top: superiore
+  right: destra
+  front: frontale
+  left: sinistra
+  back: posteriore
+  bottom: inferiore

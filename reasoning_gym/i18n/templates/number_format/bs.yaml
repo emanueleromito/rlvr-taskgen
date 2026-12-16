@@ -1,0 +1,67 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Vaš zadatak je da odaberete najveći/najmanji broj od nekoliko ponuđenih opcija.
+
+
+      Vaš odgovor treba biti samo traženi broj.
+
+
+      Sada odaberite {size} broj od sljedećih kandidata: {numbers}
+
+
+      Napomena: Odgovor mora biti jedan od ponuđenih brojeva, napisan sa decimalnom tačkom (zapete u brojevima
+      su hiljadni razdjelnici).
+
+      '
+    to: 'Vaš zadatak je da odaberete najveći/najmanji broj od nekoliko ponuđenih opcija.
+
+
+      Izlaz treba biti samo broj od interesa.
+
+
+      Sada odaberite {size} broj od sljedećih kandidata: {numbers}
+
+      '
+    reason: The Bosnian draft adds a 'Napomena' (Note) section that is not present in the English source,
+      which adds extra instruction about formatting the answer with a decimal point and interpreting commas
+      as thousand separators. While this information is relevant, its addition makes the instruction longer
+      and more explicit than the source, thus changing the content and potentially affecting task fidelity.
+      The original English does not include this note, so including it violates the requirement to match
+      the source instruction exactly. Additionally, the phrase 'traženi broj' (the requested number) in
+      'Vaš odgovor treba biti samo traženi broj' slightly rephrases the original 'number of interest'
+      in a way that may imply a different nuance, though 'traženi broj' is acceptable. However, the main
+      issue remains the added note.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Vaš zadatak je da odaberete najveći/najmanji broj od nekoliko ponuđenih opcija.
+
+
+  Izlaz treba biti samo broj od interesa.
+
+
+  Sada odaberite {size} broj od sljedećih kandidata: {numbers}
+
+  '
+size_largest: najveći
+size_smallest: najmanji

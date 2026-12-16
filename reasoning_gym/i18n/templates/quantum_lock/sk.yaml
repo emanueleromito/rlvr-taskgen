@@ -1,0 +1,89 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: button_template, state_any, state_green, state_red.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: button_template
+    from: '{name}: {operation} {value} (v stave {state})'
+    to: '{name}: {operation} {value} (keď je svetlo {state})'
+    reason: The phrase 'v stave {state}' is grammatically correct but uses 'stave' (state) which is less
+      natural in Slovak in this context; the more natural and commonly used term would be 'keď je svetlo'
+      (when the light is) or simply 'keď' (when). The back-translation 'in state {state}' is technically
+      accurate but the Slovak phrasing lacks the naturalness expected in instructional language. For example,
+      'v stave červená' is awkward because 'červená' is an adjective and should be used with a noun or
+      in a more contextual phrase like 'keď svieti červená' or 'keď je červená'. Thus, 'v stave {state}'
+      is unnatural and could confuse the solver.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_red
+    from: červená
+    to: červené
+    reason: The word 'červená' is a grammatical adjective form, but in the context of a light state, the
+      expected natural term in Slovak would be 'červené' (neuter to match 'svetlo') or better, a fixed
+      phrase like 'červené svetlo'. Using 'červená' (feminine) implies a feminine noun is present, but
+      'svetlo' is neuter. While understandable, it's a mismatch in gender agreement and less natural.
+      The correct form should be 'červené' to agree with 'svetlo'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_green
+    from: zelená
+    to: zelené
+    reason: 'Same issue as ''state_red'': ''zelená'' is feminine, but ''svetlo'' is neuter, so the adjective
+      should be ''zelené'' for correct agreement. ''Zelená'' is incorrect in this context due to gender
+      mismatch.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_any
+    from: akýkoľvek
+    to: ľubovoľné
+    reason: '''akýkoľvek'' is grammatically correct but sounds overly formal or awkward in this context.
+      The more natural and commonly used word in such instructions would be ''ľubovoľný'' or simply ''v
+      akomkoľvek stave'', but even better would be ''bez ohľadu na farbu'' or ''v každom prípade''. ''Akýkoľvek''
+      alone, especially with a feminine noun implied, doesn''t fit well. The phrase ''when any'' is best
+      translated as ''keďkoľvek'' or ''v akomkoľvek stave'', but ''akýkoľvek'' as a standalone value is
+      unnatural.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Pred tebou sú tlačidlá, svetlo a číslo. Svetlo sa pri každom stlačení tlačidla prepne medzi červenou
+  a zelenou farbou. Každé tlačidlo vykoná matematickú operáciu s číslom, ale táto operácia môže závisieť
+  od stavu svetla.
+
+  Musíš stlačiť najkratšiu správnu postupnosť tlačidiel, aby si dosiahol/a cieľovú hodnotu. Tvoju odpoveď
+  zapíš ako postupnosť tlačidiel oddelených znakom ''→'', napríklad: A → B → C
+
+
+  Počiatočná hodnota: {initial_value} ({initial_state})
+
+  Cieľ: {target_value}
+
+  Tlačidlá:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (keď je svetlo {state})'
+operation_add: Pripočítaj
+operation_subtract: Odpočítaj
+operation_multiply: Vynásob
+state_red: červené
+state_green: zelené
+state_any: ľubovoľné

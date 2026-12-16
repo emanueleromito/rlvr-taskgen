@@ -1,0 +1,406 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Finnish draft uses 'kohdealue' for 'target', which is not the exact machine-read
+      term 'target_<colour>' specified in the instructions. The original requires literal use of 'target_<colour>'
+      as an identifier, but 'kohdealue (target_<väri>)' adds a paraphrase that could confuse a machine
+      reader expecting the exact string. Also, 'sijoittamaan kaikki laatikot vastaaville kohdealueilleen'
+      slightly alters the meaning by implying placement onto areas rather than matching to targets as
+      per the exact object name 'target_<colour>'. This risks misinterpretation in a machine-read context.
+    agent_state_template: judge gave no verdict
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: agent_state_template, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Olet keskussuunnittelija, jonka tehtävänä on ohjata ruudukkomaisella kentällä toimivia agentteja
+      siirtämään värillisiä laatikoita niitä vastaaville värillisille maalialueille.
+
+      Jokainen agentti vie yhden 1x1-ruudun ja voi toimia vain ruudussaan olevien objektien kanssa. Agentit
+      voivat siirtää laatikon viereiseen ruutuun tai
+
+      suoraan samanväriselle maalialueelle. Ruudussa voi olla useita laatikoita ja maalialueita. Ruudut
+      tunnistetaan keskipistekoordinaattiensa perusteella (esim. square[0.5, 0.5]). Toiminnot kirjoitetaan
+      muodossa: move(box_color, destination), jossa box_color on laatikon väri ja
+
+      destination joko samanvärinen maalialue tai viereinen ruutu. Tavoitteesi on laatia toimintasuunnitelma,
+      joka ohjeistaa jokaista agenttia
+
+      sijoittamaan kaikki laatikoita niitä vastaaville maalialueille mahdollisimman tehokkaasti.
+
+
+      Noudata seuraavia sääntöjä toimintasuunnitelmaa laatiessasi:
+
+      1. Yksi toiminto agenttia kohti: Anna kullekin agentille vain yksi toiminto kerrallaan. Lopullisen
+      vastauksen tulee kuitenkin olla lista toimintasuunnitelmia usealle askeleelle.
+
+      2. Yksilölliset agenttien avaimet: Käytä jokaiselle agentille yksilöllistä avainta JSON-muotoisessa
+      toimintasuunnitelmassa. Avaimen tulee olla agentin koordinaatit muodossa "Agent[x, y]".
+
+      3. Priorisoi laatikoiden sijoittaminen maalialueille: Anna aina etusija toiminnoille, jotka sijoittavat
+      laatikon maalialueelle, ennen kuin siirrät laatikon viereiseen ruutuun.
+
+      4. Toimintojen peräkkäinen suunnittelu: Lopullisen vastauksen tulee olla lista toimintasuunnitelmia
+      usealle askeleelle, älä palauta vain yhtä askelta.
+
+      5. Selkeä muotoilu: Varmista, että toimintasuunnitelma on selkeästi muotoiltu JSON-muodossa, ja
+      jokaisen agentin toiminto on määritelty avain-arvo-parina.
+
+      6. Ristiriitojen välttäminen: Varmista, ettei kahta agenttia ole määrätty suorittamaan toimintoja,
+      jotka häiritsisivät toisiaan.
+
+      7. Tehokkuuden optimointi: Pyri minimoimaan siirtojen määrä, joilla kaikki laatikot saadaan sijoitettua
+      maalialueilleen.
+
+
+      Toimintasuunnitelman muoto on seuraava:
+
+      Anna lopullinen vastauksesi listana toimintasanakirjoja.
+
+      Esimerkiksi:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Sisällytä toimintasuunnitelmaan vain ne agentit, joilla on seuraavaksi tehtävä suoritettavana.
+
+
+
+      Tällä hetkellä jäljellä olevat laatikot ja agentit ovat: {state_update_prompt}
+
+      '
+    to: '
+
+      Olet keskussuunnittelija, jonka tehtävänä on ohjata ruudukkomaisella kentällä toimivia agentteja
+      siirtämään värillisiä laatikoita (box_<väri>) niitä vastaaville maalialueille (target_<väri>).
+
+      Jokainen agentti vie yhden 1x1-ruudun ja voi toimia vain ruudussaan olevien objektien kanssa. Agentit
+      voivat siirtää laatikon viereiseen ruutuun tai
+
+      suoraan samanväriselle maalialueelle. Ruudussa voi olla useita laatikoita ja maalialueita. Ruudut
+      tunnistetaan keskipistekoordinaattiensa perusteella (esim. square[0.5, 0.5]). Toiminnot kirjoitetaan
+      muodossa: move(box_color, destination), jossa box_color on laatikon väri ja
+
+      destination joko samanvärinen maalialue tai viereinen ruutu. Tavoitteesi on laatia toimintasuunnitelma,
+      joka ohjeistaa jokaista agenttia
+
+      sijoittamaan kaikki laatikot niitä vastaaville maalialueille mahdollisimman tehokkaasti.
+
+
+      Noudata seuraavia sääntöjä toimintasuunnitelmaa laatiessasi:
+
+      1. Yksi toiminto agenttia kohti: Anna kullekin agentille vain yksi toiminto kerrallaan. Lopullisen
+      vastauksen tulee kuitenkin olla lista toimintasuunnitelmia usealle askeleelle.
+
+      2. Yksilölliset agenttien avaimet: Käytä jokaiselle agentille yksilöllistä avainta JSON-muotoisessa
+      toimintasuunnitelmassa. Avaimen tulee olla agentin koordinaatit muodossa "Agent[x, y]".
+
+      3. Priorisoi laatikoiden sijoittaminen maalialueille: Anna aina etusija toiminnoille, jotka sijoittavat
+      laatikon maalialueelle, ennen kuin siirrät laatikon viereiseen ruutuun.
+
+      4. Toimintojen peräkkäinen suunnittelu: Koko palautetun vastauksen tulee olla lista toimintasuunnitelmia
+      usealle askeleelle, älä palauta vain yhtä askelta.
+
+      5. Selkeä muotoilu: Varmista, että toimintasuunnitelma on selkeästi muotoiltu JSON-muodossa, ja
+      jokaisen agentin toiminto on määritelty avain-arvo-parina.
+
+      6. Ristiriitojen välttäminen: Varmista, ettei kahta agenttia ole määrätty suorittamaan toimintoja,
+      jotka häiritsisivät toisiaan.
+
+      7. Tehokkuuden optimointi: Pyri minimoimaan siirtojen määrä, joilla kaikki laatikot saadaan sijoitettua
+      maalialueilleen.
+
+
+      Toimintasuunnitelman muoto on seuraava:
+
+      Anna lopullinen vastauksesi listana toimintasanakirjoja (action dictionaries).
+
+      Esimerkiksi:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Sisällytä toimintasuunnitelmaan vain ne agentit, joilla on seuraavaksi tehtävä suoritettavana.
+
+
+      Nykyinen tilanne jäljellä olevien laatikoiden ja agenttien osalta: {state_update_prompt}
+
+      '
+    reason: 'The Finnish draft uses ''maalialue'' for ''target'', which implies a larger area, while the
+      original English and required machine-readable terms use ''target_<colour>'' consistently. This
+      could confuse the solver about the nature of the target (a specific square, not an area). Also,
+      ''sijoittamaan kaikki laatikoita'' has a grammatical error: ''laatikoita'' should be ''laatikot''
+      (accusative case) after ''sijoittamaan''. The phrase ''jäljellä olevat laatikot ja agentit'' is
+      a back-translation artifact and less natural; ''current'' is better rendered as ''nykyinen tilanne''
+      or similar in context. Rule 4''s translation ''Älä palauta vain yhtä askelta'' is slightly off-register
+      and less precise than ''do not just return one step plan''. The phrase ''toimintasanakirjoja'' is
+      non-standard; ''toimintasuunnitelmien sanakirjoja'' or ''toimintasuunnitelmia sanakirjana'' would
+      be better, but the original requires ''action dictionaries'' to be recognized by the machine. The
+      term ''toimintasuunnitelma'' is used consistently but ''action plan'' should be translated more
+      precisely to match the technical context. The JSON example''s formatting is preserved correctly
+      with double braces.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: agent_state_template
+    from: 'Agent[{row}, {column}]: Olen ruudussa square[{row}, {column}], voin havaita kohteet {items},
+      voin tehdä seuraavat toiminnot {actions}
+
+      '
+    to: 'Agent[{row}, {column}]: Olen square[{row}, {column}]-ruudussa, voin havaita {items}, voin tehdä
+      {actions}
+
+      '
+    reason: 'The Finnish draft changes the structure of the sentence slightly: ''voit havaita kohteet
+      {items}'' adds ''kohteet'' (objects) which is not in the original and may affect parsing if the
+      solver expects exact phrasing. The original ''I can observe {items}'' should be translated more
+      literally to maintain machine-readability. Also, ''voin tehdä seuraavat toiminnot {actions}'' adds
+      ''seuraavat toiminnot'' (the following actions), which is not in the original and could be misleading.
+      The original uses a plain ''I can do {actions}'', which is more direct and matches the expected
+      format. The example shows correct substitution, but the added words make it less faithful to the
+      source. The phrase ''Olen ruudussa square[{row}, {column}]'' is acceptable, but ''I am in square[...]''
+      is more standard in such prompts.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Olet keskussuunnittelija, jonka tehtävänä on ohjata ruudukkomaisella kentällä toimivia agentteja
+      siirtämään värillisiä laatikoita (box_<väri>) niitä vastaaville maalialueille (target_<väri>).
+
+      Jokainen agentti vie yhden 1x1-ruudun ja voi toimia vain ruudussaan olevien objektien kanssa. Agentit
+      voivat siirtää laatikon viereiseen ruutuun tai
+
+      suoraan samanväriselle maalialueelle. Ruudussa voi olla useita laatikoita ja maalialueita. Ruudut
+      tunnistetaan keskipistekoordinaattiensa perusteella (esim. square[0.5, 0.5]). Toiminnot kirjoitetaan
+      muodossa: move(box_color, destination), jossa box_color on laatikon väri ja
+
+      destination joko samanvärinen maalialue tai viereinen ruutu. Tavoitteesi on laatia toimintasuunnitelma,
+      joka ohjeistaa jokaista agenttia
+
+      sijoittamaan kaikki laatikot niitä vastaaville maalialueille mahdollisimman tehokkaasti.
+
+
+      Noudata seuraavia sääntöjä toimintasuunnitelmaa laatiessasi:
+
+      1. Yksi toiminto agenttia kohti: Anna kullekin agentille vain yksi toiminto kerrallaan. Lopullisen
+      vastauksen tulee kuitenkin olla lista toimintasuunnitelmia usealle askeleelle.
+
+      2. Yksilölliset agenttien avaimet: Käytä jokaiselle agentille yksilöllistä avainta JSON-muotoisessa
+      toimintasuunnitelmassa. Avaimen tulee olla agentin koordinaatit muodossa "Agent[x, y]".
+
+      3. Priorisoi laatikoiden sijoittaminen maalialueille: Anna aina etusija toiminnoille, jotka sijoittavat
+      laatikon maalialueelle, ennen kuin siirrät laatikon viereiseen ruutuun.
+
+      4. Toimintojen peräkkäinen suunnittelu: Koko palautetun vastauksen tulee olla lista toimintasuunnitelmia
+      usealle askeleelle, älä palauta vain yhtä askelta.
+
+      5. Selkeä muotoilu: Varmista, että toimintasuunnitelma on selkeästi muotoiltu JSON-muodossa, ja
+      jokaisen agentin toiminto on määritelty avain-arvo-parina.
+
+      6. Ristiriitojen välttäminen: Varmista, ettei kahta agenttia ole määrätty suorittamaan toimintoja,
+      jotka häiritsisivät toisiaan.
+
+      7. Tehokkuuden optimointi: Pyri minimoimaan siirtojen määrä, joilla kaikki laatikot saadaan sijoitettua
+      maalialueilleen.
+
+
+      Toimintasuunnitelman muoto on seuraava:
+
+      Anna lopullinen vastauksesi listana toimintasanakirjoja (action dictionaries).
+
+      Esimerkiksi:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Sisällytä toimintasuunnitelmaan vain ne agentit, joilla on seuraavaksi tehtävä suoritettavana.
+
+
+      Nykyinen tilanne jäljellä olevien laatikoiden ja agenttien osalta: {state_update_prompt}
+
+      '
+    to: '
+
+      Olet keskussuunnittelija, jonka tehtävänä on ohjata ruudukkomaisella kentällä toimivia agentteja
+      siirtämään värillisiä laatikoita (box_<väri>) vastaaville kohdealueilleen (target_<väri>).
+
+      Jokainen agentti vie yhden 1x1-ruudun ja voi toimia vain ruudussaan olevien objektien kanssa. Agentit
+      voivat siirtää laatikon viereiseen ruutuun tai
+
+      suoraan samanväriselle kohdealueelle (target_<väri>). Ruudussa voi olla useita laatikoita ja kohdealueita.
+      Ruudut tunnistetaan keskipistekoordinaattiensa perusteella (esim. square[0.5, 0.5]). Toiminnot kirjoitetaan
+      muodossa: move(box_color, destination), jossa box_color on laatikon väri ja
+
+      destination joko samanvärinen kohde (target_<väri>) tai viereinen ruutu. Tavoitteesi on laatia toimintasuunnitelma,
+      joka ohjeistaa jokaista agenttia
+
+      sijoittamaan kaikki laatikot vastaaville kohdealueilleen mahdollisimman tehokkaasti.
+
+
+      Noudata seuraavia sääntöjä toimintasuunnitelmaa laatiessasi:
+
+      1. Yksi toiminto agenttia kohti: Anna kullekin agentille vain yksi toiminto kerrallaan. Lopullisen
+      vastauksen tulee kuitenkin olla lista toimintasuunnitelmia usealle askeleelle.
+
+      2. Yksilölliset agenttien avaimet: Käytä jokaiselle agentille yksilöllistä avainta JSON-muotoisessa
+      toimintasuunnitelmassa. Avaimen tulee olla agentin koordinaatit muodossa "Agent[x, y]".
+
+      3. Priorisoi laatikoiden sijoittaminen kohdealueille: Anna aina etusija toiminnoille, jotka sijoittavat
+      laatikon kohdealueelle, ennen kuin siirrät laatikon viereiseen ruutuun.
+
+      4. Toimintojen peräkkäinen suunnittelu: Koko palautetun vastauksen tulee olla lista toimintasuunnitelmia
+      usealle askeleelle, älä palauta vain yhtä askelta.
+
+      5. Selkeä muotoilu: Varmista, että toimintasuunnitelma on selkeästi muotoiltu JSON-muodossa, ja
+      jokaisen agentin toiminto on määritelty avain-arvo-parina.
+
+      6. Ristiriitojen välttäminen: Varmista, ettei kahta agenttia ole määrätty suorittamaan toimintoja,
+      jotka häiritsisivät toisiaan.
+
+      7. Tehokkuuden optimointi: Pyri minimoimaan siirtojen määrä, joilla kaikki laatikot saadaan sijoitettua
+      kohdealueilleen.
+
+
+      Toimintasuunnitelman muoto on seuraava:
+
+      Anna lopullinen vastauksesi listana toimintasuunnitelmia.
+
+      Esimerkiksi:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move(box_green, square[2.5,
+      1.5])"}}]
+
+      ```
+
+      Sisällytä toimintasuunnitelmaan vain ne agentit, joilla on seuraavaksi tehtävä suoritettavana.
+
+
+      Nykyinen tilanne laatikoiden ja agenttien osalta: {state_update_prompt}
+
+      '
+    reason: 'The Finnish draft uses ''maalialue'' for ''target'', which is not the exact English term
+      used in the system (should be ''target_<colour>''). While understandable, this deviates from the
+      required machine-read consistency where ''target_<colour>'' must appear literally. Also, ''toimintasanakirjoja
+      (action dictionaries)'' adds an explanatory translation in parentheses, which was not in the original
+      and may interfere with automated parsing expectations. The phrase ''jäljellä olevien laatikoiden
+      ja agenttien osalta'' slightly rephrases ''The current left boxes and agents are'' in a way that
+      is natural but less precise than the required machine-readable format. Furthermore, in the JSON
+      example, the back-translation shows single braces, but the Finnish version correctly doubles them;
+      however, the example in ''examples'' shows incorrect JSON syntax (missing closing quote and brace
+      in second element: ''move...}''), which appears to be a typo in the example, not the template itself.
+      Still, the instruction says the answer must use exactly the English format, so any deviation in
+      terminology like ''maalialue'' instead of ''target_<colour>'' violates this.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: agent_state_template
+    from: 'Agent[{row}, {column}]: Olen square[{row}, {column}]-ruudussa, voin havaita {items}, voin tehdä
+      {actions}
+
+      '
+    to: 'Agent[{row}, {column}]: Olen ruudussa square[{row}, {column}], voin havaita {items}, voin tehdä
+      {actions}
+
+      '
+    reason: judge gave no verdict
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: '
+
+  Olet keskussuunnittelija, jonka tehtävänä on ohjata ruudukkomaisella kentällä toimivia agentteja siirtämään
+  värillisiä laatikoita (box_<väri>) vastaaville kohdealueilleen (target_<väri>).
+
+  Jokainen agentti vie yhden 1x1-ruudun ja voi toimia vain ruudussaan olevien objektien kanssa. Agentit
+  voivat siirtää laatikon viereiseen ruutuun tai
+
+  suoraan samanväriselle kohdealueelle (target_<väri>). Ruudussa voi olla useita laatikoita ja kohdealueita.
+  Ruudut tunnistetaan keskipistekoordinaattiensa perusteella (esim. square[0.5, 0.5]). Toiminnot kirjoitetaan
+  muodossa: move(box_color, destination), jossa box_color on laatikon väri ja
+
+  destination joko samanvärinen kohde (target_<väri>) tai viereinen ruutu. Tavoitteesi on laatia toimintasuunnitelma,
+  joka ohjeistaa jokaista agenttia
+
+  sijoittamaan kaikki laatikot vastaaville kohdealueilleen mahdollisimman tehokkaasti.
+
+
+  Noudata seuraavia sääntöjä toimintasuunnitelmaa laatiessasi:
+
+  1. Yksi toiminto agenttia kohti: Anna kullekin agentille vain yksi toiminto kerrallaan. Lopullisen vastauksen
+  tulee kuitenkin olla lista toimintasuunnitelmia usealle askeleelle.
+
+  2. Yksilölliset agenttien avaimet: Käytä jokaiselle agentille yksilöllistä avainta JSON-muotoisessa
+  toimintasuunnitelmassa. Avaimen tulee olla agentin koordinaatit muodossa "Agent[x, y]".
+
+  3. Priorisoi laatikoiden sijoittaminen kohdealueille: Anna aina etusija toiminnoille, jotka sijoittavat
+  laatikon kohdealueelle, ennen kuin siirrät laatikon viereiseen ruutuun.
+
+  4. Toimintojen peräkkäinen suunnittelu: Koko palautetun vastauksen tulee olla lista toimintasuunnitelmia
+  usealle askeleelle, älä palauta vain yhtä askelta.
+
+  5. Selkeä muotoilu: Varmista, että toimintasuunnitelma on selkeästi muotoiltu JSON-muodossa, ja jokaisen
+  agentin toiminto on määritelty avain-arvo-parina.
+
+  6. Ristiriitojen välttäminen: Varmista, ettei kahta agenttia ole määrätty suorittamaan toimintoja, jotka
+  häiritsisivät toisiaan.
+
+  7. Tehokkuuden optimointi: Pyri minimoimaan siirtojen määrä, joilla kaikki laatikot saadaan sijoitettua
+  kohdealueilleen.
+
+
+  Toimintasuunnitelman muoto on seuraava:
+
+  Anna lopullinen vastauksesi listana toimintasuunnitelmia.
+
+  Esimerkiksi:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move(box_green, square[2.5, 1.5])"}}]
+
+  ```
+
+  Sisällytä toimintasuunnitelmaan vain ne agentit, joilla on seuraavaksi tehtävä suoritettavana.
+
+
+  Nykyinen tilanne laatikoiden ja agenttien osalta: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Olen ruudussa square[{row}, {column}], voin havaita {items},
+  voin tehdä {actions}
+
+  '

@@ -1,0 +1,139 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The term 'prerechizite' is incorrect; the correct Romanian word for 'prerequisites'
+      is 'prerequisite'. This error appears in both the main text and the examples. Additionally, 'finalizezi
+      cursul b_i înainte de a urma cursul a_i' uses 'finalizezi' (complete) and 'urma' (follow), which
+      do not match naturally in Romanian in this context—'urma' is awkward here. A more natural phrasing
+      would use 'să urmezi' or 'să iei' consistently. Also, 'Returnează True dacă poți finaliza toate
+      cursurile' uses 'finaliza', which is less common in academic contexts; 'termina' or 'finaliza' might
+      be acceptable, but 'finaliza' feels overly formal or technical. The back-translation shows 'complete',
+      which is acceptable, but the Romanian phrasing lacks fluency. The plural agreement in the first
+      sentence is correct and well-handled with the plural block, but the lexical and register issues
+      prevent full accuracy and naturalness.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{num_courses, plural, one {Există în total # curs pe care trebuie să îl urmezi, etichetat de
+      la 0 la {last_index}.} few {Există în total # cursuri pe care trebuie să le urmezi, etichetate de
+      la 0 la {last_index}.} other {Există în total # de cursuri pe care trebuie să le urmezi, etichetate
+      de la 0 la {last_index}.}}
+
+
+      Ți se dă următoarea listă de condiții prealabile, unde prerequisites[i] = (a_i, b_i) indică faptul
+      că trebuie să urmezi mai întâi cursul b_i dacă vrei să urmezi cursul a_i:
+
+      {prerequisites}
+
+
+      Returnează True dacă poți finaliza toate cursurile ținând cont de condițiile prealabile, sau False
+      în caz contrar.
+
+      '
+    to: '{num_courses, plural, one {Există în total # curs pe care trebuie să îl urmezi, etichetat de
+      la 0 la {last_index}.} few {Există în total # cursuri pe care trebuie să le urmezi, etichetate de
+      la 0 la {last_index}.} other {Există în total # cursuri pe care trebuie să le urmezi, etichetate
+      de la 0 la {last_index}.}}
+
+
+      Ți se dă următoarea listă de prerevizite, unde prerequisites[i] = (a_i, b_i) înseamnă că cursul
+      b_i trebuie finalizat înainte de cursul a_i:
+
+      {prerequisites}
+
+
+      Returnează True dacă poți finaliza toate cursurile ținând cont de prerevizite, sau False în caz
+      contrar.
+
+      '
+    reason: 'The phrase ''condiții prealabile'' is an unnatural and overly literal translation of ''prerequisites''
+      in this context; the more natural and commonly used term in Romanian for academic prerequisites
+      is ''cursuri prerevizite'' or simply ''prerevizite''. Additionally, the construction ''trebuie să
+      urmezi mai întâi cursul b_i dacă vrei să urmezi cursul a_i'' is awkward and redundant; a smoother
+      phrasing would be ''cursul b_i trebuie finalizat înainte de cursul a_i''. Furthermore, in the plural
+      forms, ''de cursuri'' in the ''other'' category is unnecessarily marked and sounds stilted in Romanian;
+      the plural form should simply be ''cursuri'' without ''de'' in this context. The examples confirm
+      the grammatical agreement issue: ''Există în total 4 cursuri'' is correct, but ''6 de cursuri''
+      would be incorrect — yet the template uses ''de cursuri'' in the ''other'' case, which would produce
+      ungrammatical output for numbers like 6. Thus, the current plural handling risks generating incorrect
+      Romanian.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '{num_courses, plural, one {Există în total # curs pe care trebuie să îl urmezi, etichetat de
+      la 0 la {last_index}.} few {Există în total # cursuri pe care trebuie să le urmezi, etichetate de
+      la 0 la {last_index}.} other {Există în total # cursuri pe care trebuie să le urmezi, etichetate
+      de la 0 la {last_index}.}}
+
+
+      Ți se dă următoarea listă de prerevizite, unde prerequisites[i] = (a_i, b_i) înseamnă că cursul
+      b_i trebuie finalizat înainte de cursul a_i:
+
+      {prerequisites}
+
+
+      Returnează True dacă poți finaliza toate cursurile ținând cont de prerevizite, sau False în caz
+      contrar.
+
+      '
+    to: '{num_courses, plural, one {Există în total # curs pe care trebuie să îl urmezi, etichetat de
+      la 0 la {last_index}.} few {Există în total # cursuri pe care trebuie să le urmezi, etichetate de
+      la 0 la {last_index}.} other {Există în total # cursuri pe care trebuie să le urmezi, etichetate
+      de la 0 la {last_index}.}}
+
+
+      Ți se dă următoarea listă de prerechizite, unde prerequisites[i] = (a_i, b_i) înseamnă că trebuie
+      să finalizezi cursul b_i înainte de a urma cursul a_i:
+
+      {prerequisites}
+
+
+      Returnează True dacă poți finaliza toate cursurile ținând cont de prerechizite, sau False în caz
+      contrar.
+
+      '
+    reason: The term 'prerevizite' is incorrect; the correct Romanian word is 'prerequisite'. This appears
+      in both the draft and the examples. Additionally, 'ținând cont de prerevizite' should be 'ținând
+      cont de prerequisite'. The word 'prerevizite' is a misspelling or malformation and does not exist
+      in Romanian. Furthermore, 'etichetat' should be 'etichetate' to agree in gender and number with
+      'cursuri' (feminine plural) even in the singular case the phrasing feels off — 'etichetate de la
+      0 la {last_index}' is used for all forms, but in the singular case it should be 'etichetat de la
+      0 la {last_index}' to match 'curs'. However, the plural block attempts this, but the back-translation
+      shows inconsistency in handling agreement. In the example with 4 courses, 'cursuri' is correctly
+      plural, but 'etichetate' is used — which is correct — yet the incorrect 'prerevizite' persists.
+      The error in 'prerevizite' invalidates the correctness regardless of other agreements.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '{num_courses, plural, one {Există în total # curs pe care trebuie să îl urmezi, etichetat
+  de la 0 la {last_index}.} few {Există în total # cursuri pe care trebuie să le urmezi, etichetate de
+  la 0 la {last_index}.} other {Există în total # cursuri pe care trebuie să le urmezi, etichetate de
+  la 0 la {last_index}.}}
+
+
+  Ți se dă următoarea listă de prerechizite, unde prerequisites[i] = (a_i, b_i) înseamnă că trebuie să
+  finalizezi cursul b_i înainte de a urma cursul a_i:
+
+  {prerequisites}
+
+
+  Returnează True dacă poți finaliza toate cursurile ținând cont de prerechizite, sau False în caz contrar.
+
+  '

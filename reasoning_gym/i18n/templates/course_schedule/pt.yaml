@@ -1,0 +1,69 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Você precisa cursar um total de {num_courses, plural, one {# disciplina} other {# disciplinas}},
+      identificadas de 0 a {last_index}.
+
+
+      É fornecida a seguinte lista de pré-requisitos, em que prerequisites[i] = (a_i, b_i) indica que
+      você deve cursar a disciplina b_i antes de cursar a disciplina a_i:
+
+      {prerequisites}
+
+
+      Retorne True se for possível concluir todas as disciplinas respeitando os pré-requisitos, ou False
+      caso contrário. A resposta deve ser uma destas duas palavras em inglês.'
+    to: 'Você precisa cursar um total de {num_courses, plural, one {# disciplina} other {# disciplinas}},
+      identificadas de 0 a {last_index}.
+
+
+      É fornecida a seguinte lista de pré-requisitos, em que prerequisites[i] = (a_i, b_i) indica que
+      você deve cursar a disciplina b_i antes de cursar a disciplina a_i:
+
+      {prerequisites}
+
+
+      Retorne True se for possível concluir todas as disciplinas respeitando os pré-requisitos, ou False
+      caso contrário.'
+    reason: The Portuguese draft adds the sentence 'A resposta deve ser uma destas duas palavras em inglês.'
+      which is not present in the English source. While this addition is factually correct (since the
+      answer must indeed be 'True' or 'False' in English), it introduces an explicit instruction not found
+      in the original, potentially affecting task interpretation. The original English does not explicitly
+      state that the answer must be in English, even though it is implied by saying 'Return True... or
+      False otherwise.' Therefore, the instruction is not identical, violating the requirement for exact
+      equivalence. Additionally, the phrase 'destas duas palavras em inglês' feels slightly redundant
+      or overly explicit compared to the natural flow of the original.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Você precisa cursar um total de {num_courses, plural, one {# disciplina} other {#
+  disciplinas}}, identificadas de 0 a {last_index}.
+
+
+  É fornecida a seguinte lista de pré-requisitos, em que prerequisites[i] = (a_i, b_i) indica que você
+  deve cursar a disciplina b_i antes de cursar a disciplina a_i:
+
+  {prerequisites}
+
+
+  Retorne True se for possível concluir todas as disciplinas respeitando os pré-requisitos, ou False caso
+  contrário.'

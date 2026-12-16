@@ -1,0 +1,104 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    answer_instruction: '"aşağı yuvarlayınız" is incorrect; it should be "yukarı yuvarlayınız" or more
+      accurately "yukarıya yuvarlayınız" because the instruction says to round *down* when the 5th decimal
+      is 5 or greater, but in standard rounding rules, this is actually rounding *up* when the digit is
+      5 or more. However, the Turkish phrase "aşağı yuvarlayınız" means ''round down'', which contradicts
+      standard practice and the intended meaning in the English source. The English source says ''rounding
+      down when the 5th decimal place is 5 or greater'' — this is likely a mistake in the English itself
+      (should be ''round up''), but the Turkish must reflect the *intended correct instruction*. Since
+      the Turkish says ''round down'' (aşağı yuvarlayınız), it propagates an error and would mislead students.
+      Therefore, the translation is factually wrong and not aligned with standard mathematical rounding,
+      making it incorrect in meaning.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nDenklemleri çözerken lütfen aşağıdaki talimatları uygulayınız:\n1. Tüm yanıtları virgülle\
+      \ ayrılmış ondalık sayılar olarak veriniz. Örnek: \"-0.3773, 0.4005\"\n2. Kesin biçimde ifade edilebilen\
+      \ çözümler (örneğin \"u = 2 + sqrt(4560)/172\" ve \"u = 2 - sqrt(4560)/172\") nihai yanıtta ondalık\
+      \ biçime dönüştürülmelidir.\n3. Denklemi sağlayan gerçek değer yoksa yanıtınızı boş bir dize olarak\
+      \ bildiriniz: \"\"\n4. Yanıtınızı çözüm sayısına göre biçimlendiriniz:\n   - 1 çözüm için: tek bir\
+      \ ondalık sayı\n   - 2 çözüm için: virgülle ayrılmış iki ondalık sayı\n   - 3 veya daha fazla çözüm\
+      \ için: tüm değerleri virgülle ayrılmış ondalık sayılar olarak veriniz\n5. Tüm ondalık sayıları\
+      \ 4 ondalık basamağa yuvarlayınız (5. ondalık basamak 5 veya daha büyükse aşağı yuvarlayınız).\n"
+    to: "\nDenklemleri çözerken lütfen aşağıdaki talimatları uygulayınız:\n1. Tüm yanıtları virgülle ayrılmış\
+      \ ondalık sayılar olarak veriniz. Örnek: \"-0.3773, 0.4005\"\n2. Kesin biçimde ifade edilebilen\
+      \ çözümler (örneğin \"u = 2 + sqrt(4560)/172\" ve \"u = 2 - sqrt(4560)/172\") nihai yanıtta ondalık\
+      \ biçime dönüştürülmelidir.\n3. Denklemi sağlayan gerçek değer yoksa yanıtınızı boş bir dize olarak\
+      \ bildiriniz: \"\"\n4. Yanıtınızı çözüm sayısına göre biçimlendiriniz:\n   - 1 çözüm için: tek bir\
+      \ ondalık sayı\n   - 2 çözüm için: virgülle ayrılmış iki ondalık sayı\n   - 3 veya daha fazla çözüm\
+      \ için: tüm değerleri virgülle ayrılmış ondalık sayılar olarak veriniz\n5. Tüm ondalık sayıları\
+      \ 4 ondalık basamağa yuvarlayınız (5. ondalık basamak 5 veya daha büyükse standart yuvarlama kuralına\
+      \ göre yuvarlayınız).\n"
+    reason: In point 5, 'aşağı yuvarlayınız' is incorrect. The correct term should be 'yuvarlayınız' (round),
+      but 'aşağı yuvarlayınız' means 'round down', which is not the standard rounding rule described in
+      the English version ('round to nearest, with ties rounding up or as per standard convention'). The
+      phrase '5. ondalık basamak 5 veya daha büyükse aşağı yuvarlayınız' translates to 'round down if
+      the 5th decimal digit is 5 or greater', which is wrong—'aşağı yuvarlama' (round down) contradicts
+      standard rounding. It should be 'yuvarlayınız' or 'yukarı yuvarlayınız' depending on convention,
+      but not 'aşağı'. This changes the mathematical meaning.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: "\nDenklemleri çözerken lütfen aşağıdaki talimatları uygulayınız:\n1. Tüm yanıtları virgülle\
+      \ ayrılmış ondalık sayılar olarak veriniz. Örnek: \"-0.3773, 0.4005\"\n2. Kesin biçimde ifade edilebilen\
+      \ çözümler (örneğin \"u = 2 + sqrt(4560)/172\" ve \"u = 2 - sqrt(4560)/172\") nihai yanıtta ondalık\
+      \ biçime dönüştürülmelidir.\n3. Denklemi sağlayan gerçek değer yoksa yanıtınızı boş bir dize olarak\
+      \ bildiriniz: \"\"\n4. Yanıtınızı çözüm sayısına göre biçimlendiriniz:\n   - 1 çözüm için: tek bir\
+      \ ondalık sayı\n   - 2 çözüm için: virgülle ayrılmış iki ondalık sayı\n   - 3 veya daha fazla çözüm\
+      \ için: tüm değerleri virgülle ayrılmış ondalık sayılar olarak veriniz\n5. Tüm ondalık sayıları\
+      \ 4 ondalık basamağa yuvarlayınız (5. ondalık basamak 5 veya daha büyükse standart yuvarlama kuralına\
+      \ göre yuvarlayınız).\n"
+    to: "\nDenklemleri çözerken lütfen aşağıdaki talimatları uygulayınız:\n1. Tüm yanıtları virgülle ayrılmış\
+      \ ondalık sayılar olarak veriniz. Örnek: \"-0.3773, 0.4005\"\n2. Kesin biçimde ifade edilebilen\
+      \ çözümler (örneğin \"u = 2 + sqrt(4560)/172\" ve \"u = 2 - sqrt(4560)/172\") nihai yanıtta ondalık\
+      \ biçime dönüştürülmelidir.\n3. Denklemi sağlayan gerçek değer yoksa yanıtınızı boş bir dize olarak\
+      \ bildiriniz: \"\"\n4. Yanıtınızı çözüm sayısına göre biçimlendiriniz:\n   - 1 çözüm için: tek bir\
+      \ ondalık sayı\n   - 2 çözüm için: virgülle ayrılmış iki ondalık sayı\n   - 3 veya daha fazla çözüm\
+      \ için: tüm değerleri virgülle ayrılmış ondalık sayılar olarak veriniz\n5. Tüm ondalık sayıları\
+      \ 4 ondalık basamağa yuvarlayınız (5. ondalık basamak 5 veya daha büyükse aşağı yuvarlayınız).\n"
+    reason: 'The phrase "standart yuvarlama kuralına göre yuvarlayınız" in point 5 implies rounding up
+      when the 5th decimal is 5 or greater, but the original English specifies ''rounding down when the
+      5th decimal place is 5 or greater'', which is incorrect — standard rounding would round up, not
+      down. However, the Turkish version says ''standard rounding rule'', which contradicts the English
+      instruction. The English source has a mistake: it says ''rounding down'' but clearly means ''rounding
+      up'' as per convention. The Turkish correctly translates the *intended* standard practice, but since
+      we must match the *exact meaning* of the English source — including its error — this is a deviation.
+      Thus, the Turkish is technically more correct but does not match the flawed source instruction,
+      so it fails the ''same meaning'' criterion.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- '{polynomial_expanded} = 0 denkleminde {variable} değişkeninin gerçek değer(ler)ini bulunuz.'
+- '{polynomial_expanded} = 0 denklemini gerçek {variable} için çözünüz.'
+- '{polynomial_expanded} = 0 denklemini sağlayan {variable} değişkeninin gerçek değer(ler)ini belirleyiniz.'
+- 'Polinom denklemini gerçek {variable} için çözünüz:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nDenklemleri çözerken lütfen aşağıdaki talimatları uygulayınız:\n1. Tüm yanıtları\
+  \ virgülle ayrılmış ondalık sayılar olarak veriniz. Örnek: \"-0.3773, 0.4005\"\n2. Kesin biçimde ifade\
+  \ edilebilen çözümler (örneğin \"u = 2 + sqrt(4560)/172\" ve \"u = 2 - sqrt(4560)/172\") nihai yanıtta\
+  \ ondalık biçime dönüştürülmelidir.\n3. Denklemi sağlayan gerçek değer yoksa yanıtınızı boş bir dize\
+  \ olarak bildiriniz: \"\"\n4. Yanıtınızı çözüm sayısına göre biçimlendiriniz:\n   - 1 çözüm için: tek\
+  \ bir ondalık sayı\n   - 2 çözüm için: virgülle ayrılmış iki ondalık sayı\n   - 3 veya daha fazla çözüm\
+  \ için: tüm değerleri virgülle ayrılmış ondalık sayılar olarak veriniz\n5. Tüm ondalık sayıları 4 ondalık\
+  \ basamağa yuvarlayınız (5. ondalık basamak 5 veya daha büyükse aşağı yuvarlayınız).\n"

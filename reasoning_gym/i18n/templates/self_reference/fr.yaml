@@ -1,0 +1,147 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    statement_1: The French draft uses '{a, plural, one {est vrai} other {sont vrais}}' which incorrectly
+      makes the verb agreement depend on the placeholder {a}, but in French, the verb should agree with
+      the noun phrase 'de ces 7 énoncés', which is plural. Even if {a} is 1, 'de ces 7 énoncés' refers
+      to a subset of a plural noun, and in this construction, plural verb is required. Example 'Au moins
+      1 de ces 7 énoncés est vrai' is ungrammatical; it should be 'sont vrais' to match the plural subject
+      implied by 'de ces 7 énoncés'. Correct form should always use 'sont vrais' regardless of {a}.
+    statement_2: 'Same issue as statement_1: ''{b, plural, one {est faux} other {sont faux}}'' incorrectly
+      varies verb based on {b}. The subject is ''de ces 7 énoncés'', which is grammatically plural, so
+      ''sont faux'' must be used regardless of the value of {b}. Example ''Au plus 3 de ces 7 énoncés
+      sont faux.'' is correct, but if {b}=1, ''Au plus 1 ... est faux'' would be incorrect. Thus, the
+      plural verb is required.'
+    statement_3: 'Same error: ''{c, plural, one {est vrai} other {sont vrais}}'' — the verb should not
+      depend on {c}. ''Exactement {c} de ces 7 énoncés'' requires plural verb ''sont vrais'' because the
+      subject is a plural noun phrase. Even if {c}=1, it should be ''sont vrais''. Example ''Exactement
+      1 de ces 7 énoncés est vrai'' is ungrammatical; it must be ''sont vrais''.'
+    statement_4: 'Same problem: ''{d, plural, one {est faux} other {sont faux}}'' — the verb must be plural
+      ''sont faux'' because the subject ''de ces 7 énoncés'' is plural. The grammatical number is determined
+      by the noun, not the numeral. Thus, even for {d}=1, ''sont faux'' is required. The draft produces
+      ungrammatical examples like ''Exactement 1 de ces 7 énoncés est faux'' which is incorrect.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: statement_1, statement_2, statement_3, statement_4.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_1
+    from: 'Affirmation 1 : ''Au moins {a} de ces 7 affirmations {a, plural, one {est vraie} other {sont
+      vraies}}.'''
+    to: 'Affirmation 1 : ''Au moins {a} de ces 7 affirmations sont vraies.'''
+    reason: The French draft uses a plural agreement construction with '{a, plural, one {est vraie} other
+      {sont vraies}}', which is syntactically incorrect in this context. In French, the verb agreement
+      must depend on 'affirmations', which is plural, not on the numeral {a}. Even if {a} is 1, 'de ces
+      7 affirmations' is a plural noun phrase, so 'sont vraies' is always required. The example 'Au moins
+      1 de ces 7 affirmations est vraie' is ungrammatical — it should be 'sont vraies'. This makes the
+      sentence misleading and incorrect for low values of {a}.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_2
+    from: 'Affirmation 2 : ''Au plus {b} de ces 7 affirmations {b, plural, one {est fausse} other {sont
+      fausses}}.'''
+    to: 'Affirmation 2 : ''Au plus {b} de ces 7 affirmations sont fausses.'''
+    reason: 'Same issue as statement_1: ''{b, plural, one {est fausse} other {sont fausses}}'' incorrectly
+      attempts singular agreement when {b} is 1. However, ''de ces 7 affirmations'' is a plural complement,
+      so the verb must agree with the plural ''affirmations'', not the numeral {b}. The correct form is
+      always ''sont fausses''. Example ''Au plus 1 de ces 7 affirmations est fausse'' is ungrammatical
+      — it should be ''sont fausses''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_3
+    from: 'Affirmation 3 : ''Exactement {c} de ces 7 affirmations {c, plural, one {est vraie} other {sont
+      vraies}}.'''
+    to: 'Affirmation 3 : ''Exactement {c} de ces 7 affirmations sont vraies.'''
+    reason: 'Same error: ''{c, plural, one {est vraie} other {sont vraies}}'' is incorrect. The subject
+      is ''de ces 7 affirmations'', which is plural, so the verb must be ''sont vraies'' regardless of
+      the value of {c}. Even if {c} is 1, the construction ''Exactement 1 de ces 7 affirmations est vraie''
+      is ungrammatical in French. It must be ''sont vraies''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_4
+    from: 'Affirmation 4 : ''Exactement {d} de ces 7 affirmations {d, plural, one {est fausse} other {sont
+      fausses}}.'''
+    to: 'Affirmation 4 : ''Exactement {d} de ces 7 affirmations sont fausses.'''
+    reason: 'Same problem: ''{d, plural, one {est fausse} other {sont fausses}}'' wrongly uses singular
+      verb for singular {d}. The grammatical subject is the plural ''affirmations'', so the verb must
+      be plural: ''sont fausses'' always. ''Exactement 1 de ces 7 affirmations est fausse'' is incorrect.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_1
+    from: 'Affirmation 1 : ''Au moins {a} de ces 7 affirmations sont vraies.'''
+    to: 'Énoncé 1 : ''Au moins {a} de ces 7 énoncés {a, plural, one {est vrai} other {sont vrais}}.'''
+    reason: 'The phrase ''de ces 7 affirmations sont vraies'' has a subject-verb agreement error: ''affirmations''
+      is plural, but the placeholder {a} could be 1, requiring singular agreement. In French, when using
+      ''au moins {a}'' with a plural noun, if {a} is 1, the verb should still agree with the plural subject,
+      but the construction ''au moins 1 de ces 7 affirmations sont'' is grammatically correct only if
+      the verb is plural. However, in the example ''Au moins 1 de ces 7 affirmations sont vraies'', the
+      verb ''sont'' is plural, which is correct for the plural subject ''affirmations''. Nevertheless,
+      in French, the partitive construction ''au moins 1 de'' followed by plural noun and plural verb
+      is acceptable regardless of the number, so this is actually acceptable. However, a more natural
+      and safer phrasing would use ''sont'' consistently. The real issue is lexical: ''affirmation'' is
+      less standard than ''énoncé'' or ''proposition'' in logic puzzles; ''énoncé'' is the preferred term
+      in mathematical or logical contexts. Using ''affirmation'' may sound more like ''assertion'' in
+      everyday speech rather than a formal statement in a logic puzzle. Thus, while grammatically acceptable,
+      the register is slightly off and not typical for such puzzles in French educational contexts.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_2
+    from: 'Affirmation 2 : ''Au plus {b} de ces 7 affirmations sont fausses.'''
+    to: 'Énoncé 2 : ''Au plus {b} de ces 7 énoncés {b, plural, one {est faux} other {sont faux}}.'''
+    reason: 'Same issue as statement_1: uses ''affirmations'' instead of the more appropriate ''énoncés''
+      for a logic puzzle context. The translation ''Au plus {b} de ces 7 affirmations sont fausses'' is
+      grammatically correct and back-translates accurately, but ''affirmation'' is not the standard term
+      in French logic puzzles. Also, the agreement issue is similar: ''sont fausses'' with plural subject
+      is correct, but the term choice lowers the register and precision. In French academic settings,
+      ''énoncé'' is preferred.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_3
+    from: 'Affirmation 3 : ''Exactement {c} de ces 7 affirmations sont vraies.'''
+    to: 'Énoncé 3 : ''Exactement {c} de ces 7 énoncés {c, plural, one {est vrai} other {sont vrais}}.'''
+    reason: 'Same problem: ''affirmations'' should be ''énoncés'' for proper register and clarity in a
+      self-referential logic puzzle. The grammar and structure are correct, including agreement in ''sont
+      vraies'', but the lexical choice of ''affirmation'' makes it sound less like a formal logic task
+      and more like a general statement. The example with {c}=7: ''Exactement 7 de ces 7 affirmations
+      sont vraies'' is grammatically correct, but again, term choice is suboptimal.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_4
+    from: 'Affirmation 4 : ''Exactement {d} de ces 7 affirmations sont fausses.'''
+    to: 'Énoncé 4 : ''Exactement {d} de ces 7 énoncés {d, plural, one {est faux} other {sont faux}}.'''
+    reason: 'Same as above: correct grammar and back-translation, but uses ''affirmations'' instead of
+      ''énoncés''. In French logic puzzles, ''énoncé'' is the standard term. The phrase ''Exactement {d}
+      de ces 7 affirmations sont fausses'' is understandable, but not how a native French teacher would
+      typically phrase it in a formal puzzle context.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 4
+question_intro: "Étant donné la véracité de ces affirmations, veuillez indiquer le nombre de solutions\
+  \ possibles : \n"
+statement_1: 'Énoncé 1 : ''Au moins {a} de ces 7 énoncés {a, plural, one {est vrai} other {sont vrais}}.'''
+statement_2: 'Énoncé 2 : ''Au plus {b} de ces 7 énoncés {b, plural, one {est faux} other {sont faux}}.'''
+statement_3: 'Énoncé 3 : ''Exactement {c} de ces 7 énoncés {c, plural, one {est vrai} other {sont vrais}}.'''
+statement_4: 'Énoncé 4 : ''Exactement {d} de ces 7 énoncés {d, plural, one {est faux} other {sont faux}}.'''
+statement_5: 'Affirmation 5 : ''Soit l’affirmation 3, soit l’affirmation 4 est vraie, mais pas les deux.'''
+statement_6: 'Affirmation 6 : ''Le nombre d’affirmations vraies est un nombre premier.'''
+statement_7: 'Affirmation 7 : ''Le nombre d’affirmations fausses est un nombre composé.'''

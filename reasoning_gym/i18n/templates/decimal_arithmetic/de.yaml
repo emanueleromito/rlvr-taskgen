@@ -1,0 +1,75 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"runde kaufmännisch" implies rounding to a fixed number of decimal places (typically
+      two), not to a number of significant digits. This gives a wrong meaning compared to ''rounding half
+      up'' in the context of significant digits. Additionally, ''kaufmännisch runden'' is context-specific
+      and may mislead the solver into thinking about currency or fixed decimals, which conflicts with
+      the task''s requirement of significant digits.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Berechne den folgenden Ausdruck auf maximal {precision} signifikante Stellen, mit kaufmännischer
+      Rundung. Gib ausschließlich den Endwert an, wobei ein Dezimalpunkt zu verwenden ist.
+
+      {problem}'
+    to: 'Berechne den folgenden Ausdruck auf maximal {precision} signifikante Stellen und runde nach der
+      Regel "Runden zur nächstgelegenen Zahl, bei Gleichstand aufwärts". Antworte ausschließlich mit dem
+      endgültigen Wert, der einen Dezimalpunkt verwendet.
+
+      {problem}'
+    reason: The phrase "mit kaufmännischer Rundung" implies rounding to a fixed number of decimal places
+      (typically two), not rounding to significant digits. This conflicts with the instruction to round
+      to {precision} significant digits. The correct concept of 'rounding half up' is not accurately conveyed
+      by 'kaufmännische Rundung', which is a domain-specific term for financial rounding (to two decimal
+      places). Therefore, the meaning is incorrect. Additionally, 'Gib ausschließlich den Endwert an,
+      wobei ein Dezimalpunkt zu verwenden ist' is awkward and unnatural; a more natural phrasing would
+      be 'Gib nur den endgültigen Wert mit Dezimalpunkt an.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Berechne den folgenden Ausdruck auf maximal {precision} signifikante Stellen und runde nach
+      der Regel "Runden zur nächstgelegenen Zahl, bei Gleichstand aufwärts". Antworte ausschließlich mit
+      dem endgültigen Wert, der einen Dezimalpunkt verwendet.
+
+      {problem}'
+    to: 'Berechne den folgenden Ausdruck auf maximal {precision} signifikante Stellen und runde kaufmännisch.
+      Antworte ausschließlich mit dem endgültigen Wert.
+
+      {problem}'
+    reason: '"runde nach der Regel \"Runden zur nächstgelegenen Zahl, bei Gleichstand aufwärts\"" is unnecessarily
+      verbose and awkward; the standard term is "kaufmännisches Runden" or simply stating the rule more
+      concisely as "gerundet auf halbe Werte aufgerundet". Furthermore, "der einen Dezimalpunkt verwendet"
+      is grammatically incorrect when inserted into the sentence — it creates a relative clause that does
+      not agree in number or structure: ''der'' refers to ''Wert'' (masculine singular), but ''Dezimalpunkt''
+      is masculine too, yet the phrasing ''der einen Dezimalpunkt verwendet'' sounds unnatural and unidiomatic.
+      A natural version would be ''gegeben als Dezimalzahl mit Punkt als Dezimaltrennzeichen'' or similar.
+      The back-translation shows added detail not in the original ("using a decimal point" is not in the
+      English source instruction), making the German version more specific than the English, which violates
+      the requirement to preserve the same instruction. The original English does not explicitly say "using
+      a decimal point" in the instruction — it only implies it via the example notation. Thus, adding
+      it explicitly in the German instruction introduces a discrepancy.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Berechne den folgenden Ausdruck auf maximal {precision} signifikante Stellen und runde
+  kaufmännisch. Antworte ausschließlich mit dem endgültigen Wert.
+
+  {problem}'

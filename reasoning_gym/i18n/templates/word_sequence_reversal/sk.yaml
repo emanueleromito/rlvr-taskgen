@@ -1,0 +1,96 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Slovak draft contains a typo: ''čiarke'' should be ''čiarke'' -> wait, actually
+      ''čiarke'' is correct; but the real issue is in the English source being reflected incorrectly:
+      ''Provide you answer'' has a typo (should be ''your''), and while the Slovak draft correctly writes
+      ''Odpoveď uveďte'', which means ''Provide your answer'', the back-translation shows ''Provide the
+      answer'', which slightly weakens the ownership. However, the main problem is in the word ''čiarke''
+      — it is spelled correctly, but the phrase ''po každej čiarke nasleduje jedna medzera'' is slightly
+      unnatural. More naturally, Slovaks would say ''jedna medzera za každou čiarkou'' or ''medzera za
+      každou čiarkou''. The current phrasing is grammatical but awkward. Also, ''Otočte poradie týchto
+      slov'' is acceptable, but ''Obráťte poradie'' is more natural than ''Otočte''. ''Otočte'' is more
+      physical (like rotating an object), while ''Obráťte'' is preferred for reversing sequences. Thus,
+      ''Otočte'' is understandable but less precise in this context.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Riešte nasledujúci príklad.
+
+
+      Odpoveď uveďte vo forme zoznamu slov oddelených čiarkou s medzerou za ňou.
+
+
+      Otočte poradie slov v tomto zozname: {words}
+
+      '
+    to: 'Vyriešte nasledovnú úlohu.
+
+
+      Odpoveď uveďte ako zoznam slov oddelených čiarkou a medzerou.
+
+
+      Otočte poradie týchto slov: {words}'
+    reason: The phrase 'Odpoveď uveďte vo forme zoznamu slov oddelených čiarkou s medzerou za ňou' is
+      unnecessarily wordy and slightly unnatural. The back-translation shows 'followed by a space', but
+      the Slovak uses 's medzerou za ňou', which refers to the comma in a way that is grammatically awkward.
+      A more natural and precise phrasing would be 'oddelených čiarkou a medzerou' or 'čiarkou za ktorou
+      nasleduje medzera'. Additionally, 'riešte nasledujúci príklad' is a slight over-translation of 'solve
+      the following problem' — 'príklad' implies a math example, which may not fit all contexts. The phrase
+      'Otočte poradie slov v tomto zozname' is acceptable but 'zozname' with a definite article equivalent
+      ('tomto') may cause issues when the placeholder {words} is inserted, as it may lead to repetition
+      or awkwardness. The example shows 'alpha, beta, gamma' inserted directly, which works grammatically,
+      but the phrasing could be smoother. Also, the English original has a typo ('Provide you answer'),
+      which should be corrected in Slovak — the Slovak version correctly uses 'odpoveď', but the instruction
+      should reflect a corrected version ('Provide your answer').
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Vyriešte nasledovnú úlohu.
+
+
+      Odpoveď uveďte ako zoznam slov oddelených čiarkou a medzerou.
+
+
+      Otočte poradie týchto slov: {words}'
+    to: 'Vyriešte nasledovnú úlohu.
+
+
+      Odpoveď uveďte ako zoznam slov oddelených čiarkami, pričom po každej čiarke nasleduje jedna medzera.
+
+
+      Otočte poradie týchto slov: {words}'
+    reason: '"Odpoveď uveďte ako zoznam slov oddelených čiarkou a medzerou." translates to ''Provide the
+      answer as a list of words separated by comma and space.'' However, the original English specifies
+      ''a comma-separated list of words with one space after each comma'', which is more precise. The
+      Slovak version does not clearly convey that there must be exactly one space after *each* comma,
+      which is critical for machine-checking. This could lead to ambiguity. Additionally, ''čiarkou a
+      medzerou'' (comma and space) sounds like a single pair, not repeated after each comma. The correct
+      and natural phrasing should reflect the fixed format more accurately.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Vyriešte nasledovnú úlohu.
+
+
+  Odpoveď uveďte ako zoznam slov oddelených čiarkami, pričom po každej čiarke nasleduje jedna medzera.
+
+
+  Otočte poradie týchto slov: {words}'

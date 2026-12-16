@@ -1,0 +1,121 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'komadega eraldatud sõnad' is used twice in the Estonian draft, but
+      in the second instance it should be 'komaga eraldatud sõnade loend' or similar for naturalness and
+      agreement with the verb 'vasta'. More critically, the instruction 'vasta komadega eraldatud sõnadega'
+      ('respond with words separated by commas') is awkward and unidiomatic in Estonian. The correct phrasing
+      should be 'anna vastus kujul...' or 'esita vastus kujul...', as 'vasta' does not govern the elative
+      case properly here. Additionally, 'komadega eraldatud sõnad' is back-translated literally but sounds
+      unnatural in Estonian; the preferred phrasing would be 'sõnad, eraldatuna komadega' or better, 'komaga
+      eraldatud sõnad'. The example format also uses 'word_1, word_2, word_3' which is acceptable, but
+      the Estonian phrasing fails to mirror the natural instruction style a teacher would use.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: directions.ascending, directions.descending, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Sinu ülesanne on järjestada sõnad kasvavas või kahanevas järjekorras, kasutades ASCII/Unicode
+      järjestust.
+
+
+      Sinu vastus peab olema komaga eraldatud sõnade loend, näiteks word_1, word_2, word_3.
+
+
+      Järjesta need sõnad nüüd {direction} järjekorda (kasutades ASCII/Unicode järjestust) ja esita need
+      komaga eraldatud loendina: {words}
+
+      '
+    to: 'Sinu ülesanne on järjestada sõnad kasvavas või kahanevas järjekorras, kasutades ASCII/Unicode
+      järjestust.
+
+
+      Vastus peab olema komaga eraldatud sõnade loend, näiteks word_1, word_2, word_3.
+
+
+      Järjesta need sõnad nüüd {direction} järjekorras (kasutades ASCII/Unicode järjestust) ja anna vastus
+      komaga eraldatud loendina: {words}'
+    reason: The Estonian draft uses 'järjesta ... sõnad nüüd {direction} järjekorda', which is ungrammatical.
+      The correct case form after 'järjesta' should be the inessive ('kasvavasse järjekorda', 'kahanevasse
+      järjekorda'), but the phrase '{direction} järjekorda' combines a noun form ('järjekorda') with an
+      adjective in the inessive, creating a case agreement error. It should be 'kasvavas järjekorras'
+      or 'kahanevas järjekorras' to match natural Estonian syntax. The current form 'kasvavasse järjekorda'
+      incorrectly mixes illative with partitive. Also, 'esita need komaga eraldatud loendina' is awkward;
+      'anna vastus kujul' or 'väljasta loendina' would be more natural. The back-translation shows 'into
+      {direction} order', but Estonian does not use 'into' with this verb and case construction correctly
+      here.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: directions.ascending
+    from: kasvavasse
+    to: kasvavas
+    reason: The form 'kasvavasse' is the illative case of 'kasvav', but in the context of 'järjesta ...
+      {direction} järjekorda', it creates a case conflict. The correct phrasing should use the inessive
+      'kasvavas' to agree with 'järjekorras'. 'Kasvavasse' is grammatically incorrect in this construction.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: directions.descending
+    from: kahanevasse
+    to: kahanevas
+    reason: The form 'kahanevasse' is the illative case of 'kahanev', but like 'kasvavasse', it incorrectly
+      attempts to combine with 'järjekorda', creating a case mismatch. The correct form should be the
+      inessive 'kahanevas' to match 'järjekorras'. Thus, 'kahanevasse' is grammatically incorrect in this
+      context.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Sinu ülesanne on järjestada sõnad kasvavas või kahanevas järjekorras, kasutades ASCII/Unicode
+      järjestust.
+
+
+      Vastus peab olema komaga eraldatud sõnade loend, näiteks word_1, word_2, word_3.
+
+
+      Järjesta need sõnad nüüd {direction} järjekorras (kasutades ASCII/Unicode järjestust) ja anna vastus
+      komaga eraldatud loendina: {words}'
+    to: 'Sinu ülesanne on järjestada sõnad kasvavas või kahanevas järjekorras, kasutades ASCII/Unicode
+      järjestust.
+
+
+      Väljund peaks olema komadega eraldatud sõnad, näiteks word_1, word_2, word_3.
+
+
+      Järjesta need sõnad nüüd {direction} järjekorras (ASCII/Unicode järjestust kasutades) ja vasta komadega
+      eraldatud sõnadega: {words}'
+    reason: 'The phrase ''komaga eraldatud sõnade loend'' is unnecessarily wordy and unnatural in Estonian.
+      More natural would be ''sõnad, eraldatud komaga'' or simply ''komaga eraldatud sõnad''. Also, ''anna
+      vastus komaga eraldatud loendina'' is awkward; better: ''vasta komaga eraldatud sõnadega''. The
+      example structure is grammatical but the phrasing feels translated and stilted. The back-translation
+      shows fidelity in meaning, but the Estonian does not read as naturally as a teacher would write.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Sinu ülesanne on järjestada sõnad kasvavas või kahanevas järjekorras, kasutades ASCII/Unicode
+  järjestust.
+
+
+  Väljund peaks olema komadega eraldatud sõnad, näiteks word_1, word_2, word_3.
+
+
+  Järjesta need sõnad nüüd {direction} järjekorras (ASCII/Unicode järjestust kasutades) ja vasta komadega
+  eraldatud sõnadega: {words}'
+directions:
+  ascending: kasvavas
+  descending: kahanevas

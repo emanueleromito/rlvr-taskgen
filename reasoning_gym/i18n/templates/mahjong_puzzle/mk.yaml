@@ -1,0 +1,119 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    round_template: The word order 'карта {add}' is unnatural in Macedonian; it should be '{add} карта'
+      to match the natural adjective-noun order. The current form incorrectly places the noun before the
+      letter, which disrupts grammatical agreement and sounds unnatural.
+    article_a: The translation 'еден' means 'one', not the indefinite article 'a'. Macedonian does not
+      have indefinite articles, so using 'еден' here is misleading and incorrect in context. The slot
+      should be empty or a placeholder, as per instruction.
+    article_an: 'Same issue as ''article_a'': ''еден'' is not an indefinite article in Macedonian and
+      should not be used. The language does not require articles, so these slots should be empty strings.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: article_a, article_an.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_a
+    from: ''
+    to: една
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_an
+    from: ''
+    to: една
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: 'Круг {round}: Додадете {add_article} карта {add} и отстранете {remove_article} карта {remove}.'
+    to: 'Круг {round}: Додадете карта {add} и отстранете карта {remove}.'
+    reason: The Macedonian draft 'Додадете {add_article} карта {add}' has incorrect word order and grammatical
+      case. In Macedonian, the correct form should be 'додадете карта {add}' or 'додадете {add} карта'
+      (with the letter in the correct case). The current form places the article placeholder {add_article}
+      before 'карта', which is unnatural and ungrammatical in Macedonian. Macedonian does not use indefinite
+      articles, so including {add_article} and {remove_article} as separate words before 'карта' is incorrect.
+      Even if these are meant to be empty, their placement creates a malformed sentence. The structure
+      should not insert a placeholder for 'a/an' in this position.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: round_template
+    from: 'Круг {round}: Додадете карта {add} и отстранете карта {remove}.'
+    to: 'Круг {round}: Додадете {add_article} карта {add} и отстранете {remove_article} карта {remove}.'
+    reason: placeholders ['add', 'remove', 'round'] != English ['add', 'add_article', 'remove', 'remove_article',
+      'round'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: article_a
+    from: една
+    to: еден
+    reason: The Macedonian word 'една' means 'one', not 'a'. The translation should be 'еден' for masculine
+      or 'едно' for neuter to match the English indefinite article 'a'. Using 'една' (feminine form) is
+      incorrect and does not correspond to the function of the English 'a' in this context, especially
+      since it's used before capital letters (e.g., 'a B'), which have no inherent gender in Macedonian.
+      The use of 'една' for both 'a' and 'an' leads to incorrect grammar and register.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: article_an
+    from: една
+    to: еден
+    reason: The Macedonian word 'една' is used again, but 'an' should also translate to 'еден' or 'едно'
+      depending on gender, not 'една'. The distinction between 'a' and 'an' in English is phonetic, but
+      Macedonian does not use different forms for 'a' vs 'an'. However, the correct translation for both
+      should be the same form of the indefinite article, either 'еден', 'една', or 'едно', depending on
+      the noun. Since the following word is a capital letter (treated as feminine or common noun in Macedonian),
+      even then 'една' is not the right choice because letters are typically treated as feminine, but
+      the standard way to say 'a B' in Macedonian would be 'еден Б' (using masculine) due to phonetic
+      reasons. The consistent use of 'една' is grammatically incorrect and unnatural.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 3
+question_template: 'Имате неколку карти со букви, а правилата на играта се следниве:
+
+  1. На почетокот имате 13 карти.
+
+  2. Секој пат се додава една нова карта, се одредува резултат, а потоа се отстранува една карта.
+
+  3. Ако во рацете имате две исти карти и ново додадената карта е иста како тие две, резултатот е „Peng“.
+
+  4. Ако во рацете имате две карти со кои новата карта може да формира последователен редослед на букви,
+  резултатот е „Chi“. Пример: ABC, BCD, CDE итн.
+
+  5. Ако новата карта не ги исполнува условите од точките 3 и 4, резултатот е „Pass“.
+
+  6. „Peng“ има предност пред „Chi“.
+
+  7. Картата што се отстранува не влијае на одредувањето на резултатот во тековниот круг.
+
+
+  Вашиот одговор треба да биде еден од следниве: Peng, Chi или Pass (без наводници).
+
+
+  Со почетни карти {cards}, кој е резултатот по извршувањето на следните кругови:
+
+  {operations}
+
+  '
+round_template: 'Круг {round}: Додадете {add_article} карта {add} и отстранете {remove_article} карта
+  {remove}.'
+article_a: еден
+article_an: еден

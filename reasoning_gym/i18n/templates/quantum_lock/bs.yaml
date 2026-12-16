@@ -1,0 +1,103 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], state_green.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Pred vama se nalaze nekoliko dugmadi, svjetlo i broj. Svaki put kada pritisnete dugme, svjetlo
+      će se prebacivati između crvene i zelene boje. Svako dugme izvršava matematičku operaciju nad brojem,
+      ali operacija može zavisiti od stanja svjetla.
+
+      Morate pritisnuti najkraći ispravan niz dugmadi kako biste dostigli ciljnu vrijednost. Vaš odgovor
+      treba biti niz dugmadi odvojenih znakom ''→'', na primjer: A → B → C
+
+
+      Početak: {initial_value} ({initial_state})
+
+      Cilj: {target_value}
+
+      Dugmad:
+
+      {buttons}'
+    to: 'Pred vama se nalaze nekoliko dugmadi, svjetlo i broj. Svaki put kada pritisnete dugme, svjetlo
+      će se prebacivati između crvenog i zelenog. Svako dugme izvršava matematičku operaciju nad brojem,
+      ali operacija može zavisiti od stanja svjetla.
+
+      Morate pritisnuti najkraći ispravan niz dugmadi kako biste dostigli ciljnu vrijednost. Vaš odgovor
+      treba biti niz dugmadi odvojenih znakom ''→'', na primjer: A → B → C
+
+
+      Početak: {initial_value} ({initial_state})
+
+      Cilj: {target_value}
+
+      Dugmad:
+
+      {buttons}'
+    reason: 'The back-translation shows ''crveno'' and ''zelene'' as color words, but in the Bosnian draft,
+      ''crvene'' and ''zelene'' are used in the phrase ''između crvene i zelene boje'' — here, ''crvene''
+      is feminine genitive singular, while ''crveno'' is neuter nominative. The color name must be consistent
+      in gender and case with how it''s used elsewhere. In the example, ''crveno'' (neuter) is used in
+      parentheses: (crveno), which matches the state_red value. However, in the main text, ''crvene''
+      (feminine) is used, which mismatches. The phrase ''crvene i zelene boje'' uses feminine adjectives,
+      implying ''boja'' (feminine), but ''svjetlo'' is neuter, so the adjectives should agree with ''svjetlo'',
+      not ''boje''. This creates a gender and case agreement error. Correct form should be ''crveno i
+      zeleno'' (neuter) to match ''svjetlo''. Also, ''nekoliko dugmadi'' is grammatically incorrect; ''dugmad''
+      is plural neuter, and ''nekoliko'' requires genitive plural — correct is ''nekoliko dugmadi'' (which
+      is actually correct), but ''dugmadi'' is acceptable in colloquial use, though ''dugmadi'' as a plural
+      of ''dugme'' is non-standard; standard plural is ''dugmad''. However, ''dugmadi'' is a common dialectal
+      variant. More critically, ''najkraći ispravan niz dugmadi'' uses masculine ''najkraći'' with neuter
+      ''dugmad'' — should be ''najkraći'' (masc) only if modifying a masculine noun; here, ''niz'' is
+      masculine, so ''najkraći'' is correct because it modifies ''niz'', not ''dugmadi''. So that part
+      is acceptable. Main issue: gender mismatch in color adjectives.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_green
+    from: zelena
+    to: zeleno
+    reason: '''zelena'' is feminine, but ''svjetlo'' is neuter and requires neuter adjective form ''zeleno''.
+      Using ''zelena'' causes gender disagreement when used in context like ''svjetlo zelena'' or in the
+      template ''(kada je svjetlo zelena)'' — incorrect. Must be ''zeleno''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Pred vama se nalaze nekoliko dugmadi, svjetlo i broj. Svaki put kada pritisnete dugme, svjetlo će se
+  prebacivati između crvenog i zelenog. Svako dugme izvršava matematičku operaciju nad brojem, ali operacija
+  može zavisiti od stanja svjetla.
+
+  Morate pritisnuti najkraći ispravan niz dugmadi kako biste dostigli ciljnu vrijednost. Vaš odgovor treba
+  biti niz dugmadi odvojenih znakom ''→'', na primjer: A → B → C
+
+
+  Početak: {initial_value} ({initial_state})
+
+  Cilj: {target_value}
+
+  Dugmad:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (kada je svjetlo {state})'
+operation_add: Dodaj
+operation_subtract: Oduzmi
+operation_multiply: Pomnoži
+state_red: crveno
+state_green: zeleno
+state_any: bilo koje

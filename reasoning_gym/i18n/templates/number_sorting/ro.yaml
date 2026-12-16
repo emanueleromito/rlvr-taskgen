@@ -1,0 +1,102 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Ordonați aceste numere în ordine {direction}: {numbers}
+
+      Urmați instrucțiunile de mai jos:
+
+      ## 1. Răspunsul trebuie să fie o listă de numere. În loc să scrieți răspunsul sub forma -69, -13,
+      1, 7, 11, 43, 59, 61, folosiți [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Convertiți toate numerele din parantezele pătrate în șiruri de caractere. De exemplu, [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      Notă: Numerele folosesc punctul zecimal.
+
+      '
+    to: 'Sortați aceste numere în ordine {direction}: {numbers}
+
+      Urmați instrucțiunile de mai jos:
+
+      ## 1. Răspunsul trebuie să fie o listă de numere. În loc să scrieți răspunsul sub forma -69, -13,
+      1, 7, 11, 43, 59, 61, folosiți [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Toate numerele din parantezele pătrate trebuie să fie șiruri de caractere. De exemplu, [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: 'Added ''Notă: Numerele folosesc punctul zecimal.'' which is not in the original and changes
+      the instruction by adding new information. The original does not include this note, so including
+      it alters the task presentation.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Sortați aceste numere în ordine {direction}: {numbers}
+
+      Urmați instrucțiunile de mai jos:
+
+      ## 1. Răspunsul trebuie să fie o listă de numere. În loc să scrieți răspunsul sub forma -69, -13,
+      1, 7, 11, 43, 59, 61, folosiți [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Toate numerele din parantezele pătrate trebuie să fie șiruri de caractere. De exemplu, [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Sortați aceste numere în ordine {direction}: {numbers}
+
+      Urmați instrucțiunile de mai jos:
+
+      ## 1. Răspunsul trebuie să fie o listă în format Python, cu numerele reprezentate ca șiruri de caractere.
+      De exemplu, în loc să scrieți răspunsul sub forma -69, -13, 1, 7, 11, 43, 59, 61, folosiți [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']. Numerele utilizează punctul zecimal.
+
+      ## 2. Toate elementele din listă trebuie să fie șiruri de caractere. De exemplu, [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: 'The Romanian draft uses ''parantezele pătrate'' (square brackets) in points ##2, but the
+      example shows Python-style list syntax which is not literally ''brackets''. While understandable,
+      the term ''paranteze pătrate'' may be misleading because in programming contexts, these are typically
+      called ''liste'' or described as ''formatul de listă Python''. However, the main issue is in point
+      ##1: ''Răspunsul trebuie să fie o listă de numere'' incorrectly suggests the answer is a list of
+      numbers, while the required format is a list of *strings*. This contradicts the instruction''s own
+      example and the technical requirement. The correct phrasing should emphasize that numbers must be
+      represented as strings in a list. Therefore, the instruction misrepresents the data type, leading
+      to potential confusion.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Sortați aceste numere în ordine {direction}: {numbers}
+
+  Urmați instrucțiunile de mai jos:
+
+  ## 1. Răspunsul trebuie să fie o listă în format Python, cu numerele reprezentate ca șiruri de caractere.
+  De exemplu, în loc să scrieți răspunsul sub forma -69, -13, 1, 7, 11, 43, 59, 61, folosiți [''-69'',
+  ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']. Numerele utilizează punctul zecimal.
+
+  ## 2. Toate elementele din listă trebuie să fie șiruri de caractere. De exemplu, [''-69'', ''-13'',
+  ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  '
+direction_ascending: crescătoare
+direction_descending: descrescătoare

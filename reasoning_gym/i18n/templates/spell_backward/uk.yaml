@@ -1,0 +1,42 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Запишіть це слово навпаки (приклад: дім -> мі́д): {word}} few {Запишіть це
+      слово навпаки (приклад: дім -> мі́д): {word}} many {Запишіть це слово навпаки (приклад: дім -> мі́д):
+      {word}} other {Запишіть це слово навпаки (приклад: дім -> мі́д): {word}}}'
+    to: 'Запишіть це слово у зворотному порядку (приклад: дім -> мі́д): {word}'
+    reason: placeholders ['n', 'word'] != English ['word'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Запишіть це слово у зворотному порядку (приклад: дім -> мі́д): {word}'
+    to: 'Напишіть це слово у зворотному порядку (приклад: дім -> мід): {word}'
+    reason: The example 'дім -> мі́д' is incorrect because the reversal of 'дім' should be 'мід' without
+      an acute accent on the 'і'. The original word 'дім' does not have an accent on the 'і', so adding
+      one in the reversed form introduces a diacritic that wasn't present. The correct reversal is 'мід'
+      (without accent). This makes the example inaccurate in terms of diacritics, violating the instruction
+      to 'keep every accent and diacritic' — in this case, it incorrectly adds one.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Напишіть це слово у зворотному порядку (приклад: дім -> мід): {word}'

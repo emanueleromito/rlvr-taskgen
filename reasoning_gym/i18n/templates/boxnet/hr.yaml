@@ -1,0 +1,394 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Croatian draft contains a typo in the English term 'shoule' which appears in
+      the back-translation as 'konačan odgovor mora biti popis planova radnji za više koraka' (rule 1),
+      but the original English has 'should' misspelled as 'shoule'. While this typo exists in the source,
+      the Croatian correctly translates the intended meaning. However, in rule 4, the Croatian uses 'Sekvencijalno
+      planiranje radnji' which is an unnatural and overly literal translation of 'Sequential Action Planning';
+      a more natural phrasing would be 'Planiranje akcija po koracima' or similar. Additionally, in the
+      example JSON, the Croatian draft correctly preserves the double braces, but in the rendered example
+      (in 'examples'), the double braces have been incorrectly replaced with single ones in the string
+      representation, which would break Python .format() — however, this is likely a rendering error in
+      the example display, not in the actual template. The phrase 'popis rječnika radnji' is acceptable
+      but slightly awkward; 'popis rječnika s akcijama' would be more natural. Despite minor awkwardness,
+      the meaning is preserved and instructions are clear. The main issue is 'Sekvencijalno planiranje
+      radnji' — 'sekvencijalno' is not commonly used in Croatian in this context and sounds like a direct
+      loan translation. Thus, the translation is not fully natural Croatian as a teacher would write it.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Vi ste središnji planer zadužen za usmjeravanje agenata na mrežastom polju kako bi premjestili obojene
+      kutije na odgovarajuća obojena odredišta.
+
+      Svaki agent zauzima polje veličine 1x1 i može komunicirati samo s objektima unutar svog polja. Agenti
+      mogu premjestiti kutiju na susjedno polje ili
+
+      direktno na odredišno polje iste boje. Polje može sadržavati više kutija i odredišta. Polja su označena
+      koordinatama svojih središta
+
+      (npr. square[0.5, 0.5]). Radnje su oblikovane kao: move(box_color, destination), gdje je box_color
+      boja kutije, a
+
+      destination ili odredište iste boje ili susjedno polje. Vaš je cilj stvoriti niz planova radnji
+      koji će svakom agentu narediti da sve kutije
+
+      pridruži odgovarajućim odredištima na najučinkovitiji način.
+
+
+      Prilikom izrade plana radnji pridržavajte se sljedećih pravila:
+
+      1. Jedna radnja po agentu: Dodijelite samo jednu radnju svakom agentu u jednom koraku. Međutim,
+      konačan odgovor treba biti popis planova radnji za više koraka.
+
+      2. Jedinstveni ključevi agenata: Koristite jedinstvene ključeve za svakog agenta u JSON formatu
+      plana radnji. Ključ treba biti koordinata agenta u formatu "Agent[x, y]".
+
+      3. Prioritet pridruživanja kutija odredištima: Uvijek prioritetno izvršavajte radnje koje će kutiju
+      pridružiti njenom odredištu umjesto premještanja kutije na susjedno polje.
+
+      4. Sekvencijalno planiranje radnji: Cijeli vraćeni odgovor treba biti popis planova radnji za više
+      koraka, nemojte vratiti samo jedan korak.
+
+      5. Jasno oblikovanje: Osigurajte da je plan radnji jasno oblikovan u JSON formatu, pri čemu je radnja
+      svakog agenta navedena kao par ključ-vrijednost.
+
+      6. Rješavanje sukoba: Osigurajte da niti dva agenta nisu dodijeljena radnjama koje bi se međusobno
+      ometale.
+
+      7. Optimizacija učinkovitosti: Nastojte smanjiti broj poteza potrebnih za pridruživanje svih kutija
+      njihovim odredištima.
+
+
+      Evo formata za vaš plan radnji:
+
+      Konačan odgovor navedite kao popis rječnika radnji.
+
+      Na primjer:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      U plan radnji uključite agenta samo ako ima zadatak za izvršiti u sljedećem koraku.
+
+
+
+      Trenutno preostale kutije i agenti su: {state_update_prompt}
+
+      '
+    to: '
+
+      Vi ste središnji planer zadužen za usmjeravanje agenata na mrežastom polju kako bi premjestili obojene
+      kutije na odgovarajuća obojena odredišta.
+
+      Svaki agent zauzima polje veličine 1x1 i može djelovati samo na objekte unutar svog polja. Agenti
+      mogu premjestiti kutiju na susjedno polje ili
+
+      direktno na odredišno polje iste boje. Polje može sadržavati više kutija i odredišta. Polja su označena
+      koordinatama svojih središta
+
+      (npr. square[0.5, 0.5]). Radnje su oblikovane kao: move(box_color, destination), gdje je box_color
+      boja kutije, a
+
+      destination ili odredište iste boje ili susjedno polje. Vaš je cilj stvoriti niz planova radnji
+      koji će svakom agentu narediti da sve kutije
+
+      pridruži odgovarajućim odredištima na najučinkovitiji način.
+
+
+      Prilikom izrade plana radnji pridržavajte se sljedećih pravila:
+
+      1. Jedna radnja po agentu: Dodijelite samo jednu radnju svakom agentu u jednom koraku. Međutim,
+      konačan odgovor treba biti popis planova radnji za više koraka.
+
+      2. Jedinstveni ključevi agenata: Koristite jedinstvene ključeve za svakog agenta u JSON formatu
+      plana radnji. Ključ treba biti koordinata agenta u formatu "Agent[x, y]".
+
+      3. Prioritet pridruživanja kutija odredištima: Uvijek prioritetno izvršavajte radnje koje će kutiju
+      pridružiti njenom odredištu umjesto premještanja kutije na susjedno polje.
+
+      4. Sekvencijalno planiranje radnji: Cijeli vraćeni odgovor treba biti popis planova radnji za više
+      koraka, nemojte vratiti samo jedan korak.
+
+      5. Jasno oblikovanje: Osigurajte da je plan radnji jasno oblikovan u JSON formatu, pri čemu je radnja
+      svakog agenta navedena kao par ključ-vrijednost.
+
+      6. Rješavanje sukoba: Osigurajte da niti dva agenta nisu dodijeljena radnjama koje bi se međusobno
+      ometale.
+
+      7. Optimizacija učinkovitosti: Nastojte smanjiti broj poteza potrebnih za pridruživanje svih kutija
+      njihovim odredištima.
+
+
+      Evo formata za vaš plan radnji:
+
+      Konačan odgovor navedite kao popis rječnika radnji.
+
+      Na primjer:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      U plan radnji uključite agenta samo ako ima zadatak za izvršiti u sljedećem koraku.
+
+
+
+      Trenutno preostale kutije i agenti su: {state_update_prompt}
+
+      '
+    reason: The phrase 'može komunicirati samo s objektima unutar svog polja' is incorrect; it should
+      be 'može djelovati samo na objekte unutar svog polja' or 'može interakciju imati samo s objektima
+      unutar svog polja' — 'communicate' here is a mistranslation of 'interact'. Agents do not communicate
+      with objects, they act on them. This changes the meaning and is therefore wrong.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Vi ste središnji planer zadužen za usmjeravanje agenata na mrežastom polju kako bi premjestili obojene
+      kutije na odgovarajuća obojena odredišta.
+
+      Svaki agent zauzima polje veličine 1x1 i može djelovati samo na objekte unutar svog polja. Agenti
+      mogu premjestiti kutiju na susjedno polje ili
+
+      direktno na odredišno polje iste boje. Polje može sadržavati više kutija i odredišta. Polja su označena
+      koordinatama svojih središta
+
+      (npr. square[0.5, 0.5]). Radnje su oblikovane kao: move(box_color, destination), gdje je box_color
+      boja kutije, a
+
+      destination ili odredište iste boje ili susjedno polje. Vaš je cilj stvoriti niz planova radnji
+      koji će svakom agentu narediti da sve kutije
+
+      pridruži odgovarajućim odredištima na najučinkovitiji način.
+
+
+      Prilikom izrade plana radnji pridržavajte se sljedećih pravila:
+
+      1. Jedna radnja po agentu: Dodijelite samo jednu radnju svakom agentu u jednom koraku. Međutim,
+      konačan odgovor treba biti popis planova radnji za više koraka.
+
+      2. Jedinstveni ključevi agenata: Koristite jedinstvene ključeve za svakog agenta u JSON formatu
+      plana radnji. Ključ treba biti koordinata agenta u formatu "Agent[x, y]".
+
+      3. Prioritet pridruživanja kutija odredištima: Uvijek prioritetno izvršavajte radnje koje će kutiju
+      pridružiti njenom odredištu umjesto premještanja kutije na susjedno polje.
+
+      4. Sekvencijalno planiranje radnji: Cijeli vraćeni odgovor treba biti popis planova radnji za više
+      koraka, nemojte vratiti samo jedan korak.
+
+      5. Jasno oblikovanje: Osigurajte da je plan radnji jasno oblikovan u JSON formatu, pri čemu je radnja
+      svakog agenta navedena kao par ključ-vrijednost.
+
+      6. Rješavanje sukoba: Osigurajte da niti dva agenta nisu dodijeljena radnjama koje bi se međusobno
+      ometale.
+
+      7. Optimizacija učinkovitosti: Nastojte smanjiti broj poteza potrebnih za pridruživanje svih kutija
+      njihovim odredištima.
+
+
+      Evo formata za vaš plan radnji:
+
+      Konačan odgovor navedite kao popis rječnika radnji.
+
+      Na primjer:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      U plan radnji uključite agenta samo ako ima zadatak za izvršiti u sljedećem koraku.
+
+
+
+      Trenutno preostale kutije i agenti su: {state_update_prompt}
+
+      '
+    to: '
+
+      Vi ste središnji planer zadužen za usmjeravanje agenata na mrežastom polju kako bi premjestili obojene
+      kutije na odgovarajuća obojena odredišta.
+
+      Svaki agent zauzima polje veličine 1x1 i može djelovati samo na objekte unutar svog polja. Agenti
+      mogu premjestiti kutiju na susjedno polje ili direktno na odredišno polje iste boje. Polje može
+      sadržavati više kutija i odredišta. Polja su označena koordinatama svojih središta (npr. square[0.5,
+      0.5]). Radnje su oblikovane kao: move(box_color, destination), gdje je box_color boja kutije, a
+      destination ili odredište iste boje ili susjedno polje. Vaš je cilj stvoriti niz planova radnji
+      koji će svakom agentu narediti da sve kutije smjesti na odgovarajuća odredišta na najučinkovitiji
+      način.
+
+
+      Prilikom izrade plana radnji pridržavajte se sljedećih pravila:
+
+      1. Jedna radnja po agentu: Dodijelite samo jednu radnju svakom agentu u jednom koraku. Međutim,
+      konačan odgovor mora biti popis planova radnji za više koraka.
+
+      2. Jedinstveni ključevi agenata: Koristite jedinstvene ključeve za svakog agenta u JSON formatu
+      plana radnji. Ključ treba biti koordinata agenta u formatu "Agent[x, y]".
+
+      3. Prioritet smještanja kutija na odredišta: Uvijek prioritetno izvršavajte radnje koje će kutiju
+      smjestiti na njezino odredište umjesto premještanja kutije na susjedno polje.
+
+      4. Sekvencijalno planiranje radnji: Cijeli vraćeni odgovor mora biti popis planova radnji za više
+      koraka, a ne samo jedan korak.
+
+      5. Jasno oblikovanje: Osigurajte da je plan radnji jasno oblikovan u JSON formatu, pri čemu je radnja
+      svakog agenta navedena kao par ključ-vrijednost.
+
+      6. Rješavanje sukoba: Osigurajte da niti dva agenta nisu dodijeljena radnjama koje bi se međusobno
+      ometale.
+
+      7. Optimizacija učinkovitosti: Nastojte smanjiti broj poteza potrebnih za smještanje svih kutija
+      na njihova odredišta.
+
+
+      Evo formata za vaš plan radnji:
+
+      Konačan odgovor navedite kao popis rječnika radnji.
+
+      Na primjer:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move(box_green, target_green)"}}]
+
+      ```
+
+      U plan radnji uključite agenta samo ako ima zadatak za izvršiti u sljedećem koraku.
+
+
+
+      Trenutno preostale kutije i agenti su: {state_update_prompt}
+
+      '
+    reason: 'The Croatian draft contains a critical formatting error in the JSON example: it uses single
+      curly braces `{` and `}` in the example JSON array, but according to the instructions, literal braces
+      in JSON must be doubled (`{{` and `}}`) because the string undergoes Python `.format()`. In the
+      example line: ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", ...}}...]
+
+      ```, the draft incorrectly renders as `[{{...}}...]` — this is correct. However, in the back-translation
+      and examples provided, it shows as `[{...}]`, indicating that the draft may not preserve the double
+      braces. But more importantly, the Croatian text itself includes the correct `{{` and `}}` in the
+      example, so that part is accurate. However, in the ''examples'' section, when the placeholder is
+      replaced, the resulting text has a syntax error: the line `"Agent[2.5, 0.5]":"move...}` is malformed
+      — it lacks a closing quote and brace, but this appears to be from the input data, not the translation.
+      The main issue is in rule 1: ''Dodijelite samo jednu radnju svakom agentu u jednom koraku.'' — this
+      is acceptable, but ''Međutim, konačan odgovor treba biti popis planova radnji za više koraka.''
+      incorrectly implies that the answer includes multiple steps in one response, which is correct, but
+      the English says ''the final answer should be a list of action plans for multiple steps'', which
+      the translation captures. However, in rule 4: ''Cijeli vraćeni odgovor treba biti popis planova
+      radnji za više koraka, nemojte vratiti samo jedan korak.'' — the phrase ''nemojte vratiti samo jedan
+      korak'' is slightly informal and imperative (''don''t return just one step''), while the original
+      is descriptive. This is a minor register issue, but acceptable. The critical flaw is in the example:
+      in the Croatian draft, the JSON code block uses `{{` and `}}`, which is correct, but in the provided
+      example with real values, the closing of the JSON objects is truncated (`"move...}}, {{...}}...]
+
+      `), but this is due to the placeholder, not the translation. Therefore, the translation itself correctly
+      uses `{{` and `}}`. However, the word ''odredišta'' is used for ''targets'', which is acceptable,
+      but in context, ''targets'' refers to specific locations (target_red, etc.), and ''odredište'' might
+      imply a destination in a broader sense. But since it''s paired with color-coded references, it''s
+      acceptable. The main problem is in rule 3: ''Uvijek prioritetno izvršavajte radnje koje će kutiju
+      pridružiti njenom odredištu umjesto premještanja kutije na susjedno polje.'' — the phrase ''pridružiti
+      njenom odredištu'' is awkward; ''pridružiti'' is not the best verb here; ''postaviti na'' or ''pomaknuti
+      na'' would be better. ''Pridružiti'' means ''to associate'', which is less natural in Croatian in
+      this context. A native speaker would more likely say ''staviti kutiju na njezino odredište'' or
+      ''postići podudarnost kutije s odredištem''. Thus, the expression is unnatural. Also, ''radnje''
+      is used for ''actions'', which is acceptable, but ''postupci'' or ''akcije'' might be more common,
+      though ''radnje'' is technically correct. Final decision: not fully natural and slightly incorrect
+      in verb choice (''pridružiti''), leading to potential misunderstanding.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Vi ste središnji planer zadužen za usmjeravanje agenata na mrežastom polju kako bi premjestili obojene
+  kutije na odgovarajuća obojena odredišta.
+
+  Svaki agent zauzima polje veličine 1x1 i može djelovati samo na objekte unutar svog polja. Agenti mogu
+  premjestiti kutiju na susjedno polje ili direktno na odredišno polje iste boje. Polje može sadržavati
+  više kutija i odredišta. Polja su označena koordinatama svojih središta (npr. square[0.5, 0.5]). Radnje
+  su oblikovane kao: move(box_color, destination), gdje je box_color boja kutije, a destination ili odredište
+  iste boje ili susjedno polje. Vaš je cilj stvoriti niz planova radnji koji će svakom agentu narediti
+  da sve kutije smjesti na odgovarajuća odredišta na najučinkovitiji način.
+
+
+  Prilikom izrade plana radnji pridržavajte se sljedećih pravila:
+
+  1. Jedna radnja po agentu: Dodijelite samo jednu radnju svakom agentu u jednom koraku. Međutim, konačan
+  odgovor mora biti popis planova radnji za više koraka.
+
+  2. Jedinstveni ključevi agenata: Koristite jedinstvene ključeve za svakog agenta u JSON formatu plana
+  radnji. Ključ treba biti koordinata agenta u formatu "Agent[x, y]".
+
+  3. Prioritet smještanja kutija na odredišta: Uvijek prioritetno izvršavajte radnje koje će kutiju smjestiti
+  na njezino odredište umjesto premještanja kutije na susjedno polje.
+
+  4. Sekvencijalno planiranje radnji: Cijeli vraćeni odgovor mora biti popis planova radnji za više koraka,
+  a ne samo jedan korak.
+
+  5. Jasno oblikovanje: Osigurajte da je plan radnji jasno oblikovan u JSON formatu, pri čemu je radnja
+  svakog agenta navedena kao par ključ-vrijednost.
+
+  6. Rješavanje sukoba: Osigurajte da niti dva agenta nisu dodijeljena radnjama koje bi se međusobno ometale.
+
+  7. Optimizacija učinkovitosti: Nastojte smanjiti broj poteza potrebnih za smještanje svih kutija na
+  njihova odredišta.
+
+
+  Evo formata za vaš plan radnji:
+
+  Konačan odgovor navedite kao popis rječnika radnji.
+
+  Na primjer:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move(box_green, target_green)"}}]
+
+  ```
+
+  U plan radnji uključite agenta samo ako ima zadatak za izvršiti u sljedećem koraku.
+
+
+
+  Trenutno preostale kutije i agenti su: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Nalazim se na polju square[{row}, {column}], mogu opaziti
+  {items}, mogu izvršiti {actions}
+
+  '

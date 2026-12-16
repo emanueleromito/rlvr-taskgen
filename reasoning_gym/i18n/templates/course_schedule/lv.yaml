@@ -1,0 +1,71 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{num_courses, plural, zero {} one {Jums jāapgūst kopā # kurss, kas apzīmēts no 0 līdz {last_index}.}
+      other {Jums jāapgūst kopā # kursi, kas apzīmēti no 0 līdz {last_index}.}}
+
+
+      Jums dots priekšnoteikumu saraksts, kur prerequisites[i] = (a_i, b_i) norāda, ka vispirms jāapgūst
+      kurss b_i, lai varētu apgūt kursu a_i:
+
+      {prerequisites}
+
+
+      Atgrieziet True, ja ir iespējams apgūt visus kursus, ņemot vērā priekšnoteikumus, vai False pretējā
+      gadījumā.
+
+      '
+    to: '{num_courses, plural, zero {Jums jāapgūst kopā # kursi, kas apzīmēti no 0 līdz {last_index}.}
+      one {Jums jāapgūst kopā # kurss, kas apzīmēts no 0 līdz {last_index}.} other {Jums jāapgūst kopā
+      # kursi, kas apzīmēti no 0 līdz {last_index}.}}
+
+
+      Jums dots priekšnoteikumu saraksts, kur prerequisites[i] = (a_i, b_i) norāda, ka vispirms jāapgūst
+      kurss b_i, lai varētu apgūt kursu a_i:
+
+      {prerequisites}
+
+
+      Atgrieziet True, ja ir iespējams apgūt visus kursus, ņemot vērā dotos priekšnoteikumus, vai False
+      pretējā gadījumā.
+
+      '
+    reason: placeholders ['num_courses', 'prerequisites'] != English ['last_index', 'num_courses', 'prerequisites']
+      (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: '{num_courses, plural, zero {Jums jāapgūst kopā # kursi, kas apzīmēti no 0 līdz {last_index}.}
+  one {Jums jāapgūst kopā # kurss, kas apzīmēts no 0 līdz {last_index}.} other {Jums jāapgūst kopā # kursi,
+  kas apzīmēti no 0 līdz {last_index}.}}
+
+
+  Jums dots priekšnoteikumu saraksts, kur prerequisites[i] = (a_i, b_i) norāda, ka vispirms jāapgūst kurss
+  b_i, lai varētu apgūt kursu a_i:
+
+  {prerequisites}
+
+
+  Atgrieziet True, ja ir iespējams apgūt visus kursus, ņemot vērā dotos priekšnoteikumus, vai False pretējā
+  gadījumā.
+
+  '

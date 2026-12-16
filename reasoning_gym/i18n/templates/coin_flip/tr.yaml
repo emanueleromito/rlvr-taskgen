@@ -1,0 +1,59 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: at_least_template, exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: Hilesiz bir madeni parayı {n} kez attığımızda tam {k, plural, one {# tura} other {# tura}} gelme
+      olasılığı nedir?
+    to: Hilesiz bir madeni parayı {n} kez attığımızda tam {k} tura gelme olasılığı nedir?
+    reason: 'The phrase ''{k, plural, one {# tura} other {# tura}}'' incorrectly uses the plural form
+      for ''tura'' in all cases; Turkish does not require plural marking for numbers greater than one
+      when the number is explicitly stated, but more importantly, the word ''tura'' is being used incorrectly
+      here. In Turkish, ''tura'' refers to the ''heads'' side of the coin, but in the context of coin
+      flips, the outcome is usually expressed as ''yazı'' (tails) or ''tura'' (heads). However, the correct
+      and natural term for ''getting heads'' in this context is ''tura gelmesi'', which is preserved.
+      The real issue is that the plural block is redundant and unnatural — Turkish does not use plural
+      markers like English, and expressions like ''# tura'' with a number are not idiomatic when the number
+      is already given. It should simply be ''{k} tura''. The current form incorrectly implies a plural
+      rule is needed, which distorts the natural phrasing. Example: ''tam 0 tura'' is acceptable, but
+      the plural rule adds no value and looks like a mistranslation of English pluralization logic. The
+      correct and natural phrasing would be ''tam {k} tura''. The current version is not ungrammatical,
+      but it''s unnecessarily complex and reflects English grammar interference, making it sound unnatural
+      to a native teacher.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: at_least_template
+    from: Hilesiz bir madeni parayı {n} kez attığımızda en az {k, plural, one {# tura} other {# tura}}
+      gelme olasılığı nedir?
+    to: Hilesiz bir madeni parayı {n} kez attığımızda en az {k} tura gelme olasılığı nedir?
+    reason: 'Same issue as in exact_template: ''{k, plural, one {# tura} other {# tura}}'' is used, which
+      is redundant and unnatural in Turkish. The plural rule produces the same word ''tura'' in both cases
+      and adds no linguistic value. In Turkish, numbers before nouns do not trigger plural forms, and
+      constructions like ''0 tura'', ''1 tura'', ''4 tura'' are perfectly natural without any plural marking.
+      The use of the plural block here is a direct transfer from English grammar and results in an unnatural,
+      non-idiomatic expression. A native Turkish speaker, especially a teacher, would simply say ''en
+      az {k} tura''. The examples are grammatically acceptable but stylistically awkward due to the influence
+      of English pluralization rules. Thus, the instruction is not phrased in natural Turkish.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+exact_template: Hilesiz bir madeni parayı {n} kez attığımızda tam {k} tura gelme olasılığı nedir?
+at_least_template: Hilesiz bir madeni parayı {n} kez attığımızda en az {k} tura gelme olasılığı nedir?

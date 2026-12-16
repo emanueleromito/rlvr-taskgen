@@ -1,0 +1,71 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'hamarreko erdia gorantz biribilduz' incorrectly translates 'rounding
+      half up' as 'rounding the half of ten upwards', which is a mistranslation. The correct meaning should
+      be 'rounding half up' (i.e., when the digit is exactly halfway, round up), but 'hamarreko erdia'
+      means 'half of ten', which is nonsensical in this context. The correct Basque expression should
+      be 'erdiko erdia gorantz biribilduz' or simply 'bira erdia gorantz'. This error changes the meaning
+      and makes the instruction incorrect.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Ebatzi ondoko problema, gehienez {precision} zifra esanguratsurekin, erdiko balioa gorantz
+      biribilduz. Erantzuna hamartar puntua erabiliz eman soilik.
+
+      {problem}'
+    to: 'Ebatzi ondoko problema, gehienez {precision} zifra esanguratsurekin, erdi-balioa gorantz biribilduz.
+      Erantzuna soilik hamartar-puntua erabiliz eman.
+
+      {problem}'
+    reason: The phrase "erdiko balioa gorantz biribilduz" is incorrect and unnatural. The intended meaning
+      is 'rounding half up', but 'erdiko balioa gorantz biribilduz' back-translates to 'rounding the middle
+      value upwards', which is ambiguous and not the standard way to express 'rounding half up' in Basque.
+      The correct and natural phrasing should be something like 'erdi baino handiagoa bada gorantz biribildu'
+      or 'bost baino berdina edo handiagoa bada gorantz biribildu', following standard rounding terminology.
+      Additionally, 'hamartar puntua erabiliz' is acceptable, but the structure 'Erantzuna hamartar puntua
+      erabiliz eman soilik' is awkward; a more natural order would be 'Erantzuna soilik hamartar-puntua
+      erabiliz eman' or 'Erantzuna emateko hamartar-puntua erabili, ez beste ezein zeinu.' The examples
+      confirm the awkwardness when fully instantiated.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Ebatzi ondoko problema, gehienez {precision} zifra esanguratsurekin, erdi-balioa gorantz biribilduz.
+      Erantzuna soilik hamartar-puntua erabiliz eman.
+
+      {problem}'
+    to: 'Ebatzi ondoko problema, gehienez {precision} zifra esanguraz, hamarreko erdia gorantz biribilduz.
+      Emaitza soilik hamartar-puntua erabiliz eman.
+
+      {problem}'
+    reason: '"zifra esanguratsurekin" should be "zifra esanguraz" to match the meaning of ''significant
+      digits'' correctly and agree grammatically; "erdi-balioa gorantz biribilduz" is an unnatural and
+      incorrect translation of ''rounding half up'' — it should refer to the digit or number being rounded,
+      not ''half-value''; the correct and natural phrasing would be ''hamarreko erdia gorantz biribilduz''
+      or similar; also, ''Erantzuna soilik hamartar-puntua erabiliz eman'' is awkward and unclear — better:
+      ''Erantzuna hamartar-puntua erabiliz, bakarrik eman'' or more naturally ''Emaitza soilik hamartar-puntua
+      erabiliz eman''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Ebatzi ondoko problema, gehienez {precision} zifra esanguraz, hamarreko erdia gorantz
+  biribilduz. Emaitza soilik hamartar-puntua erabiliz eman.
+
+  {problem}'

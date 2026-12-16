@@ -1,0 +1,98 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    exact_template: '"тачно {k} пут" in the ''one'' case is incorrect; it should be ''пута'' for all plural
+      forms including zero, and ''пут'' is only used for singular which does not agree with {k} when {k}=0
+      or {k}>1. The example with {k}=0 uses ''пута'' correctly but the template uses ''пут'' in the ''one''
+      case which incorrectly ties the plural form to {n} instead of {k}. The pluralization should depend
+      on {k}, not {n}. Thus, the current Serbian draft incorrectly bases the grammatical number on {n}
+      (number of flips) rather than {k} (number of heads), leading to ungrammatical forms like ''0 пут''
+      or ''1 пут'' when it should be ''пута'' for {k} != 1 and ''пут'' only when {k}=1. This misalignment
+      causes incorrect noun-adverb agreement.'
+    at_least_template: 'Same issue as exact_template: the plural form ''пут'' vs ''пута'' is controlled
+      by {n} (number of flips) instead of {k} (number of heads). For example, ''најмање 0 пут'' or ''најмање
+      1 пут'' are ungrammatical; it should be ''пута'' for {k}=0 or {k}>1 and ''пут'' only for {k}=1.
+      The examples show incorrect forms like ''најмање 0 пута'' which is acceptable, but the template
+      uses ''пут'' in the ''one'' case based on {n}, which is wrong. The pluralization must depend on
+      {k}, not {n}.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: at_least_template, exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: '{n, plural, one {Колика је вероватноћа да се при бацању {n} фер новчића добије тачно {k} писмо?}
+      few {Колика је вероватноћа да се при бацању {n} фер новчића добије тачно {k} писма?} other {Колика
+      је вероватноћа да се при бацању {n} фер новчића добије тачно {k} писама?}}'
+    to: '{n, plural, one {Колика је вероватноћа да се при бацању {n} фер новчића добије тачно {k} глава?}
+      few {Колика је вероватноћа да се при бацању {n} фер новчића добије тачно {k} главе?} other {Колика
+      је вероватноћа да се при бацању {n} фер новчића добије тачно {k} глава?}}'
+    reason: '"писмо" (letter) is incorrect; the proper term for ''heads'' in Serbian coin flip context
+      is "глава" or "грб", not "писмо". "писмо" refers to ''letter'' as in alphabet, not a side of a coin.
+      This changes the meaning and is misleading.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: at_least_template
+    from: '{n, plural, one {Колика је вероватноћа да се при бацању {n} фер новчића добије најмање {k}
+      писмо?} few {Колика је вероватноћа да се при бацању {n} фер новчића добије најмање {k} писма?} other
+      {Колика је вероватноћа да се при бацању {n} фер новчића добије најмање {k} писама?}}'
+    to: '{n, plural, one {Колика је вероватноћа да се при бацању {n} фер новчића добије најмање {k} глава?}
+      few {Колика је вероватноћа да се при бацању {n} фер новчића добије најмање {k} главе?} other {Колика
+      је вероватноћа да се при бацању {n} фер новчића добије најмање {k} глава?}}'
+    reason: '"писмо" (letter) is incorrect; should be "глава" or "грб" for ''heads''. Using "писмо" distorts
+      the meaning, as it refers to ''letter'' rather than the ''heads'' side of a coin.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: exact_template
+    from: '{n, plural, one {Колика је вероватноћа да се при бацању {n} фер новчића добије тачно {k} глава?}
+      few {Колика је вероватноћа да се при бацању {n} фер новчића добије тачно {k} главе?} other {Колика
+      је вероватноћа да се при бацању {n} фер новчића добије тачно {k} глава?}}'
+    to: '{n, plural, one {Колика је вероватноћа да се бацањем фер новчића тачно {k} пут добије глава?}
+      few {Колика је вероватноћа да се бацањем фер новчића тачно {k} пута добије глава?} other {Колика
+      је вероватноћа да се бацањем фер новчића тачно {k} пута добије глава?}}'
+    reason: 'The plural handling is incorrect: ''при бацању {n} фер новчића'' implies {n} different coins
+      are tossed, but the original English assumes a single coin is flipped {n} times. The Serbian draft
+      changes the meaning from ''n flips of a fair coin'' to ''tossing n fair coins'', which is a different
+      experiment. This affects both the task interpretation and the correct answer. Additionally, in the
+      example with k=0, ''тачно 0 главе'' uses the plural ''главе'' which is grammatically incorrect for
+      zero; it should be ''глава'' (genitive singular or plural depending on context, but standard usage
+      with zero requires genitive plural).'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: at_least_template
+    from: '{n, plural, one {Колика је вероватноћа да се при бацању {n} фер новчића добије најмање {k}
+      глава?} few {Колика је вероватноћа да се при бацању {n} фер новчића добије најмање {k} главе?} other
+      {Колика је вероватноћа да се при бацању {n} фер новчића добије најмање {k} глава?}}'
+    to: '{n, plural, one {Колика је вероватноћа да се бацањем фер новчића најмање {k} пут добије глава?}
+      few {Колика је вероватноћа да се бацањем фер новчића најмање {k} пута добије глава?} other {Колика
+      је вероватноћа да се бацањем фер новчића најмање {k} пута добије глава?}}'
+    reason: 'Same issue as exact_template: ''при бацању {n} фер новчића'' incorrectly suggests tossing
+      {n} separate coins rather than flipping one coin {n} times. This changes the experimental setup
+      and misrepresents the problem. Also, in the example with k=0, ''најмање 0 главе'' uses ''главе''
+      for zero, which should be ''глава'' (genitive plural) — ''0 глава'' is correct, but the form ''главе''
+      here is likely a case agreement error due to incorrect pluralization rule application.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+exact_template: '{n, plural, one {Колика је вероватноћа да се бацањем фер новчића тачно {k} пут добије
+  глава?} few {Колика је вероватноћа да се бацањем фер новчића тачно {k} пута добије глава?} other {Колика
+  је вероватноћа да се бацањем фер новчића тачно {k} пута добије глава?}}'
+at_least_template: '{n, plural, one {Колика је вероватноћа да се бацањем фер новчића најмање {k} пут добије
+  глава?} few {Колика је вероватноћа да се бацањем фер новчића најмање {k} пута добије глава?} other {Колика
+  је вероватноћа да се бацањем фер новчића најмање {k} пута добије глава?}}'

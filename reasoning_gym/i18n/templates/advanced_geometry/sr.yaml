@@ -1,0 +1,52 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: angle_measure_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: angle_measure_templates[0]
+    from: У троуглу ABC са координатама A={A}, B={B} и C={C}, одредите мерењу угла ABC (у степенима).
+      {format_instructions}
+    to: У троуглу ABC са координатама A={A}, B={B} и C={C}, одредите меру угла ABC (у степенима). {format_instructions}
+    reason: The word 'мерењу' is incorrect; it should be 'меру'. 'Мерењу' means 'to measurement' (dative
+      case of the noun 'мерење'), but the intended meaning is 'measure' as a noun in accusative case,
+      which is 'меру'. This is a grammatical error and makes the sentence unnatural.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+format_instructions: 'За све геометријске задатке:
+
+  1. Координате наведите у облику (x, y)
+
+  2. Одговоре са децималама заокруглите на 3 децимале
+
+  3. За углове користите ознаку степена °
+
+  4. Као одговор наведите само угао, координате или полупречник.
+
+  '
+orthocenter_templates:
+- За троугао ABC чије су координате A={A}, B={B} и C={C}, одредите координате његовог ортоцентра. {format_instructions}
+- За троугао са теменима A={A}, B={B} и C={C}, одредите ортоцентар (пресечну тачку висина). {format_instructions}
+incircle_radius_templates:
+- Нека је дат троугао ABC са координатама A={A}, B={B} и C={C}. Израчунајте полупречник његовог уписаног
+  круга. {format_instructions}
+- Одредите полупречник уписаног круга троугла ABC чија су темена A={A}, B={B} и C={C}. {format_instructions}
+angle_measure_templates:
+- У троуглу ABC са координатама A={A}, B={B} и C={C}, одредите меру угла ABC (у степенима). {format_instructions}
+- За троугао са теменима A={A}, B={B} и C={C}, израчунајте угао при темену B у степенима. {format_instructions}

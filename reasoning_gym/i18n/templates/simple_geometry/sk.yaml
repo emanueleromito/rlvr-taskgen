@@ -1,0 +1,143 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: 'The phrase ''prvých {n_minus_1} vnútorných uhlov'' uses the genitive plural
+      which implies ''of the first {n_minus_1} interior angles'', but in Slovak, when listing values as
+      properties of the polygon, the nominative is more natural. The correct phrasing should be ''prvé
+      {n_minus_1} vnútorné uhly sú''. Also, ''Daný je'' sounds stilted and unnatural in Slovak mathematical
+      contexts; ''Máme'' or ''Je daný'' is more typical. Furthermore, in the example with 3 sides, ''s
+      3 stranami'' is grammatically correct but ''s 3 stranami'' for triangle should preferably use the
+      specific term ''trojuholník'' for clarity and naturalness, though not strictly wrong. However, the
+      main issue is case and word order: ''prvých {n_minus_1} vnútorných uhlov'' should be ''prvé {n_minus_1}
+      vnútorné uhly''.'
+    question_templates[2]: 'The word ''{n_sides, plural, one {trojuholník} few {štvoruholník} other {#uholník}}''
+      fails for values above 4: for n=5 it produces ''5uholník'', which is incorrect; it should be ''päťuholník''.
+      The pattern ''#uholník'' does not correctly form Slovak ordinal names for polygons — it should be
+      ''päťuholník'', ''šesťuholník'', etc., not ''5uholník''. This is a formatting and linguistic error.
+      Additionally, ''konvexný 5uholník'' lacks a space and proper spelling. The correct form is ''päťuholník'',
+      not ''5uholník''. Therefore, the template fails to produce correct Slovak words for polygons with
+      more than 4 sides.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Daný je konvexný mnohouholník s {n_sides, plural, one {# stranou} few {# stranami} other {#
+      stranami}}, ktorého prvých {n_minus_1, plural, one {# vnútorný uhol je} few {# vnútorné uhly sú}
+      other {# vnútorných uhlov sú}}: {angle_list}. Aká je veľkosť zostávajúceho vnútorného uhla (v stupňoch)?Vráťte
+      iba veľkosť uhla ako odpoveď.Nepište jednotky v odpovedi.'
+    to: 'Daný je konvexný mnohouholník s {n_sides, plural, one {# stranou} few {# stranami} other {# stranami}},
+      ktorého prvých {n_minus_1, plural, one {# vnútorný uhol je} few {# vnútorných uhlov sú} other {#
+      vnútorných uhlov sú}}: {angle_list}. Aká je veľkosť zostávajúceho vnútorného uhla (v stupňoch)?
+      Vráťte iba veľkosť uhla ako odpoveď. Nepíšte jednotky v odpovedi.'
+    reason: The phrase 'prvých {n_minus_1} vnútorný uhol je' in the singular form with plural numbering
+      is incorrect. For example, when {n_minus_1} is 2, it should be 'prvé 2 vnútorné uhly sú', but the
+      current pluralization rule uses 'one' for singular, which leads to incorrect agreement in cases
+      like 'prvých 2 vnútorné uhly sú' — 'prvých' (genitive plural) requires the plural form of the noun
+      and verb, but the rule incorrectly uses 'one' for the singular form only. The pluralization rule
+      should use 'few' for 2-4 and 'other' for 5+ in Slovak, but here 'few' is used correctly; however,
+      the form 'prvých' is genitive plural, which requires the noun to be in genitive plural, but 'vnútorné
+      uhly' is nominative plural. It should be 'vnútorných uhlov' for genitive plural. In the example
+      with 2 angles, it says 'prvých 2 vnútorné uhly sú', which is grammatically incorrect — it should
+      be 'prvých 2 vnútorných uhlov sú'. The correct form is used only when 'other' applies (n>=5), but
+      not for 'few' (2-4). Thus, the grammar fails for n_minus_1 = 2 or 3 or 4.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Konvexný mnohouholník má {n_sides, plural, one {# stranu} few {# strany} other {# strán}}.
+      Veľkosti prvých {n_minus_1, plural, one {# vnútorného uhla sú} few {# vnútorných uhlov sú} other
+      {# vnútorných uhlov sú}}: {angle_list}. Zistite veľkosť posledného vnútorného uhla.Vráťte iba veľkosť
+      uhla ako odpoveď.Nepište jednotky v odpovedi.'
+    to: 'Konvexný mnohouholník má {n_sides, plural, one {# stranu} few {# strany} other {# strán}}. Veľkosti
+      prvých {n_minus_1, plural, one {# vnútorného uhla} few {# vnútorných uhlov} other {# vnútorných
+      uhlov}} sú: {angle_list}. Zistite veľkosť posledného vnútorného uhla. Vráťte iba veľkosť uhla ako
+      odpoveď. Nepíšte jednotky v odpovedi.'
+    reason: 'The phrase ''Veľkosti prvých {n_minus_1} vnútorných uhlov sú'' incorrectly uses ''sú'' (plural)
+      with ''Veľkosti'' (plural), which is correct, but the structure ''prvých {n_minus_1} vnútorných
+      uhlov'' is genitive plural, which is correct for 2+ items. However, the pluralization rule uses
+      ''one {# vnútorného uhla sú}'' — here, ''sú'' is plural verb with singular ''uhla'', which is incorrect.
+      For n_minus_1=1, it would produce ''Veľkosti prvých 1 vnútorného uhla sú'', which is ungrammatical:
+      ''Veľkosti'' (plural) cannot take a singular noun ''uhla'' and then a plural verb ''sú''. The subject
+      ''Veľkosti'' is plural, so the description must be plural, but the template tries to handle singular
+      angle, creating a mismatch. The structure assumes multiple angles in ''Veľkosti'', but the pluralization
+      allows singular, leading to agreement error.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Uvažujme konvexný {n_sides, plural, one {#-uholník} few {#-uholník} other {#-uholník}}, ktorého
+      prvých {n_minus_1, plural, one {# vnútorný uhol je} few {# vnútorné uhly sú} other {# vnútorných
+      uhlov sú}}: {angle_list}. Určte veľkosť zostávajúceho uhla.Vráťte iba veľkosť uhla ako odpoveď.Nepište
+      jednotky v odpovedi.'
+    to: 'Uvažujme konvexný {n_sides, plural, one {trojuholník} few {štvoruholník} other {#-uholník}},
+      ktorého prvých {n_minus_1, plural, one {# vnútorný uhol je} few {# vnútorných uhlov sú} other {#
+      vnútorných uhlov sú}}: {angle_list}. Určte veľkosť zostávajúceho uhla. Vráťte iba veľkosť uhla ako
+      odpoveď. Nepíšte jednotky v odpovedi.'
+    reason: 'The word ''{n_sides}-uholník'' is not standard in Slovak for polygons. While ''trojuholník'',
+      ''štvoruholník'', ''päťuholník'' etc. are correct, using a numeral placeholder like ''3-uholník''
+      or ''5-uholník'' is unnatural and not used in Slovak mathematical language. Native Slovak uses fixed
+      forms: ''trojuholník'' (3), ''štvoruholník'' (4), ''päťuholník'' (5), ''šesťuholník'' (6). The construction
+      ''{n_sides}-uholník'' is a direct calque from English ''-gon'' and is not acceptable in Slovak.
+      Therefore, although the rest of the sentence is grammatically correct, the term ''{n_sides}-uholník''
+      makes the prompt unnatural and confusing for a Slovak speaker.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Daný je konvexný mnohouholník s {n_sides, plural, one {# stranou} few {# stranami} other {#
+      stranami}}, ktorého prvých {n_minus_1, plural, one {# vnútorný uhol je} few {# vnútorných uhlov
+      sú} other {# vnútorných uhlov sú}}: {angle_list}. Aká je veľkosť zostávajúceho vnútorného uhla (v
+      stupňoch)? Vráťte iba veľkosť uhla ako odpoveď. Nepíšte jednotky v odpovedi.'
+    to: 'Daný je konvexný mnohouholník s {n_sides, plural, one {# stranou} few {# stranami} other {# stranami}}.
+      Jeho prvých {n_minus_1} vnútorných uhlov je: {angle_list}. Aká je veľkosť zostávajúceho vnútorného
+      uhla (v stupňoch)? Vráťte iba veľkosť uhla ako odpoveď. Nepíšte jednotky v odpovedi.'
+    reason: The phrase 'prvých {n_minus_1, plural, one {# vnútorný uhol je} few {# vnútorných uhlov sú}
+      other {# vnútorných uhlov sú}}' is grammatically incorrect when combined with the plural forms.
+      For example, 'prvých 2 vnútorných uhlov sú' is redundant and ungrammatical because 'prvých' already
+      implies plurality, and the verb 'sú' should not follow a genitive plural noun phrase in this structure.
+      It should be rephrased to avoid the copula 'sú' after the colon. A natural phrasing would avoid
+      repeating number agreement in this way.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Uvažujme konvexný {n_sides, plural, one {trojuholník} few {štvoruholník} other {#-uholník}},
+      ktorého prvých {n_minus_1, plural, one {# vnútorný uhol je} few {# vnútorných uhlov sú} other {#
+      vnútorných uhlov sú}}: {angle_list}. Určte veľkosť zostávajúceho uhla. Vráťte iba veľkosť uhla ako
+      odpoveď. Nepíšte jednotky v odpovedi.'
+    to: 'Uvažujme konvexný {n_sides, plural, one {trojuholník} few {štvoruholník} other {#uholník}}, ktorého
+      prvých {n_minus_1} vnútorných uhlov je: {angle_list}. Určte veľkosť zostávajúceho uhla. Vráťte iba
+      veľkosť uhla ako odpoveď. Nepíšte jednotky v odpovedi.'
+    reason: The plural block for {n_sides} maps 3 to 'trojuholník' and 4 to 'štvoruholník', but for 5
+      and 6 it uses '#-uholník' (e.g., '5-uholník'). However, in standard Slovak, the correct terms are
+      'päťuholník' and 'šesťuholník'; forms like '5-uholník' are not used and appear artificial or incorrect.
+      This makes the draft unnatural and inappropriate for a teacher-written prompt.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_templates:
+- 'Daný je konvexný mnohouholník s {n_sides, plural, one {# stranou} few {# stranami} other {# stranami}}.
+  Jeho prvých {n_minus_1} vnútorných uhlov je: {angle_list}. Aká je veľkosť zostávajúceho vnútorného uhla
+  (v stupňoch)? Vráťte iba veľkosť uhla ako odpoveď. Nepíšte jednotky v odpovedi.'
+- 'Konvexný mnohouholník má {n_sides, plural, one {# stranu} few {# strany} other {# strán}}. Veľkosti
+  prvých {n_minus_1, plural, one {# vnútorného uhla} few {# vnútorných uhlov} other {# vnútorných uhlov}}
+  sú: {angle_list}. Zistite veľkosť posledného vnútorného uhla. Vráťte iba veľkosť uhla ako odpoveď. Nepíšte
+  jednotky v odpovedi.'
+- 'Uvažujme konvexný {n_sides, plural, one {trojuholník} few {štvoruholník} other {#uholník}}, ktorého
+  prvých {n_minus_1} vnútorných uhlov je: {angle_list}. Určte veľkosť zostávajúceho uhla. Vráťte iba veľkosť
+  uhla ako odpoveď. Nepíšte jednotky v odpovedi.'

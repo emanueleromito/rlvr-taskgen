@@ -1,0 +1,207 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    siblings_templates[1]: '''Cik māsas ir {male_name} brālim?'' incorrectly asks about {male_name}''s
+      brother, but the English source asks about {female_name}''s brother — the Latvian draft mismatches
+      the English by changing the referent from {female_name} to {male_name}, altering the logic of the
+      riddle.'
+    colleagues_templates[0]: '''Cik sieviešu kolēģu ir Matildai?'' uses ''sieviešu kolēģu'' (female colleagues)
+      which is overly specific and not equivalent to the English ''female colleagues'' — the Latvian should
+      preserve the neutral ''kolēģes'' as in the rest of the text. Additionally, the phrase ''ietilpstot
+      {female_name} kolēģu lokā'' (belonging to {female_name}''s circle of colleagues) is awkward and
+      less precise than the English; ''kas ir daļa no {female_name} kolēģu loka'' would be more natural.
+      The example sentence is grammatically correct but the wording reduces clarity.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colleagues_templates[0], friends_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[0]
+    from: '{female_name} ir {num_brothers, plural, zero {} one {# brālis} other {# brāļi}}, un viņai ir
+      arī {num_sisters, plural, zero {} one {# māsa} other {# māsas}}. Cik māsas ir {female_name} brālim?'
+    to: '{female_name}i ir {num_brothers, plural, zero {} one {# brālis} other {# brāļi}}, un viņai ir
+      arī {num_sisters, plural, zero {} one {# māsa} other {# māsas}}. Cik māsas ir {female_name} brālim?'
+    reason: The phrase '{female_name} ir {num_brothers, plural, zero {} one {# brālis} other {# brāļi}}'
+      incorrectly uses 'ir' with the singular form 'brālis' — in Latvian, when stating possession with
+      'ir', the dative case is required. The correct construction is 'Jenniferam ir brālis', not 'Jennifer
+      ir brālis'. The name is not declined, but the structure is ungrammatical and misleading. It should
+      be rephrased using the dative or possessive construction. This error affects all examples and makes
+      the sentence unnatural and incorrect.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[1]
+    from: '{female_name} ir {num_sisters, plural, zero {} one {# māsa} other {# māsas}}, un viņai ir arī
+      {num_brothers, plural, zero {} one {# brālis} other {# brāļi}}. Cik māsas ir {male_name} brālim?'
+    to: '{female_name}i ir {num_sisters, plural, zero {} one {# māsa} other {# māsas}}, un viņai ir arī
+      {num_brothers, plural, zero {} one {# brālis} other {# brāļi}}. Cik māsas ir {male_name} brālim?'
+    reason: 'Same issue as siblings_templates[0]: ''{female_name} ir {num_sisters, plural, ...}'' is grammatically
+      incorrect. The construction ''Jennifer ir 6 māsas'' is not valid Latvian. It should use a possessive
+      or dative construction. The example ''Jennifer ir 6 māsas'' is ungrammatical — it literally means
+      ''Jennifer is 6 sisters''. This fundamentally misrepresents the meaning and is not natural or acceptable
+      Latvian.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: friends_templates[0]
+    from: '{female_name} ir {num_male, plural, zero {} one {# draugs} other {# draugi}} un {num_female,
+      plural, zero {} one {# draudzene} other {# draudzenes}}. Viņi visi ir draugi savā starpā un nav
+      nevienu citu draugu. Cik draudzeņu ir {male_name}, {female_name} draugam?'
+    to: '{female_name}i ir {num_male, plural, zero {} one {# draugs} other {# draugi}} un {num_female,
+      plural, zero {} one {# draudzene} other {# draudzenes}}. Viņi visi ir draugi un nav neviena cita
+      drauga. Cik draudzeņu ir {male_name}, {female_name} draugam?'
+    reason: 'The phrase ''{female_name} ir {num_male, plural, zero {} one {# draugs} other {# draugi}}
+      un {num_female, plural, zero {} one {# draudzene} other {# draudzenes}}'' repeats the same grammatical
+      error: ''Mary ir 2 draugi'' means ''Mary is 2 friends'', which is incorrect. The correct way to
+      express possession is ''Mary ir ir divi draugi'' (using dative) or better, ''Marijai ir...''. Also,
+      ''Viņi visi ir draugi savā starpā'' is awkward; ''savā starpā'' is redundant. ''Nav nevienu citu
+      draugu'' is ungrammatical — should be ''nav citu draugu'' or ''nav nekādus citus draugus''. The
+      example sentence is thus unnatural and incorrect.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colleagues_templates[0]
+    from: '{female_name} ir {num_male_colleagues_alice_circle, plural, zero {} one {# kolēģis} other {#
+      kolēģi}} un {num_female_colleagues_alice_circle, plural, zero {} one {# kolēģe} other {# kolēģes}}.
+      Šie ir visi {female_name} kolēģi. Visas minētās personas ap {female_name} ir savstarpēji kolēģes.
+      {male_name} kopumā ir {num_male_colleagues_bob_circle, plural, zero {} one {# kolēģis} other {#
+      kolēģi}} un {num_female_colleagues_bob_circle, plural, zero {} one {# kolēģe} other {# kolēģes}}.
+      Visas minētās personas ap {male_name} ir savstarpēji kolēģes. Personām {male_name} lokā nav citu
+      kolēģu, izņemot Matildi. Viņa ir {male_name} kolēģe un arī {female_name} kolēģe, ietilpstot {female_name}
+      lokā. Visām minētajām personām nav citu kolēģu, izņemot jau aprakstīto grupu. Cik kolēģu ir Matildai?'
+    to: '{female_name}i ir {num_male_colleagues_alice_circle, plural, zero {} one {# kolēģis} other {#
+      kolēģi}} un {num_female_colleagues_alice_circle, plural, zero {} one {# kolēģe} other {# kolēģes}}.
+      Šie ir visi {female_name} kolēģi. Visas minētās personas ap {female_name} ir savstarpēji kolēģi.
+      {male_name}i kopumā ir {num_male_colleagues_bob_circle, plural, zero {} one {# kolēģis} other {#
+      kolēģi}} un {num_female_colleagues_bob_circle, plural, zero {} one {# kolēģe} other {# kolēģes}}.
+      Visas minētās personas ap {male_name} ir savstarpēji kolēģi. Personām {male_name} grupā nav citu
+      kolēģu, izņemot Matildu. Viņa ir {male_name} kolēģe un arī {female_name} kolēģe, ietilpstot {female_name}
+      kolēģu lokā. Visām minētajām personām nav citu kolēģu, izņemot jau aprakstīto grupu. Cik kolēģu
+      (sieviešu dzimtes) ir Matildai?'
+    reason: 'The same core error: ''{female_name} ir {num_male_colleagues_alice_circle, plural...}'' is
+      ungrammatical. ''Alice ir 3 kolēģi'' means ''Alice is 3 colleagues'', which is wrong. It must be
+      ''Alicei ir 3 kolēģi''. Additionally, ''Visas minētās personas ap Alice ir savstarpēji kolēģes''
+      uses ''kolēģes'' (feminine plural) as a generic term, but ''kolēģi'' is gendered — using feminine
+      form for mixed groups is incorrect. Should be ''kolēģi'' or ''kolēģi/kolēģes''. Also, ''Personām
+      Bob lokā'' — ''lokā'' is not standard; ''lokā'' implies a physical circle; ''ap Bobu'' or ''Bobu
+      grupā'' would be better. The final question ''Cik kolēģu ir Matildai?'' is correct in form but inherits
+      the earlier errors in group definition. Multiple grammatical and lexical issues make this unnatural
+      and misleading.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: siblings_templates[0]
+    from: '{female_name}i ir {num_brothers, plural, zero {} one {# brālis} other {# brāļi}}, un viņai
+      ir arī {num_sisters, plural, zero {} one {# māsa} other {# māsas}}. Cik māsas ir {female_name} brālim?'
+    to: '{female_name} ir {num_brothers, plural, zero {} one {# brālis} other {# brāļi}}, un viņai ir
+      arī {num_sisters, plural, zero {} one {# māsa} other {# māsas}}. Cik māsas ir {female_name} brālim?'
+    reason: 'The Latvian draft uses ''{female_name}i'' which is an incorrect form. In Latvian, names should
+      not be declined unless they are native Latvian names following declension patterns; foreign names
+      like Jennifer should remain unchanged. The correct form is ''{female_name}''; using ''{female_name}i''
+      incorrectly adds a genitive-like ending. Also, in the question part: ''Cik māsas ir {female_name}
+      brālim?'' — here ''{female_name} brālim'' fails to show possession correctly. It should be ''{female_name}
+      brāļa'' (genitive) if the name were declined, but since names are not declined, it should be ''{female_name}s
+      brālim'' or better rephrased to ''{female_name} (name) brālim'' with an apostrophe-style construction.
+      The current form is both grammatically incorrect and unnatural.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: siblings_templates[1]
+    from: '{female_name}i ir {num_sisters, plural, zero {} one {# māsa} other {# māsas}}, un viņai ir
+      arī {num_brothers, plural, zero {} one {# brālis} other {# brāļi}}. Cik māsas ir {male_name} brālim?'
+    to: '{female_name} ir {num_sisters, plural, zero {} one {# māsa} other {# māsas}}, un viņai ir arī
+      {num_brothers, plural, zero {} one {# brālis} other {# brāļi}}. Cik māsas ir {male_name} brālim?'
+    reason: 'Same issues as in [0]: ''{female_name}i'' is incorrectly declined. Also, the question ''Cik
+      māsas ir {male_name} brālim?'' uses ''{male_name} brālim'' without proper possessive construction.
+      In Latvian, to express ''X''s brother'', especially with foreign names, it''s standard to use ''X
+      brālis'' with an apostrophe-like understanding, but since Latvian doesn''t use apostrophes, the
+      name should remain in nominative and the possessive meaning inferred — however, without declension
+      support, the current phrasing ''{male_name} brālim'' (dative case) implies ''to the brother of [unspecified]
+      {male_name}'' but lacks genitive marking. The construction should be rephrased to something like
+      ''{male_name}s brālim'' or use a descriptive workaround. As written, it''s ambiguous and ungrammatical
+      with foreign names.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: friends_templates[0]
+    from: '{female_name}i ir {num_male, plural, zero {} one {# draugs} other {# draugi}} un {num_female,
+      plural, zero {} one {# draudzene} other {# draudzenes}}. Viņi visi ir draugi un nav neviena cita
+      drauga. Cik draudzeņu ir {male_name}, {female_name} draugam?'
+    to: '{female_name} ir {num_male, plural, zero {} one {# draugs} other {# draugi}} un {num_female,
+      plural, zero {} one {# draudzene} other {# draudzenes}}. Viņi visi ir draugi viens ar otru, un viņiem
+      nav citu draugu. Cik draudzeņu ir {male_name}, kas ir {female_name} draugs?'
+    reason: 'The draft uses ''{female_name}i'' again — incorrect declension of foreign names. Should be
+      ''{female_name}''. Also, the phrase ''Viņi visi ir draugi un nav neviena cita drauga'' is unnatural
+      and slightly incorrect. ''nav neviena cita drauga'' means ''there is not a single other friend'',
+      but the intended meaning is ''they have no other friends''. A more natural phrasing would be ''un
+      viņiem nav citu draugu''. Additionally, ''Cik draudzeņu ir {male_name}, {female_name} draugam?''
+      — here ''{female_name} draugam'' is in dative, implying ''to {female_name}''s friend'', but it should
+      be possessive: ''Cik draudzeņu ir {male_name}, kas ir {female_name} draugs?''. As written, it''s
+      ambiguous and grammatically awkward.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colleagues_templates[0]
+    from: '{female_name}i ir {num_male_colleagues_alice_circle, plural, zero {} one {# kolēģis} other
+      {# kolēģi}} un {num_female_colleagues_alice_circle, plural, zero {} one {# kolēģe} other {# kolēģes}}.
+      Šie ir visi {female_name} kolēģi. Visas minētās personas ap {female_name} ir savstarpēji kolēģi.
+      {male_name}i kopumā ir {num_male_colleagues_bob_circle, plural, zero {} one {# kolēģis} other {#
+      kolēģi}} un {num_female_colleagues_bob_circle, plural, zero {} one {# kolēģe} other {# kolēģes}}.
+      Visas minētās personas ap {male_name} ir savstarpēji kolēģi. Personām {male_name} grupā nav citu
+      kolēģu, izņemot Matildu. Viņa ir {male_name} kolēģe un arī {female_name} kolēģe, ietilpstot {female_name}
+      kolēģu lokā. Visām minētajām personām nav citu kolēģu, izņemot jau aprakstīto grupu. Cik kolēģu
+      (sieviešu dzimtes) ir Matildai?'
+    to: '{female_name} ir {num_male_colleagues_alice_circle, plural, zero {} one {# kolēģis} other {#
+      kolēģi}} un {num_female_colleagues_alice_circle, plural, zero {} one {# kolēģe} other {# kolēģes}}.
+      Šie ir visi {female_name} kolēģi. Visas minētās personas ap {female_name} ir savstarpēji kolēģi.
+      {male_name} kopumā ir {num_male_colleagues_bob_circle, plural, zero {} one {# kolēģis} other {#
+      kolēģi}} un {num_female_colleagues_bob_circle, plural, zero {} one {# kolēģe} other {# kolēģes}}.
+      Visas minētās personas ap {male_name} ir savstarpēji kolēģi. Personām ap {male_name} nav citu kolēģu,
+      izņemot Matildu. Viņa ir {male_name} kolēģe un arī {female_name} kolēģe, ietilpstot {female_name}
+      kolēģu lokā. Visām minētajām personām nav citu kolēģu, izņemot jau aprakstīto grupu. Cik sieviešu
+      kolēģu ir Matildai?'
+    reason: 'Multiple issues: (1) ''{female_name}i'' — again, incorrect declension of foreign names. Should
+      be ''{female_name}''. (2) ''{male_name}i kopumā ir...'' — same error. (3) ''Personām {male_name}
+      grupā'' — should be ''Personām {male_name} grupā'' → ''Personām {male_name} grupā'' is acceptable
+      if ''grupā'' is used, but ''grupā'' is vague; ''ap {male_name}'' was used earlier, so consistency
+      is needed. However, the bigger issue is possessive construction: ''Viņa ir {male_name} kolēģe''
+      — this is acceptable only if {male_name} is declined, but foreign names aren''t declined, so it
+      should be ''{male_name}s kolēģe'' or rephrased. (4) ''Cik kolēģu (sieviešu dzimtes) ir Matildai?''
+      — while understandable, ''kolēģu sieviešu dzimtes'' is awkward. Better: ''Cik sieviešu kolēģu ir
+      Matildai?'' or ''Cik sieviešu dzimtes kolēģu...''. The current phrasing is unnatural in Latvian.
+      (5) The example uses ''Alicei'', ''Bobi'' — again, incorrect declension of foreign names. Names
+      like Alice, Bob, Matilda should not be declined in Latvian.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+siblings_templates:
+- '{female_name} ir {num_brothers, plural, zero {} one {# brālis} other {# brāļi}}, un viņai ir arī {num_sisters,
+  plural, zero {} one {# māsa} other {# māsas}}. Cik māsas ir {female_name} brālim?'
+- '{female_name} ir {num_sisters, plural, zero {} one {# māsa} other {# māsas}}, un viņai ir arī {num_brothers,
+  plural, zero {} one {# brālis} other {# brāļi}}. Cik māsas ir {male_name} brālim?'
+friends_templates:
+- '{female_name} ir {num_male, plural, zero {} one {# draugs} other {# draugi}} un {num_female, plural,
+  zero {} one {# draudzene} other {# draudzenes}}. Viņi visi ir draugi viens ar otru, un viņiem nav citu
+  draugu. Cik draudzeņu ir {male_name}, kas ir {female_name} draugs?'
+colleagues_templates:
+- '{female_name} ir {num_male_colleagues_alice_circle, plural, zero {} one {# kolēģis} other {# kolēģi}}
+  un {num_female_colleagues_alice_circle, plural, zero {} one {# kolēģe} other {# kolēģes}}. Šie ir visi
+  {female_name} kolēģi. Visas minētās personas ap {female_name} ir savstarpēji kolēģi. {male_name} kopumā
+  ir {num_male_colleagues_bob_circle, plural, zero {} one {# kolēģis} other {# kolēģi}} un {num_female_colleagues_bob_circle,
+  plural, zero {} one {# kolēģe} other {# kolēģes}}. Visas minētās personas ap {male_name} ir savstarpēji
+  kolēģi. Personām ap {male_name} nav citu kolēģu, izņemot Matildu. Viņa ir {male_name} kolēģe un arī
+  {female_name} kolēģe, ietilpstot {female_name} kolēģu lokā. Visām minētajām personām nav citu kolēģu,
+  izņemot jau aprakstīto grupu. Cik sieviešu kolēģu ir Matildai?'

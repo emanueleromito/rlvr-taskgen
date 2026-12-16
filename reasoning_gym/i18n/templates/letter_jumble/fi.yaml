@@ -1,0 +1,139 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Finnish draft uses ''järjestää sanat takaisin oikeaan muotoonsa'' and ''järjestää
+      kirjaimet takaisin oikeaan järjestykseen'', which implies ''rearrange the words'' or ''arrange letters
+      back into correct order'', but the key instruction is to unscramble words (restore original words
+      from shuffled letters), not to sort or rearrange words in sentence order. The phrase ''järjestää
+      sanat'' is misleading because it suggests reordering words in the sentence, while the actual task
+      is unscrambling each word''s letters without changing word order. This creates ambiguity. Additionally,
+      ''sekoitettu satunnaisesti'' (shuffled randomly) is acceptable, but the repetition of ''järjestää''
+      in two different senses (words vs. letters) causes confusion. The back-translation shows a mismatch
+      in focus: the English emphasizes unscrambling, while Finnish emphasizes rearranging. Also, ''Anna
+      vastauksena lause'' implies a full sentence output, but the example input ''{words}'' is just scrambled
+      words (e.g., ''lapha teba''), so output should be unscrambled words in same order, not necessarily
+      a grammatical sentence — but the Finnish prompts for a ''lause'' (sentence), which adds incorrect
+      expectation. Thus, the Finnish version misrepresents the task by implying syntactic rearrangement
+      and requiring a sentence output, altering the task scope.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Tehtäväsi on järjestää sanat lauseeseen oikeaan järjestykseen.
+
+
+      Jokaisen sanan kirjaimet on sekoitettu satunnaisesti. Sinun tehtäväsi on järjestää sanat takaisin
+      oikeaan muotoon.
+
+
+      Sanojen järjestys lauseessa säilyy. Lisäksi lauseen tyyli säilyy (eli välimerkit, isot kirjaimet,
+      rivinvaihdot jne.).
+
+
+      Anna vastauksena lause, jossa sanat ovat oikeassa järjestyksessä.
+
+
+      Järjestä nyt nämä sanat: {words}
+
+      '
+    to: 'Tehtäväsi on selvittää, mitkä sanat muodostuvat annetuista sekoitetuista kirjaimista.
+
+
+      Jokaisen sanan kirjaimet on sekoitettu satunnaisesti. Sinun tehtäväsi on selvittää, mitkä sanat
+      kirjaimista muodostuvat.
+
+
+      Sanojen järjestys lauseessa säilyy. Lisäksi lauseen tyyli säilyy (eli välimerkit, isot kirjaimet,
+      rivinvaihdot jne.).
+
+
+      Anna vastauksena lause, jossa sanat on selvitetty alkuperäiseen muotoonsa.
+
+
+      Selvitä nyt nämä sanat: {words}'
+    reason: 'The Finnish draft incorrectly states ''järjestää sanat lauseeseen oikeaan järjestykseen''
+      (arrange the words into a sentence in the correct order), which implies reordering words in a sentence,
+      while the English source is about unscrambling letters within words without changing word order.
+      This misrepresents the task. Additionally, ''järjestää sanat takaisin oikeaan muotoon'' (arrange
+      the words back to correct form) is ambiguous and does not clearly convey ''unscrambling letters
+      in words''. The phrase ''sanat ovat oikeassa järjestyksessä'' (words are in correct order) in the
+      answer instruction incorrectly emphasizes word order instead of correct spelling of unscrambled
+      words. The examples confirm this misunderstanding: ''Järjestä nyt nämä sanat: lapha teba'' suggests
+      ordering words, not unscrambling letters within words like ''alpha beta''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Tehtäväsi on selvittää, mitkä sanat muodostuvat annetuista sekoitetuista kirjaimista.
+
+
+      Jokaisen sanan kirjaimet on sekoitettu satunnaisesti. Sinun tehtäväsi on selvittää, mitkä sanat
+      kirjaimista muodostuvat.
+
+
+      Sanojen järjestys lauseessa säilyy. Lisäksi lauseen tyyli säilyy (eli välimerkit, isot kirjaimet,
+      rivinvaihdot jne.).
+
+
+      Anna vastauksena lause, jossa sanat on selvitetty alkuperäiseen muotoonsa.
+
+
+      Selvitä nyt nämä sanat: {words}'
+    to: 'Tehtäväsi on järjestää sanat takaisin oikeaan muotoonsa lauseessa.
+
+
+      Jokaisen sanan kirjaimet on sekoitettu satunnaisesti. Sinun tehtäväsi on järjestää kirjaimet takaisin
+      oikeaan järjestykseen.
+
+
+      Sanojen järjestys lauseessa säilyy. Lisäksi lauseen tyyli säilyy (esimerkiksi välimerkit, isot kirjaimet,
+      rivinvaihdot jne.).
+
+
+      Anna vastauksena lause, jossa sanat on järjestetty alkuperäiseen muotoonsa.
+
+
+      Järjestä nyt nämä sanat: {words}'
+    reason: '"selvittää, mitkä sanat muodostuvat" and repeated use of "selvittää" imply ''determine which
+      words are formed'', which adds ambiguity not present in the original. The original instructs to
+      ''unscramble'' (actively rearrange), not to ''figure out'' or ''determine''. The Finnish version
+      leans toward ''deciphering'' or ''identifying'' rather than the required action of ''unscrambling''.
+      Also, "annetuista sekoitetuista kirjaimista" is awkward and redundant (''given mixed letters'')
+      — the original emphasizes shuffled words, not letters. Furthermore, "sanat on selvitetty alkuperäiseen
+      muotoonsa" uses passive voice (''words have been clarified'') which is unnatural; it should be an
+      active instruction like ''return the unscrambled sentence''. The example output with "Selvitä nyt
+      nämä sanat" again uses ''decipher'' instead of ''unscramble'', misaligning with the task''s active
+      verb. The tone is close but not precise, and the phrasing is less natural than a teacher would write.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Tehtäväsi on järjestää sanat takaisin oikeaan muotoonsa lauseessa.
+
+
+  Jokaisen sanan kirjaimet on sekoitettu satunnaisesti. Sinun tehtäväsi on järjestää kirjaimet takaisin
+  oikeaan järjestykseen.
+
+
+  Sanojen järjestys lauseessa säilyy. Lisäksi lauseen tyyli säilyy (esimerkiksi välimerkit, isot kirjaimet,
+  rivinvaihdot jne.).
+
+
+  Anna vastauksena lause, jossa sanat on järjestetty alkuperäiseen muotoonsa.
+
+
+  Järjestä nyt nämä sanat: {words}'

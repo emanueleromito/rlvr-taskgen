@@ -1,0 +1,63 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: statement_2, statement_4.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_2
+    from: 'Výrok 2: ''Nanejvýš {b} z týchto 7 výrokov {b, plural, one {je nepravdivý} few {sú nepravdivé}
+      other {je nepravdivých}}.'''
+    to: 'Výrok 2: ''Nanejvýš {b} z týchto 7 výrokov {b, plural, one {je nepravdivý} few {sú nepravdivé}
+      other {sú nepravdivé}}.'''
+    reason: The plural form '{b, plural, one {je nepravdivý} few {sú nepravdivé} other {je nepravdivých}}'
+      incorrectly uses 'je nepravdivých' for the 'other' category (which applies to numbers 5 and above
+      in Slovak), but 'nepravdivých' is a genitive plural form and cannot follow 'je' (singular verb).
+      The correct construction should use a verb agreeing with the plural subject when the number is plural.
+      For example, 'sú nepravdivé' should be used for plural counts, but the current structure forces
+      incorrect agreement in the 'other' case. In the example 'Nanejvýš 5 z týchto 7 výrokov je nepravdivých',
+      'je' (singular) does not agree with 'nepravdivých' (plural) — it should be 'sú nepravdivé' or rephrased
+      to avoid verb agreement issues. The pattern used in statement_1 is correct; this one is inconsistent.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_4
+    from: 'Výrok 4: ''Presne {d} z týchto 7 výrokov {d, plural, one {je nepravdivý} few {sú nepravdivé}
+      other {je nepravdivých}}.'''
+    to: 'Výrok 4: ''Presne {d} z týchto 7 výrokov {d, plural, one {je nepravdivý} few {sú nepravdivé}
+      other {sú nepravdivé}}.'''
+    reason: 'Same issue as statement_2: the plural form ''{d, plural, one {je nepravdivý} few {sú nepravdivé}
+      other {je nepravdivých}}'' incorrectly uses ''je nepravdivých'' in the ''other'' category. For values
+      like 5, 6, 7, this results in ungrammatical sentences such as ''Presne 5 z týchto 7 výrokov je nepravdivých'',
+      where ''je'' (singular) clashes with the plural ''nepravdivých''. It should use ''sú nepravdivé''
+      for plural counts beyond ''few''. The pattern from statement_1 should be mirrored here.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_intro: "Za predpokladu pravdivosti týchto výrokov mi povedzte, koľko existuje možných riešení:\
+  \ \n"
+statement_1: 'Výrok 1: ''Aspoň {a} z týchto 7 výrokov {a, plural, one {je pravdivý} few {sú pravdivé}
+  other {je pravdivých}}.'''
+statement_2: 'Výrok 2: ''Nanejvýš {b} z týchto 7 výrokov {b, plural, one {je nepravdivý} few {sú nepravdivé}
+  other {sú nepravdivé}}.'''
+statement_3: 'Výrok 3: ''Presne {c} z týchto 7 výrokov {c, plural, one {je pravdivý} few {sú pravdivé}
+  other {je pravdivých}}.'''
+statement_4: 'Výrok 4: ''Presne {d} z týchto 7 výrokov {d, plural, one {je nepravdivý} few {sú nepravdivé}
+  other {sú nepravdivé}}.'''
+statement_5: 'Výrok 5: ''Buď výrok 3, alebo výrok 4 je pravdivý, ale nie obidva.'''
+statement_6: 'Výrok 6: ''Počet pravdivých výrokov je prvočíslo.'''
+statement_7: 'Výrok 7: ''Počet nepravdivých výrokov je zložené číslo.'''

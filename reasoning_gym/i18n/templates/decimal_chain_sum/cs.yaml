@@ -1,0 +1,58 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Czech draft adds 'Vypočítej a' (Calculate and), which is not in the original
+      English instruction. The original only asks to 'State the final answer', not to perform the calculation.
+      This changes the task by implying the student must compute the result rather than possibly just
+      restate it. Additionally, 's použitím desetinné tečky' (using a decimal point) is redundant since
+      the expression already uses a decimal point, and the instruction should only emphasize that the
+      answer must be written with a decimal point. The phrasing is slightly unnatural in context—teachers
+      would more naturally say 'zapiš odpověď s desetinnou tečkou' or similar if emphasizing notation.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Napiš konečný výsledek následujícího aritmetického příkladu. Odpověď zapiš s desetinnou tečkou:
+      {expression} ='
+    to: 'Vypočítej a uveď konečný výsledek následujícího aritmetického příkladu s desetinnou tečkou: {expression}
+      ='
+    reason: The Czech draft uses 'Napiš' (imperative 'write') which is more direct than the English 'State',
+      but this is acceptable. However, the phrase 'Odpověď zapiš s desetinnou tečkou' is redundant and
+      awkward because 'zapiš' repeats the imperative mood unnecessarily after 'Napiš'. A natural Czech
+      formulation would combine the instruction more smoothly. Additionally, the original English does
+      not explicitly say 'write the answer with a decimal point' as a separate sentence, but the Czech
+      adds this as a separate directive, making it more prescriptive than the source. While the meaning
+      is close, the register is slightly unnatural due to the repetition of imperatives ('Napiš' and 'zapiš').
+      A better phrasing would integrate the decimal point instruction more fluidly.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Vypočítej a uveď konečný výsledek následujícího aritmetického příkladu s desetinnou tečkou:
+      {expression} ='
+    to: 'Vypočítej a zapiš konečný výsledek následujícího aritmetického příkladu s použitím desetinné
+      tečky: {expression} ='
+    reason: '"s desetinnou tečkou" incorrectly modifies "aritmetického příkladu" (arithmetic problem),
+      implying the problem has a decimal point, rather than instructing to write the answer with a decimal
+      point. The correct instruction should specify that the answer must be written with a decimal point.
+      This misplacement changes the meaning and could confuse the student.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Vypočítej a zapiš konečný výsledek následujícího aritmetického příkladu s použitím
+  desetinné tečky: {expression} ='

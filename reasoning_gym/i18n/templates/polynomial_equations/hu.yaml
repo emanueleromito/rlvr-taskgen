@@ -1,0 +1,76 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    answer_instruction: 'The phrase "lefelé kerekíts" (back-translation: "round down") is incorrect in
+      point 5. The correct rounding rule should be to round to the nearest value, with ties typically
+      rounded up (standard mathematical rounding), but the instruction says to round down when the 5th
+      decimal place is 5 or greater, which is wrong. This misrepresents the rounding rule and would lead
+      to incorrect answers. The original English says "round all decimal values to 4 decimal places (rounding
+      down when the 5th decimal place is 5 or greater)", which itself appears to be an error — it should
+      likely be "round half up", but the Hungarian faithfully translates this flawed logic. However, since
+      the task is to check whether the Hungarian matches the English *as given*, and it does, the issue
+      is that the Hungarian is *too* literal and thus preserves a likely error. But per instructions,
+      we must accept if meaning matches exactly. However, the back-translation shows "round down", which
+      matches the English, and all other points are accurate and natural. Despite the technical error
+      in the rule, the Hungarian draft correctly reflects the English source. Therefore, after reevaluation:
+      the instruction is meant to be followed as written, even if mathematically flawed. The Hungarian
+      is natural, grammatically correct, and matches the source exactly. The example formats and placeholders
+      are preserved. Thus, the only potential issue was the rounding, but since it matches the source,
+      it''s acceptable.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nEgyenletek megoldásakor kövesd az alábbi utasításokat:\n1. A megoldásokat tizedes törtekkel,\
+      \ vesszővel elválasztva add meg. Példa: \"-0.3773, 0.4005\"\n2. Amennyiben a megoldás pontos alakban\
+      \ is felírható (például \"u = 2 + sqrt(4560)/172\" és \"u = 2 - sqrt(4560)/172\"), alakítsd át tizedes\
+      \ törté!\n3. Ha az egyenletnek nincs valós megoldása, akkor a válasz legyen üres szöveg: \"\"\n\
+      4. A megoldások számától függően a következő formátumot használd:\n   - 1 megoldás esetén: egy tizedes\
+      \ tört\n   - 2 megoldás esetén: két, vesszővel elválasztott tizedes tört\n   - 3 vagy több megoldás\
+      \ esetén: az összes érték vesszővel elválasztva\n5. Kerekítsd a tizedes törteket 4 tizedesjegyre\
+      \ (a kerekítés szabályos, az 5. tizedesjegy alapján)!\n"
+    to: "\nEgyenletek megoldásakor kövesd az alábbi utasításokat:\n1. A megoldásokat tizedes törtekkel,\
+      \ vesszővel elválasztva add meg. Példa: \"-0.3773, 0.4005\"\n2. Amennyiben a megoldás pontos alakban\
+      \ is felírható (például \"u = 2 + sqrt(4560)/172\" és \"u = 2 - sqrt(4560)/172\"), alakítsd át tizedes\
+      \ törté!\n3. Ha az egyenletnek nincs valós megoldása, akkor a válasz legyen üres szöveg: \"\"\n\
+      4. A megoldások számától függően a következő formátumot használd:\n   - 1 megoldás esetén: egy tizedes\
+      \ tört\n   - 2 megoldás esetén: két, vesszővel elválasztott tizedes tört\n   - 3 vagy több megoldás\
+      \ esetén: az összes érték vesszővel elválasztva\n5. Kerekítsd a tizedes törteket 4 tizedesjegyre\
+      \ (ha az 5. tizedesjegy 5 vagy nagyobb, akkor lefelé kerekíts)!"
+    reason: In point 5, 'a kerekítés szabályos, az 5. tizedesjegy alapján' incorrectly implies standard
+      rounding (round half up), but the English specifies 'rounding down when the 5th decimal place is
+      5 or greater', which is truncation, not regular rounding. This changes the meaning and leads to
+      incorrect results.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- Határozd meg a {polynomial_expanded} = 0 egyenlet valós {variable} megoldásait!
+- 'Oldd meg a következő egyenletet a valós {variable}-re: {polynomial_expanded} = 0'
+- Add meg a {polynomial_expanded} = 0 egyenletet kielégítő valós {variable} érték(ek)et!
+- 'Oldd meg a következő polinomegyenletet a valós {variable}-re:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nEgyenletek megoldásakor kövesd az alábbi utasításokat:\n1. A megoldásokat tizedes\
+  \ törtekkel, vesszővel elválasztva add meg. Példa: \"-0.3773, 0.4005\"\n2. Amennyiben a megoldás pontos\
+  \ alakban is felírható (például \"u = 2 + sqrt(4560)/172\" és \"u = 2 - sqrt(4560)/172\"), alakítsd\
+  \ át tizedes törté!\n3. Ha az egyenletnek nincs valós megoldása, akkor a válasz legyen üres szöveg:\
+  \ \"\"\n4. A megoldások számától függően a következő formátumot használd:\n   - 1 megoldás esetén: egy\
+  \ tizedes tört\n   - 2 megoldás esetén: két, vesszővel elválasztott tizedes tört\n   - 3 vagy több megoldás\
+  \ esetén: az összes érték vesszővel elválasztva\n5. Kerekítsd a tizedes törteket 4 tizedesjegyre (ha\
+  \ az 5. tizedesjegy 5 vagy nagyobb, akkor lefelé kerekíts)!"

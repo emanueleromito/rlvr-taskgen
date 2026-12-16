@@ -1,0 +1,86 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[2]: '"Obravnavajte" is unnatural in this context; a more natural Slovenian would
+      use "Imejte" or "Naj bo" for a mathematical prompt. Also, "V odgovor vnesite samo kot" is awkward
+      and not standard phrasing; "Vrni samo kot kot odgovor" or similar would be more natural. The phrase
+      "preostalega kota" (remaining angle) is correct, but the imperative "Določite" (Determine) is slightly
+      too strong for a task prompt; a softer form like "Izračunajte" (Calculate) is more typical in Slovenian
+      math tasks. Furthermore, in the example with n_minus_1=2, the plural form "notranja kota" is correctly
+      used, but for n_minus_1=4, "notranje kote" is incorrect — it should be "notranjih kotov" for locative
+      case agreement after "prvih". The plural rule does not correctly handle the case system in Slovenian;
+      it should decline based on case, not just number. The current pluralization uses nominative forms,
+      but after "prvih" (genitive plural), the noun must be in genitive plural: "notranjih kotov" regardless
+      of the exact count (except possibly for 1). So "prvih {n_minus_1} notranjih kotov" should be used
+      uniformly for n_minus_1 >= 2, but the draft incorrectly varies the form. Therefore, the grammar
+      in the examples is incorrect for n_minus_1=4 ("notranje kote").'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Obravnavajte konveksni {n_sides, plural, one {#-kotnik} two {#-kotnik} few {#-kotnik} other
+      {#-kotnik}}, pri katerem so podani prvih {n_minus_1, plural, one {# notranji kot} two {# notranja
+      kota} few {# notranji koti} other {# notranjih kotov}}: {angle_list}. Ugotovite velikost preostalega
+      kota. V odgovor vnesite samo kot. Ne navajajte enot.'
+    to: 'Določite zadnji notranji kot konveksnega {n_sides, plural, one {#-kotnika} two {#-kotnika} few
+      {#-kotnika} other {#-kotnika}}, če so prvih {n_minus_1, plural, one {# notranji kot} two {# notranja
+      kota} few {# notranji koti} other {# notranjih kotov}}: {angle_list}. V odgovor vnesite samo kot.
+      Ne navajajte enot.'
+    reason: '"Obravnavajte" is an unnatural and overly formal imperative for a math task prompt in Slovenian;
+      it sounds like a command to ''consider'' or ''examine'' in an abstract way, rather than instructing
+      to solve or find the answer. More appropriate verbs like "Določi" or "Izračunaj" are typically used
+      in educational contexts. Additionally, "preostalega kota" (remaining angle) is less precise than
+      "zadnjega notranjega kota" (last interior angle), since it omits ''interior'' and could be ambiguous.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Določite zadnji notranji kot konveksnega {n_sides, plural, one {#-kotnika} two {#-kotnika}
+      few {#-kotnika} other {#-kotnika}}, če so prvih {n_minus_1, plural, one {# notranji kot} two {#
+      notranja kota} few {# notranji koti} other {# notranjih kotov}}: {angle_list}. V odgovor vnesite
+      samo kot. Ne navajajte enot.'
+    to: 'Obravnavajte konveksni {n_sides}-kotnik, katerega prvih {n_minus_1, plural, one {# notranji kot}
+      two {# notranja kota} few {# notranje kote} other {# notranjih kotov}} merijo: {angle_list}. Določite
+      mero preostalega kota. V odgovor vnesite samo kot. Ne navajajte enot.'
+    reason: 'The phrase ''{n_sides, plural, one {#-kotnika} two {#-kotnika} few {#-kotnika} other {#-kotnika}}''
+      uses incorrect Slovenian plural forms: ''kotnik'' is not a standard word; the correct term for an
+      n-sided polygon is ''#-kotnik'' (e.g., ''petkotnik'' for pentagon), but the pluralization suffix
+      should not change based on count in this context — it should simply be ''{n_sides}-kotnik'' (e.g.,
+      ''5-kotnik'') without plural inflection on the number. Additionally, ''prvih {n_minus_1, plural,
+      ...}'' incorrectly declines the following noun phrase: for example, ''prvih 2 notranja kota'' is
+      correct, but ''prvih 5 notranjih kotov'' is correct, while the draft uses ''notranji koti'' in the
+      ''few'' category which is grammatically incorrect (should be ''notranjih kotov'' for genitive plural
+      after ''prvih''). The back-translation reveals that the structure is awkward and not natural in
+      Slovenian. The examples confirm the grammatical errors: ''prvih 2 notranja kota'' is correct, but
+      ''prvih 4 notranji koti'' is incorrect — should be ''prvih 4 notranjih kotov''. Thus, the agreement
+      and case marking are wrong, making the instruction confusing and unidiomatic.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Dan je konveksni večkotnik s {n_sides, plural, one {# stranico} two {# stranicama} few {# stranicami}
+  other {# stranicami}}, pri katerem so podani prvih {n_minus_1, plural, one {# notranji kot} two {# notranja
+  kota} few {# notranji koti} other {# notranjih kotov}}: {angle_list}. Kolikšen je preostali notranji
+  kot (v stopinjah)? V odgovor vnesite samo kot. Ne navajajte enot.'
+- 'Konveksni večkotnik ima {n_sides, plural, one {# stranico} two {# stranici} few {# stranice} other
+  {# stranic}}. Velikosti prvih {n_minus_1, plural, one {# notranjega kota} two {# notranjih kotov} few
+  {# notranjih kotov} other {# notranjih kotov}} so: {angle_list}. Določite velikost zadnjega notranjega
+  kota. V odgovor vnesite samo kot. Ne navajajte enot.'
+- 'Obravnavajte konveksni {n_sides}-kotnik, katerega prvih {n_minus_1, plural, one {# notranji kot} two
+  {# notranja kota} few {# notranje kote} other {# notranjih kotov}} merijo: {angle_list}. Določite mero
+  preostalega kota. V odgovor vnesite samo kot. Ne navajajte enot.'

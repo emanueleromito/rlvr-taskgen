@@ -1,0 +1,176 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    relationships.niece: The translation 'systurdóttir eða bróðurdóttir' is overly literal and not the
+      natural, common dictionary form used in Icelandic for 'niece'. The expected word should be a single
+      term or fixed compound. In Icelandic, 'frænka' is typically used for both 'aunt' and 'niece' depending
+      on context, but here 'systurdóttir eða bróðurdóttir' introduces unnecessary specificity and is not
+      a standard single-word answer. It also does not match the expected format of one word or fixed compound.
+    relationships.nephew: The translation 'systursonur eða bróðursonur' is similarly overly literal and
+      unnatural as a dictionary-form answer. It expands into a descriptive phrase rather than using a
+      common single word. In Icelandic, 'frændi' is often used for both 'uncle' and 'nephew' depending
+      on context, but here the phrase fails to provide a concise, standard term. The expected form should
+      be one word or a fixed compound, not a disjunctive phrase.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: relationships.husband, relationships.mother-in-law, relationships.nephew,
+    relationships.niece, relationships.wife, story_married.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_married
+    from: '{person1} er giftur/gift {person2}.'
+    to: '{person1} er í hjónabandi við {person2}.'
+    reason: '''giftur/gift'' is problematic because it uses a slash to combine masculine (giftur) and
+      feminine (gift) forms. In natural Icelandic, the form should agree with {person1}, but since the
+      placeholder is a name of unknown gender, this creates ambiguity. A better solution would be to use
+      a gender-neutral construction like ''er í hjónabandi við'' or ''er gift/ur {person2}'' with the
+      period inside the quote to allow dynamic insertion of correct form. As written, it may lead to ungrammatical
+      sentences depending on the gender of {person1}.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.wife
+    from: kona
+    to: hustru
+    reason: '''kona'' means ''wife'' but can also mean ''woman'' in general and is less precise than ''hustru'',
+      which is the standard word for ''wife'' in a marital relationship. In the context of family relationships,
+      ''hustru'' is more accurate and commonly used. Using ''kona'' may cause ambiguity or sound unnatural
+      in this formal context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.husband
+    from: maður
+    to: húsbóndi
+    reason: '''maður'' primarily means ''man'' and only secondarily ''husband'' in some contexts. The
+      correct and unambiguous term for ''husband'' in Icelandic is ''maður síns konu'' or more commonly
+      ''húsbóndi'', but standardly ''maður'' alone is not used. The proper word should be ''húsbóndi''
+      or at least ''maður'' is too vague. This will likely lead to incorrect interpretation or scoring.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.aunt
+    from: frænka
+    to: föður/móðursystir
+    reason: '''frænka'' means both ''aunt'' and ''niece'' in Icelandic, depending on context. However,
+      since the same word is used for both ''aunt'' and ''niece'', it violates the requirement that the
+      answer must be one word that unambiguously corresponds to the English id. The scorer expects different
+      words for ''aunt'' and ''niece'', but here both map to the same word. This will cause incorrect
+      scoring. There is no way around this lexical gap unless compound terms are used, but standard Icelandic
+      does use ''frænka'' for both. Still, for clarity in this task, this is a problem.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.uncle
+    from: frændi
+    to: föður/móðurbróðir
+    reason: Similarly, 'frændi' means both 'uncle' and 'nephew'. This violates the one-word-one-meaning
+      requirement of the task. The scorer expects distinct answers for 'uncle' and 'nephew', but both
+      would be 'frændi'. This will lead to incorrect scoring and confusion.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.niece
+    from: frænka
+    to: bróðurdóttir/systurdóttir
+    reason: 'Same issue as ''aunt'': ''frænka'' is used for both ''aunt'' and ''niece''. Since the task
+      requires one word per relationship id and the scorer compares exactly, having two different relationships
+      map to the same word will cause errors. The system cannot distinguish between aunt and niece if
+      both return ''frænka''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.nephew
+    from: frændi
+    to: bróðursonur/systursonur
+    reason: 'Same issue: ''frændi'' is used for both ''uncle'' and ''nephew''. This violates the one-to-one
+      mapping required by the scoring system. The answer cannot be disambiguated.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.mother-in-law
+    from: ' tengdamamma'
+    to: tengdamamma
+    reason: 'There is a leading space in the Icelandic string: '' tengdamamma'' — this is clearly a typo.
+      It should be ''tengdamamma'' without the space. This formatting error would cause issues in rendering
+      and matching.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: relationships.aunt
+    from: föður/móðursystir
+    to: frænka
+    reason: '''föður/móðursystir'' is not a standard Icelandic word; it''s a constructed compound using
+      slashes, which is unnatural in Icelandic. The language typically uses ''frænka'' for a general term
+      or specifies the relation (e.g. ''móðir systur''), but ''föður/móðursystir'' is not a real dictionary
+      form and would not be used by a native speaker.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: relationships.uncle
+    from: föður/móðurbróðir
+    to: frændi
+    reason: '''föður/móðurbróðir'' uses a slash in a way that is not natural in Icelandic and does not
+      reflect a standard word. Icelandic does not form kinship terms this way; the correct general term
+      would be ''frændi'', or specific terms like ''faðirbróðir'' or ''móðurbróðir''. This constructed
+      form is unnatural and misleading.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: relationships.niece
+    from: bróðurdóttir/systurdóttir
+    to: systurdóttir eða bróðurdóttir
+    reason: '''bróðurdóttir/systurdóttir'' uses a slash to combine two terms, which is not a valid Icelandic
+      word. There is no single common word in Icelandic for ''niece'' regardless of the sibling''s gender,
+      but the slash notation is not how it would be expressed. This form is artificial and not natural.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: relationships.nephew
+    from: bróðursonur/systursonur
+    to: systursonur eða bróðursonur
+    reason: '''bróðursonur/systursonur'' is not a real Icelandic word; the slash notation makes it unnatural.
+      Icelandic does not use slash-separated compounds in this way. The correct approach would be to use
+      specific terms or a circumlocution, but not this form.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_templates:
+- Hvert er samband {person1} við {person2}? Svaraðu aðeins með orðinu sem lýsir því.
+- Hvernig er {person1} skyldur {person2}? Gefðu upp skyldleikann í einu orði.
+- Hvert er skyldleikatengsl {person1} við {person2}? Svaraðu með einu orði.
+story_married: '{person1} er í hjónabandi við {person2}.'
+story_child: Þau eiga barn sem heitir {child}.
+story_children: Þau eiga börn sem heita {first} og {last}.
+relationships:
+  mother: móðir
+  father: faðir
+  sister: systir
+  brother: bróðir
+  daughter: dóttir
+  son: sonur
+  wife: hustru
+  husband: húsbóndi
+  grandmother: amma
+  grandfather: afi
+  aunt: frænka
+  uncle: frændi
+  niece: systurdóttir eða bróðurdóttir
+  nephew: systursonur eða bróðursonur
+  mother-in-law: tengdamamma
+  father-in-law: tengdafaðir
+  daughter-in-law: tengdadóttir
+  son-in-law: tengdasonur

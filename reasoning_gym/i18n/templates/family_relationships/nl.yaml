@@ -1,0 +1,69 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2], story_children.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: Wat voor familielid is {person1} van {person2}? Antwoord met één woord.
+    to: Wat is de relatie van {person1} tot {person2}? Antwoord met één woord.
+    reason: '''Wat voor familielid is {person1} van {person2}?'' implies ''what kind of family member'',
+      which adds a nuance not in the original and slightly changes the expected answer format; the original
+      asks for ''relation'', not ''type of family member''. Also, ''van {person2}'' suggests possession
+      by {person2}, which may mislead the relationship direction compared to ''to {person2}'' in the source.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_children
+    from: Ze hebben kinderen die {first} en {last} heten.
+    to: Ze hebben kinderen genaamd {first} en {last}.
+    reason: The phrase 'die {first} en {last} heten' is grammatically incorrect when {first} contains
+      multiple names. In the example 'Noah, Patricia en Charlotte', the relative clause 'die ... heten'
+      (plural) does not agree with the grammatical structure required when listing names with commas.
+      The correct form should use 'genaamd' or 'heet' in a construction that allows for a natural list,
+      such as 'kinderen genaamd {first} en {last}' or 'kinderen die {first} heten en {last}'. The current
+      version produces ungrammatical Dutch when multiple names are inserted.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- Wat is de relatie van {person1} tot {person2}? Antwoord alleen met het woord dat hun relatie beschrijft.
+- Hoe is {person1} verwant aan {person2}? Geef de relatie in één woord.
+- Wat is de relatie van {person1} tot {person2}? Antwoord met één woord.
+story_married: '{person1} is getrouwd met {person2}.'
+story_child: Ze hebben een kind dat {child} heet.
+story_children: Ze hebben kinderen genaamd {first} en {last}.
+relationships:
+  mother: moeder
+  father: vader
+  sister: zus
+  brother: broer
+  daughter: dochter
+  son: zoon
+  wife: echtgenote
+  husband: echtgenoot
+  grandmother: grootmoeder
+  grandfather: grootvader
+  aunt: tante
+  uncle: oom
+  niece: nicht
+  nephew: neef
+  mother-in-law: schoonmoeder
+  father-in-law: schoonvader
+  daughter-in-law: schoondochter
+  son-in-law: schoonzoon

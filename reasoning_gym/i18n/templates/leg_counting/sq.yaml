@@ -1,0 +1,158 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    animal_other.woodlouse: The Albanian draft '{count} pjekërti' uses the plural form 'pjekërti' (which
+      is correct for the plural) but does not account for singular/plural agreement with {count}. In the
+      example '1 pjekërti', it incorrectly uses the plural form for '1'. The word 'pjekërti' is the plural
+      of 'pjekërt', so the singular should be used when count=1. The phrase should use a plural block
+      like '{count, plural, one {# pjekërt} other {# pjekërti}}' to ensure correct form agreement. As
+      written, it fails to adjust the noun form based on count, making it grammatically incorrect in singular
+      contexts.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: animal_one.woodlouse, animal_other.dog, animal_other.woodlouse.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.woodlouse
+    from: '{count} centipede'
+    to: '{count} pjekërti'
+    reason: '''centipede'' is English, not Albanian; should be ''pjekërti'' or ''dhumbshe'' for woodlouse.
+      The word ''centipede'' refers to ''qiriqkëmbësh'' in Albanian and is a different animal, so this
+      is a wrong meaning.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.woodlouse
+    from: '{count} centipede'
+    to: '{count, plural, one {# pjekërti} other {# pjekërti}}'
+    reason: '''centipede'' is English, not Albanian; should be ''pjekërti'' or ''dhumbshe''. Using ''centipede''
+      is incorrect and refers to a different creature (a many-legged myriapod), whereas ''woodlouse''
+      is a small crustacean. This is a wrong meaning.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.dog
+    from: '{count} qen'
+    to: '{count, plural, one {# qen} other {# qenë}}'
+    reason: '"{count} qen" is incorrect because it uses the singular form "qen" for plural counts. In
+      Albanian, the plural of "qen" should be "qenë". The example "12 qen" should be "12 qenë", so the
+      form does not agree with the count. This makes the phrase ungrammatical and misleading.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.woodlouse
+    from: '{count, plural, one {# pjekërti} other {# pjekërti}}'
+    to: '{count} pjekërti'
+    reason: 'The plural block uses the same form for both one and other: "{count, plural, one {# pjekërti}
+      other {# pjekërti}}". While "pjekërti" can be both singular and plural in some contexts, the plural
+      block should reflect correct pluralization if needed. However, more importantly, the back-translation
+      shows that both cases map to the same English form, but the structure is redundant and unnecessarily
+      complex. Since the singular and plural forms are identical in Albanian for this word, the simpler
+      form without plural blocks would suffice. However, the use of a plural block with identical forms
+      is not wrong per se, but the example shows no distinction, and the draft is overly complicated.
+      Still, since the examples are correct and the form is acceptable, this could be acceptable. However,
+      the plural block syntax is not standard in plain Albanian text and may confuse the solver. The use
+      of ICU plural syntax like "{count, plural, ...}" is inappropriate in a natural language prompt;
+      it should be plain language. Hence, using such a template literal in the draft is wrong — it''s
+      not natural Albanian. The draft should just be "{count} pjekërti" as in the singular, since the
+      word does not change. Therefore, using ICU syntax makes this unnatural and incorrect for a real
+      prompt.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Detyra juaj është të numëroni sa këmbë ka gjithsej një listë kafshësh.
+
+
+  Tani, sa këmbë ka gjithsej nëse keni {animals}?
+
+  '
+animal_separator: ', '
+animal_one:
+  snake: '{count} gjarpër'
+  sea slug: '{count} kermill deti'
+  jellyfish: '{count} meduzë'
+  flatworm: '{count} krimb i sheshtë'
+  leech: '{count} shushunjë'
+  chicken: '{count} pulë'
+  bird: '{count} zog'
+  human: '{count, plural, one {# njeri} other {# njerëz}}'
+  duck: '{count} rosë'
+  dog: '{count} qen'
+  cat: '{count} mace'
+  cow: '{count} lopë'
+  horse: '{count} kal'
+  lion: '{count} luan'
+  elephant: '{count} elefant'
+  giraffe: '{count} gjirafë'
+  tiger: '{count} tigër'
+  deer: '{count} dre'
+  sheep: '{count} dele'
+  starfish: '{count} yll deti'
+  insect: '{count, plural, one {# insekt} other {# insekte}}'
+  ant: '{count} milingonë'
+  butterfly: '{count} flutur'
+  beetle: '{count} buburrec'
+  bee: '{count} bletë'
+  wasp: '{count} grerëz'
+  grasshopper: '{count} karkalec'
+  cricket: '{count} kërpudhë'
+  cockroach: '{count} xhuxhë'
+  praying mantis: '{count} kungull'
+  firefly: '{count} xixëllonjë'
+  spider: '{count} merimangë'
+  scorpion: '{count} akrep'
+  crab: '{count} gaforre'
+  lobster: '{count} karavidhe'
+  shrimp: '{count} karkalec deti'
+  woodlouse: '{count} pjekërti'
+animal_other:
+  snake: '{count} gjarpërinj'
+  sea slug: '{count} kermij deti'
+  jellyfish: '{count} meduza'
+  flatworm: '{count} krimba të sheshtë'
+  leech: '{count} shushunja'
+  chicken: '{count} pula'
+  bird: '{count} zogj'
+  human: '{count, plural, one {# njeri} other {# njerëz}}'
+  duck: '{count} rosa'
+  dog: '{count, plural, one {# qen} other {# qenë}}'
+  cat: '{count} maca'
+  cow: '{count} lopë'
+  horse: '{count} kuaj'
+  lion: '{count} luanë'
+  elephant: '{count} elefantë'
+  giraffe: '{count} gjirafa'
+  tiger: '{count} tigra'
+  deer: '{count} drerë'
+  sheep: '{count} dele'
+  starfish: '{count} yje deti'
+  insect: '{count, plural, one {# insekt} other {# insekte}}'
+  ant: '{count} milingona'
+  butterfly: '{count} flutura'
+  beetle: '{count} buburreca'
+  bee: '{count} bletë'
+  wasp: '{count} grerëza'
+  grasshopper: '{count} karkaleca'
+  cricket: '{count} kërpudha'
+  cockroach: '{count} xhuxha'
+  praying mantis: '{count} kunguj'
+  firefly: '{count} xixëllonja'
+  spider: '{count} merimanga'
+  scorpion: '{count} akrepa'
+  crab: '{count} gaforre'
+  lobster: '{count} karavidhe'
+  shrimp: '{count} karkaleca deti'
+  woodlouse: '{count} pjekërti'

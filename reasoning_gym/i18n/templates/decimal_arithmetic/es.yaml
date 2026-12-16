@@ -1,0 +1,76 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'redondeando al alza a partir de 0.5' incorrectly translates 'rounding
+      half up'. 'Redondeando al alza a partir de 0.5' means 'rounding up starting from 0.5', which is
+      misleading because it suggests always rounding up when the digit is 0.5 or more, without capturing
+      the standard 'round half up' convention. The correct interpretation should be 'redondeando hacia
+      arriba desde la mitad' or better, 'con redondeo por exceso desde la mitad'. Additionally, 'utilizando
+      un punto decimal' is redundant since decimal notation is standard in Spanish-speaking contexts and
+      was not in the original instruction; the original only requires that the answer uses a decimal point,
+      not that it must be explicitly stated. This addition alters the neutrality of the prompt.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Resuelve este problema con un máximo de {precision, plural, one {# cifra significativa} other
+      {# cifras significativas}}, redondeando a partir del cinco. Responde únicamente con el valor final,
+      utilizando un punto decimal.
+
+      {problem}'
+    to: 'Resuelve este problema con un máximo de {precision, plural, one {# cifra significativa} other
+      {# cifras significativas}}, redondeando hacia arriba desde la mitad. Responde únicamente con el
+      valor final.
+
+      {problem}'
+    reason: The phrase 'redondeando a partir del cinco' incorrectly translates 'rounding half up' as 'rounding
+      from five', which is ambiguous and does not clearly convey the standard rounding rule (i.e., round
+      up when the discarded digit is 5 or greater). The correct and clear phrasing should be 'redondeando
+      hacia arriba desde la mitad' or 'redondeando por exceso a partir de 0.5'. Additionally, the instruction
+      to use a decimal point is added in the Spanish version ('utilizando un punto decimal') but is not
+      present in the English source, which violates the requirement to keep the same instruction without
+      additions. This addition, while relevant, makes the Spanish version diverge in content.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Resuelve este problema con un máximo de {precision, plural, one {# cifra significativa} other
+      {# cifras significativas}}, redondeando hacia arriba desde la mitad. Responde únicamente con el
+      valor final.
+
+      {problem}'
+    to: 'Resuelve este problema con un máximo de {precision, plural, one {# cifra significativa} other
+      {# cifras significativas}}, redondeando al alza a partir de 0.5. Responde únicamente con el valor
+      final, utilizando un punto decimal.
+
+      {problem}'
+    reason: The phrase 'redondeando hacia arriba desde la mitad' incorrectly translates 'rounding half
+      up' as 'rounding up from halfway', which is ambiguous and not the standard term for the rounding
+      method. The correct and standard phrasing should be 'redondeando hacia arriba desde la mitad' →
+      'redondeando hacia arriba a partir de la mitad' or better 'redondea por exceso a partir de la mitad'
+      or simply 'redondea hacia arriba a partir de 0.5'. The current wording could be interpreted as always
+      rounding up, rather than rounding half up. Additionally, 'hacia arriba desde la mitad' is not idiomatic
+      in Spanish for this context.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Resuelve este problema con un máximo de {precision, plural, one {# cifra significativa}
+  other {# cifras significativas}}, redondeando al alza a partir de 0.5. Responde únicamente con el valor
+  final, utilizando un punto decimal.
+
+  {problem}'

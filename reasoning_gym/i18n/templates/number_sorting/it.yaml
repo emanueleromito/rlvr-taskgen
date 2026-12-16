@@ -1,0 +1,108 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'dove i numeri sono scritti con il punto decimale' incorrectly adds
+      'with a decimal point' when the numbers in the example do not necessarily have decimal points (e.g.,
+      '-69', '1', '7'). This creates a mismatch between instruction and example, and may confuse the solver.
+      The original English does not specify decimal points in the general case, only that numbers like
+      -95.0 or 47.29 (which contain decimals) should be represented with a decimal point if present. The
+      Italian version wrongly implies all numbers must be written with a decimal point, which is inaccurate.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Ordina questi numeri in ordine {direction}: {numbers}
+
+      Segui le istruzioni riportate di seguito:
+
+      ## 1. Fornisci sempre la risposta sotto forma di elenco di numeri. Invece di riportare la risposta
+      come -69, -13, 1, 7, 11, 43, 59, 61, utilizza [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61'']
+
+      ## 2. Converti tutti i numeri tra parentesi quadre in stringhe. Ad esempio, [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']. Ricorda che i numeri utilizzano il punto decimale.
+
+      '
+    to: 'Ordina questi numeri in ordine {direction}: {numbers}
+
+      Segui le istruzioni riportate di seguito:
+
+      ## 1. Fornisci sempre la risposta sotto forma di elenco di numeri. Invece di riportare la risposta
+      come -69, -13, 1, 7, 11, 43, 59, 61, utilizza [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61'']
+
+      ## 2. Converti tutti i numeri tra parentesi quadre in stringhe. Ad esempio, [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: The Italian draft adds 'Ricorda che i numeri utilizzano il punto decimale.' which is not present
+      in the English source and introduces a new instruction about decimal points that was not originally
+      specified, thus altering the task by adding information not in the source.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Ordina questi numeri in ordine {direction}: {numbers}
+
+      Segui le istruzioni riportate di seguito:
+
+      ## 1. Fornisci sempre la risposta sotto forma di elenco di numeri. Invece di riportare la risposta
+      come -69, -13, 1, 7, 11, 43, 59, 61, utilizza [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61'']
+
+      ## 2. Converti tutti i numeri tra parentesi quadre in stringhe. Ad esempio, [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Ordina questi numeri in ordine {direction}: {numbers}
+
+      Segui le istruzioni riportate di seguito:
+
+      ## 1. Fornisci sempre la risposta come elenco di numeri. Invece di riportare la risposta come -69,
+      -13, 1, 7, 11, 43, 59, 61, utilizza il formato [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'',
+      ''59'', ''61''], dove i numeri sono scritti con il punto decimale e racchiusi tra virgolette come
+      stringhe
+
+      ## 2. Assicurati che tutti i numeri nella risposta siano rappresentati come stringhe tra virgolette.
+      Ad esempio, [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: '''Converti tutti i numeri tra parentesi quadre in stringhe'' is incorrect because it refers
+      to converting numbers that are already in brackets, but the instruction should be about formatting
+      the answer as strings inside brackets. The phrase ''tra parentesi quadre'' implies the brackets
+      are already there, which confuses the task. The correct instruction should say to format the numbers
+      as strings in a list, not convert existing bracketed numbers. Also, ''in stringhe'' is unnatural;
+      ''in formato stringa'' or ''come stringhe'' would be better. The back-translation shows a misunderstanding
+      of the original, which asks to use a specific format, not convert something already formatted.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Ordina questi numeri in ordine {direction}: {numbers}
+
+  Segui le istruzioni riportate di seguito:
+
+  ## 1. Fornisci sempre la risposta come elenco di numeri. Invece di riportare la risposta come -69, -13,
+  1, 7, 11, 43, 59, 61, utilizza il formato [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61''],
+  dove i numeri sono scritti con il punto decimale e racchiusi tra virgolette come stringhe
+
+  ## 2. Assicurati che tutti i numeri nella risposta siano rappresentati come stringhe tra virgolette.
+  Ad esempio, [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  '
+direction_ascending: crescente
+direction_descending: decrescente

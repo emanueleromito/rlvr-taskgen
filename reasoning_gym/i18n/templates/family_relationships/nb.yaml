@@ -1,0 +1,70 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: relationships.husband, story_children.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_children
+    from: De har barna {first} og {last}.
+    to: De har barn som heter {first} og {last}.
+    reason: 'The phrase ''De har barna {first} og {last}.'' incorrectly implies definiteness with ''barna''
+      (the children), suggesting specific children known to the reader, but the context introduces them
+      for the first time. It should be indefinite: ''barn som heter'' or ''barna sine'' to match the English
+      ''They have children called...''. Also, the example ''De har barna Noah, Patricia og Charlotte.''
+      uses a list with commas and ''og'', but the template only provides {first} and {last}, so the Norwegian
+      should explicitly include ''og'' between {first} and {last} to ensure natural reading when {first}
+      contains multiple names joined by commas. The current version does not handle the list structure
+      correctly.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.husband
+    from: mann
+    to: ektemann
+    reason: '''mann'' is ambiguous and can mean ''man'' in general; in the context of marriage, ''ektemann''
+      is the correct and unambiguous term for ''husband''. Using ''mann'' risks misunderstanding and is
+      not the standard term in family relationship contexts.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- Hva er {person1} til {person2}? Svar bare med ordet som beskriver slektskapet.
+- Hvordan er {person1} i slekt med {person2}? Oppgi slektskapet med ett ord.
+- Hvilket slektskap har {person1} til {person2}? Svar med ett ord.
+story_married: '{person1} er gift med {person2}.'
+story_child: De har et barn som heter {child}.
+story_children: De har barn som heter {first} og {last}.
+relationships:
+  mother: mor
+  father: far
+  sister: søster
+  brother: bror
+  daughter: datter
+  son: sønn
+  wife: kone
+  husband: ektemann
+  grandmother: bestemor
+  grandfather: bestefar
+  aunt: tante
+  uncle: onkel
+  niece: niese
+  nephew: nevø
+  mother-in-law: svigermor
+  father-in-law: svigerfar
+  daughter-in-law: svigerdatter
+  son-in-law: svigersønn

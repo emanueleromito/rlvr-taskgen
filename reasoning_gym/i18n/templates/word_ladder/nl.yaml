@@ -1,0 +1,67 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Dutch draft incorrectly states ''Nederlands woord'' (Dutch word) while the
+      task is about English words. The back-translation confirms this error: ''valid Dutch word'' instead
+      of ''valid English word''. This changes the task instruction and would mislead the solver. The target
+      language must be named correctly in the instruction.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Verander de woordladder van ''{start}'' naar ''{end}'' door telkens één letter te wijzigen.
+
+      Geef je antwoord als een door komma''s gescheiden reeks woorden in hoofdletters, zonder spaties.
+
+      Elke stap moet een geldig Nederlands woord zijn.'
+    to: 'Verander de woordladder van ''{start}'' naar ''{end}'' door telkens één letter te wijzigen.
+
+      Geef je antwoord als een door komma''s gescheiden reeks woorden in hoofdletters, zonder spaties.
+
+      Elke stap moet een geldig Engels woord zijn.'
+    reason: 'The Dutch draft incorrectly states ''Nederlands woord'' (Dutch word) while the task is about
+      English words. The back-translation confirms this error: ''valid Dutch word'' instead of ''valid
+      English word''. This changes the task instruction and would mislead the solver. The target language
+      must be named correctly in the instruction.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Verander de woordladder van ''{start}'' naar ''{end}'' door telkens één letter te wijzigen.
+
+      Geef je antwoord als een door komma''s gescheiden reeks woorden in hoofdletters, zonder spaties.
+
+      Elke stap moet een geldig Engels woord zijn.'
+    to: 'Verander de woordladder van ''{start}'' naar ''{end}'' door telkens één letter te wijzigen.
+
+      Geef je antwoord als een door komma''s gescheiden reeks woorden in hoofdletters, zonder spaties.
+
+      Elke stap moet een geldig Nederlands woord zijn.'
+    reason: The phrase 'Elke stap moet een geldig Engels woord zijn' incorrectly specifies 'Engels' (English)
+      instead of the target language. According to the task description, the instruction must name the
+      target language instead of English, so using 'Engels' is wrong when the actual target language may
+      be Dutch or another. This creates a contradiction in language specification and misleads the solver.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Verander de woordladder van ''{start}'' naar ''{end}'' door telkens één letter te
+  wijzigen.
+
+  Geef je antwoord als een door komma''s gescheiden reeks woorden in hoofdletters, zonder spaties.
+
+  Elke stap moet een geldig Nederlands woord zijn.'

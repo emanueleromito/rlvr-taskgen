@@ -1,0 +1,69 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: story_children.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_children
+    from: Dei har barna {first} og {last}.
+    to: Dei har barn som heiter {first} og {last}.
+    reason: 'The draft ''{first} og {last}'' in ''Dei har barna {first} og {last}.'' does not handle lists
+      with more than two names correctly. In the example ''Dei har barna Noah, Patricia og Charlotte.'',
+      the structure implies that ''barna'' refers to a list ending with ''og'', but Norwegian Nynorsk
+      requires ''og'' only before the last item in a list. However, the template assumes {first} is already
+      joined with '', '', which is correct, but the phrasing ''barna {first} og {last}'' may lead to a
+      malformed list when {first} contains multiple names. For example: ''Dei har barna Noah, Patricia
+      og Charlotte'' is correct, but the template construction could mislead if interpreted as requiring
+      ''og'' between only two items. The use of ''barna'' (definite plural) is slightly unnatural here;
+      ''barn'' (indefinite) would be more natural in this context, as the children are being introduced.
+      Better: ''Dei har barna {first} og {last}'' is acceptable but slightly awkward. More natural: ''Dei
+      har barna som heiter {first} og {last}'' or rephrased to avoid definite article. However, the main
+      issue is that ''barna'' implies specific known children, while the context is introducing them.
+      So ''Dei har barna'' is slightly off-register — it should be ''Dei har barn som heiter...'' like
+      in story_child, but adapted for plural. The current version skips the verb ''heiter'' and forces
+      a list, which may not integrate names naturally. Thus: unnatural phrasing with definite noun and
+      missing ''heiter''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- Kva er {person1} til {person2}? Svar berre med ordet som beskriv forholdet deira.
+- Korleis er {person1} i slekt med {person2}? Gje slektskapet med eitt ord.
+- Kva slektskap har {person1} til {person2}? Svar med eitt ord.
+story_married: '{person1} er gift med {person2}.'
+story_child: Dei har eit barn som heiter {child}.
+story_children: Dei har barn som heiter {first} og {last}.
+relationships:
+  mother: mor
+  father: far
+  sister: syster
+  brother: bror
+  daughter: dotter
+  son: son
+  wife: kone
+  husband: mann
+  grandmother: bestemor
+  grandfather: bestefar
+  aunt: tante
+  uncle: onkel
+  niece: niese
+  nephew: nevø
+  mother-in-law: svigermor
+  father-in-law: svigerfar
+  daughter-in-law: svigerdotter
+  son-in-law: svigerson

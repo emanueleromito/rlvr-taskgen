@@ -1,0 +1,64 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'med decimalpunkt' is added in the Swedish draft, which is not in the
+      original English instruction. While the task requires the answer to be written with a decimal point,
+      the English source does not explicitly state this in the prompt itself (it's a meta-instruction
+      about formatting). Including 'med decimalpunkt' adds information not present in the source, potentially
+      changing the instruction by emphasizing formatting unnecessarily. Furthermore, the back-translation
+      shows this addition, confirming it's not in the original. The examples confirm the structure works
+      grammatically, but the added phrase makes the instruction not fully equivalent.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{expression} = Vilket är slutresultatet? Svara med decimalpunkt.'
+    to: 'Beräkna och ange slutresultatet av följande uträkning: {expression} = Svara med decimalpunkt.'
+    reason: The Swedish draft changes the structure and emphasis of the instruction. The English source
+      asks to 'State the final answer' to a given problem, making the task directive and clear. The Swedish
+      version places '{expression} =' at the beginning and then asks 'Vilket är slutresultatet?', which
+      shifts focus to a question format not present in the original. Additionally, 'Svara med decimalpunkt.'
+      is acceptable but tacked on, and the overall flow feels less natural and more fragmented than a
+      teacher would typically write. The instruction should center on stating the answer, not answering
+      a question about the result. Furthermore, the placement of '{expression} =' at the beginning with
+      no following space before 'Vilket' disrupts readability.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Beräkna och ange slutresultatet av följande uträkning: {expression} = Svara med decimalpunkt.'
+    to: 'Ange slutresultatet av följande uträkning med decimalpunkt: {expression} ='
+    reason: 'The phrase ''Svara med decimalpunkt.'' is added in the Swedish draft, which is not present
+      in the English source. While the instruction to use a decimal point is required by the task description,
+      the English source does not include it explicitly. However, the task instructions state that ''the
+      instruction must say explicitly that the answer is written with a decimal point''. Therefore, the
+      Swedish draft correctly adds this requirement. But the English source provided (''State the final
+      answer to the following arithmetic problem: {expression} ='') does not include that requirement,
+      creating a mismatch. Since the task instructions mandate the decimal point instruction, the Swedish
+      draft should match that intent. However, the draft uses ''Svara med decimalpunkt.'' as a separate
+      sentence after the expression, which breaks the flow and is placed after the placeholder {expression}
+      =, potentially confusing the solver by inserting text between the expression and the answer. The
+      correct placement would be within the instruction before the expression. Additionally, in the examples,
+      the phrase ''Svara med decimalpunkt.'' appears after ''{expression} ='', which interferes with the
+      expected format where the answer should directly follow the ''=''. This placement is problematic
+      and unnatural in Swedish instructional context. The correct structure should integrate the decimal
+      point instruction earlier and not interrupt the equation layout.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Ange slutresultatet av följande uträkning med decimalpunkt: {expression} ='

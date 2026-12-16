@@ -1,0 +1,88 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Löse die folgende Aufgabe.
+
+
+      Gib deine Antwort als kommagetrennte Wortliste mit einem Leerzeichen nach jedem Komma an.
+
+
+      Drehe diese Wortliste um: {words}
+
+      '
+    to: 'Löse die folgende Aufgabe.
+
+
+      Gib deine Antwort als Liste von Wörtern an, die durch Kommas mit einem Leerzeichen danach getrennt
+      sind.
+
+
+      Kehre die Reihenfolge dieser Wörter um: {words}
+
+      '
+    reason: The phrase 'kommagetrennte Wortliste' is less natural and slightly unnatural in German; the
+      more common and natural phrasing would be 'Liste von Wörtern, getrennt durch Kommas' or similar.
+      Additionally, 'Wortliste' might imply a single word list rather than a list of separate words. The
+      back-translation is accurate, but the German formulation is awkward. Furthermore, 'Drehe diese Wortliste
+      um' uses 'Wortliste', which may not clearly convey reversing the order of individual words in a
+      sequence. A better phrasing would be 'Umkehren der Reihenfolge der Wörter' for clarity and naturalness.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Löse die folgende Aufgabe.
+
+
+      Gib deine Antwort als Liste von Wörtern an, die durch Kommas mit einem Leerzeichen danach getrennt
+      sind.
+
+
+      Kehre die Reihenfolge dieser Wörter um: {words}
+
+      '
+    to: 'Löse die folgende Aufgabe.
+
+
+      Gib deine Antwort als kommaseparierte Liste von Wörtern an, mit einem Leerzeichen nach jedem Komma.
+
+
+      Kehre diese Wortliste um: {words}
+
+      '
+    reason: The phrase 'die durch Kommas mit einem Leerzeichen danach getrennt sind' is unnatural and
+      awkward. The correct and more natural phrasing would be 'durch Kommas getrennt, mit einem Leerzeichen
+      nach jedem Komma' or similar. Additionally, 'Gib deine Antwort als Liste von Wörtern an' is less
+      idiomatic; 'Gib deine Antwort als Kommaseparierte Liste von Wörtern an' would be clearer and more
+      standard. The back-translation shows a smoother version, indicating the original German draft is
+      not optimally worded.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Löse die folgende Aufgabe.
+
+
+  Gib deine Antwort als kommaseparierte Liste von Wörtern an, mit einem Leerzeichen nach jedem Komma.
+
+
+  Kehre diese Wortliste um: {words}
+
+  '

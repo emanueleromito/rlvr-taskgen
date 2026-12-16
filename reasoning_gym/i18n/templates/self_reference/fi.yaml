@@ -1,0 +1,74 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: statement_1, statement_2, statement_3, statement_4.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_1
+    from: 'Väite 1: ''Näistä 7 väitteestä vähintään {a} {a, plural, one {on} other {ovat}} tosia.'''
+    to: 'Väite 1: ''Näistä 7 väitteestä vähintään {a} {a, plural, one {on tosi} other {ovat tosia}}.'''
+    reason: 'In the example, ''vähintään 1 on tosia'' has a grammatical disagreement: ''on'' (singular)
+      does not agree with ''tosia'' (plural) when {a}=1. Should be ''on tosi'' for singular. The plural
+      form ''{a, plural, one {on} other {ovat}}'' is correctly used, but the adjective ''tosia'' must
+      also be inflected in singular as ''tosi'' when {a}=1. Thus, the sentence is ungrammatical in the
+      singular case.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_2
+    from: 'Väite 2: ''Näistä 7 väitteestä enintään {b} {b, plural, one {on} other {ovat}} epätosia.'''
+    to: 'Väite 2: ''Näistä 7 väitteestä enintään {b} {b, plural, one {on epätosi} other {ovat epätosia}}.'''
+    reason: 'Same issue as statement_1: ''enintään {b} {b, plural, one {on} other {ovat}} epätosia'' —
+      when {b}=1, it becomes ''enintään 1 on epätosia'', which has singular verb ''on'' but plural partitive
+      ''epätosia''. Should be ''epätosi'' in singular. The adjective must agree in number and case: ''epätosia''
+      is plural partitive, but for one false statement, it should be singular partitive ''epätosia'' only
+      if count is fractional or unknown, but here it''s ''exactly one'', so better to use singular nominative
+      ''epätosi'' or adjust construction. However, in partitive with ''enintään'', plural is sometimes
+      used, but ''on epätosia'' with singular verb and plural complement is ungrammatical. Should be ''on
+      epätosi'' for {b}=1.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_3
+    from: 'Väite 3: ''Näistä 7 väitteestä täsmälleen {c} {c, plural, one {on} other {ovat}} tosia.'''
+    to: 'Väite 3: ''Näistä 7 väitteestä täsmälleen {c} {c, plural, one {on tosi} other {ovat tosia}}.'''
+    reason: 'Same problem: ''täsmälleen {c} {c, plural, one {on} other {ovat}} tosia'' — when {c}=1, it
+      becomes ''täsmälleen 1 on tosia'', which has singular verb ''on'' but plural ''tosia''. Should be
+      ''tosi'' in singular. The adjective must be singular when referring to one true statement. Thus,
+      ungrammatical in singular case.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_4
+    from: 'Väite 4: ''Näistä 7 väitteestä täsmälleen {d} {d, plural, one {on} other {ovat}} epätosia.'''
+    to: 'Väite 4: ''Näistä 7 väitteestä täsmälleen {d} {d, plural, one {on epätosi} other {ovat epätosia}}.'''
+    reason: 'Same issue: ''täsmälleen {d} {d, plural, one {on} other {ovat}} epätosia'' — for {d}=1: ''täsmälleen
+      1 on epätosia'' has singular verb ''on'' and plural ''epätosia''. Should be ''epätosi'' for singular.
+      Grammatical error in number agreement.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_intro: "Kun näiden väitteiden totuudenmukaisuutta tarkastellaan, kerro kuinka monta mahdollista\
+  \ ratkaisua on olemassa: \n"
+statement_1: 'Väite 1: ''Näistä 7 väitteestä vähintään {a} {a, plural, one {on tosi} other {ovat tosia}}.'''
+statement_2: 'Väite 2: ''Näistä 7 väitteestä enintään {b} {b, plural, one {on epätosi} other {ovat epätosia}}.'''
+statement_3: 'Väite 3: ''Näistä 7 väitteestä täsmälleen {c} {c, plural, one {on tosi} other {ovat tosia}}.'''
+statement_4: 'Väite 4: ''Näistä 7 väitteestä täsmälleen {d} {d, plural, one {on epätosi} other {ovat epätosia}}.'''
+statement_5: 'Väite 5: ''Joko väite 3 tai väite 4 on tosi, mutta ei molemmat.'''
+statement_6: 'Väite 6: ''Tosien väitteiden lukumäärä on alkuluku.'''
+statement_7: 'Väite 7: ''Epätosien väitteiden lukumäärä on yhdistetty luku.'''

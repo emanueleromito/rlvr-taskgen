@@ -1,0 +1,103 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Maltese draft adds 'u żgur li tuża punt deċimali' (and make sure you use a
+      decimal point), which is not present in the English source and adds emphasis not originally there.
+      While this does not change the core task, it introduces an additional directive (ensuring the use
+      of a decimal point) that is redundant and not in the original instruction, thus altering the tone
+      and specificity. The original English assumes correct formatting without explicitly reminding to
+      use the decimal point. This addition, while seemingly minor, makes the instruction slightly more
+      prescriptive than the source, affecting fidelity. Additionally, 'tifsira xjentifika' is a less standard
+      term for 'scientific notation'—more natural Maltese would be 'notazzjoni xjentifika'. The phrase
+      'Komputa' is a direct loanword; while understandable, 'ikkalkula' would be more natural, though
+      not strictly incorrect. However, since multiple small issues affect naturalness and fidelity, the
+      draft is not fully aligned.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Il-ħolma tiegħek hija li taqsam il-potenza ta’ numru.
+
+
+      Ipprova {base}^{exponent}. Itella’ ir-riżultat korrett sa 3 figuri sinifikanti.
+
+      Agħti r-riżultat fit-tifsira xjentifika billi tuża n-notazzjoni ‘e’ (eżempju: 1.23e+4), u żgur li
+      tuża punkt deċimali.
+
+      '
+    to: 'Il-kompitu tiegħek hu li tikkalkula l-esponenzjali ta’ numru.
+
+
+      Komputa {base}^{exponent}. Itella’ ir-riżultat finali korrett sa 3 figuri sinifikanti.
+
+      Agħti r-riżultat fit-tifsira xjentifika billi tuża n-notazzjoni ‘e’ (eżempju: 1.23e+4), u żgur li
+      tuża punt deċimali.
+
+      '
+    reason: The Maltese draft starts with 'Il-ħolma tiegħek hija li taqsam il-potenza ta’ numru' which
+      back-translates to 'Your dream is to calculate the power of a number', but the English source says
+      'Your task is to compute an exponentiation of a number'. The word 'ħolma' (dream) is completely
+      incorrect in this context — it should be 'kompitu' or 'il-kariga' (task). This changes the meaning
+      and is unnatural. Additionally, 'Ipprova' (Try) is used instead of 'Komputa' or 'Ikkalkula', which
+      inaccurately renders the instruction as a suggestion rather than a directive. The phrase 'Itella’
+      ir-riżultat' (Enter the result) is acceptable but slightly less precise than 'Return your final
+      answer'. The addition 'u żgur li tuża punkt deċimali' (and make sure to use a decimal point) is
+      correct and improves clarity, but the overall instruction is marred by the initial errors in register
+      and meaning.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Il-kompitu tiegħek hu li tikkalkula l-esponenzjali ta’ numru.
+
+
+      Komputa {base}^{exponent}. Itella’ ir-riżultat finali korrett sa 3 figuri sinifikanti.
+
+      Agħti r-riżultat fit-tifsira xjentifika billi tuża n-notazzjoni ‘e’ (eżempju: 1.23e+4), u żgur li
+      tuża punt deċimali.
+
+      '
+    to: 'Il-kompitu tiegħek hu li tikkalkula l-potenza ta’ numru.
+
+
+      Komputa {base}^{exponent}. Ibgħat ir-riżultat finali korrett sa 3 figuri sinifikanti.
+
+      Agħti r-riżultat fit-tifsira xjentifika billi tuża n-notazzjoni ‘e’ (eżempju: 1.23e+4), u żgur li
+      tuża punt deċimali.
+
+      '
+    reason: The Maltese draft uses 'l-esponenzjali' which means 'the exponential' (as in e^x), but the
+      English source means 'exponentiation' (raising a base to an exponent), which is 'potenza' or 'elevament
+      għal potenza' in Maltese. This is a technical misrepresentation of the task. Additionally, 'Itella’
+      ir-riżultat' is an unnatural phrasing; 'Ibgħat' or 'Agħti' would be more appropriate. The phrase
+      'żgur li tuża punt deċimali' is added in Maltese but only implied in the English; while not incorrect,
+      it makes the Maltese version slightly more prescriptive than the source, altering equivalence. The
+      instruction to use a decimal point should be included per task requirements, but the key issue remains
+      the incorrect term 'esponenzjali'.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Il-kompitu tiegħek hu li tikkalkula l-potenza ta’ numru.
+
+
+  Komputa {base}^{exponent}. Ibgħat ir-riżultat finali korrett sa 3 figuri sinifikanti.
+
+  Agħti r-riżultat fit-tifsira xjentifika billi tuża n-notazzjoni ‘e’ (eżempju: 1.23e+4), u żgur li tuża
+  punt deċimali.
+
+  '

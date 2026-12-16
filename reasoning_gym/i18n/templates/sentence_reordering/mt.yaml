@@ -1,0 +1,45 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"Ħares" means ''look at'', which is not the same as ''restore'' or ''put back
+      into correct order''; the instruction should imply action to reorder, not just observe. The phrase
+      ''il-kliem f''ordni korretta'' suggests the words are already in correct order, which contradicts
+      the task. The correct instruction should prompt the solver to rearrange, not examine. The example
+      shows a shuffled sentence, so the Maltese must instruct to reorder, not to look.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Ħares u rranġa l-kelma} two {Ħares u rranġa ż-żewġ kelmiet} few {Ħares u rranġa
+      l-kelmiet ftit} many {Ħares u rranġa l-kelmiet ħafna} other {Ħu ħsieb u rranġa l-kelmiet}} f’dan
+      il-jum: {sentence}'
+    to: 'Ċempel il-kliem fil-ordni korretta f’din il-jumla: {sentence}'
+    reason: placeholders ['n', 'sentence'] != English ['sentence'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Ċempel il-kliem fil-ordni korretta f’din il-jumla: {sentence}'
+    to: 'Ħares il-kliem f’ordni korretta f’din il-jumla: {sentence}'
+    reason: '"Ċempel" is not a standard or natural Maltese word; it appears to be a neologism or error.
+      The correct and natural verb for ''restore'' or ''put back'' in this context would be "irkupra"
+      or "żomm". The use of "Ċempel" makes the instruction unclear and unnatural to a native Maltese speaker.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Ħares il-kliem f’ordni korretta f’din il-jumla: {sentence}'

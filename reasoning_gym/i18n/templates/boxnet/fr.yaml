@@ -1,0 +1,376 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The French draft contains a critical formatting error in the JSON example: it
+      uses single curly braces `{` and `}` inside the code block, but according to the instructions, literal
+      curly braces in the JSON example must be doubled ({{ and }}) because the string undergoes Python
+      str.format. In the example, `{"Agent[0.5, 0.5]":...}` should be `{{"Agent[0.5, 0.5]":...}}` to survive
+      formatting. The back-translation shows correctly escaped double braces in the JSON, but the French
+      version does not preserve this — it uses single braces, which would break the template when formatted.
+      This violates the instruction that ''every literal curly brace in the JSON example must stay DOUBLED
+      ({{ and }})''. Therefore, the draft is technically incorrect and would lead to malformed output.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: agent_state_template, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Vous êtes un planificateur central chargé de diriger des agents sur un terrain en grille pour déplacer
+      des boîtes colorées vers leurs cibles correspondantes de la même couleur.
+
+      Chaque agent occupe une case de 1×1 et ne peut interagir qu’avec les objets présents dans sa case.
+      Les agents peuvent déplacer une boîte vers une case adjacente ou
+
+      directement vers une cible de la même couleur. Une case peut contenir plusieurs boîtes et cibles.
+      Les cases sont identifiées par les coordonnées de leur centre
+
+      (ex. : square[0.5, 0.5]). Les actions sont formulées ainsi : move(box_color, destination), où box_color
+      est la couleur de la boîte et
+
+      destination est soit une cible de la même couleur, soit une case adjacente. Votre objectif est d’établir
+      une séquence de plans d’action qui indique
+
+      à chaque agent comment associer toutes les boîtes à leurs cibles respectives de la manière la plus
+      efficace possible.
+
+
+      Veuillez respecter les règles suivantes lors de la spécification de votre plan d’action :
+
+      1. Une seule action par agent : N’attribuez qu’une seule action à chaque agent à la fois. Cependant,
+      la réponse finale doit être une liste de plans d’action pour plusieurs étapes.
+
+      2. Clés uniques pour les agents : Utilisez des clés uniques pour chaque agent dans le format JSON
+      du plan d’action. La clé doit correspondre aux coordonnées de l’agent sous la forme "Agent[x, y]".
+
+      3. Priorité aux associations boîte-cible : Privilégiez toujours les actions qui associent une boîte
+      à sa cible plutôt que de déplacer une boîte vers une case adjacente.
+
+      4. Planification séquentielle des actions : La réponse complète doit être une liste de plans d’action
+      pour plusieurs étapes, ne renvoyez pas uniquement un plan pour une seule étape.
+
+      5. Format clair : Assurez-vous que le plan d’action est correctement formaté en JSON, chaque action
+      d’agent étant spécifiée sous forme de paire clé-valeur.
+
+      6. Résolution des conflits : Veillez à ce qu’aucune action attribuée à deux agents ne crée d’interférence.
+
+      7. Optimisation de l’efficacité : Cherchez à minimiser le nombre de déplacements nécessaires pour
+      associer toutes les boîtes à leurs cibles.
+
+
+      Voici le format attendu pour votre plan d’action :
+
+      Veuillez fournir votre réponse finale sous forme d’une liste de dictionnaires d’actions.
+
+      Par exemple :
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      N’incluez un agent dans le plan d’action que s’il a une tâche à effectuer ensuite.
+
+
+
+      Les boîtes restantes et les agents sont actuellement : {state_update_prompt}
+
+      '
+    to: '
+
+      Vous êtes un planificateur central chargé de diriger des agents sur un terrain en grille pour déplacer
+      des boîtes colorées vers leurs cibles correspondantes de la même couleur.
+
+      Chaque agent occupe une case de 1×1 et ne peut interagir qu’avec les objets présents dans sa case.
+      Les agents peuvent déplacer une boîte vers une case adjacente ou directement vers une cible de la
+      même couleur. Une case peut contenir plusieurs boîtes et cibles. Les cases sont identifiées par
+      les coordonnées de leur centre (ex. : square[0.5, 0.5]). Les actions sont formulées ainsi : move(box_color,
+      destination), où box_color est la couleur de la boîte et destination est soit une cible de la même
+      couleur, soit une case adjacente. Votre objectif est de créer une séquence de plans d’action qui
+      indique à chaque agent comment associer toutes les boîtes à leurs cibles respectives de la manière
+      la plus efficace possible.
+
+
+      Veuillez respecter les règles suivantes lors de la spécification de votre plan d’action :
+
+      1. Une seule action par agent : N’attribuez qu’une seule action à chaque agent à la fois. Cependant,
+      la réponse finale devrait être une liste de plans d’action pour plusieurs étapes.
+
+      2. Clés uniques pour les agents : Utilisez des clés uniques pour chaque agent dans le format JSON
+      du plan d’action. La clé doit correspondre aux coordonnées de l’agent sous la forme "Agent[x, y]".
+
+      3. Priorité aux associations boîte-cible : Privilégiez toujours les actions qui associent une boîte
+      à sa cible plutôt que de déplacer une boîte vers une case adjacente.
+
+      4. Planification séquentielle des actions : La réponse complète devrait être une liste de plans
+      d’action pour plusieurs étapes, ne renvoyez pas uniquement un plan pour une seule étape.
+
+      5. Format clair : Assurez-vous que le plan d’action est correctement formaté en JSON, chaque action
+      d’agent étant spécifiée sous forme de paire clé-valeur.
+
+      6. Résolution des conflits : Veillez à ce qu’aucune action attribuée à deux agents ne crée d’interférence.
+
+      7. Optimisation de l’efficacité : Cherchez à minimiser le nombre de déplacements nécessaires pour
+      associer toutes les boîtes à leurs cibles.
+
+
+      Voici le format attendu pour votre plan d’action :
+
+      Veuillez fournir votre réponse finale sous forme d’une liste de dictionnaires d’actions.
+
+      Par exemple :
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Ne incluez un agent dans le plan d’action que s’il a une tâche à effectuer ensuite.
+
+
+
+      Les boîtes restantes et les agents sont actuellement : {state_update_prompt}
+
+      '
+    reason: 'The back-translation shows a discrepancy in rule 1: the French draft says ''la réponse finale
+      doit être une liste de plans d’action pour plusieurs étapes'' (the final response must be a list
+      of action plans for multiple steps), but the English original says ''the final answer should be
+      a list of action plans for multiple steps'' — the French uses a stronger obligation (''must'') which
+      slightly alters the tone. Additionally, in rule 4, the French uses ''La réponse complète doit être...''
+      (The complete response must be...), while the English says ''The whole returned answer should be...'',
+      again intensifying the obligation. This shift from ''should'' to ''must'' changes the register and
+      could affect interpretation. Also, in the example output, the French version incorrectly unescapes
+      the JSON (uses single braces instead of double), but this is likely due to the back-translation
+      process and not the original draft. However, in the provided French text, the ```json block correctly
+      uses {{ and }} as required, so that part is acceptable. The phrase ''N’incluez un agent...'' is
+      grammatically incorrect; it should be ''N''incluez un agent que si...'' or ''Ne incluez un agent
+      que si...'' — the negation is malformed (''N’incluez'' instead of ''N''incluez'' or ''Ne...que'').
+      This is a typo affecting correctness.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: agent_state_template
+    from: 'Agent[{row}, {column}] : Je me trouve dans square[{row}, {column}], j’observe {items}, je peux
+      effectuer {actions}
+
+      '
+    to: 'Agent[{row}, {column}] : Je me trouve dans square[{row}, {column}], j’observe {items}, je peux
+      effectuer {actions}
+
+      '
+    reason: 'The French draft uses ''Je me trouve dans square[{row}, {column}]'', which is acceptable,
+      but the colon after the agent key uses a non-standard spacing: ''Agent[{row}, {column}] :'' has
+      a space before the colon, which is incorrect in French typography — it should be a non-breaking
+      space or no space. In proper French, a colon introducing a clause should be preceded by a non-breaking
+      space (espace fine insécable), but here a regular space is used, which is typographically incorrect.
+      Additionally, ''j’observe {items}'' is acceptable but slightly less natural than ''je perçois''
+      or ''je vois'' in this context; however, ''observer'' is acceptable in technical contexts. The bigger
+      issue is agreement: in the example, {items} becomes [''target_green''], a list, and ''j’observe''
+      correctly handles plural, but if the list were empty ([]) the sentence would read ''j’observe []'',
+      which is awkward but acceptable given the technical context. The main problem is the spacing before
+      the colon.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Vous êtes un planificateur central chargé de diriger des agents sur un terrain en grille pour déplacer
+      des boîtes colorées vers leurs cibles correspondantes de la même couleur.
+
+      Chaque agent occupe une case de 1×1 et ne peut interagir qu’avec les objets présents dans sa case.
+      Les agents peuvent déplacer une boîte vers une case adjacente ou directement vers une cible de la
+      même couleur. Une case peut contenir plusieurs boîtes et cibles. Les cases sont identifiées par
+      les coordonnées de leur centre (ex. : square[0.5, 0.5]). Les actions sont formulées ainsi : move(box_color,
+      destination), où box_color est la couleur de la boîte et destination est soit une cible de la même
+      couleur, soit une case adjacente. Votre objectif est de créer une séquence de plans d’action qui
+      indique à chaque agent comment associer toutes les boîtes à leurs cibles respectives de la manière
+      la plus efficace possible.
+
+
+      Veuillez respecter les règles suivantes lors de la spécification de votre plan d’action :
+
+      1. Une seule action par agent : N’attribuez qu’une seule action à chaque agent à la fois. Cependant,
+      la réponse finale devrait être une liste de plans d’action pour plusieurs étapes.
+
+      2. Clés uniques pour les agents : Utilisez des clés uniques pour chaque agent dans le format JSON
+      du plan d’action. La clé doit correspondre aux coordonnées de l’agent sous la forme "Agent[x, y]".
+
+      3. Priorité aux associations boîte-cible : Privilégiez toujours les actions qui associent une boîte
+      à sa cible plutôt que de déplacer une boîte vers une case adjacente.
+
+      4. Planification séquentielle des actions : La réponse complète devrait être une liste de plans
+      d’action pour plusieurs étapes, ne renvoyez pas uniquement un plan pour une seule étape.
+
+      5. Format clair : Assurez-vous que le plan d’action est correctement formaté en JSON, chaque action
+      d’agent étant spécifiée sous forme de paire clé-valeur.
+
+      6. Résolution des conflits : Veillez à ce qu’aucune action attribuée à deux agents ne crée d’interférence.
+
+      7. Optimisation de l’efficacité : Cherchez à minimiser le nombre de déplacements nécessaires pour
+      associer toutes les boîtes à leurs cibles.
+
+
+      Voici le format attendu pour votre plan d’action :
+
+      Veuillez fournir votre réponse finale sous forme d’une liste de dictionnaires d’actions.
+
+      Par exemple :
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Ne incluez un agent dans le plan d’action que s’il a une tâche à effectuer ensuite.
+
+
+
+      Les boîtes restantes et les agents sont actuellement : {state_update_prompt}
+
+      '
+    to: '
+
+      Vous êtes un planificateur central chargé de diriger des agents sur un terrain en grille pour déplacer
+      des boîtes colorées vers leurs cibles correspondantes de la même couleur.
+
+      Chaque agent occupe une case de 1×1 et ne peut interagir qu’avec les objets présents dans sa case.
+      Les agents peuvent déplacer une boîte vers une case adjacente ou directement vers une cible de la
+      même couleur. Une case peut contenir plusieurs boîtes et cibles. Les cases sont identifiées par
+      les coordonnées de leur centre (ex. : square[0.5, 0.5]). Les actions sont formulées ainsi : move(box_color,
+      destination), où box_color est la couleur de la boîte et destination est soit une cible de la même
+      couleur, soit une case adjacente. Votre objectif est de créer une séquence de plans d’action qui
+      indique à chaque agent comment associer toutes les boîtes à leurs cibles respectives de la manière
+      la plus efficace possible.
+
+
+      Veuillez respecter les règles suivantes lors de la spécification de votre plan d’action :
+
+      1. Une seule action par agent : N’attribuez qu’une seule action à chaque agent à la fois. Cependant,
+      la réponse finale devrait être une liste de plans d’action pour plusieurs étapes.
+
+      2. Clés uniques pour les agents : Utilisez des clés uniques pour chaque agent dans le format JSON
+      du plan d’action. La clé doit correspondre aux coordonnées de l’agent sous la forme "Agent[x, y]".
+
+      3. Priorité aux associations boîte-cible : Privilégiez toujours les actions qui associent une boîte
+      à sa cible plutôt que de déplacer une boîte vers une case adjacente.
+
+      4. Planification séquentielle des actions : La réponse complète devrait être une liste de plans
+      d’action pour plusieurs étapes, ne renvoyez pas uniquement un plan pour une seule étape.
+
+      5. Format clair : Assurez-vous que le plan d’action est correctement formaté en JSON, chaque action
+      d’agent étant spécifiée sous forme de paire clé-valeur.
+
+      6. Résolution des conflits : Veillez à ce qu’aucune action attribuée à deux agents ne crée d’interférence.
+
+      7. Optimisation de l’efficacité : Cherchez à minimiser le nombre de déplacements nécessaires pour
+      associer toutes les boîtes à leurs cibles.
+
+
+      Voici le format attendu pour votre plan d’action :
+
+      Veuillez fournir votre réponse finale sous forme d’une liste de dictionnaires d’actions.
+
+      Par exemple :
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      N’incluez un agent dans le plan d’action que s’il a une tâche à effectuer ensuite.
+
+
+
+      Les boîtes restantes et les agents sont actuellement : {state_update_prompt}
+
+      '
+    reason: 'The phrase ''Ne incluez'' contains a grammatical error: it should be ''N''incluez'' (with
+      an apostrophe) to correctly contract ''ne'' and ''incluez''. This is a mandatory elision in French
+      before a vowel. The current form is incorrect and ungrammatical.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Vous êtes un planificateur central chargé de diriger des agents sur un terrain en grille pour déplacer
+  des boîtes colorées vers leurs cibles correspondantes de la même couleur.
+
+  Chaque agent occupe une case de 1×1 et ne peut interagir qu’avec les objets présents dans sa case. Les
+  agents peuvent déplacer une boîte vers une case adjacente ou directement vers une cible de la même couleur.
+  Une case peut contenir plusieurs boîtes et cibles. Les cases sont identifiées par les coordonnées de
+  leur centre (ex. : square[0.5, 0.5]). Les actions sont formulées ainsi : move(box_color, destination),
+  où box_color est la couleur de la boîte et destination est soit une cible de la même couleur, soit une
+  case adjacente. Votre objectif est de créer une séquence de plans d’action qui indique à chaque agent
+  comment associer toutes les boîtes à leurs cibles respectives de la manière la plus efficace possible.
+
+
+  Veuillez respecter les règles suivantes lors de la spécification de votre plan d’action :
+
+  1. Une seule action par agent : N’attribuez qu’une seule action à chaque agent à la fois. Cependant,
+  la réponse finale devrait être une liste de plans d’action pour plusieurs étapes.
+
+  2. Clés uniques pour les agents : Utilisez des clés uniques pour chaque agent dans le format JSON du
+  plan d’action. La clé doit correspondre aux coordonnées de l’agent sous la forme "Agent[x, y]".
+
+  3. Priorité aux associations boîte-cible : Privilégiez toujours les actions qui associent une boîte
+  à sa cible plutôt que de déplacer une boîte vers une case adjacente.
+
+  4. Planification séquentielle des actions : La réponse complète devrait être une liste de plans d’action
+  pour plusieurs étapes, ne renvoyez pas uniquement un plan pour une seule étape.
+
+  5. Format clair : Assurez-vous que le plan d’action est correctement formaté en JSON, chaque action
+  d’agent étant spécifiée sous forme de paire clé-valeur.
+
+  6. Résolution des conflits : Veillez à ce qu’aucune action attribuée à deux agents ne crée d’interférence.
+
+  7. Optimisation de l’efficacité : Cherchez à minimiser le nombre de déplacements nécessaires pour associer
+  toutes les boîtes à leurs cibles.
+
+
+  Voici le format attendu pour votre plan d’action :
+
+  Veuillez fournir votre réponse finale sous forme d’une liste de dictionnaires d’actions.
+
+  Par exemple :
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+  ```
+
+  N’incluez un agent dans le plan d’action que s’il a une tâche à effectuer ensuite.
+
+
+
+  Les boîtes restantes et les agents sont actuellement : {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}] : Je me trouve dans square[{row}, {column}], j’observe {items},
+  je peux effectuer {actions}
+
+  '

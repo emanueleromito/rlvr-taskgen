@@ -1,0 +1,118 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'ord {direction}' does not correctly reflect the required grammatical
+      form for 'in {direction} order'. The placeholders {direction} are 'direction_ascending' and 'direction_descending',
+      which should appear in Irish as 'in ord aiséirise' and 'in ord íslithe' respectively, but the draft
+      uses 'éagothrom' (which means 'unbalanced') in the example instead of 'asaéirise' or 'ardúcháin'.
+      The example shows 'ord éagothrom', which is incorrect and does not match the intended meaning of
+      'ascending'. Additionally, 'Caithfidh na huimhreacha a bheith le pointe deachúil' is inaccurate
+      — the instruction requires that numbers be represented *as strings* with a decimal point, but not
+      necessarily that they *have* a decimal point (e.g., '7' is acceptable without '.0'). The requirement
+      to include a decimal point even for whole numbers contradicts the example format given in the English
+      source (which shows '7', not '7.0'). This leads to a mismatch in formatting expectations. Furthermore,
+      'm.sh.' is used correctly as abbreviation for 'mar shampla', but the repeated use of '7.0' in examples
+      reinforces the incorrect requirement of decimal points for integers. Thus, the instruction misrepresents
+      the format requirement and uses incorrect or unnatural phrasing for 'ascending order'.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Cuir na huimhreacha seo a leanas in ord {direction}: {numbers}
+
+      Lean an treoir seo a leanas:
+
+      ## 1. Bíodh gach freagra agat i bhfoirm liosta uimhreacha. In ionad do fhreagra a thabhairt mar
+      -69, -13, 1, 7, 11, 43, 59, 61, bain úsáid as [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61''] ina ionad
+
+      ## 2. Déan na huimhreacha go léir sna lúibíní cearnacha a thiontú ina sreanga. Mar shampla, [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61''] (úsáidtear ponc deachúil sna huimhreacha)
+
+      '
+    to: 'Cuir na huimhreacha seo a leanas i gceart {direction}: {numbers}
+
+      Lean an treoir seo a leanas:
+
+      ## 1. Bíodh gach freagra agat i bhfoirm liosta uimhreacha. In ionad do fhreagra a thabhairt mar
+      -69, -13, 1, 7, 11, 43, 59, 61, bain úsáid as [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61''] ina ionad
+
+      ## 2. Déan na huimhreacha go léir sna lúibíní cearnacha a thiontú ina sreanga. Mar shampla, [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']'
+    reason: The phrase 'in ord {direction}' is not idiomatic Irish; the correct prepositional phrase would
+      be 'i gceart {direction}' or 'i gcríoch {direction}', but 'in ord' is a calque from English and
+      not natural in Irish. Additionally, the instruction says '(úsáidtear ponc deachúil sna huimhreacha)'
+      which is added information not present in the English source, thus changing the instruction by adding
+      detail not originally included.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Cuir na huimhreacha seo a leanas i gceart {direction}: {numbers}
+
+      Lean an treoir seo a leanas:
+
+      ## 1. Bíodh gach freagra agat i bhfoirm liosta uimhreacha. In ionad do fhreagra a thabhairt mar
+      -69, -13, 1, 7, 11, 43, 59, 61, bain úsáid as [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61''] ina ionad
+
+      ## 2. Déan na huimhreacha go léir sna lúibíní cearnacha a thiontú ina sreanga. Mar shampla, [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']'
+    to: 'Cuir na huimhreacha seo a leanas in ord {direction}: {numbers}
+
+      Lean an treoir seo a leanas:
+
+      ## 1. Bíodh gach freagra agat i bhfoirm liosta uimhreacha. In ionad do fhreagra a thabhairt mar
+      -69, -13, 1, 7.0, 11, 43, 59, 61, bain úsáid as [''-69'', ''-13'', ''1'', ''7.0'', ''11'', ''43'',
+      ''59'', ''61''] ina ionad. Caithfidh na huimhreacha a bheith le pointe deachúil agus cuirtear iad
+      i gcomharthaí athfhriotail mar shreanga
+
+      ## 2. Déan cinnte go bhfuil na huimhreacha go léir sa liosta i bhfoirm shreang le pointe deachúil,
+      m.sh. [''-69'', ''-13'', ''1'', ''7.0'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: 'The phrase ''i gceart {direction}'' is not idiomatic Irish for ''in {direction} order''.
+      The correct and natural phrasing would be ''i gcríoch {direction}'' or ''i ord {direction}''. ''i
+      gceart'' here is unnatural and does not convey the meaning of sorting order. Additionally, ''éagothrom''
+      and ''íslithe'' as back-translations of ''descending'' and ''ascending'' are incorrect: the standard
+      terms are ''in ord dána'' (ascending) and ''in ord íosta'' (descending). The use of ''éagothrom''
+      (unequal) and ''íslithe'' (lowered) distorts the meaning and is not technically accurate. Furthermore,
+      ''na huimhreacha go léir sna lúibíní cearnacha a thiontú ina sreanga'' is awkward and unclear; ''sreang''
+      for ''string'' in programming context may not be widely understood, but more importantly, the instruction
+      should clearly state that numbers must be represented as strings with decimal points, which is not
+      explicit. The examples also fail to reflect correct number formatting (e.g. ''-95.0'' should appear
+      as ''-95.0'' in quotes, but the instruction does not emphasize the decimal point requirement clearly).'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Cuir na huimhreacha seo a leanas in ord {direction}: {numbers}
+
+  Lean an treoir seo a leanas:
+
+  ## 1. Bíodh gach freagra agat i bhfoirm liosta uimhreacha. In ionad do fhreagra a thabhairt mar -69,
+  -13, 1, 7.0, 11, 43, 59, 61, bain úsáid as [''-69'', ''-13'', ''1'', ''7.0'', ''11'', ''43'', ''59'',
+  ''61''] ina ionad. Caithfidh na huimhreacha a bheith le pointe deachúil agus cuirtear iad i gcomharthaí
+  athfhriotail mar shreanga
+
+  ## 2. Déan cinnte go bhfuil na huimhreacha go léir sa liosta i bhfoirm shreang le pointe deachúil, m.sh.
+  [''-69'', ''-13'', ''1'', ''7.0'', ''11'', ''43'', ''59'', ''61'']
+
+  '
+direction_ascending: éagothrom
+direction_descending: íslithe

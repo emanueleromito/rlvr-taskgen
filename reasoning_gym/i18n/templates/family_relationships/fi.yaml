@@ -1,0 +1,143 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    story_children: The phrase 'lapset {first} ja {last}' is grammatically incorrect because 'lapset'
+      (children) is a plural subject and requires the verb to agree, but more importantly, the structure
+      'on lapset [names]' is unnatural in Finnish. The correct and natural way would be to use 'lapset'
+      in the partitive or with a different construction, such as 'heillä on lapset nimeltä' or better
+      yet, rephrased as 'heillä on lapset nimeltä {first} ja {last}' or 'heillä on lapset, {first} ja
+      {last}', but even then, listing multiple names after 'lapset' without a proper connector like 'nimeltä'
+      sounds abrupt. The example 'Heillä on lapset Noah, Patricia ja Charlotte.' is ungrammatical because
+      it lacks 'nimeltä' (called) and misuses the plural 'lapset' directly followed by names. A natural
+      Finnish phrasing would be 'Heillä on lapset nimeltä {first} ja {last}.'
+    relationships.husband: The word 'mies' can mean 'man' or 'husband', but in modern Finnish, the more
+      precise and commonly used word for 'husband' in the context of family relationships is 'aviomies'
+      or 'miehenäinen'. However, 'mies' alone is often ambiguous and may not clearly convey 'husband'
+      in a formal or educational context. The standard word expected in such tasks is typically 'aviomies',
+      though 'mies' is sometimes used colloquially. Since the task requires the common dictionary form
+      that clearly corresponds to 'husband' and is unambiguous, 'mies' is not the best fit and may lead
+      to confusion. Therefore, it fails to meet the requirement for a clear, standard term.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2], relationships.husband, relationships.niece,
+    relationships.sister, relationships.uncle, story_children.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: Mikä sukulaisuussuhde {person1}:llä on {person2}:een? Vastaa yhdellä sanalla.
+    to: Mikä on {person1}:n suhde {person2}:hen? Vastaa yhdellä sanalla.
+    reason: '''Mikä sukulaisuussuhde {person1}:llä on {person2}:een?'' is ungrammatical. The structure
+      ''{person1}:llä on suhde {person2}:een'' requires the adessive case on the first person and illative
+      on the second, but the phrasing ''sukulaisuussuhde ...:llä on ...:een'' is awkward and non-idiomatic.
+      The correct and natural construction would be ''Mikä on {person1}:n suhde {person2}:hen?'' as in
+      template 0. The use of ''yllä'' (on) with ''suhde'' is incorrect here; it should be genitive ''n''
+      on {person1}.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_children
+    from: Heillä on lapset nimeltä {first} ja {last}.
+    to: Heillä on lapset, joiden nimet ovat {first} ja {last}.
+    reason: The phrase 'Heillä on lapset nimeltä {first} ja {last}.' fails when {first} contains multiple
+      names. In the example 'Heillä on lapset nimeltä Noah, Patricia ja Charlotte.', the structure implies
+      that 'Noah, Patricia ja Charlotte' are all separate names in a list, but the Finnish construction
+      'nimeltä [list]' does not naturally accept comma-separated lists before 'ja'. The correct and natural
+      way would be to use 'nimissä' or rephrase to 'Heillä on lapset, joiden nimet ovat {first} ja {last}.'
+      Alternatively, use 'Heillä on lapset nimeltä {first} ja {last}' only if {first} is a single name.
+      Since {first} can be multiple names joined by ', ', this construction breaks grammaticality.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.sister
+    from: sisko
+    to: sisar
+    reason: '''Sisko'' is an archaic or poetic term for ''sister''. The standard modern Finnish word is
+      ''sisar''. Using ''sisko'' may be understood but is not the common dictionary form used in everyday
+      language or educational contexts.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.uncle
+    from: eno
+    to: setä
+    reason: '''Eno'' specifically means ''mother''s brother''. For a general ''uncle'', the neutral term
+      is ''setä'' (father''s brother) or more generally ''serkku'' for younger, but actually Finnish lacks
+      a gender-neutral generic ''uncle''. However, ''eno'' and ''setä'' are gendered and parent-specific.
+      The standard way to say ''uncle'' regardless of side is not a single word. But in practice, ''setä''
+      is often used generically. However, ''eno'' is too specific. The correct neutral or default term
+      should be ''setä'' or reconsidered. But since the task requires one word per id, and ''eno'' is
+      not the default, this is problematic. Also, see niece/nephew issue.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.niece
+    from: sisarenpoika
+    to: sisarentytär
+    reason: '''Sisarenpoika'' means ''sister''s son'', not ''niece''. This is a critical error. The word
+      for ''niece'' is ''sisaren tytär'' or more commonly ''nipputytär'' or ''serkku'', but ''sisarenpoika''
+      literally means ''sister''s son'' = nephew (male). This is completely wrong. The same word is used
+      for ''nephew'', compounding the error. ''Sisarenpoika'' means male child of sister, i.e., nephew
+      (male), not niece. Using it for ''niece'' is factually incorrect.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_children
+    from: Heillä on lapset, joiden nimet ovat {first} ja {last}.
+    to: Heillä on lapset {first} ja {last}.
+    reason: The phrase 'Heillä on lapset, joiden nimet ovat {first} ja {last}.' is unnecessarily wordy
+      and unnatural in Finnish for this context. A more natural and concise construction would be 'Heillä
+      on lapset {first} ja {last}.' or 'Heillä on lapset nimeltä {first} ja {last}.' The current version,
+      while grammatically correct, sounds stilted and overly formal for a puzzle prompt. The relative
+      clause introduces complexity not present in the English source and may confuse the reader unnecessarily.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: relationships.husband
+    from: aviomies
+    to: mies
+    reason: The word 'aviomies' is correct but slightly legal or formal register. In everyday Finnish,
+      'mies' is commonly used to mean 'husband' in contexts like family relations. Since this is a family-tree
+      puzzle likely aimed at general or educational use, 'mies' would be more natural and commonly understood.
+      'Aviomies' is not wrong per se, but it's less typical in this context.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_templates:
+- Mikä on {person1}:n suhde {person2}:een? Vastaa vain suhdetta kuvaavalla sanalla.
+- Miten {person1} on sukua {person2}:lle? Ilmoita sukulaisuussuhde yhdellä sanalla.
+- Mikä on {person1}:n suhde {person2}:hen? Vastaa yhdellä sanalla.
+story_married: '{person1} on naimisissa {person2}:n kanssa.'
+story_child: Heillä on lapsi nimeltä {child}.
+story_children: Heillä on lapset {first} ja {last}.
+relationships:
+  mother: äiti
+  father: isä
+  sister: sisar
+  brother: veli
+  daughter: tytär
+  son: poika
+  wife: vaimo
+  husband: mies
+  grandmother: isoäiti
+  grandfather: isoisä
+  aunt: täti
+  uncle: setä
+  niece: sisarentytär
+  nephew: sisarenpoika
+  mother-in-law: anoppi
+  father-in-law: appi
+  daughter-in-law: miniä
+  son-in-law: vävy

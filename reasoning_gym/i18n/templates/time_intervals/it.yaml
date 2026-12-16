@@ -1,0 +1,65 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[9].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[9]
+    from: Una conference call è iniziata alle {start} ed è terminata alle {end}. Quanto è durata la conferenza?
+      Rispondi in {format}.
+    to: Una conference call è iniziata alle {start} ed è terminata alle {end}. Quanto è durata la conference
+      call? Rispondi in {format}.
+    reason: '''la conferenza'' implies the meeting itself, but the English refers to ''the conference
+      call'' — the duration of the call, not the event. In Italian, ''conferenza'' may be misinterpreted
+      as the content or event rather than the call; using ''conference call'' in Italian is acceptable
+      in tech contexts, but translating it as ''la conferenza'' loses the nuance of a telephonic meeting.
+      Should refer to ''la chiamata'' or ''la conference call'' for consistency with the others like ''videochiamata''.
+      ''Quanto è durata la conference call?'' would be more accurate.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[9]
+    from: Una conference call è iniziata alle {start} ed è terminata alle {end}. Quanto è durata la conference
+      call? Rispondi in {format}.
+    to: Una chiamata in conferenza è iniziata alle {start} ed è terminata alle {end}. Quanto è durata
+      la chiamata? Rispondi in {format}.
+    reason: The term 'conference call' is left in English instead of being translated as 'conferenza telefonica'
+      or 'chiamata conferenza', which makes the phrasing unnatural in Italian. Although understandable,
+      a natural Italian formulation would avoid mixing English terms. The rest of the sentence is grammatically
+      correct and the structure fits the placeholders, but the use of 'conference call' twice in the Italian
+      text is inappropriate for a natural native instruction.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- Qual è la durata tra {start} e {end}? Rispondi in {format}.
+- Calcola la differenza di tempo tra {start} e {end}. Esprimi il risultato in {format}.
+- Quanto tempo è trascorso da {start} a {end}? Fornisci la risposta in {format}.
+- Una riunione è iniziata alle {start} ed è terminata alle {end}. Quanto è durata la riunione? Rispondi
+  in {format}.
+- Un'operazione di sistema è iniziata alle {start} ed è terminata alle {end}. Qual è stata la durata dell'operazione?
+  Rispondi in {format}.
+- Una query al database è iniziata alle {start} ed è terminata alle {end}. Quanto tempo ha impiegato la
+  query? Rispondi in {format}.
+- Un volo è partito alle {start} ed è arrivato alle {end}. Quanto è durato il volo? Rispondi in {format}.
+- Una videochiamata è iniziata alle {start} ed è terminata alle {end}. Quanto è durata la chiamata? Rispondi
+  in {format}.
+- Un backup di sistema è iniziato alle {start} ed è terminato alle {end}. Qual è stata la durata totale
+  del backup? Rispondi in {format}.
+- Una chiamata in conferenza è iniziata alle {start} ed è terminata alle {end}. Quanto è durata la chiamata?
+  Rispondi in {format}.

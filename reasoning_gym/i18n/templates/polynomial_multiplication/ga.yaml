@@ -1,0 +1,67 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: '
+
+      Nuair a dhéanann tú na ríomhanna, lean na treoracha seo a leanas:
+
+      1. Bain úsáid as ** in ionad ^ chun slánachodáin a léiriú. Mar shampla, scríobh 7*X**2 in ionad
+      7*X^2.
+
+      2. Cuir an tsiombail * isteach i ngach oibríocht iolrú i do chéimeanna réasúna. Mar shampla, scríobh
+      `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` in ionad `-3x3sin(x) - 9x2cos(x)
+      + 18xsin(x) + 18cos(x) + C`.
+
+      '
+    to: '
+
+      Nuair a dhéanann tú na ríomhanna, lean na treoracha seo a leanas:
+
+      1. Bain úsáid as ** in ionad ^ chun slánachodáin a léiriú. Mar shampla, scríobh 7*X**2 in ionad
+      7*X^2.
+
+      2. Cuir an tsiombail * isteach i ngach oibríocht iolrú i do chéimeanna ríomhaireachta. Mar shampla,
+      scríobh `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` in ionad `-3x3sin(x) - 9x2cos(x)
+      + 18xsin(x) + 18cos(x) + C`.
+
+      '
+    reason: '"chéimeanna réasúna" is incorrect for "reasoning steps"; the correct term should be "céimeanna
+      ríomhaireachta" or similar. The phrase "chéimeanna réasúna" (meaning ''steps of reasoning'') is
+      unnatural in this context and does not match the expected technical register. It misrepresents the
+      original instruction, which refers to steps in calculation, not logical reasoning.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Simpligh an slonn seo a leanas: {polynomial_expr}'
+- 'Ríomh an slonn seo a leanas: {polynomial_expr}'
+answer_instruction: '
+
+  Nuair a dhéanann tú na ríomhanna, lean na treoracha seo a leanas:
+
+  1. Bain úsáid as ** in ionad ^ chun slánachodáin a léiriú. Mar shampla, scríobh 7*X**2 in ionad 7*X^2.
+
+  2. Cuir an tsiombail * isteach i ngach oibríocht iolrú i do chéimeanna ríomhaireachta. Mar shampla,
+  scríobh `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` in ionad `-3x3sin(x) - 9x2cos(x)
+  + 18xsin(x) + 18cos(x) + C`.
+
+  '

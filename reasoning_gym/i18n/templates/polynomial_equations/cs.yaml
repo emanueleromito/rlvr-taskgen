@@ -1,0 +1,108 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1], question_templates[2],
+    question_templates[3].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Najděte reálnou hodnotu {variable, plural, one {proměnné} other {proměnných}} {variable} v
+      rovnici: {polynomial_expanded} = 0'
+    to: 'Najděte reálné hodnoty {variable, plural, one {proměnné} few {proměnných} other {proměnných}}
+      {variable} v rovnici: {polynomial_expanded} = 0'
+    reason: plural 'variable' misses cs categories ['few']
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Určete reálnou hodnotu {variable, plural, one {proměnné} other {proměnných}} {variable}, která
+      vyhovuje rovnici: {polynomial_expanded} = 0'
+    to: 'Určete reálné hodnoty {variable, plural, one {proměnné} few {proměnných} other {proměnných}}
+      {variable}, které vyhovují rovnici: {polynomial_expanded} = 0'
+    reason: plural 'variable' misses cs categories ['few']
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Vyřešte pro reálnou proměnnou {variable}: {polynomial_expanded} = 0'
+    to: 'Vyřešte pro reálné hodnoty {variable}: {polynomial_expanded} = 0'
+    reason: 'The phrase ''pro reálnou proměnnou {variable}'' incorrectly implies solving for a variable
+      in general, but the original English ''for real {variable}'' means solving for real values of the
+      variable {variable}. The Czech draft uses ''proměnnou'' (variable) which adds an unnecessary abstraction
+      not in the original. The correct phrasing should be ''pro reálné hodnoty {variable}'' or simply
+      ''pro {variable}'' with context implying real values. The examples show it works grammatically but
+      the meaning is slightly off: ''reálnou proměnnou'' suggests the variable itself is real, rather
+      than the solutions being real numbers.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[3]
+    from: 'Vyřešte polynomickou rovnici pro reálnou proměnnou {variable}:
+
+      {polynomial_expanded} = 0'
+    to: 'Vyřešte polynomickou rovnici pro reálné hodnoty {variable}:
+
+      {polynomial_expanded} = 0'
+    reason: 'Same issue as question_templates[1]: ''pro reálnou proměnnou {variable}'' is a mistranslation.
+      It should be ''pro reálné hodnoty {variable}'' or rephrased to reflect solving the equation for
+      real values of {variable}. The back-translation adds ''the'' ("the real variable") which isn''t
+      in the original and introduces a subtle shift in meaning. The phrase ''reálnou proměnnou'' again
+      refers to the nature of the variable rather than the domain of solutions.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Najděte reálné hodnoty {variable, plural, one {proměnné} few {proměnných} other {proměnných}}
+      {variable} v rovnici: {polynomial_expanded} = 0'
+    to: 'Najděte reálné hodnoty proměnné {variable} v rovnici: {polynomial_expanded} = 0'
+    reason: The phrase '{variable, plural, one {proměnné} few {proměnných} other {proměnných}}' is redundant
+      and unnatural when combined with '{variable}' immediately after. In Czech, saying 'reálné hodnoty
+      proměnné b' is sufficient and correct; adding both the singular 'proměnné' and then the variable
+      letter breaks grammar and style. The back-translation shows unnecessary plural handling, which does
+      not match the natural Czech phrasing. The construction is awkward and not how a teacher would write
+      it.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Určete reálné hodnoty {variable, plural, one {proměnné} few {proměnných} other {proměnných}}
+      {variable}, které vyhovují rovnici: {polynomial_expanded} = 0'
+    to: 'Určete reálné hodnoty proměnné {variable}, které vyhovují rovnici: {polynomial_expanded} = 0'
+    reason: 'Similar issue as [0]: ''{variable, plural, one {proměnné} few {proměnných} other {proměnných}}
+      {variable}'' is redundant and ungrammatical. The relative clause ''které vyhovují rovnici'' is fine,
+      but the double mention of the variable (once in pluralized word, once as symbol) is unnatural. For
+      example, ''reálné hodnoty proměnných b'' is incorrect because ''b'' is singular. Should be simply
+      ''reálné hodnoty proměnné b''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Najděte reálné hodnoty proměnné {variable} v rovnici: {polynomial_expanded} = 0'
+- 'Vyřešte pro reálné hodnoty {variable}: {polynomial_expanded} = 0'
+- 'Určete reálné hodnoty proměnné {variable}, které vyhovují rovnici: {polynomial_expanded} = 0'
+- 'Vyřešte polynomickou rovnici pro reálné hodnoty {variable}:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nPři řešení rovnic dodržujte následující pokyny:\n1. Všechny výsledky uvádějte jako\
+  \ desetinná čísla oddělená čárkami. Příklad: \"-0.3773, 0.4005\"\n2. Pokud lze řešení vyjádřit v přesném\
+  \ tvaru (např. \"u = 2 + sqrt(4560)/172\" a \"u = 2 - sqrt(4560)/172\"), převeďte je do desetinného\
+  \ tvaru ve finálním výsledku.\n3. Pokud neexistují žádná reálná řešení rovnice, uveďte prázdný řetězec:\
+  \ \"\"\n4. Formát výsledku přizpůsobte počtu řešení:\n   - Pro 1 řešení: jedno desetinné číslo\n   -\
+  \ Pro 2 řešení: dvě desetinná čísla oddělená čárkou\n   - Pro 3 a více řešení: všechna čísla oddělená\
+  \ čárkami\n5. Zaokrouhlujte všechna desetinná čísla na 4 desetinná místa (zaokrouhlujte dolů, pokud\
+  \ je 5. desetinné místo 5 nebo větší).\n"

@@ -1,0 +1,121 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    answer_instruction: 'The phrase "arredondando cara a abaixo se o 5º decimal é 5 ou maior" is incorrect:
+      ''arredondando cara a abaixo'' means ''rounding down'', but standard rounding rules should round
+      up when the next digit is 5 or greater. The instruction contradicts common practice and the English
+      original, which specifies rounding to 4 decimal places (with standard rounding, not truncation).
+      This would lead to incorrect answers. The correct approach should not specify direction (down) but
+      use ''arredonda'' with standard rules.'
+    question_templates[1]: 'The word order in ''Resolve para {variable} real'' is unnatural in Galician.
+      The correct and natural phrasing would be ''Resolve para {variable} real'' → ''Resolve para {variable}
+      real'' is acceptable, but ''Resolve en {variable} real'' or ''Resolve respecto a {variable} para
+      valores reais'' is more standard. However, the main issue is with ''para {variable} real'': it should
+      be ''para {variable} real'' → ''para o valor real de {variable}'' or ''para {variable} (real)''
+      to be clear and natural. The example ''Resolve para b real: 86*b**2 - 2*b - 13 = 0'' sounds awkward.
+      A more natural version would be ''Resolve para o valor real de b: ...'' or ''Atopa os valores reais
+      de b que satisfán: ...''.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nPara resolver ecuacións, segue estas instrucións:\n1. Presenta todas as solucións como valores\
+      \ decimais separados por comas. Por exemplo: \"-0.3773, 0.4005\"\n2. Se as solucións poden expresarse\
+      \ en forma exacta (como \"u = 2 + sqrt(4560)/172\" e \"u = 2 - sqrt(4560)/172\"), convérteas a forma\
+      \ decimal na túa resposta final.\n3. Se non hai valores reais que satisfagan a ecuación, presenta\
+      \ a resposta como unha cadea baleira: \"\"\n4. Formatea a túa resposta segundo o número de solucións:\n\
+      \   - Para {n, plural, one {# solución} other {# solucións}}: un só número decimal\n   - Para 2\
+      \ solucións: dous números decimais separados por comas\n   - Para 3 ou máis solucións: todos os\
+      \ valores como números decimais separados por comas\n5. Arredonda todos os valores decimais a 4\
+      \ decimais (arredondando cara a abaixo se o 5º decimal é 5 ou maior).\n"
+    to: "\nPara resolver ecuacións, segue estas instrucións:\n1. Presenta todas as solucións como valores\
+      \ decimais separados por comas. Por exemplo: \"-0.3773, 0.4005\"\n2. Se as solucións poden expresarse\
+      \ en forma exacta (como \"u = 2 + sqrt(4560)/172\" e \"u = 2 - sqrt(4560)/172\"), convérteas a forma\
+      \ decimal na túa resposta final.\n3. Se non hai valores reais que satisfagan a ecuación, presenta\
+      \ a resposta como unha cadea baleira: \"\"\n4. Formatea a túa resposta segundo o número de solucións:\n\
+      \   - Para unha solución: un só número decimal\n   - Para dúas solucións: dous números decimais\
+      \ separados por comas\n   - Para {n, plural, one {# solución} other {# solucións}}: todos os valores\
+      \ como números decimais separados por comas\n5. Arredonda todos os valores decimais a 4 decimais\
+      \ (arredondando cara a abaixo se o 5º decimal é 5 ou maior).\n"
+    reason: placeholders ['n'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Resolve para {variable} real: {polynomial_expanded} = 0'
+    to: 'Resolve a ecuación para o valor real de {variable}: {polynomial_expanded} = 0'
+    reason: '"para {variable} real" is ambiguous and less natural; in Galician, it''s clearer to say "de
+      {variable}" or include the article "o" as in "resolve para o valor real de {variable}". The current
+      phrasing "Resolve para {variable} real" sounds unnatural and could confuse the student about what
+      exactly is real: the variable or its value.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: "\nPara resolver ecuacións, segue estas instrucións:\n1. Presenta todas as solucións como valores\
+      \ decimais separados por comas. Por exemplo: \"-0.3773, 0.4005\"\n2. Se as solucións poden expresarse\
+      \ en forma exacta (como \"u = 2 + sqrt(4560)/172\" e \"u = 2 - sqrt(4560)/172\"), convérteas a forma\
+      \ decimal na túa resposta final.\n3. Se non hai valores reais que satisfagan a ecuación, presenta\
+      \ a resposta como unha cadea baleira: \"\"\n4. Formatea a túa resposta segundo o número de solucións:\n\
+      \   - Para unha solución: un só número decimal\n   - Para dúas solucións: dous números decimais\
+      \ separados por comas\n   - Para {n, plural, one {# solución} other {# solucións}}: todos os valores\
+      \ como números decimais separados por comas\n5. Arredonda todos os valores decimais a 4 decimais\
+      \ (arredondando cara a abaixo se o 5º decimal é 5 ou maior).\n"
+    to: "\nPara resolver ecuacións, segue estas instrucións:\n1. Presenta todas as solucións como valores\
+      \ decimais separados por comas. Por exemplo: \"-0.3773, 0.4005\"\n2. Se as solucións poden expresarse\
+      \ en forma exacta (como \"u = 2 + sqrt(4560)/172\" e \"u = 2 - sqrt(4560)/172\"), convérteas a forma\
+      \ decimal na túa resposta final.\n3. Se non hai valores reais que satisfagan a ecuación, presenta\
+      \ a resposta como unha cadea baleira: \"\"\n4. Formatea a túa resposta segundo o número de solucións:\n\
+      \   - Para 1 solución: un só número decimal\n   - Para 2 solucións: dous números decimais separados\
+      \ por comas\n   - Para 3 ou máis solucións: todos os valores como números decimais separados por\
+      \ comas\n5. Arredonda todos os valores decimais a 4 decimais (arredondando cara a abaixo se o 5º\
+      \ decimal é 5 ou maior).\n"
+    reason: placeholders ['n'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: 'Resolve a ecuación para o valor real de {variable}: {polynomial_expanded} = 0'
+    to: 'Resolve para {variable} real: {polynomial_expanded} = 0'
+    reason: The phrase 'Resolve a ecuación para o valor real de {variable}' changes the meaning slightly
+      by adding 'a ecuación', which is not in the original English. The original 'Solve for real {variable}'
+      is more direct and standard in mathematical contexts. The Galician version should match the concise
+      imperative 'Solve for real {variable}'. Additionally, 'para o valor real de' is unnecessarily wordy
+      and less natural in this context; a more natural phrasing would be 'para {variable} real'. The examples
+      confirm that the structure becomes awkward with the full phrase, e.g., 'Resolve a ecuación para
+      o valor real de b' is less fluent than the intended instruction.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_templates:
+- 'Atopa o(s) valor(es) real(ais) de {variable} na ecuación: {polynomial_expanded} = 0'
+- 'Resolve para {variable} real: {polynomial_expanded} = 0'
+- 'Determina o(s) valor(es) real(ais) de {variable} que satisfai(an) a ecuación: {polynomial_expanded}
+  = 0'
+- 'Resolve a ecuación polinómica para {variable} real:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nPara resolver ecuacións, segue estas instrucións:\n1. Presenta todas as solucións\
+  \ como valores decimais separados por comas. Por exemplo: \"-0.3773, 0.4005\"\n2. Se as solucións poden\
+  \ expresarse en forma exacta (como \"u = 2 + sqrt(4560)/172\" e \"u = 2 - sqrt(4560)/172\"), convérteas\
+  \ a forma decimal na túa resposta final.\n3. Se non hai valores reais que satisfagan a ecuación, presenta\
+  \ a resposta como unha cadea baleira: \"\"\n4. Formatea a túa resposta segundo o número de solucións:\n\
+  \   - Para 1 solución: un só número decimal\n   - Para 2 solucións: dous números decimais separados\
+  \ por comas\n   - Para 3 ou máis solucións: todos os valores como números decimais separados por comas\n\
+  5. Arredonda todos os valores decimais a 4 decimais (arredondando cara a abaixo se o 5º decimal é 5\
+  \ ou maior).\n"

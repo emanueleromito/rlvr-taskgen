@@ -1,0 +1,86 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Verkefnið þitt er að reikna veldisvísisreikning.
+
+
+      Reiknaðu {base}^{exponent}. Skilaðu svari réttu til 3 markverðra stafa.
+
+      Skrifaðu svarið í vísindalegri tölutáknun með ''e''-táknun (t.d. 1.23e+4).
+
+      Athugaðu að komma er notuð sem tugabrotamerki í svari.
+
+      '
+    to: 'Verkefnið þitt er að reikna veldisvísireikning.
+
+
+      Reiknaðu {base}^{exponent}. Skilaðu svari réttu til 3 markverðra stafa.
+
+      Skrifaðu svarið í vísindalegri tölutáknun með ''e''-táknun (t.d. 1.23e+4).
+
+      Athugaðu að punktur er notaður sem tugabrotamerki í svari.
+
+      '
+    reason: The phrase 'komma er notuð sem tugabrotamerki í svari' is incorrect because it states that
+      a comma is used as the decimal separator, but the task explicitly requires the answer to use a decimal
+      point (not a comma). This contradicts the instruction in the English source, which specifies ASCII
+      decimal point notation. The Icelandic draft incorrectly suggests comma (European format) instead
+      of point, which would mislead the solver.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Verkefnið þitt er að reikna veldisvísireikning.
+
+
+      Reiknaðu {base}^{exponent}. Skilaðu svari réttu til 3 markverðra stafa.
+
+      Skrifaðu svarið í vísindalegri tölutáknun með ''e''-táknun (t.d. 1.23e+4).
+
+      Athugaðu að punktur er notaður sem tugabrotamerki í svari.
+
+      '
+    to: 'Verkefnið þitt er að reikna veldisvísireikning.
+
+
+      Reiknaðu {base}^{exponent}. Skilaðu svari réttu til 3 markverðra stafa.
+
+      Skrifaðu svarið í vísindalegri tölutáknun með ''e''-táknun (t.d. 1.23e+4).
+
+      '
+    reason: The Icelandic draft adds a sentence 'Athugaðu að punktur er notaður sem tugabrotamerki í svari.'
+      which is not in the original English source. While this information is relevant, it was not part
+      of the source instruction, so the instruction is not identical. The source only implies the use
+      of a decimal point via the example, but does not explicitly state it. Therefore, the Icelandic version
+      adds content not present in the source, violating the requirement to keep the same instruction without
+      additions.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Verkefnið þitt er að reikna veldisvísireikning.
+
+
+  Reiknaðu {base}^{exponent}. Skilaðu svari réttu til 3 markverðra stafa.
+
+  Skrifaðu svarið í vísindalegri tölutáknun með ''e''-táknun (t.d. 1.23e+4).
+
+  '

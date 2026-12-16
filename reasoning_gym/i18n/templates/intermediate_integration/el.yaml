@@ -1,0 +1,62 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[2]: same as item [0] apart from case/punctuation/spacing (alternatives must differ
+      in wording)
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Να υπολογιστεί η αρχική συνάρτηση: ∫ {integrand} dx'
+    to: 'Να υπολογιστεί το αόριστο ολοκλήρωμα: ∫ {integrand} dx'
+    reason: '"αρχική συνάρτηση" is not the standard term used in Greek educational contexts for "antiderivative";
+      the more common and appropriate term is "αόριστο ολοκλήρωμα". While "αρχική" is sometimes used informally,
+      it is less precise and may confuse students, especially in formal prompts. The back-translation
+      "primitive function" is technically correct but not the typical phrasing in Greek math instruction,
+      where "αόριστο ολοκλήρωμα" dominates.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Να υπολογιστεί το αόριστο ολοκλήρωμα: ∫ {integrand} dx'
+    to: 'Να βρεθεί το αόριστο ολοκλήρωμα: ∫ {integrand} dx'
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Να βρεθεί το αόριστο ολοκλήρωμα: ∫ {integrand} dx'
+- 'Να υπολογιστεί το αόριστο ολοκλήρωμα: ∫ {integrand} dx'
+- 'Να βρεθεί το αόριστο ολοκλήρωμα: ∫ {integrand} dx'
+answer_instruction: '
+
+  Κατά την εκτέλεση των υπολογισμών, παρακαλούμε ακολουθήστε τις παρακάτω οδηγίες:
+
+  Χρησιμοποιήστε τα ίδια σύμβολα μεταβλητών όπως δίνονται στην εκφώνηση
+
+  1. Χρησιμοποιήστε ** αντί του ^ για την αναπαράσταση των εκθετών. Για παράδειγμα, γράψτε `7*X**2` αντί
+  για `7*X^2`.
+
+  2. Πάντα συμπεριλάβετε το σύμβολο * για όλες τις πράξεις πολλαπλασιασμού στα βήματα της λύσης σας. Για
+  παράδειγμα, γράψτε `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` αντί για `-3x3sin(x)
+  - 9x2cos(x) + 18xsin(x) + 18cos(x) + C`.
+
+  3. Χρησιμοποιήστε `exp(x)` ή `E**(x)` για τη συνάρτηση του εκθετικού (δηλαδή χρησιμοποιήστε κεφαλαίο
+  E για τον αριθμό του Euler).
+
+  '

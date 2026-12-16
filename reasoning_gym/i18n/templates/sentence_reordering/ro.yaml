@@ -1,0 +1,46 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Reconstituiți propoziția corectă din următoarele cuvinte amestecate: {sentence}'
+    to: 'Reordonați cuvintele din următoarea propoziție pentru a forma enunțul corect: {sentence}'
+    reason: '"următoarele cuvinte amestecate" implies ''the following mixed words'', but the original
+      sentence is a single shuffled sentence, not separate words listed. The phrasing suggests reconstructing
+      from a list of words rather than reordering a single sentence. Also, "propoziția corectă" may imply
+      there is only one possible correct sentence, which is accurate, but "cuvinte amestecate" is less
+      precise than referring to a shuffled sentence. More importantly, the structure slightly changes
+      the task framing compared to the original.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Reordonați cuvintele din următoarea propoziție pentru a forma enunțul corect: {sentence}'
+    to: 'Reconstituiți ordinea corectă a cuvintelor în următoarea propoziție: {sentence}'
+    reason: The phrase 'pentru a forma enunțul corect' implies forming a correct statement, which slightly
+      shifts the meaning from restoring the original sentence order as in the English source. The English
+      instruction is about restoring word order, not about forming a correct statement. Additionally,
+      'enunțul corect' sounds slightly more abstract or formal than necessary; a natural teacher's phrasing
+      would be more direct, like 'ordinea corectă a cuvintelor'. The example shows proper punctuation
+      handling, but the instruction wording overcomplicates and subtly changes the task.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Reconstituiți ordinea corectă a cuvintelor în următoarea propoziție: {sentence}'

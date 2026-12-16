@@ -1,0 +1,76 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"maksimaalselt {precision} täpsuseni märkimisväärsetes numbrites" is an incorrect
+      and unnatural translation of "a maximum of {precision} significant digits". The phrase "täpsuseni
+      märkimisväärsetes numbrites" is ungrammatical and confusing; the correct term should be "tähtsaid
+      numbreid". Also, "ümardades poolest üles" is slightly off — the correct and natural phrasing would
+      be "ümardades poole pealt üles" or "ümardades üles poolest suurema poole". Furthermore, adding "mis
+      kasutab kümnendpunkti" is redundant because decimal point notation is standard in Estonian; the
+      instruction also wasn''t in the original English. This addition makes the instruction longer and
+      less natural. The examples confirm that the sentence becomes awkward with the placeholder inserted.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Palun arvuta see ülesanne maksimaalselt {precision} märkimisväärse numbriga, ümardades poolelt
+      üles. Vasta ainult lõplikku väärtusega, kasutades koma eraldajana.
+
+      {problem}'
+    to: 'Palun arvuta see ülesanne maksimaalselt {precision} signifikaatse numbrini, ümardades poolt ülespoole.
+      Vasta ainult lõplikku väärtusega, kasutades koma asemel kümnendpunkti.
+
+      {problem}'
+    reason: 'The Estonian draft incorrectly uses ''koma eraldajana'' (comma as separator) which contradicts
+      the requirement that the answer must use a decimal point. The English source and task description
+      specify that numbers use the English notation with a decimal point, so instructing to use a comma
+      is wrong and would lead to incorrect formatting. Additionally, ''märkimisväärse numbriga'' is an
+      inaccurate translation of ''significant digits''—the correct term in Estonian is ''täpne number''
+      or ''oluline number'', but standard usage prefers ''signifikaantsete numbrite arv''. The phrase
+      ''poolelt üles'' is acceptable for ''rounding half up'', but ''ümardades poolelt üles'' is slightly
+      awkward; better would be ''ümardades poolt ülespoole''. The examples confirm the error: they instruct
+      to use a comma while the problem uses a decimal point, creating inconsistency.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Palun arvuta see ülesanne maksimaalselt {precision} signifikaatse numbrini, ümardades poolt
+      ülespoole. Vasta ainult lõplikku väärtusega, kasutades koma asemel kümnendpunkti.
+
+      {problem}'
+    to: 'Palun arvuta see ülesanne maksimaalselt {precision} täpsuseni märkimisväärsetes numbrites, ümardades
+      poolest üles. Vasta ainult lõpliku väärtusega, mis kasutab kümnendpunkti.
+
+      {problem}'
+    reason: 'The phrase ''ümardades poolt ülespoole'' is incorrect; it should be ''ümardades poolest üles''
+      or ''ümardades poolt üles'', but ''poolest'' is the correct adessive form. Also, ''signifikaatse
+      numbrini'' is a mistranslation of ''significant digits'' — the correct term is ''täpse kohta'' or
+      ''signifikaantset numbrit'', but ''signifikaantne number'' is not commonly used in Estonian mathematical
+      context. The instruction ''kasutades koma asemel kümnendpunkti'' is redundant and awkward, as the
+      problem already uses decimal points; it implies replacing comma with point, which is not needed.
+      The English source does not mention comma/point substitution, so this addition changes the instruction.
+      Furthermore, ''vasta ainult lõplikku väärtusega'' uses the wrong case (illative instead of partitive
+      or nominative), should be ''vasta ainult lõpliku väärtusega''. The examples confirm the grammatical
+      error: ''lõplikku väärtusega'' is incorrect.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Palun arvuta see ülesanne maksimaalselt {precision} täpsuseni märkimisväärsetes numbrites,
+  ümardades poolest üles. Vasta ainult lõpliku väärtusega, mis kasutab kümnendpunkti.
+
+  {problem}'

@@ -1,0 +1,140 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    colleagues_templates[0]: The Dutch draft says 'De enige collega die zowel bij {male_name} als bij
+      {female_name} hoort, is Matilda', which implies Matilda is the only colleague belonging to both
+      circles. However, the English source does not state that Matilda is the only shared colleague —
+      it only states that Matilda is an exception who belongs to both. The Dutch version incorrectly adds
+      exclusivity ('de enige'), changing the logical meaning. This could mislead the solver into thinking
+      no other overlaps exist, which is not stated in the original. Therefore, the instruction is not
+      equivalent.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colleagues_templates[0], siblings_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[1]
+    from: '{female_name} heeft {num_sisters, plural, one {# zus} other {# zussen}} en ze heeft ook {num_brothers,
+      plural, one {# broer} other {# broers}}. Hoeveel zussen heeft de broer van {male_name}?'
+    to: '{female_name} heeft {num_sisters, plural, one {# zus} other {# zussen}} en ze heeft ook {num_brothers,
+      plural, one {# broer} other {# broers}}. Hoeveel zussen heeft een broer van {male_name}?'
+    reason: '''de broer van {male_name}'' implies a specific brother, but the English source refers to
+      any brother of {male_name} in general. The Dutch should reflect the generic ''a brother'' rather
+      than the definite ''the brother'', which changes the meaning. The correct phrasing should be ''een
+      broer van {male_name}'' to match the intended logic.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colleagues_templates[0]
+    from: '{female_name} heeft {num_male_colleagues_alice_circle, plural, one {# mannelijke collega} other
+      {# mannelijke collega''s}} en ze heeft ook {num_female_colleagues_alice_circle, plural, one {# vrouwelijke
+      collega} other {# vrouwelijke collega''s}}. Dit zijn alle collega''s die {female_name} heeft. Alle
+      genoemde personen rond {female_name} zijn collega''s van elkaar. {male_name} heeft in totaal {num_male_colleagues_bob_circle,
+      plural, one {# mannelijke collega} other {# mannelijke collega''s}} en {num_female_colleagues_bob_circle,
+      plural, one {# vrouwelijke collega} other {# vrouwelijke collega''s}}. Alle genoemde personen rond
+      {male_name} zijn collega''s van elkaar. De mensen in de kring rond {male_name} hebben verder geen
+      andere collega''s, met uitzondering van Matilda. Zij is collega van {male_name} en ook collega van
+      {female_name}, en maakt deel uit van de kring rond {female_name}. Alle genoemde personen hebben
+      geen collega''s buiten de al beschreven groep. Hoeveel vrouwelijke collega''s heeft Matilda?'
+    to: '{female_name} heeft {num_male_colleagues_alice_circle, plural, one {# mannelijke collega} other
+      {# mannelijke collega''s}} en ze heeft ook {num_female_colleagues_alice_circle, plural, one {# vrouwelijke
+      collega} other {# vrouwelijke collega''s}}. Dit zijn alle collega''s die {female_name} heeft. Alle
+      genoemde personen rond {female_name} zijn collega''s van elkaar. {male_name} heeft in totaal {num_male_colleagues_bob_circle,
+      plural, one {# mannelijke collega} other {# mannelijke collega''s}} en {num_female_colleagues_bob_circle,
+      plural, one {# vrouwelijke collega} other {# vrouwelijke collega''s}}. Alle genoemde personen rond
+      {male_name} zijn collega''s van elkaar. De collega''s van {male_name} hebben geen andere collega''s
+      dan de genoemde groep, behalve Matilda. Zij is collega van {male_name} en ook collega van {female_name},
+      en maakt deel uit van de collega''s van {female_name}. Alle genoemde personen hebben geen collega''s
+      buiten de al beschreven groep. Hoeveel vrouwelijke collega''s heeft Matilda?'
+    reason: '''De mensen in de kring rond {male_name} hebben verder geen andere collega''s, met uitzondering
+      van Matilda.'' is problematic: ''met uitzondering van Matilda'' incorrectly suggests Matilda is
+      an exception to the group not having colleagues, but the logic requires that Matilda is an *additional*
+      colleague outside Bob''s circle who connects to both circles. The phrasing should clarify that Matilda
+      is an extra colleague not included in Bob''s count. Also, ''kring'' is informal and not standard
+      in formal logic puzzles; ''groep'' or ''collega''s'' would be more appropriate. The current wording
+      risks misinterpretation of the network structure.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: siblings_templates[1]
+    from: '{female_name} heeft {num_sisters, plural, one {# zus} other {# zussen}} en ze heeft ook {num_brothers,
+      plural, one {# broer} other {# broers}}. Hoeveel zussen heeft een broer van {male_name}?'
+    to: '{female_name} heeft {num_sisters, plural, one {# zus} other {# zussen}} en ze heeft ook {num_brothers,
+      plural, one {# broer} other {# broers}}. Hoeveel zussen heeft {male_name}s broer?'
+    reason: 'The Dutch phrase ''een broer van {male_name}'' means ''a brother of {male_name}'', which
+      introduces ambiguity: it refers to one unspecified brother, while the English source asks about
+      ''{male_name}''s brother'' — a specific individual (singular possessive). In the context of logic
+      puzzles, this subtle shift from the definite (''the brother'') to the indefinite (''a brother'')
+      can mislead the solver about the intended reference. The correct phrasing should preserve the possessive
+      construction without declining the name, e.g., ''{male_name}s broer'', which unambiguously means
+      ''{male_name}''s brother''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colleagues_templates[0]
+    from: '{female_name} heeft {num_male_colleagues_alice_circle, plural, one {# mannelijke collega} other
+      {# mannelijke collega''s}} en ze heeft ook {num_female_colleagues_alice_circle, plural, one {# vrouwelijke
+      collega} other {# vrouwelijke collega''s}}. Dit zijn alle collega''s die {female_name} heeft. Alle
+      genoemde personen rond {female_name} zijn collega''s van elkaar. {male_name} heeft in totaal {num_male_colleagues_bob_circle,
+      plural, one {# mannelijke collega} other {# mannelijke collega''s}} en {num_female_colleagues_bob_circle,
+      plural, one {# vrouwelijke collega} other {# vrouwelijke collega''s}}. Alle genoemde personen rond
+      {male_name} zijn collega''s van elkaar. De collega''s van {male_name} hebben geen andere collega''s
+      dan de genoemde groep, behalve Matilda. Zij is collega van {male_name} en ook collega van {female_name},
+      en maakt deel uit van de collega''s van {female_name}. Alle genoemde personen hebben geen collega''s
+      buiten de al beschreven groep. Hoeveel vrouwelijke collega''s heeft Matilda?'
+    to: '{female_name} heeft {num_male_colleagues_alice_circle, plural, one {# mannelijke collega} other
+      {# mannelijke collega''s}} en ze heeft ook {num_female_colleagues_alice_circle, plural, one {# vrouwelijke
+      collega} other {# vrouwelijke collega''s}}. Dit zijn alle collega''s die {female_name} heeft. Al
+      deze genoemde personen rond {female_name} zijn collega''s van elkaar. {male_name} heeft in totaal
+      {num_male_colleagues_bob_circle, plural, one {# mannelijke collega} other {# mannelijke collega''s}}
+      en {num_female_colleagues_bob_circle, plural, one {# vrouwelijke collega} other {# vrouwelijke collega''s}}.
+      Al deze genoemde personen rond {male_name} zijn collega''s van elkaar. De enige collega die zowel
+      bij {male_name} als bij {female_name} hoort, is Matilda. Zij is collega van {male_name} en van {female_name}.
+      Alle genoemde personen hebben geen collega''s buiten de al beschreven groep. Hoeveel vrouwelijke
+      collega''s heeft Matilda?'
+    reason: The Dutch sentence 'De collega's van {male_name} hebben geen andere collega's dan de genoemde
+      groep, behalve Matilda.' incorrectly implies that Matilda is excluded from being a colleague of
+      {male_name}'s colleagues, but the structure suggests she is an exception to *having no other colleagues*,
+      which distorts the logic. The original English clearly states that Matilda *is* a colleague of both
+      {male_name} and {female_name}, and is part of {female_name}'s circle — but the Dutch version confuses
+      the scope of the exception. A clearer phrasing would be needed to express that Matilda is the *only
+      additional* colleague connecting the two groups. Furthermore, 'maakt deel uit van de collega's van
+      {female_name}' is redundant after already stating she is a colleague of {female_name}; this repetition
+      risks confusion. The logic is fragile and slightly misrepresented in the Dutch, affecting the solver's
+      ability to model the relationships correctly.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+siblings_templates:
+- '{female_name} heeft {num_brothers, plural, one {# broer} other {# broers}} en ze heeft ook {num_sisters,
+  plural, one {# zus} other {# zussen}}. Hoeveel zussen heeft de broer van {female_name}?'
+- '{female_name} heeft {num_sisters, plural, one {# zus} other {# zussen}} en ze heeft ook {num_brothers,
+  plural, one {# broer} other {# broers}}. Hoeveel zussen heeft {male_name}s broer?'
+friends_templates:
+- '{female_name} heeft {num_male, plural, one {# mannelijke vriend} other {# mannelijke vrienden}} en
+  ze heeft ook {num_female, plural, one {# vrouwelijke vriendin} other {# vrouwelijke vriendinnen}}. Ze
+  zijn allemaal vrienden van elkaar en hebben verder geen andere vrienden. Hoeveel vrouwelijke vriendinnen
+  heeft {male_name}, een mannelijke vriend van {female_name}?'
+colleagues_templates:
+- '{female_name} heeft {num_male_colleagues_alice_circle, plural, one {# mannelijke collega} other {#
+  mannelijke collega''s}} en ze heeft ook {num_female_colleagues_alice_circle, plural, one {# vrouwelijke
+  collega} other {# vrouwelijke collega''s}}. Dit zijn alle collega''s die {female_name} heeft. Al deze
+  genoemde personen rond {female_name} zijn collega''s van elkaar. {male_name} heeft in totaal {num_male_colleagues_bob_circle,
+  plural, one {# mannelijke collega} other {# mannelijke collega''s}} en {num_female_colleagues_bob_circle,
+  plural, one {# vrouwelijke collega} other {# vrouwelijke collega''s}}. Al deze genoemde personen rond
+  {male_name} zijn collega''s van elkaar. De enige collega die zowel bij {male_name} als bij {female_name}
+  hoort, is Matilda. Zij is collega van {male_name} en van {female_name}. Alle genoemde personen hebben
+  geen collega''s buiten de al beschreven groep. Hoeveel vrouwelijke collega''s heeft Matilda?'

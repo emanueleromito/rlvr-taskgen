@@ -1,0 +1,211 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: count_days_templates[0], day_question_templates[0], day_question_templates[1],
+    day_question_templates[2], day_question_templates[3], day_question_templates[4], day_question_templates[5],
+    day_question_templates[6], day_question_templates[7], day_question_templates[8].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_days_templates[0]
+    from: 'Kolikrát se vyskytne {weekday} od {start_weekday}, {start_day}. {start_month} {year} do {end_weekday},
+      {end_day}. {end_month} {year} (včetně obou dat)? '
+    to: 'Kolik {weekday_plural} je od {start_weekday} {start_day}. {start_month} {year} do {end_weekday}
+      {end_day}. {end_month} {year} (včetně obou dat)? '
+    reason: placeholders ['end_day', 'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday',
+      'weekday', 'year'] != English ['end_day', 'end_month', 'end_weekday', 'start_day', 'start_month',
+      'start_weekday', 'weekday_plural', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[0]
+    from: Odpovězte názvem dne v týdnu (např. Monday, Tuesday atd.).
+    to: Odpovězte názvem dne v týdnu v angličtině (např. Monday, Tuesday atd.).
+    reason: The instruction says to answer with the Czech weekday name, but the scorer expects the English
+      name (e.g., 'Monday'). The phrase '(např. Monday, Tuesday atd.)' incorrectly suggests using English
+      names, creating confusion. It should clarify that the answer must be in English.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[1]
+    from: Uveďte celý název dne v týdnu.
+    to: Uveďte celý název dne v týdnu v angličtině (Monday, Tuesday, Wednesday, Thursday, Friday, Saturday,
+      Sunday).
+    reason: The instruction asks for the full name of the day of the week in Czech, but the scorer expects
+      English names like 'Monday'. This creates a mismatch between expected output and instruction.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[2]
+    from: Napište den v týdnu (Monday až Sunday).
+    to: Napište den v týdnu v angličtině (Monday až Sunday).
+    reason: The example includes 'Monday až Sunday', which implies answering in English, but the instruction
+      is in Czech and does not specify language. Since the scorer requires English names, the instruction
+      must explicitly state to use English.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[3]
+    from: Zadejte plný název dne v týdnu.
+    to: Zadejte plný název dne v týdnu v angličtině.
+    reason: 'Same issue: asks for full name in Czech context, but scorer expects English weekday names.
+      No indication to write answer in English.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[4]
+    from: Odpovězte pouze názvem dne v týdnu.
+    to: Odpovězte pouze názvem dne v týdnu v angličtině.
+    reason: Asks for name in Czech ('názvem dne v týdnu') without specifying that the answer must be in
+      English, which contradicts scorer requirements.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[5]
+    from: Napište celý název dne v týdnu.
+    to: Napište celý název dne v týdnu v angličtině.
+    reason: Instructs to write in Czech ('Napište celý název'), but scorer expects English names. Missing
+      instruction to use English.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[6]
+    from: Reagujte názvem dne v týdnu (Monday–Sunday).
+    to: Reagujte názvem dne v týdnu v angličtině (Monday–Sunday).
+    reason: Uses 'Monday–Sunday' in parentheses, implying English, but doesn't explicitly instruct to
+      answer in English. Ambiguous and may lead to Czech responses.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[7]
+    from: Odpovězte celým názvem dne v týdnu.
+    to: Odpovězte celým názvem dne v týdnu v angličtině.
+    reason: Says 'celým názvem dne v týdnu' — Czech form — but scorer wants English names. No mention
+      of required language.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[8]
+    from: Uveďte plný název dne v týdnu.
+    to: Uveďte plný název dne v týdnu v angličtině.
+    reason: Asks for full name in Czech ('plný název dne v týdnu') without specifying English output,
+      leading to potential mismatch.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+weekday_names:
+- pondělí
+- úterý
+- středa
+- čtvrtek
+- pátek
+- sobota
+- neděle
+weekday_names_plural:
+- pondělky
+- úterky
+- středy
+- čtvrtky
+- pátky
+- soboty
+- neděle
+month_names:
+- leden
+- únor
+- březen
+- duben
+- květen
+- červen
+- červenec
+- srpen
+- září
+- říjen
+- listopad
+- prosinec
+ordinal_names:
+- první
+- druhý
+- třetí
+- čtvrtý
+- poslední
+day_question_templates:
+- Odpovězte názvem dne v týdnu v angličtině (např. Monday, Tuesday atd.).
+- Uveďte celý název dne v týdnu v angličtině (Monday, Tuesday, Wednesday, Thursday, Friday, Saturday,
+  Sunday).
+- Napište den v týdnu v angličtině (Monday až Sunday).
+- Zadejte plný název dne v týdnu v angličtině.
+- Odpovězte pouze názvem dne v týdnu v angličtině.
+- Napište celý název dne v týdnu v angličtině.
+- Reagujte názvem dne v týdnu v angličtině (Monday–Sunday).
+- Odpovězte celým názvem dne v týdnu v angličtině.
+- Uveďte plný název dne v týdnu v angličtině.
+count_question_templates:
+- Odpovězte číslem.
+- Uveďte počet jako číslo.
+- Reagujte pouze číslem.
+- Napište celkový počet.
+- Zadejte počet číselně.
+- Uveďte množství jako číslo.
+- Odpovězte číselnou hodnotou.
+- Vyjádřete odpověď číslem.
+offset_forward_templates:
+- 'Pokud je dnes {weekday}, {day}. {month} {year}, jaký den v týdnu bude za {offset, plural, one {# den}
+  few {# dny} other {# dní}}? '
+- 'Počínaje dnem {weekday}, {day}. {month} {year}, který den v týdnu připadne po {offset, plural, one
+  {# dni} few {# dnech} other {# dnech}}? '
+- 'Spočítejte {offset, plural, one {# den} few {# dny} other {# dní}} dopředu od {weekday}, {day}. {month}
+  {year} – jaký to bude den v týdnu? '
+offset_backward_templates:
+- 'Pokud je dnes {weekday}, {day}. {month} {year}, jaký den v týdnu byl před {offset, plural, one {# dnem}
+  few {# dny} other {# dny}}? '
+- 'Počínaje dnem {weekday}, {day}. {month} {year}, který den v týdnu byl před {offset, plural, one {#
+  dnem} few {# dny} other {# dny}}? '
+- 'Spočítejte {offset, plural, one {# den} few {# dny} other {# dní}} zpět od {weekday}, {day}. {month}
+  {year} – jaký to byl den v týdnu? '
+weekday_of_date_templates:
+- Jaký den v týdnu byl {day}. {month} {year}?
+- Na který den v týdnu připadl {day}. {month} {year}?
+- Uveďte den v týdnu pro datum {date_numeric}.
+first_day_templates:
+- 'Pokud první den roku byl {first_day}, jaký den v týdnu bude {day}. {month}? '
+- 'Za předpokladu, že 1. leden připadl na {first_day}, který den v týdnu bude {day}. {month}? '
+- 'V roce, kdy 1. leden byl {first_day}, uveďte den v týdnu pro {day}. {month}. '
+recurring_event_templates:
+- 'Pokud je schůzka naplánována na {ordinal} {weekday} v {month} {year}, kterého dne v měsíci se koná? '
+- 'V {month} {year}, pokud se událost opakuje {ordinal} {weekday} v měsíci, jaké datum (den v měsíci)
+  má tato událost? '
+- 'Určete den v měsíci pro {ordinal} {weekday} v {month} {year}. '
+recurring_event_note: Odpovězte -1, pokud dané pořadí v měsíci neexistuje.
+count_days_templates:
+- 'Kolik {weekday_plural} je od {start_weekday} {start_day}. {start_month} {year} do {end_weekday} {end_day}.
+  {end_month} {year} (včetně obou dat)? '
+- 'Spočítejte výskyty dne {weekday} od {start_weekday}, {start_day}. {start_month} do {end_weekday}, {end_day}.
+  {end_month} {year} (včetně obou dat). '
+- 'Mezi {start_weekday}, {start_day}. {start_month} {year} a {end_weekday}, {end_day}. {end_month} {year}
+  (počítaje obě data), kolikrát se vyskytne {weekday}? '
+count_business_days_templates:
+- 'Kolik pracovních dní (pondělí–pátek) je od {start_weekday}, {start_day}. {start_month} {year} do {end_weekday},
+  {end_day}. {end_month} {year} (včetně obou dat)? '
+- 'Spočítejte pracovní dny (bez víkendů) od {start_weekday}, {start_day}. {start_month} do {end_weekday},
+  {end_day}. {end_month} {year} (včetně obou dat). '
+- 'Mezi {start_weekday}, {start_day}. {start_month} {year} a {end_weekday}, {end_day}. {end_month} {year}
+  (počítaje obě data), kolik je celkem pracovních dní (pondělí až pátek)? '
+leap_year_templates:
+- 'Určete, zda je rok {year} přestupný. '
+- 'Je rok {year} přestupný? '
+- 'Řekněte mi, zda je rok {year} přestupný. '
+leap_year_note: Odpovězte anglickými slovy Yes nebo No.

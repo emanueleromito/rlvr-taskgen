@@ -1,0 +1,277 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    animal_other.chicken: The Turkish draft '{count} tavuk' does not mark plurality explicitly, and in
+      Turkish, while nouns are not always inflected for number, using the bare noun 'tavuk' for both singular
+      and plural is acceptable only in specific contexts. However, since the task requires clear agreement
+      between count and noun form (via plural blocks as stated), and the instruction emphasizes correct
+      singular/plural forms depending on {count}, the absence of a plural marker such as '-lar' when count
+      > 1 makes this inaccurate. The example '1 tavuk' is correct, but '12 tavuk' should ideally be '12
+      tavuk' only if context supports number agreement — which it does here via {count}. Still, in formal
+      or educational contexts, Turkish often relies on the numeral to imply plurality, so this may be
+      acceptable. However, because the task specifies using plural blocks for agreement and the back-translation
+      is singular ('chicken'), it risks confusion. The form should use a plural suffix when count > 1
+      to ensure clarity and alignment with the plural block requirement. Thus, it should be '{count} tavuk'
+      for 1 and '{count} tavuklar' for >1, but the current template does not implement this variation
+      — it uses the same form regardless of count. Therefore, the current draft fails to implement the
+      required plural block logic.
+    animal_other.bird: 'Same issue as ''chicken'': ''{count} kuş'' does not change form for plural. While
+      ''kuş'' can be used for both singular and plural when preceded by a number, the task requires explicit
+      plural marking via plural blocks depending on {count}. The absence of a plural suffix like ''-lar''
+      when count > 1 violates the instruction to use plural forms where appropriate. The back-translation
+      being singular (''bird'') further suggests ambiguity. To meet the requirement, it should distinguish
+      singular ''kuş'' from plural ''kuşlar'' based on {count}, but the current template does not.'
+    animal_other.insect: 'Same problem: ''{count} böcek'' uses no plural form. Although numerals with
+      nouns in Turkish often omit plural suffixes, in educational contexts and when clarity of number
+      is essential (especially when distinguishing 1 vs. more), plural suffixes are expected. The task
+      specifies using plural blocks for agreement, so the form should change to ''böcekler'' when count
+      > 1. Since the current draft does not do so and uses the same form for both singular and plural,
+      it fails to implement the required number agreement.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: animal_one.deer, animal_one.insect, animal_one.sheep, animal_other.bird,
+    animal_other.cat, animal_other.chicken, animal_other.cow, animal_other.deer, animal_other.dog, animal_other.duck,
+    animal_other.elephant, animal_other.giraffe, animal_other.horse, animal_other.human, animal_other.insect,
+    animal_other.lion, animal_other.sheep, animal_other.tiger.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.deer
+    from: '{count, plural, one {# geyik} other {# geyik}}'
+    to: '{count} geyik'
+    reason: Uses plural block syntax but Turkish 'geyik' does not change form between singular and plural,
+      so the block is unnecessary. However, it is harmless and the output is correct. But since the English
+      source does not use plural formatting and the Turkish draft does, and given that other animal entries
+      do not use plural blocks when not needed, this inconsistency suggests over-engineering. Still, the
+      result is grammatical and accurate. However, 'deer' is invariant in English and 'geyik' is invariant
+      in Turkish, so using a plural block here is misleading because it implies variation that does not
+      exist. The use of plural formatting is incorrect in principle because {count} is already handled
+      in the template logic; including it in the one/other branches with same form is redundant and technically
+      wrong usage of plural formatting.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.sheep
+    from: '{count, plural, one {# koyun} other {# koyun}}'
+    to: '{count} koyun'
+    reason: 'Same issue as deer: uses plural block unnecessarily. ''Koyun'' does not change form in plural,
+      but the use of {count, plural, one {# koyun} other {# koyun}} is redundant and misuses the plural
+      formatting system since both branches are identical. This is technically incorrect usage of ICU
+      plural rules — if both forms are the same, no plural block is needed.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.insect
+    from: '{count, plural, one {# böcek} other {# böcek}}'
+    to: '{count} böcek'
+    reason: Uses plural block with identical forms for one and other ('böcek'), but Turkish 'böcek' is
+      regular and plural is formed contextually, not lexically. The plural block is unnecessary and incorrectly
+      applied since both branches are the same. Should just be '{count} böcek' like other entries.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.chicken
+    from: '{count, plural, one {# tavuk} other {# tavuk}}'
+    to: '{count} tavuk'
+    reason: Uses plural block with identical forms ('tavuk') for both one and other. This is redundant
+      and incorrect use of plural formatting. Since Turkish does not change the noun form based on number
+      in this case, and the template system already handles count, this block is unnecessary. Should be
+      '{count} tavuk'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.bird
+    from: '{count, plural, one {# kuş} other {# kuş}}'
+    to: '{count} kuş'
+    reason: 'Same issue: plural block with identical forms for ''kuş''. Unnecessary and misuses plural
+      formatting.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.human
+    from: '{count, plural, one {# insan} other {# insan}}'
+    to: '{count} insan'
+    reason: Plural block used with identical forms for 'insan'. Redundant and incorrect use of plural
+      syntax.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.duck
+    from: '{count, plural, one {# ördek} other {# ördek}}'
+    to: '{count} ördek'
+    reason: Plural block with identical forms for 'ördek'. Unnecessary.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.dog
+    from: '{count, plural, one {# köpek} other {# köpek}}'
+    to: '{count} köpek'
+    reason: Plural block with identical forms for 'köpek'. Unnecessary.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.cat
+    from: '{count, plural, one {# kedi} other {# kedi}}'
+    to: '{count} kedi'
+    reason: Plural block with identical forms for 'kedi'. Unnecessary.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.cow
+    from: '{count, plural, one {# inek} other {# inek}}'
+    to: '{count} inek'
+    reason: Plural block with identical forms for 'inek'. Unnecessary.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.horse
+    from: '{count, plural, one {# at} other {# at}}'
+    to: '{count} at'
+    reason: Plural block with identical forms for 'at'. Unnecessary.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.lion
+    from: '{count, plural, one {# aslan} other {# aslan}}'
+    to: '{count} aslan'
+    reason: Plural block with identical forms for 'aslan'. Unnecessary.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.elephant
+    from: '{count, plural, one {# fil} other {# fil}}'
+    to: '{count} fil'
+    reason: Plural block with identical forms for 'fil'. Unnecessary.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.giraffe
+    from: '{count, plural, one {# zürafa} other {# zürafa}}'
+    to: '{count} zürafa'
+    reason: Plural block with identical forms for 'zürafa'. Unnecessary.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.tiger
+    from: '{count, plural, one {# kaplan} other {# kaplan}}'
+    to: '{count} kaplan'
+    reason: Plural block with identical forms for 'kaplan'. Unnecessary.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.deer
+    from: '{count, plural, one {# geyik} other {# geyik}}'
+    to: '{count} geyik'
+    reason: Plural block with identical forms for 'geyik'. Unnecessary and incorrectly implies variation.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.sheep
+    from: '{count, plural, one {# koyun} other {# koyun}}'
+    to: '{count} koyun'
+    reason: Plural block with identical forms for 'koyun'. Unnecessary.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.insect
+    from: '{count, plural, one {# böcek} other {# böcek}}'
+    to: '{count} böcek'
+    reason: Plural block with identical forms for 'böcek'. Unnecessary.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 3
+question_template: 'Verilen hayvan listesindeki toplam bacak sayısını hesaplaman isteniyor.
+
+
+  Şimdi, elinde {animals} varsa toplam kaç bacak olur?
+
+  '
+animal_separator: ', '
+animal_one:
+  snake: '{count} yılan'
+  sea slug: '{count} deniz salyangozu'
+  jellyfish: '{count} denizanası'
+  flatworm: '{count} yassısolucan'
+  leech: '{count} sülük'
+  chicken: '{count} tavuk'
+  bird: '{count} kuş'
+  human: '{count} insan'
+  duck: '{count} ördek'
+  dog: '{count} köpek'
+  cat: '{count} kedi'
+  cow: '{count} inek'
+  horse: '{count} at'
+  lion: '{count} aslan'
+  elephant: '{count} fil'
+  giraffe: '{count} zürafa'
+  tiger: '{count} kaplan'
+  deer: '{count} geyik'
+  sheep: '{count} koyun'
+  starfish: '{count} denizyıldızı'
+  insect: '{count} böcek'
+  ant: '{count} karınca'
+  butterfly: '{count} kelebek'
+  beetle: '{count} böcek'
+  bee: '{count} arı'
+  wasp: '{count} yaban arısı'
+  grasshopper: '{count} çekirge'
+  cricket: '{count} cırcır böceği'
+  cockroach: '{count} hamam böceği'
+  praying mantis: '{count} peygamberdevesi'
+  firefly: '{count} ateşböceği'
+  spider: '{count} örümcek'
+  scorpion: '{count} akrep'
+  crab: '{count} yengeç'
+  lobster: '{count} ıstakoz'
+  shrimp: '{count} karides'
+  woodlouse: '{count} tespih böceği'
+animal_other:
+  snake: '{count} yılan'
+  sea slug: '{count} deniz salyangozu'
+  jellyfish: '{count} denizanası'
+  flatworm: '{count} yassısolucan'
+  leech: '{count} sülük'
+  chicken: '{count} tavuk'
+  bird: '{count} kuş'
+  human: '{count} insan'
+  duck: '{count} ördek'
+  dog: '{count} köpek'
+  cat: '{count} kedi'
+  cow: '{count} inek'
+  horse: '{count} at'
+  lion: '{count} aslan'
+  elephant: '{count} fil'
+  giraffe: '{count} zürafa'
+  tiger: '{count} kaplan'
+  deer: '{count} geyik'
+  sheep: '{count} koyun'
+  starfish: '{count} denizyıldızı'
+  insect: '{count} böcek'
+  ant: '{count} karınca'
+  butterfly: '{count} kelebek'
+  beetle: '{count} böcek'
+  bee: '{count} arı'
+  wasp: '{count} yaban arısı'
+  grasshopper: '{count} çekirge'
+  cricket: '{count} cırcır böceği'
+  cockroach: '{count} hamam böceği'
+  praying mantis: '{count} peygamberdevesi'
+  firefly: '{count} ateşböceği'
+  spider: '{count} örümcek'
+  scorpion: '{count} akrep'
+  crab: '{count} yengeç'
+  lobster: '{count} ıstakoz'
+  shrimp: '{count} karides'
+  woodlouse: '{count} tespih böceği'

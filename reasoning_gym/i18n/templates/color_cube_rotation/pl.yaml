@@ -1,0 +1,258 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rotations[1]: '''znalazło się'' does not agree in gender with the subject {side}; ''znalazło'' is
+      neuter singular, but {side} (e.g. ''przód'', ''lewo'') may be masculine or neuter. In the example
+      ''przód znalazło się'' is incorrect — ''przód'' is masculine, so it should be ''znalazł''. This
+      causes grammatical disagreement. Also, ''lewo'' is neuter, so ''znalazło'' would be correct there,
+      but the lack of consistent agreement across examples makes the template unreliable.'
+    rotations[2]: The phrase '{side} było skierowane ku górze' uses 'było' (past tense) while the instruction
+      describes a step in a sequence using present or future tense. The English uses 'is turned', implying
+      current action, so Polish should use present tense ('jest obracany' or 'obracamy'). Using past tense
+      'było' makes it sound like a completed event, not an instruction. Also, 'skierowane' (neuter) may
+      not agree with masculine {side} like 'przód'.
+    rotations[3]: 'Same issue as rotations[1]: ''znalazło się'' is neuter, but {side} such as ''przód''
+      is masculine, requiring ''znalazł się''. The example ''przód znalazło się'' is grammatically incorrect.
+      The verb must agree in gender with the actual side name inserted.'
+    rotations[4]: '''stało się'' is past tense, but the context is a sequence of present/future instructions.
+      Should use a construction that fits an imperative or present-tense procedural context. Also, ''stało
+      się ścianą górną'' is awkward — ''stać się'' is more existential, while here a simpler ''stać się
+      górną ścianą'' or better ''zostać górną ścianą'' or ''zajmuje pozycję górnej ściany'' would be more
+      natural. Additionally, ''stało się'' does not agree in gender: ''stało'' is neuter, but {side} like
+      ''przód'' is masculine, so it should be ''stał się''.'
+    question: The phrase 'ściana {side}' assumes that {side} is a noun that can follow 'ściana' as an
+      appositive, but {side} values like 'przód', 'lewo' are not adjectives and combining them as 'ściana
+      przód' is unnatural in Polish. It should be 'ściana z napisem przód' or better rephrased to 'strona
+      oznaczona jako {side}' or simply '{side} strona'. The current form forces incorrect word order and
+      lacks grammatical support for the placeholder. Example 'ściana przód sześcianu' is unidiomatic.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: rotations[0], rotations[1], rotations[2], rotations[3], rotations[4],
+    side_line, sides.back, sides.bottom, sides.front, sides.left, sides.right, sides.top.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: side_line
+    from: '- ścianę {side} w kolorze {color}'
+    to: '- {side} w kolorze {color}'
+    reason: 'The example ''- ścianę przednią w kolorze czerwony'' has incorrect agreement: ''czerwony''
+      should be ''czerwony'' (masculine nominative singular) but is used after ''w kolorze'' which requires
+      the genitive or adjective in proper case; however, ''w kolorze czerwonym'' would be correct. The
+      current form ''czerwony'' is in base form but should be inflected to match the prepositional phrase.
+      This creates a grammatical error in Polish.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[0]
+    from: Sześcian obracamy tak, aby ściana, która wcześniej była po stronie {side}, znalazła się na górze.
+    to: Sześcian obracamy tak, aby ściana, która wcześniej była na {side}, znalazła się na górze.
+    reason: The phrase 'po stronie {side}' uses '{side}' in an adjectival form (e.g. 'przednią') which
+      does not fit grammatically with 'stronie' — it should be a noun like 'przód', 'lewo' etc. Using
+      an adjective like 'przednią' (feminine accusative) after 'po stronie' is incorrect; it should be
+      a noun in genitive, e.g. 'przedniej strony'. The current construction is ungrammatical.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[1]
+    from: Następnie sześcian obracamy, aby ściana {side} znalazła się na górze.
+    to: Następnie sześcian obracamy, aby {side} znalazł się na górze.
+    reason: The phrase 'ściana {side}' uses '{side}' as an adjective (e.g. 'przednią'), but 'ściana' is
+      feminine singular and requires an adjective in feminine accusative singular agreeing with it. However,
+      in the example 'ściana przednią znalazła się na górze', 'przednią' is correctly inflected, but the
+      issue is that '{side}' is intended to be a noun (like 'front'), but here it's used as an adjective.
+      The slot {side} should be a noun, not an adjective. Using 'przednią' as a noun is incorrect; it's
+      an adjective. This leads to a category error.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[2]
+    from: Potem sześcian obracamy tak, aby ściana {side} była skierowana ku górze.
+    to: Potem sześcian obracamy tak, aby {side} był skierowany ku górze.
+    reason: 'Same issue as rotations[1]: ''{side}'' is filled with an adjective form (e.g. ''przednią''),
+      but it''s used as if it were a noun in ''ściana {side}'', which is incorrect. The phrase treats
+      an adjective as a noun. ''Ściana przednią'' is acceptable only if ''przednią'' modifies ''ściana'',
+      but then {side} must be an adjective, not a noun. However, the design requires {side} to be a noun
+      (like ''front''), but here it''s being used as an adjective. Mismatch in expected word class.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[3]
+    from: Teraz sześcian obracamy, aby ściana {side} znalazła się na górze.
+    to: Teraz sześcian obracamy, aby {side} znalazł się na górze.
+    reason: 'Same problem: ''ściana {side}'' with {side} = ''przednią'' (adjective) — this implies {side}
+      is an adjective, but in context it should be a noun. The construction requires a noun (e.g. ''przód''),
+      not an adjective. Using adjectival forms as nouns here is unnatural and grammatically questionable
+      in this syntactic context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: W kolejnym kroku ścianę {side} obracamy tak, aby stała się ścianą górną.
+    to: W kolejnym kroku obracamy sześcian tak, aby {side} stał się ścianą górną.
+    reason: '''ścianę {side}'' — here {side} is used as a direct object, e.g. ''przednią'', which is an
+      adjective, but ''ścianę'' is a noun. You cannot say ''ścianę przednią'' meaning ''the front wall''
+      in this way when ''przednią'' is just an adjective without a noun. It should be ''ścianę przednią''
+      only if ''przednią'' is an adjective modifying ''ścianę'', but then the slot {side} must be an adjective.
+      However, the design treats {side} as a noun. This is a category mismatch.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question
+    from: Jaki kolor ma teraz ściana {side} sześcianu?
+    to: Jaki kolor ma teraz {side} sześcianu?
+    reason: '''ściana {side}'' — again, {side} is filled with an adjective (e.g. ''przednią''), but ''ściana''
+      is already the noun. So ''ściana przednią'' is redundant and ungrammatical — it''s like saying ''the
+      wall front''. It should be either ''ściana przednia'' (with adjective agreeing) or just ''{side}
+      ściana'', but not mixing noun and adjective this way. The construction is incorrect.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.top
+    from: górną
+    to: góra
+    reason: The value 'górną' is an adjective, but it's used as if it were a noun. The slot {side} must
+      be a noun (like 'top'), but 'górną' is an inflected adjective meaning 'upper'. In all contexts,
+      it's used as a noun (e.g. 'ściana {side}'), but 'górną' cannot stand alone as a noun. It should
+      be 'góra' or 'górną ścianę' — but the slot is just '{side}', so it must be a noun. Using adjectives
+      here breaks grammar.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.right
+    from: prawą
+    to: prawo
+    reason: '''prawą'' is an adjective, not a noun. It cannot be used as a standalone noun in ''ściana
+      {side}''. Should be ''prawa strona'' or ''prawo'', but ''prawą'' alone is not a noun.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.front
+    from: przednią
+    to: przód
+    reason: '''przednią'' is an adjective, not a noun. Cannot be used as a noun in ''ściana {side}'' —
+      this creates a grammatical error.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.left
+    from: lewą
+    to: lewo
+    reason: '''lewą'' is an adjective, not a noun. Same issue — cannot be used as a standalone noun in
+      the constructions.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.back
+    from: tylną
+    to: tył
+    reason: '''tylną'' is an adjective, not a noun. Should be ''tył'' or similar. Using it as a noun is
+      incorrect.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.bottom
+    from: dolną
+    to: dół
+    reason: '''dolną'' is an adjective, not a noun. Cannot function as a standalone noun in the sentence
+      structures provided.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[1]
+    from: Następnie sześcian obracamy, aby {side} znalazł się na górze.
+    to: Następnie sześcian obracamy, aby {side} znalazło się na górze.
+    reason: '''przód znalazł się na górze'' – ''przód'' is a side name, but in Polish ''przód'' (front)
+      is masculine noun; using it directly as subject with ''znalazł się'' requires proper gender agreement.
+      However, ''przód'' as a side label is acceptable, but ''lewo'' in ''lewo znalazł się'' is incorrect:
+      ''lewo'' is neuter, so it should be ''znalazło się'', not ''znalazł się''. The verb form must agree
+      with the grammatical gender of the side. ''lewo'', ''prawo'', ''tył'', ''dół'', ''góra'' are all
+      neuter nouns, so they require neuter singular past tense verb forms (''znalazło się'', ''było skierowane'',
+      ''stało się''). The current form ''znalazł się'' is masculine singular, which mismatches. This error
+      appears in multiple ''rotations'' entries.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[2]
+    from: Potem sześcian obracamy tak, aby {side} był skierowany ku górze.
+    to: Potem sześcian obracamy tak, aby {side} było skierowane ku górze.
+    reason: '''lewo był skierowany ku górze'' – ''lewo'' is neuter, but ''był'' is masculine singular.
+      Should be ''było''. Verb agreement error with neuter side names.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[3]
+    from: Teraz sześcian obracamy, aby {side} znalazł się na górze.
+    to: Teraz sześcian obracamy, aby {side} znalazło się na górze.
+    reason: '''lewo znalazł się'' – again, ''lewo'' is neuter, requires ''znalazło się'', not ''znalazł
+      się''. Verb gender mismatch.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[4]
+    from: W kolejnym kroku obracamy sześcian tak, aby {side} stał się ścianą górną.
+    to: W kolejnym kroku obracamy sześcian tak, aby {side} stało się ścianą górną.
+    reason: '''lewo stał się ścianą górną'' – ''stał się'' is masculine singular, but ''lewo'' is neuter.
+      Should be ''stało się''. Incorrect verb form for neuter subject.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question
+    from: Jaki kolor ma teraz {side} sześcianu?
+    to: Jaki kolor ma teraz ściana {side} sześcianu?
+    reason: '''Jaki kolor ma teraz przód sześcianu?'' – while understandable, ''przód sześcianu'' is ambiguous.
+      ''przód'' alone could mean ''front side'', but in possessive construction, it''s better to say ''strona
+      przednia'' or use consistent phrasing. More importantly, ''lewo sześcianu'' (in example) is ungrammatical:
+      ''lewo'' is not used attributively like this in Polish; one would not say ''lewo sześcianu'' for
+      ''the left side of the cube''. The side names like ''lewo'', ''prawo'', ''tył'' are directions,
+      not standard possessive noun modifiers. This leads to unnatural or incorrect noun phrases. The side
+      names should be used in a prepositional or appositive construction, not as genitive modifiers. The
+      current structure forces incorrect grammar when instantiated.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 5
+intro: 'Sześcian ma:'
+side_line: '- {side} w kolorze {color}'
+rotations:
+- Sześcian obracamy tak, aby ściana, która wcześniej była na {side}, znalazła się na górze.
+- Następnie sześcian obracamy, aby {side} znalazło się na górze.
+- Potem sześcian obracamy tak, aby {side} było skierowane ku górze.
+- Teraz sześcian obracamy, aby {side} znalazło się na górze.
+- W kolejnym kroku obracamy sześcian tak, aby {side} stało się ścianą górną.
+question: Jaki kolor ma teraz ściana {side} sześcianu?
+answer_instruction: Podaj tylko nazwę koloru w formie podstawowej, zgodnie z listą.
+colors:
+  red: czerwony
+  green: zielony
+  blue: niebieski
+  yellow: żółty
+  white: biały
+  orange: pomarańczowy
+  purple: fioletowy
+  pink: różowy
+  brown: brązowy
+  gray: szary
+  cyan: cyjan
+  magenta: magenta
+  gold: złoty
+  silver: srebrny
+  indigo: indygo
+  violet: fiołkowy
+sides:
+  top: góra
+  right: prawo
+  front: przód
+  left: lewo
+  back: tył
+  bottom: dół

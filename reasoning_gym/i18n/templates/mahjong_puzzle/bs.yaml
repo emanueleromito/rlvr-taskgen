@@ -1,0 +1,170 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    round_template: The word order 'karticu {add}' after the article is unnatural in Bosnian. In Bosnian,
+      when using a definite noun with an adjective or article, the more natural structure would be 'karticu
+      sa slovom {add}' or 'kartiču {add}' if context allows, but placing the letter directly after 'karticu'
+      without a preposition or connector is awkward. Additionally, 'Dodajte' is imperative and formal,
+      which may not match the register of a game instruction—'Dodaj' (infinitive or imperative singular)
+      might be preferred depending on context. However, the main issue is grammatical unnaturalness with
+      'karticu {add}'.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: article_a, article_an, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_a
+    from: ''
+    to: '""'
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_an
+    from: ''
+    to: '""'
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Imate nekoliko kartica s slovima, a pravila igre su sljedeća:
+
+      1. Na početku imate 13 kartica.
+
+      2. Svaki put se dodaje nova kartica, određuje se rezultat, a zatim se uklanja jedna kartica.
+
+      3. Ako imate dvije identične kartice u ruci, a novo dodana kartica je ista kao te dvije, rezultat
+      je "Peng".
+
+      4. Ako postoje dvije kartice u ruci tako da nova kartica može s njima formirati uzastopni niz slova,
+      rezultat je "Chi". Na primjer: ABC, BCD, CDE itd.
+
+      5. Ako nova kartica ne ispunjava uslove iz tačaka 3 i 4, rezultat je "Pass".
+
+      6. "Peng" ima prednost nad "Chi".
+
+      7. Kartica koja se uklanja ne utiče na određivanje rezultata u trenutnoj rundi.
+
+
+      Vaš odgovor mora biti jedan od sljedećih: Peng, Chi ili Pass (bez navodnika).
+
+
+      Sada, uz početne kartice {cards}, koji je rezultat nakon izvođenja sljedećih rundi operacija:
+
+      {operations}
+
+      '
+    to: 'Imate nekoliko kartica sa slovima, a pravila igre su sljedeća:
+
+      1. Na početku imate 13 kartica.
+
+      2. Svaki put se dodaje nova kartica, određuje se rezultat, a zatim se uklanja jedna kartica.
+
+      3. Ako imate dvije identične kartice u ruci, a novo dodana kartica je ista kao te dvije, rezultat
+      je "Peng".
+
+      4. Ako postoje dvije kartice u ruci tako da nova kartica može s njima formirati uzastopni niz slova,
+      rezultat je "Chi". Na primjer: ABC, BCD, CDE i slično.
+
+      5. Ako nova kartica ne ispunjava uslove iz tačke 3 i 4, rezultat je "Pass".
+
+      6. "Peng" ima prednost nad "Chi".
+
+      7. Kartica koja se uklanja ne utiče na određivanje rezultata u trenutnoj rundi.
+
+
+      Vaš izlaz mora biti jedan od sljedećih: "Peng", "Chi" ili "Pass" (bez navodnika).
+
+
+      Sada, uz početne kartice {cards}, koji je rezultat nakon izvođenja sljedećih rundi operacija:
+
+      {operations}
+
+      '
+    reason: 'The phrase ''Vaš odgovor mora biti jedan od sljedećih: Peng, Chi ili Pass (bez navodnika).''
+      incorrectly omits quotes around the words Peng, Chi, and Pass in the Bosnian version, while the
+      English source and the task requirement specify that the words must appear exactly as "Peng", "Chi",
+      "Pass" (case-sensitive, with quotes in the explanation but output without). However, the instruction
+      says ''(bez navodnika)'' meaning ''without quotes'', which contradicts the required format of presenting
+      the options with quotes in the text. The correct phrasing should include the quotes around each
+      word in the list (i.e., "Peng", "Chi", "Pass") in the Bosnian text, even though the final output
+      should not include them. This version removes the quotes entirely from the displayed options, which
+      deviates from the source and may mislead the solver about formatting. Additionally, ''tačaka 3 i
+      4'' uses ''tačaka'' (genitive plural), which is acceptable but slightly more formal; however, ''tačke
+      3 i 4'' would be more natural in Bosnian. While not strictly incorrect, the phrasing feels slightly
+      stilted. More critically, the back-translation shows ''points 3 and 4'', but the original English
+      uses numbered rules, not ''points'', so ''tačaka'' introduces a subtle shift in register. However,
+      the main issue is the missing quotation marks in the list of valid outputs.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: 'Runda {round}: Dodajte {add_article} karticu {add} i uklonite {remove_article} karticu {remove}.'
+    to: 'Runda {round}: Dodajte karticu {add} i uklonite karticu {remove}.'
+    reason: The Bosnian translation includes {add_article} and {remove_article} placeholders, but in Bosnian,
+      there are no direct equivalents to English 'a' vs 'an'. The specification allows for omitting these
+      article slots if the language lacks such articles, but mandates that the placeholders article_a
+      / article_an must still exist (they can be empty). By including {add_article} and {remove_article}
+      in the sentence structure, the draft implies that something must be filled in, which will either
+      break grammar (if filled with English 'a'/'an') or cause confusion. In natural Bosnian, no article
+      is used before 'karticu H' or 'karticu I'. The correct form should be 'Dodajte karticu {add} i uklonite
+      karticu {remove}', without article placeholders. Including them makes the sentence unnatural and
+      potentially ungrammatical when values are inserted (e.g., 'Dodajte a karticu H' if article_a='a'
+      is inserted). Thus, the presence of {add_article} and {remove_article} in the Bosnian sentence violates
+      the instruction that such languages may leave the slots out.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: round_template
+    from: 'Runda {round}: Dodajte karticu {add} i uklonite karticu {remove}.'
+    to: 'Runda {round}: Dodajte {add_article} karticu {add} i uklonite {remove_article} karticu {remove}.'
+    reason: placeholders ['add', 'remove', 'round'] != English ['add', 'add_article', 'remove', 'remove_article',
+      'round'] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Imate nekoliko kartica sa slovima, a pravila igre su sljedeća:
+
+  1. Na početku imate 13 kartica.
+
+  2. Svaki put se dodaje nova kartica, određuje se rezultat, a zatim se uklanja jedna kartica.
+
+  3. Ako imate dvije identične kartice u ruci, a novo dodana kartica je ista kao te dvije, rezultat je
+  "Peng".
+
+  4. Ako postoje dvije kartice u ruci tako da nova kartica može s njima formirati uzastopni niz slova,
+  rezultat je "Chi". Na primjer: ABC, BCD, CDE i slično.
+
+  5. Ako nova kartica ne ispunjava uslove iz tačke 3 i 4, rezultat je "Pass".
+
+  6. "Peng" ima prednost nad "Chi".
+
+  7. Kartica koja se uklanja ne utiče na određivanje rezultata u trenutnoj rundi.
+
+
+  Vaš izlaz mora biti jedan od sljedećih: "Peng", "Chi" ili "Pass" (bez navodnika).
+
+
+  Sada, uz početne kartice {cards}, koji je rezultat nakon izvođenja sljedećih rundi operacija:
+
+  {operations}
+
+  '
+round_template: 'Runda {round}: Dodajte {add_article} karticu {add} i uklonite {remove_article} karticu
+  {remove}.'
+article_a: '""'
+article_an: '""'

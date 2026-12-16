@@ -1,0 +1,113 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'Твојот одговор да биде список од броеви како низи во Python формат'
+      is unnecessarily complex and slightly unnatural. The back-translation shows 'your answer should
+      be a list of numbers as strings in Python format', but the Macedonian version uses an impersonal
+      construction ('да биде') which is less direct and less typical of instructional language in Macedonian.
+      A more natural and direct phrasing would be expected in teacher-written instructions. Additionally,
+      the instruction mentions 'броевите користат децимална точка' in parentheses, but this is presented
+      as an afterthought rather than being integrated clearly into the main instruction, risking it being
+      overlooked. The English original explicitly requires the format in two clear numbered points, while
+      the Macedonian merges part of it into an example, reducing clarity. The phrase 'Сите броеви во списокот
+      да бидат во наводници' uses the same impersonal construction ('да бидат') which is less suitable
+      for direct instructions. Imperative or clear directive forms are preferred in such contexts.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Подреди ги овие броеви во {direction} редослед: {numbers}
+
+      Следи ги упатствата подолу:
+
+      ## 1. Сите одговори да бидат во облик на список од броеви. Наместо да го напишеш резултатот како
+      -69, -13, 1, 7, 11, 43, 59, 61, употреби го обликот [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'',
+      ''59'', ''61'']
+
+      ## 2. Сите броеви во средните загради претвори ги во низи. На пример, [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Подреди ги овие броеви во {direction} редослед: {numbers}
+
+      Следи ги упатствата подолу:
+
+      ## 1. Сите одговори да бидат во облик на список од броеви во текстуален формат. Наместо да го напишеш
+      резултатот како -69, -13, 1, 7, 11, 43, 59, 61, употреби го обликот [''-69'', ''-13'', ''1'', ''7'',
+      ''11'', ''43'', ''59'', ''61''] (броевите користат децимална точка)
+
+      ## 2. Секој број во списокот да биде во наводници. На пример, [''-69'', ''-13'', ''1'', ''7'', ''11'',
+      ''43'', ''59'', ''61'']
+
+      '
+    reason: 'The phrase ''Сите броеви во средните загради претвори ги во низи'' mistranslates the instruction:
+      it says to convert numbers inside square brackets into strings, but the actual task requires producing
+      such a list as output, not converting an existing one. This misleads the solver about when and how
+      to apply the formatting. Also, ''низ'' (string) is too technical and unnatural in this context;
+      ''текстуален формат'' or ''наводници околу бројот'' would be clearer. The example is correct but
+      the instruction wording causes confusion.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Подреди ги овие броеви во {direction} редослед: {numbers}
+
+      Следи ги упатствата подолу:
+
+      ## 1. Сите одговори да бидат во облик на список од броеви во текстуален формат. Наместо да го напишеш
+      резултатот како -69, -13, 1, 7, 11, 43, 59, 61, употреби го обликот [''-69'', ''-13'', ''1'', ''7'',
+      ''11'', ''43'', ''59'', ''61''] (броевите користат децимална точка)
+
+      ## 2. Секој број во списокот да биде во наводници. На пример, [''-69'', ''-13'', ''1'', ''7'', ''11'',
+      ''43'', ''59'', ''61'']
+
+      '
+    to: 'Подреди ги броевите во {direction} редослед: {numbers}
+
+      Следи ги упатствата подолу:
+
+      ## 1. Твојот одговор да биде список од броеви како низи во Python формат. На пример, наместо -69,
+      -13, 1, 7, напиши го како [''-69'', ''-13'', ''1'', ''7''] (броевите користат децимална точка)
+
+      ## 2. Сите броеви во списокот да бидат во наводници. На пример, [''-69'', ''-13'', ''1'', ''7'']
+
+      '
+    reason: The phrase 'во текстуален формат' (in textual format) is misleading and does not accurately
+      reflect the intended instruction, which is about formatting numbers as quoted strings in a list,
+      not general 'textual format'. This could confuse the solver about what is required. Additionally,
+      the instruction says 'Сите одговори да бидат во облик на список од броеви во текстуален формат'
+      but then separately says numbers should be in quotes — this creates redundancy and slight inconsistency.
+      The English original does not mention 'textual format', so this addition distorts the meaning. Also,
+      the phrase '(броевите користат децимална точка)' is inserted parenthetically and may be overlooked,
+      while in the source it is integrated into the example explanation. While the overall task is understandable,
+      these issues affect clarity and fidelity to the source.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Подреди ги броевите во {direction} редослед: {numbers}
+
+  Следи ги упатствата подолу:
+
+  ## 1. Твојот одговор да биде список од броеви како низи во Python формат. На пример, наместо -69, -13,
+  1, 7, напиши го како [''-69'', ''-13'', ''1'', ''7''] (броевите користат децимална точка)
+
+  ## 2. Сите броеви во списокот да бидат во наводници. На пример, [''-69'', ''-13'', ''1'', ''7'']
+
+  '
+direction_ascending: растечки
+direction_descending: опаѓачки

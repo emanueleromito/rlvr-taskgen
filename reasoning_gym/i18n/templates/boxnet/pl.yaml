@@ -1,0 +1,385 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase "do celów oznaczonych tym samym kolorem" in the Polish draft back-translates
+      to ''goals marked with the same color'', which slightly alters the meaning from the original ''corresponding
+      color-coded targets'', potentially losing the nuance of fixed color pairing. Additionally, ''przemieszczać
+      pudełko'' (to move a box) is less precise than ''move'' in context, where ''move'' is a technical
+      action keyword. More critically, in the example output, the draft uses single braces in the JSON
+      example (e.g., {"Agent[0.5, 0.5]": ...}) but the instructions state that literal curly braces in
+      the JSON example must be doubled ({{ and }}) because the template goes through Python str.format.
+      The Polish draft fails to double the braces, which will cause a formatting error when the template
+      is rendered. This is a critical technical error. Therefore, despite otherwise natural and accurate
+      translation, the failure to double the curly braces in the JSON code fence violates the requirement
+      and makes the template non-functional.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Jesteś centralnym planistą, którego zadaniem jest kierowanie agentami na planszy w kształcie siatki,
+      aby przemieszczali kolorowe pudełka do odpowiadających im celów oznaczonych tym samym kolorem.
+
+      Każdy agent zajmuje kwadrat o wymiarach 1x1 i może wchodzić w interakcję jedynie z obiektami znajdującymi
+      się w jego kwadracie. Agenci mogą przemieścić pudełko do sąsiedniego kwadratu lub
+
+      bezpośrednio do kwadratu celu tego samego koloru. W jednym kwadracie może znajdować się kilka pudełek
+      i celów. Kwadraty identyfikowane są przez współrzędne ich środka
+
+      (np. square[0.5, 0.5]). Akcje mają format: move(box_color, destination), gdzie box_color to kolor
+      pudełka, a
+
+      destination to albo cel tego samego koloru, albo sąsiedni kwadrat. Twoim celem jest stworzenie sekwencji
+      planów działań, które nakierują
+
+      każdego agenta na dopasowanie wszystkich pudełek do ich celów w najbardziej efektywny sposób.
+
+
+      Przestrzegaj następujących zasad przy określaniu planu działania:
+
+      1. Jedna akcja na agenta: Przypisuj tylko jedną akcję do każdego agenta w danym kroku. Jednak ostateczna
+      odpowiedź powinna być listą planów działań na wiele kroków.
+
+      2. Unikalne klucze agentów: Używaj unikalnych kluczy dla każdego agenta w formacie JSON planu działania.
+      Klucz powinien zawierać współrzędne agenta w formacie "Agent[x, y]".
+
+      3. Priorytet dopasowania pudełek do celów: Zawsze preferuj akcje, które dopasowują pudełko do jego
+      celu, zamiast przemieszczać pudełko do sąsiedniego kwadratu.
+
+      4. Sekwencyjne planowanie działań: Cała zwrócona odpowiedź powinna być listą planów działań na wiele
+      kroków, nie zwracaj tylko jednego kroku.
+
+      5. Jasny format: Upewnij się, że plan działania jest jasno sformatowany w formacie JSON, gdzie każda
+      akcja agenta jest określona jako para klucz-wartość.
+
+      6. Rozwiązywanie konfliktów: Upewnij się, że żadnym dwóm agentom nie są przypisane akcje, które
+      by sobie wzajemnie przeszkadzały.
+
+      7. Optymalizacja efektywności: Dąż do zminimalizowania liczby ruchów potrzebnych do dopasowania
+      wszystkich pudełek do ich celów.
+
+
+      Oto format twojego planu działania:
+
+      Podaj ostateczną odpowiedź jako listę słowników akcji.
+
+      Na przykład:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Do planu działania włączaj agenta tylko wtedy, gdy ma do wykonania zadanie w następnym kroku.
+
+
+
+      Pozostałe pudełka i agenci: {state_update_prompt}
+
+      '
+    to: '
+
+      Jesteś centralnym planistą, którego zadaniem jest kierowanie agentami na siatkowym polu w celu przemieszczania
+      kolorowych pudełek do odpowiadających im celów oznaczonych tym samym kolorem.
+
+      Każdy agent zajmuje kwadrat o wymiarach 1x1 i może wchodzić w interakcję wyłącznie z obiektami znajdującymi
+      się w jego kwadracie. Agenci mogą przemieścić pudełko do sąsiedniego kwadratu lub bezpośrednio do
+      kwadratu celu tego samego koloru. W jednym kwadracie może znajdować się kilka pudełek i celów. Kwadraty
+      identyfikowane są przez współrzędne ich środka (np. square[0.5, 0.5]). Akcje mają format: move(box_color,
+      destination), gdzie box_color to kolor pudełka, a destination to cel tego samego koloru lub sąsiedni
+      kwadrat. Twoim celem jest stworzenie sekwencji planów działań, które nakierują każdego agenta na
+      dopasowanie wszystkich pudełek do ich celów w najbardziej efektywny sposób.
+
+
+      Przestrzegaj następujących zasad przy określaniu planu działania:
+
+      1. Jedna akcja na agenta: W każdym kroku przypisuj tylko jedną akcję do każdego agenta. Odpowiedź
+      musi zawierać sekwencję kroków, a nie pojedynczy plan.
+
+      2. Unikalne klucze agentów: Używaj unikalnych kluczy dla każdego agenta w formacie JSON planu działania.
+      Klucz powinien zawierać współrzędne agenta w formacie "Agent[x, y]".
+
+      3. Priorytet dopasowania pudełek do celów: Zawsze preferuj akcje, które dopasowują pudełko do jego
+      celu, zamiast przemieszczać pudełko do sąsiedniego kwadratu.
+
+      4. Sekwencyjne planowanie działań: Odpowiedź musi składać się z listy planów działań dla wielu kroków,
+      a nie tylko jednego kroku.
+
+      5. Jasny format: Upewnij się, że plan działania jest jasno sformatowany w formacie JSON, gdzie każda
+      akcja agenta jest określona jako para klucz-wartość.
+
+      6. Rozwiązywanie konfliktów: Upewnij się, że żadnym dwóm agentom nie są przypisane akcje, które
+      by sobie wzajemnie przeszkadzały.
+
+      7. Optymalizacja efektywności: Dąż do zminimalizowania liczby ruchów potrzebnych do dopasowania
+      wszystkich pudełek do ich celów.
+
+
+      Oto format twojego planu działania:
+
+      Podaj ostateczną odpowiedź jako listę słowników akcji, gdzie każdy słownik reprezentuje jeden krok.
+
+      Na przykład:
+
+      ```json
+
+      [{{\"Agent[0.5, 0.5]\":\"move(box_blue, square[0.5, 1.5])\", \"Agent[1.5, 0.5]\":\"move(box_red,
+      target_red)\"}}, {{\"Agent[0.5, 1.5]\":\"move(box_blue, target_blue)\", \"Agent[2.5, 0.5]\":\"move...\"}},
+      {{...}}...]
+
+      ```
+
+      Do planu działania włączaj agenta tylko wtedy, gdy ma do wykonania zadanie w następnym kroku.
+
+
+
+      Aktualny stan pudełek i agentów: {state_update_prompt}
+
+      '
+    reason: 'The phrase ''ostateczna odpowiedź powinna być listą planów działań na wiele kroków'' in rule
+      1 and rule 4 is misleading. The original English requires the solver to return a list of action
+      plans (one per step), but the Polish formulation could be interpreted as requiring multiple plans
+      in the final answer, which is redundant. Also, ''nie zwracaj tylko jednego kroku'' in rule 4 is
+      too weak and ambiguous; it should clearly say that the answer must consist of multiple steps (a
+      sequence). Additionally, in the example JSON, the back-translation shows that the Polish draft incorrectly
+      unescaped the curly braces: it uses `{...}` instead of `{{...}}`, which would break the Python str.format.
+      The Polish draft must double all literal braces in the JSON example, but it does not. This is a
+      critical error because it would cause a formatting failure in code.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Jesteś centralnym planistą, którego zadaniem jest kierowanie agentami na siatkowym polu w celu przemieszczania
+      kolorowych pudełek do odpowiadających im celów oznaczonych tym samym kolorem.
+
+      Każdy agent zajmuje kwadrat o wymiarach 1x1 i może wchodzić w interakcję wyłącznie z obiektami znajdującymi
+      się w jego kwadracie. Agenci mogą przemieścić pudełko do sąsiedniego kwadratu lub bezpośrednio do
+      kwadratu celu tego samego koloru. W jednym kwadracie może znajdować się kilka pudełek i celów. Kwadraty
+      identyfikowane są przez współrzędne ich środka (np. square[0.5, 0.5]). Akcje mają format: move(box_color,
+      destination), gdzie box_color to kolor pudełka, a destination to cel tego samego koloru lub sąsiedni
+      kwadrat. Twoim celem jest stworzenie sekwencji planów działań, które nakierują każdego agenta na
+      dopasowanie wszystkich pudełek do ich celów w najbardziej efektywny sposób.
+
+
+      Przestrzegaj następujących zasad przy określaniu planu działania:
+
+      1. Jedna akcja na agenta: W każdym kroku przypisuj tylko jedną akcję do każdego agenta. Odpowiedź
+      musi zawierać sekwencję kroków, a nie pojedynczy plan.
+
+      2. Unikalne klucze agentów: Używaj unikalnych kluczy dla każdego agenta w formacie JSON planu działania.
+      Klucz powinien zawierać współrzędne agenta w formacie "Agent[x, y]".
+
+      3. Priorytet dopasowania pudełek do celów: Zawsze preferuj akcje, które dopasowują pudełko do jego
+      celu, zamiast przemieszczać pudełko do sąsiedniego kwadratu.
+
+      4. Sekwencyjne planowanie działań: Odpowiedź musi składać się z listy planów działań dla wielu kroków,
+      a nie tylko jednego kroku.
+
+      5. Jasny format: Upewnij się, że plan działania jest jasno sformatowany w formacie JSON, gdzie każda
+      akcja agenta jest określona jako para klucz-wartość.
+
+      6. Rozwiązywanie konfliktów: Upewnij się, że żadnym dwóm agentom nie są przypisane akcje, które
+      by sobie wzajemnie przeszkadzały.
+
+      7. Optymalizacja efektywności: Dąż do zminimalizowania liczby ruchów potrzebnych do dopasowania
+      wszystkich pudełek do ich celów.
+
+
+      Oto format twojego planu działania:
+
+      Podaj ostateczną odpowiedź jako listę słowników akcji, gdzie każdy słownik reprezentuje jeden krok.
+
+      Na przykład:
+
+      ```json
+
+      [{{\"Agent[0.5, 0.5]\":\"move(box_blue, square[0.5, 1.5])\", \"Agent[1.5, 0.5]\":\"move(box_red,
+      target_red)\"}}, {{\"Agent[0.5, 1.5]\":\"move(box_blue, target_blue)\", \"Agent[2.5, 0.5]\":\"move...\"}},
+      {{...}}...]
+
+      ```
+
+      Do planu działania włączaj agenta tylko wtedy, gdy ma do wykonania zadanie w następnym kroku.
+
+
+
+      Aktualny stan pudełek i agentów: {state_update_prompt}
+
+      '
+    to: '
+
+      Jesteś centralnym planistą odpowiedzialnym za kierowanie agentami na siatkowym polu w celu przemieszczania
+      kolorowych pudełek do odpowiadających im celów oznaczonych tym samym kolorem.
+
+      Każdy agent zajmuje kwadrat o wymiarach 1x1 i może wchodzić w interakcję wyłącznie z obiektami znajdującymi
+      się w jego kwadracie. Agenci mogą przemieścić pudełko do sąsiedniego kwadratu lub bezpośrednio do
+      kwadratu celu tego samego koloru. W jednym kwadracie może znajdować się kilka pudełek i celów. Kwadraty
+      identyfikowane są przez współrzędne ich środka (np. square[0.5, 0.5]). Akcje mają format: move(box_color,
+      destination), gdzie box_color to kolor pudełka, a destination to cel tego samego koloru lub sąsiedni
+      kwadrat. Twoim celem jest stworzenie sekwencji planów akcji, które nakierują każdego agenta na dopasowanie
+      wszystkich pudełek do ich celów w najbardziej efektywny sposób.
+
+
+      Przestrzegaj następujących zasad przy określaniu planu akcji:
+
+      1. Jedna akcja na agenta: Przypisuj tylko jedną akcję do każdego agenta w danym kroku. Ostateczna
+      odpowiedź powinna być listą planów akcji dla wielu kroków.
+
+      2. Unikalne klucze agentów: Używaj unikalnych kluczy dla każdego agenta w formacie JSON planu akcji.
+      Klucz powinien zawierać współrzędne agenta w formacie "Agent[x, y]".
+
+      3. Priorytet dopasowania pudełek do celów: Zawsze preferuj akcje, które dopasowują pudełko do jego
+      celu, zamiast przemieszczać pudełko do sąsiedniego kwadratu.
+
+      4. Sekwencyjne planowanie akcji: Cała zwracana odpowiedź powinna być listą planów akcji dla wielu
+      kroków, a nie tylko jednym planem.
+
+      5. Jasny format: Upewnij się, że plan akcji jest jasno sformatowany w formacie JSON, gdzie każda
+      akcja agenta jest określona jako para klucz-wartość.
+
+      6. Rozwiązywanie konfliktów: Upewnij się, że żadnym dwóm agentom nie są przypisane akcje, które
+      by sobie wzajemnie przeszkadzały.
+
+      7. Optymalizacja efektywności: Dąż do zminimalizowania liczby ruchów potrzebnych do dopasowania
+      wszystkich pudełek do ich celów.
+
+
+      Oto format twojego planu akcji:
+
+      Podaj ostateczną odpowiedź jako listę słowników akcji.
+
+      Na przykład:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]": "move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]": "move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]": "move(box_blue, target_blue)", "Agent[2.5, 0.5]": "move..."}}, {{...}}...]
+
+      ```
+
+      W planie akcji uwzględniaj agenta tylko wtedy, gdy ma on zadanie do wykonania w bieżącym kroku.
+
+
+
+      Aktualny stan pudełek i agentów: {state_update_prompt}
+
+      '
+    reason: 'The Polish draft contains several issues:
+
+      1. In the example JSON output, the escaped quotes (\") are incorrect and would break JSON parsing.
+      The original instruction requires exactly ```json
+
+      [{{"Agent[0.5, 0.5]":...}}]
+
+      ```, with doubled braces {{ and }} to survive Python .format(), but the draft uses \" which is wrong.
+
+      2. The phrase "Podaj ostateczną odpowiedź jako listę słowników akcji, gdzie każdy słownik reprezentuje
+      jeden krok." adds content not in the original (‘where each dictionary represents one step’) which
+      alters precision.
+
+      3. The instruction says ''Include an agent in the action plan only if it has a task to perform next.''
+      — the Polish version uses ''w następnym kroku'', which is acceptable, but in the context of multi-step
+      planning, ''next'' refers to the current step in the sequence, not a future one; however, this is
+      minor.
+
+      4. More critically, the back-translation shows that the Polish version changed ''the final answer
+      should be a list of action plans for multiple steps'' into a phrasing that suggests the response
+      must contain a sequence of steps — but the original allows returning one step at a time in a sequential
+      context. Rule 4 in Polish says ''odpowiedź musi składać się z listy... dla wielu kroków'', implying
+      multiple steps must be returned at once, which contradicts possible incremental interpretations.
+
+      5. The phrase ''Odpowiedź musi zawierać sekwencję kroków, a nie pojedynczy plan'' in rules 1 and
+      4 over-translates and enforces a stronger constraint than the original, which only says ''the final
+      answer should be a list of action plans for multiple steps'' — implying the full solution is sequential,
+      but each response could be one step. This changes the task.
+
+      6. The Polish draft uses ''planu działania'' repeatedly, which is acceptable, but in technical contexts
+      ''plan akcji'' would be closer; however, this is stylistic.
+
+      Overall, the meaning is distorted in rules 1 and 4, and the JSON formatting in the example is corrupted
+      with \" instead of ", making it invalid. These are critical errors.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Jesteś centralnym planistą odpowiedzialnym za kierowanie agentami na siatkowym polu w celu przemieszczania
+  kolorowych pudełek do odpowiadających im celów oznaczonych tym samym kolorem.
+
+  Każdy agent zajmuje kwadrat o wymiarach 1x1 i może wchodzić w interakcję wyłącznie z obiektami znajdującymi
+  się w jego kwadracie. Agenci mogą przemieścić pudełko do sąsiedniego kwadratu lub bezpośrednio do kwadratu
+  celu tego samego koloru. W jednym kwadracie może znajdować się kilka pudełek i celów. Kwadraty identyfikowane
+  są przez współrzędne ich środka (np. square[0.5, 0.5]). Akcje mają format: move(box_color, destination),
+  gdzie box_color to kolor pudełka, a destination to cel tego samego koloru lub sąsiedni kwadrat. Twoim
+  celem jest stworzenie sekwencji planów akcji, które nakierują każdego agenta na dopasowanie wszystkich
+  pudełek do ich celów w najbardziej efektywny sposób.
+
+
+  Przestrzegaj następujących zasad przy określaniu planu akcji:
+
+  1. Jedna akcja na agenta: Przypisuj tylko jedną akcję do każdego agenta w danym kroku. Ostateczna odpowiedź
+  powinna być listą planów akcji dla wielu kroków.
+
+  2. Unikalne klucze agentów: Używaj unikalnych kluczy dla każdego agenta w formacie JSON planu akcji.
+  Klucz powinien zawierać współrzędne agenta w formacie "Agent[x, y]".
+
+  3. Priorytet dopasowania pudełek do celów: Zawsze preferuj akcje, które dopasowują pudełko do jego celu,
+  zamiast przemieszczać pudełko do sąsiedniego kwadratu.
+
+  4. Sekwencyjne planowanie akcji: Cała zwracana odpowiedź powinna być listą planów akcji dla wielu kroków,
+  a nie tylko jednym planem.
+
+  5. Jasny format: Upewnij się, że plan akcji jest jasno sformatowany w formacie JSON, gdzie każda akcja
+  agenta jest określona jako para klucz-wartość.
+
+  6. Rozwiązywanie konfliktów: Upewnij się, że żadnym dwóm agentom nie są przypisane akcje, które by sobie
+  wzajemnie przeszkadzały.
+
+  7. Optymalizacja efektywności: Dąż do zminimalizowania liczby ruchów potrzebnych do dopasowania wszystkich
+  pudełek do ich celów.
+
+
+  Oto format twojego planu akcji:
+
+  Podaj ostateczną odpowiedź jako listę słowników akcji.
+
+  Na przykład:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]": "move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]": "move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]": "move(box_blue, target_blue)", "Agent[2.5, 0.5]": "move..."}}, {{...}}...]
+
+  ```
+
+  W planie akcji uwzględniaj agenta tylko wtedy, gdy ma on zadanie do wykonania w bieżącym kroku.
+
+
+
+  Aktualny stan pudełek i agentów: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Znajduję się w square[{row}, {column}], widzę {items},
+  mogę wykonać {actions}
+
+  '

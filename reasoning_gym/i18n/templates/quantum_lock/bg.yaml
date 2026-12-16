@@ -1,0 +1,73 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    state_any: The term 'без значение' translates to 'without value' or 'meaningless', which does not
+      convey the intended meaning of 'any' (i.e., 'regardless of state' or 'in all states'). A more accurate
+      and natural translation for 'any' in this context would be 'всеки' or 'всички', but given the context
+      of light states, 'всеки' (any) or 'всеки цвят' (any color) would be more appropriate. The back-translation
+      'without value' confirms the mistranslation. Thus, 'без значение' is semantically incorrect and
+      unnatural in this context.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: state_any.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_any
+    from: всяко състояние
+    to: всеки
+    reason: The phrase 'всяко състояние' means 'any state', which is accurate, but in the context of button
+      availability, a more natural and concise term in Bulgarian would be 'всеки' or 'всички' to match
+      the expected brevity and register of interface text. The current phrase is grammatically correct
+      but slightly wordy and less idiomatic in a UI context where 'any' implies 'regardless of state'.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: state_any
+    from: всеки
+    to: без значение
+    reason: The word 'всеки' means 'every' or 'each', not 'any' in the sense of 'regardless of state'.
+      In this context, 'any' should be translated as 'всички' or more naturally 'всичко' or 'без значение',
+      but 'всеки' is incorrect and misleading. The examples confirm it is used as a standalone term, where
+      'всеки' sounds unnatural and semantically inaccurate for the intended meaning of 'any state'. A
+      correct and natural translation would be 'всеки цвят' or simply 'всички', but as it stands, 'всеки'
+      alone is wrong.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Пред вас има няколко бутона, лампичка и число. Лампичката ще сменя цвета си между червен и зелен всеки
+  път, когато натиснете бутон. Всеки бутон извършва математическа операция с числото, но операцията може
+  да зависи от състоянието на лампичката.
+
+  Трябва да натиснете най-кратката правилна последователност от бутони, за да достигнете целевата стойност.
+  Отговорът ви трябва да бъде последователност от бутони, разделени със символа „→“, например: A → B →
+  C
+
+
+  Начало: {initial_value} ({initial_state})
+
+  Цел: {target_value}
+
+  Бутони:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (при {state})'
+operation_add: Прибави
+operation_subtract: Извади
+operation_multiply: Умножи по
+state_red: червено
+state_green: зелено
+state_any: без значение

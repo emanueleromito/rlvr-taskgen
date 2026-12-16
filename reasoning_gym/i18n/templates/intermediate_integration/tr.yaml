@@ -1,0 +1,136 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    answer_instruction: 'In the Turkish draft, the second instruction contains a critical error: it says
+      ''yerine ... yazın'' (write ... instead of) but both sides of the example are identical: `-3*X**3*sin(X)
+      - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C`. This contradicts the English source, which correctly
+      contrasts the version without `*` (implied multiplication) with the correct version that includes
+      `*`. The back-translation reveals that the intended meaning is lost. The example should show an
+      incorrect version without `*` on the left and the correct version with `*` on the right, but it
+      fails to do so. This makes the instruction confusing and incorrect.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'İlkel fonksiyonu hesaplayınız: ∫ {integrand} dx'
+    to: 'Belirsiz integrali hesaplayınız: ∫ {integrand} dx'
+    reason: '"İlkel fonksiyonu hesaplayınız" translates to "compute the primitive function", which is
+      a less common and slightly more technical term than "antiderivative" in standard calculus education
+      contexts. While mathematically correct, it''s not the most natural or commonly used phrasing in
+      Turkish for this level; "antitürev" or "belirsiz integral" would be more typical. This may confuse
+      students expecting standard terminology.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: '
+
+      Hesaplamalarınızı yaparken lütfen aşağıdaki kurallara uyunuz:
+
+      Soruda verilen değişken sembollerini kullanınız
+
+      1. Üsleri belirtmek için ^ yerine ** kullanınız. Örneğin, 7*X^2 yerine 7*X**2 yazınız.
+
+      2. Çarpma işlemlerinin tümünde * sembolünü kullanınız. Örneğin, `-3*X**3*sin(X) - 9*X**2*cos(X)
+      + 18*X*sin(X) + 18*cos(X) + C` yerine `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C` yazmayınız.
+
+      3. Üstel fonksiyon için `exp(x)` veya `E**(x)` kullanınız (yani Euler sayısı için büyük E harfini
+      kullanınız).
+
+      '
+    to: '
+
+      Hesaplamalarınızı yaparken lütfen aşağıdaki kurallara uyunuz:
+
+      Soruda verilen değişken sembollerini kullanınız
+
+      1. Üsleri belirtmek için ^ yerine ** kullanınız. Örneğin, 7*X^2 yerine 7*X**2 yazınız.
+
+      2. Çarpma işlemlerinin tümünde * sembolünü kullanınız. Örneğin, `-3x3sin(x) - 9x2cos(x) + 18xsin(x)
+      + 18cos(x) + C` yerine `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` yazınız.
+
+      3. Üstel fonksiyon için `exp(x)` veya `E**(x)` kullanınız (yani Euler sayısı için büyük E harfini
+      kullanınız).
+
+      '
+    reason: 'In the second rule, the example says: `yerine ... yazmayınız` (do not write ...) but then
+      shows the *correct* format as the alternative, which inverts the intended instruction. It should
+      say that students *should* write the form with asterisks, not that they should avoid it. The phrasing
+      `yerine ... yazmayınız` incorrectly implies the verbose, explicit form is the one to avoid, when
+      in fact it is required. This creates confusion about which format is correct.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: '
+
+      Hesaplamalarınızı yaparken lütfen aşağıdaki kurallara uyunuz:
+
+      Soruda verilen değişken sembollerini kullanınız
+
+      1. Üsleri belirtmek için ^ yerine ** kullanınız. Örneğin, 7*X^2 yerine 7*X**2 yazınız.
+
+      2. Çarpma işlemlerinin tümünde * sembolünü kullanınız. Örneğin, `-3x3sin(x) - 9x2cos(x) + 18xsin(x)
+      + 18cos(x) + C` yerine `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` yazınız.
+
+      3. Üstel fonksiyon için `exp(x)` veya `E**(x)` kullanınız (yani Euler sayısı için büyük E harfini
+      kullanınız).
+
+      '
+    to: '
+
+      Hesaplamalarınızı yaparken lütfen şu kurallara dikkat edin:
+
+      Soruda verilen değişken sembollerini kullanın
+
+      1. Üsleri göstermek için ^ yerine ** kullanın. Örneğin, 7*X^2 yerine 7*X**2 yazın.
+
+      2. Çarpma işlemlerinde * sembolünü kullanın. Örneğin, `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X)
+      + 18*cos(X) + C` yerine `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` yazın.
+
+      3. Üstel fonksiyon için `exp(x)` veya `E**(x)` kullanın (yani Euler sayısı için büyük E harfini
+      kullanın).
+
+      '
+    reason: '"Çarpma işlemlerinin tümünde * sembolünü kullanınız" is unnatural and overly literal; "işlemlerinin"
+      is bureaucratic. More natural would be "tüm çarpma işlemlerinde" or simply "çarpma işlemlerinde".
+      Also, the example in the Turkish instruction still includes the incorrect form with lowercase variables
+      and missing * (e.g., `-3x3sin(x)`), which contradicts the rule being taught. This undermines clarity
+      and correctness. The back-translation shows the issue: it correctly identifies the intended meaning,
+      but the Turkish draft fails to express it clearly and consistently in the example.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Belirsiz integrali bulunuz: ∫ {integrand} dx'
+- 'Belirsiz integrali hesaplayınız: ∫ {integrand} dx'
+- 'Belirsiz integrali değerlendiriniz: ∫ {integrand} dx'
+answer_instruction: '
+
+  Hesaplamalarınızı yaparken lütfen şu kurallara dikkat edin:
+
+  Soruda verilen değişken sembollerini kullanın
+
+  1. Üsleri göstermek için ^ yerine ** kullanın. Örneğin, 7*X^2 yerine 7*X**2 yazın.
+
+  2. Çarpma işlemlerinde * sembolünü kullanın. Örneğin, `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X)
+  + 18*cos(X) + C` yerine `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` yazın.
+
+  3. Üstel fonksiyon için `exp(x)` veya `E**(x)` kullanın (yani Euler sayısı için büyük E harfini kullanın).
+
+  '

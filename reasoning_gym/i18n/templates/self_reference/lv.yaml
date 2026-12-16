@@ -1,0 +1,146 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    statement_1: '''patiesi'' should be ''patiesi'' -> but ''patiesi'' is an adjective form that does
+      not agree correctly with the noun ''apgalvojumiem'' (dative plural). The correct form should be
+      ''patiesi'' -> but the noun ''apgalvojumi'' is masculine plural, and the adjective should be in
+      the nominative plural form ''patiesi'' for predicate agreement. However, in Latvian, ''ir'' + adjective
+      requires the adjective to be in the nominative case. The word ''patiesi'' is correct in form (masculine
+      plural nominative of ''patiess''), so grammar is acceptable. However, the more natural and commonly
+      used word in logic contexts for ''true'' (statements) is ''patiesi'', though ''patiesi'' is technically
+      correct. A minor issue: ''šiem 7 apgalvojumiem'' uses dative case due to ''no šiem'', but ''no''
+      with genitive requires ''šo'' in genitive plural: ''no šo 7 apgalvojumu''. The phrase ''no šiem
+      7 apgalvojumiem'' is incorrect because ''šiem'' is dative, but ''no'' governs the genitive case.
+      Correct form: ''no šo 7 apgalvojumu''. This mistake appears in all four statements. Thus, the error
+      is case mismatch: ''šiem'' (dative) should be ''šo'' (genitive), and ''apgalvojumiem'' (dative)
+      should be ''apgalvojumu'' (genitive). This makes the construction ungrammatical.'
+    statement_2: 'Same issue as statement_1: ''no šiem 7 apgalvojumiem'' uses dative case (''šiem'', ''apgalvojumiem'')
+      after ''no'', which requires genitive. Should be ''no šo 7 apgalvojumu''. ''aplami'' is correct
+      (masculine plural nominative of ''aplams''), but the case error with ''no šiem'' makes the phrase
+      ungrammatical.'
+    statement_3: 'Same grammatical error: ''no šiem 7 apgalvojumiem'' — ''šiem'' and ''apgalvojumiem''
+      are in dative, but ''no'' requires genitive. Must be ''no šo 7 apgalvojumu''. Otherwise, ''Tieši
+      {c}'' and ''ir patiesi'' are correct. But due to case error, the sentence is ungrammatical.'
+    statement_4: 'Same issue: ''no šiem 7 apgalvojumiem'' is incorrect. Must be ''no šo 7 apgalvojumu''.
+      ''aplami'' is correct as predicate adjective, but the prepositional phrase is ungrammatical due
+      to case error.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_intro, statement_1, statement_2, statement_3, statement_4.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_intro
+    from: "Zināms šo apgalvojumu patiesums. Lūdzu, nosaki, cik iespējamie risinājumi pastāv: \n"
+    to: "Ņemot vērā šo apgalvojumu patiesumu, lūdzu, nosaki, cik iespējamie risinājumi pastāv: \n"
+    reason: The Latvian draft says 'Zināms šo apgalvojumu patiesums' which means 'The truth of these statements
+      is known', but the English source says 'Given the truthfulness...' which is a conditional setup,
+      not an assertion of knowledge. This changes the meaning significantly. The student is not told that
+      the truth values are known, but must consider possible truth assignments. Thus, the Latvian version
+      misrepresents the task.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_1
+    from: '1. apgalvojums: ''Vismaz {a} no šiem 7 apgalvojumiem {a, plural, zero {ir patiesi} one {ir
+      patiesi} other {ir patiesi}}.'''
+    to: '1. apgalvojums: ''Vismaz {a} no šiem 7 apgalvojumiem {a, plural, zero {ir patiesi} one {ir patiess}
+      other {ir patiesi}}.'''
+    reason: 'The plural form ''ir patiesi'' is used for all cases in the plural macro, including {a}=1.
+      In Latvian, when {a}=1, the verb and adjective must be singular: ''ir patiess''. The current version
+      incorrectly uses ''ir patiesi'' even for one, which is grammatically wrong. Example: ''Vismaz 1
+      ... ir patiesi'' should be ''ir patiess''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_3
+    from: '3. apgalvojums: ''Tieši {c} no šiem 7 apgalvojumiem {c, plural, zero {ir patiesi} one {ir patiesi}
+      other {ir patiesi}}.'''
+    to: '3. apgalvojums: ''Tieši {c} no šiem 7 apgalvojumiem {c, plural, zero {ir patiesi} one {ir patiess}
+      other {ir patiesi}}.'''
+    reason: 'Same issue as statement_1: uses ''ir patiesi'' for all values, including {c}=1. Should be
+      ''ir patiess'' when {c}=1. Example: ''Tieši 1 ... ir patiesi'' is ungrammatical; must be ''ir patiess''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_1
+    from: '1. apgalvojums: ''Vismaz {a} no šiem 7 apgalvojumiem {a, plural, zero {ir patiesi} one {ir
+      patiess} other {ir patiesi}}.'''
+    to: '1. apgalvojums: ''Vismaz {a} no šiem 7 apgalvojumiem ir patiesi.'''
+    reason: 'The plural form handling is incorrect: ''{a, plural, zero {ir patiesi} one {ir patiess} other
+      {ir patiesi}}'' does not properly agree with the subject. For ''Vismaz {a}'', when {a}=1, it should
+      be singular (''ir patiess''), but for {a}>1, plural (''ir patiesi''). However, the current structure
+      uses ''ir patiesi'' for both zero and other, which is incorrect for zero: ''0 apgalvojumi ir patiesi''
+      should be ''ir patiesi'' (plural) — that''s acceptable — but the bigger issue is naturalness and
+      grammar in Latvian. The phrase ''Vismaz {a} no šiem 7 apgalvojumiem'' requires the verb and adjective
+      to agree in number with {a}. The current conditional plural formatting is not standard in Latvian
+      grammar for this construction. A correct version would use a single verb form that agrees with the
+      numeral. In practice, in Latvian, ''ir patiesi'' is used for both plural and zero, and ''ir patiess''
+      only for one. But the real problem is in the example: ''Vismaz 1 no šiem 7 apgalvojumiem ir patiess''
+      — this is grammatically correct, but ''Vismaz 4 ... ir patiesi'' is also correct. However, the plural
+      selector is redundant because in Latvian, the verb form should be determined by the number {a},
+      and the current i18n-style plural syntax {a, plural, ...} is not native to Latvian text and may
+      not render correctly. The use of such syntax in the middle of a sentence is unnatural and not typical
+      in natural Latvian educational texts. It''s better to avoid inline plural rules in this way. Thus,
+      although the meaning is preserved in examples, the mechanism is unnatural and not teacher-like.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_2
+    from: '2. apgalvojums: ''Ne vairāk kā {b} no šiem 7 apgalvojumiem {b, plural, zero {ir aplami} one
+      {ir aplams} other {ir aplami}}.'''
+    to: '2. apgalvojums: ''Ne vairāk kā {b} no šiem 7 apgalvojumiem ir aplami.'''
+    reason: 'Same issue as statement_1: the plural handling ''{b, plural, zero {ir aplami} one {ir aplams}
+      other {ir aplami}}'' uses non-native i18n syntax embedded in the sentence. While the back-translation
+      and examples look correct (''Ne vairāk kā 3 ... ir aplami''), the use of such plural selectors is
+      not natural in Latvian prose, especially in educational contexts. Teachers would write a single
+      grammatically correct sentence, relying on context or standard agreement, not inline code-like conditionals.
+      The structure is technically accurate in meaning but fails the ''natural Latvian a teacher would
+      write'' criterion.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_3
+    from: '3. apgalvojums: ''Tieši {c} no šiem 7 apgalvojumiem {c, plural, zero {ir patiesi} one {ir patiess}
+      other {ir patiesi}}.'''
+    to: '3. apgalvojums: ''Tieši {c} no šiem 7 apgalvojumiem ir patiesi.'''
+    reason: 'Same problem: ''{c, plural, zero {ir patiesi} one {ir patiess} other {ir patiesi}}'' uses
+      unnatural i18n syntax. Although the examples are grammatically correct (e.g., ''Tieši 4 ... ir patiesi'',
+      ''Tieši 7 ... ir patiesi''), and ''Tieši 1 ... ir patiess'' would be correct, the embedded plural
+      logic is not how a Latvian teacher would phrase it. The instruction should be a simple declarative
+      sentence with proper agreement, not a template with conditionals.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_4
+    from: '4. apgalvojums: ''Tieši {d} no šiem 7 apgalvojumiem {d, plural, zero {ir aplami} one {ir aplams}
+      other {ir aplami}}.'''
+    to: '4. apgalvojums: ''Tieši {d} no šiem 7 apgalvojumiem ir aplami.'''
+    reason: 'Same issue: ''{d, plural, zero {ir aplami} one {ir aplams} other {ir aplami}}'' uses non-native,
+      unnatural i18n syntax. While the examples are grammatically correct, the method of inserting plural
+      forms via code-like conditionals is not appropriate for natural Latvian educational text. A teacher
+      would write a fixed grammatical form that fits the expected number, or rephrase to avoid such constructs.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 4
+question_intro: "Ņemot vērā šo apgalvojumu patiesumu, lūdzu, nosaki, cik iespējamie risinājumi pastāv:\
+  \ \n"
+statement_1: '1. apgalvojums: ''Vismaz {a} no šiem 7 apgalvojumiem ir patiesi.'''
+statement_2: '2. apgalvojums: ''Ne vairāk kā {b} no šiem 7 apgalvojumiem ir aplami.'''
+statement_3: '3. apgalvojums: ''Tieši {c} no šiem 7 apgalvojumiem ir patiesi.'''
+statement_4: '4. apgalvojums: ''Tieši {d} no šiem 7 apgalvojumiem ir aplami.'''
+statement_5: '5. apgalvojums: ''Vai nu 3. apgalvojums, vai 4. apgalvojums ir patiess, bet ne abi.'''
+statement_6: '6. apgalvojums: ''Patiešo apgalvojumu skaits ir pirmskaitlis.'''
+statement_7: '7. apgalvojums: ''Aplamo apgalvojumu skaits ir salikts skaitlis.'''

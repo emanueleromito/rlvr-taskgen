@@ -1,0 +1,102 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Feladatod, hogy a megadott számok közül kiválaszd a legnagyobb/legkisebb számot.
+
+
+      Csak a keresett számot írd ki!
+
+
+      Válaszd ki a következő számok közül a {size} számot: {numbers}
+
+
+      (A válasz a felsorolt számok egyike, tizedesvessző helyett tizedesponttal írandó.)
+
+      '
+    to: 'Feladatod, hogy a megadott számok közül kiválaszd a legnagyobb/legkisebb számot.
+
+
+      Csak a keresett számot írd ki!
+
+
+      Válaszd ki a következő számok közül a {size} számot: {numbers}
+
+      (A válaszul megadott számnak a felsoroltak közül kell származnia, tizedesponttal írva.)
+
+      '
+    reason: The Hungarian draft adds a parenthetical instruction '(A válasz a felsorolt számok egyike,
+      tizedesvessző helyett tizedesponttal írandó.)' which is not present in the English source and introduces
+      a detail (about decimal point vs. decimal comma) that, while relevant, changes the instruction's
+      content by adding specificity not in the original. The source requires the answer to be one of the
+      candidates 'written with a decimal point', but this clarification should be integrated without adding
+      parenthetical remarks absent from the source. Additionally, 'tizedesvessző helyett tizedesponttal
+      írandó' incorrectly suggests that the student should convert from comma to point notation, whereas
+      the candidates already use decimal points and commas as thousand separators. This could mislead
+      the solver into thinking formatting conversion is needed. The examples confirm that the numbers
+      are already correctly formatted, so the added note is both redundant and potentially confusing.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Feladatod, hogy a megadott számok közül kiválaszd a legnagyobb/legkisebb számot.
+
+
+      Csak a keresett számot írd ki!
+
+
+      Válaszd ki a következő számok közül a {size} számot: {numbers}
+
+      (A válaszul megadott számnak a felsoroltak közül kell származnia, tizedesponttal írva.)
+
+      '
+    to: 'Feladatod, hogy a megadott számok közül kiválaszd a legnagyobb/legkisebb számot.
+
+
+      Csak a keresett számot írd ki!
+
+
+      Válaszd ki a következő számok közül a {size} számot: {numbers}
+
+      '
+    reason: The phrase '(A válaszul megadott számnak a felsoroltak közül kell származnia, tizedesponttal
+      írva.)' is added in the Hungarian draft but not present in the English source. This addition, while
+      informative, changes the instruction by including extra requirements not in the original. The original
+      English does not explicitly state that the answer must come from the list or be written with a decimal
+      point — it assumes it by context. Since the task requires exact alignment in content and the Hungarian
+      version adds explicit constraints not in the source, it introduces information not present originally,
+      making it non-equivalent. Additionally, in the examples, the parenthetical sentence appears after
+      the placeholder {numbers} is replaced, which disrupts the flow and may confuse the solver by presenting
+      an afterthought. The instruction should not add details beyond the source.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Feladatod, hogy a megadott számok közül kiválaszd a legnagyobb/legkisebb számot.
+
+
+  Csak a keresett számot írd ki!
+
+
+  Válaszd ki a következő számok közül a {size} számot: {numbers}
+
+  '
+size_largest: legnagyobb
+size_smallest: legkisebb

@@ -1,0 +1,74 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'avrunda uppåt vid halva' is incorrect; it should be 'avrunda åt halva'
+      or 'avrunda enligt avrundningsregeln (avrunda upp vid 5 eller högre)'. The current wording 'round
+      up at half' does not correctly express the standard 'rounding half up' rule and may mislead the
+      solver to always round up at .5, which is not accurate in all contexts. Additionally, 'avrunda uppåt
+      vid halva' is not standard phrasing in Swedish for this mathematical convention. The instruction
+      should clearly and correctly state the rounding rule without ambiguity.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Lös följande uppgift med högst {precision} gällande siffror och avrunda uppåt från fem. Svara
+      endast med slutvärdet och använd decimalpunkt.
+
+      {problem}'
+    to: 'Beräkna följande uttryck med högst {precision} signifikanta siffror och avrunda enligt avrundningsregeln
+      (där 0,5 avrundas uppåt). Svara endast med slutvärdet och använd decimalpunkt.
+
+      {problem}'
+    reason: '"avrunda uppåt från fem" is incorrect and misleading; the original says "rounding half up",
+      which means standard rounding where 0.5 rounds up, not that rounding starts "from five" or only
+      applies when a digit is five. The phrase "uppåt från fem" suggests rounding up only when the digit
+      is five, which is not the intended meaning. The correct Swedish for "rounding half up" would be
+      "avrunda enligt avrundingsregeln" or "avrunda vanligtvis", but not "uppåt från fem".'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Beräkna följande uttryck med högst {precision} signifikanta siffror och avrunda enligt avrundningsregeln
+      (där 0,5 avrundas uppåt). Svara endast med slutvärdet och använd decimalpunkt.
+
+      {problem}'
+    to: 'Beräkna uttrycket med högst {precision} signifikanta siffror och avrunda uppåt vid halva. Svara
+      endast med slutvärdet och använd decimalpunkt.
+
+      {problem}'
+    reason: 'The phrase ''avrunda enligt avrundningsregeln (där 0,5 avrundas uppåt)'' is unnecessarily
+      wordy and slightly unnatural in Swedish; ''avrundningsregeln'' is vague and redundant since the
+      direction of rounding at 0.5 is already specified. A more natural and precise phrasing would be
+      ''avrunda uppåt vid halva''. Additionally, the use of ''decimalpunkt'' is correct, but the instruction
+      should not require mentioning it unless necessary — however, the task requires explicitly stating
+      the use of a decimal point, so including it is acceptable. The bigger issue is that the back-translation
+      shows ''rounding up from the half'', but the Swedish says ''0,5 avrundas uppåt'', which correctly
+      means ''0.5 is rounded up'', so the meaning is preserved. However, the Swedish draft uses ''0,5''
+      with a comma, while the problem uses ''0.5'' with a point — this is acceptable in Swedish since
+      comma is standard for decimals in Swedish, but the instruction correctly asks for a decimal point
+      in the answer. The main flaw is slight awkwardness in phrasing: ''avrunda enligt avrundningsregeln''
+      is redundant. A better phrasing would be ''avrunda uppåt vid halva''. Thus, the instruction is functionally
+      correct but not as natural as it could be, and slightly unnatural phrasing affects clarity. Therefore,
+      ''ok'' is false due to slightly unnatural register.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Beräkna uttrycket med högst {precision} signifikanta siffror och avrunda uppåt vid
+  halva. Svara endast med slutvärdet och använd decimalpunkt.
+
+  {problem}'

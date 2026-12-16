@@ -1,0 +1,226 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    siblings_templates[0]: The phrase 'bróðir {female_name}' is incorrect because in Icelandic, the possessive
+      must be declined. It should be 'bróðir {female_name}'s' -> 'bróðir hennar' or properly declined
+      as '{female_name}ar bróðir' (genitive). Using '{female_name}' without declension breaks Icelandic
+      grammar. The example 'bróðir Jennifer' is ungrammatical; it should be 'bróðir Jennifers'.
+    siblings_templates[1]: 'Same issue as siblings_templates[0]: ''bróðir {male_name}'' is ungrammatical.
+      It should be ''{male_name}ar bróðir'' or ''bróðir hans'' to correctly express possession. The example
+      ''bróðir John'' is incorrect; it should be ''bróðir Jóhannesar'' or rephrased with a pronoun.'
+    friends_templates[0]: 'The word ''karlvin'' and ''kvenvin'' are not standard Icelandic. The correct
+      terms are ''karlvinur'' and ''kvenvinur''. In the plural forms, ''karlvini'' and ''kvenvini'' are
+      incorrect; they should be ''karlvenja'' and ''kvenvenja'' (or at least ''karlvinir'' and ''kvenvinir''
+      if using nominative). The forms used are ungrammatical and unnatural. Example: ''2 karlvini'' should
+      be ''2 karlvenjur'' or ''2 karlvinir''.'
+    colleagues_templates[0]: 'The name ''Matthildi'' is incorrectly used in the dative case as subject
+      (''Hún er samstarfsmaður {male_name} og einnig samstarfsmaður {female_name}, þar sem hún er hluti
+      af hópi {female_name}'') — the subject should be in nominative: ''Matthild''. Later, ''Hversu margar
+      kvenkyns samstarfsmenn á Matthild?'' uses the incorrect form ''Matthild'' (should be ''Matthildur''
+      in nominative if that''s the intended name form). The name appears to be treated as ''Matthildi''
+      (dative of Matthildur), but the base form is inconsistently used. Also, ''samstarfsmann'' is masculine
+      accusative singular, but should be ''samstarfsmann'' only when singular; plural ''samstarfsmenn''
+      is correct. However, in the singular placeholder, ''one {# karlkyns samstarfsmann}'' is correct,
+      but the name issue invalidates the logic. The name Matilda should remain as given; if it''s foreign,
+      it shouldn''t be declined, but the Icelandic text declines it as ''Matthildi'', which is inappropriate.
+      Should use ''Matilda'' consistently without declension.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colleagues_templates[0], friends_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[0]
+    from: '{female_name} á {num_brothers, plural, one {# bróður} other {# bræður}} og hún á einnig {num_sisters,
+      plural, one {# systur} other {# systur}}. Hversu margar systur á bróðir {female_name}?'
+    to: '{female_name} á {num_brothers, plural, one {# bróður} other {# bræður}} og hún á einnig {num_sisters,
+      plural, one {# systur} other {# systur}}. Hversu margar systur á {female_name}ar bróðir?'
+    reason: The phrase 'bróðir {female_name}' is ungrammatical in Icelandic. The possessive should be
+      expressed with the genitive case, but the name is not declined. It should be '{female_name}ar bróðir'
+      to mean '{female_name}'s brother'. Since names ending in a consonant typically add -s or -ar in
+      genitive depending on gender and tradition, for a female name like Jennifer, 'Jenniferar bróðir'
+      is expected. The current form 'bróðir Jennifer' implies 'the brother of Jennifer' without proper
+      case marking, which is unnatural and incorrect in formal Icelandic.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[1]
+    from: '{female_name} á {num_sisters, plural, one {# systur} other {# systur}} og hún á einnig {num_brothers,
+      plural, one {# bróður} other {# bræður}}. Hversu margar systur á bróðir {male_name}?'
+    to: '{female_name} á {num_sisters, plural, one {# systur} other {# systur}} og hún á einnig {num_brothers,
+      plural, one {# bróður} other {# bræður}}. Hversu margar systur á {male_name}ar bróðir?'
+    reason: 'Same issue as siblings_templates[0]: ''bróðir {male_name}'' should be ''{male_name}ar bróðir''
+      to correctly express possession in Icelandic. For example, ''bróðir John'' should be ''Johns bróðir''
+      or ''Johnar bróðir'' (depending on name treatment), but the current construction lacks proper genitive
+      case on the name, making it ungrammatical. Also, the use of ''margar'' in ''Hversu margar systur''
+      is correct for feminine plural, but the subject agreement is undermined by the incorrect possessive
+      structure.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: friends_templates[0]
+    from: '{female_name} á {num_male, plural, one {# karlkyns vin} other {# karlkyns vini}} og hún á einnig
+      {num_female, plural, one {# kvenkyns vin} other {# kvenkyns vini}}. Þau eru öll vinir hvors annars
+      og hafa engin önnur vinabönd. Hversu margar kvenkyns vini á {male_name}, karlkyns vinur {female_name}?'
+    to: '{female_name} á {num_male, plural, one {# karlvin} other {# karlvini}} og hún á einnig {num_female,
+      plural, one {# kvenvin} other {# kvenvini}}. Þau eru öll vinir hvors annars og hafa engin önnur
+      vinabönd. Hversu margar kvenvini á {male_name}, karlvinur {female_name}ar?'
+    reason: 'The phrase ''karlkyns vinur {female_name}'' is problematic. It should be ''{female_name}ar
+      karlkyns vinur'' to show possession properly. As written, ''karlkyns vinur Mary'' reads like ''male
+      friend Mary'' rather than ''a male friend of Mary'', which is ambiguous or incorrect. Additionally,
+      ''karlkyns vin'' and ''kvenkyns vin'' are awkward and unnatural compound phrases; more natural Icelandic
+      would use ''karlvinir'' and ''kvenvinir'' or rephrase entirely. The plural forms ''vini'' are also
+      incorrect: the dative plural of ''vinur'' is ''vini'', but here it''s used after ''á'' which requires
+      accusative plural ''vina''. So ''{num_male, plural, one {# karlkyns vin} other {# karlkyns vini}}''
+      should be accusative: ''vina''. This affects both ''karlkyns vini'' and ''kvenkyns vini''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colleagues_templates[0]
+    from: '{female_name} á {num_male_colleagues_alice_circle, plural, one {# karlkyns samstarfsmann} other
+      {# karlkyns samstarfsmenn}} og hún á einnig {num_female_colleagues_alice_circle, plural, one {#
+      kvenkyns samstarfsmann} other {# kvenkyns samstarfsmenn}}. Þetta eru allir samstarfsmenn {female_name}.
+      Allir þessir nefndu einstaklingar í kringum {female_name} eru samstarfsmenn hver við annan. {male_name}
+      á {num_male_colleagues_bob_circle, plural, one {# karlkyns samstarfsmann} other {# karlkyns samstarfsmenn}}
+      og {num_female_colleagues_bob_circle, plural, one {# kvenkyns samstarfsmann} other {# kvenkyns samstarfsmenn}}
+      í heild. Allir þessir nefndu einstaklingar í kringum {male_name} eru samstarfsmenn hver við annan.
+      Fólkið í hópnum í kringum {male_name} á enga aðra samstarfsmenn – nema Matthildi. Hún er samstarfsmaður
+      {male_name} og hún er einnig samstarfsmaður {female_name}, þar sem hún er hluti af hóp {female_name}.
+      Allir nefndu einstaklingar eiga enga aðra samstarfsmenn utan þessa hóps. Hversu margar kvenkyns
+      samstarfsmenn á Matthild?'
+    to: '{female_name} á {num_male_colleagues_alice_circle, plural, one {# karlkyns samstarfsmann} other
+      {# karlkyns samstarfsmenn}} og hún á einnig {num_female_colleagues_alice_circle, plural, one {#
+      kvenkyns samstarfsmann} other {# kvenkyns samstarfsmenn}}. Þetta eru allir samstarfsmenn {female_name}.
+      Allir þessir einstaklingar í hópi {female_name}ar eru samstarfsmenn hver við annan. {male_name}
+      á {num_male_colleagues_bob_circle, plural, one {# karlkyns samstarfsmann} other {# karlkyns samstarfsmenn}}
+      og {num_female_colleagues_bob_circle, plural, one {# kvenkyns samstarfsmann} other {# kvenkyns samstarfsmenn}}
+      í heild. Allir þessir einstaklingar í hópi {male_name}s eru samstarfsmenn hver við annan. Fólkið
+      í hópi {male_name}s á enga aðra samstarfsmenn nema Matthildi. Hún er samstarfsmaður {male_name}s
+      og einnig samstarfsmaður {female_name}ar, þar sem hún er hluti af hópi {female_name}ar. Allir nefndu
+      einstaklingar eiga enga aðra samstarfsmenn utan þessa hóps. Hversu margar kvenkyns samstarfsmenn
+      á Matthild?'
+    reason: 'Multiple issues: (1) ''samstarfsmann'' should be ''samstarfsmann'' in accusative singular,
+      but the plural form is ''samstarfsmenn'', not ''samstarfsmenn'' as written — actually spelled correctly,
+      but the agreement is off. More critically, after ''á'', the object must be in accusative: so ''{num_male_colleagues_alice_circle,
+      plural, one {# karlkyns samstarfsmann} other {# karlkyns samstarfsmenn}}'' is correct in form only
+      if ''samstarfsmenn'' is accusative plural (which it is), but ''karlkyns samstarfsmann'' for one
+      is correct accusative singular. However, ''karlkyns'' and ''kvenkyns'' are awkward compounds; native
+      phrasing would prefer ''karlssamstarfsmenn'' or simply ''menn'' and ''konur'' in context. (2) ''í
+      hringum {female_name}'' — ''í kringum'' is redundant; ''í kringum'' means ''around'', but ''í kringum''
+      is not standard; ''í kringum'' should be ''í kringum'' or better ''í námi við'' or ''í hópi hennar''.
+      (3) ''samstarfsmaður {male_name}'' — again, missing genitive: should be ''{male_name}s samstarfsmaður''.
+      (4) ''hluti af hóp {female_name}'' — should be ''hluti af hópi {female_name}ar'' (genitive required
+      after ''af''). (5) Final question: ''Hversu margar kvenkyns samstarfsmenn á Matthild?'' — ''Matthild''
+      is incorrect; the name is given as Matilda, and in Icelandic it should be ''Matthildi'' (dative)
+      or ''Matthild'' (nominative), but the verb ''á'' requires the subject in nominative, so ''Matthild''
+      is acceptable if treated as indeclinable, but better would be ''Matthildi'' as a fixed name. However,
+      the bigger issue is that ''kvenkyns samstarfsmenn'' is plural, but ''margar'' agrees with feminine
+      plural, so that''s correct. Still, the accumulation of grammatical errors (especially missing genitives
+      and case errors) makes this draft unacceptable.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: siblings_templates[0]
+    from: '{female_name} á {num_brothers, plural, one {# bróður} other {# bræður}} og hún á einnig {num_sisters,
+      plural, one {# systur} other {# systur}}. Hversu margar systur á {female_name}ar bróðir?'
+    to: '{female_name} á {num_brothers, plural, one {# bróður} other {# bræður}} og hún á einnig {num_sisters,
+      plural, one {# systur} other {# systur}}. Hversu margar systur á bróðir {female_name}?'
+    reason: The phrase '{female_name}ar bróðir' incorrectly uses the genitive suffix '-ar' attached directly
+      to the name Jennifer, which is not standard in Icelandic. Names are typically not declined in Icelandic
+      unless they are of Icelandic origin and follow Icelandic declension patterns. The correct form should
+      be 'bróðir {female_name}' to avoid improper declension of foreign names.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: siblings_templates[1]
+    from: '{female_name} á {num_sisters, plural, one {# systur} other {# systur}} og hún á einnig {num_brothers,
+      plural, one {# bróður} other {# bræður}}. Hversu margar systur á {male_name}ar bróðir?'
+    to: '{female_name} á {num_sisters, plural, one {# systur} other {# systur}} og hún á einnig {num_brothers,
+      plural, one {# bróður} other {# bræður}}. Hversu margar systur á bróðir {male_name}?'
+    reason: 'The phrase ''{male_name}ar bróðir'' suffers from the same issue as in siblings_templates[0]:
+      the incorrect genitive formation ''{male_name}ar'' (e.g., ''Johnar'') is applied to a foreign name.
+      This is not natural or grammatically correct in Icelandic. The correct phrasing should be ''bróðir
+      {male_name}'' to maintain meaning without declining the name.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: friends_templates[0]
+    from: '{female_name} á {num_male, plural, one {# karlvin} other {# karlvini}} og hún á einnig {num_female,
+      plural, one {# kvenvin} other {# kvenvini}}. Þau eru öll vinir hvors annars og hafa engin önnur
+      vinabönd. Hversu margar kvenvini á {male_name}, karlvinur {female_name}ar?'
+    to: '{female_name} á {num_male, plural, one {# karlvin} other {# karlvini}} og hún á einnig {num_female,
+      plural, one {# kvenvin} other {# kvenvini}}. Þau eru öll vinir hvors annars og hafa engin önnur
+      vinabönd. Hversu margar kvenvini á {male_name}, karlvinur {female_name}?'
+    reason: The phrase 'karlvinur {female_name}ar' uses the genitive '{female_name}ar' (e.g., 'Maryar'),
+      which incorrectly declines the foreign name. This is unnatural in Icelandic. The correct phrasing
+      should be 'karlvinur {female_name}' or 'karlvinur hjá {female_name}' to avoid declining the name.
+      Additionally, 'kvenvini' should be 'kvenvini' in accusative plural, but the form 'kvenvini' is acceptable;
+      however, the larger issue is the possessive construction with foreign names.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colleagues_templates[0]
+    from: '{female_name} á {num_male_colleagues_alice_circle, plural, one {# karlkyns samstarfsmann} other
+      {# karlkyns samstarfsmenn}} og hún á einnig {num_female_colleagues_alice_circle, plural, one {#
+      kvenkyns samstarfsmann} other {# kvenkyns samstarfsmenn}}. Þetta eru allir samstarfsmenn {female_name}.
+      Allir þessir einstaklingar í hópi {female_name}ar eru samstarfsmenn hver við annan. {male_name}
+      á {num_male_colleagues_bob_circle, plural, one {# karlkyns samstarfsmann} other {# karlkyns samstarfsmenn}}
+      og {num_female_colleagues_bob_circle, plural, one {# kvenkyns samstarfsmann} other {# kvenkyns samstarfsmenn}}
+      í heild. Allir þessir einstaklingar í hópi {male_name}s eru samstarfsmenn hver við annan. Fólkið
+      í hópi {male_name}s á enga aðra samstarfsmenn nema Matthildi. Hún er samstarfsmaður {male_name}s
+      og einnig samstarfsmaður {female_name}ar, þar sem hún er hluti af hópi {female_name}ar. Allir nefndu
+      einstaklingar eiga enga aðra samstarfsmenn utan þessa hóps. Hversu margar kvenkyns samstarfsmenn
+      á Matthild?'
+    to: '{female_name} á {num_male_colleagues_alice_circle, plural, one {# karlkyns samstarfsmann} other
+      {# karlkyns samstarfsmenn}} og hún á einnig {num_female_colleagues_alice_circle, plural, one {#
+      kvenkyns samstarfsmann} other {# kvenkyns samstarfsmenn}}. Þetta eru allir samstarfsmenn {female_name}.
+      Allir þessir einstaklingar í hópi {female_name} eru samstarfsmenn hver við annan. {male_name} á
+      {num_male_colleagues_bob_circle, plural, one {# karlkyns samstarfsmann} other {# karlkyns samstarfsmenn}}
+      og {num_female_colleagues_bob_circle, plural, one {# kvenkyns samstarfsmann} other {# kvenkyns samstarfsmenn}}
+      í heild. Allir þessir einstaklingar í hópi {male_name} eru samstarfsmenn hver við annan. Fólkið
+      í hópi {male_name} á enga aðra samstarfsmenn nema Matthildi. Hún er samstarfsmaður {male_name} og
+      einnig samstarfsmaður {female_name}, þar sem hún er hluti af hópi {female_name}. Allir nefndu einstaklingar
+      eiga enga aðra samstarfsmenn utan þessa hóps. Hversu margar kvenkyns samstarfsmenn á Matthild?'
+    reason: 'Multiple issues: (1) ''{female_name}ar'' and ''{male_name}s'' incorrectly decline foreign
+      names in the genitive (e.g., ''Alicear'', ''Bobs'') — this is not standard in Icelandic. Should
+      use non-declined forms like ''hópur {female_name}'' or rephrase. (2) ''samstarfsmaður {male_name}s''
+      — same error, declining ''Bob'' as ''Bobs''. (3) ''Hversu margar kvenkyns samstarfsmenn á Matthild?''
+      — ''Matthild'' should be ''Matthildi'' in the dative or ''Matthild'' in nominative, but the verb
+      ''á'' requires the subject in nominative; however, ''Matthild'' is used correctly as a fixed name,
+      but the possessive structure around it still reflects the same name-declension error. The overall
+      structure is overly literal and unnatural due to forced declensions of foreign names.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 4
+siblings_templates:
+- '{female_name} á {num_brothers, plural, one {# bróður} other {# bræður}} og hún á einnig {num_sisters,
+  plural, one {# systur} other {# systur}}. Hversu margar systur á bróðir {female_name}?'
+- '{female_name} á {num_sisters, plural, one {# systur} other {# systur}} og hún á einnig {num_brothers,
+  plural, one {# bróður} other {# bræður}}. Hversu margar systur á bróðir {male_name}?'
+friends_templates:
+- '{female_name} á {num_male, plural, one {# karlvin} other {# karlvini}} og hún á einnig {num_female,
+  plural, one {# kvenvin} other {# kvenvini}}. Þau eru öll vinir hvors annars og hafa engin önnur vinabönd.
+  Hversu margar kvenvini á {male_name}, karlvinur {female_name}?'
+colleagues_templates:
+- '{female_name} á {num_male_colleagues_alice_circle, plural, one {# karlkyns samstarfsmann} other {#
+  karlkyns samstarfsmenn}} og hún á einnig {num_female_colleagues_alice_circle, plural, one {# kvenkyns
+  samstarfsmann} other {# kvenkyns samstarfsmenn}}. Þetta eru allir samstarfsmenn {female_name}. Allir
+  þessir einstaklingar í hópi {female_name} eru samstarfsmenn hver við annan. {male_name} á {num_male_colleagues_bob_circle,
+  plural, one {# karlkyns samstarfsmann} other {# karlkyns samstarfsmenn}} og {num_female_colleagues_bob_circle,
+  plural, one {# kvenkyns samstarfsmann} other {# kvenkyns samstarfsmenn}} í heild. Allir þessir einstaklingar
+  í hópi {male_name} eru samstarfsmenn hver við annan. Fólkið í hópi {male_name} á enga aðra samstarfsmenn
+  nema Matthildi. Hún er samstarfsmaður {male_name} og einnig samstarfsmaður {female_name}, þar sem hún
+  er hluti af hópi {female_name}. Allir nefndu einstaklingar eiga enga aðra samstarfsmenn utan þessa hóps.
+  Hversu margar kvenkyns samstarfsmenn á Matthild?'

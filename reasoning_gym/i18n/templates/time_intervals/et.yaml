@@ -1,0 +1,62 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1], question_templates[2], question_templates[3].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: Arvuta ajavahe {start} ja {end} vahel. Vastus esitata formaadis {format}.
+    to: Arvuta ajavahe {start} ja {end} vahel. Esita vastus formaadis {format}.
+    reason: The phrase 'Vastus esitata formaadis {format}' is grammatically incorrect; 'esitata' is a
+      passive form that does not agree with 'vastus' (subject) and should be 'esitatakse' or rephrased
+      to 'Esita vastus formaadis {format}' for an imperative. As written, it's ungrammatical.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: Kui palju aega kulus ajavahemikul {start} kuni {end}? Anna vastus formaadis {format}.
+    to: Kui palju aega kulus ajast {start} kuni {end}? Anna vastus formaadis {format}.
+    reason: The phrase 'ajavahemikul {start} kuni {end}' is awkward and unnatural. 'Kulus ajavahemikul'
+      incorrectly uses the elative case 'ajavahemikul' (on the time interval) — it should be 'ajast {start}
+      kuni {end}' or similar. The construction falsely implies time passed *on* the interval rather than
+      *between* two points.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[3]
+    from: Koosolek algas kell {start} ja lõppes kell {end}. Kui pikk oli koosolek? Vasta formaadis {format}.
+    to: Koosolek algas {start} ja lõppes {end}. Kui kaua koosolek kestis? Vasta formaadis {format}.
+    reason: Using 'kell' before {start} and {end} is incorrect when {start} or {end} are full dates or
+      date-times (e.g., '2282-01-29 (Sunday)') — 'kell' is only for clock times. This leads to ungrammatical
+      examples like 'kell 2282-01-29 (Sunday)', which is wrong in Estonian.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- Kui pikk on ajavahemik {start} ja {end} vahel? Vasta vastuses formaadis {format}.
+- Arvuta ajavahe {start} ja {end} vahel. Esita vastus formaadis {format}.
+- Kui palju aega kulus ajast {start} kuni {end}? Anna vastus formaadis {format}.
+- Koosolek algas {start} ja lõppes {end}. Kui kaua koosolek kestis? Vasta formaadis {format}.
+- Süsteemioperatsioon algas {start} ja lõppes {end}. Kui pikk oli operatsiooni kestus? Vasta formaadis
+  {format}.
+- Andmebaasi päring algas {start} ja lõppes {end}. Kui kaua kestis päring? Vasta formaadis {format}.
+- Lend väljus {start} ja saabus {end}. Kui pikk oli lend? Vasta formaadis {format}.
+- Videokõne algas {start} ja lõppes {end}. Kui pikk oli kõne? Vasta formaadis {format}.
+- Süsteemi varundamine algas {start} ja lõppes {end}. Kui pikk oli varundamise kogukestus? Vasta formaadis
+  {format}.
+- Konverentskõne algas {start} ja lõppes {end}. Kui pikk oli konverents? Vasta formaadis {format}.

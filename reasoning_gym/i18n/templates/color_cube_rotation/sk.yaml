@@ -1,0 +1,179 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    side_line: 'The example ''- prednej strana: červená'' shows a case mismatch: ''prednej'' is genitive
+      singular, but ''strana'' is feminine noun requiring locative case after ''na'' in context of location.
+      The correct form should be ''prednej strane'' (dative/locative) to match grammatical case. The current
+      form ''prednej strana'' is ungrammatical.'
+    question: 'The example ''Aká farba je teraz na prednej strane?'' uses ''prednej'' (genitive) but should
+      use locative case ''prednej strane'' — which it does correctly. However, the issue is that ''Aká
+      farba'' implies ''What color?'' as a noun phrase, but the expected answer is a single color word
+      (e.g. ''red''), not a full sentence. The phrasing is slightly unnatural for the task; better would
+      be ''Aká je farba...'' or simply ''Aká farba...'' is acceptable, but the real problem is case agreement
+      in the example: ''na prednej strane'' is correct, but the placeholder {side} must decline properly.
+      The draft assumes {side} is in correct case form, but the example ''prednej'' shows it''s in genitive,
+      not locative. So the issue is that {side} must be provided in locative case, but the label ''sides.right''
+      gives ''pravá'' (nom.) — so the system must decline it. Since it doesn''t, the resulting phrase
+      will be wrong. Thus, the draft assumes incorrect form of {side}.'
+    sides.right: '''pravá'' is the nominative feminine form, but in the phrase ''na pravej strane'' it
+      must be in locative case ''pravej''. The system expects the base form, but the example shows it''s
+      used directly in a prepositional phrase requiring case inflection. Since the placeholder {side}
+      is used in ''na {side} strane'', {side} must be in locative case. But ''pravá'' is nominative, so
+      using it directly results in ungrammatical ''na pravá strane''. The value must be provided in correct
+      inflected form for locative, i.e. ''pravej''. Therefore, the current form ''pravá'' is incorrect
+      for the context.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question, rotations[1], rotations[2], rotations[3], rotations[4],
+    sides.right.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: side_line
+    from: '- {side} strana: {color}'
+    to: '- strana na {side}: {color}'
+    reason: '''{side} strana: {color}'' uses the wrong word order and grammatical case. The example ''-
+      prednej strana: červená'' shows that ''prednej'' is in the genitive or locative form, but ''strana''
+      is in nominative, creating a case mismatch. It should be ''strana {side}'' with the side name in
+      the correct grammatical form, or use a prepositional phrase like ''na {side} strane'' to avoid agreement
+      issues. As written, it is ungrammatical.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[1]
+    from: Potom sa kocka otočí tak, aby {side} strana bola hore.
+    to: Potom sa kocka otočí tak, aby strana na {side} bola hore.
+    reason: The phrase '{side} strana' in 'Potom sa kocka otočí tak, aby {side} strana bola hore.' causes
+      a grammatical error when substituted, e.g., 'prednej strana' — 'prednej' is genitive/locative, 'strana'
+      is nominative. This creates a case mismatch. The correct form should use either 'strana na {side}'
+      or rephrase to avoid agreement, such as using a preposition. The current form is ungrammatical in
+      Slovak.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[2]
+    from: Následne sa kocka otočí tak, že {side} strana je teraz hore.
+    to: Následne sa kocka otočí tak, že strana na {side} je teraz hore.
+    reason: 'Same issue as rotations[1]: ''{side} strana'' in ''Následne sa kocka otočí tak, že {side}
+      strana je teraz hore.'' leads to ungrammatical constructions like ''prednej strana'' — mismatched
+      case. The adjective form ''prednej'' requires a noun in the same case and gender, but ''strana''
+      remains in nominative. This is incorrect Slovak.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[3]
+    from: Teraz sa kocka otočí tak, aby {side} strana bola hore.
+    to: Teraz sa kocka otočí tak, aby strana na {side} bola hore.
+    reason: 'Same problem: ''Teraz sa kocka otočí tak, aby {side} strana bola hore.'' results in incorrect
+      forms like ''ľavej strana''. The adjective ''ľavej'' is in locative/genitive, but ''strana'' is
+      in nominative. This case disagreement makes the sentence ungrammatical.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: Ďalej sa {side} strana otočí tak, aby bola hore.
+    to: Ďalej sa kocka otočí tak, aby strana na {side} bola hore.
+    reason: '''Ďalej sa {side} strana otočí tak, aby bola hore.'' — here, ''{side} strana'' again causes
+      case disagreement (e.g., ''prednej strana''). Additionally, it is the side of the cube that is rotated,
+      not the side itself rotating. The phrasing ''sa {side} strana otočí'' incorrectly suggests the side
+      itself rotates independently, which is unnatural. The subject should be ''kocka'', not the side.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question
+    from: Aká farba je teraz na {side} strane kocky?
+    to: Aká farba je teraz na strane na {side}?
+    reason: '''Aká farba je teraz na {side} strane kocky?'' — while grammatically possible, the phrase
+      ''na {side} strane'' expects the locative case, and the provided side values (e.g., ''prednej'',
+      ''ľavej'') are already in locative, so this would be correct. However, the issue is redundancy:
+      ''strane'' is already implied by the context. But more importantly, the placeholder {side} is used
+      in the form ''prednej'', which is correct for locative, so this might be acceptable. However, the
+      construction ''na {side} strane'' with {side} being an adjective like ''prednej'' leads to tautology
+      — ''na prednej strane'' means ''on the front side'', so using ''prednej'' as a slot value works
+      only if it''s an adjective. But since the slot values are adjectives in locative case, and ''strane''
+      is also in locative, the grammar is actually correct here. Therefore, this should be ''ok'': true.
+      Correction: after reevaluation, the grammar is correct and natural. So: {''ok'': true}'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: side_line
+    from: '- strana na {side}: {color}'
+    to: '- {side} strana: {color}'
+    reason: 'The phrase ''strana na {side}: {color}'' uses ''na'' which means ''on'' and creates an unnatural
+      construction in Slovak. The correct and natural way to indicate a side''s color would be ''strana
+      {side} je {color}'' or ''strana smerujúca k {side}: {color}'' if specifying direction. The example
+      ''- strana na prednej: červená'' is ungrammatical because ''na prednej'' (on the front) incorrectly
+      uses locative case and preposition; it should be ''predná strana: červená'' or similar. The structure
+      breaks case agreement and does not reflect standard Slovak usage.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question
+    from: Aká farba je teraz na strane na {side}?
+    to: Aká farba je teraz na {side} strane?
+    reason: 'The phrase ''Aká farba je teraz na strane na {side}?'' contains a redundant and ungrammatical
+      double preposition: ''na strane na {side}''. This translates literally as ''on the side on {side}'',
+      which is incorrect. The correct phrasing should be ''Aká farba je teraz na {side} strane?'' or ''Aká
+      je farba strany na {side}?'', depending on intended emphasis. With the example ''Aká farba je teraz
+      na strane na prednej?'', the repeated ''na'' creates a syntactic error and sounds unnatural in Slovak.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: sides.right
+    from: pravej
+    to: pravá
+    reason: The word 'pravej' is the genitive or locative feminine singular form of 'pravá', but 'strana'
+      is feminine, so while grammatically possible, 'pravej' as a standalone label for 'right' is not
+      a proper noun form. The correct base form for the side name should be 'pravá' (nominative) to match
+      the expected naming convention (like 'ľavá', 'predná', etc.). Using 'pravej' implies a declined
+      form, which will cause case mismatches when inserted into sentences. It should be 'pravá' to allow
+      proper inflection in context.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 3
+intro: 'Kocka má:'
+side_line: '- {side} strana: {color}'
+rotations:
+- Kocka sa otočí tak, že strana, ktorá bola predtým na {side}, je teraz hore.
+- Potom sa kocka otočí tak, aby strana na {side} bola hore.
+- Následne sa kocka otočí tak, že strana na {side} je teraz hore.
+- Teraz sa kocka otočí tak, aby strana na {side} bola hore.
+- Ďalej sa kocka otočí tak, aby strana na {side} bola hore.
+question: Aká farba je teraz na {side} strane?
+answer_instruction: Uveďte iba názov farby v základnom tvare, ako je uvedený v zozname.
+colors:
+  red: červená
+  green: zelená
+  blue: modrá
+  yellow: žltá
+  white: biela
+  orange: oranžová
+  purple: fialová
+  pink: ružová
+  brown: hnedá
+  gray: sivá
+  cyan: tyrkysová
+  magenta: purpurová
+  gold: zlatá
+  silver: strieborná
+  indigo: indigová
+  violet: fialová
+sides:
+  top: vrchnej
+  right: pravá
+  front: prednej
+  left: ľavej
+  back: zadnej
+  bottom: spodnej

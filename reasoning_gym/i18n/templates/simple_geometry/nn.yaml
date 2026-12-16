@@ -1,0 +1,121 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: 'The phrase ''desse {n_minus_1, plural, one {# første indre vinkelen} other
+      {# første indre vinklane}}'' is unnatural and ungrammatical in Norwegian Nynorsk. The construction
+      ''desse # første indre vinklane'' (with ''desse'' + plural) conflicts with the singular form in
+      the one-case, leading to inconsistency. In the singular case (n_minus_1=1), it produces ''desse
+      1 første indre vinkelen'', which mixes plural demonstrative ''desse'' with singular noun — a clear
+      agreement error. This is evident in the first example if n_minus_1 were 1 (though examples show
+      n_minus_1=2,4,5). The structure fails for n_minus_1=1.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Gitt ein konvekst mangekant med {n_sides, plural, one {# side} other {# sider}}, er dei {n_minus_1,
+      plural, one {# første indre vinkelen} other {# første indre vinklane}}: {angle_list}. Kva er målet
+      på den attverande indre vinkelen (i grader)?Return berre vinkelen som svaret ditt.Gi ikkje einingane
+      i svaret ditt.'
+    to: 'Gitt ein konveks mangekant med {n_sides, plural, one {# side} other {# sider}}, måler dei {n_minus_1,
+      plural, one {# første indre vinkelen} other {# første indre vinklane}}: {angle_list}. Kva er målet
+      på den gjenverande indre vinkelen (i grader)?Return berre vinkelen som svaret ditt. Gi ikkje einingane
+      i svaret ditt.'
+    reason: '"konvekst mangekant" should be "konveks mangekant" (neuter form required after ''ein'') —
+      the adjective ''konvekst'' is incorrectly inflected; it must be ''konveks'' to agree with ''mangekant''
+      (common gender). Also, ''attverande'' is archaic or poetic; ''gjenverande'' or ''siste'' would be
+      more natural in this context. The phrase ''er dei ... vinklane: {angle_list}'' creates a sentence
+      fragment rather than a complete clause; it should be rephrased for grammatical correctness.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Eit konvekst mangekant har {n_sides, plural, one {# side} other {# sider}}. Måla på dei {n_minus_1,
+      plural, one {# første indre vinkelen} other {# første indre vinklane}} er: {angle_list}. Finn målet
+      på den siste indre vinkelen.Return berre vinkelen som svaret ditt.Gi ikkje einingane i svaret ditt.'
+    to: 'Eit konveks mangekant har {n_sides, plural, one {# side} other {# sider}}. Dei {n_minus_1, plural,
+      one {# første indre vinkelen} other {# første indre vinklane}} måler: {angle_list}. Finn målet på
+      den siste indre vinkelen. Return berre vinkelen som svaret ditt. Gi ikkje einingane i svaret ditt.'
+    reason: '"Eit konvekst mangekant" — same error as in [0]: should be ''konveks mangekant'' (adjective
+      agreement). ''Måla på dei ...'' is grammatically acceptable but slightly awkward; better would be
+      ''Dei første ... vinklane måler''. However, the main issue remains the incorrect adjective form
+      ''konvekst'', which makes the phrase ungrammatical in Norwegian Nynorsk.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Ta for deg ein konveks {n_sides}-kant der dei {n_minus_1, plural, one {# første indre vinkelen}
+      other {# første indre vinklane}} er: {angle_list}. Bestem målet på den attverande vinkelen.Return
+      berre vinkelen som svaret ditt.Gi ikkje einingane i svaret ditt.'
+    to: 'Ta for deg ein konveks {n_sides}-kant der dei {n_minus_1, plural, one {# første indre vinkelen}
+      other {# første indre vinklane}} er: {angle_list}. Bestem målet på den gjenverande indre vinkelen.
+      Return berre vinkelen som svaret ditt. Gi ikkje einingane i svaret ditt.'
+    reason: '"konveks {n_sides}-kant" is correct (adjective agrees with common gender), and ''Ta for deg''
+      is a natural imperative equivalent to ''Consider''. However, ''den attverande vinkelen'' uses ''attverande'',
+      which is archaic and not standard in mathematical contexts; ''gjenverande'' or ''siste'' would be
+      clearer and more natural. Also, ''vinkelen'' drops ''indre'', which was present in the source (''interior
+      angle''); this loses precision, since ''vinkel'' alone could mean any angle. The original specifies
+      ''interior angle'', so omitting ''indre'' changes the meaning slightly and reduces clarity.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Gitt ein konveks mangekant med {n_sides, plural, one {# side} other {# sider}}, måler dei {n_minus_1,
+      plural, one {# første indre vinkelen} other {# første indre vinklane}}: {angle_list}. Kva er målet
+      på den gjenverande indre vinkelen (i grader)?Return berre vinkelen som svaret ditt. Gi ikkje einingane
+      i svaret ditt.'
+    to: 'Ein konveks mangekant med {n_sides, plural, one {# side} other {# sider}} har desse {n_minus_1,
+      plural, one {# første indre vinkelen} other {# første indre vinklane}}: {angle_list}. Kva er målet
+      på den gjenverande indre vinkelen (i grader)?Return berre vinkelen som svaret ditt.Do not give the
+      units in your answer.'
+    reason: 'The phrase ''måler dei {n_minus_1, plural, one {# første indre vinkelen} other {# første
+      indre vinklane}}: {angle_list}'' is unnatural. It says ''the first ... interior angles measure:
+      ...'', which is awkward because the verb ''måler'' (measure) is attached to the subject ''vinklane''
+      (angles), implying the angles are doing the measuring. This should be rephrased to something like
+      ''har mål'' or ''som er'' to correctly attribute the values to the angles. Also, ''gitt ein konveks
+      mangekant med 3 sider'' uses ''sider'' correctly, but the construction ''med {n_sides} sider'' with
+      plural is fine; however, the overall sentence structure is slightly stilted. The examples show correct
+      agreement, but the core issue is semantic: ''måler'' is used incorrectly here.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: 'Eit konveks mangekant har {n_sides, plural, one {# side} other {# sider}}. Dei {n_minus_1,
+      plural, one {# første indre vinkelen} other {# første indre vinklane}} måler: {angle_list}. Finn
+      målet på den siste indre vinkelen. Return berre vinkelen som svaret ditt. Gi ikkje einingane i svaret
+      ditt.'
+    to: 'Ein konveks mangekant har {n_sides, plural, one {# side} other {# sider}}. Dei {n_minus_1, plural,
+      one {# første indre vinkelen} other {# første indre vinklane}} er: {angle_list}. Finn målet på den
+      siste indre vinkelen.Return berre vinkelen som svaret ditt.Do not give the units in your answer.'
+    reason: 'The noun phrase ''Eit konveks mangekant'' is grammatically incorrect. ''Mangekant'' is a
+      common gender noun in Norwegian Nynorsk, so it should be ''Ein konveks mangekant'', not ''Eit''.
+      This is a clear grammatical error. The rest of the sentence is otherwise acceptable, but this mistake
+      makes the draft incorrect. The examples repeat the same error: ''Eit konveks mangekant har 3 sider''
+      should be ''Ein konveks mangekant har 3 sider''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Ein konveks mangekant med {n_sides, plural, one {# side} other {# sider}} har desse {n_minus_1, plural,
+  one {# første indre vinkelen} other {# første indre vinklane}}: {angle_list}. Kva er målet på den gjenverande
+  indre vinkelen (i grader)?Return berre vinkelen som svaret ditt.Do not give the units in your answer.'
+- 'Ein konveks mangekant har {n_sides, plural, one {# side} other {# sider}}. Dei {n_minus_1, plural,
+  one {# første indre vinkelen} other {# første indre vinklane}} er: {angle_list}. Finn målet på den siste
+  indre vinkelen.Return berre vinkelen som svaret ditt.Do not give the units in your answer.'
+- 'Ta for deg ein konveks {n_sides}-kant der dei {n_minus_1, plural, one {# første indre vinkelen} other
+  {# første indre vinklane}} er: {angle_list}. Bestem målet på den gjenverande indre vinkelen. Return
+  berre vinkelen som svaret ditt. Gi ikkje einingane i svaret ditt.'

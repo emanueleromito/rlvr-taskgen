@@ -1,0 +1,76 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'avec un arrondi au supérieur en cas de demi' incorrectly translates
+      'rounding half up' as 'rounding up in case of a half', which is ambiguous and not the standard way
+      to express 'rounding half up' in French. The correct and standard term is 'arrondi à la décimale
+      la plus proche, en arrondissant vers le haut en cas de 5'. Additionally, 'arrondi au supérieur'
+      typically means 'rounding up' (ceiling), which is misleading here. This could confuse the solver
+      about the rounding rule. Furthermore, 'en cas de demi' is unnatural and imprecise in this context.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Veuillez résoudre ce problème en arrondissant à un maximum de {precision, plural, one {# chiffre
+      significatif} other {# chiffres significatifs}}, avec un arrondi au plus proche (au supérieur en
+      cas d''égalité). Répondez uniquement par la valeur finale, en utilisant une virgule comme séparateur
+      décimal.
+
+      {problem}'
+    to: 'Veuillez résoudre ce problème en arrondissant à un maximum de {precision, plural, one {# chiffre
+      significatif} other {# chiffres significatifs}}, avec un arrondi au plus proche (au supérieur en
+      cas d''égalité). Répondez uniquement par la valeur finale, en utilisant un point comme séparateur
+      décimal.
+
+      {problem}'
+    reason: The French draft incorrectly specifies 'en utilisant une virgule comme séparateur décimal'
+      (using a comma as decimal separator), which contradicts the requirement that 'the answer uses a
+      decimal point' and 'Numbers keep the English notation (decimal point, no thousands separators)'.
+      This creates a direct conflict with the task instructions. Additionally, the back-translation confirms
+      the error by rendering 'comma' instead of 'point'.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Veuillez résoudre ce problème en arrondissant à un maximum de {precision, plural, one {# chiffre
+      significatif} other {# chiffres significatifs}}, avec un arrondi au plus proche (au supérieur en
+      cas d''égalité). Répondez uniquement par la valeur finale, en utilisant un point comme séparateur
+      décimal.
+
+      {problem}'
+    to: 'Veuillez résoudre ce problème en arrondissant à un maximum de {precision, plural, one {# chiffre
+      significatif} other {# chiffres significatifs}}, avec un arrondi au supérieur en cas de demi (arrondi
+      arithmétique). Répondez uniquement par la valeur finale, en utilisant un point décimal.
+
+      {problem}'
+    reason: 'The phrase ''avec un arrondi au plus proche (au supérieur en cas d\''égalité)'' incorrectly
+      translates ''rounding up from the half''. The original English specifies a clear rule: round half
+      up. The French version instead says ''round to the nearest, up in case of a tie'', which is not
+      the same as ''rounding up from the half'' and may confuse the rounding method. Additionally, ''au
+      supérieur en cas d''égalité'' is an awkward and unnatural way to express ''round half up'' in French;
+      the standard term would be ''arrondi arithmétique'' or more precisely ''arrondi au supérieur en
+      cas de 5''. The instruction should clearly and correctly convey ''round half up'', not a general
+      ''nearest with ties up'' phrasing.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Veuillez résoudre ce problème en arrondissant à un maximum de {precision, plural,
+  one {# chiffre significatif} other {# chiffres significatifs}}, avec un arrondi au supérieur en cas
+  de demi (arrondi arithmétique). Répondez uniquement par la valeur finale, en utilisant un point décimal.
+
+  {problem}'

@@ -1,0 +1,523 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    count_business_days_templates[0]: 'The French draft uses ''du {start_weekday} {start_day} {start_month}''
+      which is incorrect because {start_weekday} is in English (e.g., ''Sunday'') and should not be declined
+      in French. The correct phrasing should use ''le'' before the weekday, but since {start_weekday}
+      is an English name (e.g., ''Sunday''), it breaks agreement and natural French. Example: ''du Sunday
+      27 February'' is ungrammatical in French.'
+    count_business_days_templates[1]: 'Same issue: ''du {start_weekday} {start_day} {start_month}'' is
+      ungrammatical when {start_weekday} is an English name like ''Sunday''. In French, you cannot say
+      ''du Sunday'' — this creates a gender/number agreement error and unnatural phrasing. The structure
+      assumes a French weekday name, but the placeholder inserts an English one.'
+    count_business_days_templates[2]: 'The phrase ''le {start_weekday}'' is used, but {start_weekday}
+      is an English weekday name (e.g., ''Sunday''), so ''le Sunday'' is incorrect in French. French requires
+      proper noun-adjective agreement, and inserting an English word breaks grammar. Example: ''le Sunday
+      27 February'' is not valid French.'
+    count_days_templates[0]: 'The phrase ''du {start_weekday}'' is used with an English weekday name like
+      ''Fridays'', leading to ungrammatical French: ''du Fridays'' is incorrect. The structure assumes
+      a French plural noun, but {weekday_plural} is in English.'
+    count_days_templates[1]: The phrase 'le nombre de {weekday}' where {weekday} is an English name like
+      'Tuesday' results in 'le nombre de Tuesday', which is ungrammatical in French. French does not use
+      English nouns directly in this way without quotation or special formatting.
+    count_days_templates[2]: 'The phrase ''{weekday} a-t-il lieu'' uses an English weekday (e.g., ''Tuesday'')
+      as the subject, resulting in ungrammatical French: ''Tuesday a-t-il lieu'' is incorrect syntax and
+      agreement. The placeholder should be a French word for the weekday to be grammatical.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: leap_year_note, offset_backward_templates[0], offset_backward_templates[1],
+    offset_backward_templates[2], offset_forward_templates[0], offset_forward_templates[1], offset_forward_templates[2],
+    weekday_of_date_templates[0], weekday_of_date_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[0]
+    from: Répondez avec le nom du jour de la semaine (par exemple, Monday, Tuesday, etc.).
+    to: Répondez avec le nom du jour de la semaine en anglais (par exemple, Monday, Tuesday, etc.).
+    reason: The instruction says to answer with the English weekday name (e.g., Monday, Tuesday), but
+      the French draft does not specify that the answer must be in English. It says 'le nom du jour de
+      la semaine' without mentioning English names, which could lead the solver to answer in French. This
+      mismatches the scorer's expectation.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[1]
+    from: Indiquez le nom complet du jour de la semaine.
+    to: Indiquez le nom complet du jour de la semaine en anglais.
+    reason: The French draft 'le nom complet du jour de la semaine' does not specify that the answer must
+      be in English. The solver might respond in French (e.g., 'Lundi'), but the scorer expects 'Monday'.
+      This creates a mismatch.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[2]
+    from: Précisez le jour de la semaine (Monday à Sunday).
+    to: Précisez le jour de la semaine en anglais (Monday à Sunday).
+    reason: Although the template includes 'Monday à Sunday', it does not explicitly state that the answer
+      must be given in English. The French phrasing allows for interpretation that the weekday name in
+      French is acceptable, which contradicts the scorer requirement.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[3]
+    from: Donnez le nom complet du jour de la semaine.
+    to: Donnez le nom complet du jour de la semaine en anglais.
+    reason: The phrase 'le nom complet du jour de la semaine' does not specify English names. The solver
+      may use French names, but the scorer expects English (e.g., 'Monday').
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[4]
+    from: Répondez uniquement avec le nom du jour de la semaine.
+    to: Répondez uniquement avec le nom du jour de la semaine en anglais.
+    reason: The instruction 'uniquement avec le nom du jour de la semaine' does not clarify that the name
+      must be in English. This could lead to French responses, which the scorer will reject.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[5]
+    from: Écrivez le nom complet du jour de la semaine.
+    to: Écrivez le nom complet du jour de la semaine en anglais.
+    reason: The French version 'le nom complet du jour de la semaine' does not specify that the name must
+      be in English. This risks the solver answering in French.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[6]
+    from: Répondez avec le jour de la semaine (Monday-Sunday).
+    to: Répondez avec le jour de la semaine en anglais (Monday-Sunday).
+    reason: While 'Monday-Sunday' is included, the instruction does not explicitly require the answer
+      to be in English. The solver might still respond in French.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[7]
+    from: Répondez en utilisant le nom complet du jour de la semaine.
+    to: Répondez en utilisant le nom complet du jour de la semaine en anglais.
+    reason: The phrase 'en utilisant le nom complet du jour de la semaine' lacks specification that the
+      name must be in English. This could result in French weekday names.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[8]
+    from: Nommez le jour de la semaine en entier.
+    to: Nommez le jour de la semaine en entier en anglais.
+    reason: The instruction 'en entier' refers to full form but does not specify English. The solver may
+      use French names.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_forward_templates[0]
+    from: 'Si aujourd’hui est {weekday}, le {day} {month} {year}, quel jour de la semaine sera-t-il dans
+      {offset, plural, one {# jour} other {# jours}} ? '
+    to: 'Si aujourd’hui est {weekday}, {day} {month} {year}, quel jour de la semaine sera-t-il dans {offset,
+      plural, one {# jour} other {# jours}} ? '
+    reason: The French draft uses 'le {day} {month} {year}' which is incorrect. The correct format should
+      be '{day} {month} {year}' without 'le' when the day is a number. For example, '5 April 2022' should
+      not be preceded by 'le' in French when the day is given numerically at the start. This leads to
+      ungrammatical French.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_forward_templates[1]
+    from: 'En partant de {weekday}, le {day} {month} {year}, quel jour de la semaine tombera après {offset,
+      plural, one {# jour} other {# jours}} ? '
+    to: 'En partant de {weekday}, {day} {month} {year}, quel jour de la semaine tombera après {offset,
+      plural, one {# jour} other {# jours}} ? '
+    reason: 'Same issue: ''le {day} {month} {year}'' is ungrammatical. In French, dates written with the
+      day first do not take ''le'' before the day number. It should be ''{day} {month} {year}''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_forward_templates[2]
+    from: 'Comptez {offset, plural, one {# jour} other {# jours}} à partir de {weekday}, le {day} {month}
+      {year} – quel est le jour de la semaine ? '
+    to: 'Comptez {offset, plural, one {# jour} other {# jours}} à partir de {weekday}, {day} {month} {year}
+      – quel est le jour de la semaine ? '
+    reason: Incorrect use of 'le {day} {month} {year}' — 'le' should not precede a numerical day in this
+      construction. This makes the sentence ungrammatical.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_backward_templates[0]
+    from: 'Si aujourd’hui est {weekday}, le {day} {month} {year}, quel jour de la semaine était-ce {offset,
+      plural, one {il y a # jour} other {il y a # jours}} ? '
+    to: 'Si aujourd’hui est {weekday}, {day} {month} {year}, quel jour de la semaine était-ce {offset,
+      plural, one {il y a # jour} other {il y a # jours}} ? '
+    reason: 'Incorrect article usage: ''le {day} {month} {year}'' is ungrammatical. In French, when stating
+      a date with the day first numerically, no article is used before the day.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_backward_templates[1]
+    from: 'En partant de {weekday}, le {day} {month} {year}, quel jour de la semaine était-ce {offset,
+      plural, one {# jour} other {# jours}} avant ? '
+    to: 'En partant de {weekday}, {day} {month} {year}, quel jour de la semaine était-ce {offset, plural,
+      one {# jour} other {# jours}} avant ? '
+    reason: 'Same grammatical error: ''le {day} {month} {year}'' should be ''{day} {month} {year}'' without
+      ''le''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_backward_templates[2]
+    from: 'Comptez {offset, plural, one {# jour} other {# jours}} en arrière à partir de {weekday}, le
+      {day} {month} {year} – quel est le jour de la semaine ? '
+    to: 'Comptez {offset, plural, one {# jour} other {# jours}} en arrière à partir de {weekday}, {day}
+      {month} {year} – quel est le jour de la semaine ? '
+    reason: 'Incorrect: ''le {day} {month} {year}'' — ''le'' must not be used before a numerical day in
+      this context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: weekday_of_date_templates[0]
+    from: Quel jour de la semaine était le {day} {month} {year} ?
+    to: Quel jour de la semaine était le {month} {day}, {year} ?
+    reason: The French draft uses 'le {day} {month} {year}' — but when the day is a number, French does
+      not use 'le' before it in this construction. It should be 'le {month} {day}, {year}' or '{day} {month}
+      {year}' without article. As written, it's ungrammatical.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: weekday_of_date_templates[1]
+    from: Quel jour de la semaine tombait le {day} {month} {year} ?
+    to: Quel jour de la semaine tombait le {month} {day}, {year} ?
+    reason: 'Same issue: ''le {day} {month} {year}'' incorrectly uses ''le'' before a numerical day. This
+      is ungrammatical in French.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_days_templates[0]
+    from: 'Combien de {weekday_plural} y a-t-il du {start_weekday} {start_day} {start_month} {year} au
+      {end_weekday} {end_day} {end_month} {year} (les deux dates incluses) ? '
+    to: 'Combien de {weekday_plural} y a-t-il du {start_day} {start_month} {year} au {end_day} {end_month}
+      {year} (les deux dates incluses) ? '
+    reason: 'Incorrect date format: ''du {start_weekday} {start_day} {start_month} {year}'' — in French,
+      when listing a full date with the day number first, no article should be used before the day. However,
+      the structure ''du Sunday 27 February'' mixes English weekday with French article, which is inconsistent.
+      The weekday should be in French or the construction adapted. But more importantly, the format is
+      ungrammatical because French dates do not use articles before the weekday in this way. It should
+      be ''du {start_day} {start_month}'' without weekday or with proper integration. Including the weekday
+      in English while using French grammar makes it unnatural.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_days_templates[1]
+    from: 'Comptez le nombre de {weekday} du {start_weekday} {start_day} {start_month} au {end_weekday}
+      {end_day} {end_month} {year} (en incluant les deux dates). '
+    to: 'Comptez le nombre de {weekday} du {start_day} {start_month} au {end_day} {end_month} {year} (en
+      incluant les deux dates). '
+    reason: 'Same issue: ''du {start_weekday} {start_day} {start_month}'' — mixing English weekday names
+      with French grammar and article usage results in an unnatural and ungrammatical construction. The
+      weekday should either be in French or omitted for correctness.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_days_templates[2]
+    from: 'Entre le {start_weekday} {start_day} {start_month} {year} et le {end_weekday} {end_day} {end_month}
+      {year} (en comptant les deux dates), combien de fois {weekday} a-t-il lieu ? '
+    to: 'Entre le {start_day} {start_month} {year} et le {end_day} {end_month} {year} (en comptant les
+      deux dates), combien de fois {weekday} a-t-il lieu ? '
+    reason: The phrase 'Entre le {start_weekday} {start_day} {start_month} {year}' incorrectly uses 'le'
+      before an English weekday and numerical day. This is ungrammatical in French. The structure does
+      not conform to French date expression norms.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_business_days_templates[0]
+    from: 'Combien de jours ouvrés (du lundi au vendredi) y a-t-il du {start_weekday} {start_day} {start_month}
+      {year} au {end_weekday} {end_day} {end_month} {year} (les deux dates incluses) ? '
+    to: 'Combien de jours ouvrés (du lundi au vendredi) y a-t-il du {start_day} {start_month} {year} au
+      {end_day} {end_month} {year} (les deux dates incluses) ? '
+    reason: 'Same grammatical error: ''du {start_weekday} {start_day} {start_month} {year}'' — mixing
+      English weekday names with French articles and word order results in an unnatural and incorrect
+      construction.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_business_days_templates[1]
+    from: 'Comptez le nombre de jours de la semaine (hors week-end) du {start_weekday} {start_day} {start_month}
+      au {end_weekday} {end_day} {end_month} {year} (en incluant les deux dates). '
+    to: 'Comptez le nombre de jours de la semaine (hors week-end) du {start_day} {start_month} au {end_day}
+      {end_month} {year} (en incluant les deux dates). '
+    reason: 'Incorrect structure: ''du {start_weekday} {start_day} {start_month}'' — should not use French
+      articles with English weekday names. Unnatural and ungrammatical.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_business_days_templates[2]
+    from: 'Entre le {start_weekday} {start_day} {start_month} {year} et le {end_weekday} {end_day} {end_month}
+      {year} (en comptant les deux dates), quel est le nombre total de jours ouvrés (du lundi au vendredi)
+      ? '
+    to: 'Entre le {start_day} {start_month} {year} et le {end_day} {end_month} {year} (en comptant les
+      deux dates), quel est le nombre total de jours ouvrés (du lundi au vendredi) ? '
+    reason: The phrase 'Entre le {start_weekday} {start_day} {start_month} {year}' is ungrammatical due
+      to mixing English weekday names with French articles and syntax.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_business_days_templates[0]
+    from: 'Combien de jours ouvrés (du lundi au vendredi) y a-t-il du {start_day} {start_month} {year}
+      au {end_day} {end_month} {year} (les deux dates incluses) ? '
+    to: 'Combien de jours ouvrés (du lundi au vendredi) y a-t-il du {start_weekday} {start_day} {start_month}
+      {year} au {end_weekday} {end_day} {end_month} {year} (les deux dates incluses) ? '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'year'] != English ['end_day',
+      'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_business_days_templates[1]
+    from: 'Comptez le nombre de jours de la semaine (hors week-end) du {start_day} {start_month} au {end_day}
+      {end_month} {year} (en incluant les deux dates). '
+    to: 'Comptez le nombre de jours de la semaine (hors week-end) du {start_weekday} {start_day} {start_month}
+      au {end_weekday} {end_day} {end_month} {year} (en incluant les deux dates). '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'year'] != English ['end_day',
+      'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_business_days_templates[2]
+    from: 'Entre le {start_day} {start_month} {year} et le {end_day} {end_month} {year} (en comptant les
+      deux dates), quel est le nombre total de jours ouvrés (du lundi au vendredi) ? '
+    to: 'Entre le {start_weekday} {start_day} {start_month} {year} et le {end_weekday} {end_day} {end_month}
+      {year} (en comptant les deux dates), quel est le nombre total de jours ouvrés (du lundi au vendredi)
+      ? '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'year'] != English ['end_day',
+      'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_days_templates[0]
+    from: 'Combien de {weekday_plural} y a-t-il du {start_day} {start_month} {year} au {end_day} {end_month}
+      {year} (les deux dates incluses) ? '
+    to: 'Combien de {weekday_plural} y a-t-il du {start_weekday} {start_day} {start_month} {year} au {end_weekday}
+      {end_day} {end_month} {year} (les deux dates incluses) ? '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'weekday_plural', 'year']
+      != English ['end_day', 'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday',
+      'weekday_plural', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_days_templates[1]
+    from: 'Comptez le nombre de {weekday} du {start_day} {start_month} au {end_day} {end_month} {year}
+      (en incluant les deux dates). '
+    to: 'Comptez le nombre de {weekday} du {start_weekday} {start_day} {start_month} au {end_weekday}
+      {end_day} {end_month} {year} (en incluant les deux dates). '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'weekday', 'year'] != English
+      ['end_day', 'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday', 'weekday',
+      'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_days_templates[2]
+    from: 'Entre le {start_day} {start_month} {year} et le {end_day} {end_month} {year} (en comptant les
+      deux dates), combien de fois {weekday} a-t-il lieu ? '
+    to: 'Entre le {start_weekday} {start_day} {start_month} {year} et le {end_weekday} {end_day} {end_month}
+      {year} (en comptant les deux dates), combien de fois {weekday} a-t-il lieu ? '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'weekday', 'year'] != English
+      ['end_day', 'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday', 'weekday',
+      'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[0]
+    from: Répondez avec le nom du jour de la semaine en anglais (par exemple, Monday, Tuesday, etc.).
+    to: Répondez avec le nom du jour de la semaine (par exemple, Monday, Tuesday, etc.).
+    reason: The French draft adds 'en anglais' which is not in the English source, and the instruction
+      should only specify to answer with the weekday name without specifying the language, as the scorer
+      expects English anyway. Adding 'en anglais' might confuse the student into thinking they need to
+      write in English, which is redundant and not part of the original task.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[1]
+    from: Indiquez le nom complet du jour de la semaine en anglais.
+    to: Indiquez le nom complet du jour de la semaine.
+    reason: The French draft adds 'en anglais' which is not in the English source. The original does not
+      specify language, and adding it introduces unnecessary and potentially confusing information.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[2]
+    from: Précisez le jour de la semaine en anglais (Monday à Sunday).
+    to: Précisez le jour de la semaine (Monday à Sunday).
+    reason: The French draft adds 'en anglais' and uses 'à' instead of a dash or 'through'; 'Monday à
+      Sunday' is not standard French punctuation or phrasing for ranges. The addition of 'en anglais'
+      is not in the original and is problematic for the same reason.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[3]
+    from: Donnez le nom complet du jour de la semaine en anglais.
+    to: Donnez le nom complet du jour de la semaine.
+    reason: The French draft adds 'en anglais', which is not in the English source. This addition is not
+      justified and may mislead the student.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[4]
+    from: Répondez uniquement avec le nom du jour de la semaine en anglais.
+    to: Répondez uniquement avec le nom du jour de la semaine.
+    reason: The French draft adds 'en anglais', which is not in the original instruction. This is an extraneous
+      addition and could confuse the student.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[5]
+    from: Écrivez le nom complet du jour de la semaine en anglais.
+    to: Écrivez le nom complet du jour de la semaine.
+    reason: The French draft adds 'en anglais', which is not in the English source. This addition is not
+      present in the original and should not be included.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[6]
+    from: Répondez avec le jour de la semaine en anglais (Monday-Sunday).
+    to: Répondez avec le jour de la semaine (Monday-Sunday).
+    reason: The French draft adds 'en anglais', which is not in the English source. This is an incorrect
+      addition.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[7]
+    from: Répondez en utilisant le nom complet du jour de la semaine en anglais.
+    to: Répondez en utilisant le nom complet du jour de la semaine.
+    reason: The French draft adds 'en anglais', which is not in the original. This is an unjustified addition.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[8]
+    from: Nommez le jour de la semaine en entier en anglais.
+    to: Nommez le jour de la semaine en entier.
+    reason: The French draft adds 'en anglais' and uses 'en entier' which is less natural than 'en entier'
+      alone but the main issue is 'en anglais' which is not in the source and should not be there.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: leap_year_note
+    from: Répondez par Yes ou No.
+    to: Répondez par les mots anglais Yes ou No.
+    reason: The French draft uses 'Yes ou No' which are English words; the instruction should say to answer
+      with the English words 'Yes' or 'No', but as written, it just says 'Yes ou No' without clarifying
+      that these are English terms. However, since the scorer expects exactly 'Yes' or 'No', and the instruction
+      uses them directly, this might be acceptable. But to be precise and clear, it should say something
+      like 'Répondez par les mots anglais Yes ou No' to match the requirement that the student knows to
+      use English. As it stands, it's ambiguous. Thus, it fails because it doesn't explicitly state that
+      the answer must be in English words, even though the words themselves are English.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 6
+weekday_names:
+- Lundi
+- Mardi
+- Mercredi
+- Jeudi
+- Vendredi
+- Samedi
+- Dimanche
+weekday_names_plural:
+- Lundis
+- Mardis
+- Mercredis
+- Jeudis
+- Vendredis
+- Samedis
+- Dimanches
+month_names:
+- Janvier
+- Février
+- Mars
+- Avril
+- Mai
+- Juin
+- Juillet
+- Août
+- Septembre
+- Octobre
+- Novembre
+- Décembre
+ordinal_names:
+- premier
+- deuxième
+- troisième
+- quatrième
+- dernier
+day_question_templates:
+- Répondez avec le nom du jour de la semaine (par exemple, Monday, Tuesday, etc.).
+- Indiquez le nom complet du jour de la semaine.
+- Précisez le jour de la semaine (Monday à Sunday).
+- Donnez le nom complet du jour de la semaine.
+- Répondez uniquement avec le nom du jour de la semaine.
+- Écrivez le nom complet du jour de la semaine.
+- Répondez avec le jour de la semaine (Monday-Sunday).
+- Répondez en utilisant le nom complet du jour de la semaine.
+- Nommez le jour de la semaine en entier.
+count_question_templates:
+- Répondez avec un nombre.
+- Donnez le nombre.
+- Répondez uniquement par le nombre.
+- Écrivez le nombre total.
+- Donnez le nombre sous forme numérique.
+- Indiquez la quantité par un nombre.
+- Répondez avec la valeur numérique.
+- Exprimez votre réponse par un nombre.
+offset_forward_templates:
+- 'Si aujourd’hui est {weekday}, {day} {month} {year}, quel jour de la semaine sera-t-il dans {offset,
+  plural, one {# jour} other {# jours}} ? '
+- 'En partant de {weekday}, {day} {month} {year}, quel jour de la semaine tombera après {offset, plural,
+  one {# jour} other {# jours}} ? '
+- 'Comptez {offset, plural, one {# jour} other {# jours}} à partir de {weekday}, {day} {month} {year}
+  – quel est le jour de la semaine ? '
+offset_backward_templates:
+- 'Si aujourd’hui est {weekday}, {day} {month} {year}, quel jour de la semaine était-ce {offset, plural,
+  one {il y a # jour} other {il y a # jours}} ? '
+- 'En partant de {weekday}, {day} {month} {year}, quel jour de la semaine était-ce {offset, plural, one
+  {# jour} other {# jours}} avant ? '
+- 'Comptez {offset, plural, one {# jour} other {# jours}} en arrière à partir de {weekday}, {day} {month}
+  {year} – quel est le jour de la semaine ? '
+weekday_of_date_templates:
+- Quel jour de la semaine était le {month} {day}, {year} ?
+- Quel jour de la semaine tombait le {month} {day}, {year} ?
+- Nommez le jour de la semaine pour la date {date_numeric}.
+first_day_templates:
+- 'Si le premier jour de l’année était un {first_day}, quel jour de la semaine sera le {day} {month} ? '
+- 'Sachant que le 1er janvier tombait un {first_day}, quel jour de la semaine sera le {day} {month} ? '
+- 'Dans une année où le 1er janvier est un {first_day}, nommez le jour de la semaine du {day} {month}. '
+recurring_event_templates:
+- 'Si une réunion est prévue le {ordinal} {weekday} de {month} {year}, à quelle date (jour du mois) a-t-elle
+  lieu ? '
+- 'En {month} {year}, si un événement a lieu le {ordinal} {weekday}, quel est le jour du mois de cet événement
+  ? '
+- 'Déterminez le jour du mois du {ordinal} {weekday} en {month} {year}. '
+recurring_event_note: Répondez par -1 si l’ordinal n’existe pas dans le mois.
+count_days_templates:
+- 'Combien de {weekday_plural} y a-t-il du {start_weekday} {start_day} {start_month} {year} au {end_weekday}
+  {end_day} {end_month} {year} (les deux dates incluses) ? '
+- 'Comptez le nombre de {weekday} du {start_weekday} {start_day} {start_month} au {end_weekday} {end_day}
+  {end_month} {year} (en incluant les deux dates). '
+- 'Entre le {start_weekday} {start_day} {start_month} {year} et le {end_weekday} {end_day} {end_month}
+  {year} (en comptant les deux dates), combien de fois {weekday} a-t-il lieu ? '
+count_business_days_templates:
+- 'Combien de jours ouvrés (du lundi au vendredi) y a-t-il du {start_weekday} {start_day} {start_month}
+  {year} au {end_weekday} {end_day} {end_month} {year} (les deux dates incluses) ? '
+- 'Comptez le nombre de jours de la semaine (hors week-end) du {start_weekday} {start_day} {start_month}
+  au {end_weekday} {end_day} {end_month} {year} (en incluant les deux dates). '
+- 'Entre le {start_weekday} {start_day} {start_month} {year} et le {end_weekday} {end_day} {end_month}
+  {year} (en comptant les deux dates), quel est le nombre total de jours ouvrés (du lundi au vendredi)
+  ? '
+leap_year_templates:
+- 'Déterminez si l’année {year} est une année bissextile. '
+- 'L’année {year} est-elle bissextile ? '
+- 'Dites-moi si l’année {year} est bissextile. '
+leap_year_note: Répondez par les mots anglais Yes ou No.

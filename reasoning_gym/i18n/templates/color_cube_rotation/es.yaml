@@ -1,0 +1,76 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: rotations[4].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: A continuación, se gira el lado {side} para que quede en la parte superior.
+    to: A continuación, se rota el cubo para que el lado {side} quede en la parte superior.
+    reason: '"se gira el lado {side}" implies rotating the side itself, which is physically incorrect.
+      The cube is rotated, not the side. This misrepresents the action and could confuse the solver. Should
+      refer to rotating the cube to position the {side} side on top, not rotating the side.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[4]
+    from: A continuación, se rota el cubo para que el lado {side} quede en la parte superior.
+    to: Luego, el lado {side} se gira para convertirse en la cara superior.
+    reason: The Spanish draft says 'se rota el cubo' (the cube is rotated) rather than rotating the {side}
+      side itself, which changes the meaning. The English original specifies that the {side} side is rotated
+      to become the top face, implying a specific rotation around an axis to bring that side upward. The
+      Spanish version instead describes reorienting the entire cube so that {side} ends up on top, which
+      is a different action. This could mislead the solver about the transformation. Additionally, 'parte
+      superior' is less precise than 'cara superior' in the context of cube faces.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+intro: 'Un cubo tiene:'
+side_line: '- un lado {side} de color {color}'
+rotations:
+- Se gira el cubo de modo que el lado que antes estaba en la posición {side} quede ahora arriba.
+- Luego, el cubo se gira para llevar el lado {side} hacia arriba.
+- Después, el cubo se voltea para que el lado {side} quede en la parte superior.
+- Ahora, el cubo se gira para colocar el lado {side} arriba.
+- Luego, el lado {side} se gira para convertirse en la cara superior.
+question: ¿De qué color es ahora el lado {side} del cubo?
+answer_instruction: Indica únicamente el color como respuesta final, en la forma dada en la lista.
+colors:
+  red: rojo
+  green: verde
+  blue: azul
+  yellow: amarillo
+  white: blanco
+  orange: naranja
+  purple: morado
+  pink: rosa
+  brown: marrón
+  gray: gris
+  cyan: cian
+  magenta: magenta
+  gold: dorado
+  silver: plateado
+  indigo: añil
+  violet: violeta
+sides:
+  top: superior
+  right: derecho
+  front: frontal
+  left: izquierdo
+  back: trasero
+  bottom: inferior

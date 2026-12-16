@@ -1,0 +1,113 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[3], question_templates[4], question_templates[5],
+    question_templates[6], question_templates[7], question_templates[8], question_templates[9].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[3]
+    from: Una reunión comenzó a las {start} y terminó a las {end}. ¿Cuánto duró la reunión? Responde en
+      {format}.
+    to: Una reunión comenzó en {start} y terminó en {end}. ¿Cuánto duró la reunión? Responde en {format}.
+    reason: '''a las {start}'' and ''a las {end}'' are incorrect because {start} and {end} may contain
+      full dates or date-times, not just times. Using ''a las'' implies only a time of day, which leads
+      to ungrammatical or confusing constructs when {start} is, for example, ''2282-01-29 (Sunday)'' or
+      ''Sat Dec 22 2677''. The phrase must accommodate any format of {start} and {end} without assuming
+      it is a time. The correct preposition should be ''en'' or none at all.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[4]
+    from: Una operación del sistema comenzó a las {start} y finalizó a las {end}. ¿Cuál fue la duración
+      de la operación? Responde en {format}.
+    to: Una operación del sistema comenzó en {start} y finalizó en {end}. ¿Cuál fue la duración de la
+      operación? Responde en {format}.
+    reason: 'Same issue as in [3]: ''a las {start}'' and ''a las {end}'' incorrectly assume {start} and
+      {end} are times of day. However, they may be full dates or date-time strings. This leads to ungrammatical
+      constructions like ''comenzó a las 2282-01-29 (Sunday)''. Should use a neutral preposition like
+      ''en'' or none.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[5]
+    from: Una consulta a la base de datos comenzó a las {start} y terminó a las {end}. ¿Cuánto tiempo
+      tardó la consulta? Responde en {format}.
+    to: Una consulta a la base de datos comenzó en {start} y terminó en {end}. ¿Cuánto tiempo tardó la
+      consulta? Responde en {format}.
+    reason: 'Same problem: ''a las {start}'' and ''a las {end}'' are inappropriate when {start} is a full
+      date or date-time. Example: ''comenzó a las 2282-01-29 (Sunday)'' is ungrammatical in Spanish. Needs
+      a preposition that works for any temporal expression.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[6]
+    from: Un vuelo despegó a las {start} y aterrizó a las {end}. ¿Cuánto duró el vuelo? Responde en {format}.
+    to: Un vuelo despegó en {start} y aterrizó en {end}. ¿Cuánto duró el vuelo? Responde en {format}.
+    reason: '''despegó a las {start}'' and ''aterrizó a las {end}'' assume time-of-day format. When {start}
+      is ''2282-01-29 (Sunday)'', ''a las 2282-01-29'' is incorrect. The preposition ''a las'' should
+      not be used with full dates or complex timestamps.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[7]
+    from: Una videollamada comenzó a las {start} y terminó a las {end}. ¿Cuánto duró la llamada? Responde
+      en {format}.
+    to: Una videollamada comenzó en {start} y terminó en {end}. ¿Cuánto duró la llamada? Responde en {format}.
+    reason: '''comenzó a las {start}'' and ''terminó a las {end}'' fail when {start} is a full date or
+      timestamp. ''a las'' is only for times of day. Using it with ''Sat Dec 22 2677'' or ''2620-09-08
+      22:30:59 -0100'' produces ungrammatical Spanish.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[8]
+    from: Una copia de seguridad del sistema comenzó a las {start} y finalizó a las {end}. ¿Cuál fue la
+      duración total de la copia de seguridad? Responde en {format}.
+    to: Una copia de seguridad del sistema comenzó en {start} y finalizó en {end}. ¿Cuál fue la duración
+      total de la copia de seguridad? Responde en {format}.
+    reason: '''comenzó a las {start}'' and ''finalizó a las {end}'' incorrectly use ''a las'', which only
+      works with clock times. It breaks with full dates or timestamps like ''2282-01-29 (Sunday)'', making
+      the sentence ungrammatical.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[9]
+    from: Una conferencia telefónica empezó a las {start} y terminó a las {end}. ¿Cuánto duró la conferencia?
+      Responde en {format}.
+    to: Una conferencia telefónica comenzó en {start} y terminó en {end}. ¿Cuánto duró la conferencia?
+      Responde en {format}.
+    reason: '''empezó a las {start}'' and ''terminó a las {end}'' use ''a las'' inappropriately. Since
+      {start} and {end} can be full dates or timestamps, ''a las'' creates ungrammatical phrases. Must
+      use a neutral construction.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- ¿Cuál es la duración entre {start} y {end}? Por favor, responde en {format}.
+- Calcula la diferencia de tiempo entre {start} y {end}. Expresa el resultado en {format}.
+- ¿Cuánto tiempo transcurrió desde {start} hasta {end}? Da tu respuesta en {format}.
+- Una reunión comenzó en {start} y terminó en {end}. ¿Cuánto duró la reunión? Responde en {format}.
+- Una operación del sistema comenzó en {start} y finalizó en {end}. ¿Cuál fue la duración de la operación?
+  Responde en {format}.
+- Una consulta a la base de datos comenzó en {start} y terminó en {end}. ¿Cuánto tiempo tardó la consulta?
+  Responde en {format}.
+- Un vuelo despegó en {start} y aterrizó en {end}. ¿Cuánto duró el vuelo? Responde en {format}.
+- Una videollamada comenzó en {start} y terminó en {end}. ¿Cuánto duró la llamada? Responde en {format}.
+- Una copia de seguridad del sistema comenzó en {start} y finalizó en {end}. ¿Cuál fue la duración total
+  de la copia de seguridad? Responde en {format}.
+- Una conferencia telefónica comenzó en {start} y terminó en {end}. ¿Cuánto duró la conferencia? Responde
+  en {format}.

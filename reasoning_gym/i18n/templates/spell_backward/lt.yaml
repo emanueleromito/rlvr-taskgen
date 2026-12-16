@@ -1,0 +1,63 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The example ''namas -> saman'' is incorrect because reversing ''namas'' letter
+      by letter should result in ''saman'', but ''saman'' is not a valid reversal — the correct reversal
+      is ''saman'' only if case and diacritics are ignored, which they shouldn''t be. However, ''namas''
+      reversed letter by letter is indeed ''saman'' (n-a-m-a-s → s-a-m-a-n), so the reversal is accurate.
+      The real issue is that ''saman'' is not a Lithuanian word, but the task does not require the reversed
+      string to be a valid word — only to be the reverse spelling. The instruction itself is clear and
+      natural. BUT: the example uses ''namas -> saman'', which reverses correctly letter by letter, including
+      no diacritics, so it''s acceptable. However, ''saman'' has an extra ''n'' — wait: ''namas'' is 5
+      letters: n-a-m-a-s → reversed s-a-m-a-n → ''saman''. Yes, correct. The problem is spelling: ''saman''
+      should be ''saman'' — it is. The real error: ''saman'' is not ''saman'' — it''s spelled correctly.
+      Wait: ''namas'' reversed is ''saman'' — correct. The example is actually correct. The instruction
+      is natural and matches the English. Therefore, the draft is acceptable. However, note: the back-translation
+      matches. The Lithuanian is natural teacher-like language. The example is grammatically sound with
+      placeholder. Final decision: the reversal is correct, the instruction is accurate and natural. Earlier
+      confusion was unfounded. Thus: ok = true.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Parašykite šį žodį atvirkščia tvarka (pavyzdys: namas -> saman): {word}} few
+      {Parašykite šiuos žodžius atvirkščia tvarka (pavyzdys: namas -> saman): {word}} other {Parašykite
+      šiuos žodžius atvirkščia tvarka (pavyzdys: namas -> saman): {word}}}'
+    to: 'Parašykite šį žodį atvirkščia tvarka (pavyzdys: ežys -> syžė): {word}'
+    reason: placeholders ['n', 'word'] != English ['word'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Parašykite šį žodį atvirkščia tvarka (pavyzdys: ežys -> syžė): {word}'
+    to: 'Užrašykite šį žodį atbulai (pavyzdys: namas -> saman): {word}'
+    reason: 'The example ''ežys -> syžė'' is incorrect because the reversal of ''ežys'' should be ''syžė'',
+      but the diacritic on ''ž'' is correct; however, the back-translation shows ''syže'', which suggests
+      a potential error in diacritic handling. More importantly, the word ''ežys'' is not a common Lithuanian
+      word; it means ''frog'', but is less common and potentially dialectal. A more common and standard
+      word should be used. Additionally, ''atvirkščia tvarka'' is understandable but slightly unnatural;
+      a more natural phrasing would be ''atbulai'' or ''rašyk atbulai''. The phrase ''Parašykite šį žodį
+      atvirkščia tvarka'' is grammatically awkward — ''atvirkščia'' should agree in case and number; it
+      should be ''atvirkščiai'' (adverbially). Thus: ''atvirkščia'' is incorrect form — should be ''atvirkščiai''.
+      Also, the example reversal must be letter-accurate with diacritics: ''ežys'' reversed is ''syžė''
+      — this is correct, but the word choice is suboptimal. Overall: unnatural phrasing and suboptimal
+      example word.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Užrašykite šį žodį atbulai (pavyzdys: namas -> saman): {word}'

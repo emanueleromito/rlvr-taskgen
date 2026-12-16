@@ -1,0 +1,100 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '''dentro de parênteses retos'' is incorrect; the Portuguese draft uses ''parênteses
+      retos'' (square brackets) but the correct term for square brackets in Portuguese is ''colchetes''.
+      The phrase ''dentro de parênteses retos'' should be ''dentro de colchetes'' or ''nos colchetes''.
+      This creates confusion as ''parênteses retos'' is not standard terminology in Portuguese for ''[]''.
+      The examples also show that the placeholder {numbers} includes decimal numbers (e.g. -95.0, 47.29),
+      but the instruction does not explicitly state that numbers must be represented with a decimal point,
+      which is required per task description.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Ordena estes números por ordem {direction}: {numbers}
+
+      Segue as instruções abaixo:
+
+      ## 1. Apresenta a tua resposta como uma lista de números. Em vez de escreveres a resposta como -69,
+      -13, 1, 7, 11, 43, 59, 61, utiliza [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Converte todos os números dentro dos parênteses retos em texto. Por exemplo, [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']. Nota que os números utilizam ponto decimal.
+
+      '
+    to: 'Ordena estes números por ordem {direction}: {numbers}
+
+      Segue as instruções abaixo:
+
+      ## 1. Apresenta a tua resposta como uma lista de números. Em vez de escreveres a resposta como -69,
+      -13, 1, 7, 11, 43, 59, 61, utiliza [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Converte todos os números dentro dos colchetes em strings. Por exemplo, [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']. Nota que os números utilizam ponto decimal.
+
+      '
+    reason: The phrase 'dentro dos parênteses retos' is incorrect; it should be 'entre colchetes' or 'dentro
+      dos colchetes' because 'parênteses retos' is not the standard term for square brackets in Portuguese.
+      The correct term is 'colchetes'. This could confuse the student. Additionally, 'em texto' is less
+      precise than 'como strings' in a programming context, but the bigger issue is the misrepresentation
+      of square brackets.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Ordena estes números por ordem {direction}: {numbers}
+
+      Segue as instruções abaixo:
+
+      ## 1. Apresenta a tua resposta como uma lista de números. Em vez de escreveres a resposta como -69,
+      -13, 1, 7, 11, 43, 59, 61, utiliza [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Converte todos os números dentro dos colchetes em strings. Por exemplo, [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']. Nota que os números utilizam ponto decimal.
+
+      '
+    to: 'Ordena estes números em ordem {direction}: {numbers}
+
+      Segue as instruções abaixo:
+
+      ## 1. Apresenta a tua resposta como uma lista de números. Em vez de escreveres a resposta como -69,
+      -13, 1, 7, 11, 43, 59, 61, utiliza [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Converte todos os números dentro de parênteses retos em strings. Por exemplo, [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']'
+    reason: '''por ordem {direction}'' should be ''em ordem {direction}'' to match the correct Portuguese
+      preposition and collocation. ''por ordem'' is incorrect here and changes the meaning. Additionally,
+      ''colchetes'' is not the standard term in European Portuguese for square brackets; ''parênteses
+      retos'' is preferred. Also, the note ''Nota que os números utilizam ponto decimal'' is added in
+      the Portuguese version but not in the English source, which introduces extra information not present
+      in the original. This makes the instruction different from the source.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Ordena estes números em ordem {direction}: {numbers}
+
+  Segue as instruções abaixo:
+
+  ## 1. Apresenta a tua resposta como uma lista de números. Em vez de escreveres a resposta como -69,
+  -13, 1, 7, 11, 43, 59, 61, utiliza [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  ## 2. Converte todos os números dentro de parênteses retos em strings. Por exemplo, [''-69'', ''-13'',
+  ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']'
+direction_ascending: crescente
+direction_descending: decrescente

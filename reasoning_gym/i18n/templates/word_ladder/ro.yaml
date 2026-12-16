@@ -1,0 +1,78 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'lanțul de cuvinte' is an incorrect translation of 'word ladder'; the
+      correct and natural term in Romanian for 'word ladder' in this context is 'scară de cuvinte' or
+      simply 'cuvânt la cuvânt cu o literă diferită', but 'lanțul de cuvinte' suggests a 'chain of words'
+      which is not the established term. Additionally, 'cuvânt valid în limba română' incorrectly specifies
+      Romanian as the target language, while the original English prompt refers to 'English word' — since
+      this task is language-specific, the Romanian version should refer to 'un cuvânt valid în limba engleză'
+      if the task is about English words. The instruction must reflect the target language of the task,
+      which is English, not Romanian.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Transformă scara de cuvinte de la „{start}” la „{end}”, schimbând câte o literă o dată.
+
+      Răspunsul trebuie dat ca un șir de cuvinte scrise cu majuscule, separate prin virgulă, fără spații.
+
+      Fiecare etapă trebuie să fie un cuvânt valid în limba română.'
+    to: 'Transformă scara de cuvinte „{start}” în „{end}”, schimbând câte o literă la fiecare pas.
+
+      Răspunsul trebuie dat ca un șir de cuvinte scrise cu majuscule, separate prin virgulă, fără spații.
+
+      Fiecare cuvânt obținut trebuie să fie un cuvânt valid în limba engleză.'
+    reason: 'The phrase ''scara de cuvinte'' is an incorrect translation of ''word ladder''; the correct
+      and commonly used term in Romanian is ''scară de cuvinte'' (without ''de'' between ''scară'' and
+      ''cuvinte''). Additionally, ''câte o literă o dată'' is slightly awkward; a more natural phrasing
+      would be ''câte o literă la fiecare pas''. Furthermore, ''fiecare etapă'' could be clearer as ''fiecare
+      cuvânt obținut'' or ''fiecare pas intermediar'' to better reflect that each resulting word must
+      be valid. Also, ''în limba română'' contradicts the instruction since the task specifies English
+      words — it should be ''în limba engleză'' if the target language is English. The back-translation
+      confirms this error: it incorrectly refers to Romanian words. The example inherits all these issues.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Transformă scara de cuvinte „{start}” în „{end}”, schimbând câte o literă la fiecare pas.
+
+      Răspunsul trebuie dat ca un șir de cuvinte scrise cu majuscule, separate prin virgulă, fără spații.
+
+      Fiecare cuvânt obținut trebuie să fie un cuvânt valid în limba engleză.'
+    to: 'Transformă lanțul de cuvinte „{start}” în „{end}”, schimbând câte o literă la fiecare pas.
+
+      Răspunsul trebuie dat ca un șir de cuvinte scrise cu majuscule, separate prin virgulă, fără spații.
+
+      Fiecare pas trebuie să fie un cuvânt valid în limba română.'
+    reason: The phrase 'scara de cuvinte' is an incorrect translation of 'word ladder'; the correct and
+      commonly used term in Romanian for this type of puzzle is 'ladder de cuvinte' or simply 'lant de
+      cuvinte'. 'Scara de cuvinte' is not idiomatic and sounds unnatural. Additionally, 'cuvânt obținut'
+      (resulting word) is less accurate than 'pas' or 'fiecare pas' to refer to intermediate words in
+      the sequence — the original says 'each step must be a valid [target language] word', so 'fiecare
+      pas' is preferred. Also, 'în limba engleză' incorrectly specifies English, while the instruction
+      should refer to the target language generically as per task description.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Transformă lanțul de cuvinte „{start}” în „{end}”, schimbând câte o literă la fiecare
+  pas.
+
+  Răspunsul trebuie dat ca un șir de cuvinte scrise cu majuscule, separate prin virgulă, fără spații.
+
+  Fiecare pas trebuie să fie un cuvânt valid în limba română.'

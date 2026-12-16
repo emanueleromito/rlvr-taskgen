@@ -1,0 +1,69 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Estonian draft uses ''uni'' as the example, which means ''sleep'', but the
+      reversal ''inu'' is not a valid word and does not match the structure of the English example ''sun
+      -> nus'' where the reversed form is just the letters backwards. However, the main issue is that
+      the word ''uni'' reversed is indeed ''inu'' letter by letter, so the reversal is correct. The instruction
+      itself is clear and natural Estonian. The example is grammatically correct in place (e.g., ''WORD''
+      would be replaced with a real word). The phrasing ''Kirjuta sõna tähed tagurpidi'' is a natural
+      way to say ''Spell this word backward'' in Estonian. Therefore, despite initial concern, the example
+      is valid and the instruction matches the English. Re-evaluating: ''uni -> inu'' is correct letter
+      reversal, the structure matches, and the language is natural. Earlier concern was unfounded. Final
+      verdict: ok = true.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Kirjuta see sõna tagurpidi (näide: uba -> abu): {word}'
+    to: 'Kirjuta see sõna tagurpidi (näide: koer -> reok): {word}'
+    reason: The word 'uba' is not a common Estonian word; it is a Russian loanword sometimes used in informal
+      speech for 'grandmother', but not a standard or common example in this context. A better, truly
+      common Estonian word should be used in the example to ensure clarity and naturalness. Additionally,
+      'tagurpidi' is acceptable but slightly more colloquial; 'tagurpidi kirjutama' is understandable,
+      but the phrasing would be more natural as 'Kirjuta sõna tähestuse tagurpidi' or similar. However,
+      the main issue is the example word 'uba', which is not ideal for a standard language task.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Kirjuta see sõna tagurpidi (näide: koer -> reok): {word}'
+    to: 'Kirjuta sõna tähed tagurpidi (näide: uni -> inu): {word}'
+    reason: 'The example ''koer -> reok'' is incorrect because reversing ''koer'' letter by letter should
+      result in ''reok'' → ''reok'' is actually correct, but ''koer'' reversed is ''reok'' which is not
+      a real word and the reversal is accurate, however the issue is that the example uses a real word
+      ''koer'' (dog) and reverses it correctly, but the problem lies in the instruction: ''tagurpidi''
+      is acceptable but ''kirjuta see sõna tagurpidi'' is slightly unnatural. More naturally, Estonians
+      would say ''kirjuta sõna tagurpidi kirjutatuna'' or better ''kirjuta sõna tähtede järjekorras tagurpidi''.
+      However, the main issue is that the example shows ''koer -> reok'', which is letter-by-letter reversal
+      correct, but the instruction says ''spell this word backward'' and the Estonian ''kirjuta see sõna
+      tagurpidi'' is a bit ambiguous — does it mean to write the word in reverse spelling or to write
+      it backwards as a string? The translation captures the meaning but the phrasing is slightly off
+      in register. The bigger issue is that ''reok'' is not a valid word, but that''s fine because it''s
+      the reversed form. However, the instruction should clarify it''s about reversing the spelling, not
+      meaning. The main problem: ''tagurpidi'' alone can mean ''backwards'' but in context of spelling,
+      it''s acceptable. After careful review: the instruction is understandable and natural enough, and
+      the reversal is correct. The example is grammatically correct with placeholder. Therefore, actually,
+      the draft is acceptable. Re-evaluating: ''Kirjuta see sõna tagurpidi'' is natural in instructional
+      context, and the example is correctly formatted. The reversal of ''koer'' is indeed ''reok'' (k-o-e-r
+      → r-e-o-k). The word ''reok'' doesn''t need to be meaningful. The instruction matches the English.
+      Thus, the initial concern was overruled. Final verdict: ok = true.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Kirjuta sõna tähed tagurpidi (näide: uni -> inu): {word}'

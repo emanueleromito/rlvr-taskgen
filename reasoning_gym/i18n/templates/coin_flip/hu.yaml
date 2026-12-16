@@ -1,0 +1,86 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: at_least_template, exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: Mekkora a valószínűsége, hogy pontosan {k} fejet dobunk {n, plural, one {# szabályos érme feldobásakor}
+      other {# szabályos érme feldobása során}}?
+    to: Mekkora a valószínűsége, hogy pontosan {k} fejet kapunk {n, plural, one {# szabályos érmefeldobáskor}
+      other {# szabályos érmefeldobás során}}?
+    reason: The Hungarian draft uses 'dobunk' (we toss), which implies the subject is 'we', but the English
+      source is impersonal. The examples show '3 szabályos érme feldobása során' meaning 'during the tossing
+      of 3 fair coins', which incorrectly suggests multiple coins instead of multiple flips of a single
+      coin. The phrase '# szabályos érme feldobásakor/feldobása során' treats {n} as the number of coins,
+      not the number of flips, which distorts the original meaning. The original English refers to {n}
+      flips of a fair coin (one coin, flipped {n} times), but the Hungarian translation interprets it
+      as {n} coins tossed once each. This is a critical semantic error. Also, 'fejet dobunk' (throw heads)
+      is slightly unnatural; 'fejeket kapunk' (get heads) would be more accurate. The plural handling
+      via ICU syntax does not fix the core misunderstanding of the task.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: at_least_template
+    from: Mekkora a valószínűsége, hogy legalább {k} fejet dobunk {n, plural, one {# szabályos érme feldobásakor}
+      other {# szabályos érme feldobása során}}?
+    to: Mekkora a valószínűsége, hogy legalább {k} fejet kapunk {n, plural, one {# szabályos érmefeldobáskor}
+      other {# szabályos érmefeldobás során}}?
+    reason: 'Same issue as exact_template: ''{n, plural, one {# szabályos érme feldobásakor} other {#
+      szabályos érme feldobása során}}'' incorrectly refers to tossing {n} coins instead of {n} flips
+      of a single coin. The use of ''dobunk'' again introduces an agent (''we'') not present in the original.
+      The examples confirm this misinterpretation (e.g., ''12 szabályos érme feldobása során'' = during
+      the tossing of 12 fair coins). The original task assumes repeated flips of one fair coin, not simultaneous
+      tosses of multiple coins. Though mathematically equivalent in probability, the wording changes the
+      scenario in a way that could mislead students. Also, ''fejet dobunk'' is less natural than ''fejet
+      kapunk'' or ''fej jön ki''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: exact_template
+    from: Mekkora a valószínűsége, hogy pontosan {k} fejet kapunk {n, plural, one {# szabályos érmefeldobáskor}
+      other {# szabályos érmefeldobás során}}?
+    to: Mekkora a valószínűsége, hogy pontosan {k} fejet kapunk {n} tisztességes érme feldobása során?
+    reason: 'The phrase ''{n, plural, one {# szabályos érmefeldobáskor} other {# szabályos érmefeldobás
+      során}}'' uses two different case forms (''dobáskor'' = in one toss, ''dobás során'' = during multiple
+      tosses) which is inconsistent and unnatural. The preposition and case should be the same regardless
+      of number. Also, ''szabályos érmefeldobás'' is wordy and less idiomatic; ''tisztességes érme'' or
+      simply ''érme'' with ''fair'' translated as ''tisztességes'' would be better. The examples confirm
+      the grammatical inconsistency: ''3 szabályos érmefeldobás során'' is correct for plural, but ''1
+      szabályos érmefeldobáskor'' forces an unnatural singular construction that doesn''t match the plural
+      form in structure.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: at_least_template
+    from: Mekkora a valószínűsége, hogy legalább {k} fejet kapunk {n, plural, one {# szabályos érmefeldobáskor}
+      other {# szabályos érmefeldobás során}}?
+    to: Mekkora a valószínűsége, hogy legalább {k} fejet kapunk {n} tisztességes érme feldobása során?
+    reason: 'Same issue as in exact_template: inconsistent case marking and preposition use between singular
+      and plural forms (''dobáskor'' vs ''dobás során''). This creates an unnatural and unidiomatic expression.
+      The examples show the same grammatical mismatch: using ''3 szabályos érmefeldobás során'' (plural)
+      vs hypothetical singular ''1 szabályos érmefeldobáskor'' (singular with different case ending).
+      A natural Hungarian prompt would use a uniform construction like ''n dobás során'' for both singular
+      and plural, or rephrase consistently.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+exact_template: Mekkora a valószínűsége, hogy pontosan {k} fejet kapunk {n} tisztességes érme feldobása
+  során?
+at_least_template: Mekkora a valószínűsége, hogy legalább {k} fejet kapunk {n} tisztességes érme feldobása
+  során?

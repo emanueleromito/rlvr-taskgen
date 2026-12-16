@@ -1,0 +1,111 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    story_married: The use of 'precējies/-usies' with a slash to combine masculine and feminine forms
+      ('precējies' and 'precējusies') is unnatural in Latvian. In natural Latvian, the correct form would
+      depend on the gender of {person1}, but since the placeholder is a name and gender may vary, a gender-neutral
+      construction is needed. However, Latvian does not have a standard gender-neutral past participle
+      for 'married'. A better solution would be to use a periphrastic or neutral construction, such as
+      'ir precējies ar' (default masculine) with the understanding that it's generic, or rephrase to avoid
+      gender marking. Additionally, the examples show 'Isabella ir precējies/-usies ar Edward' — here
+      'precējies/-usies' inserted literally with a slash is ungrammatical and not acceptable in formal
+      or natural Latvian writing.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1], question_templates[2], relationships.grandfather,
+    story_married.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: Kā {person1} ir saistīts ar {person2}? Norādiet radniecību vienā vārdā.
+    to: '{person1} ir {person2} ___? Norādiet radniecību vienā vārdā.'
+    reason: '"Kā {person1} ir saistīts ar {person2}?" uses ''saistīts'', which means ''connected'' or
+      ''related'' in a general sense but is less precise than ''radniecība'' in the context of family
+      relations. Moreover, in the example, "{person1} ir saistīts" uses the masculine form of the participle
+      ''saistīts'', which may not agree with a female {person1} like Isabella. It should use a gender-neutral
+      construction. This creates a grammatical error when applied to female names.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: Kāda ir {person1} radniecības pakāpe ar {person2}? Atbildiet ar vienu vārdu.
+    to: Kāda ir {person1} radniecība ar {person2}? Atbildiet ar vienu vārdu.
+    reason: '"radniecības pakāpe" translates to ''degree of relation'', which refers more to distance
+      or level in a relationship (e.g., how closely related), not the actual relationship (like mother,
+      uncle). This changes the meaning from ''what is the relationship'' to ''what is the degree'', which
+      is incorrect. The back-translation confirms this misinterpretation.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_married
+    from: '{person1} ir precējies ar {person2}.'
+    to: '{person1} ir precināts ar {person2}.'
+    reason: The Latvian sentence "{person1} ir precējies ar {person2}." uses the masculine form 'precējies'.
+      If {person1} is female (e.g., Isabella), it should be 'precējusies'. Since names are not gender-marked
+      in the template and can be either gender, the current form is grammatically incorrect for female
+      subjects. A gender-neutral or context-independent phrasing is needed.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.grandfather
+    from: vecvectēvs
+    to: vectēvs
+    reason: The Latvian word 'vecvectēvs' is incorrect. The correct word for 'grandfather' is 'vectēvs'.
+      'Vecvectēvs' would mean 'great-grandfather'. This is a factual error in translation.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_married
+    from: '{person1} ir precināts ar {person2}.'
+    to: '{person1} ir precējies/-usies ar {person2}.'
+    reason: 'The word ''precināts'' is incorrect gender agreement: it is masculine form. Since the placeholder
+      {person1} can be any gender, the sentence must use a gender-neutral or grammatically neutral construction.
+      In Latvian, ''ir precējies ar'' (masculine) or ''ir precējusies ar'' (feminine) must agree with
+      {person1}, but the current draft uses ''precināts'', which is a passive participle and not standard
+      in this context. The correct phrasing should be gender-sensitive or use a neutral construction such
+      as ''ir precējies ar'' with agreement, but since names are not inflected, this creates a grammatical
+      error when used with a female name. Example: ''Isabella ir precināts ar Edward.'' — ''precināts''
+      is masculine singular, but Isabella is feminine, so it should be ''precināta''. Hence, the draft
+      fails with mixed-gender examples.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- Kāda ir {person1} radniecība ar {person2}? Atbildiet tikai ar vienu vārdu, kas apraksta šo radniecību.
+- '{person1} ir {person2} ___? Norādiet radniecību vienā vārdā.'
+- Kāda ir {person1} radniecība ar {person2}? Atbildiet ar vienu vārdu.
+story_married: '{person1} ir precējies/-usies ar {person2}.'
+story_child: Viņiem ir bērns, ko sauc {child}.
+story_children: Viņiem ir bērni, ko sauc {first} un {last}.
+relationships:
+  mother: māte
+  father: tēvs
+  sister: māsa
+  brother: brālis
+  daughter: meita
+  son: dēls
+  wife: sieva
+  husband: vīrs
+  grandmother: vecmāmiņa
+  grandfather: vectēvs
+  aunt: tante
+  uncle: tēvocis
+  niece: māsasmeita
+  nephew: māsasdēls
+  mother-in-law: vīramāte
+  father-in-law: vīratēvs
+  daughter-in-law: vedekla
+  son-in-law: znots

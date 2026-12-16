@@ -1,0 +1,209 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    siblings_templates[1]: The phrase 'bratr {male_name}a, pokud je jedním z jejích bratrů?' is problematic.
+      The use of 'jejích' refers back to {female_name}, but {male_name} is introduced as a separate person,
+      making the pronoun reference ambiguous and logically incorrect. The question asks about {male_name}'s
+      brother, but then says 'if he is one of her brothers', which confuses the referent. This alters
+      the logic compared to the English, which clearly states that {male_name} is one of {female_name}'s
+      brothers. The Czech version should clarify that {male_name} is one of the brothers, not conditionally,
+      and without ambiguous pronouns.
+    colleagues_templates[0]: 'The phrase ''Lidé kolem {male_name}a nemají jiné kolegy s jedinou výjimkou:
+      Matildou'' is incorrect. The use of ''Matildou'' (instrumental case) after a colon is ungrammatical;
+      it should be ''s jedinou výjimkou Matildy'' (genitive). Also, ''kolegové {male_name}a'' — the possessive
+      should not be formed by adding -a to the name; it should be ''kolegové {male_name}'' or ''kolegové
+      muže jménem {male_name}''. The phrase ''Ta je kolegyní {male_name}a'' again incorrectly appends
+      -a to {male_name}; this is inappropriate for Czech grammar. Names do not take possessive suffixes;
+      correct form is ''kolegyní {male_name}''. These errors affect both grammar and naturalness.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colleagues_templates[0], friends_templates[0], siblings_templates[0],
+    siblings_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[0]
+    from: '{female_name} má {num_brothers, plural, one {# bratra} few {# bratry} other {# bratrů}} a také
+      {num_sisters, plural, one {# sestru} few {# sestry} other {# sester}}. Kolik sester má bratr od
+      {female_name}?'
+    to: '{female_name} má {num_brothers, plural, one {# bratra} few {# bratry} other {# bratrů}} a také
+      {num_sisters, plural, one {# sestru} few {# sestry} other {# sester}}. Kolik sester má {female_name}in
+      bratr?'
+    reason: The phrase 'bratr od {female_name}' is unnatural and incorrect in Czech. The correct possessive
+      or genitive form should be '{female_name}in bratr' (using possessive suffix) or 'bratr {female_name}'
+      (with correct case agreement). 'Od' indicates origin or source (like 'from'), not possession, so
+      it changes the meaning. This makes the sentence confusing and unidiomatic.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[1]
+    from: '{female_name} má {num_sisters, plural, one {# sestru} few {# sestry} other {# sester}} a také
+      {num_brothers, plural, one {# bratra} few {# bratry} other {# bratrů}}. Kolik sester má bratr od
+      {male_name}?'
+    to: '{female_name} má {num_sisters, plural, one {# sestru} few {# sestry} other {# sester}} a také
+      {num_brothers, plural, one {# bratra} few {# bratry} other {# bratrů}}. Kolik sester má {male_name}ův
+      bratr?'
+    reason: 'Same issue as siblings_templates[0]: ''bratr od {male_name}'' is incorrect and unnatural.
+      It should be ''{male_name}ův bratr'' or ''bratr {male_name}'' with proper case. The use of ''od''
+      misrepresents possession and is not how a native speaker or teacher would phrase it.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: friends_templates[0]
+    from: '{female_name} má {num_male, plural, one {# kamaráda} few {# kamarády} other {# kamarádů}} a
+      také {num_female, plural, one {# kamarádku} few {# kamarádky} other {# kamarádek}}. Všichni jsou
+      navzájem přátelé a nikoho jiného za přítele nemají. Kolik kamarádek má {male_name}, kamarád od {female_name}?'
+    to: '{female_name} má {num_male, plural, one {# kamaráda} few {# kamarády} other {# kamarádů}} a také
+      {num_female, plural, one {# kamarádku} few {# kamarádky} other {# kamarádek}}. Všichni jsou navzájem
+      přátelé a nemají žádné další přátele. Kolik kamarádek má {female_name}in kamarád {male_name}?'
+    reason: The phrase 'kamarád od {female_name}' is again using 'od' incorrectly for possession. It should
+      be '{female_name}in kamarád' or 'kamarád {female_name}' with appropriate case. The phrase 'nikoho
+      jiného za přítele nemají' is awkward; a more natural phrasing would be 'nemají žádné další přátele'.
+      While understandable, it's not the natural register of a teacher.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colleagues_templates[0]
+    from: '{female_name} má {num_male_colleagues_alice_circle, plural, one {# kolegu} few {# kolegy} other
+      {# kolegů}} a také {num_female_colleagues_alice_circle, plural, one {# kolegyni} few {# kolegyně}
+      other {# kolegyň}}. To jsou všichni kolegové, které {female_name} má. Všichni zmínění lidé kolem
+      {female_name} jsou navzájem kolegové. {male_name} má celkem {num_male_colleagues_bob_circle, plural,
+      one {# kolegu} few {# kolegy} other {# kolegů}} a {num_female_colleagues_bob_circle, plural, one
+      {# kolegyni} few {# kolegyně} other {# kolegyň}}. Všichni zmínění lidé kolem {male_name} jsou navzájem
+      kolegové. Lidé z okruhu kolem {male_name} nemají jiné kolegy – s jedinou výjimkou: Matyldou. Ta
+      je kolegyní {male_name} a zároveň kolegyní {female_name}, neboť patří do okruhu {female_name}. Všichni
+      zmínění lidé nemají jiné kolegy mimo již popsanou skupinu. Kolik kolegyň má Matylda?'
+    to: '{female_name} má {num_male_colleagues_alice_circle, plural, one {# kolegu} few {# kolegy} other
+      {# kolegů}} a také {num_female_colleagues_alice_circle, plural, one {# kolegyni} few {# kolegyně}
+      other {# kolegyň}}. To jsou všichni kolegové, které {female_name} má. Všichni zmínění lidé kolem
+      {female_name} jsou navzájem kolegové. {male_name} má celkem {num_male_colleagues_bob_circle, plural,
+      one {# kolegu} few {# kolegy} other {# kolegů}} a {num_female_colleagues_bob_circle, plural, one
+      {# kolegyni} few {# kolegyně} other {# kolegyň}}. Všichni zmínění lidé kolem {male_name} jsou navzájem
+      kolegové. Lidé kolem {male_name} nemají jiné kolegy s jedinou výjimkou: Matildou. Ta je kolegyní
+      {male_name}a a zároveň kolegyní {female_name}, protože patří do okruhu {female_name}. Všichni zmínění
+      lidé nemají jiné kolegy mimo již popsanou skupinu. Kolik kolegyň má Matilda?'
+    reason: 'Multiple issues: 1. ''Lidé z okruhu kolem {male_name}'' is redundant; ''okruh kolem'' means
+      ''circle around'', so ''z okruhu kolem'' is repetitive. 2. ''Matyldou'' in ''s jedinou výjimkou:
+      Matyldou'' is incorrect — it should be ''Matildou'' (correct instrumental case spelling). 3. ''Ta
+      je kolegyní {male_name}'' lacks proper case: should be ''kolegyně {male_name}'' or ''kolegyní {male_name}e''
+      depending on construction; as written, it''s ungrammatical. 4. ''Bob jsou'' in the example is incorrect
+      — should be ''Bob má ... kolegy'' and ''lidé kolem Boba''. The name Bob needs genitive/dative case
+      form Boba when used after ''kolem''. These errors make the text unnatural and grammatically flawed.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: siblings_templates[0]
+    from: '{female_name} má {num_brothers, plural, one {# bratra} few {# bratry} other {# bratrů}} a také
+      {num_sisters, plural, one {# sestru} few {# sestry} other {# sester}}. Kolik sester má {female_name}in
+      bratr?'
+    to: '{female_name} má {num_brothers, plural, one {# bratra} few {# bratry} other {# bratrů}} a také
+      {num_sisters, plural, one {# sestru} few {# sestry} other {# sester}}. Kolik sester má bratr {female_name}?'
+    reason: The possessive '{female_name}in bratr' is incorrect in Czech. The correct form should be '{female_name}in'
+      only if the name ends in a vowel; otherwise, it should be '{female_name}ův' (e.g., 'Jennifeřin bratr'
+      or 'Jeniferin bratr' for Jennifer). However, the template uses a non-existent possessive construction
+      '{female_name}in' which is not valid Czech. This makes the sentence ungrammatical and confusing.
+      The correct possessive for a female name ending in a consonant would require the genitive form of
+      the name plus 'ův' (e.g., 'Jeniferin' might be acceptable for a name ending in -er, but it's irregular).
+      The example 'Jenniferin bratr' is incorrect; it should be 'Jeniferin bratr' (if following soft declension)
+      or more naturally 'bratr Jennifer' or 'bratr této osoby' to avoid awkward possessives. The possessive
+      construction is unnatural and grammatically flawed.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: siblings_templates[1]
+    from: '{female_name} má {num_sisters, plural, one {# sestru} few {# sestry} other {# sester}} a také
+      {num_brothers, plural, one {# bratra} few {# bratry} other {# bratrů}}. Kolik sester má {male_name}ův
+      bratr?'
+    to: '{female_name} má {num_sisters, plural, one {# sestru} few {# sestry} other {# sester}} a také
+      {num_brothers, plural, one {# bratra} few {# bratry} other {# bratrů}}. Kolik sester má bratr {male_name}a,
+      pokud je jedním z jejích bratrů?'
+    reason: 'The possessive ''{male_name}ův bratr'' is used correctly in form (e.g., ''Johnův bratr''),
+      but the logic of the question is broken: the question asks ''How many sisters does {male_name}''s
+      brother have?'' while the setup only describes {female_name}''s siblings. There is no established
+      relationship between {male_name} and {female_name}, so {male_name}''s brother is undefined in context.
+      This creates a logical disconnect not present in the English version — the English implies {male_name}
+      is one of the brothers mentioned, but the Czech does not establish that. Thus, the meaning is lost,
+      making the task ambiguous. The back-translation preserves the English logic, but the Czech version
+      fails to link {male_name} to the sibling group, so the instruction is incomplete.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: friends_templates[0]
+    from: '{female_name} má {num_male, plural, one {# kamaráda} few {# kamarády} other {# kamarádů}} a
+      také {num_female, plural, one {# kamarádku} few {# kamarádky} other {# kamarádek}}. Všichni jsou
+      navzájem přátelé a nemají žádné další přátele. Kolik kamarádek má {female_name}in kamarád {male_name}?'
+    to: '{female_name} má {num_male, plural, one {# kamaráda} few {# kamarády} other {# kamarádů}} a také
+      {num_female, plural, one {# kamarádku} few {# kamarádky} other {# kamarádek}}. Všichni jsou navzájem
+      přátelé a nemají žádné další přátele. Kolik kamarádek má kamarád {female_name} jménem {male_name}?'
+    reason: The possessive '{female_name}in kamarád {male_name}' is incorrect for the same reason as in
+      siblings_templates[0]. The form '{female_name}in' is not a valid possessive in Czech. For female
+      names, especially foreign ones like 'Mary', the correct possessive would require the genitive case
+      of the name and appropriate agreement. 'Maryin kamarád' is ungrammatical; it should be 'kamarád
+      Mary' or 'její kamarád' to be natural. Using '{female_name}in' is a direct calque from English that
+      does not work in Czech. The example 'Maryin kamarád William' is incorrect and would not be used
+      by a native speaker. This makes the sentence unnatural and confusing, failing the 'natural Czech
+      a teacher would write' criterion.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colleagues_templates[0]
+    from: '{female_name} má {num_male_colleagues_alice_circle, plural, one {# kolegu} few {# kolegy} other
+      {# kolegů}} a také {num_female_colleagues_alice_circle, plural, one {# kolegyni} few {# kolegyně}
+      other {# kolegyň}}. To jsou všichni kolegové, které {female_name} má. Všichni zmínění lidé kolem
+      {female_name} jsou navzájem kolegové. {male_name} má celkem {num_male_colleagues_bob_circle, plural,
+      one {# kolegu} few {# kolegy} other {# kolegů}} a {num_female_colleagues_bob_circle, plural, one
+      {# kolegyni} few {# kolegyně} other {# kolegyň}}. Všichni zmínění lidé kolem {male_name} jsou navzájem
+      kolegové. Lidé kolem {male_name} nemají jiné kolegy s jedinou výjimkou: Matildou. Ta je kolegyní
+      {male_name}a a zároveň kolegyní {female_name}, protože patří do okruhu {female_name}. Všichni zmínění
+      lidé nemají jiné kolegy mimo již popsanou skupinu. Kolik kolegyň má Matilda?'
+    to: '{female_name} má {num_male_colleagues_alice_circle, plural, one {# kolegu} few {# kolegy} other
+      {# kolegů}} a také {num_female_colleagues_alice_circle, plural, one {# kolegyni} few {# kolegyně}
+      other {# kolegyň}}. To jsou všichni kolegové, které {female_name} má. Všichni zmínění lidé kolem
+      {female_name} jsou navzájem kolegové. {male_name} má celkem {num_male_colleagues_bob_circle, plural,
+      one {# kolegu} few {# kolegy} other {# kolegů}} a {num_female_colleagues_bob_circle, plural, one
+      {# kolegyni} few {# kolegyně} other {# kolegyň}}. Všichni zmínění lidé kolem {male_name}a jsou navzájem
+      kolegové. Lidé kolem {male_name}a nemají jiné kolegy s jedinou výjimkou: Matildou. Ta je kolegyní
+      {male_name}a a zároveň kolegyní {female_name}, protože patří do okruhu {female_name}. Všichni zmínění
+      lidé nemají jiné kolegy mimo již popsanou skupinu. Kolik kolegyň má Matilda?'
+    reason: The phrase 'Lidé kolem Bob nemají jiné kolegy' uses 'Bob' without proper case inflection.
+      In Czech, 'Bob' should be in the genitive case as 'Bobů' (i.e., 'kolegů kolem Boba'), so 'kolem
+      Bob' is incorrect. The correct form is 'kolem Boba'. The example sentence 'Lidé kolem Bob nemají
+      jiné kolegy' is thus ungrammatical. Additionally, 'kolegů kolem {male_name}' should be 'kolegů kolem
+      {male_name}a' to ensure correct case marking. The possessive and locative constructions involving
+      names are not properly declined, making the text unnatural and incorrect in formal or educational
+      contexts.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+siblings_templates:
+- '{female_name} má {num_brothers, plural, one {# bratra} few {# bratry} other {# bratrů}} a také {num_sisters,
+  plural, one {# sestru} few {# sestry} other {# sester}}. Kolik sester má bratr {female_name}?'
+- '{female_name} má {num_sisters, plural, one {# sestru} few {# sestry} other {# sester}} a také {num_brothers,
+  plural, one {# bratra} few {# bratry} other {# bratrů}}. Kolik sester má bratr {male_name}a, pokud je
+  jedním z jejích bratrů?'
+friends_templates:
+- '{female_name} má {num_male, plural, one {# kamaráda} few {# kamarády} other {# kamarádů}} a také {num_female,
+  plural, one {# kamarádku} few {# kamarádky} other {# kamarádek}}. Všichni jsou navzájem přátelé a nemají
+  žádné další přátele. Kolik kamarádek má kamarád {female_name} jménem {male_name}?'
+colleagues_templates:
+- '{female_name} má {num_male_colleagues_alice_circle, plural, one {# kolegu} few {# kolegy} other {#
+  kolegů}} a také {num_female_colleagues_alice_circle, plural, one {# kolegyni} few {# kolegyně} other
+  {# kolegyň}}. To jsou všichni kolegové, které {female_name} má. Všichni zmínění lidé kolem {female_name}
+  jsou navzájem kolegové. {male_name} má celkem {num_male_colleagues_bob_circle, plural, one {# kolegu}
+  few {# kolegy} other {# kolegů}} a {num_female_colleagues_bob_circle, plural, one {# kolegyni} few {#
+  kolegyně} other {# kolegyň}}. Všichni zmínění lidé kolem {male_name}a jsou navzájem kolegové. Lidé kolem
+  {male_name}a nemají jiné kolegy s jedinou výjimkou: Matildou. Ta je kolegyní {male_name}a a zároveň
+  kolegyní {female_name}, protože patří do okruhu {female_name}. Všichni zmínění lidé nemají jiné kolegy
+  mimo již popsanou skupinu. Kolik kolegyň má Matilda?'

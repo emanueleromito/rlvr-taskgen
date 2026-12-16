@@ -1,0 +1,87 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'zaokruživanje nagore kada je cifra na mestu iza zadnje značajne cifre
+      5 ili veća' inaccurately translates 'rounding up from the half' — the original means standard 'round
+      half up', but the Serbian implies rounding up whenever the next digit is 5 or greater, which is
+      not equivalent. Also, 'nagore' is less precise and unnatural in this context; the correct technical
+      term would be 'ka većem' or simply 'na više'. Furthermore, the instruction adds detail not present
+      in the source (specifying the digit position and condition), making it more complex and potentially
+      misleading. The requirement to use a decimal point is correctly included, but the phrasing is overly
+      wordy and not as natural as a teacher would write.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: "{precision, plural, one {Reši ovaj zadatak na najviše # značajnu cifru, zaokružujući na gornju\
+      \ vrednost od pola. Odgovor mora biti zapisan sa decimalnom tačkom. Navedi samo konačnu vrednost.}\n\
+      \ few {Rešite ovaj zadatak na najviše # značajne cifre, zaokružujući na gornju vrednost od pola.\
+      \ Odgovor mora biti zapisan sa decimalnom tačkom. Navedite samo konačnu vrednost.}\n other {Rešite\
+      \ ovaj zadatak na najviše # značajnih cifara, zaokružujući na gornju vrednost od pola. Odgovor mora\
+      \ biti zapisan sa decimalnom tačkom. Navedite samo konačnu vrednost.}}\n{problem}"
+    to: 'Izračunajte ovaj izraz na najviše {precision, plural, one {# značajnu cifru} few {# značajne
+      cifre} other {# značajnih cifara}}, primenjujući zaokruživanje na veću vrednost kada je cifra na
+      mestu iza zadnje značajne cifre jednaka 5. Odgovor mora biti zapisan sa decimalnom tačkom. Navedite
+      samo konačnu vrednost.
+
+      {problem}'
+    reason: '"zaokružujući na gornju vrednost od pola" is an incorrect translation of "rounding half up".
+      The correct interpretation should be ''round half up'', but this phrase translates to ''rounding
+      up from half'', which implies a different (and incorrect) rounding rule. The standard term in Serbian
+      for ''rounding half up'' is ''zaokruživanje na veću stranu kada je polovina'' or simply ''zaokruživanje
+      nagore od polovine'', but the current wording may confuse students. Also, "Navedite" and "Rešite"
+      are in formal plural, while "Reši" is singular imperative; this inconsistency in register across
+      the plural forms is unnatural. The instruction should maintain consistent register. Furthermore,
+      the phrase "značajnu cifru" (significant digit) is grammatically incorrect in the singular form
+      with "#" placeholder: it should be "značajnu cifru" only when #=1, but the pluralization category
+      ''one'' uses the wrong form for Serbian numerals — it should be "značajnu cifru" only after 1, but
+      not after 2, 3, 4 unless they are part of a number ending in 1 (like 21, 31), which the plural rule
+      does not account for properly.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Izračunajte ovaj izraz na najviše {precision, plural, one {# značajnu cifru} few {# značajne
+      cifre} other {# značajnih cifara}}, primenjujući zaokruživanje na veću vrednost kada je cifra na
+      mestu iza zadnje značajne cifre jednaka 5. Odgovor mora biti zapisan sa decimalnom tačkom. Navedite
+      samo konačnu vrednost.
+
+      {problem}'
+    to: 'Izračunajte ovaj izraz na najviše {precision, plural, one {# značajnu cifru} few {# značajne
+      cifre} other {# značajnih cifara}}, primenjujući zaokruživanje nagore kada je cifra na mestu iza
+      zadnje značajne cifre 5 ili veća. Odgovor mora biti zapisan sa decimalnom tačkom. Navedite samo
+      konačnu vrednost.
+
+      {problem}'
+    reason: '"zaokruživanje na veću vrednost kada je cifra na mestu iza zadnje značajne cifre jednaka
+      5" incorrectly specifies rounding only when the digit is exactly 5, but the English source says
+      "rounding half up", which means rounding up when the digit is 5 or higher. This changes the meaning.
+      Also, "zaokruživanje na veću vrednost" is an unnatural and overly literal phrasing; natural Serbian
+      would use "zaokruživanje nagore" or "prema većem". Furthermore, the instruction adds "Odgovor mora
+      biti zapisan sa decimalnom tačkom" which is correct and required, but it was not in the original
+      English — however, the task description explicitly requires mentioning the decimal point, so this
+      addition is acceptable. The main issue is the incorrect rounding condition.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Izračunajte ovaj izraz na najviše {precision, plural, one {# značajnu cifru} few {#
+  značajne cifre} other {# značajnih cifara}}, primenjujući zaokruživanje nagore kada je cifra na mestu
+  iza zadnje značajne cifre 5 ili veća. Odgovor mora biti zapisan sa decimalnom tačkom. Navedite samo
+  konačnu vrednost.
+
+  {problem}'

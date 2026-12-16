@@ -1,0 +1,47 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{text, plural, one {Koliko krat se črka "{letter}" pojavi v besedi: "{text}"?} other {Koliko
+      krat se črka "{letter}" pojavi v besedilu: "{text}"?}}'
+    to: 'Koliko krat se črka "{letter}" pojavi v besedilu: "{text}"?{text, plural, one {} two {} few {}
+      other {}}'
+    reason: plural 'text' misses sl categories ['few', 'two']
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Koliko krat se črka "{letter}" pojavi v besedilu: "{text}"?{text, plural, one {} two {} few
+      {} other {}}'
+    to: 'Kolikokrat se pojavi črka "{letter}" v besedilu: "{text}"?'
+    reason: The Slovenian draft includes an unnecessary and ungrammatical plural suffix modifier '{text,
+      plural, one {} two {} few {} other {}}' which produces no visible text but is syntactically malformed
+      and does not belong in the sentence. This is likely a template error carried over from another system.
+      It disrupts the grammatical structure and is not natural Slovenian. Furthermore, 'Koliko krat' should
+      be 'Kolikokrat' or 'Koliko krat' should be followed by 'se' correctly — however, 'Koliko krat' is
+      colloquial and slightly unnatural; standard Slovenian would prefer 'Kolikokrat'. The phrase 'se
+      črka "{letter}" pojavi' is acceptable but slightly awkward; better would be 'se pojavi črka "{letter}"'
+      or 'se pojavi črka "{letter}"'. However, the main issue is the spurious plural modifier, making
+      the template incorrect as it stands.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Kolikokrat se pojavi črka "{letter}" v besedilu: "{text}"?'

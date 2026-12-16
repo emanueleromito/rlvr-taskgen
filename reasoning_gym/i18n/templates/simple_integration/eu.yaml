@@ -1,0 +1,113 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[1]: 'The term ''jatorrizko funtzioa'' translates to ''original function'', which
+      is not the correct mathematical term for ''antiderivative''. The correct and standard term in Basque
+      for ''antiderivative'' is ''jatorrizko'' or ''funtzio jatorrizko'', but ''jatorrizko funtzioa''
+      is misleading and not commonly used in this context. A natural and accurate phrasing would be ''Kalkulatu
+      jatorrizkoa'' or ''Kalkulatu funtzio jatorrizkoa''. The back-translation confirms the inaccuracy:
+      ''original function'' is not synonymous with ''antiderivative''. Furthermore, in the examples, the
+      phrasing remains ungrammatical and awkward with the full expression inserted, as ''jatorrizko funtzioa''
+      is not idiomatic in this context.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Aurkitu funtzioaren jatorrizko funtzioa: ∫ {integrand} dx'
+    to: '
+
+      Kalkulatu integral mugagabea: ∫ {integrand} dx
+
+      '
+    reason: '"funtzioaren jatorrizko funtzioa" incorrectly implies ''the primitive function of the function''
+      which adds a definite article and the word ''function'' not present in the original; the original
+      English ''Calculate the antiderivative'' does not include ''the function'', so this addition changes
+      the meaning and makes it less general. Also, ''jatorrizko funtzioa'' is less standard than ''integral
+      mugagabea'' in educational contexts.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: '
+
+      Kalkuluak egitean, jarraitu ondoko jarraibideak:
+
+      1. Erabili ** ikurra berretzaileak adierazteko, ^ ikurraren ordez. Adibidez, idatzi 7*X**2 7*X^2
+      idatzi beharrean.
+
+      2. Biderketa-ikurra (*) beti erabili zure arrazoibideko pauso guztietan. Adibidez, idatzi `-3*X**3*sin(X)
+      - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) +
+      C` idatzi beharrean.
+
+      '
+    to: '
+
+      Kalkuluak egitean, jarraitu ondoko jarraibideak:
+
+      1. Erabili ** ikurra berretzaileak adierazteko, ^ ikurraren ordez. Adibidez, 7*X**2 idatzi 7*X^2
+      ordez.
+
+      2. Biderketa-ikurra (*) beti erabili pauso guztietan. Adibidez, `-3*X**3*sin(X) - 9*X**2*cos(X)
+      + 18*X*sin(X) + 18*cos(X) + C` idatzi `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C` ordez.
+
+      '
+    reason: 'In the second rule, ''Biderketa-ikurra (*) beti erabili zure arrazoibideko pauso guztietan''
+      back-translates to ''Always use the multiplication symbol (*) in all your reasoning steps'', but
+      the original says ''in your reasoning steps'' — the Basque phrasing is slightly more possessive
+      (''zure'') and less neutral. However, the main issue is in the example: the Basque version uses
+      `sin(X)` and `cos(X)` with capital X, which is consistent, but the instruction does not clarify
+      that the variable case must be preserved. More importantly, the phrase ''idatzi ... idatzi beharrean''
+      is awkward and unnatural in Basque; it should be rephrased as ''... ordez ... idatzi''. Additionally,
+      the example comparison lacks proper punctuation and formatting for clarity — the ''instead of''
+      part should be clearly separated. The structure is understandable but not natural or teacher-like.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: '
+
+      Kalkulatu integral mugagabea: ∫ {integrand} dx
+
+      '
+    to: '
+
+      Kalkulatu jatorrizko funtzioa: ∫ {integrand} dx
+
+      '
+    reason: same as item [0] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Kalkulatu integral mugagabea: ∫ {integrand} dx'
+- '
+
+  Kalkulatu jatorrizko funtzioa: ∫ {integrand} dx
+
+  '
+- 'Ebaluatu integral mugagabea: ∫ {integrand} dx'
+answer_instruction: '
+
+  Kalkuluak egitean, jarraitu ondoko jarraibideak:
+
+  1. Erabili ** ikurra berretzaileak adierazteko, ^ ikurraren ordez. Adibidez, 7*X**2 idatzi 7*X^2 ordez.
+
+  2. Biderketa-ikurra (*) beti erabili pauso guztietan. Adibidez, `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X)
+  + 18*cos(X) + C` idatzi `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C` ordez.
+
+  '

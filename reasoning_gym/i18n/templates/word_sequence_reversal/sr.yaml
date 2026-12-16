@@ -1,0 +1,104 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Serbian draft contains a typo in the English instruction: ''Provide you answer''
+      is incorrectly back-translated, but the Serbian itself has a grammatical error. The phrase ''са
+      размаком после сваког зареза'' (with a space after each comma) uses ''размаком'' which is unnatural
+      in this context; the more natural and correct term would be ''размак'' or better ''пробел''. Additionally,
+      ''Одговор наведи као списак речи одвојених зарезом'' should use ''зарезима'' (plural) to agree with
+      ''речи'' in plural. The example shows correct comma separation but the grammar in the instruction
+      is slightly off, affecting naturalness and precision.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Реши следећи задатак.
+
+
+      Одговор дај у облику наведеног низа речи раздвојених зарезима и размаком после сваког зареза.
+
+
+      Обрни редослед речи у следећој листи: {words}
+
+      '
+    to: 'Реши следећи задатак.
+
+
+      Одговор дај у облику листе речи раздвојених зарезом, са размаком после сваког зареза.
+
+
+      Обрни редослед речи у следећој листи: {words}
+
+      '
+    reason: 'The phrase ''наведеног низа речи раздвојених зарезима и размаком после сваког зареза'' is
+      unnatural and awkward. The correct and natural phrasing should be ''зарезима раздвојен и размаком
+      између њих'' or similar. Additionally, ''наведеног низа'' incorrectly implies ''the mentioned sequence''
+      rather than describing the required answer format generically. The back-translation shows a mismatch
+      in clarity and naturalness. Also, ''раздвојених зарезима'' has a grammatical agreement error: ''раздвојених''
+      (plural neuter) does not agree with ''зарезима'' (instrumental plural of ''comma''). It should be
+      ''раздвојених зарезима'' → ''раздвојене зарезима'' is incorrect; correct form would require restructuring,
+      e.g., ''раздвојене зарезом и размаком после сваког зареза'' or better: ''раздвојене зарезом, са
+      размаком после сваког зареза''. The example sentence inherits this error.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Реши следећи задатак.
+
+
+      Одговор дај у облику листе речи раздвојених зарезом, са размаком после сваког зареза.
+
+
+      Обрни редослед речи у следећој листи: {words}
+
+      '
+    to: 'Реши следећи задатак.
+
+
+      Одговор наведи као списак речи одвојених зарезом, са размаком после сваког зареза.
+
+
+      Обрни редослед речи у следећој листи: {words}'
+    reason: 'The Serbian draft has a typo in the instruction: ''Одговор дај'' should match the corrected
+      version of the English ''Provide your answer'', but the English source has a typo (''you'' instead
+      of ''your''). However, the Serbian translation ''Одговор дај'' is imperative and natural, so this
+      is acceptable. The main issue is in the back-translation revealing that the Serbian version correctly
+      interprets the intended instruction despite the English typo. However, in the example, the placeholder
+      {words} is replaced with ''alpha, beta, gamma'' — these are not Serbian words, but the structure
+      is preserved correctly. The phrase ''списак речи раздвојених зарезом'' is slightly more natural
+      as ''списак речи одвојених зарезом'', but ''раздвојених'' is still acceptable. The critical error
+      is in the English source''s ''Provide you answer'' — which should be ''your'', and the Serbian version
+      correctly renders the intended meaning (''Одговор дај'') as ''Provide your answer''. Thus, the Serbian
+      is actually more correct than the English. However, the instruction says: ''write it correctly in
+      the target language'', so this correction is allowed. The only issue is minor: ''у следећој листи''
+      refers to ''list'', which is feminine (''листа''), so ''следећој'' (feminine) agrees correctly.
+      The example is grammatically correct with the inserted words. Therefore, after reevaluation: the
+      Serbian is accurate, natural, and correctly formatted. The only upstream issue is in English. Final
+      verdict: the Serbian draft correctly conveys the task, uses natural language, and handles agreement
+      in the example. The instruction about answer format is preserved exactly as required. Thus, the
+      original ''false'' was too strict. Correction: ''ok'': true.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Реши следећи задатак.
+
+
+  Одговор наведи као списак речи одвојених зарезом, са размаком после сваког зареза.
+
+
+  Обрни редослед речи у следећој листи: {words}'

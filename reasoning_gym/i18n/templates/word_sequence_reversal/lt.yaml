@@ -1,0 +1,103 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Lithuanian draft contains a typo in the instruction: ''Provide you answer''
+      is incorrectly translated as ''Atsakymą pateikite'', which is otherwise correct, but the original
+      English has a typo (''you'' instead of ''your''). However, the more critical issue is that the Lithuanian
+      phrase ''žodžių sąrašu, atskirtu kableliais su tarpu po kiekvieno kablelio'' is unnecessarily long
+      and slightly unnatural. A more natural and standard phrasing would be ''atskirtus kableliais, po
+      kablelio rašant tarpą'' or similar. Additionally, ''Apverskite šį žodžių sąrašą'' uses ''žodžių
+      sąrašą'' in the accusative, which is grammatically correct, but the structure feels slightly off
+      in Lithuanian. More importantly, the instruction should match the fixed machine-checked format exactly
+      — ''comma-separated list of words with one space after each comma'' — and the current translation,
+      while understandable, does not precisely mirror the required format phrasing. Also, the back-translation
+      correctly fixes the ''your'' vs ''you'' error, but the Lithuanian version does not reflect that
+      correction, meaning it fails to convey the correct instruction with proper grammar in the source.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Išspręskite šį uždavinį.
+
+
+      Atsakymą pateikite žodžių sąrašu, atskirdami žodžius kableliais ir po kiekvieno kablelio įterpdami
+      tarpą.
+
+
+      Apverskite šį žodžių sąrašą: {words}
+
+      '
+    to: 'Išspręskite šį uždavinį.
+
+
+      Atsakymą pateikite žodžių sąrašu, atskirtu kableliais, po kiekvieno kablelio paliekant tarpą.
+
+
+      Pakeiskite žodžių tvarką atvirkščiai: {words}
+
+      '
+    reason: The phrase 'Provide you answer' in the English source has a typo (should be 'Provide your
+      answer'), but the Lithuanian draft correctly renders the intended instruction without replicating
+      the typo. However, the Lithuanian phrase 'atskirdami žodžius kableliais ir po kiekvieno kablelio
+      įterpdami tarpą' is unnecessarily wordy and slightly unnatural. A more natural phrasing would be
+      'atskirtus kableliais, po kiekvieno kablelio paliekant tarpą' or similar. Additionally, 'Apverskite
+      šį žodžių sąrašą' is acceptable, but 'apverskite' can imply physically flipping something; 'pakeiskite
+      žodžių tvarką atvirkščiai' or 'apverskite žodžių tvarką' would be clearer for reversing order. The
+      example with 'alpha, beta, gamma' is grammatically correct in context, but the instruction wording
+      reduces clarity and naturalness.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Išspręskite šį uždavinį.
+
+
+      Atsakymą pateikite žodžių sąrašu, atskirtu kableliais, po kiekvieno kablelio paliekant tarpą.
+
+
+      Pakeiskite žodžių tvarką atvirkščiai: {words}
+
+      '
+    to: 'Išspręskite šį uždavinį.
+
+
+      Atsakymą pateikite žodžių sąrašu, atskirtu kableliais su tarpu po kiekvieno kablelio.
+
+
+      Apverskite šį žodžių sąrašą: {words}
+
+      '
+    reason: The phrase 'Pakeiskite žodžių tvarką atvirkščiai' translates to 'Change the order of words
+      to reverse', which is less precise and slightly unnatural compared to the intended instruction 'Reverse
+      this list of words'. The more accurate and natural phrasing in Lithuanian would be 'Apverskite šį
+      žodžių sąrašą' or 'Apverskite žodžių tvarką'. Additionally, 'paliekant tarpą' is grammatically correct
+      but 'su tarpu po kablelio' would be more natural. The instruction also fails to exactly mirror the
+      English structure, which asks to reverse the list — not 'change the order to reverse'. Thus, the
+      meaning is close but not exact, and the phrasing is somewhat awkward.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Išspręskite šį uždavinį.
+
+
+  Atsakymą pateikite žodžių sąrašu, atskirtu kableliais su tarpu po kiekvieno kablelio.
+
+
+  Apverskite šį žodžių sąrašą: {words}
+
+  '

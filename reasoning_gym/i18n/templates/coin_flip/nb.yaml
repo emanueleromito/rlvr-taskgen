@@ -1,0 +1,83 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    exact_template: The word 'kron' is incorrect; it should be 'kroner' for plural forms. Although 'kron'
+      is used in the singular, Norwegian requires 'kroner' when referring to multiple heads in coin flips.
+      The examples show '0 kron', '4 kron', '1 kron' — these are all incorrect for plural agreement. '0
+      kron' should be '0 kroner', '4 kron' should be '4 kroner'. This violates noun-number agreement in
+      Norwegian Bokmål.
+    at_least_template: 'Same issue as in exact_template: ''kron'' is used in all cases, but it should
+      be ''kroner'' for plural forms. ''minst 4 kron'' should be ''minst 4 kroner''. The plural form is
+      not correctly handled in the translation, making the sentence ungrammatical in Norwegian Bokmål.
+      The back-translation reflects correct English pluralization, but the Norwegian fails to match it.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: at_least_template, exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: Hva er sannsynligheten for å få nøyaktig {k, plural, one {# mynt} other {# mynter}} i {n, plural,
+      one {# kast} other {# kast}} med en rettferdig mynt?
+    to: Hva er sannsynligheten for å få nøyaktig {k, plural, one {# krone} other {# kroner}} i {n, plural,
+      one {# kast} other {# kast}} med en rettferdig mynt?
+    reason: The word 'mynt' is incorrect for 'heads'; 'mynt' means 'coin', not 'head' in the sense of
+      a coin side. The correct term should be 'kron' or 'kronestykke' for 'heads'. Using 'mynt' creates
+      a wrong meaning.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: at_least_template
+    from: Hva er sannsynligheten for å få minst {k, plural, one {# mynt} other {# mynter}} i {n, plural,
+      one {# kast} other {# kast}} med en rettferdig mynt?
+    to: Hva er sannsynligheten for å få minst {k, plural, one {# krone} other {# kroner}} i {n, plural,
+      one {# kast} other {# kast}} med en rettferdig mynt?
+    reason: The word 'mynt' is incorrect for 'heads'; 'mynt' means 'coin', not 'head' in the sense of
+      a coin side. The correct term should be 'kron' or 'kronestykke' for 'heads'. Using 'mynt' creates
+      a wrong meaning.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: exact_template
+    from: Hva er sannsynligheten for å få nøyaktig {k, plural, one {# krone} other {# kroner}} i {n, plural,
+      one {# kast} other {# kast}} med en rettferdig mynt?
+    to: Hva er sannsynligheten for å få nøyaktig {k, plural, one {# kron} other {# kron}} i {n, plural,
+      one {# kast} other {# kast}} med en rettferdig mynt?
+    reason: The term 'krone' is incorrect in this context; it refers to the Norwegian currency, not heads
+      in a coin flip. The correct term should be 'kron' (or preferably 'kronestykker' for plural) to mean
+      'heads' in a coin toss, but even then 'kron' is ambiguous without context. In standard Norwegian
+      Bokmål coin flip problems, 'kron' and 'mynt' are used for 'heads' and 'tails', but 'kroner' as plural
+      of 'krone' (currency) creates confusion. The plural handling with currency terms misrepresents the
+      intended meaning of 'heads'. This leads to a wrong interpretation of the task.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: at_least_template
+    from: Hva er sannsynligheten for å få minst {k, plural, one {# krone} other {# kroner}} i {n, plural,
+      one {# kast} other {# kast}} med en rettferdig mynt?
+    to: Hva er sannsynligheten for å få minst {k, plural, one {# kron} other {# kron}} i {n, plural, one
+      {# kast} other {# kast}} med en rettferdig mynt?
+    reason: 'Same issue as in exact_template: ''krone'' incorrectly refers to currency instead of ''heads''
+      in a coin flip. The use of ''{k, plural, one {# krone} other {# kroner}}'' implies Norwegian kroner,
+      not coin sides. This creates a semantic error and makes the task misleading. The correct term should
+      be ''kron'' or ''kronestykker'' if disambiguated, but standard usage in probability contexts uses
+      ''kron'' for ''heads''. The current wording distorts the meaning and would confuse a Norwegian speaker.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+exact_template: Hva er sannsynligheten for å få nøyaktig {k, plural, one {# kron} other {# kron}} i {n,
+  plural, one {# kast} other {# kast}} med en rettferdig mynt?
+at_least_template: Hva er sannsynligheten for å få minst {k, plural, one {# kron} other {# kron}} i {n,
+  plural, one {# kast} other {# kast}} med en rettferdig mynt?

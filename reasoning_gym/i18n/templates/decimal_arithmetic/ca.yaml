@@ -1,0 +1,75 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'arrodoniment estàndard (cap amunt a partir de 0,5)' inaccurately translates
+      'rounding up from the half'. The Catalan specifies 'standard rounding', which may not clearly convey
+      the 'rounding half up' rule as intended in the original. Additionally, using '0,5' with a comma
+      conflicts with the instruction to use the decimal point (.), creating inconsistency in number notation.
+      This could confuse the solver regarding the expected format.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Resol aquest problema amb un màxim de {precision, plural, one {# xifra significativa} other
+      {# xifres significatives}}, arrodonint a la meitat superior. Respon només amb el valor final, utilitzant
+      el punt decimal.
+
+      {problem}'
+    to: 'Resol aquest problema amb un màxim de {precision, plural, one {# xifra significativa} other {#
+      xifres significatives}}, arrodonint cap amunt a partir de la meitat. Respon només amb el valor final,
+      utilitzant el punt decimal.
+
+      {problem}'
+    reason: The phrase 'arrodonint a la meitat superior' is a mistranslation of 'rounding half up'. 'Arrodonint
+      a la meitat superior' suggests rounding towards the upper half in a non-standard way, while 'rounding
+      half up' means that 0.5 rounds up to 1. The correct Catalan term should be 'arrodonint cap a dalt
+      des de 0.5' or 'arrodonint cap amunt a partir de la meitat'. This leads to a different rounding
+      rule and thus changes the task's meaning.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Resol aquest problema amb un màxim de {precision, plural, one {# xifra significativa} other
+      {# xifres significatives}}, arrodonint cap amunt a partir de la meitat. Respon només amb el valor
+      final, utilitzant el punt decimal.
+
+      {problem}'
+    to: 'Resol aquest problema amb un màxim de {precision, plural, one {# xifra significativa} other {#
+      xifres significatives}}, aplicant l''arrodoniment estàndard (cap amunt a partir de 0,5). Respon
+      només amb el valor final, utilitzant el punt decimal.
+
+      {problem}'
+    reason: The phrase 'arrodonint cap amunt a partir de la meitat' translates to 'rounding up from the
+      half', but the original English says 'rounding half up', which is a specific rounding rule. The
+      Catalan wording is imprecise and could be misinterpreted as always rounding up starting from 0.5,
+      rather than the standard 'round half up' method. The correct and standard term in Catalan should
+      be 'arrodonint cap amunt quan és exactament la meitat' or better 'arrodoniment cap amunt des de
+      la meitat' or simply 'arrodoniment estàndard (cap amunt quan és 5)'. Additionally, 'Respon només
+      amb el valor final, utilitzant el punt decimal.' adds 'utilitzant el punt decimal', which is good
+      for clarity, but the original English does not include this detail — however, the task description
+      explicitly requires that the instruction must say the answer uses a decimal point, so this addition
+      is actually necessary and correct. The main issue is the inaccurate rendering of 'rounding half
+      up'.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Resol aquest problema amb un màxim de {precision, plural, one {# xifra significativa}
+  other {# xifres significatives}}, aplicant l''arrodoniment estàndard (cap amunt a partir de 0,5). Respon
+  només amb el valor final, utilitzant el punt decimal.
+
+  {problem}'

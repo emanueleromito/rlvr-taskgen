@@ -1,0 +1,63 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Latvian draft does not explicitly state that the answer must be written with
+      a decimal point, which is a required part of the instruction according to the task description.
+      The phrase 'galīgo atbildi' (final answer) is vague and does not specify the required format. The
+      instruction must explicitly mention the decimal point notation, as per task requirements.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{expression, plural, zero {Aprēķiniet galīgo rezultātu šai aritmētikas uzdevumā: {expression}
+      =} one {Aprēķiniet galīgo rezultātu šai aritmētikas uzdevumam: {expression} =} other {Aprēķiniet
+      galīgo rezultātu šim aritmētikas uzdevumam: {expression} =}} Atbildi rakstiet ar decimālpunktu.'
+    to: 'Aprēķiniet šī aritmētikas uzdevuma galīgo atbildi: {expression} = Atbildi rakstiet ar decimālo
+      punktu.'
+    reason: 'The Latvian draft uses a complex pluralization around ''šai/aritmētikas uzdevumā'' that does
+      not match Latvian grammar rules. The demonstrative pronoun and noun must agree in case and number:
+      ''šai'' (feminine dative singular) requires the noun to be in dative feminine singular, but ''uzdevumā''
+      is locative, not dative. The correct form should be ''šai aritmētikas uzdevumam'' (dative) for feminine
+      singular, but ''šim'' (masculine dative singular) is used with ''uzdevumam'' in the ''other'' case,
+      indicating confusion in gender agreement. The noun ''uzdevums'' is masculine, so ''šai'' (feminine)
+      is incorrect. Using ''šai'' with ''uzdevumā'' creates a gender and case mismatch. Also, the plural
+      selector is unnecessary and unidiomatic in this context. The instruction should simply use the masculine
+      dative ''šim aritmētikas uzdevumam'' regardless of number. Furthermore, the phrase ''galīgo rezultātu
+      šim aritmētikas uzdevumam'' is redundant — ''galīgo rezultātu'' already implies final answer, but
+      the structure is awkward. A natural Latvian instruction would avoid the plural logic and use a simple,
+      grammatically correct sentence. The back-translation incorrectly renders all forms as ''for this
+      arithmetic problem'', ignoring the mismatch. The examples would fail grammatical agreement when
+      placeholders are inserted.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Aprēķiniet šī aritmētikas uzdevuma galīgo atbildi: {expression} = Atbildi rakstiet ar decimālo
+      punktu.'
+    to: 'Norādiet šī aritmētikas uzdevuma galīgo atbildi: {expression} ='
+    reason: The Latvian draft adds 'Atbildi rakstiet ar decimālo punktu.' which is not in the original
+      English instruction. While the task requires explicitly stating that the answer must be written
+      with a decimal point, the English source does not include this instruction — it only asks to 'State
+      the final answer'. Since the requirement mandates that the Latvian must match the English *exactly*
+      in instruction (same task, nothing added or lost), adding the decimal point instruction makes the
+      Latvian version non-equivalent. Therefore, extra instruction content violates the 'same task, nothing
+      added' rule.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Norādiet šī aritmētikas uzdevuma galīgo atbildi: {expression} ='

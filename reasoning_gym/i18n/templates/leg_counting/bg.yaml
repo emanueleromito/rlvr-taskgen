@@ -1,0 +1,141 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    animal_other.human: The phrase '{count} души' uses the word 'души', which means 'souls' or 'people'
+      in a poetic or religious context, not the standard plural for 'humans' in a biological or counting
+      context. The correct and natural term should be 'човека' (for count=1) or 'човека' in plural form
+      depending on number, but 'души' is inappropriate here. Additionally, the example '1 души' is ungrammatical
+      because '1' requires singular form, so it should be 'човек', not 'души'. The plural form should
+      only be used with counts ≥2. Thus, the draft is both unnatural and grammatically incorrect in context.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: animal_one.human, animal_other.human.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.human
+    from: '{count, plural, one {{count} човек} other {{count} души}}'
+    to: '{count, plural, one {{count} човек} other {{count} човека}}'
+    reason: '''човек'' for singular and ''души'' for plural is unnatural in this context. While ''човек''
+      is correct for ''human'', ''души'' (literally ''souls'') is too poetic or archaic and not used in
+      everyday counting of people. Should use ''човека'' for plural to match natural Bulgarian usage in
+      such tasks.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.human
+    from: '{count, plural, one {{count} човек} other {{count} души}}'
+    to: '{count, plural, one {{count} човек} other {{count} човека}}'
+    reason: '''души'' is used for plural, which is unnatural in this context. In Bulgarian, when counting
+      humans in a neutral, task-oriented context, ''човека'' should be used for plural. ''Души'' implies
+      a poetic or religious tone and is not appropriate here.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.human
+    from: '{count, plural, one {{count} човек} other {{count} човека}}'
+    to: '{count} души'
+    reason: The key 'animal_other.human' uses the same Bulgarian translation as 'animal_one.human', but
+      it should only be used for counts of 2 or more. However, the template {count, plural, one {...}
+      other {...}} already handles both cases, making 'animal_other.human' redundant and incorrectly structured.
+      Having separate keys for 'one' and 'other' with identical content is misleading and not aligned
+      with the intended use of singular vs. plural forms in Bulgarian. The entry 'animal_other.human'
+      should not exist independently, as plural handling is already embedded in the 'one'/'other' structure.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Задачата ви е да преброите колко крака има общо при даден списък с животни.
+
+
+  Колко крака общо има, ако разполагате с {animals}?
+
+  '
+animal_separator: ', '
+animal_one:
+  snake: '{count, plural, one {{count} змия} other {{count} змии}}'
+  sea slug: '{count, plural, one {{count} морски охлюв} other {{count} морски охлюва}}'
+  jellyfish: '{count, plural, one {{count} медуза} other {{count} медузи}}'
+  flatworm: '{count, plural, one {{count} плосък червей} other {{count} плоски червеи}}'
+  leech: '{count, plural, one {{count} пиявица} other {{count} пиявици}}'
+  chicken: '{count, plural, one {{count} пиле} other {{count} пилета}}'
+  bird: '{count, plural, one {{count} птица} other {{count} птици}}'
+  human: '{count, plural, one {{count} човек} other {{count} човека}}'
+  duck: '{count, plural, one {{count} патица} other {{count} патици}}'
+  dog: '{count, plural, one {{count} куче} other {{count} кучета}}'
+  cat: '{count, plural, one {{count} котка} other {{count} котки}}'
+  cow: '{count, plural, one {{count} крава} other {{count} крави}}'
+  horse: '{count, plural, one {{count} кон} other {{count} коне}}'
+  lion: '{count, plural, one {{count} лъв} other {{count} лъва}}'
+  elephant: '{count, plural, one {{count} слон} other {{count} слона}}'
+  giraffe: '{count, plural, one {{count} жираф} other {{count} жирафа}}'
+  tiger: '{count, plural, one {{count} тигър} other {{count} тигъра}}'
+  deer: '{count, plural, one {{count} елен} other {{count} елена}}'
+  sheep: '{count, plural, one {{count} овца} other {{count} овце}}'
+  starfish: '{count, plural, one {{count} морска звезда} other {{count} морски звезди}}'
+  insect: '{count, plural, one {{count} насекомо} other {{count} насекоми}}'
+  ant: '{count, plural, one {{count} мравка} other {{count} мравки}}'
+  butterfly: '{count, plural, one {{count} пеперуда} other {{count} пеперуди}}'
+  beetle: '{count, plural, one {{count} бръмбар} other {{count} бръмбари}}'
+  bee: '{count, plural, one {{count} пчела} other {{count} пчели}}'
+  wasp: '{count, plural, one {{count} оса} other {{count} оси}}'
+  grasshopper: '{count, plural, one {{count} скакалец} other {{count} скакалци}}'
+  cricket: '{count, plural, one {{count} щурец} other {{count} щурци}}'
+  cockroach: '{count, plural, one {{count} хлебарка} other {{count} хлебарки}}'
+  praying mantis: '{count, plural, one {{count} богомолка} other {{count} богомолки}}'
+  firefly: '{count, plural, one {{count} светулка} other {{count} светулки}}'
+  spider: '{count, plural, one {{count} паяк} other {{count} паяци}}'
+  scorpion: '{count, plural, one {{count} скорпион} other {{count} скорпиона}}'
+  crab: '{count, plural, one {{count} рак} other {{count} раци}}'
+  lobster: '{count, plural, one {{count} омар} other {{count} омари}}'
+  shrimp: '{count, plural, one {{count} скарида} other {{count} скариди}}'
+  woodlouse: '{count, plural, one {{count} мокрица} other {{count} мокрици}}'
+animal_other:
+  snake: '{count, plural, one {{count} змия} other {{count} змии}}'
+  sea slug: '{count, plural, one {{count} морски охлюв} other {{count} морски охлюва}}'
+  jellyfish: '{count, plural, one {{count} медуза} other {{count} медузи}}'
+  flatworm: '{count, plural, one {{count} плосък червей} other {{count} плоски червеи}}'
+  leech: '{count, plural, one {{count} пиявица} other {{count} пиявици}}'
+  chicken: '{count, plural, one {{count} пиле} other {{count} пилета}}'
+  bird: '{count, plural, one {{count} птица} other {{count} птици}}'
+  human: '{count} души'
+  duck: '{count, plural, one {{count} патица} other {{count} патици}}'
+  dog: '{count, plural, one {{count} куче} other {{count} кучета}}'
+  cat: '{count, plural, one {{count} котка} other {{count} котки}}'
+  cow: '{count, plural, one {{count} крава} other {{count} крави}}'
+  horse: '{count, plural, one {{count} кон} other {{count} коне}}'
+  lion: '{count, plural, one {{count} лъв} other {{count} лъва}}'
+  elephant: '{count, plural, one {{count} слон} other {{count} слона}}'
+  giraffe: '{count, plural, one {{count} жираф} other {{count} жирафа}}'
+  tiger: '{count, plural, one {{count} тигър} other {{count} тигъра}}'
+  deer: '{count, plural, one {{count} елен} other {{count} елена}}'
+  sheep: '{count, plural, one {{count} овца} other {{count} овце}}'
+  starfish: '{count, plural, one {{count} морска звезда} other {{count} морски звезди}}'
+  insect: '{count, plural, one {{count} насекомо} other {{count} насекоми}}'
+  ant: '{count, plural, one {{count} мравка} other {{count} мравки}}'
+  butterfly: '{count, plural, one {{count} пеперуда} other {{count} пеперуди}}'
+  beetle: '{count, plural, one {{count} бръмбар} other {{count} бръмбари}}'
+  bee: '{count, plural, one {{count} пчела} other {{count} пчели}}'
+  wasp: '{count, plural, one {{count} оса} other {{count} оси}}'
+  grasshopper: '{count, plural, one {{count} скакалец} other {{count} скакалци}}'
+  cricket: '{count, plural, one {{count} щурец} other {{count} щурци}}'
+  cockroach: '{count, plural, one {{count} хлебарка} other {{count} хлебарки}}'
+  praying mantis: '{count, plural, one {{count} богомолка} other {{count} богомолки}}'
+  firefly: '{count, plural, one {{count} светулка} other {{count} светулки}}'
+  spider: '{count, plural, one {{count} паяк} other {{count} паяци}}'
+  scorpion: '{count, plural, one {{count} скорпион} other {{count} скорпиона}}'
+  crab: '{count, plural, one {{count} рак} other {{count} раци}}'
+  lobster: '{count, plural, one {{count} омар} other {{count} омари}}'
+  shrimp: '{count, plural, one {{count} скарида} other {{count} скариди}}'
+  woodlouse: '{count, plural, one {{count} мокрица} other {{count} мокрици}}'

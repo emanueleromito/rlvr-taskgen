@@ -1,0 +1,196 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: 'The phrase ''katru reizi, kad nospiežat jebkuru pogu'' implies the light toggles
+      on every button press, but the original English does not specify that every button press toggles
+      the light—only that the light toggles between red and green whenever a button is pressed. The Latvian
+      draft incorrectly adds ''jebkuru'' (any), which over-specifies and could mislead. Also, ''īsākā
+      derīgā pogu secība'' uses the feminine singular form ''derīgā'', but ''secība'' is feminine singular,
+      so agreement is correct, however ''derīgā'' means ''valid'' but in context ''correct'' would be
+      better; ''derīga'' is acceptable but slightly unnatural here. More importantly, ''Atbilde ir pogu
+      secība'' states ''the answer is...'', which is declarative and may suggest a single fixed answer,
+      while the original prompts for an action: ''Your answer should be...''. This reduces imperative
+      force. The overall tone is slightly off-register: informative rather than directive.'
+    state_red: 'The word ''sarkanā'' is in the locative case (meaning ''in red''), but here it is used
+      as a noun-like attribute in parentheses: ''(sarkanā)''. In Latvian, when labeling a state like this,
+      the nominative form ''sarkana'' should be used. ''sarkanā'' is grammatically incorrect in this context.'
+    state_green: Similarly, 'zaļā' is in the locative case, but should be 'zaļa' (nominative) to match
+      'sarkana' and function as a standalone color label. Using 'zaļā' implies 'in green', which is incorrect
+      in this syntactic context.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: button_template, question_templates[0], state_any, state_green,
+    state_red.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Jums priekšā ir pogas, gaisma un skaitlis. Katru reizi, kad nospiežat pogu, gaisma pārslēdzas
+      starp sarkanu un zaļu. Katra poga veic matemātisku darbību ar skaitli, bet darbība var būt atkarīga
+      no gaismas stāvokļa.
+
+      Jums jānospiest īsākā pareizā pogu secība, lai sasniegtu mērķa vērtību. Atbildi jāieraksta kā pogu
+      secību, atdalot tās ar ''→'', piemēram: A → B → C
+
+
+      Sākums: {initial_value} ({initial_state})
+
+      Mērķis: {target_value}
+
+      Pogas:
+
+      {buttons}'
+    to: 'Jums priekšā ir pogas, gaisma un skaitlis. Gaisma pārslēdzas starp sarkanu un zaļu katru reizi,
+      kad nospiežat pogu, kas darbojas pašreizējā gaismas stāvoklī. Katra poga veic matemātisku darbību
+      ar skaitli, bet darbība var būt atkarīga no gaismas stāvokļa.
+
+      Jums jānospiest īsākā pareizā pogu secība, lai sasniegtu mērķa vērtību. Atbilde ir pogu secība,
+      atdalot tās ar ''→'', piemēram: A → B → C
+
+
+      Sākums: {initial_value} ({initial_state})
+
+      Mērķis: {target_value}
+
+      Pogas:
+
+      {buttons}'
+    reason: 'The phrase ''Katru reizi, kad nospiežat pogu, gaisma pārslēdzas starp sarkanu un zaļu'' implies
+      that the light toggles on every button press unconditionally. However, the original English says
+      the light toggles ''whenever you press a button'', which is consistent, but the task logic actually
+      ties button functionality to the current light state — and only some buttons may work in a given
+      state. The Latvian version does not clarify that pressing a button only results in a toggle if the
+      button is functional in the current state. This creates a misleading implication: that the light
+      always toggles on any press, even if the button does nothing. This misrepresents the mechanics and
+      could confuse the solver. Additionally, ''Atbildi jāieraksta'' suggests writing something down,
+      but the context is machine-read input; ''Jānospiest'' (must press) already covers the action, so
+      this adds confusion. Better: ''Atbilde ir pogu secība, atdalot ar "→"''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: button_template
+    from: '{name}: {operation} {value} (tikai, ja {state})'
+    to: '{name}: {operation} {value} (kad {state})'
+    reason: 'The phrase ''(tikai, ja {state})'' means ''only if {state}'', which incorrectly implies that
+      the button can be pressed only when the light is in that state — which is correct — but the word
+      ''tikai'' (only) adds unnecessary emphasis that may not match the neutral tone. More importantly,
+      the English original uses a prepositional phrase ''when {state}'', which is lighter and more natural
+      in instructions. The Latvian ''tikai, ja'' introduces a conditional clause that sounds like a restriction
+      check, rather than a simple condition label. Better: ''(kad {state})'' or ''(gaismai esot {state})''.
+      Also, in examples, this leads to awkwardness: ''Reizināt ar 2 (tikai, ja zaļa)'' — ''tikai, ja''
+      feels clunky in a list of button labels.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_red
+    from: sarkana
+    to: sarkanā
+    reason: 'The word ''sarkana'' is feminine singular, which agrees with ''gaisma'' (feminine). However,
+      in the context of light color states, Latvian often uses the neuter form ''sarkans'' or treats it
+      as an invariable noun. Using ''sarkana'' implies agreement with ''gaisma'', but in technical or
+      symbolic contexts like UI states, adjectives are often left in the nominative masculine form or
+      used without inflection. More commonly, such states are expressed as ''sarkanā režīmā'' or simply
+      ''sarkanā'', but here it''s used attributively. In the example ''Sākums: 0 (sarkana)'', ''sarkana''
+      is used as a noun substitute, which is grammatically questionable — it should be ''sarkanā'' (locative
+      of sarkanais, meaning ''in red'') or ''sarkanā krāsā''. Using ''sarkana'' alone is informal and
+      ambiguous. Correct form should be ''sarkanā'' or ''sarkanā krāsā''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_green
+    from: zaļa
+    to: zaļā
+    reason: 'Same issue as ''state_red'': ''zaļa'' is feminine singular, but should be ''zaļā'' (locative)
+      when used in context like ''(zaļā)'' to mean ''in green state''. In ''Sākums: 0 (zaļa)'', this is
+      ungrammatical. Should be ''zaļā'' to match locative case expected after prepositions or in state
+      descriptions. The form ''zaļa'' appears to be nominative and does not fit the syntactic role.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_any
+    from: jebkurš stāvoklis
+    to: jebkurā
+    reason: '''jebkurš stāvoklis'' means ''any state'', which is accurate in meaning, but in context,
+      it''s used in parentheses like ''(jebkurš stāvoklis)'', which is wordy and awkward compared to the
+      concise ''any'' in English. More natural in Latvian technical context would be ''jebkurā'' (short
+      for ''jebkurā stāvoklī'') or simply ''visos stāvokļos''. Also, for consistency with ''sarkana''/''zaļa'',
+      which are adjectives, ''jebkurš stāvoklis'' is a noun phrase, creating a mismatch. Better: ''jebkurā''
+      or ''visos''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Jums priekšā ir pogas, gaisma un skaitlis. Gaisma pārslēdzas starp sarkanu un zaļu katru reizi,
+      kad nospiežat pogu, kas darbojas pašreizējā gaismas stāvoklī. Katra poga veic matemātisku darbību
+      ar skaitli, bet darbība var būt atkarīga no gaismas stāvokļa.
+
+      Jums jānospiest īsākā pareizā pogu secība, lai sasniegtu mērķa vērtību. Atbilde ir pogu secība,
+      atdalot tās ar ''→'', piemēram: A → B → C
+
+
+      Sākums: {initial_value} ({initial_state})
+
+      Mērķis: {target_value}
+
+      Pogas:
+
+      {buttons}'
+    to: 'Jums priekšā ir pogas, gaisma un skaitlis. Gaisma pārslēdzas starp sarkanu un zaļu katru reizi,
+      kad nospiežat jebkuru pogu. Katra poga veic matemātisku darbību ar skaitli, bet darbība var būt
+      atkarīga no gaismas stāvokļa.
+
+      Jums jānospiest īsākā derīgā pogu secība, lai sasniegtu mērķa vērtību. Atbilde ir pogu secība, atdalot
+      tās ar ''→'', piemēram: A → B → C
+
+
+      Sākums: {initial_value} ({initial_state})
+
+      Mērķis: {target_value}
+
+      Pogas:
+
+      {buttons}'
+    reason: The Latvian draft incorrectly implies that the light toggles only when pressing a button that
+      works in the current light state. The original English says the light toggles 'whenever you press
+      a button', regardless of whether the button is active or not. The phrase 'kad nospiežat pogu, kas
+      darbojas pašreizējā gaismas stāvoklī' wrongly restricts the toggle to only when a valid button is
+      pressed, changing the task logic. Also, 'īsākā pareizā pogu secība' is slightly unnatural; better
+      would be 'īsākā derīgā pogu secība', but the main issue is the misrepresentation of the toggle mechanism.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 3
+question_templates:
+- 'Jums priekšā ir pogas, gaisma un skaitlis. Gaisma pārslēdzas starp sarkanu un zaļu katru reizi, kad
+  nospiežat jebkuru pogu. Katra poga veic matemātisku darbību ar skaitli, bet darbība var būt atkarīga
+  no gaismas stāvokļa.
+
+  Jums jānospiest īsākā derīgā pogu secība, lai sasniegtu mērķa vērtību. Atbilde ir pogu secība, atdalot
+  tās ar ''→'', piemēram: A → B → C
+
+
+  Sākums: {initial_value} ({initial_state})
+
+  Mērķis: {target_value}
+
+  Pogas:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (kad {state})'
+operation_add: Pieskaitīt
+operation_subtract: Atņemt
+operation_multiply: Reizināt ar
+state_red: sarkanā
+state_green: zaļā
+state_any: jebkurā

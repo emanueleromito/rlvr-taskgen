@@ -1,0 +1,50 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The instruction does not explicitly state that the answer must be written with
+      a decimal point, which is a required part of the task specification.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{expression} = arvutamise tulemus. Kirjuta vastus komakohaga.'
+    to: 'Arvuta järgmise aritmeetilise ülesande tulemus ja kirjuta vastus kümnendpunktiga: {expression}
+      ='
+    reason: The Estonian draft changes the structure and emphasis of the original instruction. The phrase
+      '{expression} = arvutamise tulemus' incorrectly implies that the expression equals 'the result of
+      calculation' as a definition, rather than asking to compute it. This misrepresents the task. The
+      correct instruction should be imperative, asking to state or write the result. Additionally, 'komakohaga'
+      is incorrect terminology in Estonian for decimal notation — the correct term is 'punktiga' or 'kümnendkohaga',
+      since 'komakoht' refers to comma, not point. The phrase 'Kirjuta vastus komakohaga' thus inaccurately
+      translates 'decimal point' and may confuse the student.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Arvuta järgmise aritmeetilise ülesande tulemus ja kirjuta vastus kümnendpunktiga: {expression}
+      ='
+    to: 'Kirjuta järgmise aritmeetilise ülesande lõplik vastus: {expression} ='
+    reason: The Estonian draft adds 'ja kirjuta vastus kümnendpunktiga' (and write the answer with a decimal
+      point), which is not present in the English source. The original instruction does not explicitly
+      require stating that the answer must be written with a decimal point, so this addition changes the
+      instruction. Although including the decimal point is implied by the number format, the explicit
+      requirement to 'write the answer with a decimal point' is extra information not in the source.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Kirjuta järgmise aritmeetilise ülesande lõplik vastus: {expression} ='

@@ -1,0 +1,133 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    colleagues_templates[0]: 'The phrase ''papildoma {male_name} kolegė'' (an additional colleague of
+      {male_name}) inaccurately suggests that Matilda is extra and not included in the previously stated
+      count of {male_name}''s colleagues, which contradicts the English source stating that {male_name}
+      has a total number of colleagues including Matilda. This changes the logical meaning of the problem.
+      Additionally, ''priklusanti {female_name} kolegų ratui'' (belonging to {female_name}''s circle of
+      colleagues) is ambiguous in Lithuanian and may imply membership not clearly defined in the original.
+      The example sentence is grammatically correct but inherits the same logical flaw. The instruction
+      must preserve exact numerical inclusion: Matilda is part of both circles, not an addition to {male_name}''s
+      count.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colleagues_templates[0], friends_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: friends_templates[0]
+    from: '{female_name} turi {num_male, plural, one {# draugą vyrą} few {# draugus vyrus} other {# draugų
+      vyrų}} ir dar {num_female, plural, one {# draugę moterį} few {# drauges moteris} other {# draugių
+      moterų}}. Visi jie yra draugai tarpusavyje ir neturi kitų draugų. Kiek draugių moterų turi {male_name},
+      vienas iš {female_name} draugų vyrų?'
+    to: '{female_name} turi {num_male, plural, one {# vyriškos lyties draugą} few {# vyriškos lyties draugus}
+      other {# vyriškos lyties draugų}} ir dar {num_female, plural, one {# moteriškos lyties draugę} few
+      {# moteriškos lyties drauges} other {# moteriškos lyties draugių}}. Visi jie yra draugai tarpusavyje
+      ir neturi kitų draugų. Kiek moteriškos lyties draugių turi {male_name}, vienas iš {female_name}
+      vyriškos lyties draugų?'
+    reason: The phrase 'draugą vyrą' and similar forms are unnatural and overly literal. In Lithuanian,
+      'vyrų' (men) as a separate noun after 'draugų' is redundant and awkward; 'vyriškos lyties draugai'
+      or simply 'vyrų' in context would be clearer, but the current construction 'draugus vyrus' is not
+      idiomatic. The back-translation suggests 'male friends', but the Lithuanian phrasing is stilted
+      and not how a native teacher would write.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colleagues_templates[0]
+    from: '{female_name} turi {num_male_colleagues_alice_circle, plural, one {# kolegą vyrą} few {# kolegas
+      vyrus} other {# kolegų vyrų}} ir dar {num_female_colleagues_alice_circle, plural, one {# kolegę
+      moterį} few {# koleges moteris} other {# kolegių moterų}}. Tai visi {female_name} kolegos. Visi
+      paminėti asmenys aplink {female_name} yra kolegos tarpusavyje. {male_name} turi iš viso {num_male_colleagues_bob_circle,
+      plural, one {# kolegą vyrą} few {# kolegas vyrus} other {# kolegų vyrų}} ir {num_female_colleagues_bob_circle,
+      plural, one {# kolegę moterį} few {# koleges moteris} other {# kolegių moterų}}. Visi paminėti asmenys
+      aplink {male_name} yra kolegos tarpusavyje. Asmenys iš {male_name} aplinkos neturi kitų kolegų,
+      išskyrus Matildą. Ji yra {male_name} kolegė ir taip pat {female_name} kolegė, priklausanti {female_name}
+      aplinkai. Visi paminėti asmenys neturi kitų kolegų, išskyrus jau aprašytą žmonių grupę. Kiek kolegių
+      moterų turi Matilda?'
+    to: '{female_name} turi {num_male_colleagues_alice_circle, plural, one {# kolegą vyrą} few {# kolegas
+      vyrus} other {# kolegų vyrų}} ir dar {num_female_colleagues_alice_circle, plural, one {# kolegę
+      moterį} few {# koleges moteris} other {# kolegių moterų}}. Tai visi {female_name} kolegos. Visi
+      paminėti asmenys iš {female_name} kolegų rato yra kolegos tarpusavyje. {male_name} turi iš viso
+      {num_male_colleagues_bob_circle, plural, one {# kolegą vyrą} few {# kolegas vyrus} other {# kolegų
+      vyrų}} ir {num_female_colleagues_bob_circle, plural, one {# kolegę moterį} few {# koleges moteris}
+      other {# kolegių moterų}}. Visi paminėti asmenys iš {male_name} kolegų rato yra kolegos tarpusavyje.
+      Asmenys iš {male_name} kolegų rato neturi kitų kolegų, išskyrus Matildą. Ji yra {male_name} kolegė
+      ir taip pat {female_name} kolegė, priklausanti {female_name} kolegų ratui. Visi paminėti asmenys
+      neturi kitų kolegų, išskyrus jau aprašytą žmonių grupę. Kiek kolegių moterų turi Matilda?'
+    reason: The phrase 'kolegų moterų' in the question 'Kiek kolegių moterų turi Matilda?' is incorrect;
+      it should be 'kolegių moteris' to match the plural accusative form used in the rest of the text
+      (e.g., 'koleges moteris'). The form 'kolegių moterų' is genitive plural, but the expected answer
+      requires accusative plural agreement. Also, 'priklausanti {female_name} aplinkai' is vague; 'aplinką'
+      is not standard in this context — 'kolegų ratą' or 'grupę' would be clearer. The term 'aplankos'
+      is misused and sounds unnatural.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colleagues_templates[0]
+    from: '{female_name} turi {num_male_colleagues_alice_circle, plural, one {# kolegą vyrą} few {# kolegas
+      vyrus} other {# kolegų vyrų}} ir dar {num_female_colleagues_alice_circle, plural, one {# kolegę
+      moterį} few {# koleges moteris} other {# kolegių moterų}}. Tai visi {female_name} kolegos. Visi
+      paminėti asmenys iš {female_name} kolegų rato yra kolegos tarpusavyje. {male_name} turi iš viso
+      {num_male_colleagues_bob_circle, plural, one {# kolegą vyrą} few {# kolegas vyrus} other {# kolegų
+      vyrų}} ir {num_female_colleagues_bob_circle, plural, one {# kolegę moterį} few {# koleges moteris}
+      other {# kolegių moterų}}. Visi paminėti asmenys iš {male_name} kolegų rato yra kolegos tarpusavyje.
+      Asmenys iš {male_name} kolegų rato neturi kitų kolegų, išskyrus Matildą. Ji yra {male_name} kolegė
+      ir taip pat {female_name} kolegė, priklausanti {female_name} kolegų ratui. Visi paminėti asmenys
+      neturi kitų kolegų, išskyrus jau aprašytą žmonių grupę. Kiek kolegių moterų turi Matilda?'
+    to: '{female_name} turi {num_male_colleagues_alice_circle, plural, one {# kolegą vyrą} few {# kolegas
+      vyrus} other {# kolegų vyrų}} ir dar {num_female_colleagues_alice_circle, plural, one {# kolegę
+      moterį} few {# koleges moteris} other {# kolegių moterų}}. Tai visi {female_name} kolegos. Visi
+      paminėti asmenys iš {female_name} kolegų rato yra kolegos tarpusavyje. {male_name} turi iš viso
+      {num_male_colleagues_bob_circle, plural, one {# kolegą vyrą} few {# kolegas vyrus} other {# kolegų
+      vyrų}} ir {num_female_colleagues_bob_circle, plural, one {# kolegę moterį} few {# koleges moteris}
+      other {# kolegių moterų}}. Visi paminėti asmenys iš {male_name} kolegų rato yra kolegos tarpusavyje.
+      {male_name} rato asmenys neturi jokių kitų kolegų, išskyrus Matildą – ji yra papildoma {male_name}
+      kolegė ir taip pat {female_name} kolegė, priklausanti {female_name} kolegų ratui. Visi paminėti
+      asmenys neturi jokių kolegų, išskyrus jau aprašytą žmonių grupę. Kiek kolegių moterų turi Matilda?'
+    reason: 'The phrase ''Asmenys iš {male_name} kolegų rato neturi kitų kolegų, išskyrus Matildą'' incorrectly
+      states that the people in {male_name}''s circle have no other colleagues except Matilda, which contradicts
+      the intended meaning: Matilda is an additional colleague outside the circle, not the only other
+      colleague. The original English says the people in {male_name}''s circle have no other colleagues
+      aside—with the exception of Matilda, meaning Matilda is the only extra colleague. The Lithuanian
+      phrasing makes it sound like Matilda is the only colleague they have aside, which is ambiguous and
+      misleading. The correct logic is that they have their listed colleagues and also Matilda, but the
+      current wording suggests exclusion rather than inclusion. This changes the logical interpretation
+      and could mislead the solver.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+siblings_templates:
+- '{female_name} turi {num_brothers, plural, one {# brolį} few {# brolius} other {# brolių}} ir dar {num_sisters,
+  plural, one {# seserį} few {# seseris} other {# seserų}}. Kiek seserų turi {female_name} brolis?'
+- '{female_name} turi {num_sisters, plural, one {# seserį} few {# seseris} other {# seserų}} ir dar {num_brothers,
+  plural, one {# brolį} few {# brolius} other {# brolių}}. Kiek seserų turi {male_name} brolis?'
+friends_templates:
+- '{female_name} turi {num_male, plural, one {# vyriškos lyties draugą} few {# vyriškos lyties draugus}
+  other {# vyriškos lyties draugų}} ir dar {num_female, plural, one {# moteriškos lyties draugę} few {#
+  moteriškos lyties drauges} other {# moteriškos lyties draugių}}. Visi jie yra draugai tarpusavyje ir
+  neturi kitų draugų. Kiek moteriškos lyties draugių turi {male_name}, vienas iš {female_name} vyriškos
+  lyties draugų?'
+colleagues_templates:
+- '{female_name} turi {num_male_colleagues_alice_circle, plural, one {# kolegą vyrą} few {# kolegas vyrus}
+  other {# kolegų vyrų}} ir dar {num_female_colleagues_alice_circle, plural, one {# kolegę moterį} few
+  {# koleges moteris} other {# kolegių moterų}}. Tai visi {female_name} kolegos. Visi paminėti asmenys
+  iš {female_name} kolegų rato yra kolegos tarpusavyje. {male_name} turi iš viso {num_male_colleagues_bob_circle,
+  plural, one {# kolegą vyrą} few {# kolegas vyrus} other {# kolegų vyrų}} ir {num_female_colleagues_bob_circle,
+  plural, one {# kolegę moterį} few {# koleges moteris} other {# kolegių moterų}}. Visi paminėti asmenys
+  iš {male_name} kolegų rato yra kolegos tarpusavyje. {male_name} rato asmenys neturi jokių kitų kolegų,
+  išskyrus Matildą – ji yra papildoma {male_name} kolegė ir taip pat {female_name} kolegė, priklausanti
+  {female_name} kolegų ratui. Visi paminėti asmenys neturi jokių kolegų, išskyrus jau aprašytą žmonių
+  grupę. Kiek kolegių moterų turi Matilda?'

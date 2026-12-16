@@ -1,0 +1,106 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase "pateikite kaip tekstą" (present as text) is less precise than the
+      original ''Convert all numbers in the square brackets as strings''. In programming contexts, ''strings''
+      should be translated more technically; ''tekstą'' is too vague and may not convey the required data
+      type accurately to a solver. The expected format involves Python strings, not general text. A better
+      translation would use ''eilutes'' (strings) or ''kaip eilutes'' to match the technical meaning.
+      Additionally, ''laužtiniuose skliaustuose'' (in square brackets) is correct, but the instruction
+      structure slightly misrepresents the original: step 2 says ''Convert all numbers in the square brackets
+      as strings'', which implies an action on numbers already formatted in brackets, while the Lithuanian
+      version presents it as a general instruction to use text in brackets. This could mislead the solver
+      about when and how to apply the format. The examples are grammatically correct and properly inflected,
+      but the instruction''s technical clarity is compromised.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Surūšiuokite šiuos skaičius {direction} tvarka: {numbers}
+
+      Vykdykite nurodymus:
+
+      ## 1. Atsakymą pateikite skaičių sąrašu. Vietoj -69, -13, 1, 7, 11, 43, 59, 61 naudokite [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Visus skaičius laužtiniuose skliaustuose pateikite kaip tekstą. Pavyzdžiui, [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']. Skaičiai turi būti su kableliu kaip dešimtaine skyrikliu
+
+      '
+    to: 'Surūšiuokite šiuos skaičius {direction} tvarka: {numbers}
+
+      Vykdykite šiuos nurodymus:
+
+      ## 1. Atsakymą pateikite skaičių sąrašu. Vietoj -69, -13, 1, 7, 11, 43, 59, 61 naudokite [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Visus skaičius laužtiniuose skliaustuose pateikite kaip tekstą. Pavyzdžiui, [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']. Skaičiai turi būti su tašku kaip dešimtaine skyrikliu'
+    reason: The Lithuanian draft incorrectly states 'Skaičiai turi būti su kableliu kaip dešimtaine skyrikliu'
+      (Numbers must have a comma as the decimal separator), which contradicts the task requirement that
+      numbers use a decimal point. This creates a direct conflict with the correct format shown in the
+      example ['-69', '-13', '1', '7', ...] where decimal points are used (e.g., 47.29). The instruction
+      must specify that numbers use a decimal point, not a comma.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Surūšiuokite šiuos skaičius {direction} tvarka: {numbers}
+
+      Vykdykite šiuos nurodymus:
+
+      ## 1. Atsakymą pateikite skaičių sąrašu. Vietoj -69, -13, 1, 7, 11, 43, 59, 61 naudokite [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Visus skaičius laužtiniuose skliaustuose pateikite kaip tekstą. Pavyzdžiui, [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']. Skaičiai turi būti su tašku kaip dešimtaine skyrikliu'
+    to: 'Surūšiuokite šiuos skaičius {direction} tvarka: {numbers}
+
+      Vykdykite šiuos nurodymus:
+
+      ## 1. Atsakymą pateikite skaičių sąrašu. Vietoj -69, -13, 1, 7, 11, 43, 59, 61 naudokite [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Visus skaičius laužtiniuose skliaustuose pateikite kaip tekstą. Pavyzdžiui, [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: The phrase 'Skaičiai turi būti su tašku kaip dešimtaine skyrikliu' is redundant and potentially
+      confusing. The instruction already specifies that numbers are given with a decimal point (e.g.,
+      -95.0, 47.29), and the format example uses strings with decimal points. Since the input numbers
+      are provided in the correct format and the solver only needs to sort and format them as strings
+      in a list, stating this requirement again is unnecessary and may imply that conversion is needed,
+      which is not the case. This addition alters the clarity of the original instruction and could mislead
+      the solver. Additionally, the Lithuanian sentence structure becomes awkward due to this appended
+      clause.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Surūšiuokite šiuos skaičius {direction} tvarka: {numbers}
+
+  Vykdykite šiuos nurodymus:
+
+  ## 1. Atsakymą pateikite skaičių sąrašu. Vietoj -69, -13, 1, 7, 11, 43, 59, 61 naudokite [''-69'', ''-13'',
+  ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  ## 2. Visus skaičius laužtiniuose skliaustuose pateikite kaip tekstą. Pavyzdžiui, [''-69'', ''-13'',
+  ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  '
+direction_ascending: didėjančia
+direction_descending: mažėjančia

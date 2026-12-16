@@ -1,0 +1,55 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: state_any.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_any
+    from: dowolny
+    to: każdym stanie
+    reason: The word 'dowolny' means 'arbitrary' or 'any' in the sense of 'whichever', but in context
+      it should express that the button works in *every* light state. The more natural and precise term
+      in Polish technical or instructional language would be 'każdy' (any) or 'każdym stanie' (in any
+      state). Using 'dowolny' may confuse the solver about whether the button works in all states or just
+      one chosen arbitrarily. Thus, 'dowolny' is less accurate and potentially misleading.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Masz przed sobą kilka przycisków, lampkę i liczbę. Lampka zmienia kolor z czerwonego na zielony i odwrotnie
+  za każdym razem, gdy naciśniesz przycisk. Każdy przycisk wykonuje operację matematyczną na liczbie,
+  ale działanie może zależeć od stanu lampki.
+
+  Musisz nacisnąć najkrótszą poprawną sekwencję przycisków, aby osiągnąć wartość docelową. Twoja odpowiedź
+  powinna być ciągiem przycisków oddzielonych znakiem ''→'', na przykład: A → B → C
+
+
+  Początek: {initial_value} ({initial_state})
+
+  Cel: {target_value}
+
+  Przyciski:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (gdy {state})'
+operation_add: Dodaj
+operation_subtract: Odejmij
+operation_multiply: Pomnóż przez
+state_red: czerwona
+state_green: zielona
+state_any: każdym stanie

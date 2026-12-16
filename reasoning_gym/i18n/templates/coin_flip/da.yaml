@@ -1,0 +1,111 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    exact_template: The word 'krone' is incorrect in this context; in Danish, the side of a coin showing
+      'heads' is typically referred to as 'plat', not 'krone'. 'Krone' refers to the crown (as in currency
+      or royal head), but in standard Danish coin toss terminology, 'plat' (heads) and 'krone' (tails)
+      were historically used, though modern usage often reverses or confuses them. However, in probability
+      contexts, 'plat' for heads is more accurate and commonly expected. Using 'krone' for heads is misleading
+      and technically wrong, leading to confusion.
+    at_least_template: 'Same issue as in exact_template: ''krone'' is incorrectly used to mean ''heads''.
+      It should be ''plat'' to correctly represent the side of the coin showing heads. The rest of the
+      phrasing is natural and matches the English meaning, but the incorrect term leads to a wrong interpretation
+      of the event.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: at_least_template, exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: Hvad er sandsynligheden for at få præcis {k, plural, one {# plat} other {# platte}} i {n, plural,
+      one {# kast med en fair mønt} other {# kast med en fair mønt}}?
+    to: Hvad er sandsynligheden for at få præcis {k} plat i {n, plural, one {# kast med en fair mønt}
+      other {# kast med en fair mønt}}?
+    reason: 'The word ''plat'' is incorrect in this context; the correct Danish term for ''heads'' in
+      a coin flip is ''krone'' or more commonly in textbooks ''plat'' is sometimes used informally, but
+      ''platte'' as a plural is non-standard and awkward. The plural form ''platte'' is not grammatically
+      correct—''plat'' does not inflect for plural in Danish; it should remain ''plat'' in both singular
+      and plural. Example: ''præcis 0 platte'' is incorrect; should be ''præcis 0 plat''. Also, ''kast
+      med en fair mønt'' is acceptable but wordy; however, the main issue is the erroneous pluralization
+      of ''plat''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: at_least_template
+    from: Hvad er sandsynligheden for at få mindst {k, plural, one {# plat} other {# platte}} i {n, plural,
+      one {# kast med en fair mønt} other {# kast med en fair mønt}}?
+    to: Hvad er sandsynligheden for at få mindst {k} plat i {n, plural, one {# kast med en fair mønt}
+      other {# kast med en fair mønt}}?
+    reason: 'Same issue as in exact_template: ''plat'' is incorrectly pluralized as ''platte''. The term
+      ''plat'' does not change in plural; thus ''mindst 4 platte'' should be ''mindst 4 plat''. The back-translation
+      reveals that ''heads'' maps to a plural form that doesn''t exist in proper Danish usage. The examples
+      confirm the incorrect inflection: ''0 platte'', ''4 platte'' are ungrammatical.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: exact_template
+    from: Hvad er sandsynligheden for at få præcis {k} plat i {n, plural, one {# kast med en fair mønt}
+      other {# kast med en fair mønt}}?
+    to: Hvad er sandsynligheden for at få præcis {k} krone i {n} kast med en fair mønt?
+    reason: 'The Danish word ''plat'' means ''heads'' in the context of coin flips, which is correct,
+      but the pluralization rule in the template is redundant and incorrectly formatted. The plural block
+      uses the same form for both singular and plural (''# kast med en fair mønt'' for both one and other),
+      which is technically acceptable but unnecessarily verbose and poorly structured. More importantly,
+      in Danish, ''kast'' is correctly pluralized as ''kast'' (same form for singular and plural), but
+      the phrase ''kast med en fair mønt'' is awkward and unnatural. A more natural phrasing would be
+      ''kast med en fair mønt'' for both singular and plural, but the bigger issue is that ''fair'' is
+      an English word used in a Danish context. In proper Danish, it should be ''ærlig'' or ''rettænkt'',
+      but ''fair'' is commonly accepted in informal contexts. However, the main error is that ''plat''
+      is colloquial and may be ambiguous; in formal contexts, ''krone'' is preferred (though ''plat''
+      is widely understood). But the critical flaw is in the examples: ''0 plat'' — in Danish, when the
+      number is 0, the noun should be in plural form, but ''plat'' does not change. However, more importantly,
+      the phrase ''kast med en fair mønt'' incorrectly uses ''en'' (indefinite article) when it should
+      be ''en fair mønt'' consistently, but the real issue is that the structure ''kast med en fair mønt''
+      is repeated identically in both singular and plural branches, making the plural logic pointless.
+      However, the deeper issue is that the back-translation shows ''toss'' vs ''tosses'', but Danish
+      does not change ''kast'' for number, so this is acceptable. Still, the use of ''fair'' is borderline.
+      However, the main problem is that ''plat'' is not the standard term in formal probability contexts
+      — ''krone'' is preferred. Using ''plat'' may be understood but is less precise and slightly informal.
+      Thus, while the meaning is mostly preserved, the register is slightly off and the phrasing is suboptimal.
+      But the critical error is in the examples: ''1 plat'' — in Danish, when the number is 1, the noun
+      should be singular, and ''plat'' is invariable, so it''s acceptable. However, the bigger issue is
+      that the plural block is redundant because both branches are identical. This suggests a formatting
+      error in the template. The correct approach would be to avoid the plural block since ''kast'' doesn''t
+      change. So the template should simply be ''{n} kast med en fair mønt''. Therefore, the current draft
+      is technically understandable but poorly implemented and unnatural due to redundant plural handling
+      and slightly informal vocabulary.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: at_least_template
+    from: Hvad er sandsynligheden for at få mindst {k} plat i {n, plural, one {# kast med en fair mønt}
+      other {# kast med en fair mønt}}?
+    to: Hvad er sandsynligheden for at få mindst {k} krone i {n} kast med en fair mønt?
+    reason: 'Same issues as exact_template: redundant and incorrectly structured plural block with identical
+      forms for singular and plural, use of English ''fair'' instead of Danish ''ærlig'', and use of colloquial
+      ''plat'' instead of more formal ''krone''. The phrase ''kast med en fair mønt'' is repeated identically
+      in both branches of the plural rule, making the plural logic pointless. In Danish, ''kast'' is the
+      same in singular and plural, so the template should simply use ''{n} kast med en fair mønt'' without
+      a plural block. The examples show correct grammar but use ''fair'', which is an English loanword;
+      while commonly used, it''s not standard in formal Danish. More importantly, in a formal educational
+      context, ''ærlig mønt'' would be more appropriate. Also, ''plat'' is acceptable in spoken Danish
+      but less formal; ''krone'' is preferred in written or academic contexts. Therefore, the instruction
+      is understandable but not natural or appropriately formal for a task prompt.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+exact_template: Hvad er sandsynligheden for at få præcis {k} krone i {n} kast med en fair mønt?
+at_least_template: Hvad er sandsynligheden for at få mindst {k} krone i {n} kast med en fair mønt?

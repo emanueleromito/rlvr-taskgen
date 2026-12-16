@@ -1,0 +1,113 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: relationships.husband, relationships.nephew, relationships.niece,
+    story_children.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_children
+    from: De har barnen {first} och {last}.
+    to: De har barn som heter {first} och {last}.
+    reason: '"De har barnen {first} och {last}." uses the definite form "barnen" (the children), which
+      implies specific children already known to the reader. However, the English original introduces
+      the children for the first time. This makes the Swedish version feel unnatural and slightly incorrect
+      in context. It should use the indefinite form: "De har barnen" → "De har barn" or better yet, rephrased
+      as "De har barnen som heter {first} och {last}" if listing by name is essential. But since names
+      are listed, a more natural phrasing would be "De har barnen {first} och {last}" only if previously
+      mentioned. As a standalone sentence introducing names, it should be "De har barn som heter {first}
+      och {last}" or similar. The current version forces definite article use without prior reference,
+      which is grammatically awkward.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.husband
+    from: make
+    to: man
+    reason: '"make" is an archaic or poetic term for husband in modern Swedish. The standard, common word
+      is "man". Using "make" may confuse learners or native speakers alike in contemporary contexts. Therefore,
+      it does not reflect the common dictionary form as required.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.niece
+    from: syskonbarn
+    to: brorsdotter
+    reason: '"syskonbarn" means ''sibling''s child'' and is gender-neutral, but it refers to both nephew
+      and niece. However, the English distinguishes ''niece'' (feminine) and ''nephew'' (masculine), so
+      using the same word ''syskonbarn'' for both is acceptable only if the language lacks gendered terms.
+      But in Swedish, there *are* gendered terms: ''niece'' should be ''niece'' → ''niece'' (no direct
+      single word; but commonly expressed as ''brorsdotter'' or ''syskondotter'', depending on side).
+      ''syskonbarn'' is correct as a gender-neutral term, but it''s not precise. However, the instruction
+      allows one word for both if the language uses it. The real issue is that ''syskonbarn'' is not the
+      standard translation for ''niece'' — it''s too generic. The expected word for ''niece'' in Swedish
+      is typically ''niece'' → ''brorsdotter'' (if father''s sister''s daughter) or ''syskondotter'',
+      but there''s no single word covering only ''niece''. Since the task requires one word per English
+      id and Swedish lacks a single word for ''niece'' that covers all cases, ''syskonbarn'' is sometimes
+      used generically. However, it''s not accurate — ''syskonbarn'' includes nephews too. But per instruction,
+      if one word covers both, it''s acceptable. However, here ''niece'' and ''nephew'' both map to ''syskonbarn'',
+      which is acceptable per rules. BUT — the problem is that ''syskonbarn'' is not the usual fixed compound
+      for ''niece''; it''s a descriptive term. The standard way to say ''niece'' is ''brorsdotter'' or
+      ''syskondotter'', but those are not neutral. Since Swedish doesn''t have a common gender-neutral
+      single word for ''niece'', and ''syskonbarn'' is used in some contexts, this may be acceptable.
+      However, ''syskonbarn'' literally means ''sibling child'', not ''niece''. The correct approach would
+      be to use gender-specific terms. Since the instruction allows one word for both, and ''syskonbarn''
+      is used that way, it might be acceptable. But in practice, ''syskonbarn'' is not how you''d answer
+      ''What is she to him?'' with ''niece''. You''d say ''brorsdotter''. So this is problematic. The
+      word ''niece'' does not have a direct equivalent; ''syskonbarn'' is too broad. Therefore, using
+      ''syskonbarn'' for both ''niece'' and ''nephew'' is misleading because it''s not the conventional
+      term used in such puzzles. Hence, it''s unnatural and incorrect in this context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.nephew
+    from: syskonbarn
+    to: brorson
+    reason: 'Same as ''niece'': ''syskonbarn'' is not the conventional or natural word for ''nephew''.
+      The correct terms are ''brorson'' or ''syskenson''. Using ''syskonbarn'' is overly generic and not
+      the usual fixed compound. In a relationship puzzle, the expected answer would be gender-specific.
+      Since the instruction allows one word for both, but ''syskonbarn'' is not the standard way to express
+      either, it fails the requirement of being the ''usual fixed compound''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- Vad är {person1} till {person2}? Svara endast med ordet som beskriver deras släktskap.
+- Hur är {person1} släkt med {person2}? Ange släktskapet med ett enda ord.
+- Vilket släktskap har {person1} med {person2}? Svara med ett enda ord.
+story_married: '{person1} är gift med {person2}.'
+story_child: De har ett barn som heter {child}.
+story_children: De har barn som heter {first} och {last}.
+relationships:
+  mother: mor
+  father: far
+  sister: syster
+  brother: bror
+  daughter: dotter
+  son: son
+  wife: hustru
+  husband: man
+  grandmother: mormor
+  grandfather: morfar
+  aunt: moster
+  uncle: morbror
+  niece: brorsdotter
+  nephew: brorson
+  mother-in-law: svärmor
+  father-in-law: svärfar
+  daughter-in-law: svärdotter
+  son-in-law: svärson

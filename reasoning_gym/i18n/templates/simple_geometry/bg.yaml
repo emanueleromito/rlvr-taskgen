@@ -1,0 +1,69 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Разгледайте изпъкнал {n_sides}-ъгълник, на който първите {n_minus_1, plural, one {# вътрешен
+      ъгъл} other {# вътрешни ъгъла}} са: {angle_list}. Определете мярката на останалия ъгъл.Върнете само
+      ъгъла като отговор.Не посочвайте мерните единици в отговора си.'
+    to: 'Разгледайте изпъкнал многоъгълник с {n_sides, plural, one {# страна} other {# страни}}, на който
+      първите {n_minus_1, plural, one {# вътрешен ъгъл} other {# вътрешни ъгъла}} са: {angle_list}. Определете
+      мярката на останалия ъгъл. Върнете само ъгъла като отговор. Не посочвайте мерните единици в отговора
+      си.'
+    reason: '''{n_sides}-ъгълник'' is incorrect; the correct form should be ''{n_sides}-ъгълник'' only
+      for specific numbers (e.g., ''триъгълник'' for 3), but using a numeral directly like ''3-ъгълник''
+      is not natural or standard in Bulgarian. The proper way is to use words like ''триъгълник'', ''четириъгълник'',
+      etc., or rephrase to avoid the construct. The draft uses an artificial and unnatural form that a
+      teacher would not write.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Разгледайте изпъкнал многоъгълник с {n_sides, plural, one {# страна} other {# страни}}, на
+      който първите {n_minus_1, plural, one {# вътрешен ъгъл} other {# вътрешни ъгъла}} са: {angle_list}.
+      Определете мярката на останалия ъгъл. Върнете само ъгъла като отговор. Не посочвайте мерните единици
+      в отговора си.'
+    to: 'Даден е изпъкнал {n_sides}-ъгълник, чиито първи {n_minus_1, plural, one {# вътрешен ъгъл} other
+      {# вътрешни ъгъла}} са: {angle_list}. Определете мярката на останалия ъгъл. Върнете само ъгъла като
+      отговор. Не посочвайте мерните единици в отговора си.'
+    reason: 'The Bulgarian draft uses ''Разгледайте'' (imperative plural) which is less standard in task
+      prompts; a more natural and commonly used phrasing in educational contexts would be ''Разгледай''
+      (singular) or a neutral construction like ''Даден е изпъкнал многоъгълник...''. Additionally, the
+      phrase ''на който първите {n_minus_1, plural, one {# вътрешен ъгъл} other {# вътрешни ъгъла}}''
+      has a grammatical mismatch: when {n_minus_1} = 2, ''първите 2 вътрешни ъгъла'' is correct, but the
+      relative clause structure is slightly awkward and less fluent than a simpler construction. The back-translation
+      reveals a minor error: it says ''n_minus_0'' instead of ''n_minus_1'', but this is likely a typo
+      in the back-translation only. However, the main issue is stylistic and register: ''Разгледайте''
+      sounds overly formal or directive in a way that is not typical for Bulgarian math tasks, which usually
+      prefer declarative or more neutral phrasing.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Даден е изпъкнал многоъгълник с {n_sides, plural, one {# страна} other {# страни}}, на който първите
+  {n_minus_1, plural, one {# вътрешен ъгъл} other {# вътрешни ъгъла}} са: {angle_list}. Каква е мярката
+  на останалия вътрешен ъгъл (в градуси)?Върнете само ъгъла като отговор.Не посочвайте мерните единици
+  в отговора си.'
+- 'Изпъкнал многоъгълник има {n_sides, plural, one {# страна} other {# страни}}. Мярките на първите {n_minus_1,
+  plural, one {# вътрешен ъгъл} other {# вътрешни ъгъла}} са: {angle_list}. Намерете мярката на последния
+  вътрешен ъгъл.Върнете само ъгъла като отговор.Не посочвайте мерните единици в отговора си.'
+- 'Даден е изпъкнал {n_sides}-ъгълник, чиито първи {n_minus_1, plural, one {# вътрешен ъгъл} other {#
+  вътрешни ъгъла}} са: {angle_list}. Определете мярката на останалия ъгъл. Върнете само ъгъла като отговор.
+  Не посочвайте мерните единици в отговора си.'

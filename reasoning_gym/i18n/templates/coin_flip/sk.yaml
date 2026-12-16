@@ -1,0 +1,117 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    exact_template: 'The phrase ''padnú presne {k, plural, one {# hlava} few {# hlavy} other {# hláv}}''
+      uses the verb ''padnú'' (they fall) which is plural and requires the subject to be plural, but the
+      plural form of ''hlava'' is incorrectly triggered by the plural rules: for k=1, it should be singular
+      ''hlava'', but the example shows ''1 hlava'' correctly. However, in the example with k=0: ''0 hláv''
+      is correct in Slovak (genitive plural after zero), so the plural handling must use ''other'' for
+      k=0. The current plural rule assigns ''other'' to k=0 and k>=5, but ''few'' for k=2–4, which is
+      correct. The issue is that the verb ''padnú'' is plural, but when k=1, the noun is singular — this
+      creates a subject-verb disagreement: ''*padnú ... 1 hlava'' is ungrammatical. It should be ''padne''
+      for singular. The construction must agree in number. Therefore, the sentence is ungrammatical in
+      the k=1 case. Example: ''padnú presne 1 hlava'' — ''padnú'' (plural) vs ''1 hlava'' (singular) →
+      mismatch.'
+    at_least_template: 'Same issue as in exact_template: the verb ''padnú'' is plural, but when {k}=1,
+      the noun is singular (''1 hlava''), leading to a subject-verb disagreement. In the example ''padnú
+      aspoň 1 hlava'', ''padnú'' (they fall) is plural, but ''1 hlava'' is singular, which is ungrammatical.
+      The verb must be singular (''padne'') when the expected number of heads is singular. The current
+      structure forces a plural verb regardless of the value of {k}, making it incorrect for k=1 and k=0
+      (where ''0 hláv'' is plural, so ''padnú'' would be correct, but k=1 fails). The construction cannot
+      use a fixed verb form if the subject''s number varies.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: at_least_template, exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: Aká je pravdepodobnosť, že pri {n, plural, one {# hode} few {# hody} other {# hodoch}} spravodlivej
+      mince padne presne {k, plural, one {# hlava} few {# hlavy} other {# hláv}}?
+    to: Aká je pravdepodobnosť, že pri {n} hodení{n, plural, one {i} few {iach} other {iach}} férovej
+      mince padne presne {k, plural, one {# hlava} few {# hlavy} other {# hláv}}?
+    reason: 'The phrase ''pri {n, plural, one {# hode} few {# hody} other {# hodoch}}'' uses the preposition
+      ''pri'' (at/during) which is unnatural in this context; the correct and natural Slovak would use
+      ''pri {n} hodeníach'' (in {n} tosses) with the locative plural form ''hodeníach''. The current forms
+      ''hode'', ''hody'', ''hodoch'' are incorrect: ''hode'' is not a valid singular locative, ''hody''
+      is nominative plural, not locative. The correct inflected form should be ''hodeníach'' for all counts
+      >1, and ''hode'' (if used at all) only for n=1 — but even then ''jednom hode'' would be expected.
+      The examples confirm the error: ''pri 3 hody'' is ungrammatical; it should be ''pri 3 hodeníach''.
+      Also, ''spravodlivej mince'' is grammatically correct but slightly unnatural; ''férovej mince''
+      is more common in Slovak for ''fair coin'', though ''spravodlivá'' is not strictly wrong. However,
+      the main issue is the incorrect plural form in the prepositional phrase.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: at_least_template
+    from: Aká je pravdepodobnosť, že pri {n, plural, one {# hode} few {# hody} other {# hodoch}} spravodlivej
+      mince padne aspoň {k, plural, one {# hlava} few {# hlavy} other {# hláv}}?
+    to: Aká je pravdepodobnosť, že pri {n} hodení{n, plural, one {i} few {iach} other {iach}} férovej
+      mince padne aspoň {k, plural, one {# hlava} few {# hlavy} other {# hláv}}?
+    reason: 'Same issue as in exact_template: ''pri {n, plural, one {# hode} few {# hody} other {# hodoch}}''
+      is incorrect. The form ''hody'' in ''pri 3 hody'' (example) is nominative plural, but the preposition
+      ''pri'' requires locative plural ''hodeníach''. Thus, ''pri 3 hodeníach'' is correct. The current
+      draft uses syntactically incorrect forms, making the sentence ungrammatical and unnatural. The structure
+      with ''padne'' (singular) is acceptable if the subject is treated as singular, but ''padne ... {k}
+      hláv'' with plural object and singular verb may be acceptable in colloquial usage, though formally
+      the verb should agree with the subject if it''s clearly plural — however, in probability contexts,
+      singular ''padne'' is often used impersonally. Still, the main flaw remains the incorrect case and
+      number in ''hody''/''hode''/''hodoch''. The examples show ''pri 3 hody'', which is clearly wrong.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: exact_template
+    from: Aká je pravdepodobnosť, že pri {n} hodení{n, plural, one {i} few {iach} other {iach}} férovej
+      mince padne presne {k, plural, one {# hlava} few {# hlavy} other {# hláv}}?
+    to: Aká je pravdepodobnosť, že pri {n} hodeniach spravodlivej mince padnú presne {k, plural, one {#
+      hlava} few {# hlavy} other {# hláv}}?
+    reason: 'The word ''férovej'' is incorrect; the correct adjective form for ''fair'' in Slovak when
+      modifying ''mince'' (feminine genitive singular) is ''férovej'', but the correct spelling is ''férovej''
+      → ''spravodlivej'' or more naturally ''férovej'' should be replaced with ''spravodlivej'' to mean
+      ''fair''. However, in common Slovak usage, ''férová minca'' is a calque from English and not idiomatic.
+      The natural and correct term would be ''spravodlivá minca'', but even that is uncommon in native
+      phrasing. In practice, ''férová minca'' is understood in technical contexts, but ''spravodlivá''
+      is the literal translation. More importantly, ''hodení{n, plural, one {i} few {iach} other {iach}}''
+      produces ''hodeníiach'' in the examples, which is a typo (double ''i'') due to incorrect pluralization:
+      ''hodenie'' is neuter, and the locative plural should be ''hodeniach'', not ''hodeníiach''. The
+      plural form insertion creates a diacritic clash. The correct form should be ''pri {n} hodeniach''
+      without adding extra ''i''. Also, the plural block for ''k'' uses ''hlava'', ''hlavy'', ''hláv''
+      correctly, but the construction ''padne presne {k} hláv'' is awkward; ''padne'' (singular) does
+      not agree with plural ''hláv''. It should be ''padnú'' for plural. However, in Slovak, ''padne''
+      can be used impersonally, but it''s more natural to use plural verb if the subject is plural. The
+      subject ''hlavy'' is plural, so ''padnú'' is expected. Thus, the verb ''padne'' (singular) with
+      plural ''hlavy'' is grammatically incorrect. Therefore, multiple issues: incorrect plural inflection
+      causing ''hodeníiach'', and subject-verb disagreement with ''padne'' + plural ''hlavy''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: at_least_template
+    from: Aká je pravdepodobnosť, že pri {n} hodení{n, plural, one {i} few {iach} other {iach}} férovej
+      mince padne aspoň {k, plural, one {# hlava} few {# hlavy} other {# hláv}}?
+    to: Aká je pravdepodobnosť, že pri {n} hodeniach spravodlivej mince padnú aspoň {k, plural, one {#
+      hlava} few {# hlavy} other {# hláv}}?
+    reason: 'Same issues as in exact_template: ''férovej'' is non-idiomatic (should be ''spravodlivej'',
+      though ''férová'' is sometimes used in borrowed contexts), ''hodeníiach'' due to incorrect pluralization
+      (should be ''hodeniach''), and ''padne aspoň {k} hláv'' has the same subject-verb disagreement —
+      ''padne'' is singular verb with plural subject ''hlavy'', should be ''padnú''. The examples show
+      ''padne aspoň 0 hláv'', ''padne aspoň 4 hlavy'', etc., where ''padne'' remains singular while the
+      subject is plural, which is ungrammatical. The verb must agree with the subject in number.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+exact_template: Aká je pravdepodobnosť, že pri {n} hodeniach spravodlivej mince padnú presne {k, plural,
+  one {# hlava} few {# hlavy} other {# hláv}}?
+at_least_template: Aká je pravdepodobnosť, že pri {n} hodeniach spravodlivej mince padnú aspoň {k, plural,
+  one {# hlava} few {# hlavy} other {# hláv}}?

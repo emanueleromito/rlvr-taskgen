@@ -1,0 +1,62 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    exact_template: The Basque draft uses 'txanpon-jaurtiketa justu(e)tan' to translate 'fair coin flips',
+      but 'justu' is an incorrect translation of 'fair' in this context. The correct term for 'fair coin'
+      in Basque should be 'txanpon egokia' or more commonly 'txanpon orekatua'. 'Justu' means 'exact'
+      or 'precise', which is misleading and changes the meaning. This error appears in all examples as
+      well, making the entire template incorrect.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: '{n, plural, one {Gehieneko {k} buru lortzeko probabilitatea zein da {n} txanpon-jaurtiketa
+      justuan?} other {{n} txanpon-jaurtiketa justuetan, zehazki {k} buru lortzeko probabilitatea zein
+      da?}}'
+    to: '{n, plural, one {{n} txanpon-jaurtiketa justuan, zehazki {k} buru lortzeko probabilitatea zein
+      da?} other {{n} txanpon-jaurtiketa justuetan, zehazki {k} buru lortzeko probabilitatea zein da?}}'
+    reason: 'The singular form of the plural rule (''one'') incorrectly uses ''gehienez {k} buru'' meaning
+      ''at most {k} heads'', which changes the meaning from ''exactly {k} heads''. This contradicts the
+      task. The back-translation confirms the error: it renders ''at most'' instead of ''exactly''. The
+      examples use the correct plural form and wording, but the singular case is wrong, so the template
+      as a whole fails.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: exact_template
+    from: '{n, plural, one {{n} txanpon-jaurtiketa justuan, zehazki {k} buru lortzeko probabilitatea zein
+      da?} other {{n} txanpon-jaurtiketa justuetan, zehazki {k} buru lortzeko probabilitatea zein da?}}'
+    to: '{n, plural, one {{n} txanpon-jaurtiketa justu batean, zehazki {k} buru lortzeko probabilitatea
+      zein da?} other {{n} txanpon-jaurtiketa justuetan, zehazki {k} buru lortzeko probabilitatea zein
+      da?}}'
+    reason: The Basque draft uses 'txanpon-jaurtiketa justuan' and 'txanpon-jaurtiketa justuetan', but
+      'justu' is an adjective meaning 'fair' and should agree in number with 'jaurtiketa'. However, 'justu'
+      is incorrectly left in singular in the singular form (one) and pluralized as 'justuetan' in the
+      plural form. The correct plural form of 'justu' is 'justuak', so it should be 'justuak' in plural
+      contexts. The phrase 'txanpon-jaurtiketa justuetan' incorrectly combines the plural noun with a
+      non-agreeing adjective form. It should be '{n, plural, one {{n} txanpon-jaurtiketa justu batean}
+      other {{n} txanpon-jaurtiketa justuetan}}' to be grammatically correct. Additionally, 'justuan'
+      in the singular example is incorrect; it should be 'justu batean' to mean 'in one fair coin flip'.
+      The current phrasing leads to agreement errors and sounds unnatural.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+exact_template: '{n, plural, one {{n} txanpon-jaurtiketa justu batean, zehazki {k} buru lortzeko probabilitatea
+  zein da?} other {{n} txanpon-jaurtiketa justuetan, zehazki {k} buru lortzeko probabilitatea zein da?}}'
+at_least_template: '{n, plural, one {Gutxienez {k} buru lortzeko probabilitatea zein da {n} txanpon-jaurtiketa
+  justuan?} other {{n} txanpon-jaurtiketa justuetan, gutxienez {k} buru lortzeko probabilitatea zein da?}}'

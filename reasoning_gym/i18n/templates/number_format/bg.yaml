@@ -1,0 +1,105 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Bulgarian draft says 'най-голямото и най-малкото число' (the largest and the
+      smallest number), which changes the meaning of the English source that refers to 'largest/smallest'
+      as a choice, not both. The instruction must allow for either one depending on {size}, but the draft
+      incorrectly asks to pick both. This creates a mismatch in task definition. Additionally, 'търсеното
+      число' (the sought number) is vague and does not reflect that the output is one of the candidates.
+      The phrase 'изберете {size} число' is acceptable if {size} is properly inflected, but the introductory
+      sentence wrongly implies both extremes are to be selected.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Задачата ви е да изберете най-голямото/най-малкото число измежду няколко възможности.
+
+
+      Отговорът ви трябва да бъде само търсеното число.
+
+
+      Сега изберете {size} число от следните кандидати: {numbers}
+
+
+      Внимание: отговорът е едно от дадените числа, записано с десетична точка (запетаите в числата са
+      разделители на хиляди).
+
+      '
+    to: 'Задачата ви е да изберете най-голямото или най-малкото число измежду няколко възможности.
+
+
+      Отговорът ви трябва да бъде само това число.
+
+
+      Сега изберете {size} число от следните кандидати: {numbers}
+
+      '
+    reason: The Bulgarian draft adds an 'Attention' sentence that is not present in the English source,
+      which introduces new instructions not in the original. This changes the task by adding emphasis
+      and explanation not originally required, thus altering the instruction's scope and tone. Additionally,
+      the phrase 'търсеното число' (the sought number) is less natural and slightly ambiguous compared
+      to the direct 'only the number of interest'; 'търсеното' implies a singular predefined 'sought'
+      number, which may mislead in a context where the choice depends on a variable condition (largest/smallest).
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Задачата ви е да изберете най-голямото или най-малкото число измежду няколко възможности.
+
+
+      Отговорът ви трябва да бъде само това число.
+
+
+      Сега изберете {size} число от следните кандидати: {numbers}
+
+      '
+    to: 'Задачата ви е да изберете най-голямото и най-малкото число измежду няколко възможности.
+
+
+      Отговорът ви трябва да бъде само търсеното число.
+
+
+      Сега изберете {size} число от следните кандидати: {numbers}
+
+      '
+    reason: 'The phrase ''най-голямото или най-малкото число'' (largest or smallest number) in the first
+      sentence contradicts the need for consistency with {size}, which will be either ''largest'' or ''smallest''
+      individually. The instruction must name both options initially, but the Bulgarian draft uses ''или''
+      (or), implying only one should be chosen generally, rather than presenting both as named possibilities
+      for the task. This creates ambiguity about whether the solver should be prepared to pick either
+      depending on {size}. Furthermore, in the example, when {size} is replaced, the sentence becomes
+      redundant and awkward: ''Сега изберете най-голямото число от следните кандидати'' — this is grammatically
+      correct but fails to reflect that the initial instruction already mentioned both extremes. The structure
+      should clearly introduce the task as involving both ''largest and smallest'' conceptually, then
+      prompt for one based on {size}. The current draft risks confusion by using ''или'' instead of a
+      plural construction like ''най-голямото и най-малкото'', which would better mirror ''largest/smallest''
+      as paired concepts.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Задачата ви е да изберете най-голямото и най-малкото число измежду няколко възможности.
+
+
+  Отговорът ви трябва да бъде само търсеното число.
+
+
+  Сега изберете {size} число от следните кандидати: {numbers}
+
+  '
+size_largest: най-голямото
+size_smallest: най-малкото

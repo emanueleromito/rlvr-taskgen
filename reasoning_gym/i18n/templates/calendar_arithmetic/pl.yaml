@@ -1,0 +1,364 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    day_question_templates[3]: same as item [1] apart from case/punctuation/spacing (alternatives must
+      differ in wording)
+    day_question_templates[7]: same as item [1] apart from case/punctuation/spacing (alternatives must
+      differ in wording)
+    count_question_templates[4]: same as item [1] apart from case/punctuation/spacing (alternatives must
+      differ in wording)
+    offset_forward_templates[0]: '"(w języku angielskim)" is added unnecessarily next to {weekday}, which
+      is not in the original English source and may confuse the student; the instruction to answer in
+      English is already given elsewhere and should not be repeated in every placeholder'
+    offset_forward_templates[1]: '"(w języku angielskim)" is added unnecessarily next to {weekday}, which
+      is not in the original English source; this repetition is redundant and not present in the source'
+    offset_forward_templates[2]: '"(w języku angielskim)" is added unnecessarily next to {weekday}, which
+      deviates from the source and adds redundant information'
+    offset_backward_templates[0]: '"(w języku angielskim)" is added unnecessarily next to {weekday}, which
+      is not in the original and makes the prompt more cluttered'
+    offset_backward_templates[1]: '"(w języku angielskim)" is added unnecessarily next to {weekday}, introducing
+      redundancy not present in the source'
+    offset_backward_templates[2]: '"(w języku angielskim)" is added unnecessarily next to {weekday}, which
+      was not in the original and disrupts consistency'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: count_days_templates[0], day_question_templates[0], day_question_templates[2],
+    day_question_templates[4], day_question_templates[6], day_question_templates[8], leap_year_note, offset_backward_templates[0],
+    offset_backward_templates[1], offset_backward_templates[2], offset_forward_templates[0], offset_forward_templates[1],
+    offset_forward_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_days_templates[0]
+    from: 'Ile {weekday_names_plural} występuje od {start_weekday}, {start_day} {start_month} {year} do
+      {end_weekday}, {end_day} {end_month} {year} (włącznie z obiema datami)? '
+    to: 'Ile {weekday_names_plural} występuje od {start_weekday}, {start_month} {start_day}, {year} do
+      {end_weekday}, {end_month} {end_day}, {year} (włącznie z obiema datami)? '
+    reason: placeholders ['end_day', 'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday',
+      'weekday_names_plural', 'year'] != English ['end_day', 'end_month', 'end_weekday', 'start_day',
+      'start_month', 'start_weekday', 'weekday_plural', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[0]
+    from: Odpowiedz, podając nazwę dnia tygodnia (np. Monday, Tuesday itd.).
+    to: Odpowiedz, podając nazwę dnia tygodnia w języku angielskim (np. Monday, Tuesday itd.).
+    reason: '"(np. Monday, Tuesday itd.)" uses English weekday names, but the instruction says the answer
+      must be written as the English weekday name. This is acceptable and matches the requirement, but
+      the Polish draft should ideally clarify that the answer must be in English. However, since the scorer
+      expects English names and the instruction mentions them explicitly, it is functionally correct.
+      But the phrase "np. Monday, Tuesday" may mislead students into thinking they can answer in Polish.
+      This creates ambiguity. Therefore, it fails the ''same task, nothing added or lost'' criterion.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[2]
+    from: Wskaż dzień tygodnia (Monday – Sunday).
+    to: Wskaż dzień tygodnia w języku angielskim (Monday – Sunday).
+    reason: The Polish version says '(Monday – Sunday)' which uses English weekday names. The instruction
+      must specify that the answer should be in English, but here it presents the range in English without
+      clarifying that the answer must also be in English. This could mislead a student to respond in Polish.
+      Thus, it fails the requirement that every weekday answer instruction must make clear the answer
+      is to be in English.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[4]
+    from: Odpowiedz tylko nazwą dnia tygodnia.
+    to: Odpowiedz tylko nazwą dnia tygodnia w języku angielskim.
+    reason: The instruction says 'tylko nazwą dnia tygodnia' which implies a Polish name. It does not
+      specify that the answer must be in English, which is required by the scorer. This omission changes
+      the task, so it's not equivalent.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[6]
+    from: Odpowiedz, podając dzień tygodnia (Monday-Sunday).
+    to: Odpowiedz, podając dzień tygodnia w języku angielskim (Monday-Sunday).
+    reason: Uses 'Monday-Sunday' in parentheses, implying the answer format, but does not explicitly state
+      that the answer must be in English. This could lead to a Polish response, which would be incorrect
+      per scorer rules. Missing required clarification.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[8]
+    from: Wymień dzień tygodnia w pełnym brzmieniu.
+    to: Wymień dzień tygodnia w pełnym brzmieniu w języku angielskim.
+    reason: '''w pełnym brzmieniu'' is vague and does not specify that the answer must be in English.
+      The student might provide the Polish name in full. The English requirement is missing.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_forward_templates[0]
+    from: 'Jeśli dziś jest {weekday}, {day} {month} {year}, jaki dzień tygodnia będzie za {offset, plural,
+      one {# dzień} few {# dni} many {# dni} other {# dnia}}? '
+    to: 'Jeśli dziś jest {weekday}, {day} {month} {year}, jaki dzień tygodnia będzie za {offset, plural,
+      one {# dzień} few {# dni} many {# dni} other {# dni}}? '
+    reason: The placeholder {offset, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} uses
+      'other {# dnia}' which is incorrect. The 'other' case should not exist for Polish; instead, the
+      correct forms are 'one', 'few', 'many'. The 'other' case is likely a fallback that doesn't align
+      with Polish grammar. This leads to incorrect inflection in some cases.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_forward_templates[1]
+    from: 'Zaczynając od {weekday}, {day} {month} {year}, jaki dzień tygodnia wypada po upływie {offset,
+      plural, one {# dnia} few {# dni} many {# dni} other {# dnia}}? '
+    to: 'Zaczynając od {weekday}, {day} {month} {year}, jaki dzień tygodnia wypada po upływie {offset,
+      plural, one {# dzień} few {# dni} many {# dni} other {# dni}}? '
+    reason: 'Same issue: {offset, plural ... other {# dnia}} — the ''other'' case is invalid in Polish.
+      Only ''one'', ''few'', ''many'' are used. This causes incorrect grammar for certain numbers.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_forward_templates[2]
+    from: 'Odliczając {offset, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} od {weekday},
+      {day} {month} {year}, jaki to dzień tygodnia? '
+    to: 'Odliczając {offset, plural, one {# dzień} few {# dni} many {# dni} other {# dni}} od {weekday},
+      {day} {month} {year}, jaki to dzień tygodnia? '
+    reason: Again, uses 'other {# dnia}' in the plural block, which is not valid in Polish. The plural
+      system in Polish does not have an 'other' category. This leads to incorrect inflection.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_backward_templates[0]
+    from: 'Jeśli dziś jest {weekday}, {day} {month} {year}, jaki dzień tygodnia był {offset, plural, one
+      {# dzień} few {# dni} many {# dni} other {# dnia}} temu? '
+    to: 'Jeśli dziś jest {weekday}, {day} {month} {year}, jaki dzień tygodnia był {offset, plural, one
+      {# dzień} few {# dni} many {# dni} other {# dni}} temu? '
+    reason: Uses 'other {# dnia}' in plural block, which is incorrect for Polish. Should only use one/few/many.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_backward_templates[1]
+    from: 'Zaczynając od {weekday}, {day} {month} {year}, jaki dzień tygodnia był {offset, plural, one
+      {# dzień} few {# dni} many {# dni} other {# dnia}} wcześniej? '
+    to: 'Zaczynając od {weekday}, {day} {month} {year}, jaki dzień tygodnia był {offset, plural, one {#
+      dzień} few {# dni} many {# dni} other {# dni}} wcześniej? '
+    reason: 'Same issue: ''other {# dnia}'' is not valid in Polish pluralization.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_backward_templates[2]
+    from: 'Odliczając wstecz {offset, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} od
+      {weekday}, {day} {month} {year}, jaki to dzień tygodnia? '
+    to: 'Odliczając wstecz {offset, plural, one {# dzień} few {# dni} many {# dni} other {# dni}} od {weekday},
+      {day} {month} {year}, jaki to dzień tygodnia? '
+    reason: Incorrect plural block with 'other {# dnia}' — not valid in Polish.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: leap_year_note
+    from: Odpowiedz słowami Yes lub No.
+    to: Odpowiedz angielskimi słowami Yes lub No.
+    reason: The instruction says 'Odpowiedz słowami Yes lub No.' which correctly refers to the English
+      words, but the requirement is to answer with the English words 'Yes' or 'No'. However, using 'Yes'
+      and 'No' as foreign words in Polish context is acceptable. But ideally, it should say 'angielskimi
+      słowami Yes lub No' to be fully clear. As it stands, it's ambiguous whether the student should write
+      'Yes/No' or 'Tak/Nie'. Since the scorer expects English, and the instruction does not explicitly
+      require English, this is a critical omission. Therefore, it fails.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_days_templates[0]
+    from: 'Ile {weekday_names_plural} występuje od {start_weekday}, {start_month} {start_day}, {year}
+      do {end_weekday}, {end_month} {end_day}, {year} (włącznie z obiema datami)? '
+    to: 'Ile {weekday_plural} występuje od {start_weekday}, {start_month} {start_day}, {year} do {end_weekday},
+      {end_month} {end_day}, {year} (włącznie z obiema datami)? '
+    reason: placeholders ['end_day', 'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday',
+      'weekday_names_plural', 'year'] != English ['end_day', 'end_month', 'end_weekday', 'start_day',
+      'start_month', 'start_weekday', 'weekday_plural', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: offset_forward_templates[0]
+    from: 'Jeśli dziś jest {weekday}, {day} {month} {year}, jaki dzień tygodnia będzie za {offset, plural,
+      one {# dzień} few {# dni} many {# dni} other {# dni}}? '
+    to: 'Jeśli dziś jest {weekday} (w języku angielskim), {day} {month} {year}, jaki dzień tygodnia (w
+      języku angielskim: Monday, Tuesday itd.) będzie za {offset, plural, one {# dzień} few {# dni} many
+      {# dni} other {# dni}}? '
+    reason: The placeholder {weekday} is in English (e.g., Tuesday), but in the Polish sentence it appears
+      untranslated. The phrase 'Jeśli dziś jest Tuesday' mixes Polish and English unnaturally. The weekday
+      should either be translated to Polish or consistently kept in English with explanation, but the
+      current mix is awkward and not how a native teacher would write it.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: offset_forward_templates[1]
+    from: 'Zaczynając od {weekday}, {day} {month} {year}, jaki dzień tygodnia wypada po upływie {offset,
+      plural, one {# dzień} few {# dni} many {# dni} other {# dni}}? '
+    to: 'Zaczynając od {weekday} (w języku angielskim), {day} {month} {year}, jaki dzień tygodnia (w języku
+      angielskim: Monday, Tuesday itd.) wypada po upływie {offset, plural, one {# dzień} few {# dni} many
+      {# dni} other {# dni}}? '
+    reason: 'Same issue: ''Zaczynając od Tuesday'' mixes Polish and English. The English {weekday} name
+      is inserted directly into a Polish sentence without adaptation, making it unnatural in Polish. The
+      instruction should either translate the weekday or clearly state that English names are used, but
+      as written, it''s grammatically jarring.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: offset_forward_templates[2]
+    from: 'Odliczając {offset, plural, one {# dzień} few {# dni} many {# dni} other {# dni}} od {weekday},
+      {day} {month} {year}, jaki to dzień tygodnia? '
+    to: 'Odliczając {offset, plural, one {# dzień} few {# dni} many {# dni} other {# dni}} od {weekday}
+      (w języku angielskim), {day} {month} {year}, jaki to dzień tygodnia (w języku angielskim: Monday,
+      Tuesday itd.)? '
+    reason: Again, 'Odliczając 95 dni od Tuesday' mixes languages awkwardly. The English weekday name
+      'Tuesday' appears in a Polish syntactic structure without integration, which is unnatural. This
+      would not occur in natural Polish teaching materials.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: offset_backward_templates[0]
+    from: 'Jeśli dziś jest {weekday}, {day} {month} {year}, jaki dzień tygodnia był {offset, plural, one
+      {# dzień} few {# dni} many {# dni} other {# dni}} temu? '
+    to: 'Jeśli dziś jest {weekday} (w języku angielskim), {day} {month} {year}, jaki dzień tygodnia (w
+      języku angielskim: Monday, Tuesday itd.) był {offset, plural, one {# dzień} few {# dni} many {#
+      dni} other {# dni}} temu? '
+    reason: 'Same problem: ''Jeśli dziś jest Tuesday'' uses an English weekday name in a Polish sentence
+      without adaptation, creating an unnatural hybrid. The structure expects a Polish noun after ''jest'',
+      so this is jarring.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: offset_backward_templates[1]
+    from: 'Zaczynając od {weekday}, {day} {month} {year}, jaki dzień tygodnia był {offset, plural, one
+      {# dzień} few {# dni} many {# dni} other {# dni}} wcześniej? '
+    to: 'Zaczynając od {weekday} (w języku angielskim), {day} {month} {year}, jaki dzień tygodnia (w języku
+      angielskim: Monday, Tuesday itd.) był {offset, plural, one {# dzień} few {# dni} many {# dni} other
+      {# dni}} wcześniej? '
+    reason: '''Zaczynając od Tuesday'' is ungrammatical in Polish due to the English weekday name inserted
+      without linguistic integration. A natural version would either translate the day or explicitly state
+      it''s in English.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: offset_backward_templates[2]
+    from: 'Odliczając wstecz {offset, plural, one {# dzień} few {# dni} many {# dni} other {# dni}} od
+      {weekday}, {day} {month} {year}, jaki to dzień tygodnia? '
+    to: 'Odliczając wstecz {offset, plural, one {# dzień} few {# dni} many {# dni} other {# dni}} od {weekday}
+      (w języku angielskim), {day} {month} {year}, jaki to dzień tygodnia (w języku angielskim: Monday,
+      Tuesday itd.)? '
+    reason: '''Odliczając wstecz 98 dni od Saturday'' mixes English and Polish unnaturally. The English
+      weekday name breaks Polish syntax and would not be used by a native teacher.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 9
+weekday_names:
+- poniedziałek
+- wtorek
+- środa
+- czwartek
+- piątek
+- sobota
+- niedziela
+weekday_names_plural:
+- poniedziałki
+- wtorki
+- środy
+- czwartki
+- piątki
+- soboty
+- niedziele
+month_names:
+- styczeń
+- luty
+- marzec
+- kwiecień
+- maj
+- czerwiec
+- lipiec
+- sierpień
+- wrzesień
+- październik
+- listopad
+- grudzień
+ordinal_names:
+- pierwszy
+- drugi
+- trzeci
+- czwarty
+- ostatni
+day_question_templates:
+- Odpowiedz, podając nazwę dnia tygodnia w języku angielskim (np. Monday, Tuesday itd.).
+- Podaj pełną nazwę dnia tygodnia.
+- Wskaż dzień tygodnia w języku angielskim (Monday – Sunday).
+- Podaj pełną nazwę dnia tygodnia.
+- Odpowiedz tylko nazwą dnia tygodnia w języku angielskim.
+- Napisz pełną nazwę dnia tygodnia.
+- Odpowiedz, podając dzień tygodnia w języku angielskim (Monday-Sunday).
+- Podaj pełną nazwę dnia tygodnia.
+- Wymień dzień tygodnia w pełnym brzmieniu w języku angielskim.
+count_question_templates:
+- Odpowiedz liczbą.
+- Podaj liczbę.
+- Odpowiedz tylko liczbą.
+- Napisz łączną liczbę.
+- Podaj liczbę.
+- Wskaż liczbę.
+- Odpowiedz wartością liczbową.
+- Wyraź odpowiedź liczbą.
+offset_forward_templates:
+- 'Jeśli dziś jest {weekday} (w języku angielskim), {day} {month} {year}, jaki dzień tygodnia (w języku
+  angielskim: Monday, Tuesday itd.) będzie za {offset, plural, one {# dzień} few {# dni} many {# dni}
+  other {# dni}}? '
+- 'Zaczynając od {weekday} (w języku angielskim), {day} {month} {year}, jaki dzień tygodnia (w języku
+  angielskim: Monday, Tuesday itd.) wypada po upływie {offset, plural, one {# dzień} few {# dni} many
+  {# dni} other {# dni}}? '
+- 'Odliczając {offset, plural, one {# dzień} few {# dni} many {# dni} other {# dni}} od {weekday} (w języku
+  angielskim), {day} {month} {year}, jaki to dzień tygodnia (w języku angielskim: Monday, Tuesday itd.)? '
+offset_backward_templates:
+- 'Jeśli dziś jest {weekday} (w języku angielskim), {day} {month} {year}, jaki dzień tygodnia (w języku
+  angielskim: Monday, Tuesday itd.) był {offset, plural, one {# dzień} few {# dni} many {# dni} other
+  {# dni}} temu? '
+- 'Zaczynając od {weekday} (w języku angielskim), {day} {month} {year}, jaki dzień tygodnia (w języku
+  angielskim: Monday, Tuesday itd.) był {offset, plural, one {# dzień} few {# dni} many {# dni} other
+  {# dni}} wcześniej? '
+- 'Odliczając wstecz {offset, plural, one {# dzień} few {# dni} many {# dni} other {# dni}} od {weekday}
+  (w języku angielskim), {day} {month} {year}, jaki to dzień tygodnia (w języku angielskim: Monday, Tuesday
+  itd.)? '
+weekday_of_date_templates:
+- Jaki dzień tygodnia wypadał {day} {month} {year}?
+- W jaki dzień tygodnia przypadł {day} {month} {year}?
+- Podaj dzień tygodnia dla daty {date_numeric}.
+first_day_templates:
+- 'Jeśli pierwszy dzień roku wypadał w {first_day}, jaki dzień tygodnia będzie {day} {month}? '
+- 'Wiedząc, że 1 stycznia przypadał w {first_day}, jaki dzień tygodnia wypada {day} {month}? '
+- 'W roku, w którym 1 stycznia był {first_day}, jaki dzień tygodnia wypada {day} {month}? '
+recurring_event_templates:
+- 'Jeśli spotkanie odbywa się {ordinal} {weekday} {month} {year}, którego dnia miesiąca się ono odbywa? '
+- 'W {month} {year} wydarzenie powtarza się {ordinal} {weekday} – jaka jest data (dzień miesiąca) tego
+  wydarzenia? '
+- 'Określ dzień miesiąca dla {ordinal} {weekday} w {month} {year}. '
+recurring_event_note: Odpowiedz -1, jeśli taki dzień nie występuje w miesiącu.
+count_days_templates:
+- 'Ile {weekday_plural} występuje od {start_weekday}, {start_month} {start_day}, {year} do {end_weekday},
+  {end_month} {end_day}, {year} (włącznie z obiema datami)? '
+- 'Policz wystąpienia {weekday} od {start_weekday}, {start_day} {start_month} do {end_weekday}, {end_day}
+  {end_month} {year} (włączając obie daty). '
+- 'Ile razy {weekday} występuje między {start_weekday}, {start_day} {start_month} {year} a {end_weekday},
+  {end_day} {end_month} {year} (licząc obie daty)? '
+count_business_days_templates:
+- 'Ile dni roboczych (od poniedziałku do piątku) występuje od {start_weekday}, {start_day} {start_month}
+  {year} do {end_weekday}, {end_day} {end_month} {year} (włącznie z obiema datami)? '
+- 'Policz dni robocze (bez weekendów) od {start_weekday}, {start_day} {start_month} do {end_weekday},
+  {end_day} {end_month} {year} (włączając obie daty). '
+- 'Ile jest dni roboczych (od poniedziałku do piątku) między {start_weekday}, {start_day} {start_month}
+  {year} a {end_weekday}, {end_day} {end_month} {year} (licząc obie daty)? '
+leap_year_templates:
+- 'Określ, czy rok {year} jest rokiem przestępnym. '
+- 'Czy {year} jest rokiem przestępnym? '
+- 'Powiedz, czy {year} jest rokiem przestępnym. '
+leap_year_note: Odpowiedz angielskimi słowami Yes lub No.

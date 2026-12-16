@@ -1,0 +1,133 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'leysa upp orð' is unnatural in this context; 'leysa upp' typically
+      means 'to solve' or 'to unlock' in a broader sense, but not specifically 'unscramble letters in
+      words'. The correct and more natural phrasing would be 'raða orðum eftir réttri stafaröð' or 'endurraða
+      stöfum í orðum'. Additionally, 'orð í setningu þar sem stafir í hverju orði hafa verið umraðaðir'
+      is redundant and awkward. The back-translation shows clarity lost in the Icelandic draft. The example
+      with 'lapha teba' is grammatical but the instruction remains unnecessarily wordy and slightly misleading
+      in register and precision.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Verkefnið þitt er að raða orðum í setningu sem hafa verið umraðað.
+
+
+      Stafir í hverju orði geta verið í handahófskenndri röð. Þitt verkefni er að raða orðunum rétt.
+
+
+      Röð orðanna í setningunni er óbreytt. Einnig er stílinn varðveittur (t.d. greinarmerki, hástafir,
+      nýjar línur o.s.frv.).
+
+
+      Skilaðu setningunni með rétt röðuðum orðum.
+
+
+      Nú skal raða eftirfarandi orðum: {words}
+
+      '
+    to: 'Verkefnið þitt er að leiða út réttu orðin úr setningu þar sem stafir í hverju orði hafa verið
+      umraðaðir.
+
+
+      Stafir í hverju orði geta verið í handahófskenndri röð. Þitt verkefni er að leiða út réttu orðin.
+
+
+      Röð orðanna í setningunni er óbreytt. Einnig er stílinn varðveittur (t.d. greinarmerki, hástafir,
+      nýjar línur o.s.frv.).
+
+
+      Skilaðu setningunni með réttu orðunum.
+
+
+      Nú skal leiða út réttu orðin úr eftirfarandi: {words}
+
+      '
+    reason: '"raða orðum í setningu sem hafa verið umraðað" and similar uses of "raða" imply ''arrange
+      the words in a sentence'', but the task is to unscramble letters *within* each word, not to reorder
+      words. The Icelandic draft incorrectly suggests reordering whole words rather than unscrambling
+      letters within words. The correct concept of unscrambling (e.g., ''letra upp'' or ''finna rétt orð'')
+      is missing. This misrepresents the task. Additionally, "raða orðunum rétt" reinforces the idea of
+      word-order rearrangement, which contradicts the actual task. The back-translation confirms this
+      misinterpretation: ''arrange the words'' instead of ''unscramble the words''. The examples with
+      {words} like ''lapha teba'' would still require unscrambling to ''apple beta'', but the instruction
+      does not clearly ask for that at the letter level.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Verkefnið þitt er að leiða út réttu orðin úr setningu þar sem stafir í hverju orði hafa verið
+      umraðaðir.
+
+
+      Stafir í hverju orði geta verið í handahófskenndri röð. Þitt verkefni er að leiða út réttu orðin.
+
+
+      Röð orðanna í setningunni er óbreytt. Einnig er stílinn varðveittur (t.d. greinarmerki, hástafir,
+      nýjar línur o.s.frv.).
+
+
+      Skilaðu setningunni með réttu orðunum.
+
+
+      Nú skal leiða út réttu orðin úr eftirfarandi: {words}
+
+      '
+    to: 'Verkefnið þitt er að leysa upp orð í setningu þar sem stafir í hverju orði hafa verið umraðaðir.
+
+
+      Stafir í hverju orði geta verið í handahófskenndri röð. Þitt verkefni er að raða stöfunum í rétta
+      röð til að endurbyggja upprunalegu orðin.
+
+
+      Röð orðanna í setningunni er óbreytt. Einnig er stílinn varðveittur (t.d. greinarmerki, hástafir,
+      nýjar línur o.s.frv.).
+
+
+      Skilaðu setningunni með réttu orðunum.
+
+
+      Nú skal leysa upp eftirfarandi orð: {words}'
+    reason: '"leiða út réttu orðin" is unnatural and incorrect for ''unscramble''. The phrase ''leiða
+      út'' (deduce/derive) does not match the intended meaning of unscrambling letters; it implies logical
+      deduction rather than rearranging letters to form correct words. The correct and natural term would
+      be ''raða stöfum í rétta röð'' or ''leypa upp orðin''. Additionally, ''leiða út réttu orðin úr''
+      suggests extracting correct words from something, which misrepresents the task. The back-translation
+      confirms this shift in meaning (''deduce''), which is not equivalent to unscrambling. The instruction
+      should clearly state that the solver must reconstruct the original words by rearranging the letters.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Verkefnið þitt er að leysa upp orð í setningu þar sem stafir í hverju orði hafa verið
+  umraðaðir.
+
+
+  Stafir í hverju orði geta verið í handahófskenndri röð. Þitt verkefni er að raða stöfunum í rétta röð
+  til að endurbyggja upprunalegu orðin.
+
+
+  Röð orðanna í setningunni er óbreytt. Einnig er stílinn varðveittur (t.d. greinarmerki, hástafir, nýjar
+  línur o.s.frv.).
+
+
+  Skilaðu setningunni með réttu orðunum.
+
+
+  Nú skal leysa upp eftirfarandi orð: {words}'

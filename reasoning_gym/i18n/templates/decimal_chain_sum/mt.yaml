@@ -1,0 +1,51 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Maltese verb 'Stqarr' is incorrect and unnatural; it appears to be a malformed
+      form of 'Ikteb' (write) or 'Ikkalkula' (calculate). The correct and natural Maltese instruction
+      would use 'Ikteb' or 'Stenna'. 'Stqarr' does not exist in Maltese and makes the sentence incomprehensible.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Stqarr ir-riżultat finali tal-problema aritmetika li ġej: {expression} =}
+      few {Stqarr ir-riżultati finali tal-problemi aritmetiċi li ġejjin: {expression} =} many {Stqarr
+      ir-riżultati finali tal-problemi aritmetiċi li ġejjin: {expression} =} other {Stqarr ir-riżultat
+      finali tal-problema aritmetika li ġej: {expression} =}} <answer>Agħmel użu ta’ punt deċimali.</answer>'
+    to: 'Stqarr ir-riżultat finali tal-problema aritmetika li ġejja: {expression} =. Agħmel użu ta’ punt
+      deċimali.'
+    reason: placeholders ['expression', 'n'] != English ['expression'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Stqarr ir-riżultat finali tal-problema aritmetika li ġejja: {expression} =. Agħmel użu ta’
+      punt deċimali.'
+    to: 'Stqarr ir-riżultat finali tal-problema aritmetika li ġejja: {expression} ='
+    reason: The Maltese draft adds an instruction 'Agħmel użu ta\u2019 punt deċimali.' (Use a decimal
+      point) which is not present in the English source. While the requirement about decimal notation
+      is mentioned in the task description, the English source does not explicitly state it, and the Maltese
+      version introduces an extra directive not found in the original. This makes the instruction stronger
+      and more specific than the source, altering the tone and content. Additionally, ending with a period
+      before the placeholder expression ('{expression} =.') creates a grammatical break; the sentence
+      should flow directly into the expression. The examples confirm that the structure places a period
+      before the expression, which is incorrect punctuation.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Stqarr ir-riżultat finali tal-problema aritmetika li ġejja: {expression} ='

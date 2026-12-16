@@ -1,0 +1,121 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Maltese draft incorrectly requires decimal points for all numbers, including
+      integers (e.g., '-69.0'), but the English source specifies that numbers should be represented as
+      strings with a decimal point only if present in the input (e.g., '-69', '47.29'). The example in
+      the Maltese draft uses '-69.0' etc., which contradicts the English instruction that says to use
+      ['-69', '-13', '1', '7'] — without adding '.0' to integers. This changes the required output format
+      and thus the task. Additionally, 'f’quddiemhom u warajhom tiegħux koppji ta’ qawsijiet' is an awkward
+      and unnatural phrasing for 'in square brackets'; 'f’format Python' is acceptable but could be misleading
+      without context. The phrase 'b’koppji ta’ qawsijiet' in point 2 incorrectly suggests parentheses
+      instead of quotation marks for strings. The instruction should clarify that numbers are quoted strings,
+      not enclosed in parentheses. Therefore, the Maltese version misrepresents both the format and the
+      data type required.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Irriżenja dawn in-numri f’ordni {direction}: {numbers}
+
+      Segwi l-istruzzjonijiet li ġejjin:
+
+      ## 1. L-ispjegazzjonijiet tiegħek għandhom ikunu f’forma ta’ lista ta’ numri. Minflok tirrapporta
+      r-risposta bħala -69, -13, 1, 7, 11, 43, 59, 61, uża [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'',
+      ''59'', ''61'']
+
+      ## 2. Ittraduċi numri kollha fil-parentesi kwadri bħala strings. Eżempju: [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Irriżenja dawn in-numri f’ordni {direction}: {numbers}
+
+      Segwi l-istruzzjonijiet li ġejjin:
+
+      ## 1. Il-kontribut tiegħek għandu jkun f’forma ta’ lista ta’ numri. Minflok tirrapporta r-risposta
+      bħala -69, -13, 1, 7, 11, 43, 59, 61, uża [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61'']
+
+      ## 2. Ittraduċi numri kollha fil-parentesi kwadri bħala strings, u żgur li jintużaw punti deċimali.
+      Eżempju: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: The phrase 'L-ispjegazzjonijiet tiegħek għandhom ikunu f’forma ta’ lista ta’ numri' translates
+      to 'Your explanations should be in the form of a list of numbers', which misrepresents the task.
+      The original English says 'Let all your answers be a list of numbers', not 'explanations'. The word
+      'ispjegazzjonijiet' (explanations) is incorrect here — it should be 'risposti' or 'jwettbu' (answers/responses).
+      This changes the meaning and could confuse the solver.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Irriżenja dawn in-numri f’ordni {direction}: {numbers}
+
+      Segwi l-istruzzjonijiet li ġejjin:
+
+      ## 1. Il-kontribut tiegħek għandu jkun f’forma ta’ lista ta’ numri. Minflok tirrapporta r-risposta
+      bħala -69, -13, 1, 7, 11, 43, 59, 61, uża [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61'']
+
+      ## 2. Ittraduċi numri kollha fil-parentesi kwadri bħala strings, u żgur li jintużaw punti deċimali.
+      Eżempju: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Irriżenja dawn in-numri f’ordni {direction}: {numbers}
+
+      Segwi dawn l-istruzzjonijiet:
+
+      ## 1. Il-kontribut tiegħek għandu jkun lista ta’ numri f’format Python, b’numri kollha f’quddiemhom
+      u warajhom tiegħux koppji ta’ qawsijiet u mifruxa b’virgola. Per eżempju, minflok -69, -13, 1, 7,
+      11, 43, 59, 61, agħti [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Numri kollha għandhom ikunu miktuba bħala strings (b’koppji ta’ qawsijiet) u jintużaw punti
+      deċimali, anke jekk in-numru huwa sħiħ. Eżempju: [''-69.0'', ''-13.0'', ''1.0'', ''7.0'', ''11.0'',
+      ''43.0'', ''59.0'', ''61.0'']
+
+      '
+    reason: 'The phrase ''Ittraduċi numri kollha fil-parentesi kwadri bħala strings, u żgur li jintużaw
+      punti deċimali'' is inaccurate and confusing. The Maltese word ''Ittraduċi'' means ''translate''
+      or ''convert'' but in this context, it implies a transformation beyond just formatting, which could
+      mislead the solver. Moreover, ''fil-parentesi kwadri'' (''in square brackets'') refers to a visual
+      element that hasn''t appeared yet and is not present in the actual list formatting instruction until
+      the example. This reverses the logic: the brackets are part of the output format, not something
+      to convert. The correct emphasis should be on representing numbers as strings *using quotes* and
+      decimal points, but the current phrasing incorrectly focuses on brackets. Also, the instruction
+      does not clearly state that numbers must be written with a decimal point even if whole (e.g., -95.0),
+      which is required per task description. The back-translation shows added precision (''ensure decimal
+      points are used'') not clearly present in the original English, but the Maltese fails to accurately
+      reflect the required output format in natural and correct terms.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Irriżenja dawn in-numri f’ordni {direction}: {numbers}
+
+  Segwi dawn l-istruzzjonijiet:
+
+  ## 1. Il-kontribut tiegħek għandu jkun lista ta’ numri f’format Python, b’numri kollha f’quddiemhom
+  u warajhom tiegħux koppji ta’ qawsijiet u mifruxa b’virgola. Per eżempju, minflok -69, -13, 1, 7, 11,
+  43, 59, 61, agħti [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  ## 2. Numri kollha għandhom ikunu miktuba bħala strings (b’koppji ta’ qawsijiet) u jintużaw punti deċimali,
+  anke jekk in-numru huwa sħiħ. Eżempju: [''-69.0'', ''-13.0'', ''1.0'', ''7.0'', ''11.0'', ''43.0'',
+  ''59.0'', ''61.0'']
+
+  '
+direction_ascending: kresċenti
+direction_descending: dekreščenti

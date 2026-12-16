@@ -1,0 +1,95 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''Дај го одговорот'' incorrectly translates ''Provide your answer''
+      (original has a typo: ''you'' instead of ''your''). The correct Macedonian should be ''Дај го твојот
+      одговор'' or ''Дајте го вашиот одговор'' to match the possessive ''your''. Omitting the possessive
+      makes it less natural and slightly ambiguous in instruction context. Additionally, ''простор'' is
+      less standard than ''просторство'' or simply ''интервал'' though not incorrect; however, the main
+      issue is the missing possessive pronoun.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Реши ја следната задача.
+
+
+      Дај го одговорот како список од зборови одвоени со запирка и едно празно место по запирката.
+
+
+      Сврти го следниов список од зборови: {words}
+
+      '
+    to: 'Реши ја следната задача.
+
+
+      Дајте го одговорот како листа од зборови одвоени со запирка и едно празно место по неа.
+
+
+      Обрати го следниот список од зборови: {words}'
+    reason: The phrase 'Дај го одговорот' contains a typo in the English source ('Provide you answer')
+      which should be corrected to 'Дајте го одговорот' (formal imperative) or 'Дај го одговорот' (less
+      formal) but the bigger issue is that the Macedonian draft uses 'список од зборови одвоени со запирка
+      и едно празно место по запирката', which is unnecessarily long and slightly unnatural. More critically,
+      'сврти го следниов список' uses 'сврти' which is not the standard term for 'reverse' in this context;
+      'префрли' or 'преврти' would be better, but the most common and clear term is 'преокренување' or
+      'обрати'. The correct and natural verb should be 'обрати'. Also, 'следниов' is dialectal or less
+      standard; 'следниот' is preferred. Thus, the instruction does not match the intended task clearly
+      and uses unnatural wording.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Реши ја следната задача.
+
+
+      Дајте го одговорот како листа од зборови одвоени со запирка и едно празно место по неа.
+
+
+      Обрати го следниот список од зборови: {words}'
+    to: 'Реши ја следната задача.
+
+
+      Дај го одговорот како листа од зборови одвоени со запирка и по еден простор после секоја запирка.
+
+
+      Обрати го следниот список од зборови: {words}'
+    reason: 'The Macedonian draft has a typo: ''Дајте го одговорот'' should correct the upstream typo
+      ''Provide you answer'', but instead it translates ''you'' as ''you'' (ungrammatical). The correct
+      imperative form should be ''Дајте го вашиот одговор'' or more naturally ''Дајте го одговорот'' is
+      acceptable if context is clear, but the real issue is ''едно празно место по неа'' — ''a single
+      space after it'' — which is unnatural. More naturally, it should be ''со запирка и простор после
+      секоја'' or similar. However, the main instruction error is that the English says ''a comma-separated
+      list of words with one space after each comma'', but the Macedonian says ''едно празно место по
+      неа'' (a single space after it), which refers ambiguously to ''the comma'' with feminine pronoun
+      ''неа'', but ''запирка'' is feminine, so agreement is correct, but ''по неа'' (''after it'') is
+      awkward and less clear than ''после секоја запирка''. Furthermore, ''листа од зборови одвоени со
+      запирка'' does not clearly convey ''comma-separated list'' in standard phrasing. More critically,
+      the English typo ''Provide you answer'' should be corrected to ''Provide your answer'', and the
+      Macedonian should reflect that correction. The current draft does not fix the error and is slightly
+      unnatural in phrasing.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Реши ја следната задача.
+
+
+  Дај го одговорот како листа од зборови одвоени со запирка и по еден простор после секоја запирка.
+
+
+  Обрати го следниот список од зборови: {words}'

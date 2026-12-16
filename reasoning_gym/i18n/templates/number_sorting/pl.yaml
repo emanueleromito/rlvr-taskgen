@@ -1,0 +1,124 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''kolejności {direction}'' is incorrect because {direction} is expected
+      to be ''direction_ascending'' or ''direction_descending'', which in Polish should be ''rosnącej''
+      or ''malejącej'' to agree in grammatical gender with ''kolejności'' (feminine). However, the placeholder
+      {direction} is not properly inflected — it should be replaced with a form that matches the feminine
+      noun ''kolejności''. In the examples, ''kolejności rosnącej'' and ''kolejności malejącej'' are correct,
+      so the issue is not in the examples but in the assumption that {direction} will be correctly inflected.
+      Since the task specifies that {direction} should be written in the grammatical form that fits ''in
+      ... order'', and the draft uses the correct inflected forms in practice (as seen in examples), the
+      template is acceptable only if {direction} is pre-inflected. However, the instruction does not clarify
+      that {direction} must be provided in feminine singular form, which could lead to errors if a non-inflected
+      token is inserted. Additionally, ''nawiasach kwadratowych'' (square brackets) is used correctly,
+      but the phrase ''ciągów znaków'' (strings) is technically accurate but slightly unnatural in a teaching
+      context — ''łańcuchów tekstowych'' or simply ''tekstu'' might be more natural, though ''ciągów znaków''
+      is acceptable in technical contexts. The bigger issue is clarity: the instruction says ''liczby
+      używają kropki jako separatora dziesiętnego'', which is correct and necessary, but it appears only
+      in the second point and could be missed. However, it is present and accurate. The main flaw is potential
+      grammatical mismatch if {direction} is not properly inflected, but since the examples show correct
+      inflection, and assuming {direction} is provided correctly, the draft is functionally correct. Yet,
+      the Polish draft does not guarantee correct grammar if {direction} is inserted in base form (e.g.,
+      ''ascending''), so the template is fragile. Thus, ''ok'' is false due to risk of grammatical error
+      if placeholder is not pre-inflected.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Uporządkuj te liczby w kolejności {direction}: {numbers}
+
+      Postępuj zgodnie z poniższą instrukcją:
+
+      ## 1. Podawaj odpowiedź wyłącznie w postaci listy liczb. Zamiast zapisywać ją jako -69, -13, 1,
+      7, 11, 43, 59, 61, użyj formatu [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Wszystkie liczby w nawiasach kwadratowych muszą być zapisane jako ciągi znaków. Przykład:
+      [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      Uwaga: Liczby używają kropki jako separatora dziesiętnego.
+
+      '
+    to: 'Posortuj te liczby w kolejności {direction}: {numbers}
+
+      Postępuj zgodnie z poniższą instrukcją:
+
+      ## 1. Podawaj odpowiedź wyłącznie w postaci listy liczb. Zamiast zapisywać ją jako -69, -13, 1,
+      7, 11, 43, 59, 61, użyj formatu [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Wszystkie liczby w nawiasach kwadratowych muszą być zapisane jako ciągi znaków. Przykład:
+      [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      Liczby używają kropki jako separatora dziesiętnego.'
+    reason: 'The Polish draft adds an extra sentence ''Uwaga: Liczby używają kropki jako separatora dziesiętnego.''
+      which is not present in the English source and introduces new information not in the original instruction.
+      This changes the content by adding a note about decimal points, which, while factually correct,
+      was not part of the original task prompt. Therefore, the instruction is not identical.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Posortuj te liczby w kolejności {direction}: {numbers}
+
+      Postępuj zgodnie z poniższą instrukcją:
+
+      ## 1. Podawaj odpowiedź wyłącznie w postaci listy liczb. Zamiast zapisywać ją jako -69, -13, 1,
+      7, 11, 43, 59, 61, użyj formatu [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Wszystkie liczby w nawiasach kwadratowych muszą być zapisane jako ciągi znaków. Przykład:
+      [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      Liczby używają kropki jako separatora dziesiętnego.'
+    to: 'Posortuj podane liczby w kolejności {direction}: {numbers}
+
+      Postępuj zgodnie z poniższymi instrukcjami:
+
+      ## 1. Odpowiedź podawaj wyłącznie w formie listy liczb. Zamiast zapisu -69, -13, 1, 7, 11, 43, 59,
+      61 użyj formatu [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Wszystkie liczby w nawiasach kwadratowych muszą być przedstawione jako ciągi znaków, np. [''-69'',
+      ''-13'', ''1'', ''7'']. Liczby używają kropki jako separatora dziesiętnego.
+
+      '
+    reason: The phrase 'kolejności {direction}' requires the grammatical form of {direction} to match
+      the preposition 'w' and the feminine noun 'kolejności', so it must be in the locative case (e.g.
+      'rosnącej', 'malejącej'). However, the placeholder {direction} is given as 'direction_ascending'
+      or 'direction_descending', which are not valid Polish words. The draft assumes these placeholders
+      will be replaced by correct Polish inflected forms, but the instruction does not specify that. Without
+      proper inflection, the phrase would be ungrammatical. Additionally, the sentence 'Liczby używają
+      kropki jako separatora dziesiętnego.' is added at the end, which does not appear in the English
+      source and adds information not present originally, potentially affecting task fidelity. This addition,
+      while factually correct, changes the content slightly and may affect machine parsing if not expected.
+      Also, the examples show that the decimal point note is included, but it's not in the English source,
+      making the Polish version longer and more detailed, which could impact consistency across languages.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Posortuj podane liczby w kolejności {direction}: {numbers}
+
+  Postępuj zgodnie z poniższymi instrukcjami:
+
+  ## 1. Odpowiedź podawaj wyłącznie w formie listy liczb. Zamiast zapisu -69, -13, 1, 7, 11, 43, 59, 61
+  użyj formatu [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  ## 2. Wszystkie liczby w nawiasach kwadratowych muszą być przedstawione jako ciągi znaków, np. [''-69'',
+  ''-13'', ''1'', ''7'']. Liczby używają kropki jako separatora dziesiętnego.
+
+  '
+direction_ascending: rosnącej
+direction_descending: malejącej

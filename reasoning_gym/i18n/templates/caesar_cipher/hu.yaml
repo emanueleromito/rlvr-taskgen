@@ -1,0 +1,59 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Hungarian draft adds 'nagybetűkkel, az eredeti formátumot követve' (in uppercase,
+      following the original format), which is not in the English source. The source requires only that
+      the answer be the decrypted text in upper case as given, but does not mention preserving the original
+      format beyond case. This addition may mislead the solver to preserve spacing or capitalization patterns
+      unnecessarily. Also, 'Caesar-kódolt szöveget' is slightly less standard than 'Caesar-rejtjel' or
+      'Caesar-rejtjelzés', though 'Caesar-kódolt' is understandable. However, the main issue is the extra
+      instruction about format, making the task slightly different.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Fejtsd meg ezt a Caesar-kódolt szöveget: {cipher_text}. Csak a megfejtett szöveget add meg
+      végső válaszként, nagybetűkkel.'
+    to: 'Fejtsd meg ezt a Caesar-rejtjelezett szöveget: {cipher_text}. A válaszodként csak a megfejtett
+      szöveget add meg, pontosan úgy, ahogy a rejtjelezett szöveg formátumában szerepel.'
+    reason: The phrase 'nagybetűkkel' (meaning 'in uppercase') incorrectly adds a requirement not present
+      in the original English instruction. The original says to provide the decrypted text exactly as
+      given (which is in uppercase), but does not instruct the solver to convert or present it in uppercase.
+      This could mislead the student into thinking they must uppercase their answer, whereas the correct
+      instruction is to output the plain text in the same format as the cipher text (which is uppercase),
+      but the plain text is defined to be in lowercase. Thus, the added 'nagybetűkkel' contradicts the
+      task specification that the plain text is in a-z only. The instruction should not impose case formatting
+      on the answer beyond what's inherent in the decryption.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Fejtsd meg ezt a Caesar-rejtjelezett szöveget: {cipher_text}. A válaszodként csak a megfejtett
+      szöveget add meg, pontosan úgy, ahogy a rejtjelezett szöveg formátumában szerepel.'
+    to: 'Fejtsd meg ezt a Caesar-kódolt szöveget: {cipher_text}. Válaszként csak a megfejtett szöveget
+      add meg, nagybetűkkel, az eredeti formátumot követve.'
+    reason: '"Caesar-rejtjelezett szöveget" is unnatural; the standard term is "Caesar-kódolt" or "Caesar-rejtjel",
+      not "rejtjelezett". Also, "a válaszodként" is ungrammatical and unnatural; should be "válaszként".
+      The phrase "pontosan úgy, ahogy a rejtjelezett szöveg formátumában szerepel" adds unnecessary complexity
+      and slightly misrepresents the instruction — the original asks only for the decrypted text in uppercase,
+      not to preserve formatting beyond case and spacing. The example inherits these issues.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Fejtsd meg ezt a Caesar-kódolt szöveget: {cipher_text}. Válaszként csak a megfejtett
+  szöveget add meg, nagybetűkkel, az eredeti formátumot követve.'

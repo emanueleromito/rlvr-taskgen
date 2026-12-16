@@ -1,0 +1,141 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''Ordne nu disse ord: {words}'' uses ''ordne'', which means ''arrange''
+      or ''put in order'', but in the context of unscrambling letters within words, this is misleading.
+      The correct task is to reconstruct the original words by unscrambling their letters, not to arrange
+      the words themselves. The Danish word ''ordne'' suggests sorting or organizing the words (possibly
+      their order), which conflicts with the instruction that word order is preserved. A better verb would
+      be ''afslør'' (reveal), ''genfind'' (reconstruct), or ''løs'' (solve/unscramble). Additionally,
+      ''de ordnede ord'' (''the ordered words'') is unnatural and ambiguous in Danish; it does not clearly
+      convey ''unscrambled words''. The back-translation confirms that the meaning has shifted slightly
+      toward ''sorting'' rather than ''unscrambling'', which affects task clarity. The example sentence
+      ''Ordne nu disse ord: lapha teba'' is grammatically correct but semantically misleading due to the
+      verb choice.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Din opgave er at ordne bogstaverne i hvert ord i en sætning.
+
+
+      Bogstaverne i hvert ord i sætningen kan være blevet blandet tilfældigt. Din opgave er at ordne bogstaverne
+      i hvert ord.
+
+
+      Rækkefølgen af ordene i sætningen er bevaret. Desuden er sætningens form bevaret (dvs. tegnsætning,
+      stort begyndelsesbogstav, linjeskift osv.).
+
+
+      Din besvarelse skal være en sætning med ordene ordnet korrekt.
+
+
+      Ordne nu disse ord: {words}
+
+      '
+    to: 'Din opgave er at afkode ord i en sætning, hvor bogstaverne i hvert ord er blevet blandet.
+
+
+      Bogstaverne i hvert ord i sætningen kan være blevet blandet tilfældigt. Din opgave er at genskabe
+      de oprindelige ord.
+
+
+      Rækkefølgen af ordene i sætningen er bevaret. Desuden er sætningens form bevaret (dvs. tegnsætning,
+      stort begyndelsesbogstav, linjeskift osv.).
+
+
+      Din besvarelse skal være en sætning med de afkodede ord.
+
+
+      Afkod nu disse ord: {words}
+
+      '
+    reason: 'The phrase ''ordne bogstaverne i hvert ord'' means ''sort the letters in each word'', which
+      does not convey the intended meaning of ''unscramble''. While ''ordne'' can mean ''put in order'',
+      in this context it sounds more like sorting letters alphabetically rather than reconstructing the
+      original word from a scrambled version. The correct and more natural term would be ''afklodse''
+      or ''løse op i bogstavorden'', but the current phrasing misrepresents the task. Additionally, ''Ordne
+      nu disse ord'' uses ''ordne'' again, which is misleading. The back-translation confirms this shift
+      in meaning: ''sort the letters'' instead of ''unscramble''. Thus, the Danish version alters the
+      task''s meaning and is not equivalent to the English source.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Din opgave er at afkode ord i en sætning, hvor bogstaverne i hvert ord er blevet blandet.
+
+
+      Bogstaverne i hvert ord i sætningen kan være blevet blandet tilfældigt. Din opgave er at genskabe
+      de oprindelige ord.
+
+
+      Rækkefølgen af ordene i sætningen er bevaret. Desuden er sætningens form bevaret (dvs. tegnsætning,
+      stort begyndelsesbogstav, linjeskift osv.).
+
+
+      Din besvarelse skal være en sætning med de afkodede ord.
+
+
+      Afkod nu disse ord: {words}
+
+      '
+    to: 'Din opgave er at ordne bogstaverne i hvert ord i en sætning, hvor de er blevet blandet.
+
+
+      Bogstaverne i hvert ord i sætningen kan være blevet blandet tilfældigt. Din opgave er at finde de
+      rigtige ord.
+
+
+      Rækkefølgen af ordene i sætningen er bevaret. Desuden er sætningens form bevaret (dvs. tegnsætning,
+      stort begyndelsesbogstav, linjeskift osv.).
+
+
+      Din besvarelse skal være en sætning med de ordnede ord.
+
+
+      Ordne nu disse ord: {words}
+
+      '
+    reason: The Danish draft uses 'afkode' and 'afkodede', which means 'decode' and implies a cipher or
+      code, but the task is about unscrambling letters, not decoding a coded message. The correct term
+      should be 'ordne' or 'genskrive' or 'fjerne bogstavforvirring', but not 'afkode'. This changes the
+      meaning and may mislead the student into thinking there is a cryptographic element. Also, 'genskabe
+      de oprindelige ord' is unnecessarily complex; 'find de rigtige ord' or 'skriv ordene korrekt' would
+      be more natural. The phrase 'stort begyndelsesbogstav' is less natural than 'versaler' or 'stave
+      med stort bogstav'. The back-translation shows fidelity to the English, but the Danish wording introduces
+      a register and conceptual mismatch.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Din opgave er at ordne bogstaverne i hvert ord i en sætning, hvor de er blevet blandet.
+
+
+  Bogstaverne i hvert ord i sætningen kan være blevet blandet tilfældigt. Din opgave er at finde de rigtige
+  ord.
+
+
+  Rækkefølgen af ordene i sætningen er bevaret. Desuden er sætningens form bevaret (dvs. tegnsætning,
+  stort begyndelsesbogstav, linjeskift osv.).
+
+
+  Din besvarelse skal være en sætning med de ordnede ord.
+
+
+  Ordne nu disse ord: {words}
+
+  '

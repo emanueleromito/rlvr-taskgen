@@ -1,0 +1,361 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Romanian draft has a typo in rule 1: ''shoule'' in the English source is a
+      clear typo for ''should'', but the Romanian translation ''trebuie'' correctly conveys the intended
+      meaning, so this is acceptable. However, in the example JSON, the Romanian draft incorrectly includes
+      ''"move(...)"'' inside the JSON string, which is not present in the English source and introduces
+      an invalid action format. This alters the machine-readable instruction and could mislead the solver.
+      Additionally, in the last sentence, ''Cutii și agenți prezenți în acest moment sunt'' is a slightly
+      inaccurate translation of ''The current left boxes and agents are'': ''left'' likely means ''remaining''
+      or ''currently present'', but ''left'' as a direct translation of ''left'' (as opposed to ''right'')
+      is not intended. The Romanian ''prezenți'' captures ''current'' but loses the nuance of ''remaining
+      to be processed'', though this is minor. The critical error is the invalid action ''move(...)''
+      in the example, which violates the requirement to keep the example exactly as in English except
+      for translation of explanatory text.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Ești un planificator central care coordonează agenți într-un câmp de tip grilă pentru a muta cutii
+      colorate către țintele corespunzătoare codate după culoare.
+
+      Fiecare agent ocupă un pătrat de 1x1 și poate interacționa doar cu obiectele din pătratul său. Agenții
+      pot muta o cutie într-un pătrat adiacent sau
+
+      direct către un pătrat-țintă de aceeași culoare. Un pătrat poate conține mai multe cutii și ținte.
+      Pătratele sunt identificate prin coordonatele centrului lor (de exemplu, square[0.5, 0.5]). Acțiunile
+      sunt formatate astfel: move(box_color, destination), unde box_color este culoarea cutiei, iar
+
+      destination este fie o țintă de aceeași culoare, fie un pătrat adiacent. Obiectivul tău este să
+      creezi o secvență de planuri de acțiune care să instruiască
+
+      fiecare agent să potrivească toate cutiile cu țintele lor codate după culoare în modul cel mai eficient.
+
+
+      Respectă următoarele reguli atunci când specifici planul de acțiune:
+
+      1. O singură acțiune per agent: Atribuie o singură acțiune fiecărui agent la un moment dat. Totuși,
+      răspunsul final trebuie să fie o listă de planuri de acțiune pentru mai mulți pași.
+
+      2. Chei unice pentru agenți: Folosește chei unice pentru fiecare agent în formatul JSON al planului
+      de acțiune. Cheia trebuie să fie coordonatele agentului în formatul "Agent[x, y]".
+
+      3. Prioritizează potrivirea cutiilor cu țintele: Dă întotdeauna prioritate acțiunilor care vor potrivi
+      o cutie cu ținta sa față de mutarea unei cutii într-un pătrat adiacent.
+
+      4. Planificare secvențială a acțiunilor: Răspunsul întreg trebuie să fie o listă de planuri de acțiune
+      pentru mai mulți pași, nu doar un singur pas.
+
+      5. Formatare clară: Asigură-te că planul de acțiune este formatat clar în JSON, fiecare acțiune
+      a agentului fiind specificată ca o pereche cheie-valoare.
+
+      6. Rezolvarea conflictelor: Asigură-te că niciunui agent nu i se atribuie acțiuni care ar interfera
+      unele cu altele.
+
+      7. Optimizează eficiența: Încearcă să minimizezi numărul de mutări necesare pentru a potrivi toate
+      cutiile cu țintele lor.
+
+
+      Iată formatul pentru planul tău de acțiune:
+
+      Furnizează răspunsul final ca o listă de dicționare de acțiuni.
+
+      De exemplu:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Include un agent în planul de acțiune doar dacă are o sarcină de îndeplinit în pasul următor.
+
+
+
+      Cutiile rămase și agenții actuali sunt: {state_update_prompt}
+
+      '
+    to: '
+
+      Ești un planificator central care coordonează agenți într-un câmp de tip grilă pentru a muta cutii
+      colorate către țintele corespunzătoare codate după culoare.
+
+      Fiecare agent ocupă un pătrat de 1x1 și poate interacționa doar cu obiectele din pătratul său. Agenții
+      pot muta o cutie într-un pătrat adiacent sau direct către o țintă de aceeași culoare. Un pătrat
+      poate conține mai multe cutii și ținte. Pătratele sunt identificate prin coordonatele centrului
+      lor (de exemplu, square[0.5, 0.5]). Acțiunile sunt formatate astfel: move(box_color, destination),
+      unde box_color este culoarea cutiei, iar destination este fie o țintă de aceeași culoare, fie un
+      pătrat adiacent. Obiectivul tău este să creezi o secvență de planuri de acțiune care să instruiască
+      fiecare agent să potrivească toate cutiile cu țintele lor codate după culoare în modul cel mai eficient.
+
+
+      Respectă următoarele reguli atunci când specifici planul de acțiune:
+
+      1. O singură acțiune per agent: Atribuie o singură acțiune fiecărui agent la un moment dat. Totuși,
+      răspunsul final trebuie să fie o listă de planuri de acțiune pentru mai mulți pași.
+
+      2. Chei unice pentru agenți: Folosește chei unice pentru fiecare agent în formatul JSON al planului
+      de acțiune. Cheia trebuie să fie coordonatele agentului în formatul "Agent[x, y]".
+
+      3. Prioritizează potrivirea cutiilor cu țintele: Dă întotdeauna prioritate acțiunilor care vor potrivi
+      o cutie cu ținta sa față de mutarea unei cutii într-un pătrat adiacent.
+
+      4. Planificare secvențială a acțiunilor: Răspunsul întreg trebuie să fie o listă de planuri de acțiune
+      pentru mai mulți pași, nu doar un singur pas.
+
+      5. Formatare clară: Asigură-te că planul de acțiune este formatat clar în JSON, fiecare acțiune
+      a agentului fiind specificată ca o pereche cheie-valoare.
+
+      6. Rezolvarea conflictelor: Asigură-te că niciunui agent nu i se atribuie acțiuni care ar interfera
+      unele cu altele.
+
+      7. Optimizează eficiența: Încearcă să minimizezi numărul de mutări necesare pentru a potrivi toate
+      cutiile cu țintele lor.
+
+
+      Iată formatul pentru planul tău de acțiune:
+
+      Furnizează răspunsul final ca o listă de dicționare de acțiuni.
+
+      De exemplu:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Include un agent în planul de acțiune doar dacă are o sarcină de îndeplinit în pasul următor.
+
+
+      Cutii și agenți prezenți în acest moment sunt: {state_update_prompt}
+
+      '
+    reason: The Romanian draft mistranslates 'The current left boxes and agents are' as 'Cutiile rămase
+      și agenții actuali sunt', which back-translates to 'Remaining boxes and current agents are'. The
+      original English implies 'the currently present boxes and agents', not 'remaining' (which suggests
+      what is left after some have been removed). This could mislead the solver about the task. Also,
+      'pătrat-țintă' is an unnatural calque; the English uses 'target square', which should be translated
+      as 'pătratul-țintă' or simply kept as 'target' in context like the example.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Ești un planificator central care coordonează agenți într-un câmp de tip grilă pentru a muta cutii
+      colorate către țintele corespunzătoare codate după culoare.
+
+      Fiecare agent ocupă un pătrat de 1x1 și poate interacționa doar cu obiectele din pătratul său. Agenții
+      pot muta o cutie într-un pătrat adiacent sau direct către o țintă de aceeași culoare. Un pătrat
+      poate conține mai multe cutii și ținte. Pătratele sunt identificate prin coordonatele centrului
+      lor (de exemplu, square[0.5, 0.5]). Acțiunile sunt formatate astfel: move(box_color, destination),
+      unde box_color este culoarea cutiei, iar destination este fie o țintă de aceeași culoare, fie un
+      pătrat adiacent. Obiectivul tău este să creezi o secvență de planuri de acțiune care să instruiască
+      fiecare agent să potrivească toate cutiile cu țintele lor codate după culoare în modul cel mai eficient.
+
+
+      Respectă următoarele reguli atunci când specifici planul de acțiune:
+
+      1. O singură acțiune per agent: Atribuie o singură acțiune fiecărui agent la un moment dat. Totuși,
+      răspunsul final trebuie să fie o listă de planuri de acțiune pentru mai mulți pași.
+
+      2. Chei unice pentru agenți: Folosește chei unice pentru fiecare agent în formatul JSON al planului
+      de acțiune. Cheia trebuie să fie coordonatele agentului în formatul "Agent[x, y]".
+
+      3. Prioritizează potrivirea cutiilor cu țintele: Dă întotdeauna prioritate acțiunilor care vor potrivi
+      o cutie cu ținta sa față de mutarea unei cutii într-un pătrat adiacent.
+
+      4. Planificare secvențială a acțiunilor: Răspunsul întreg trebuie să fie o listă de planuri de acțiune
+      pentru mai mulți pași, nu doar un singur pas.
+
+      5. Formatare clară: Asigură-te că planul de acțiune este formatat clar în JSON, fiecare acțiune
+      a agentului fiind specificată ca o pereche cheie-valoare.
+
+      6. Rezolvarea conflictelor: Asigură-te că niciunui agent nu i se atribuie acțiuni care ar interfera
+      unele cu altele.
+
+      7. Optimizează eficiența: Încearcă să minimizezi numărul de mutări necesare pentru a potrivi toate
+      cutiile cu țintele lor.
+
+
+      Iată formatul pentru planul tău de acțiune:
+
+      Furnizează răspunsul final ca o listă de dicționare de acțiuni.
+
+      De exemplu:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Include un agent în planul de acțiune doar dacă are o sarcină de îndeplinit în pasul următor.
+
+
+      Cutii și agenți prezenți în acest moment sunt: {state_update_prompt}
+
+      '
+    to: '
+
+      Ești un planificator central însărcinat cu dirijarea agenților într-un câmp de tip grilă pentru
+      a muta cutii colorate către țintele corespunzătoare, codate după culoare.
+
+      Fiecare agent ocupă un pătrat de 1x1 și poate interacționa doar cu obiectele din pătratul său. Agenții
+      pot muta o cutie într-un pătrat adiacent sau direct către o țintă de aceeași culoare. Un pătrat
+      poate conține mai multe cutii și ținte. Pătratele sunt identificate prin coordonatele centrului
+      lor (de exemplu, square[0.5, 0.5]). Acțiunile sunt formatate astfel: move(box_color, destination),
+      unde box_color este culoarea cutiei, iar destination este fie o țintă de aceeași culoare, fie un
+      pătrat adiacent. Obiectivul tău este să creezi o secvență de planuri de acțiune care să instruiască
+      fiecare agent să potrivească toate cutiile cu țintele lor codate după culoare în cel mai eficient
+      mod.
+
+
+      Te rugăm să respecți următoarele reguli atunci când specifici planul de acțiune:
+
+      1. O singură acțiune per agent: Atribuie doar o acțiune fiecărui agent la un moment dat. Totuși,
+      răspunsul final trebuie să fie o listă de planuri de acțiune pentru mai mulți pași.
+
+      2. Chei unice pentru agenți: Folosește chei unice pentru fiecare agent în formatul JSON al planului
+      de acțiune. Cheia trebuie să fie coordonatele agentului în formatul "Agent[x, y]".
+
+      3. Prioritizează potrivirea cutiilor cu țintele: Dă întotdeauna prioritate acțiunilor care vor potrivi
+      o cutie cu ținta sa față de mutarea unei cutii într-un pătrat adiacent.
+
+      4. Planificare secvențială a acțiunilor: Răspunsul întreg trebuie să fie o listă de planuri de acțiune
+      pentru mai mulți pași, nu doar un singur plan de acțiune.
+
+      5. Formatare clară: Asigură-te că planul de acțiune este formatat clar în JSON, fiecare acțiune
+      a agentului fiind specificată ca o pereche cheie-valoare.
+
+      6. Rezolvarea conflictelor: Asigură-te că niciunui agent nu i se atribuie acțiuni care ar interfera
+      unele cu altele.
+
+      7. Optimizează eficiența: Încearcă să minimizezi numărul de mutări necesare pentru a potrivi toate
+      cutiile cu țintele lor.
+
+
+      Iată formatul pentru planul tău de acțiune:
+
+      Furnizează răspunsul final ca o listă de dicționare de acțiuni.
+
+      De exemplu:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]": "move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]": "move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]": "move(box_blue, target_blue)", "Agent[2.5, 0.5]": "move(...)"}}, {{...}}...]
+
+      ```
+
+      Include un agent în planul de acțiune doar dacă are o sarcină de îndeplinit în pasul următor.
+
+
+      Cutii și agenți prezenți în acest moment sunt: {state_update_prompt}
+
+      '
+    reason: 'The Romanian draft contains a typo in the example JSON: it uses a single backtick instead
+      of triple backticks to fence the code block, and the closing triple backtick is missing. Additionally,
+      in the example, the placeholder {state_update_prompt} is replaced with agent lines that contain
+      unescaped single quotes around list items (e.g., [''target_red'', ...]), which are valid in Python
+      but may cause issues in JSON context if not properly handled. However, the main issue is in the
+      draft''s example formatting: the code fence is written as ```json
+
+      [{{...}}...]
+
+      ``` but in the example string it appears as ```json
+
+      [{...}...] which shows that the double braces {{ and }} were incorrectly collapsed into single ones
+      { and } in the rendered example — this violates the instruction that literal curly braces in JSON
+      must be doubled ({{ and }}) because the template goes through Python str.format. This would lead
+      to formatting errors when the template is rendered. Therefore, even though the explanatory text
+      is well-translated and natural, the critical syntax preservation is flawed, which affects machine
+      readability. The phrase "Include an agent in the action plan only if it has a task to perform next."
+      is correctly translated, but in the example, the actual JSON structure uses single braces, breaking
+      the required format.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Ești un planificator central însărcinat cu dirijarea agenților într-un câmp de tip grilă pentru a muta
+  cutii colorate către țintele corespunzătoare, codate după culoare.
+
+  Fiecare agent ocupă un pătrat de 1x1 și poate interacționa doar cu obiectele din pătratul său. Agenții
+  pot muta o cutie într-un pătrat adiacent sau direct către o țintă de aceeași culoare. Un pătrat poate
+  conține mai multe cutii și ținte. Pătratele sunt identificate prin coordonatele centrului lor (de exemplu,
+  square[0.5, 0.5]). Acțiunile sunt formatate astfel: move(box_color, destination), unde box_color este
+  culoarea cutiei, iar destination este fie o țintă de aceeași culoare, fie un pătrat adiacent. Obiectivul
+  tău este să creezi o secvență de planuri de acțiune care să instruiască fiecare agent să potrivească
+  toate cutiile cu țintele lor codate după culoare în cel mai eficient mod.
+
+
+  Te rugăm să respecți următoarele reguli atunci când specifici planul de acțiune:
+
+  1. O singură acțiune per agent: Atribuie doar o acțiune fiecărui agent la un moment dat. Totuși, răspunsul
+  final trebuie să fie o listă de planuri de acțiune pentru mai mulți pași.
+
+  2. Chei unice pentru agenți: Folosește chei unice pentru fiecare agent în formatul JSON al planului
+  de acțiune. Cheia trebuie să fie coordonatele agentului în formatul "Agent[x, y]".
+
+  3. Prioritizează potrivirea cutiilor cu țintele: Dă întotdeauna prioritate acțiunilor care vor potrivi
+  o cutie cu ținta sa față de mutarea unei cutii într-un pătrat adiacent.
+
+  4. Planificare secvențială a acțiunilor: Răspunsul întreg trebuie să fie o listă de planuri de acțiune
+  pentru mai mulți pași, nu doar un singur plan de acțiune.
+
+  5. Formatare clară: Asigură-te că planul de acțiune este formatat clar în JSON, fiecare acțiune a agentului
+  fiind specificată ca o pereche cheie-valoare.
+
+  6. Rezolvarea conflictelor: Asigură-te că niciunui agent nu i se atribuie acțiuni care ar interfera
+  unele cu altele.
+
+  7. Optimizează eficiența: Încearcă să minimizezi numărul de mutări necesare pentru a potrivi toate cutiile
+  cu țintele lor.
+
+
+  Iată formatul pentru planul tău de acțiune:
+
+  Furnizează răspunsul final ca o listă de dicționare de acțiuni.
+
+  De exemplu:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]": "move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]": "move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]": "move(box_blue, target_blue)", "Agent[2.5, 0.5]": "move(...)"}}, {{...}}...]
+
+  ```
+
+  Include un agent în planul de acțiune doar dacă are o sarcină de îndeplinit în pasul următor.
+
+
+  Cutii și agenți prezenți în acest moment sunt: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Mă aflu în square[{row}, {column}], observ {items}, pot
+  efectua {actions}
+
+  '

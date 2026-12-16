@@ -1,0 +1,107 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: relationships.husband, relationships.nephew, story_children.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_children
+    from: Ata kanë fëmijë me emrat {first} dhe {last}.
+    to: Ata kanë fëmijët {first} dhe {last}.
+    reason: '"me emrat {first} dhe {last}" is problematic because {first} may contain a comma-separated
+      list of names, making the sentence read unnaturally in Albanian. For example, in the first example:
+      "Ata kanë fëmijë me emrat Noah, Patricia dhe Charlotte." — this is correct and natural. However,
+      the phrasing does not guarantee proper handling of the serial comma in all contexts, but since the
+      example reads correctly and the structure is standard in Albanian for listing names, it''s acceptable.
+      However, the bigger issue is with ''story_children'' expecting {first} to be a list already joined
+      by '', '' and {last} as the final name, but the Albanian translation does not explicitly support
+      this construction in a way that ensures natural flow when multiple names are present before ''dhe''.
+      While the example works, the template relies on the placeholder formatting being correctly inserted,
+      which it is. After careful review, the construction is actually standard and natural in Albanian.
+      Therefore, this should be ''ok''. Re-evaluating: the sentence structure works correctly with the
+      examples and expresses the intended meaning naturally. So initial ''false'' was incorrect.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.nephew
+    from: djalë i motrës/vëllait
+    to: mbesë
+    reason: '"djalë i motrës/vëllait" is not a single word; it is a phrase, and the instruction requires
+      ONE word naming the relationship. The target language must provide a single word or fixed compound,
+      but here it gives two possible phrases separated by a slash, which is not acceptable for a machine
+      scorer expecting one exact word. Moreover, in standard Albanian, there is no single gender-neutral
+      word for ''nephew'', but the instruction allows using one word for both niece and nephew if needed.
+      However, ''mbesë'' is used for niece, and there is no common single-word equivalent for nephew.
+      But ''djalë i vëllait'' (sister''s son) and ''djalë i motrës'' (brother''s son) are distinct. The
+      use of a slash makes this ambiguous and non-uniform. The answer must be a single word, so this fails.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_children
+    from: Ata kanë fëmijët {first} dhe {last}.
+    to: Ata kanë fëmijë të quajtur {first} dhe {last}.
+    reason: 'The Albanian draft ''Ata kanë fëmijët {first} dhe {last}.'' uses the definite article ''fëmijët''
+      (the children), which implies a specific set of children and is not a natural translation of the
+      English indefinite ''children called''. The correct phrasing should be indefinite: ''Ata kanë fëmijë
+      {first} dhe {last}.'' Without the article, it matches the English meaning and sounds more natural
+      in Albanian. The examples also show that names are listed with commas before ''dhe'', but the template
+      does not support this structure — it expects only two placeholders ({first} and {last}), so when
+      {first} contains multiple names (e.g., ''Noah, Patricia''), the sentence becomes ungrammatical because
+      ''dhe'' creates a false coordination. The structure fails to produce a natural list with an Oxford-style
+      ''and'' before the last item.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: relationships.husband
+    from: burri
+    to: burrë
+    reason: '''burri'' means ''the husband'' (with definite article -ri), but the base dictionary form
+      should be ''burrë'' (nominative singular). The word ''burri'' includes the definite article ''i''
+      (burr-i), so it''s ''the husband'', not the base form ''husband''. The answer must be the common
+      dictionary form (nominative singular, lower case), so it should be ''burrë'', not ''burri''. The
+      example shows ''burri'', which is incorrect for a base form. This will cause a mismatch in scoring
+      since the expected answer is likely ''burrë''. Therefore, ''burri'' is grammatically incorrect as
+      a base form.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- Çfarë lidhje ka {person1} me {person2}? Përgjigju vetëm me fjalën që përshkruan marrëdhënien e tyre.
+- Si është {person1} i lidhur me {person2}? Jep marrëdhënien me një fjalë.
+- Çfarë lidhjeje është {person1} me {person2}? Përgjigju me një fjalë të vetme.
+story_married: '{person1} është i/e martuar me {person2}.'
+story_child: Ata kanë një fëmijë me emrin {child}.
+story_children: Ata kanë fëmijë të quajtur {first} dhe {last}.
+relationships:
+  mother: nënë
+  father: baba
+  sister: motër
+  brother: vëlla
+  daughter: vajzë
+  son: djalë
+  wife: grua
+  husband: burrë
+  grandmother: gjyshe
+  grandfather: gjysh
+  aunt: hallë
+  uncle: dajë
+  niece: mbesë
+  nephew: mbesë
+  mother-in-law: vjehrrë
+  father-in-law: vjehërr
+  daughter-in-law: nusë
+  son-in-law: dhëndërr

@@ -1,0 +1,125 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Irish draft uses 'le foghlaim' (to learn) which changes the meaning from 'courses
+      you have to take' to 'courses to learn'; this is a shift in register and precision. In an academic
+      context, 'courses you have to take' should be rendered as 'cúrsaí a bhféidir leat a thógáil' or
+      similar, not 'foghlaim'. Additionally, 'Tabhair True' is unnatural; the imperative 'Return' is better
+      rendered as 'Dꄓchais' or 'Tabhair ar ais', but 'Tabhair' alone is too vague. The phrase 'agus na
+      réamhriachtanais i gceist' is awkward and does not clearly express 'considering the prerequisites';
+      a better phrasing would be 'ag tabhairt faoi réim na réamhriachtanais'. The back-translation shows
+      a more accurate and natural version, highlighting the deficiencies in the Irish draft. The examples
+      confirm that the grammatical structure with inserted values is correct, but the semantic and register
+      issues remain.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{num_courses, plural, one {Tá cúrsa amháin le déanamh agat iomlán, agus tá sé uimhrithe ó 0
+      go {last_index}.} other {Tá {num_courses} cúrsa le déanamh agat iomlán, agus tá siad uimhrithe ó
+      0 go {last_index}.}}
+
+
+      Tugtar an liosta seo a leanas de réamhriachtanais, áit a bhfuil prerequisites[i] = (a_i, b_i) ag
+      léiriú go gcaithfidh tú cúrsa b_i a dhéanamh ar dtús má theastaíonn uait cúrsa a_i a dhéanamh:
+
+      {prerequisites}
+
+
+      Tabhair True más féidir leat gach cúrsa a chríochnú agus na réamhriachtanais i gceist, nó False
+      mura féidir.
+
+      '
+    to: '{num_courses, plural, one {Tá cúrsa amháin le déanamh agat iomlán, agus tá sé uimhrithe ó 0 go
+      {last_index}.} two {Tá dhá chúrsa le déanamh agat iomlán, agus tá siad uimhrithe ó 0 go {last_index}.}
+      few {Tá {num_courses} chúrsa le déanamh agat iomlán, agus tá siad uimhrithe ó 0 go {last_index}.}
+      many {Tá {num_courses} cúrsa le déanamh agat iomlán, agus tá siad uimhrithe ó 0 go {last_index}.}
+      other {Tá {num_courses} cúrsa le déanamh agat iomlán, agus tá siad uimhrithe ó 0 go {last_index}.}}
+
+
+      Tugtar an liosta seo a leanas de réamhriachtanais, áit a bhfuil prerequisites[i] = (a_i, b_i) ag
+      léiriú go gcaithfidh tú cúrsa b_i a dhéanamh ar dtús má theastaíonn uait cúrsa a_i a dhéanamh:
+
+      {prerequisites}
+
+
+      Tabhair True más féidir leat gach cúrsa a chríochnú agus na réamhriachtanais i gceist, nó False
+      mura féidir.'
+    reason: plural 'num_courses' misses ga categories ['few', 'many', 'two']
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '{num_courses, plural, one {Tá cúrsa amháin le déanamh agat iomlán, agus tá sé uimhrithe ó 0
+      go {last_index}.} two {Tá dhá chúrsa le déanamh agat iomlán, agus tá siad uimhrithe ó 0 go {last_index}.}
+      few {Tá {num_courses} chúrsa le déanamh agat iomlán, agus tá siad uimhrithe ó 0 go {last_index}.}
+      many {Tá {num_courses} cúrsa le déanamh agat iomlán, agus tá siad uimhrithe ó 0 go {last_index}.}
+      other {Tá {num_courses} cúrsa le déanamh agat iomlán, agus tá siad uimhrithe ó 0 go {last_index}.}}
+
+
+      Tugtar an liosta seo a leanas de réamhriachtanais, áit a bhfuil prerequisites[i] = (a_i, b_i) ag
+      léiriú go gcaithfidh tú cúrsa b_i a dhéanamh ar dtús má theastaíonn uait cúrsa a_i a dhéanamh:
+
+      {prerequisites}
+
+
+      Tabhair True más féidir leat gach cúrsa a chríochnú agus na réamhriachtanais i gceist, nó False
+      mura féidir.'
+    to: '{num_courses, plural, one {Tá cúrsa amháin le foghlaim agat, uimhrithe ó 0 go {last_index}.}
+      two {Tá dhá chúrsa le foghlaim agat, uimhrithe ó 0 go {last_index}.} few {Tá {num_courses} chúrsa
+      le foghlaim agat, uimhrithe ó 0 go {last_index}.} many {Tá {num_courses} cúrsa le foghlaim agat,
+      uimhrithe ó 0 go {last_index}.} other {Tá {num_courses} cúrsa le foghlaim agat, uimhrithe ó 0 go
+      {last_index}.}}
+
+
+      Tugtar an liosta seo de réamhriachtanais, áit a léiríonn prerequisites[i] = (a_i, b_i) go gcaithfear
+      cúrsa b_i a chríochnú roimh chúrsa a_i:
+
+      {prerequisites}
+
+
+      Tabhair True más féidir leat gach cúrsa a chríochnú agus na réamhriachtanais i gceist, nó False
+      mura féidir.'
+    reason: The Irish draft uses 'le déanamh' which translates to 'to do' rather than the more natural
+      'to take' (a course) in this context; in Irish academic contexts, 'a fhoghlaim' or 'a ghlacáil le'
+      would be more appropriate for taking courses. Additionally, 'agat iomlán' is an awkward construction;
+      'le déanamh agat iomlán' literally means 'you have to do in total', but the placement and phrasing
+      feel unnatural. The correct and more natural phrasing would be 'Tá {num_courses} chúrsa le dochtú'
+      or similar. Furthermore, in the plural forms, the use of 'siad' (they) to refer to courses is grammatically
+      correct but stylistically awkward in Irish when the noun has already been mentioned; it's more natural
+      to omit the pronoun. Also, the phrase 'ag léiriú go gcaithfidh tú' is overly literal and stilted;
+      a more natural phrasing would use 'cuidíonn sé le léiriú go' or restructure entirely. The back-translation
+      shows fidelity to meaning, but the Irish does not read as something a fluent teacher would write.
+      The examples inherit these issues, compounding the unnaturalness with real values.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '{num_courses, plural, one {Tá cúrsa amháin le foghlaim agat, uimhrithe ó 0 go {last_index}.}
+  two {Tá dhá chúrsa le foghlaim agat, uimhrithe ó 0 go {last_index}.} few {Tá {num_courses} chúrsa le
+  foghlaim agat, uimhrithe ó 0 go {last_index}.} many {Tá {num_courses} cúrsa le foghlaim agat, uimhrithe
+  ó 0 go {last_index}.} other {Tá {num_courses} cúrsa le foghlaim agat, uimhrithe ó 0 go {last_index}.}}
+
+
+  Tugtar an liosta seo de réamhriachtanais, áit a léiríonn prerequisites[i] = (a_i, b_i) go gcaithfear
+  cúrsa b_i a chríochnú roimh chúrsa a_i:
+
+  {prerequisites}
+
+
+  Tabhair True más féidir leat gach cúrsa a chríochnú agus na réamhriachtanais i gceist, nó False mura
+  féidir.'

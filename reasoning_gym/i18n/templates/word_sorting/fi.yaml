@@ -1,0 +1,101 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Finnish draft uses 'nousevaan järjestykseen' and 'laskevaan järjestykseen'
+      which correctly translate 'ascending' and 'descending', but the phrase 'järjestykseen' (illative
+      case) is grammatically incorrect in the context of the verb 'järjestä', which requires the adessive
+      or allative case depending on construction. The correct form should be 'nousevalla järjestyksellä'
+      or 'nousevaan järjestykseen' only if paired with a verb that governs the illative. However, 'järjestä
+      ... järjestykseen' is not idiomatic Finnish. More natural and correct would be 'järjestä ... nousevassa
+      järjestyksessä' or 'järjestä ... nousevaan järjestykseen' — but only if the verb construction supports
+      it. Here, 'järjestä ... järjestykseen' sounds forced and unnatural. Additionally, 'pilkuin eroteltuna
+      listana' is awkward; 'pilkuilla erotettuna listana' would be better. The back-translation is accurate,
+      but the Finnish phrasing is not natural teacher-like language.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Tehtäväsi on järjestää sanat nousevaan tai laskevaan järjestykseen ASCII/Unicode-järjestyksen
+      mukaisesti.
+
+
+      Tulosteesi tulee olla pilkuin erotettu lista sanoista, esimerkiksi word_1, word_2, word_3.
+
+
+      Järjestä nämä sanat nyt {direction} järjestykseen (ASCII/Unicode-järjestystä käyttäen) ja palauta
+      ne pilkuin erotettuna listana: {words}
+
+      '
+    to: 'Tehtäväsi on järjestää sanat nousevaan tai laskevaan järjestykseen ASCII/Unicode-järjestyksen
+      mukaan.
+
+
+      Vastauksesi on oltava pilkuilla erotettu lista sanoista, esimerkiksi word_1, word_2, word_3.
+
+
+      Järjestä nämä sanat nyt {direction} järjestykseen (käyttäen ASCII/Unicode-järjestystä) ja palauta
+      ne pilkuilla erotettuna listana: {words}'
+    reason: 'Unnatural phrasing: ''Tulosteesi tulee olla'' is awkward; more natural would be ''Tuloksesi
+      pitää olla'' or ''Vastauksesi on oltava''. Additionally, ''pilkuin erotettu lista sanoista'' is
+      wordy and unnatural; ''pilkuin erotettu sanojen lista'' or better ''pilkuilla erotettu lista sanoista''
+      would be more idiomatic. The example insertion is grammatical, but the overall style is stilted
+      for a task prompt.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Tehtäväsi on järjestää sanat nousevaan tai laskevaan järjestykseen ASCII/Unicode-järjestyksen
+      mukaan.
+
+
+      Vastauksesi on oltava pilkuilla erotettu lista sanoista, esimerkiksi word_1, word_2, word_3.
+
+
+      Järjestä nämä sanat nyt {direction} järjestykseen (käyttäen ASCII/Unicode-järjestystä) ja palauta
+      ne pilkuilla erotettuna listana: {words}'
+    to: 'Tehtäväsi on järjestää sanat ASCII/Unicode-järjestyksen mukaan.
+
+
+      Vastauksesi on oltava pilkuilla erotettu lista sanoista, esimerkiksi word_1, word_2, word_3.
+
+
+      Järjestä nämä sanat nyt {direction} järjestykseen (käyttäen ASCII/Unicode-järjestystä) ja palauta
+      ne pilkuin eroteltuna listana: {words}'
+    reason: The Finnish draft includes 'nousevaan tai laskevaan järjestykseen' (ascending or descending
+      order) in the first sentence, which adds ambiguity not present in the English source. The English
+      source says 'in ascending or descending order' as part of a general description, but the actual
+      instruction uses a placeholder {direction} to specify one at a time. The Finnish version should
+      not fix the direction in the initial explanation. This could confuse the solver into thinking they
+      must choose or handle both orders. Additionally, 'pilkuilla erotettuna listana' in the last sentence
+      is slightly less natural than 'pilkuin eroteltuna listana' or 'pilkuilla erotettu lista'; however,
+      this is minor. The main issue is the mismatch in task framing due to premature specification of
+      both directions.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Tehtäväsi on järjestää sanat ASCII/Unicode-järjestyksen mukaan.
+
+
+  Vastauksesi on oltava pilkuilla erotettu lista sanoista, esimerkiksi word_1, word_2, word_3.
+
+
+  Järjestä nämä sanat nyt {direction} järjestykseen (käyttäen ASCII/Unicode-järjestystä) ja palauta ne
+  pilkuin eroteltuna listana: {words}'
+directions:
+  ascending: nousevaan
+  descending: laskevaan

@@ -1,0 +1,141 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: statement_1, statement_2, statement_3, statement_4.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_1
+    from: 'Stwierdzenie 1: ''Co najmniej {a} {a, plural, one {z tych 7 stwierdzeń jest} few {z tych 7
+      stwierdzeń są} many {z tych 7 stwierdzeń jest} other {z tych 7 stwierdzeń są}} prawdziwe.'''
+    to: 'Stwierdzenie 1: ''Co najmniej {a} {a, plural, one {z tych 7 stwierdzeń jest} few {z tych 7 stwierdzeń
+      są} many {z tych 7 stwierdzeń są} other {z tych 7 stwierdzeń są}} prawdziwe.'''
+    reason: 'The plural form handling is incorrect: the verb agreement in Polish must depend on the subject
+      ''stwierdzeń'' (plural) not on the numeral {a}. However, in the example ''Co najmniej 1 z tych 7
+      stwierdzeń jest prawdziwe'', ''1'' triggers singular agreement, which is correct. But the plural
+      form specification is flawed: in Polish, quantified nouns with numerals have complex agreement rules.
+      Specifically, after numerals ending in 1 (except 11), the noun is in genitive singular, but the
+      verb should agree with the logical subject (here, ''stwierdzeń'') which is plural. However, in practice,
+      when a numeral is used, the verb often agrees with the plural meaning. But the bigger issue is that
+      the plural selector uses ''one'' for singular verb, but in Polish, the verb after ''co najmniej
+      {a} stwierdzeń'' should always be plural when {a} > 1, and singular only when {a}=1. However, the
+      current plural rule maps ''one'' to singular verb ''jest'' and ''few/many/other'' to ''są'', which
+      is mostly correct for the verb, but the condition labels (one, few, many, other) do not align with
+      Polish declension rules. In Polish, the form depends on the last digit and value: 1 -> singular
+      (but only if not 11), 2-4 (except 12-14) -> nominative plural form, 5+ -> genitive plural. But the
+      verb should be plural for 2-7. The current plural rule uses ''one'' for singular verb, which is
+      correct for {a}=1, but for {a}=2,3,4 it should be ''są'' (plural), and for 5,6,7 also ''są''. The
+      current rule uses ''few'' for 2-4 and ''many'' for 5+ but maps ''many'' to ''jest'' which is singular
+      — this is wrong. In the example ''Co najmniej 4 z tych 7 stwierdzeń są prawdziwe'' — correct, uses
+      ''są''. But if {a}=5, the rule would use ''many'' -> ''jest'', producing ''jest fałszywe'' which
+      is incorrect — should be ''są fałszywe''. So the plural selector incorrectly maps ''many'' to singular
+      verb ''jest''. This leads to ungrammatical sentences for {a}>=5. Therefore, the plural rule is flawed
+      and produces incorrect verb agreement for values 5,6,7.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_2
+    from: 'Stwierdzenie 2: ''Co najwyżej {b} {b, plural, one {z tych 7 stwierdzeń jest} few {z tych 7
+      stwierdzeń są} many {z tych 7 stwierdzeń jest} other {z tych 7 stwierdzeń są}} fałszywe.'''
+    to: 'Stwierdzenie 2: ''Co najwyżej {b} {b, plural, one {z tych 7 stwierdzeń jest} few {z tych 7 stwierdzeń
+      są} many {z tych 7 stwierdzeń są} other {z tych 7 stwierdzeń są}} fałszywe.'''
+    reason: 'Same issue as statement_1: the plural selector maps ''many'' to singular ''jest'', but for
+      {b}=5,6,7 the verb should be plural ''są''. In the example ''Co najwyżej 5 z tych 7 stwierdzeń jest
+      fałszywe'' — this uses ''jest'' with plural subject, which is ungrammatical. It should be ''są fałszywe''.
+      The example shows ''jest'' which is incorrect. So the plural rule is wrong and produces ungrammatical
+      sentences for {b}>=5.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_3
+    from: 'Stwierdzenie 3: ''Dokładnie {c} {c, plural, one {z tych 7 stwierdzeń jest} few {z tych 7 stwierdzeń
+      są} many {z tych 7 stwierdzeń jest} other {z tych 7 stwierdzeń są}} prawdziwe.'''
+    to: 'Stwierdzenie 3: ''Dokładnie {c} {c, plural, one {z tych 7 stwierdzeń jest} few {z tych 7 stwierdzeń
+      są} many {z tych 7 stwierdzeń są} other {z tych 7 stwierdzeń są}} prawdziwe.'''
+    reason: 'Same problem: the plural rule uses ''many'' -> ''jest'', but for {c}=5,6,7 the verb must
+      be ''są''. In the example ''Dokładnie 7 z tych 7 stwierdzeń jest prawdziwe'' — uses ''jest'' with
+      plural subject, which is incorrect. It should be ''są prawdziwe''. The example shows ''jest'' which
+      is wrong. So the plural selector is flawed.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_4
+    from: 'Stwierdzenie 4: ''Dokładnie {d} {d, plural, one {z tych 7 stwierdzeń jest} few {z tych 7 stwierdzeń
+      są} many {z tych 7 stwierdzeń jest} other {z tych 7 stwierdzeń są}} fałszywe.'''
+    to: 'Stwierdzenie 4: ''Dokładnie {d} {d, plural, one {z tych 7 stwierdzeń jest} few {z tych 7 stwierdzeń
+      są} many {z tych 7 stwierdzeń są} other {z tych 7 stwierdzeń są}} fałszywe.'''
+    reason: 'Same issue: plural rule uses ''many'' -> ''jest'', but for {d}=5,6,7 the verb should be ''są''.
+      Example ''Dokładnie 3 z tych 7 stwierdzeń są fałszywe'' is correct (uses ''są''), but if {d}=5,
+      it would produce ''jest fałszywe'' which is incorrect. The example with {d}=1 uses ''jest'' correctly,
+      but the rule for higher numbers is broken.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_1
+    from: 'Stwierdzenie 1: ''Co najmniej {a} {a, plural, one {z tych 7 stwierdzeń jest} few {z tych 7
+      stwierdzeń są} many {z tych 7 stwierdzeń są} other {z tych 7 stwierdzeń są}} prawdziwe.'''
+    to: 'Stwierdzenie 1: ''Co najmniej {a} z tych 7 stwierdzeń jest prawdziwych.'''
+    reason: The Polish draft uses a complex plural handling with CLDR-like syntax '{a, plural, ...}' which
+      is not natural in Polish and would not be used in a real educational context. While the meaning
+      is technically correct when expanded, the phrasing with embedded plural forms in this way is artificial
+      and not how a teacher would write. Additionally, the back-translation shows that the structure is
+      overly literal and not idiomatic. The examples are grammatically correct, but the mechanism used
+      is inappropriate for natural language.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_2
+    from: 'Stwierdzenie 2: ''Co najwyżej {b} {b, plural, one {z tych 7 stwierdzeń jest} few {z tych 7
+      stwierdzeń są} many {z tych 7 stwierdzeń są} other {z tych 7 stwierdzeń są}} fałszywe.'''
+    to: 'Stwierdzenie 2: ''Co najwyżej {b} z tych 7 stwierdzeń jest fałszywych.'''
+    reason: 'Same issue as statement_1: the use of ''{b, plural, ...}'' syntax is not natural Polish.
+      It''s a technical i18n placeholder format, not proper prose. The sentence structure mirrors a programming
+      template rather than a teacher''s instruction. The examples are grammatically correct, but the underlying
+      mechanism is flawed.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_3
+    from: 'Stwierdzenie 3: ''Dokładnie {c} {c, plural, one {z tych 7 stwierdzeń jest} few {z tych 7 stwierdzeń
+      są} many {z tych 7 stwierdzeń są} other {z tych 7 stwierdzeń są}} prawdziwe.'''
+    to: 'Stwierdzenie 3: ''Dokładnie {c} z tych 7 stwierdzeń jest prawdziwych.'''
+    reason: 'Same problem: ''{c, plural, ...}'' is not valid or natural in Polish educational text. The
+      plural agreement should be handled contextually in Polish grammar, not via code-like syntax. Although
+      the intended meaning is clear and the examples are correct, the format is unnatural and inappropriate
+      for the context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_4
+    from: 'Stwierdzenie 4: ''Dokładnie {d} {d, plural, one {z tych 7 stwierdzeń jest} few {z tych 7 stwierdzeń
+      są} many {z tych 7 stwierdzeń są} other {z tych 7 stwierdzeń są}} fałszywe.'''
+    to: 'Stwierdzenie 4: ''Dokładnie {d} z tych 7 stwierdzeń jest fałszywych.'''
+    reason: 'Same issue: ''{d, plural, ...}'' is a programming construct, not natural Polish. Despite
+      correct grammar in the examples, the draft uses an artificial, non-idiomatic structure that a teacher
+      would not write.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_intro: "Biorąc pod uwagę prawdziwość poniższych stwierdzeń, podaj liczbę możliwych rozwiązań:\
+  \ \n"
+statement_1: 'Stwierdzenie 1: ''Co najmniej {a} z tych 7 stwierdzeń jest prawdziwych.'''
+statement_2: 'Stwierdzenie 2: ''Co najwyżej {b} z tych 7 stwierdzeń jest fałszywych.'''
+statement_3: 'Stwierdzenie 3: ''Dokładnie {c} z tych 7 stwierdzeń jest prawdziwych.'''
+statement_4: 'Stwierdzenie 4: ''Dokładnie {d} z tych 7 stwierdzeń jest fałszywych.'''
+statement_5: 'Stwierdzenie 5: ''Albo Stwierdzenie 3, albo Stwierdzenie 4 jest prawdziwe, ale nie oba.'''
+statement_6: 'Stwierdzenie 6: ''Liczba prawdziwych stwierdzeń jest liczbą pierwszą.'''
+statement_7: 'Stwierdzenie 7: ''Liczba fałszywych stwierdzeń jest liczbą złożoną.'''

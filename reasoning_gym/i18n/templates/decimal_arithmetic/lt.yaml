@@ -1,0 +1,85 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''suapvalinant pusę į viršų'' is incorrect translation of ''rounding
+      up from the half''. The correct rounding rule (rounding half up) is misrepresented: ''pusę į viršų''
+      suggests always rounding up the half, but the standard meaning of ''rounding half up'' is to round
+      to nearest, with halves rounded up. The correct Lithuanian term should be ''suapvalinant pusiausias
+      į viršų'' or better ''suapvalinant, kai pusė - į viršų'', but the current phrasing is ambiguous
+      and potentially misleading. Also, ''tikslumo'' is not wrong, but ''suapvalinant iki {precision}
+      reikšminių skaitmenų, pusę suapvalinant į viršų'' would be more natural and standard. Furthermore,
+      ''apskaičiuokite'' implies calculation, but the instruction should emphasize evaluation and formatting
+      of the result. The back-translation matches well, but the Lithuanian is not technically precise
+      enough for a math task instruction.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{precision, plural, one {Šį uždavinį išspręskite su daugiausia # reikšmine skaitmenimi, pusę
+      suapvalindami į didesnę pusę. Atsakymą pateikite tik galutine reikšme, naudodami dešimtainį kablelį
+      (pavyzdžiui, 3.14).} few {Šį uždavinį išspręskite su daugiausia # reikšminiais skaitmenimis, pusę
+      suapvalindami į didesnę pusę. Atsakymą pateikite tik galutine reikme, naudodami dešimtainį kablelį
+      (pavyzdžiui, 3.14).} other {Šį uždavinį išspręskite su daugiausia # reikšminiais skaitmenimis, pusę
+      suapvalindami į didesnę pusę. Atsakymą pateikite tik galutine reikme, naudodami dešimtainį kablelį
+      (pavyzdžiui, 3.14).}}
+
+      {problem}'
+    to: 'Šį uždavinį išspręskite su daugiausia {precision, plural, one {# reikšminiu skaitmeniu} few {#
+      reikšminiais skaitmenimis} other {# reikšminiais skaitmenimis}}, suapvalinant pusę aukštyn. Atsakymą
+      pateikite tik galutine reikšme, naudodami dešimtainį tašką.
+
+      {problem}'
+    reason: 'The Lithuanian draft uses ''dešimtainį kablelį'' (decimal comma), which is incorrect in this
+      context because the task specifies that numbers use English notation with a decimal point. The example
+      in parentheses ''(pavyzdžiui, 3.14)'' shows a decimal point, but the instruction says to use a comma,
+      creating a contradiction. Additionally, ''galutine reikme'' has a typo: should be ''reikšme''. The
+      phrase ''pusę suapvalindami į didesnę pusę'' is an awkward and unnatural translation of ''rounding
+      half up''; it literally means ''rounding the half to the larger half'', which is confusing. The
+      correct and natural term for ''rounding half up'' in Lithuanian mathematical context would be ''suapvalinant
+      pusę aukštyn''. Furthermore, in the examples, the word ''reikme'' appears again with the same spelling
+      error, making the sentence ungrammatical.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Šį uždavinį išspręskite su daugiausia {precision, plural, one {# reikšminiu skaitmeniu} few
+      {# reikšminiais skaitmenimis} other {# reikšminiais skaitmenimis}}, suapvalinant pusę aukštyn. Atsakymą
+      pateikite tik galutine reikšme, naudodami dešimtainį tašką.
+
+      {problem}'
+    to: 'Šį uždavinį apskaičiuokite iki {precision, plural, one {# reikšminio skaitmens} few {# reikšminių
+      skaitmenų} other {# reikšminių skaitmenų}} tikslumo, suapvalinant pusę į viršų. Atsakymą pateikite
+      tik galutine reikšme, naudodami dešimtainį tašką.
+
+      {problem}'
+    reason: 'The phrase ''suapvalinant pusę aukštyn'' translates to ''rounding half up'', but the Lithuanian
+      word order and phrasing ''suapvalinant pusę aukštyn'' is unnatural and not idiomatic in Lithuanian
+      mathematical context. The more natural and standard phrasing would be ''suapvalinant pusę į viršų''.
+      Additionally, ''daugiausia # reikšminiais skaitmenimis'' while understandable, is slightly awkward;
+      ''iki # reikšminių skaitmenų'' would be more natural. Furthermore, the instruction adds ''naudodami
+      dešimtainį tašką'' which is correct and required, but the original English does not explicitly mention
+      it — however, the task description requires this, so including it is acceptable. The main issue
+      is the unnatural expression ''suapvalinant pusę aukštyn''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Šį uždavinį apskaičiuokite iki {precision, plural, one {# reikšminio skaitmens} few
+  {# reikšminių skaitmenų} other {# reikšminių skaitmenų}} tikslumo, suapvalinant pusę į viršų. Atsakymą
+  pateikite tik galutine reikšme, naudodami dešimtainį tašką.
+
+  {problem}'

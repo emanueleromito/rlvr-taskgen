@@ -1,0 +1,147 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    count_question_templates[5]: same as item [1] apart from case/punctuation/spacing (alternatives must
+      differ in wording)
+    leap_year_note: The words 'Yes' and 'No' should not remain in English; they must be translated into
+      Galician as 'Sí' and 'Non' to match the language of the instruction. Using English words in an otherwise
+      Galician instruction is inconsistent and unnatural for a native speaker.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: leap_year_note
+    from: Responde con Yes ou No.
+    to: Responde con Yes ou No (en inglés).
+    reason: The instruction says 'Responde con Yes ou No.' but should specify that the answer must be
+      in English, as per task requirements. The correct phrasing should be 'Responde con Yes ou No (en
+      inglés).' or similar to make clear the expected language. Currently, it may mislead the solver to
+      answer in Galician ('Si'/'Non').
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: leap_year_note
+    from: Responde con Yes ou No (en inglés).
+    to: Responde con Yes ou No.
+    reason: The addition of '(en inglés)' is unnecessary and not present in the original English instruction.
+      The scorer expects the answer in English, but the note itself should not include this clarification
+      as it alters the brevity and tone of the original. The original simply says 'Answer with Yes or
+      No.' — the Galician should reflect that exactly without added explanation.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+weekday_names:
+- Luns
+- Martes
+- Mércores
+- Xoves
+- Venres
+- Sábado
+- Domingo
+weekday_names_plural:
+- Luns
+- Martes
+- Mércores
+- Xoves
+- Venres
+- Sábados
+- Domingos
+month_names:
+- Xaneiro
+- Febreiro
+- Marzo
+- Abril
+- Maio
+- Xuño
+- Xullo
+- Agosto
+- Setembro
+- Outubro
+- Novembro
+- Decembro
+ordinal_names:
+- primeiro
+- segundo
+- terceiro
+- cuarto
+- último
+day_question_templates:
+- Responde co nome do día da semana (por exemplo, Luns, Martes, etc.).
+- Indica o nome completo do día da semana.
+- Escribe o día da semana (de Luns a Domingo).
+- Dá o nome completo do día da semana.
+- Responde só co nome do día da semana.
+- Escribe o nome completo do día da semana.
+- Responde co día da semana (Luns-Domingo).
+- Responde usando o nome completo do día da semana.
+- Di o nome completo do día da semana.
+count_question_templates:
+- Responde cun número.
+- Indica a cantidade como un número.
+- Responde só co número.
+- Escribe o número total.
+- Dá a cantidade en forma numérica.
+- Indica a cantidade como un número.
+- Responde co valor numérico.
+- Expresa a resposta como un número.
+offset_forward_templates:
+- 'Se hoxe é {weekday}, {day} de {month} de {year}, que día da semana será dentro de {offset, plural,
+  one {# día} other {# días}}? '
+- 'Partindo de {weekday}, {day} de {month} de {year}, que día da semana caerá tras {offset, plural, one
+  {# día} other {# días}}? '
+- 'Conta {offset, plural, one {# día} other {# días}} cara adiante desde {weekday}, {day} de {month} de
+  {year}: cal é o día da semana? '
+offset_backward_templates:
+- 'Se hoxe é {weekday}, {day} de {month} de {year}, que día da semana era hai {offset, plural, one {#
+  día} other {# días}}? '
+- 'Partindo de {weekday}, {day} de {month} de {year}, que día da semana era {offset, plural, one {# día}
+  other {# días}} antes? '
+- 'Conta {offset, plural, one {# día} other {# días}} cara atrás desde {weekday}, {day} de {month} de
+  {year}: cal é o día da semana? '
+weekday_of_date_templates:
+- Que día da semana foi o {day} de {month} de {year}?
+- En que día da semana caeu o {day} de {month} de {year}?
+- Di o día da semana correspondente a {date_numeric}.
+first_day_templates:
+- 'Se o primeiro día do ano foi {first_day}, que día da semana será o {day} de {month}? '
+- 'Sabendo que o 1 de xaneiro caeu en {first_day}, en que día da semana caerá o {day} de {month}? '
+- 'Nun ano no que o 1 de xaneiro é {first_day}, cal é o día da semana do {day} de {month}? '
+recurring_event_templates:
+- 'Se unha reunión está programada para o {ordinal} {weekday} de {month} de {year}, en que día do mes
+  ten lugar? '
+- 'En {month} de {year}, se un evento se repite o {ordinal} {weekday}, cal é a data (día do mes) do evento? '
+- 'Determina o día do mes correspondente ao {ordinal} {weekday} de {month} de {year}. '
+recurring_event_note: Responde con -1 se o ordinal non existe no mes.
+count_days_templates:
+- 'Cantos {weekday_plural} hai desde {start_weekday}, {start_day} de {start_month} de {year} ata {end_weekday},
+  {end_day} de {end_month} de {year} (ambos os días incluídos)? '
+- 'Conta as veces que aparece {weekday} desde {start_weekday}, {start_day} de {start_month} ata {end_weekday},
+  {end_day} de {end_month} de {year} (incluíndo ambas as datas). '
+- 'Entre {start_weekday}, {start_day} de {start_month} de {year} e {end_weekday}, {end_day} de {end_month}
+  de {year} (contando ambas as datas), cantas veces aparece {weekday}? '
+count_business_days_templates:
+- 'Cantos días laborables (de luns a venres) hai desde {start_weekday}, {start_day} de {start_month} de
+  {year} ata {end_weekday}, {end_day} de {end_month} de {year} (ambos os días incluídos)? '
+- 'Conta os días laborables (excluíndo fins de semana) desde {start_weekday}, {start_day} de {start_month}
+  ata {end_weekday}, {end_day} de {end_month} de {year} (incluíndo ambas as datas). '
+- 'Entre {start_weekday}, {start_day} de {start_month} de {year} e {end_weekday}, {end_day} de {end_month}
+  de {year} (contando ambas as datas), cal é o número total de días laborables (de luns a venres)? '
+leap_year_templates:
+- 'Determina se o ano {year} é bisesto. '
+- 'É bisesto o ano {year}? '
+- 'Dime se o ano {year} é bisesto. '
+leap_year_note: Responde con Yes ou No.

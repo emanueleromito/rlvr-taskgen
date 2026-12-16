@@ -1,0 +1,93 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    side_line: The phrase 'ei {color} side på {side}' uses feminine 'ei' which does not agree with 'side'
+      in this context — 'side' as in 'cube side' is typically neuter 'eit' in Norwegian Nynorsk when used
+      generically. Furthermore, 'på {side}' (meaning 'at {side}') is unnatural and incorrect for denoting
+      cube faces; the correct preposition would be 'mot' or none at all. The natural and grammatically
+      correct phrasing would be 'eit {color} {side}-flate' or simply '{color} {side}', but as per instruction,
+      no form change is allowed. The example '- ei raud side på framside' is ungrammatical because 'framside'
+      is not a valid side name in this context and 'på' creates a locative meaning not intended. The structure
+      should directly map {color} and {side} without prepositions.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: rotations[4], side_line.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: side_line
+    from: '- ei {side}-side i {color}'
+    to: '- {side}-sida er {color}'
+    reason: '''ei {side}-side i {color}'' is unnatural; it should be ''{side}-sida er {color}'' or similar
+      for natural Norwegian Nynorsk. The current form creates a noun phrase that doesn''t fit the context
+      and sounds awkward when instantiated, e.g. ''ei framside-side i raud'' is not standard phrasing.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: Deretter blir {side}-sida rotert slik at ho blir toppflata.
+    to: Deretter blir terningen rotert slik at {side}-sida blir toppflata.
+    reason: '''{side}-sida blir rotert'' implies rotating the side itself, not the cube; this is physically
+      incorrect. The cube is rotated, not the side. Should follow the pattern of earlier rotations using
+      ''terningen blir rotert'' for consistency and correctness.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: side_line
+    from: '- {side}-sida er {color}'
+    to: '- ei {color} side på {side}'
+    reason: '"- {side}-sida er {color}" uses a definite form "sida" which implies a specific side is being
+      referred to, but the English source "- a {color} {side} side" uses an indefinite description. The
+      Norwegian should match the indefinite form. Also, the word order in Norwegian places the side name
+      first (e.g., "framside-sida"), which is awkward and not natural phrasing; it would be better as
+      "ei {color} side på {side}" or similar. The example "- framside-sida er raud" is grammatically odd
+      because it forces a compound that isn''t idiomatic in Nynorsk.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+intro: 'Ein terning har:'
+side_line: '- ei {color} side på {side}'
+rotations:
+- Terningen blir rotert slik at sida som før var ved {side}, no er på toppen.
+- Så blir terningen rotert for å få {side}-sida på toppen.
+- Deretter blir terningen snudd slik at {side}-sida kjem øvst.
+- No blir terningen rotert for å plassere {side}-sida på toppen.
+- Deretter blir terningen rotert slik at {side}-sida blir toppflata.
+question: Kva farge har {side}-sida på terningen no?
+answer_instruction: Gje berre fargen som ditt endelege svar, i same form som i lista.
+colors:
+  red: raud
+  green: grøn
+  blue: blå
+  yellow: gul
+  white: kvit
+  orange: oransje
+  purple: lilla
+  pink: rosa
+  brown: brun
+  gray: grå
+  cyan: cyan
+  magenta: magenta
+  gold: gull
+  silver: sølv
+  indigo: indigo
+  violet: fiolett
+sides:
+  top: topp
+  right: høgre
+  front: framside
+  left: venstre
+  back: bakside
+  bottom: botn

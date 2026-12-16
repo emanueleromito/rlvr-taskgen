@@ -1,0 +1,90 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    exact_template: 'The word ''kron'' is incorrect; it should be ''kroner'' for plural heads in Norwegian
+      Nynorsk. The plural form is not correctly implemented: ''one {# kron}'' might be acceptable for
+      ''1 kron'', but ''other {# kron}'' produces ''4 kron'' instead of ''4 kroner'', which is ungrammatical.
+      The examples confirm this error: ''4 kron'' and ''1 kron'' should be ''4 kroner'' and ''1 krone''.
+      ''kron'' is not a standard word; the correct term is ''krone'' (head) with plural ''kroner''. Using
+      ''kron'' without agreement is unnatural and incorrect.'
+    at_least_template: 'Same issue as in exact_template: ''kron'' is used instead of ''krone'' (singular)
+      and ''kroner'' (plural). The plural form in the ICU message format does not produce correct Norwegian
+      Nynorsk inflection. For example, ''minst 4 kron'' should be ''minst 4 kroner''. The word ''kron''
+      is not correct; it should be ''krone'' in singular and ''kroner'' in plural. This leads to grammatical
+      errors in all examples, making the sentence unnatural and incorrect.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: at_least_template, exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: Kva er sannsynet for å få nøyaktig {k, plural, one {# kron} other {# kronar}} i {n, plural,
+      one {# kast} other {# kast}} med ein rettferdig mynt?
+    to: Kva er sannsynet for å få nøyaktig {k, plural, one {# krona} other {# kroner}} i {n, plural, one
+      {# kast} other {# kast}} med ein rettferdig mynt?
+    reason: The word 'kron' is incorrect; the correct term for 'heads' in Norwegian Nynorsk when referring
+      to a coin is 'krona' (singular) and 'kroner' (plural). Using 'kron' is a truncation that is not
+      standard or natural in Nynorsk. Additionally, 'kast' is acceptable for 'flips', but the plural form
+      should agree with the count, which it does, yet the use of 'kron' makes the phrase unnatural and
+      incorrect. The examples show '0 kronar', '4 kronar', '1 kron', which mix incorrect singular 'kron'
+      with correct plural 'kronar', indicating inconsistency and error.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: at_least_template
+    from: Kva er sannsynet for å få minst {k, plural, one {# kron} other {# kronar}} i {n, plural, one
+      {# kast} other {# kast}} med ein rettferdig mynt?
+    to: Kva er sannsynet for å få minst {k, plural, one {# krona} other {# kroner}} i {n, plural, one
+      {# kast} other {# kast}} med ein rettferdig mynt?
+    reason: 'Same issue as in exact_template: ''kron'' is incorrect and non-standard; should be ''krona''
+      (singular) and ''kroner'' (plural). The examples show ''0 kronar'', ''4 kronar'', ''1 kron'', which
+      again reveal the incorrect form ''kron'' instead of ''krona'' for singular. This leads to unnatural
+      and incorrect Nynorsk, making the instruction misleading or confusing despite correct structure
+      otherwise.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: exact_template
+    from: Kva er sannsynet for å få nøyaktig {k, plural, one {# krona} other {# kroner}} i {n, plural,
+      one {# kast} other {# kast}} med ein rettferdig mynt?
+    to: Kva er sannsynet for å få nøyaktig {k, plural, one {# kron} other {# kron}} i {n} kast med ein
+      rettferdig mynt?
+    reason: 'The word ''krona'' is incorrect in this context; ''kroner'' (plural) is used for ''heads''
+      in Norwegian Nynorsk when referring to coin flips, but the singular form should not be ''krona''—it
+      should be ''kron'' for both singular and plural in this context. The correct term for ''heads''
+      in a coin flip in Norwegian Nynorsk is ''kron'', not ''krona''. ''Krona'' refers to the definite
+      form ''the head'', which is not appropriate here. The examples show incorrect agreement: ''1 krona''
+      should be ''1 kron''. This leads to an unnatural and incorrect expression.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: at_least_template
+    from: Kva er sannsynet for å få minst {k, plural, one {# krona} other {# kroner}} i {n, plural, one
+      {# kast} other {# kast}} med ein rettferdig mynt?
+    to: Kva er sannsynet for å få minst {k, plural, one {# kron} other {# kron}} i {n} kast med ein rettferdig
+      mynt?
+    reason: 'Same issue as in exact_template: uses ''krona'' as singular for ''heads'', but the correct
+      term in Norwegian Nynorsk for ''heads'' in a coin flip is ''kron'', used in both singular and plural.
+      ''Minst 1 krona'' is incorrect; it should be ''minst 1 kron''. The use of ''krona'' is a definite
+      form and implies ''the head'', which is not appropriate in this context. The noun ''kast'' is correctly
+      used and invariant in plural, but ''krona/kroner'' is wrongly inflected.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+exact_template: Kva er sannsynet for å få nøyaktig {k, plural, one {# kron} other {# kron}} i {n} kast
+  med ein rettferdig mynt?
+at_least_template: Kva er sannsynet for å få minst {k, plural, one {# kron} other {# kron}} i {n} kast
+  med ein rettferdig mynt?

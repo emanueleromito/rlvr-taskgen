@@ -1,0 +1,180 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    day_question_templates[5]: The Catalan draft adds 'com a nom en anglès (Monday, Tuesday, ...)' which
+      was not in the original English instruction. The original only asks for the full weekday name, without
+      specifying the language. This addition changes the task by requiring the answer in English, which
+      may not be intended. The scorer already expects English weekday names, so explicitly stating it
+      here is redundant and alters the instruction's scope.
+    day_question_templates[8]: The Catalan draft specifies 'en anglès (Monday, Tuesday, ...)' which is
+      not present in the original English instruction. The original only asks to name the day of the week
+      in full, without mentioning language. This addition could confuse students or alter expectations.
+      Since the scorer already requires English weekday names, explicitly stating it here is unnecessary
+      and modifies the original task.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: day_question_templates[5], day_question_templates[8].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[5]
+    from: Escriu el nom complet del dia de la setmana.
+    to: Escriu el nom complet del dia de la setmana en anglès (Monday, Tuesday, ...).
+    reason: same as item [3] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[8]
+    from: Anomena el dia de la setmana complet.
+    to: Anomena el nom complet del dia de la setmana en anglès (Monday, Tuesday, ...).
+    reason: '''Anomena el dia de la setmana complet'' is ungrammatical; should be ''Anomena el dia de
+      la setmana complet'' → ''complet'' should be ''complet'' but it''s placed incorrectly; should be
+      ''el dia complet de la setmana'' or better ''el nom complet del dia de la setmana''. The correct
+      form would be ''Anomena el nom complet del dia de la setmana''. The current form is awkward and
+      unnatural.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[5]
+    from: Escriu el nom complet del dia de la setmana en anglès (Monday, Tuesday, ...).
+    to: Escriu el nom complet del dia de la setmana com a nom en anglès (Monday, Tuesday, ...).
+    reason: 'The Catalan draft says ''en anglès (Monday, Tuesday, ...)'' which instructs to write the
+      weekday name in English, but the instruction should be to write the answer as the English weekday
+      name for scoring purposes, not to write the Catalan word. However, the phrasing might mislead the
+      student into thinking they should write in English, while the task is to reason in Catalan but output
+      the English name. The back-translation confirms this mismatch: it explicitly says ''in English'',
+      which is not in the original English source. The original source does not specify language; the
+      requirement to use English names comes from the scorer, so the instruction must clarify that the
+      answer must be written using the English weekday name. But the current Catalan version inserts ''en
+      anglès'' in a way that could confuse. It should instead mirror the intent: ''escriu el nom complet
+      del dia de la setmana com a nom anglès (Monday, Tuesday, ...)'' would be clearer. As written, it''s
+      ambiguous and potentially misleading.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[8]
+    from: Anomena el nom complet del dia de la setmana en anglès (Monday, Tuesday, ...).
+    to: Anomena el dia de la setmana amb el seu nom complet en anglès (Monday, Tuesday, ...).
+    reason: 'Same issue as day_question_templates[5]: the Catalan version adds ''en anglès (Monday, Tuesday,
+      ...)'' which is not in the original English instruction. The original says only ''Name the day of
+      the week in full.'', but the Catalan version tells the student to name it in English, which alters
+      the instruction. The scorer expects the English name, so the instruction must clarify that, but
+      the current phrasing may confuse the student about language use. The back-translation shows ''in
+      English'', which was not in the source. This addition changes the meaning and could mislead; thus,
+      not faithful to the source.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+weekday_names:
+- dilluns
+- dimarts
+- dimecres
+- dijous
+- divendres
+- dissabte
+- diumenge
+weekday_names_plural:
+- dilluns
+- dimarts
+- dimecres
+- dijous
+- divendres
+- dissabtes
+- diumenges
+month_names:
+- gener
+- febrer
+- març
+- abril
+- maig
+- juny
+- juliol
+- agost
+- setembre
+- octubre
+- novembre
+- desembre
+ordinal_names:
+- primer
+- segon
+- tercer
+- quart
+- darrer
+day_question_templates:
+- Respon amb el nom del dia de la setmana (per exemple, dilluns, dimarts, etc.).
+- Indica el nom complet del dia de la setmana.
+- Especifica el dia de la setmana (dilluns a diumenge).
+- Escriu el nom complet del dia de la setmana.
+- Respon només amb el nom del dia de la setmana.
+- Escriu el nom complet del dia de la setmana com a nom en anglès (Monday, Tuesday, ...).
+- Respon amb el dia de la setmana (dilluns-diumenge).
+- Respon utilitzant el nom complet del dia de la setmana.
+- Anomena el dia de la setmana amb el seu nom complet en anglès (Monday, Tuesday, ...).
+count_question_templates:
+- Respon amb un número.
+- Indica el resultat com a número.
+- Respon només amb el número.
+- Escriu el nombre total.
+- Proporciona el resultat numèricament.
+- Indica la quantitat com a número.
+- Respon amb el valor numèric.
+- Expressa la resposta com a número.
+offset_forward_templates:
+- 'Si avui és {weekday}, {day} de {month} de {year}, quin dia de la setmana serà d''aquí a {offset, plural,
+  one {# dia} other {# dies}}? '
+- 'Partint de {weekday}, {day} de {month} de {year}, quin dia de la setmana cau després de {offset, plural,
+  one {# dia} other {# dies}}? '
+- 'Compta {offset, plural, one {# dia} other {# dies}} endavant des de {weekday}, {day} de {month} de
+  {year}: quin dia de la setmana és? '
+offset_backward_templates:
+- 'Si avui és {weekday}, {day} de {month} de {year}, quin dia de la setmana era fa {offset, plural, one
+  {# dia} other {# dies}}? '
+- 'Partint de {weekday}, {day} de {month} de {year}, quin dia de la setmana era {offset, plural, one {#
+  dia} other {# dies}} abans? '
+- 'Compta {offset, plural, one {# dia} other {# dies}} enrere des de {weekday}, {day} de {month} de {year}:
+  quin dia de la setmana era? '
+weekday_of_date_templates:
+- Quin dia de la setmana era el {day} de {month} de {year}?
+- En quin dia de la setmana va caure el {day} de {month} de {year}?
+- Anomena el dia de la setmana de la data {date_numeric}.
+first_day_templates:
+- 'Si el primer dia de l''any va ser {first_day}, quin dia de la setmana serà el {day} de {month}? '
+- 'Atès que l''1 de gener va caure en {first_day}, quin dia de la setmana serà el {day} de {month}? '
+- 'En un any en què l''1 de gener és {first_day}, quin dia de la setmana és el {day} de {month}? '
+recurring_event_templates:
+- 'Si una reunió està programada el {ordinal} {weekday} de {month} de {year}, en quin dia del mes té lloc? '
+- 'El {month} de {year}, si un esdeveniment es repeteix el {ordinal} {weekday}, quina és la data (dia
+  del mes) de l''esdeveniment? '
+- 'Determina el dia del mes del {ordinal} {weekday} de {month} de {year}. '
+recurring_event_note: Respon amb -1 si l'ordinal no existeix en aquest mes.
+count_days_templates:
+- 'Quants {weekday_plural} hi ha des de {start_weekday}, {start_day} de {start_month} de {year} fins a
+  {end_weekday}, {end_day} de {end_month} de {year} (ambdues dates incloses)? '
+- 'Compta les aparicions de {weekday} des de {start_weekday}, {start_day} de {start_month} fins a {end_weekday},
+  {end_day} de {end_month} de {year} (incloent-hi les dates d''inici i final). '
+- 'Entre {start_weekday}, {start_day} de {start_month} de {year} i {end_weekday}, {end_day} de {end_month}
+  de {year} (comptant les dues dates), quantes vegades apareix {weekday}? '
+count_business_days_templates:
+- 'Quants dies laborables (de dilluns a divendres) hi ha des de {start_weekday}, {start_day} de {start_month}
+  de {year} fins a {end_weekday}, {end_day} de {end_month} de {year} (ambdues dates incloses)? '
+- 'Compta els dies feiners (exclosos els caps de setmana) des de {start_weekday}, {start_day} de {start_month}
+  fins a {end_weekday}, {end_day} de {end_month} de {year} (incloent-hi les dates d''inici i final). '
+- 'Entre {start_weekday}, {start_day} de {start_month} de {year} i {end_weekday}, {end_day} de {end_month}
+  de {year} (comptant les dues dates), quin és el total de dies laborables (de dilluns a divendres)? '
+leap_year_templates:
+- 'Determina si l''any {year} és un any de traspàs. '
+- 'És {year} un any de traspàs? '
+- 'Digues si {year} és un any de traspàs. '
+leap_year_note: Respon amb Yes o No.

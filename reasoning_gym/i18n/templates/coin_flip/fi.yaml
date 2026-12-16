@@ -1,0 +1,52 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: at_least_template, exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: Mikä on todennäköisyys saada tasan {k} kruunaa {n, plural, one {# reilun kolikon heitossa} other
+      {# reilun kolikon heitossa}}?
+    to: Mikä on todennäköisyys saada tasan {k} kruunaa {n} reilisen kolikon heitolla?
+    reason: 'The phrase ''reilun kolikon heitossa'' incorrectly uses the genitive singular ''kolikon''
+      (of a fair coin) and the inessive case ''heitossa'' (in toss), but the structure implies only one
+      coin is being tossed multiple times, which is unnatural. The correct expression should be ''reilisen
+      kolikon heittoja'' (fair coin tosses) in partitive plural to match ''in {n} tosses''. Also, the
+      plural block is redundant since Finnish does not require it for case inflection; the number {n}
+      should govern the form directly. Example: ''3 reilun kolikon heitossa'' is ungrammatical; should
+      be ''3 reilisen kolikon heitolla'' or better ''reilisen kolikon {n} heitolla'' — but even that is
+      awkward. The whole construction is malformed.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: at_least_template
+    from: Mikä on todennäköisyys saada vähintään {k} kruunaa {n, plural, one {# reilun kolikon heitossa}
+      other {# reilun kolikon heitossa}}?
+    to: Mikä on todennäköisyys saada vähintään {k} kruunaa {n} reilisen kolikon heitolla?
+    reason: 'Same issue as in exact_template: ''reilun kolikon heitossa'' is grammatically incorrect and
+      unnatural. The genitive singular ''reilun kolikon'' combined with inessive ''heitossa'' fails to
+      properly express ''in {n} fair coin flips''. The partitive case is expected after a number, so it
+      should be e.g. ''{n} kertaa reilista kolikkoa heitettäessä'' or ''{n} reilisen kolikon heitolla''
+      — but the latter is still awkward. The current form results in ungrammatical examples like ''3 reilun
+      kolikon heitossa''. The construction does not scale naturally with numbers and misrepresents the
+      English meaning.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+exact_template: Mikä on todennäköisyys saada tasan {k} kruunaa {n} reilisen kolikon heitolla?
+at_least_template: Mikä on todennäköisyys saada vähintään {k} kruunaa {n} reilisen kolikon heitolla?

@@ -1,0 +1,62 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Risolvi il seguente problema.
+
+
+      Fornisci la risposta come un elenco di parole separate da virgola e spazio.
+
+
+      Inverti l''ordine di questo elenco di parole: {words}
+
+      '
+    to: 'Risolvi il seguente problema.
+
+
+      Fornisci la tua risposta come un elenco di parole separate da virgola, con uno spazio dopo ogni
+      virgola.
+
+
+      Inverti l''ordine di questo elenco di parole: {words}
+
+      '
+    reason: 'The Italian draft uses ''Fornisci la risposta'' which corresponds to ''Provide the answer'',
+      but the English source has a typo: ''Provide you answer''. The correct instruction should be ''Provide
+      your answer''. However, the Italian ''Fornisci la risposta'' is grammatically correct and natural,
+      but the phrase ''separate da virgola e spazio'' (separated by comma and space) is less precise than
+      ''comma-separated list of words with a space after the comma''. The Italian version should specify
+      that there is a space *after* each comma, not just ''comma and space'', to fully match the precision
+      of the English. The current phrasing could be misinterpreted as using a comma followed by a single
+      space in the entire list, rather than after each comma. Thus, the instruction is slightly ambiguous
+      and does not fully preserve the exact format requirement.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Risolvi il seguente problema.
+
+
+  Fornisci la tua risposta come un elenco di parole separate da virgola, con uno spazio dopo ogni virgola.
+
+
+  Inverti l''ordine di questo elenco di parole: {words}
+
+  '

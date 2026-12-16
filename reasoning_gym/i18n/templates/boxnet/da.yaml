@@ -1,0 +1,377 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: agent_state_template, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Du er en central planlægger, der skal instruere agenter på et gitterlignende felt i at flytte farvede
+      kasser til deres tilsvarende farvekodede mål.
+
+      Hver agent optager en 1x1-firkant og kan kun interagere med objekter inden for sin egen firkant.
+      Agenter kan flytte en kasse til en tilstødende firkant eller
+
+      direkte til en målfirkant i samme farve. En firkant kan indeholde flere kasser og mål. Firkanterne
+      identificeres ved deres centrumkoordinater (f.eks. square[0.5, 0.5]). Handlinger formateres som:
+      move(box_color, destination), hvor box_color er kassens farve, og
+
+      destination er enten et mål i samme farve eller en tilstødende firkant. Dit mål er at udarbejde
+      en række handlingsplaner, der instruerer
+
+      hver agent i at matche alle kasser med deres farvekodede mål på den mest effektive måde.
+
+
+      Overhold venligst følgende regler, når du udarbejder din handlingsplan:
+
+      1. Én handling per agent: Tildel kun én handling til hver agent ad gangen. Det endelige svar skal
+      dog være en liste over handlingsplaner for flere trin.
+
+      2. Unikke agentnøgler: Brug unikke nøgler for hver agent i JSON-formateringen af handlingsplanen.
+      Nøglen skal være agentens koordinater i formatet "Agent[x, y]".
+
+      3. Prioriter at matche kasser med mål: Prioriter altid handlinger, der matcher en kasse med sit
+      mål, frem for at flytte en kasse til en tilstødende firkant.
+
+      4. Sekventiel handlingsplanlægning: Det samlede svar skal være en liste over handlingsplaner for
+      flere trin, ikke kun én trinplan.
+
+      5. Klar formatering: Sørg for, at handlingsplanen er klart formateret i JSON, hvor hver agents handling
+      er angivet som et nøgle-værdi-par.
+
+      6. Konfliktløsning: Sørg for, at ingen to agenter tildeles handlinger, der vil komme i konflikt
+      med hinanden.
+
+      7. Optimer effektivitet: Stræb efter at minimere antallet af flytninger, der kræves for at matche
+      alle kasser med deres mål.
+
+
+      Her er formatet for din handlingsplan:
+
+      Angiv dit endelige svar som en liste over handlingsordbøger.
+
+      For eksempel:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Inkluder kun en agent i handlingsplanen, hvis den har en opgave at udføre næste gang.
+
+
+
+      De resterende kasser og agenter er: {state_update_prompt}
+
+      '
+    to: '
+
+      Du er en central planlægger, der skal instruere agenter på et gitterlignende felt i at flytte farvede
+      kasser til deres tilsvarende farvekodede mål.
+
+      Hver agent optager en 1x1-firkant og kan kun interagere med objekter inden for sin egen firkant.
+      Agenter kan flytte en kasse til en tilstødende firkant eller
+
+      direkte til en målfirkant i samme farve. En firkant kan indeholde flere kasser og mål. Firkanterne
+      identificeres ved deres centrumkoordinater (f.eks. square[0.5, 0.5]). Handlinger formateres som:
+      move(box_color, destination), hvor box_color er kassens farve, og
+
+      destination er enten et mål i samme farve eller en tilstødende firkant. Dit mål er at udarbejde
+      en række handlingsplaner, der instruerer
+
+      hver agent i at matche alle kasser med deres farvekodede mål på den mest effektive måde.
+
+
+      Overhold venligst følgende regler, når du udarbejder din handlingsplan:
+
+      1. Én handling per agent: Tildel kun én handling til hver agent ad gangen. Det endelige svar skal
+      dog være en liste over handlingsplaner for flere trin.
+
+      2. Unikke agentnøgler: Brug unikke nøgler for hver agent i JSON-formateringen af handlingsplanen.
+      Nøglen skal være agentens koordinater i formatet "Agent[x, y]".
+
+      3. Prioriter at matche kasser med mål: Prioriter altid handlinger, der matcher en kasse med sit
+      mål, frem for at flytte en kasse til en tilstødende firkant.
+
+      4. Sekventiel handlingsplanlægning: Det samlede svar skal være en liste over handlingsplaner for
+      flere trin, ikke kun én trinplan.
+
+      5. Klar formatering: Sørg for, at handlingsplanen er klart formateret i JSON, hvor hver agents handling
+      er angivet som et nøgle-værdi-par.
+
+      6. Konfliktløsning: Sørg for, at ingen to agenter tildeles handlinger, der vil komme i konflikt
+      med hinanden.
+
+      7. Optimer effektivitet: Stræb efter at minimere antallet af flytninger, der kræves for at matche
+      alle kasser med deres mål.
+
+
+      Her er formatet for din handlingsplan:
+
+      Angiv dit endelige svar som en liste af JSON-objekter.
+
+      For eksempel:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Inkluder kun en agent i handlingsplanen, hvis den har en opgave at udføre i næste trin.
+
+
+
+      De aktuelle kasser og agenter er: {state_update_prompt}
+
+      '
+    reason: 'The Danish draft uses ''handlingsordbøger'' (back-translation: ''action dictionaries'') which
+      is a literal and unnatural translation of ''dictionaries'' in this context; the correct and natural
+      term in Danish for a JSON dictionary in programming contexts would be ''JSON-objekt'' or simply
+      ''objekt'', but ''ordbøger'' (dictionaries) is misleading and not standard terminology. This could
+      confuse a Danish speaker familiar with JSON. Also, ''næste gang'' in the last sentence is slightly
+      off; it means ''next time'' in a temporal sense, whereas the context implies ''in the next step'',
+      which would be better rendered as ''i næste trin''. The phrase ''De resterende kasser og agenter
+      er'' is acceptable but ''rest'' might imply ''leftover'' in a negative sense; ''nuværende'' or ''aktuelle''
+      would be more neutral. However, the main issue is ''handlingsordbøger''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Du er en central planlægger, der skal instruere agenter på et gitterlignende felt i at flytte farvede
+      kasser til deres tilsvarende farvekodede mål.
+
+      Hver agent optager en 1x1-firkant og kan kun interagere med objekter inden for sin egen firkant.
+      Agenter kan flytte en kasse til en tilstødende firkant eller
+
+      direkte til en målfirkant i samme farve. En firkant kan indeholde flere kasser og mål. Firkanterne
+      identificeres ved deres centrumkoordinater (f.eks. square[0.5, 0.5]). Handlinger formateres som:
+      move(box_color, destination), hvor box_color er kassens farve, og
+
+      destination er enten et mål i samme farve eller en tilstødende firkant. Dit mål er at udarbejde
+      en række handlingsplaner, der instruerer
+
+      hver agent i at matche alle kasser med deres farvekodede mål på den mest effektive måde.
+
+
+      Overhold venligst følgende regler, når du udarbejder din handlingsplan:
+
+      1. Én handling per agent: Tildel kun én handling til hver agent ad gangen. Det endelige svar skal
+      dog være en liste over handlingsplaner for flere trin.
+
+      2. Unikke agentnøgler: Brug unikke nøgler for hver agent i JSON-formateringen af handlingsplanen.
+      Nøglen skal være agentens koordinater i formatet "Agent[x, y]".
+
+      3. Prioriter at matche kasser med mål: Prioriter altid handlinger, der matcher en kasse med sit
+      mål, frem for at flytte en kasse til en tilstødende firkant.
+
+      4. Sekventiel handlingsplanlægning: Det samlede svar skal være en liste over handlingsplaner for
+      flere trin, ikke kun én trinplan.
+
+      5. Klar formatering: Sørg for, at handlingsplanen er klart formateret i JSON, hvor hver agents handling
+      er angivet som et nøgle-værdi-par.
+
+      6. Konfliktløsning: Sørg for, at ingen to agenter tildeles handlinger, der vil komme i konflikt
+      med hinanden.
+
+      7. Optimer effektivitet: Stræb efter at minimere antallet af flytninger, der kræves for at matche
+      alle kasser med deres mål.
+
+
+      Her er formatet for din handlingsplan:
+
+      Angiv dit endelige svar som en liste af JSON-objekter.
+
+      For eksempel:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Inkluder kun en agent i handlingsplanen, hvis den har en opgave at udføre i næste trin.
+
+
+
+      De aktuelle kasser og agenter er: {state_update_prompt}
+
+      '
+    to: '
+
+      Du er en central planlægger, der skal instruere agenter på et gitterlignende felt i at flytte farvede
+      kasser til deres tilsvarende farvekodede mål.
+
+      Hver agent optager en 1x1-firkant og kan kun interagere med objekter inden for sin egen firkant.
+      Agenter kan flytte en kasse til en tilstødende firkant eller
+
+      direkte til en målfirkant i samme farve. En firkant kan indeholde flere kasser og mål. Firkanterne
+      identificeres ved deres centrumkoordinater (f.eks. square[0.5, 0.5]). Handlinger formateres som:
+      move(box_color, destination), hvor box_color er kassens farve, og
+
+      destination er enten et mål i samme farve eller en tilstødende firkant. Dit mål er at udarbejde
+      en række handlingsplaner, der instruerer
+
+      hver agent i at matche alle kasser med deres farvekodede mål på den mest effektive måde.
+
+
+      Overhold venligst følgende regler, når du udarbejder din handlingsplan:
+
+      1. Én handling per agent: Tildel kun én handling til hver agent ad gangen. Det endelige svar skal
+      dog være en liste over handlingsplaner for flere trin.
+
+      2. Unikke agentnøgler: Brug unikke nøgler for hver agent i JSON-formateringen af handlingsplanen.
+      Nøglen skal være agentens koordinater i formatet "Agent[x, y]".
+
+      3. Prioriter at matche kasser med mål: Prioriter altid handlinger, der matcher en kasse med sit
+      mål, frem for at flytte en kasse til en tilstødende firkant.
+
+      4. Sekventiel handlingsplanlægning: Det samlede svar skal være en liste over handlingsplaner for
+      flere trin, ikke kun én trinplan.
+
+      5. Klar formatering: Sørg for, at handlingsplanen er klart formateret i JSON, hvor hver agents handling
+      er angivet som et nøgle-værdi-par.
+
+      6. Konfliktløsning: Sørg for, at ingen to agenter tildeles handlinger, der vil komme i konflikt
+      med hinanden.
+
+      7. Optimer effektivitet: Stræb efter at minimere antallet af flytninger, der kræves for at matche
+      alle kasser med deres mål.
+
+
+      Her er formatet for din handlingsplan:
+
+      Angiv dit endelige svar som en liste af handlingsordbøger.
+
+      For eksempel:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Inkluder kun en agent i handlingsplanen, hvis den har en opgave at udføre i næste trin.
+
+
+
+      De aktuelle kasser og agenter er: {state_update_prompt}
+
+      '
+    reason: The phrase 'Angiv dit endelige svar som en liste af JSON-objekter' incorrectly translates
+      'Please provide your final answer as a list of action dictionaries.' The term 'JSON-objekter' (JSON
+      objects) is too generic and does not match the required specificity of 'action dictionaries' as
+      per the original English instruction. This could lead to confusion, as the expected format is a
+      list of dictionaries with agent-action mappings, not arbitrary JSON objects. The back-translation
+      reflects this deviation by rendering it as 'list of JSON objects' instead of 'list of action dictionaries'.
+      This loss of precision violates the task's requirement for exact format adherence.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: agent_state_template
+    from: 'Agent[{row}, {column}]: Jeg står i square[{row}, {column}], jeg kan observere {items}, jeg
+      kan udføre {actions}
+
+      '
+    to: 'Agent[{row}, {column}]: Jeg befinder mig i square[{row}, {column}], jeg kan observere {items},
+      jeg kan udføre {actions}
+
+      '
+    reason: The word 'står' (stands) is less natural and slightly inaccurate in this context; 'befinder
+      mig' (am located) would be more appropriate for describing an agent's position in a grid. While
+      understandable, 'står' implies a physical stance that doesn't quite fit the abstract grid setting.
+      Additionally, 'udeføre' is a misspelling of 'udføre' (to perform). The example shows 'jeg kan udføre
+      []' which, while grammatically acceptable, uses the incorrect spelling. The correct phrase should
+      be 'jeg kan udføre'. This spelling error makes the instruction unprofessional and potentially confusing.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: '
+
+  Du er en central planlægger, der skal instruere agenter på et gitterlignende felt i at flytte farvede
+  kasser til deres tilsvarende farvekodede mål.
+
+  Hver agent optager en 1x1-firkant og kan kun interagere med objekter inden for sin egen firkant. Agenter
+  kan flytte en kasse til en tilstødende firkant eller
+
+  direkte til en målfirkant i samme farve. En firkant kan indeholde flere kasser og mål. Firkanterne identificeres
+  ved deres centrumkoordinater (f.eks. square[0.5, 0.5]). Handlinger formateres som: move(box_color, destination),
+  hvor box_color er kassens farve, og
+
+  destination er enten et mål i samme farve eller en tilstødende firkant. Dit mål er at udarbejde en række
+  handlingsplaner, der instruerer
+
+  hver agent i at matche alle kasser med deres farvekodede mål på den mest effektive måde.
+
+
+  Overhold venligst følgende regler, når du udarbejder din handlingsplan:
+
+  1. Én handling per agent: Tildel kun én handling til hver agent ad gangen. Det endelige svar skal dog
+  være en liste over handlingsplaner for flere trin.
+
+  2. Unikke agentnøgler: Brug unikke nøgler for hver agent i JSON-formateringen af handlingsplanen. Nøglen
+  skal være agentens koordinater i formatet "Agent[x, y]".
+
+  3. Prioriter at matche kasser med mål: Prioriter altid handlinger, der matcher en kasse med sit mål,
+  frem for at flytte en kasse til en tilstødende firkant.
+
+  4. Sekventiel handlingsplanlægning: Det samlede svar skal være en liste over handlingsplaner for flere
+  trin, ikke kun én trinplan.
+
+  5. Klar formatering: Sørg for, at handlingsplanen er klart formateret i JSON, hvor hver agents handling
+  er angivet som et nøgle-værdi-par.
+
+  6. Konfliktløsning: Sørg for, at ingen to agenter tildeles handlinger, der vil komme i konflikt med
+  hinanden.
+
+  7. Optimer effektivitet: Stræb efter at minimere antallet af flytninger, der kræves for at matche alle
+  kasser med deres mål.
+
+
+  Her er formatet for din handlingsplan:
+
+  Angiv dit endelige svar som en liste af handlingsordbøger.
+
+  For eksempel:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+  ```
+
+  Inkluder kun en agent i handlingsplanen, hvis den har en opgave at udføre i næste trin.
+
+
+
+  De aktuelle kasser og agenter er: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Jeg befinder mig i square[{row}, {column}], jeg kan observere
+  {items}, jeg kan udføre {actions}
+
+  '

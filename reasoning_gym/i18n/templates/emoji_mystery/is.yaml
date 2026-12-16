@@ -1,0 +1,123 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase "kóðað með setningu með ósýnilegum Unicode-stjórnstöfum" incorrectly
+      translates 'encoded with a sentence' as if the emoji itself were actively encoding something, while
+      the original means the emoji contains an encoded sentence via invisible Unicode variation selectors.
+      The correct emphasis should be on the hidden sentence inside the emoji, not the encoding method
+      being part of the description of the emoji. Additionally, 'stjórnstafir' (control characters) is
+      inaccurate — 'breytingaveldistafir' or 'Unicode-breytingaveldistafir' would be more precise for
+      'variation selectors'. The back-translation reveals this nuance is lost. The instruction also adds
+      technical detail ('with invisible Unicode control characters') not present in the source, which
+      changes the clarity and intent. Thus, the meaning is altered and slightly over-technical.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Eftirfarandi tjáning inniheldur dulkóðaða setningu.
+
+
+      Finndu setninguna sem er falin í tjáningunni: {sentence}
+
+
+      {hint_function}
+
+
+      Skilaðu leynisetningunni sem lokasvari.
+
+      '
+    to: 'Eftirfarandi emoji inniheldur dulkóðaða setningu.
+
+
+      Finndu setninguna sem er falin í emojinu: {sentence}
+
+
+      {hint_function}
+
+
+      Skilaðu leynisetningunni sem lokasvari.
+
+      '
+    reason: The phrase "tjáning" is used to translate "emoji", but this is incorrect. The word "tjáning"
+      means 'expression' or 'statement' in Icelandic and does not naturally refer to an emoji. The correct
+      and commonly used term for 'emoji' in Icelandic is "smil" or simply "emoji". Using "tjáning" misleads
+      the solver about the nature of the task, as it suggests a textual or linguistic expression rather
+      than a pictographic emoji. This changes the task's clarity and could confuse the solver. Additionally,
+      "dulkóðaða setningu" (encoded sentence) is acceptable, but "falin í tjáningunni" (hidden in the
+      expression) further reinforces the misrepresentation of the emoji as a textual expression rather
+      than a symbol with hidden Unicode data.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Eftirfarandi emoji inniheldur dulkóðaða setningu.
+
+
+      Finndu setninguna sem er falin í emojinu: {sentence}
+
+
+      {hint_function}
+
+
+      Skilaðu leynisetningunni sem lokasvari.
+
+      '
+    to: 'Eftirfarandi emoji er kóðað með setningu með ósýnilegum Unicode-stjórnstöfum.
+
+
+      Finndu setninguna sem er falin í emojinu: {sentence}
+
+
+      {hint_function}
+
+
+      Skilaðu leynisetningunni sem lokasvari.
+
+      '
+    reason: The phrase "inniheldur dulkóðaða setningu" (contains an encoded sentence) is misleading because
+      the emoji itself does not contain the sentence in a visible or meaningful way — rather, the sentence
+      is hidden via invisible Unicode variation selectors. The correct instruction should emphasize that
+      the sentence is hidden *within* the emoji using invisible characters, not that the emoji inherently
+      contains it. The draft uses "inniheldur" (contains), which suggests the emoji visibly or semantically
+      includes the sentence, which is inaccurate. This could confuse the solver about the nature of the
+      encoding. The back-translation shows "contains", whereas the original English says "is encoded with",
+      a more precise phrasing. The Icelandic should reflect that the encoding is done *via* invisible
+      characters appended to the emoji, not that the emoji itself contains the sentence.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Eftirfarandi emoji er kóðað með setningu með ósýnilegum Unicode-stjórnstöfum.
+
+
+  Finndu setninguna sem er falin í emojinu: {sentence}
+
+
+  {hint_function}
+
+
+  Skilaðu leynisetningunni sem lokasvari.
+
+  '
+hint_function: "Hér er vísbending:\n```python\ndef variance_selector_to_byte(variation_selector):\n  \
+  \  variation_selector_codepoint = ord(variation_selector)\n    if 0xFE00 <= variation_selector_codepoint\
+  \ <= 0xFE0F:\n        return variation_selector_codepoint - 0xFE00\n    elif 0xE0100 <= variation_selector_codepoint\
+  \ <= 0xE01EF:\n        return variation_selector_codepoint - 0xE0100 + 16\n    else:\n        return\
+  \ None\n\ndef decode(encoded_sentence):\n    decoded_bytes = []\n    variation_selectors_part = encoded_sentence[1:]\n\
+  \    for char in variation_selectors_part:\n        byte_val = variance_selector_to_byte(char)\n   \
+  \     if byte_val is not None:\n            decoded_bytes.append(byte_val)\n    return bytes(decoded_bytes).decode('utf-8')\n\
+  ```\n"

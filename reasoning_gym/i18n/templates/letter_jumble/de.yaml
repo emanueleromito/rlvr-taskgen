@@ -1,0 +1,138 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"entziffern" means ''decipher'', which implies a code or cipher, not a simple
+      letter shuffle; the correct term should be ''entwirren'' or ''entschlüsseln'' in the sense of unscrambling
+      letters. ''entziffern'' is misleading and does not match the intended task of unscrambling shuffled
+      letters. The English source uses ''unscramble'', which is more accurately translated as ''entwirren''
+      or ''die Buchstabenreihenfolge korrigieren''. ''entziffern'' suggests decoding encrypted text, which
+      changes the task''s meaning.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Deine Aufgabe ist es, die Wörter in einem Satz zu entziffern.
+
+
+      Die Buchstaben jedes Wortes in einem Satz können durcheinandergeraten sein. Deine Aufgabe ist es,
+      die Wörter zu entziffern.
+
+
+      Die Reihenfolge der Wörter im Satz bleibt erhalten. Auch der Stil des Satzes (z. B. Zeichensetzung,
+      Groß- und Kleinschreibung, Zeilenumbrüche usw.) bleibt unverändert.
+
+
+      Gib den Satz mit den entzifferten Wörtern aus.
+
+
+      Entziffere nun diese Wörter: {words}
+
+      '
+    to: 'Deine Aufgabe ist es, die Buchstaben in den Wörtern eines Satzes zu entwirren.
+
+
+      Die Buchstaben jedes Wortes in einem Satz können zufällig vertauscht worden sein. Deine Aufgabe
+      ist es, die Buchstabenreihenfolge der Wörter zu korrigieren.
+
+
+      Die Reihenfolge der Wörter im Satz bleibt erhalten. Auch der Stil des Satzes (z. B. Zeichensetzung,
+      Groß- und Kleinschreibung, Zeilenumbrüche usw.) bleibt unverändert.
+
+
+      Gib den Satz mit den korrigierten Wörtern aus.
+
+
+      Entwirre nun diese Wörter: {words}
+
+      '
+    reason: '"entziffern" means ''decipher'' or ''decode'', which implies a cryptographic or coded transformation,
+      not simply unscrambling shuffled letters. The correct term should be ''entwirren'' or ''die Buchstabenreihenfolge
+      korrigieren'' to match the intended meaning of ''unscramble''. ''Entziffern'' is misleading and
+      does not convey the same task as the English ''unscramble''. Additionally, ''durcheinandergeraten
+      sein'' is acceptable but less precise; ''zufällig vertauscht'' would better reflect ''randomly shuffled''.
+      The back-translation confirms the mismatch: ''decipher'' is not equivalent to ''unscramble''. The
+      example sentence with ''lapha teba'' remains grammatical, but the instruction still misrepresents
+      the task.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Deine Aufgabe ist es, die Buchstaben in den Wörtern eines Satzes zu entwirren.
+
+
+      Die Buchstaben jedes Wortes in einem Satz können zufällig vertauscht worden sein. Deine Aufgabe
+      ist es, die Buchstabenreihenfolge der Wörter zu korrigieren.
+
+
+      Die Reihenfolge der Wörter im Satz bleibt erhalten. Auch der Stil des Satzes (z. B. Zeichensetzung,
+      Groß- und Kleinschreibung, Zeilenumbrüche usw.) bleibt unverändert.
+
+
+      Gib den Satz mit den korrigierten Wörtern aus.
+
+
+      Entwirre nun diese Wörter: {words}
+
+      '
+    to: 'Deine Aufgabe ist es, die Wörter eines Satzes zu entziffern, deren Buchstaben vertauscht wurden.
+
+
+      Die Buchstaben jedes Wortes in einem Satz können durcheinandergebracht worden sein. Deine Aufgabe
+      ist es, die ursprünglichen Wörter wiederherzustellen.
+
+
+      Die Reihenfolge der Wörter im Satz bleibt erhalten. Auch der Stil des Satzes (z. B. Zeichensetzung,
+      Groß- und Kleinschreibung, Zeilenumbrüche usw.) bleibt unverändert.
+
+
+      Gib den Satz mit den entzifferten Wörtern aus.
+
+
+      Entziffere nun diese Wörter: {words}
+
+      '
+    reason: '"entwirren" and "Buchstabenreihenfolge der Wörter zu korrigieren" do not match the intended
+      task: the task is to unscramble whole words (not letters within a word in isolation), but the German
+      draft suggests untangling or correcting letter order more generally, which could imply per-letter
+      manipulation beyond word unscrambling. The phrase "die Buchstaben in den Wörtern eines Satzes zu
+      entwirren" is unnatural and misleading; a more accurate and natural phrasing would be "die Wörter
+      eines Satzes wiederherstellen" or "die Wörter entschlüsseln". Additionally, the back-translation
+      uses "untangle", which is not equivalent to "unscramble" in this context. The instruction should
+      focus on reconstructing correctly spelled words from shuffled letters, preserving word order—this
+      nuance is lost.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Deine Aufgabe ist es, die Wörter eines Satzes zu entziffern, deren Buchstaben vertauscht
+  wurden.
+
+
+  Die Buchstaben jedes Wortes in einem Satz können durcheinandergebracht worden sein. Deine Aufgabe ist
+  es, die ursprünglichen Wörter wiederherzustellen.
+
+
+  Die Reihenfolge der Wörter im Satz bleibt erhalten. Auch der Stil des Satzes (z. B. Zeichensetzung,
+  Groß- und Kleinschreibung, Zeilenumbrüche usw.) bleibt unverändert.
+
+
+  Gib den Satz mit den entzifferten Wörtern aus.
+
+
+  Entziffere nun diese Wörter: {words}
+
+  '

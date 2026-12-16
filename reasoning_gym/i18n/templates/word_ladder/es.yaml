@@ -1,0 +1,79 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Spanish draft incorrectly replaces 'English' with 'español' in 'Cada paso debe
+      ser una palabra válida en español.' This changes the target language of the task from English to
+      Spanish, which alters the meaning of the original instruction. The task requires valid words in
+      the target language (given as English in the source), so stating 'español' here contradicts the
+      original requirement.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Convierte la escalera de palabras de ''{start}'' a ''{end}'' cambiando una letra cada vez.
+
+      Escribe tu respuesta como una secuencia de palabras en mayúsculas separadas por comas, sin espacios.
+
+      Cada paso debe ser una palabra válida en español.'
+    to: 'Transforma la palabra ''{start}'' en ''{end}'' cambiando una letra cada vez.
+
+      Proporciona tu respuesta como una secuencia de palabras en mayúsculas separadas por comas, sin espacios.
+
+      Cada paso debe ser una palabra válida en español.'
+    reason: The phrase 'la escalera de palabras de \'{start}\' a \'{end}\'' is incorrect; it should be
+      'de {start} a {end}' without 'la escalera de palabras' repeated. The correct task is to transform
+      one word into another, not 'convert the word ladder'. The Spanish draft misrepresents the task by
+      implying that 'escalera de palabras' is an object being transformed, rather than describing the
+      process of changing one word into another. The correct instruction should be something like 'Transforma
+      la palabra \'{start}\' en \'{end}\' cambiando una letra cada vez'. Additionally, 'Cada paso debe
+      ser una palabra válida en español' correctly specifies the target language, but the overall structure
+      misrepresents the task.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Transforma la palabra ''{start}'' en ''{end}'' cambiando una letra cada vez.
+
+      Proporciona tu respuesta como una secuencia de palabras en mayúsculas separadas por comas, sin espacios.
+
+      Cada paso debe ser una palabra válida en español.'
+    to: 'Transforma la escalera de palabras de ''{start}'' a ''{end}'' cambiando una letra cada vez.
+
+      Proporciona tu respuesta como una secuencia de palabras en mayúsculas separadas por comas, sin espacios.
+
+      Cada paso debe ser una palabra válida en español.'
+    reason: 'The English source says ''Transform the word ladder'', but the Spanish draft says ''Transforma
+      la palabra'', which means ''transform the word'', not ''word ladder''. This changes the task description.
+      Additionally, ''cambiando una letra cada vez'' is acceptable, but the phrase ''la palabra'' implies
+      transforming one word directly, not a sequence of steps as implied by ''word ladder''. The instruction
+      should reflect that it''s a sequence (word ladder) being transformed, not just one word into another.
+      Also, ''palabra'' is singular, but the task involves multiple words. The back-translation confirms
+      this mismatch: ''Transform the word'' instead of ''Transform the word ladder''. The answer format
+      instruction is mostly correct, but ''secuencia de palabras en mayúsculas separadas por comas, sin
+      espacios'' matches the required format. However, ''Cada paso debe ser una palabra válida en español''
+      correctly replaces ''English'' with ''español'', which is appropriate. The core issue is the inaccurate
+      rendering of ''word ladder'' as ''palabra'', leading to a misunderstanding of the task.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Transforma la escalera de palabras de ''{start}'' a ''{end}'' cambiando una letra
+  cada vez.
+
+  Proporciona tu respuesta como una secuencia de palabras en mayúsculas separadas por comas, sin espacios.
+
+  Cada paso debe ser una palabra válida en español.'

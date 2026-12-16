@@ -1,0 +1,55 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The term 'Caesar cipheri' is incorrect grammar in Estonian; it should be 'Caesar'i
+      šifri' or 'Caesar šifri' to correctly express possession. Additionally, 'deküpteeri' is a less common
+      variant; the standard term is 'dekrüpteeri', though this is a minor issue. More importantly, 'Vastusena
+      esita ainult...' sounds slightly unnatural; a more natural phrasing would be 'Anna ainult dekrüpteeritud
+      tekst vastusena.' or simply 'Esita ainult dekrüpteeritud tekst.' The back-translation is accurate,
+      but the Estonian draft does not read as naturally as a native teacher would write.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Dekrüpteeri see Caesar-šifreeritud tekst: {cipher_text}. Vasta ainult dekrüpteeritud
+      tekstiga.} other {Dekrüpteerige see Caesar-šifriga krüpteeritud tekst: {cipher_text}. Vastusena
+      esitage ainult dekrüpteeritud tekst.}}'
+    to: 'Dekrüpteeri see Caesar-šifriga krüpteeritud tekst: {cipher_text}. Vastusena esita ainult dekrüpteeritud
+      tekst.'
+    reason: placeholders ['cipher_text', 'n'] != English ['cipher_text'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Dekrüpteeri see Caesar-šifriga krüpteeritud tekst: {cipher_text}. Vastusena esita ainult dekrüpteeritud
+      tekst.'
+    to: 'Dekrüpteeri see Caesar cipheri tekst: {cipher_text}. Vastusena esita ainult dekrüpteeritud tekst.'
+    reason: 'The phrase ''Caesar-šifriga krüpteeritud tekst'' is unnecessarily long and slightly redundant.
+      The term ''Caesar cipher'' should be kept as is in Estonian usage, typically as ''Caesar cipher''
+      or ''Caesar šiffer'', but the construction ''Caesar-šifriga krüpteeritud tekst'' adds extra words
+      (''krüpteeritud tekst'') that are not in the source and alter the clarity. The source says ''Caesar
+      cipher text'', which can be naturally translated as ''Caesar cipheri tekst'' or ''Caesar šifri tekst''.
+      Furthermore, the back-translation introduces ''encrypted with Caesar cipher'', which adds detail
+      not in the original. The instruction should be concise and match the original: asking to decrypt
+      a ''Caesar cipher text'', not a ''text encrypted with Caesar cipher''. The example sentence is grammatical
+      but inherits the same issue.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Dekrüpteeri see Caesar cipheri tekst: {cipher_text}. Vastusena esita ainult dekrüpteeritud
+  tekst.'

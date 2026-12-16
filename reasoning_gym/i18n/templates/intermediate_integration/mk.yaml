@@ -1,0 +1,75 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[2]: same as item [1] apart from case/punctuation/spacing (alternatives must differ
+      in wording)
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Израчунајте го примитивната функција: ∫ {integrand} dx'
+    to: 'Пресметајте го неопределениот интеграл: ∫ {integrand} dx'
+    reason: '''примитивната функција'' is grammatically incorrect; it should be ''примитивната функција''
+      with feminine adjective agreement, but ''примитивна функција'' is the correct term and the form
+      ''примитивната функција'' appears to be a misinflection. Moreover, ''примитивна функција'' is less
+      commonly used in Macedonian educational context compared to ''неопределен интеграл'', and the construction
+      ''Израчунајте го примитивната функција'' uses masculine form ''го'' with a feminine noun, causing
+      gender disagreement.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Решете го неопределениот интеграл: ∫ {integrand} dx'
+    to: 'Извршете го неопределениот интеграл: ∫ {integrand} dx'
+    reason: '''Решете го неопределениот интеграл'' implies ''solve the integral'' which is not standard
+      phrasing; integrals are evaluated or computed, not ''solved''. The verb ''решете'' is more appropriate
+      for equations, not integrals, leading to incorrect register and meaning.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Извршете го неопределениот интеграл: ∫ {integrand} dx'
+    to: 'Пресметајте го неопределениот интеграл: ∫ {integrand} dx'
+    reason: '"Извршете го" means ''carry out'' or ''execute'', which is unnatural in this mathematical
+      context; the correct and natural term for evaluating an integral in Macedonian is ''пресметајте''
+      or ''најдете'', not ''извршете''. The back-translation ''Perform the indefinite integral'' is not
+      idiomatic in English either. The phrase ''Извршете го неопределениот интеграл'' does not match the
+      standard mathematical register in Macedonian.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Опредете го неопределениот интеграл: ∫ {integrand} dx'
+- 'Пресметајте го неопределениот интеграл: ∫ {integrand} dx'
+- 'Пресметајте го неопределениот интеграл: ∫ {integrand} dx'
+answer_instruction: '
+
+  При пресметувањето, следете ги овие упатства:
+
+  Користете ги истите симболи за променливите како во задачата
+
+  1. Користете ** наместо ^ за означување на степени. На пример, запишете 7*X**2 наместо 7*X^2.
+
+  2. Вклучете го симболот * за сите множења во чекорите на решавање. На пример, запишете `-3*X**3*sin(X)
+  - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` наместо `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x)
+  + C`.
+
+  3. Користете `exp(x)` или `E**(x)` за експоненцијалната функција (т.е. употребете голема буква E за
+  Ојлеровиот број).
+
+  '

@@ -1,0 +1,63 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[1]: The word 'următorul' (masculine singular) does not agree with the neuter or
+      plural nature of 'expresia' implied by {polynomial_expr}; in Romanian, 'următoarea' (feminine singular)
+      or 'următoarea expresie' would be more appropriate. The current phrasing 'Calculează următorul'
+      sounds unnatural and may confuse the student because 'următorul' lacks a noun to modify and mismatches
+      gender. A natural phrasing would be 'Calculează următoarea expresie:' or 'Calculează ce urmează:',
+      but as written, it is grammatically awkward and slightly misleading.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Calculează produsul: {polynomial_expr}'
+    to: 'Calculează următoarele: {polynomial_expr}'
+    reason: The Romanian draft 'Calculează produsul' means 'Calculate the product', but the English source
+      is 'Calculate the following', which is more general. The Romanian version incorrectly narrows the
+      task to a product, which may not always be the case if the template is reused in other contexts.
+      This changes the meaning and could mislead the student.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: 'Calculează următoarele: {polynomial_expr}'
+    to: 'Calculează următorul: {polynomial_expr}'
+    reason: The word 'următoarele' (feminine plural) does not agree with the neuter singular noun implied
+      by a mathematical expression like {polynomial_expr}; in Romanian, a single expression should be
+      referred to with a singular neuter pronoun or form. A natural and grammatically correct phrasing
+      would be 'următorul' or rephrasing to avoid gender mismatch. The examples show a single expression,
+      so plural 'următoarele' is incorrect. Using 'următoarele' suggests multiple items, which is misleading
+      and ungrammatical in this context.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Simplifică următoarea expresie: {polynomial_expr}'
+- 'Calculează următorul: {polynomial_expr}'
+answer_instruction: '
+
+  La efectuarea calculelor, respectă următoarele reguli:
+
+  1. Folosește ** în loc de ^ pentru a nota exponenții. De exemplu, scrie 7*X**2 în loc de 7*X^2.
+
+  2. Include întotdeauna simbolul * pentru toate operațiile de înmulțire din pașii de rezolvare. De exemplu,
+  scrie `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` în loc de `-3x3sin(x) - 9x2cos(x)
+  + 18xsin(x) + 18cos(x) + C`.
+
+  '

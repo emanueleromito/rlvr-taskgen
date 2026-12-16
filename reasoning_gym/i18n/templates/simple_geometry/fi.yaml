@@ -1,0 +1,80 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: 'The phrase ''on annettu seuraavat {n_minus_1, plural, one {sisäkulma} other
+      {sisäkulmaa}}'' is ungrammatical when {n_minus_1} = 1: in the example with 3 sides, it produces
+      ''on annettu seuraavat sisäkulmaa: 16.0°, 80.0°'', but ''seuraavat sisäkulmaa'' is incorrect because
+      ''seuraavat'' (plural) does not agree with the singular form implied by ''sisäkulma'' (which would
+      require ''seuraava sisäkulma''). However, the plural block uses ''sisäkulmaa'' for all non-one cases,
+      which is the partitive plural, but ''seuraavat'' already implies plural, so the correct form should
+      be nominative plural ''sisäkulmat'' for multiple angles. The correct construction would be ''on
+      annettu seuraavat sisäkulmat'' for multiple angles, but the current draft uses ''sisäkulmaa'' (partitive
+      plural) which is incorrect after ''seuraavat''. Thus, the agreement is broken in both singular and
+      plural contexts. Additionally, ''jäljellä olevan sisäkulman suuruus'' is wordy and slightly unnatural;
+      ''jäljellä oleva sisäkulma'' would suffice. The core issue is grammatical disagreement in number.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Tutkitaan kuperaa monikulmiota, jossa on {n_sides, plural, one {# sivu} other {# sivua}}. Sen
+      {n_minus_1, plural, one {ensimmäinen sisäkulma on} other {ensimmäiset sisäkulmat ovat}}: {angle_list}.
+      Mikä on viimeisen sisäkulman suuruus asteina?Palauta vastauksena vain kulman suuruus.Älä ilmoita
+      yksikköä vastauksessa.'
+    to: 'Kuperalla monikulmiolla, jossa on {n_sides, plural, one {# sivu} other {# sivua}}, on {n_minus_1,
+      plural, one {annettu sisäkulma} other {annetut sisäkulmat}}: {angle_list}. Mikä on jäljellä olevan
+      sisäkulman suuruus asteina?Palauta vastauksena vain kulman suuruus.Älä ilmoita yksikköä vastauksessa.'
+    reason: 'The phrase "Tutkitaan kuperaa monikulmiota" implies a more general investigation or study
+      context, which is slightly more distant than the direct instruction in the English original. While
+      grammatically correct, it introduces a subtle shift in register — more like ''We are examining''
+      rather than a direct task prompt. Also, in the example with 3 sides, ''ensimmäiset sisäkulmat ovat''
+      (first interior angles are) is used for two angles, but only one angle is missing — this creates
+      a mismatch: for a triangle (3 sides), giving two angles means {n_minus_1}=2, which is correct, but
+      the phrasing should not imply more than one is remaining. However, the main issue is the unnecessary
+      passive framing (''Tutkitaan'') which weakens the directness expected in task prompts. A more direct
+      imperative or declarative setup is preferred.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Kuperalla monikulmiolla, jossa on {n_sides, plural, one {# sivu} other {# sivua}}, on {n_minus_1,
+      plural, one {annettu sisäkulma} other {annetut sisäkulmat}}: {angle_list}. Mikä on jäljellä olevan
+      sisäkulman suuruus asteina?Palauta vastauksena vain kulman suuruus.Älä ilmoita yksikköä vastauksessa.'
+    to: 'Konveksilla monikulmiolla, jossa on {n_sides, plural, one {# sivu} other {# sivua}}, on annettu
+      seuraavat {n_minus_1, plural, one {sisäkulma} other {sisäkulmaa}}: {angle_list}. Mikä on jäljellä
+      olevan sisäkulman suuruus asteina?Palauta vastauksena vain kulman suuruus.Älä ilmoita yksikköä vastauksessa.'
+    reason: The Finnish draft incorrectly uses 'kuperalla monikulmiolla' which means 'concave polygon'
+      instead of 'convex polygon'. The correct term for convex in Finnish is 'kuperakulmainen' or more
+      commonly in this context 'konveksi', but 'kuperalla' actually suggests concave in mathematical terminology,
+      leading to a wrong meaning. This is a critical error because the geometric properties of convex
+      and concave polygons differ, and the problem depends on convexity. Additionally, the phrase 'on
+      annetut sisäkulmat' is awkward and unnatural; it should be rephrased to something like 'on annettu
+      seuraavat sisäkulmat' or 'jonka sisäkulmista on annettu'. The examples confirm the grammatical structure
+      is otherwise functional, but the key error in 'kuperalla' making it mathematically incorrect.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Konveksilla monikulmiolla, jossa on {n_sides, plural, one {# sivu} other {# sivua}}, on annettu seuraavat
+  {n_minus_1, plural, one {sisäkulma} other {sisäkulmaa}}: {angle_list}. Mikä on jäljellä olevan sisäkulman
+  suuruus asteina?Palauta vastauksena vain kulman suuruus.Älä ilmoita yksikköä vastauksessa.'
+- 'Kuperalla monikulmiolla on {n_sides, plural, one {# sivu} other {# sivua}}. Sen {n_minus_1, plural,
+  one {ensimmäisen sisäkulman suuruus on} other {ensimmäisten sisäkulmien suuruudet ovat}}: {angle_list}.
+  Määritä viimeisen sisäkulman suuruus.Palauta vastauksena vain kulman suuruus.Älä ilmoita yksikköä vastauksessa.'
+- 'Tarkastellaan kuperaa {n_sides}-kulmiota, jonka {n_minus_1, plural, one {ensimmäinen sisäkulma on}
+  other {ensimmäiset sisäkulmat ovat}}: {angle_list}. Selvitä jäljellä olevan kulman suuruus.Palauta vastauksena
+  vain kulman suuruus.Älä ilmoita yksikköä vastauksessa.'

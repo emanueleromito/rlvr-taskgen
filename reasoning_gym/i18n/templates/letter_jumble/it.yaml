@@ -1,0 +1,126 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Il tuo compito è ricostruire le parole di una frase.
+
+
+      In ogni parola di una frase, le lettere potrebbero essere state mescolate in modo casuale. Il tuo
+      compito è ricostruire le parole.
+
+
+      L''ordine delle parole nella frase è mantenuto. Inoltre, lo stile della frase è preservato (ad esempio,
+      punteggiatura, maiuscole, a capo, ecc.).
+
+
+      Il tuo risultato deve essere una frase con le parole ricostruite.
+
+
+      Ora, ricostruisci queste parole: {words}
+
+      '
+    to: 'Il tuo compito è riordinare le parole di una frase le cui lettere sono state mescolate.
+
+
+      In ogni parola di una frase, le lettere potrebbero essere state mescolate in modo casuale. Il tuo
+      compito è riordinare le parole.
+
+
+      L''ordine delle parole nella frase è mantenuto. Inoltre, lo stile della frase è preservato (ad esempio,
+      punteggiatura, maiuscole, a capo, ecc.).
+
+
+      Il tuo risultato deve essere una frase con le parole riordinate.
+
+
+      Ora, riordina queste parole: {words}
+
+      '
+    reason: '"ricostruire" is not the best translation for "unscramble" in this context; while it can
+      mean ''reconstruct'', it implies building something back from parts rather than specifically unscrambling
+      jumbled letters. The more accurate and natural term would be "riordinare" or "decifrare" in the
+      context of word games. Additionally, ''ricostruire le parole'' could be misinterpreted as creating
+      words from scratch. The back-translation uses ''reconstruct'', which does not fully match the intended
+      meaning of ''unscramble''. The instruction should clearly convey reversing a letter shuffle, which
+      ''ricostruire'' does not do precisely.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Il tuo compito è riordinare le parole di una frase le cui lettere sono state mescolate.
+
+
+      In ogni parola di una frase, le lettere potrebbero essere state mescolate in modo casuale. Il tuo
+      compito è riordinare le parole.
+
+
+      L''ordine delle parole nella frase è mantenuto. Inoltre, lo stile della frase è preservato (ad esempio,
+      punteggiatura, maiuscole, a capo, ecc.).
+
+
+      Il tuo risultato deve essere una frase con le parole riordinate.
+
+
+      Ora, riordina queste parole: {words}
+
+      '
+    to: 'Il tuo compito è ricostruire le parole di una frase le cui lettere sono state mescolate.
+
+
+      In ogni parola di una frase, le lettere potrebbero essere state mescolate in modo casuale. Il tuo
+      compito è ricomporre le parole.
+
+
+      L''ordine delle parole nella frase è mantenuto. Inoltre, lo stile della frase è preservato (ad esempio,
+      punteggiatura, maiuscole, a capo, ecc.).
+
+
+      Il tuo risultato deve essere una frase con le parole correttamente ricostruite.
+
+
+      Ora, ricostruisci queste parole: {words}
+
+      '
+    reason: The Italian draft uses 'riordinare le parole' (reorder the words), but the English source
+      is about unscrambling letters within words, not reordering words in the sentence. The phrase 'riordinare
+      le parole' incorrectly suggests changing the word order, while the task preserves word order and
+      only unscrambles letters within each word. The correct instruction should focus on unscrambling
+      letters within words, not reordering words. This changes the task meaning.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Il tuo compito è ricostruire le parole di una frase le cui lettere sono state mescolate.
+
+
+  In ogni parola di una frase, le lettere potrebbero essere state mescolate in modo casuale. Il tuo compito
+  è ricomporre le parole.
+
+
+  L''ordine delle parole nella frase è mantenuto. Inoltre, lo stile della frase è preservato (ad esempio,
+  punteggiatura, maiuscole, a capo, ecc.).
+
+
+  Il tuo risultato deve essere una frase con le parole correttamente ricostruite.
+
+
+  Ora, ricostruisci queste parole: {words}
+
+  '

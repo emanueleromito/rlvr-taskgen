@@ -1,0 +1,155 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: 'The phrase ''alterna entre vermelho e verde'' implies a regular alternation,
+      but the original says ''toggles between red and green on every press'', meaning the color changes
+      (flips) with each button press. ''Alterna'' may be interpreted as cycling regardless of action,
+      whereas ''troca'' or ''muda'' would better reflect the toggle on each press. Additionally, ''Valor
+      inicial'' and ''Valor final'' are used, but the original uses ''Start'' and ''Target'', which are
+      more concise and standard in puzzle contexts. While not incorrect, the translation is slightly less
+      precise in capturing the mechanic: the light toggles (changes) on every press, not merely alternates.
+      Also, ''pressiona'' (you press) is repeated, which may imply continuous action, while the original
+      is neutral. The examples correctly use ''vermelho'' and ''green'', so color terms are consistent.'
+    operation_multiply: The Portuguese 'Multiplicar' is an infinitive verb, but in the context of button
+      labels like 'Add 2', 'Subtract 3', the English uses imperative form. Therefore, the Portuguese should
+      use the imperative 'Multiplique' to match the command form. Using the infinitive 'Multiplicar' is
+      unnatural for a button label in Portuguese, which expects a command (e.g., 'Adicione', 'Subtraia',
+      'Multiplique').
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: operation_multiply, question_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Diante de si, há alguns botões, uma luz e um número. A luz alterna entre vermelho e verde sempre
+      que pressiona um botão. Cada botão realiza uma operação matemática sobre o número, mas a operação
+      pode depender do estado da luz.
+
+      Deve pressionar a sequência correta mais curta de botões para atingir o valor alvo. A sua resposta
+      deve ser uma sequência de botões separados por ''→'', por exemplo: A → B → C
+
+
+      Valor inicial: {initial_value} ({initial_state})
+
+      Alvo: {target_value}
+
+      Botões:
+
+      {buttons}'
+    to: 'Diante de si, há botões, uma luz e um número. A luz alterna entre vermelho e verde sempre que
+      pressiona um botão. Cada botão realiza uma operação matemática sobre o número, mas a operação pode
+      depender do estado da luz.
+
+      Deve pressionar a sequência mais curta de botões que leve ao valor alvo. A sua resposta deve ser
+      uma sequência de botões separados por ''→'', por exemplo: A → B → C
+
+
+      Início: {initial_value} ({initial_state})
+
+      Objetivo: {target_value}
+
+      Botões:
+
+      {buttons}'
+    reason: 'The phrase ''sequência correta mais curta'' is ambiguous in order: it could mean ''shortest
+      correct sequence'' or ''correct shortest sequence'', but the natural reading might emphasize ''correct''
+      first, which could confuse the priority. The original English clearly prioritizes ''shortest''.
+      Better: ''a sequência mais curta e correta'' or ''a sequência mais curta que leve ao resultado''.
+      Also, ''Valor inicial'' and ''Alvo'' are clear, but ''valor alvo'' in ''atingir o valor alvo'' is
+      redundant after ''Alvo: {target_value}'' — slightly unnatural repetition. The examples are grammatically
+      correct, but the phrasing could be more natural. Overall, meaning is preserved but wording is slightly
+      off-register and could mislead.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Diante de si, há botões, uma luz e um número. A luz alterna entre vermelho e verde sempre que
+      pressiona um botão. Cada botão realiza uma operação matemática sobre o número, mas a operação pode
+      depender do estado da luz.
+
+      Deve pressionar a sequência mais curta de botões que leve ao valor alvo. A sua resposta deve ser
+      uma sequência de botões separados por ''→'', por exemplo: A → B → C
+
+
+      Início: {initial_value} ({initial_state})
+
+      Objetivo: {target_value}
+
+      Botões:
+
+      {buttons}'
+    to: 'Diante de si, há botões, uma luz e um número. A luz alterna entre vermelho e verde sempre que
+      pressiona um botão. Cada botão realiza uma operação matemática sobre o número, mas a operação pode
+      depender do estado da luz.
+
+      Deve pressionar a sequência mais curta de botões que permita atingir o valor pretendido. A sua resposta
+      deve ser uma sequência de botões separados por ''→'', por exemplo: A → B → C
+
+
+      Valor inicial: {initial_value} ({initial_state})
+
+      Valor final: {target_value}
+
+      Botões:
+
+      {buttons}'
+    reason: 'The phrase ''leva ao valor alvo'' in ''sequência mais curta de botões que leve ao valor alvo''
+      is slightly unnatural in this context; a more natural phrasing would be ''que permita atingir o
+      valor alvo'' or ''que alcance o valor alvo''. Additionally, ''valor alvo'' is correct but less common
+      in Portuguese; ''valor pretendido'' or ''valor objetivo'' would be more typical. However, the main
+      issue is with ''leva ao'': it implies direction rather than achievement of a goal. Also, in the
+      example, ''vermelho'' and ''verde'' are correctly used and consistent, but ''Início'' and ''Objetivo''
+      are acceptable yet slightly less natural than ''Valor inicial'' and ''Valor final'' or ''Alvo''.
+      The term ''Objetivo'' is acceptable, but ''alvo'' in ''valor alvo'' creates a mismatch in register.
+      Overall, the meaning is understandable but not perfectly natural or precise in register and word
+      choice.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: operation_multiply
+    from: Multiplicar por
+    to: Multiplicar
+    reason: '''Multiplicar por'' is incomplete as a command form; it should be just ''Multiplicar'' to
+      match the imperative pattern like ''Add 2'' or ''Subtract 2''. The inclusion of ''por'' makes it
+      a prepositional phrase rather than a verb command, which breaks consistency with the expected format.
+      The back-translation ''Multiply by'' confirms this issue — it should be just ''Multiply'' to match
+      the English source''s command form.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_templates:
+- 'Diante de si, há botões, uma luz e um número. A luz alterna entre vermelho e verde sempre que pressiona
+  um botão. Cada botão realiza uma operação matemática sobre o número, mas a operação pode depender do
+  estado da luz.
+
+  Deve pressionar a sequência mais curta de botões que permita atingir o valor pretendido. A sua resposta
+  deve ser uma sequência de botões separados por ''→'', por exemplo: A → B → C
+
+
+  Valor inicial: {initial_value} ({initial_state})
+
+  Valor final: {target_value}
+
+  Botões:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (quando {state})'
+operation_add: Adicionar
+operation_subtract: Subtrair
+operation_multiply: Multiplicar
+state_red: vermelho
+state_green: verde
+state_any: qualquer

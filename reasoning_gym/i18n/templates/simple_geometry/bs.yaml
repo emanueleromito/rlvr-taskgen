@@ -1,0 +1,163 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: 'The phrase ''{n_sides, plural, one {Dat je konveksan mnogougao sa # stranom,
+      čiji je prvi} few {Dat je konveksan mnogougao sa # strane, čiji su prva} other {Dat je konveksan
+      mnogougao sa # strana, čiji su prva}}'' has incorrect case and agreement: ''stranom'' (instrumental
+      singular) should be ''stranu'' (accusative singular) to match ''sa'' + accusative; but more critically,
+      ''sa # stranom/strane/strana'' is unidiomatic — ''sa'' is not the correct preposition here. The
+      correct construction would be ''sa {n_sides} stranice'' (genitive) or better, rephrased as ''sa
+      {n_sides} strane'' only if grammatically sound, but standard phrasing is ''mnogougao sa {n_sides}
+      strane'' as a fixed expression. However, in the example ''sa 3 strane'' is incorrect — it should
+      be ''sa 3 strane'' only if plural, but 3 triggers ''tri strane'' (feminine plural), so ''strane''
+      is correct for n=3,5,6. But ''stranom'' for n=3 is wrong because ''3'' triggers ''few'' (tri), not
+      ''one''. The plural category for n_sides=3 is ''few'', so it should use ''strane'', not ''stranom''.
+      The ''one'' case is never triggered for n_sides ≥ 3, so including it is misleading. Also, ''čiji
+      je prvi'' vs ''čiji su prva'' — the adjective ''prvi'' must agree in gender and number with ''unutrašnji
+      uglovi''. ''Uglovi'' is masculine plural, so ''prvi'' is correct, but in ''few'' and ''other'' it
+      uses ''prva'', which is neuter plural — incorrect. It should be ''prvi'' for masculine plural. Therefore,
+      ''prva'' is grammatically incorrect. The correct form should be ''čiji su prvi'' for plural angles.
+      Thus, ''prva'' is wrong in gender agreement. Multiple agreement errors make this draft inaccurate.'
+    question_templates[2]: 'In the phrase ''{n_sides, plural, one {Posmatrajte konveksan #-ugao čiji je
+      prvi} few {Posmatrajte konveksan #-ugao čiji su prva} other {Posmatrajte konveksan #-ugao čiji su
+      prva}}'', the use of ''prva'' (neuter plural) is incorrect because ''unutrašnji uglovi'' is masculine
+      plural, so the correct form is ''prvi''. The demonstrative or relative agreement must match gender
+      and number: ''prvi unutrašnji uglovi'' → ''prvi'', not ''prva''. In the examples, ''čiji su prva
+      unutrašnja ugla'' — ''prva'' (neuter) and ''ugla'' (neuter plural) — ''ugao'' is masculine, so ''uglova''
+      (genitive plural) or ''uglovi'' (nominative), but ''ugla'' is correct for genitive plural of masculine
+      noun. However, ''unutrašnja ugla'' — ''unutrašnja'' is neuter plural, but ''ugao'' is masculine,
+      so it should be ''unutrašnji uglovi'' or ''unutrašnjih uglova''. The correct form is ''unutrašnjih
+      uglova'' (genitive plural, masculine), so ''unutrašnja'' is incorrect — it should be ''unutrašnjih''.
+      In the Bosnian draft, it uses ''unutrašnja ugla'' which is neuter adjective + neuter noun, but ''ugao''
+      is masculine, so this is a gender agreement error. Therefore, ''unutrašnja ugla'' is incorrect;
+      it should be ''unutrašnjih uglova''. Also, in the plural rules, ''few'' and ''other'' both use ''unutrašnja
+      ugla'' and ''unutrašnjih uglova'' inconsistently — in the ''few'' case it says ''unutrašnja ugla'',
+      which is wrong, and in ''other'' it says ''unutrašnjih uglova'', which is correct. But the ''few''
+      case should also use ''unutrašnjih uglova'' for n_minus_1=4 or 5. The pluralization is inconsistent
+      and grammatically incorrect.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: '{n_sides, plural, one {Dat je konveksni mnogougao sa # stranom, čiji su prvi} few {Dat je konveksni
+      mnogougao sa # strane, čiji su prvi} other {Dat je konveksni mnogougao sa # strana, čiji su prvi}}
+      {n_minus_1, plural, one {unutrašnji ugao:} few {unutrašnja ugla:} other {unutrašnja ugla:}} {angle_list}.
+      Kolika je mjera preostalog unutrašnjeg ugla (u stepenima)?Vratite samo ugao kao odgovor.Nemojte
+      navoditi jedinice u odgovoru.'
+    to: '{n_sides, plural, one {Dat je konveksni mnogougao sa # stranom, čiji je prvi} few {Dat je konveksni
+      mnogougao sa # strane, čija su prva} other {Dat je konveksni mnogougao sa # strana, čija su prva}}
+      {n_minus_1, plural, one {unutrašnji ugao:} few {unutrašnja ugla:} other {unutrašnja ugla:}} {angle_list}.
+      Kolika je mjera preostalog unutrašnjeg ugla?Vratite samo ugao kao odgovor.Nemojte navoditi jedinice
+      u odgovoru.'
+    reason: 'The phrase ''{n_sides, plural, one {Dat je konveksni mnogougao sa # stranom, čiji su prvi}
+      few {Dat je konveksni mnogougao sa # strane, čiji su prvi} other {Dat je konveksni mnogougao sa
+      # strana, čiji su prvi}}'' has incorrect case and agreement: ''stranom'' (instrumental singular)
+      should be ''stranu'' (accusative singular) for ''sa # stranu'' to match ''one''. Also, ''čiji su
+      prvi'' followed by plural ''unutrašnja ugla'' creates a number disagreement when n_minus_1=1: ''prvi
+      unutrašnji ugao'' (singular) is expected but the template uses plural form ''unutrašnja ugla'' for
+      all cases except ''one''. In the example with 3 sides, ''sa 3 strane'' is incorrect; it should be
+      ''sa 3 strane'' only for n=3,4 (few), but ''strane'' is used correctly in context. However, ''stranom''
+      for one is wrong; it should be ''stranu''. Furthermore, ''prvi unutrašnja ugla'' is ungrammatical:
+      ''prvi'' (masculine singular) cannot modify ''unutrašnja ugla'' (neuter plural). The agreement fails
+      in all cases where n_minus_1=1: it should be ''prvi unutrašnji ugao'' but uses plural form.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: Posmatrajte konveksni {n_sides, plural, one {#-ugao} few {#-ugao} other {#-ugao}} čija su prva
+      {n_minus_1, plural, one {unutrašnja mjera ugla:} few {unutrašnja ugla:} other {unutrašnja ugla:}}
+      {angle_list}. Odredite mjeru preostalog ugla.Vratite samo ugao kao odgovor.Nemojte navoditi jedinice
+      u odgovoru.
+    to: '{n_sides, plural, one {Posmatrajte konveksni mnogougao sa # stranom čiji su prvi} few {Posmatrajte
+      konveksni mnogougao sa # strane čiji su prvi} other {Posmatrajte konveksni mnogougao sa # strana
+      čiji su prvi}} {n_minus_1, plural, one {unutrašnji ugao:} few {unutrašnja ugla:} other {unutrašnja
+      ugla:}} {angle_list}. Odredite mjeru preostalog ugla.Vratite samo ugao kao odgovor.Nemojte navoditi
+      jedinice u odgovoru.'
+    reason: 'The phrase ''{n_sides, plural, one {#-ugao} few {#-ugao} other {#-ugao}}'' incorrectly uses
+      the same form for all plural categories; Bosnian requires different suffixes or forms based on number.
+      More importantly, ''#-ugao'' is not a valid construction in Bosnian for polygons; while ''trokut''
+      (triangle) or ''četverougao'' (quadrilateral) exist, ''#-gon'' as a template like ''3-ugao'' is
+      not natural or conventional in Bosnian mathematical language. It''s an artificial calque from English.
+      Native speakers would use ''mnogougao sa # strana'' instead. Additionally, ''čija su prva unutrašnja
+      ugla'' has agreement issues: ''prva'' (neuter plural) agrees with ''ugla'' (genitive plural), but
+      ''čija su'' (feminine plural) refers to ''uglovi'', which is masculine plural, causing gender mismatch.
+      ''Čija'' should be ''čiji'' for masculine plural subject. Thus, the phrase is both unnatural and
+      grammatically incorrect.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: '{n_sides, plural, one {Dat je konveksni mnogougao sa # stranom, čiji je prvi} few {Dat je konveksni
+      mnogougao sa # strane, čija su prva} other {Dat je konveksni mnogougao sa # strana, čija su prva}}
+      {n_minus_1, plural, one {unutrašnji ugao:} few {unutrašnja ugla:} other {unutrašnja ugla:}} {angle_list}.
+      Kolika je mjera preostalog unutrašnjeg ugla?Vratite samo ugao kao odgovor.Nemojte navoditi jedinice
+      u odgovoru.'
+    to: '{n_sides, plural, one {Dat je konveksan mnogougao sa # stranom, čiji je prvi} few {Dat je konveksan
+      mnogougao sa # strane, čiji su prva} other {Dat je konveksan mnogougao sa # strana, čiji su prva}}
+      {n_minus_1, plural, one {unutrašnji ugao} few {unutrašnja ugla} other {unutrašnjih uglova}}: {angle_list}.
+      Kolika je mjera preostalog unutrašnjeg ugla? Vratite samo ugao kao odgovor. Nemojte navoditi jedinice
+      u odgovoru.'
+    reason: 'The phrase ''{n_sides, plural, one {Dat je konveksni mnogougao sa # stranom, čiji je prvi}
+      few {Dat je konveksni mnogougao sa # strane, čija su prva} other {Dat je konveksni mnogougao sa
+      # strana, čija su prva}}'' has incorrect case and agreement: ''stranom'' (instrumental) should be
+      ''stranu'' (accusative) after ''sa'', and the possessive pronoun ''čiji'' must agree in gender and
+      number with ''mnogougao'', which is masculine singular, but ''čija su'' is feminine plural. This
+      leads to ungrammatical constructions in examples like ''sa 3 strane, čija su prva'' — ''čija su''
+      refers incorrectly to feminine plural, while ''mnogougao'' is masculine. Also, ''prva unutrašnja
+      ugla'' uses plural ''ugla'' (genitive plural) after ''prva'' (neuter plural), which mismatches the
+      expected singular form when n_minus_1=2 (should be ''unutrašnja ugla'' as plural, but structure
+      is awkward). The agreement and case usage are unnatural and incorrect in Bosnian.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: '{n_sides, plural, one {Posmatrajte konveksni mnogougao sa # stranom čiji su prvi} few {Posmatrajte
+      konveksni mnogougao sa # strane čiji su prvi} other {Posmatrajte konveksni mnogougao sa # strana
+      čiji su prvi}} {n_minus_1, plural, one {unutrašnji ugao:} few {unutrašnja ugla:} other {unutrašnja
+      ugla:}} {angle_list}. Odredite mjeru preostalog ugla.Vratite samo ugao kao odgovor.Nemojte navoditi
+      jedinice u odgovoru.'
+    to: '{n_sides, plural, one {Posmatrajte konveksan #-ugao čiji je prvi} few {Posmatrajte konveksan
+      #-ugao čiji su prva} other {Posmatrajte konveksan #-ugao čiji su prva}} {n_minus_1, plural, one
+      {unutrašnji ugao} few {unutrašnja ugla} other {unutrašnjih uglova}}: {angle_list}. Odredite mjeru
+      preostalog ugla. Vratite samo ugao kao odgovor. Nemojte navoditi jedinice u odgovoru.'
+    reason: 'The phrase ''{n_sides, plural, one {Posmatrajte konveksni mnogougao sa # stranom čiji su
+      prvi} few {Posmatrajte konveksni mnogougao sa # strane čiji su prvi} other {Posmatrajte konveksni
+      mnogougao sa # strana čiji su prvi}}'' has the same agreement issues: ''stranom'' and ''strane''
+      are incorrect after ''sa'' — should be accusative ''stranu'' or properly governed prepositional
+      form. ''sa # stranom'' (instrumental) is ungrammatical; it should be ''sa # strane'' (genitive)
+      only if meaning ''from'', but here ''sa'' means ''with'', requiring accusative ''stranu''. Also,
+      ''čiji su prvi'' incorrectly uses plural verb and pronoun form for ''mnogougao'' (masculine singular).
+      In examples, ''sa 3 strane čiji su prvi'' is ungrammatical — ''čiji su'' implies plural antecedent,
+      but ''mnogougao'' is singular. This creates a mismatch in gender, number, and case, making the sentence
+      unnatural and incorrect in standard Bosnian.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_templates:
+- '{n_sides, plural, one {Dat je konveksan mnogougao sa # stranom, čiji je prvi} few {Dat je konveksan
+  mnogougao sa # strane, čiji su prva} other {Dat je konveksan mnogougao sa # strana, čiji su prva}} {n_minus_1,
+  plural, one {unutrašnji ugao} few {unutrašnja ugla} other {unutrašnjih uglova}}: {angle_list}. Kolika
+  je mjera preostalog unutrašnjeg ugla? Vratite samo ugao kao odgovor. Nemojte navoditi jedinice u odgovoru.'
+- '{n_sides, plural, one {Konveksni mnogougao ima # stranu.} few {Konveksni mnogougao ima # strane.} other
+  {Konveksni mnogougao ima # strana.}} Mjere prvih {n_minus_1, plural, one {unutrašnjeg ugla su:} few
+  {unutrašnja ugla su:} other {unutrašnja ugla su:}} {angle_list}. Odredite mjeru posljednjeg unutrašnjeg
+  ugla.Vratite samo ugao kao odgovor.Nemojte navoditi jedinice u odgovoru.'
+- '{n_sides, plural, one {Posmatrajte konveksan #-ugao čiji je prvi} few {Posmatrajte konveksan #-ugao
+  čiji su prva} other {Posmatrajte konveksan #-ugao čiji su prva}} {n_minus_1, plural, one {unutrašnji
+  ugao} few {unutrašnja ugla} other {unutrašnjih uglova}}: {angle_list}. Odredite mjeru preostalog ugla.
+  Vratite samo ugao kao odgovor. Nemojte navoditi jedinice u odgovoru.'

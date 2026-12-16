@@ -1,0 +1,41 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Следећи емоџи садржи скривену реченицу.
+
+
+  Декодирај следећу реченицу из емоџија: {sentence}
+
+
+  {hint_function}
+
+
+  Као коначан одговор наведи тајну реченицу.
+
+  '
+hint_function: "Ево једног трага:\n```python\ndef variance_selector_to_byte(variation_selector):\n   \
+  \ variation_selector_codepoint = ord(variation_selector)\n    if 0xFE00 <= variation_selector_codepoint\
+  \ <= 0xFE0F:\n        return variation_selector_codepoint - 0xFE00\n    elif 0xE0100 <= variation_selector_codepoint\
+  \ <= 0xE01EF:\n        return variation_selector_codepoint - 0xE0100 + 16\n    else:\n        return\
+  \ None\n\ndef decode(encoded_sentence):\n    decoded_bytes = []\n    variation_selectors_part = encoded_sentence[1:]\n\
+  \    for char in variation_selectors_part:\n        byte_val = variance_selector_to_byte(char)\n   \
+  \     if byte_val is not None:\n            decoded_bytes.append(byte_val)\n    return bytes(decoded_bytes).decode('utf-8')\n\
+  ```\n"

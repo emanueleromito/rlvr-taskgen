@@ -1,0 +1,71 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{num_courses, plural, one {Þú þarft að taka alls # námskeið, númeruð frá 0 til {last_index}.}
+      other {Þú þarft að taka alls # námskeið, númeruð frá 0 til {last_index}.}}
+
+
+      Þér er gefinn eftirfarandi listi yfir undanfara, þar sem prerequisites[i] = (a_i, b_i) þýðir að
+      þú verður að hafa tekið námskeið b_i áður en þú getur tekið námskeið a_i:
+
+      {prerequisites}
+
+
+      Skilaðu True ef þú getur klárað öll námskeiðin með tilliti til undanfara, en annars False. Svarið
+      skal vera annaðhvort True eða False.
+
+      '
+    to: 'Þú þarft að taka alls {num_courses, plural, one {# námskeið} other {# námskeið}}, númeruð frá
+      0 til {last_index}.
+
+
+      Þér er gefinn eftirfarandi listi yfir forsendur, þar sem prerequisites[i] = (a_i, b_i) þýðir að
+      þú verður að hafa tekið námskeið b_i áður en þú getur tekið námskeið a_i:
+
+      {prerequisites}
+
+
+      Skilaðu True ef mögulegt er að ljúka öllum námskeiðunum miðað við forsendurnar, en annars False.'
+    reason: The Icelandic draft uses 'undanfara' which is a direct loanword calque from 'prerequisites'
+      and is not standard Icelandic; the correct and natural term would be 'forsendur' or 'áður ennt námskeið'.
+      Additionally, 'Skilaðu True... annars False' is acceptable but 'svarið skal vera annaðhvort True
+      eða False' is redundant and awkward since it repeats the instruction. The phrase 'með tilliti til
+      undanfara' is unnatural; a more natural phrasing would be 'ef miður er horft á forsögunum' or similar.
+      The back-translation shows slightly off register and wording, indicating non-idiomatic rendering.
+      Furthermore, in the plural construction, although the plural agreement with {num_courses} is correctly
+      handled, the use of '#' instead of '{num_courses}' in the plural rule may cause formatting issues
+      in rendering. The examples confirm the unnatural phrasing with real values, especially 'með tilliti
+      til undanfara' which does not sound like natural teacher language in Icelandic.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Þú þarft að taka alls {num_courses, plural, one {# námskeið} other {# námskeið}},
+  númeruð frá 0 til {last_index}.
+
+
+  Þér er gefinn eftirfarandi listi yfir forsendur, þar sem prerequisites[i] = (a_i, b_i) þýðir að þú verður
+  að hafa tekið námskeið b_i áður en þú getur tekið námskeið a_i:
+
+  {prerequisites}
+
+
+  Skilaðu True ef mögulegt er að ljúka öllum námskeiðunum miðað við forsendurnar, en annars False.'

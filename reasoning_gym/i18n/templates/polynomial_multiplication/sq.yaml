@@ -1,0 +1,67 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Zgjero shprehjen e mëposhtme: {polynomial_expr}'
+    to: 'Thjeshto shprehjen: {polynomial_expr}'
+    reason: The Albanian word 'Zgjero' means 'Expand', but the English source says 'Simplify'. While expanding
+      is part of simplification, 'Zgjero' is more specific and does not fully capture 'Simplify', which
+      may include combining like terms, factoring, or other steps. The instruction is therefore not equivalent
+      in meaning. A more accurate translation would use 'Thjeshto' for 'Simplify'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Llogarit shprehjen: {polynomial_expr}'
+    to: 'Zgjero shprehjen: {polynomial_expr}'
+    reason: The Albanian phrase 'Llogarit shprehjen' translates to 'Calculate the expression', which is
+      acceptable, but in the context of polynomial algebra, 'calculate' may imply numerical evaluation
+      rather than symbolic expansion. The more appropriate and commonly used term in Albanian math instruction
+      for algebraic manipulation like expanding products is 'Thjeshto' (Simplify) or 'Zgjero' (Expand).
+      'Llogarit' is less precise here and may mislead the student about the expected task.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: 'Zgjero shprehjen: {polynomial_expr}'
+    to: 'Llogarit këtë: {polynomial_expr}'
+    reason: 'The Albanian word ''Zgjero'' means ''expand'', but the English source says ''Calculate the
+      following'', which is broader and less specific. The back-translation shows ''Expand the expression'',
+      which does not match the original instruction ''Calculate the following''. This changes the task:
+      ''calculate'' could involve various operations, while ''expand'' specifically instructs expansion.
+      Therefore, the meaning is not preserved.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Thjeshto shprehjen: {polynomial_expr}'
+- 'Llogarit këtë: {polynomial_expr}'
+answer_instruction: '
+
+  Gjatë kryerjes së llogaritjeve, respektoni udhëzimet vijues:
+
+  1. Përdorni ** në vend të ^ për të shënuar eksponentët. Për shembull, shkruani 7*X**2 në vend të 7*X^2.
+
+  2. Shënojeni gjithmonë simbolin * për çdo veprim shumëzimi në hapat e arsyetimit. Për shembull, shkruani
+  `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` në vend të `-3x3sin(x) - 9x2cos(x) +
+  18xsin(x) + 18cos(x) + C`.
+
+  '

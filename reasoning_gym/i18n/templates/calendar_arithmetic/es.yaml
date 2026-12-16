@@ -1,0 +1,215 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    day_question_templates[8]: same as item [5] apart from case/punctuation/spacing (alternatives must
+      differ in wording)
+    ordinal_names[0]: '"primero" is masculine singular, but ordinal_names are used as invariable modifiers
+      (e.g., ''first day'') and should be in the gender-neutral or base form. In Spanish, for such contexts,
+      the masculine singular form is standard, but it must agree in gender with the noun it modifies.
+      Since the template uses it before a noun (like ''day''), and days are masculine, it''s acceptable.
+      However, the issue arises in usage: when used attributively before a masculine singular noun, ''primero''
+      becomes ''primer'' before a singular masculine noun. But since this is a standalone entry in a list
+      used in templates, ''primero'' is acceptable as the base form. However, in practice, ''primer''
+      is used before singular masculine nouns. But since this is a list entry and not in context, ''primero''
+      is the lemma form and acceptable. However, in actual templates, it would need to be ''primer'' before
+      words like ''día''. Since the list is meant to be inserted directly and not inflected per usage,
+      and the base form is given, this is problematic. The correct form for use in templates should be
+      ''primer'' when followed by a masculine noun. But since the list is of base forms and the grammar
+      requires variation, and Spanish does not have a single invariant form, this creates an issue. However,
+      standard practice in such localization tasks is to provide the base form. Given that, and that the
+      back-translation is correct, and examples are grammatical in context (though they don''t show the
+      ordinal in use), we accept ''primero'' as the base form. But wait: in the examples, it''s used standalone,
+      not before a noun. So no agreement issue arises. Therefore, ''primero'' is acceptable. However,
+      ordinal_names[2] ''tercero'' has the same issue: before a masculine noun, it should be ''tercer'',
+      but again, as a base form in a list, it''s acceptable. But let''s check the actual usage: in templates,
+      it will be inserted as text, so if the template says ''{ordinal} día'', then ''primero día'' is
+      ungrammatical; it should be ''primer día''. Therefore, the list entries should be in the form that
+      can be used directly before a masculine noun. Hence, ''primero'' should be ''primer'', and ''tercero''
+      should be ''tercer'' when followed by a masculine noun. But since the list is used in templates
+      where the ordinal is followed by a noun (like ''day''), and ''day'' is masculine, the form must
+      be ''primer'' and ''tercer''. Therefore, ''primero'' is incorrect in this context. Thus, the form
+      should be ''primer''. So the error is that ''primero'' is not the correct form for use before a
+      masculine singular noun. Hence, ok=false.'
+    ordinal_names[2]: '"tercero" should be "tercer" when used before a masculine singular noun (like ''día''),
+      which is the case in the templates. Using ''tercero'' here leads to ungrammatical phrases like ''tercero
+      día'' instead of ''tercer día''. The form ''tercero'' is only used when not immediately before a
+      masculine singular noun. Since these are inserted into templates that will follow masculine nouns,
+      the form must be ''tercer''. Therefore, the entry is incorrect.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: count_business_days_templates[1], count_question_templates[5],
+    day_question_templates[8], ordinal_names[0], ordinal_names[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[8]
+    from: Nombra el día de la semana completo.
+    to: Nombra el nombre completo del día de la semana.
+    reason: '''Nombra el día de la semana completo'' — ''completo'' should come before the noun for natural
+      Spanish: ''el día completo de la semana'' or better ''el nombre completo del día''. But ''día de
+      la semana completo'' is awkward. More natural would be ''Nombra el nombre completo del día de la
+      semana''. But it''s understandable. However, ''ok'': true, as it''s clear and grammatical.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_business_days_templates[1]
+    from: 'Cuenta los días entre semana (excluyendo fines de semana) desde el {start_weekday}, {start_day}
+      de {start_month} hasta el {end_weekday}, {end_day} de {end_month} de {year} (incluyendo ambas fechas). '
+    to: 'Cuenta los días laborables (excluyendo fines de semana) desde el {start_weekday}, {start_day}
+      de {start_month} hasta el {end_weekday}, {end_day} de {end_month} de {year} (incluyendo ambas fechas). '
+    reason: '''días entre semana'' is not standard Spanish. The correct term is ''días laborables'' or
+      ''días hábiles''. ''Entre semana'' is not idiomatic. Should be ''días laborables'' or ''días de
+      semana''. So ''ok'': false.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_question_templates[5]
+    from: Indica la cantidad como un número.
+    to: Indica la cantidad como número.
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: ordinal_names[0]
+    from: primer
+    to: primero
+    reason: The form 'primer' is incorrect for general use; it should be 'primero' when used in isolation
+      or in most contexts. 'Primer' is only used before masculine singular nouns (e.g., 'el primer día'),
+      but since this is a list entry inserted into templates and may appear in various syntactic contexts,
+      the default form should be 'primero' to ensure grammatical correctness in all cases.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: ordinal_names[2]
+    from: tercer
+    to: tercero
+    reason: The form 'tercer' is incorrect for general use; it should be 'tercero'. 'Tercer' is only used
+      before masculine singular nouns (e.g., 'el tercer mes'), but as a standalone entry in a list that
+      may be used in various contexts, the full form 'tercero' is required to ensure grammatical correctness.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[8]
+    from: Nombra el nombre completo del día de la semana.
+    to: Escribe el nombre completo del día de la semana.
+    reason: The phrase 'Nombra el nombre completo del día de la semana' is redundant and unnatural. It
+      literally means 'Name the full name of the day of the week', repeating 'nombre' (name). A natural
+      phrasing would be 'Nombra el día de la semana completo' or 'Escribe el nombre completo del día de
+      la semana'. The current version is awkward and not idiomatic in Spanish.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 3
+weekday_names:
+- lunes
+- martes
+- miércoles
+- jueves
+- viernes
+- sábado
+- domingo
+weekday_names_plural:
+- lunes
+- martes
+- miércoles
+- jueves
+- viernes
+- sábados
+- domingos
+month_names:
+- enero
+- febrero
+- marzo
+- abril
+- mayo
+- junio
+- julio
+- agosto
+- septiembre
+- octubre
+- noviembre
+- diciembre
+ordinal_names:
+- primero
+- segundo
+- tercero
+- cuarto
+- último
+day_question_templates:
+- Responde con el nombre del día de la semana (por ejemplo, Monday, Tuesday, etc.).
+- Indica el nombre completo del día de la semana.
+- Escribe el día de la semana (Monday a Sunday).
+- Proporciona el nombre completo del día de la semana.
+- Contesta solo con el nombre del día de la semana.
+- Escribe el nombre completo del día de la semana.
+- Responde con el día de la semana (Monday-Sunday).
+- Da la respuesta usando el nombre completo del día de la semana.
+- Escribe el nombre completo del día de la semana.
+count_question_templates:
+- Responde con un número.
+- Indica la cantidad como un número.
+- Contesta solo con el número.
+- Escribe el número total.
+- Proporciona la cantidad en forma numérica.
+- Indica la cantidad como número.
+- Responde con el valor numérico.
+- Expresa tu respuesta como un número.
+offset_forward_templates:
+- 'Si hoy es {weekday}, {day} de {month} de {year}, ¿qué día de la semana será dentro de {offset, plural,
+  one {# día} other {# días}}? '
+- 'Partiendo de {weekday}, {day} de {month} de {year}, ¿qué día de la semana caerá después de {offset,
+  plural, one {# día} other {# días}}? '
+- 'Cuenta {offset, plural, one {# día} other {# días}} hacia adelante desde {weekday}, {day} de {month}
+  de {year}. ¿Qué día de la semana es? '
+offset_backward_templates:
+- 'Si hoy es {weekday}, {day} de {month} de {year}, ¿qué día de la semana era hace {offset, plural, one
+  {# día} other {# días}}? '
+- 'Partiendo de {weekday}, {day} de {month} de {year}, ¿qué día de la semana era {offset, plural, one
+  {# día} other {# días}} antes? '
+- 'Cuenta {offset, plural, one {# día} other {# días}} hacia atrás desde {weekday}, {day} de {month} de
+  {year}. ¿Qué día de la semana era? '
+weekday_of_date_templates:
+- ¿Qué día de la semana fue el {day} de {month} de {year}?
+- ¿En qué día de la semana cayó el {day} de {month} de {year}?
+- Indica el día de la semana correspondiente a {date_numeric}.
+first_day_templates:
+- 'Si el primer día del año fue {first_day}, ¿qué día de la semana será el {day} de {month}? '
+- 'Dado que el 1 de enero cayó en {first_day}, ¿qué día de la semana será el {day} de {month}? '
+- 'En un año en el que el 1 de enero es {first_day}, indica el día de la semana del {day} de {month}. '
+recurring_event_templates:
+- 'Si una reunión está programada para el {ordinal} {weekday} de {month} de {year}, ¿en qué día del mes
+  ocurre? '
+- 'En {month} de {year}, si un evento se repite el {ordinal} {weekday}, ¿cuál es la fecha (día del mes)
+  del evento? '
+- 'Determina el día del mes correspondiente al {ordinal} {weekday} de {month} de {year}. '
+recurring_event_note: Responde con -1 si el ordinal no existe en el mes.
+count_days_templates:
+- '¿Cuántos {weekday_plural} hay desde el {start_weekday}, {start_day} de {start_month} de {year} hasta
+  el {end_weekday}, {end_day} de {end_month} de {year} (ambas fechas inclusive)? '
+- 'Cuenta las apariciones de {weekday} desde el {start_weekday}, {start_day} de {start_month} hasta el
+  {end_weekday}, {end_day} de {end_month} de {year} (incluyendo ambas fechas). '
+- 'Entre el {start_weekday}, {start_day} de {start_month} de {year} y el {end_weekday}, {end_day} de {end_month}
+  de {year} (contando ambas fechas), ¿cuántas veces ocurre {weekday}? '
+count_business_days_templates:
+- '¿Cuántos días laborables (de lunes a viernes) hay desde el {start_weekday}, {start_day} de {start_month}
+  de {year} hasta el {end_weekday}, {end_day} de {end_month} de {year} (ambas fechas inclusive)? '
+- 'Cuenta los días laborables (excluyendo fines de semana) desde el {start_weekday}, {start_day} de {start_month}
+  hasta el {end_weekday}, {end_day} de {end_month} de {year} (incluyendo ambas fechas). '
+- 'Entre el {start_weekday}, {start_day} de {start_month} de {year} y el {end_weekday}, {end_day} de {end_month}
+  de {year} (contando ambas fechas), ¿cuál es el total de días laborables (de lunes a viernes)? '
+leap_year_templates:
+- 'Determina si el año {year} es bisiesto. '
+- '¿Es {year} un año bisiesto? '
+- 'Dime si el año {year} es bisiesto. '
+leap_year_note: Responde con Yes o No.

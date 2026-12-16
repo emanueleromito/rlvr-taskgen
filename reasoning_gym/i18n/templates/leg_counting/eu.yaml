@@ -1,0 +1,157 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: animal_one.cow, animal_one.deer, animal_one.sheep, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Zure zeregina da animalia zerrenda bat emanda, guztira zenbat hanka dauden zenbatzeko.
+
+
+      Orain, guztira zenbat hanka daude {animals} dituzunean?
+
+      '
+    to: 'Animalia zerrenda bat emanda, guztira zenbat hanka dauden kalkulatu behar duzu.
+
+
+      Orain, {animals} dituzunean, guztira zenbat hanka daude?'
+    reason: 'The Basque draft says ''Zure zeregina da animalia zerrenda bat emanda, guztira zenbat hanka
+      dauden zenbatzeko'' which means ''Your task is to count how many legs there are in total when given
+      a list of animals'', but the structure is awkward and unnatural in Basque. A more natural phrasing
+      would be expected in instructional language. Additionally, the back-translation reveals a slight
+      reordering that affects clarity: ''give a list of animals and count'' instead of ''count how many
+      legs... when given''. The second sentence is acceptable but could be more naturally phrased. Overall,
+      while understandable, it does not reflect the natural, clear register a teacher would use.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.cow
+    from: '{count, plural, one {behi} other {behi}}'
+    to: '{count} behi'
+    reason: The plural block syntax '{count, plural, one {behi} other {behi}}' is incorrect because both
+      branches are identical. It defeats the purpose of having a plural block. In Basque, 'behi' is used
+      for both singular and plural, so this is acceptable in meaning, but the implementation is redundant
+      and technically flawed as a plural block. However, since the form is correct in both cases and Basque
+      often uses the same form for singular and plural, this could be tolerated. But strictly speaking,
+      the plural block is misused here — it should either be simplified to '{count} behi' or use correct
+      syntax if distinction were needed. Given that, it's technically inaccurate as a plural block usage.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.deer
+    from: '{count, plural, one {orein} other {orein}}'
+    to: '{count} orein'
+    reason: The plural block '{count, plural, one {orein} other {orein}}' is incorrectly implemented —
+      both singular and plural forms are the same, which is acceptable in Basque since 'orein' does not
+      change form, but the block is syntactically redundant. More importantly, the plural block is not
+      properly used because it doesn't vary with number, making it a misuse of the plural block structure.
+      It should just be '{count} orein'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.sheep
+    from: '{count, plural, one {ardi} other {ardi}}'
+    to: '{count} ardi'
+    reason: The plural block '{count, plural, one {ardi} other {ardi}}' is incorrectly formed — both cases
+      are identical, which is acceptable in Basque (since 'ardi' is invariant), but the plural block is
+      misused syntactically. It should be simplified to '{count} ardi' without a plural block, as there
+      is no form change. This is a technical error in template design.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Animalia zerrenda bat emanda, guztira zenbat hanka dauden kalkulatu behar duzu.
+
+
+  Orain, {animals} dituzunean, guztira zenbat hanka daude?'
+animal_separator: ', '
+animal_one:
+  snake: '{count} suge'
+  sea slug: '{count} itsas-barraskilo'
+  jellyfish: '{count} marmoka'
+  flatworm: '{count} zapaburu'
+  leech: '{count} izain'
+  chicken: '{count} oilo'
+  bird: '{count} txori'
+  human: '{count} pertsona'
+  duck: '{count} ahate'
+  dog: '{count} txakur'
+  cat: '{count} katu'
+  cow: '{count} behi'
+  horse: '{count} zaldi'
+  lion: '{count} lehoi'
+  elephant: '{count} elefante'
+  giraffe: '{count} jirafa'
+  tiger: '{count} tigre'
+  deer: '{count} orein'
+  sheep: '{count} ardi'
+  starfish: '{count} itsas izar'
+  insect: '{count} intsektu'
+  ant: '{count} inurri'
+  butterfly: '{count} tximeleta'
+  beetle: '{count} kakalardo'
+  bee: '{count} erle'
+  wasp: '{count} liztor'
+  grasshopper: '{count} matxinsalto'
+  cricket: '{count} kilker'
+  cockroach: '{count} labezomorro'
+  praying mantis: '{count} mantis'
+  firefly: '{count} ipurtargi'
+  spider: '{count} armiarma'
+  scorpion: '{count} eskorpioi'
+  crab: '{count} karramarro'
+  lobster: '{count} otarrain'
+  shrimp: '{count} izki'
+  woodlouse: '{count} txiribiton'
+animal_other:
+  snake: '{count} suge'
+  sea slug: '{count} itsas-barraskilo'
+  jellyfish: '{count} marmoka'
+  flatworm: '{count} zapaburu'
+  leech: '{count} izain'
+  chicken: '{count} oilo'
+  bird: '{count} txori'
+  human: '{count} pertsona'
+  duck: '{count} ahate'
+  dog: '{count} txakur'
+  cat: '{count} katu'
+  cow: '{count} behi'
+  horse: '{count} zaldi'
+  lion: '{count} lehoi'
+  elephant: '{count} elefante'
+  giraffe: '{count} jirafa'
+  tiger: '{count} tigre'
+  deer: '{count} orein'
+  sheep: '{count} ardi'
+  starfish: '{count} itsas izar'
+  insect: '{count} intsektu'
+  ant: '{count} inurri'
+  butterfly: '{count} tximeleta'
+  beetle: '{count} kakalardo'
+  bee: '{count} erle'
+  wasp: '{count} liztor'
+  grasshopper: '{count} matxinsalto'
+  cricket: '{count} kilker'
+  cockroach: '{count} labezomorro'
+  praying mantis: '{count} mantis'
+  firefly: '{count} ipurtargi'
+  spider: '{count} armiarma'
+  scorpion: '{count} eskorpioi'
+  crab: '{count} karramarro'
+  lobster: '{count} otarrain'
+  shrimp: '{count} izki'
+  woodlouse: '{count} txiribiton'

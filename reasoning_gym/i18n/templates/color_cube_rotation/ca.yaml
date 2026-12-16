@@ -1,0 +1,77 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: rotations[4].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: Finalment, es gira la cara {side} perquè quedi a dalt.
+    to: Després, es gira el cub perquè la cara {side} quedi a dalt.
+    reason: '"es gira la cara {side}" implies rotating the face itself, which is physically incorrect;
+      should refer to rotating the cube so that the {side} face moves to the top, not rotating the face
+      as a separate entity.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[4]
+    from: Després, es gira el cub perquè la cara {side} quedi a dalt.
+    to: Després, el costat {side} es gira per passar a ser la cara superior.
+    reason: The Catalan draft says 'es gira el cub' (the cube is rotated) rather than specifying that
+      the {side} side is rotated to become the top, which changes the meaning. The English original specifies
+      an active transformation of the {side} side becoming the top face, while the draft describes passively
+      rotating the cube so that the {side} ends up on top. This alters the perspective and agency of the
+      rotation, potentially leading to confusion about the operation. Additionally, 'cara' is used instead
+      of 'costat', but 'costat' is the designated term for side in the task; using 'cara' may introduce
+      inconsistency with the variable {side} which expects 'costat' terms.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+intro: 'Un cub té:'
+side_line: '- una cara {side} de color {color}'
+rotations:
+- Es gira el cub de manera que la cara que abans estava a {side} quedi ara a dalt.
+- Després, es gira el cub per posar la cara {side} a dalt.
+- A continuació, es gira el cub perquè la cara {side} quedi a dalt.
+- Ara es gira el cub per situar la cara {side} a dalt.
+- Després, el costat {side} es gira per passar a ser la cara superior.
+question: Quin és ara el color de la cara {side} del cub?
+answer_instruction: Respon només amb el nom del color, tal com apareix a la llista.
+colors:
+  red: vermell
+  green: verd
+  blue: blau
+  yellow: groc
+  white: blanc
+  orange: taronja
+  purple: lila
+  pink: rosa
+  brown: marró
+  gray: gris
+  cyan: cian
+  magenta: magenta
+  gold: daurat
+  silver: platejat
+  indigo: indi
+  violet: violeta
+sides:
+  top: dalt
+  right: dreta
+  front: davant
+  left: esquerra
+  back: darrere
+  bottom: baix

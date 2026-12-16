@@ -1,0 +1,96 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], state_green.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Pred vama se nalaze tasteri, svetlo i broj. Svetlo će se prebacivati između crvene i zelene
+      boje svaki put kada pritisnete taster. Svaki taster izvršava matematičku operaciju nad brojem, ali
+      operacija može zavisiti od stanja svetla.
+
+      Morate pritisnuti najkraći ispravan niz tastera da biste dostigli ciljnu vrednost. Vaš odgovor treba
+      da bude niz tastera odvojenih znakom ''→'', na primer: A → B → C
+
+
+      Početak: {initial_value} ({initial_state})
+
+      Cilj: {target_value}
+
+      Tasteri:
+
+      {buttons}'
+    to: 'Pred vama se nalaze tasteri, svetlo i broj. Svetlo će se prebacivati između crvenog i zelenog
+      svaki put kada pritisnete taster. Svaki taster izvršava matematičku operaciju nad brojem, ali operacija
+      može zavisiti od stanja svetla.
+
+      Morate pritisnuti najkraći ispravan niz tastera da biste dostigli ciljnu vrednost. Vaš odgovor treba
+      da bude niz tastera odvojenih znakom ''→'', na primer: A → B → C
+
+
+      Početak: {initial_value} ({initial_state})
+
+      Cilj: {target_value}
+
+      Tasteri:
+
+      {buttons}'
+    reason: The Serbian draft uses 'crvene i zelene boje' (feminine form) but the state values use 'crveno'
+      (neuter) and 'zelena' (feminine), creating a gender inconsistency. In the example, 'crveno' is used
+      as a neuter noun (correct for 'svetlo'), but in the description it's paired with 'crvene' (feminine
+      adjective), which mismatches. The phrase 'između crvene i zelene boje' implies both colors are feminine,
+      but 'crveno' is neuter in the state placeholder. This causes a grammatical disagreement. Also, 'najkraći
+      ispravan niz' (shortest correct sequence) uses masculine adjective 'najkraći' with 'niz' (masculine),
+      which is correct, but the example output uses 'crveno' (neuter) in parentheses, which is consistent
+      with the placeholder, so the main issue is the adjective-noun agreement in the color phrase.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_green
+    from: zelena
+    to: zeleno
+    reason: The Serbian draft uses 'zelena', which is feminine, but should be 'zeleno' (neuter) to match
+      the gender of 'svetlo' and parallel 'crveno'. In the example, it's used as 'crveno' (neuter), so
+      'zelena' creates a gender mismatch. The word must be 'zeleno' to agree with the neuter noun 'svetlo'
+      and to be consistent with the placeholder usage in context.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Pred vama se nalaze tasteri, svetlo i broj. Svetlo će se prebacivati između crvenog i zelenog svaki
+  put kada pritisnete taster. Svaki taster izvršava matematičku operaciju nad brojem, ali operacija može
+  zavisiti od stanja svetla.
+
+  Morate pritisnuti najkraći ispravan niz tastera da biste dostigli ciljnu vrednost. Vaš odgovor treba
+  da bude niz tastera odvojenih znakom ''→'', na primer: A → B → C
+
+
+  Početak: {initial_value} ({initial_state})
+
+  Cilj: {target_value}
+
+  Tasteri:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (kada je {state})'
+operation_add: Dodaj
+operation_subtract: Oduzmi
+operation_multiply: Pomnoži
+state_red: crveno
+state_green: zeleno
+state_any: bilo koje

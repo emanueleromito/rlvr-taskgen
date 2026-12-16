@@ -1,0 +1,68 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'En konvex månghörning med {n_sides, plural, one {# sida} other {# sidor}} har följande {n_minus_1,
+      plural, one {första inre vinkel} other {första inre vinklar}}: {angle_list}. Vilken är storleken
+      på den återstående inre vinkeln (i grader)? Returnera endast vinkeln som ditt svar. Ange inte enheten
+      i ditt svar.'
+    to: 'En konvex månghörning med {n_sides, plural, one {# sida} other {# sidor}} har följande {n_minus_1,
+      plural, one {inre vinkel} other {inre vinklar}}: {angle_list}. Vilken är storleken på den återstående
+      vinkeln (i grader)? Returnera endast vinkeln som ditt svar. Ange inte enheten i ditt svar.'
+    reason: 'The phrase ''första inre vinklar'' (first interior angles) is misleading because it implies
+      an ordering that may not be relevant; ''inre vinklarna'' (the interior angles) would be more accurate.
+      Also, ''storleken på den återstående inre vinkeln'' is correct but slightly unnatural; ''storleken
+      på den återstående vinkeln'' would suffice and match the context. However, the main issue is with
+      the example: when {n_minus_1}=2 (as in triangle), ''första inre vinklar'' (plural) with two angles
+      is grammatically correct, but ''första'' (first) may confuse students into thinking order matters.
+      The instruction should focus on given angles, not ''first''. This could mislead about the geometric
+      intent.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'En konvex månghörning har {n_sides, plural, one {# sida} other {# sidor}}. Storleken på de
+      {n_minus_1, plural, one {första inre vinkeln} other {första inre vinklarna}} är: {angle_list}. Bestäm
+      storleken på den sista inre vinkeln. Returnera endast vinkeln som ditt svar. Ange inte enheten i
+      ditt svar.'
+    to: 'En konvex månghörning har {n_sides, plural, one {# sida} other {# sidor}}. Följande {n_minus_1,
+      plural, one {inre vinkel är given} other {inre vinklar är givna}}: {angle_list}. Bestäm storleken
+      på den sista inre vinkeln. Returnera endast vinkeln som ditt svar. Ange inte enheten i ditt svar.'
+    reason: 'The phrase ''Storleken på de ... vinklarna är: {angle_list}'' is awkward. It uses ''de''
+      (the) which implies definiteness not present in the original, and the structure ''Storleken på de
+      ... är'' is less natural than ''Följande vinklar är givna''. Also, ''de första inre vinklarna''
+      again emphasizes ''the first'', which may imply ordering. The plural agreement works, but the phrasing
+      feels stilted. In the example with 3 sidor, it says ''de första inre vinklarna'' for two angles
+      — while grammatically acceptable, it subtly suggests sequence, which is irrelevant. The core task
+      is clear, but the wording is not as natural or precise as it could be for a teacher-written prompt.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'En konvex månghörning med {n_sides, plural, one {# sida} other {# sidor}} har följande {n_minus_1,
+  plural, one {inre vinkel} other {inre vinklar}}: {angle_list}. Vilken är storleken på den återstående
+  vinkeln (i grader)? Returnera endast vinkeln som ditt svar. Ange inte enheten i ditt svar.'
+- 'En konvex månghörning har {n_sides, plural, one {# sida} other {# sidor}}. Följande {n_minus_1, plural,
+  one {inre vinkel är given} other {inre vinklar är givna}}: {angle_list}. Bestäm storleken på den sista
+  inre vinkeln. Returnera endast vinkeln som ditt svar. Ange inte enheten i ditt svar.'
+- 'Betrakta en konvex {n_sides}-hörning vars {n_minus_1, plural, one {första inre vinkel} other {första
+  inre vinklar}} är: {angle_list}. Bestäm storleken på den återstående vinkeln. Returnera endast vinkeln
+  som ditt svar. Ange inte enheten i ditt svar.'

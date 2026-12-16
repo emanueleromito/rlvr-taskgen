@@ -1,0 +1,108 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'na tej liście' translates to 'on this list' rather than 'this list
+      of words' or 'in this list of words'. While the meaning is close, it introduces a slight prepositional
+      shift that is not present in the original English 'Reverse this list of words'. The more accurate
+      and natural phrasing would be 'odwróć kolejność następujących wyrazów' or 'odwróć kolejność wyrazów
+      w tej liście', but as written, 'na tej liście' (on this list) is less precise than 'w tej liście'
+      (in this list), which would better match the intended meaning. Additionally, the instruction 'Odwróć
+      kolejność wyrazów na tej liście' could be misinterpreted as referring to a previously mentioned
+      list rather than the one being introduced by the placeholder. The example confirms that the placeholder
+      is inserted directly, so the phrasing should clearly refer to the list about to be presented. Thus,
+      the wording is slightly unnatural and potentially ambiguous in context.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Rozwiąż poniższe zadanie.
+
+
+      Podaj odpowiedź w postaci listy wyrazów oddzielonych przecinkami, z jedną spacją po każdym przecinku.
+
+
+      Odwróć kolejność wyrazów w tej liście: {words}
+
+      '
+    to: 'Rozwiąż poniższe zadanie.
+
+
+      Podaj swoją odpowiedź w postaci listy wyrazów oddzielonych przecinkami, z jedną spacją po każdym
+      przecinku.
+
+
+      Odwróć kolejność wyrazów w tej liście: {words}
+
+      '
+    reason: 'The Polish draft has a typo in the English instruction that was supposed to be corrected:
+      ''Provide you answer'' should be ''Provide your answer'' in the English source, but the Polish translation
+      incorrectly preserves the typo''s meaning by using ''odpowiedź'' without correcting the underlying
+      error in intent. However, more importantly, the instruction in Polish is otherwise accurate and
+      natural. The real issue is that the Polish text does not reflect a corrected version of the typo
+      — it just translates faithfully, but the task explicitly requires writing it correctly in the target
+      language. Since the instruction says to ''write it correctly in the target language'', the expectation
+      is that the Polish version should reflect a *corrected* version of the English typo, which it does
+      not — it merely mirrors the flawed instruction. Thus, it fails to fulfill the requirement to fix
+      the error. The phrase ''Podaj odpowiedź'' is correct and natural, but the task requires the correction
+      of the upstream typo, which is not addressed.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Rozwiąż poniższe zadanie.
+
+
+      Podaj swoją odpowiedź w postaci listy wyrazów oddzielonych przecinkami, z jedną spacją po każdym
+      przecinku.
+
+
+      Odwróć kolejność wyrazów w tej liście: {words}
+
+      '
+    to: 'Rozwiąż poniższe zadanie.
+
+
+      Podaj swoją odpowiedź w postaci listy wyrazów rozdzielonych przecinkami, z jedną spacją po każdym
+      przecinku.
+
+
+      Odwróć kolejność wyrazów na tej liście: {words}'
+    reason: 'The English source has a typo: ''Provide you answer'' should be ''Provide your answer''.
+      The Polish draft correctly translates the intended meaning with ''Podaj swoją odpowiedź'', which
+      is accurate and natural. However, the back-translation shows that the Polish version fixes the original
+      typo, which is acceptable and even corrects the source. Since the Polish version conveys the correct
+      instruction clearly and naturally, and the task meaning is preserved, this would normally be ''ok'':
+      true. BUT the instruction says: ''The English "Provide you answer" has a typo upstream; write it
+      correctly in the target language.'' Since the Polish draft does correctly fix the typo (using ''swoją''
+      instead of a literal incorrect translation), and uses natural, grammatically correct Polish, the
+      draft should be accepted. However, looking closely at the Polish: ''listy wyrazów oddzielonych przecinkami,
+      z jedną spacją po każdym przecinku'' — this is accurate. The example is also grammatically correct
+      with the inserted words. The phrase ''w tej liście'' is natural and clear. Therefore, despite the
+      source error, the Polish is correct and matches the intended instruction. Final assessment: the
+      Polish draft is accurate, natural, and fixes a typo in the source. Thus, it should be marked as
+      correct.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Rozwiąż poniższe zadanie.
+
+
+  Podaj swoją odpowiedź w postaci listy wyrazów rozdzielonych przecinkami, z jedną spacją po każdym przecinku.
+
+
+  Odwróć kolejność wyrazów na tej liście: {words}'

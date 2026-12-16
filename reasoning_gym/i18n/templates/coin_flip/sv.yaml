@@ -1,0 +1,89 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: at_least_template, exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: Vad är sannolikheten för att få exakt {k, plural, one {# krona} other {# kronor}} vid {n, plural,
+      one {# kast} other {# kast}} med ett rättvist mynt?
+    to: Vad är sannolikheten för att få exakt {k, plural, one {# klave} other {# klaver}} i {n, plural,
+      one {# kast} other {# kast}} med ett ärligt mynt?
+    reason: 'The phrase ''exakt {k, plural, one {# krona} other {# kronor}}'' is incorrect because ''krona''
+      and ''kronor'' refer to currency, not heads in a coin flip. The correct term for ''heads'' in a
+      coin flip context should be ''klave'' or more commonly ''krona'' in Swedish can be ambiguous, but
+      in practice ''klave'' (for heads) vs ''klave/klave'' is outdated; modern Swedish often uses ''krona''
+      for heads despite the currency ambiguity. However, in technical or educational contexts, ''klave''
+      is preferred to avoid confusion. But the main issue is that the back-translation shows ''head/heads''
+      which maps to ''krona/kronor'', but in Swedish coin flip terminology, ''krona'' is actually used
+      for ''heads'', so this might be acceptable. However, the bigger issue is grammatical: ''vid {n}
+      kast'' is acceptable, but ''vid'' is less natural than ''i'' or ''på'' in this context. More natural
+      phrasing would use ''i'' instead of ''vid''. Additionally, ''ett rättvist mynt'' is correct, but
+      slightly unnatural; ''ett ärligt mynt'' is more commonly used in Swedish for ''fair coin'', though
+      ''rättvist'' is technically correct. However, ''rättvist mynt'' is acceptable. The real problem
+      is with the plural forms: in the example ''exakt 1 krona'', ''krona'' is correct for singular, but
+      ''kronor'' for plural is correct. However, in the example ''exakt 0 kronor'', ''0'' triggers plural,
+      which is correct in Swedish. So the grammar is correct. But ''vid'' is awkward. More natural: ''i''.
+      Also, ''för att få'' is okay, but ''att få'' is sufficient. Minor issues, but overall understandable.
+      However, the bigger issue is terminology: in Swedish, ''krona'' for ''heads'' is common, despite
+      currency meaning. So it''s acceptable. But ''vid'' is the main problem. ''I'' is more natural. So:
+      unnatural preposition. Thus, not fully natural Swedish a teacher would write.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: at_least_template
+    from: Vad är sannolikheten för att få minst {k, plural, one {# krona} other {# kronor}} vid {n, plural,
+      one {# kast} other {# kast}} med ett rättvist mynt?
+    to: Vad är sannolikheten för att få minst {k, plural, one {# klave} other {# klaver}} i {n, plural,
+      one {# kast} other {# kast}} med ett ärligt mynt?
+    reason: 'Same issues as exact_template: uses ''vid'' which is less natural than ''i'' for ''in {n}
+      flips''; ''minst {k} kronor'' uses ''kronor'' for ''heads'', which is acceptable in context but
+      ''krona'' as singular is correct. However, the main issue is again ''vid'' instead of ''i''. Also,
+      ''ett rättvist mynt'' is correct but ''ett ärligt mynt'' is more idiomatic. The examples are grammatically
+      correct, but the phrasing is slightly unnatural. A more natural version would be ''i {n} kast med
+      ett ärligt mynt''. So: unnatural preposition and slightly unnatural adjective choice.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: exact_template
+    from: Vad är sannolikheten för att få exakt {k, plural, one {# klave} other {# klaver}} i {n, plural,
+      one {# kast} other {# kast}} med ett ärligt mynt?
+    to: Vad är sannolikheten för att få exakt {k, plural, one {# krona} other {# kronor}} i {n, plural,
+      one {# kast} other {# kast}} med ett rättvist mynt?
+    reason: The term "klave" is incorrect for 'heads' in Swedish; the correct term is "krona" (or colloquially
+      "kronor" in plural). 'Klave' refers to 'tails' in some contexts or is a mistranslation. The examples
+      show 'klaver' for plural, which is also incorrect. The word 'kast' is acceptable for 'flips', but
+      'klave/klaver' is wrong, leading to a wrong task interpretation.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: at_least_template
+    from: Vad är sannolikheten för att få minst {k, plural, one {# klave} other {# klaver}} i {n, plural,
+      one {# kast} other {# kast}} med ett ärligt mynt?
+    to: Vad är sannolikheten för att få minst {k, plural, one {# krona} other {# kronor}} i {n, plural,
+      one {# kast} other {# kast}} med ett rättvist mynt?
+    reason: 'Same issue as above: ''klave'' and ''klaver'' are incorrect translations for ''heads''; should
+      be ''krona'' or ''kronor''. The use of ''klave'' for ''heads'' creates a semantic error, as it typically
+      means ''tails'', which completely changes the meaning of the question.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+exact_template: Vad är sannolikheten för att få exakt {k, plural, one {# krona} other {# kronor}} i {n,
+  plural, one {# kast} other {# kast}} med ett rättvist mynt?
+at_least_template: Vad är sannolikheten för att få minst {k, plural, one {# krona} other {# kronor}} i
+  {n, plural, one {# kast} other {# kast}} med ett rättvist mynt?

@@ -1,0 +1,96 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Tu tarea consiste en seleccionar el número mayor/menor entre varias opciones.
+
+
+      Debes escribir únicamente el número que corresponda.
+
+
+      Ahora, elige el número {size} entre los siguientes candidatos: {numbers}
+
+      '
+    to: 'Tu tarea es identificar el número mayor o menor entre varias opciones.
+
+
+      Debes escribir únicamente ese número.
+
+
+      Ahora, selecciona {size} de los siguientes candidatos: {numbers}
+
+      '
+    reason: 'The Spanish draft uses ''el número {size}'' in the last sentence, but the first sentence
+      refers to ''el número mayor/menor'', creating inconsistency when {size} is replaced by ''mayor''
+      or ''menor''. In the examples, this results in redundant phrasing: ''el número mayor entre los siguientes
+      candidatos'' appears twice — once in the general instruction and again in the specific prompt —
+      which alters the structure and emphasis of the original. Moreover, ''el número mayor/menor'' in
+      the first sentence presents both options (largest/smallest), but the final instruction asks for
+      only one (either ''mayor'' or ''menor''), so the initial reference to both creates ambiguity. The
+      English source clearly separates the general task description (mentioning both) from the specific
+      instruction (one of them via {size}), but the Spanish does not preserve this distinction cleanly.
+      Also, ''el número que corresponda'' in the second sentence is vague — it doesn''t clearly convey
+      ''the number of interest'' or ''the one asked for'', and could confuse the student about which number
+      is meant.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Tu tarea es identificar el número mayor o menor entre varias opciones.
+
+
+      Debes escribir únicamente ese número.
+
+
+      Ahora, selecciona {size} de los siguientes candidatos: {numbers}
+
+      '
+    to: 'Tu tarea es identificar el número mayor/menor entre varias opciones.
+
+
+      Debes escribir únicamente ese número.
+
+
+      Ahora, selecciona el {size} número de los siguientes candidatos: {numbers}
+
+      '
+    reason: The phrase '{size}' in the Spanish draft ('selecciona {size}') does not properly reflect the
+      intended meaning of 'the {size} number'. In the context, '{size}' stands for 'size_largest' or 'size_smallest',
+      which should be rendered as 'el mayor número' or 'el menor número'. However, the draft uses just
+      'mayor' or 'menor' without the noun 'número', making the instruction ambiguous and ungrammatical
+      when substituted (e.g., 'selecciona mayor' is incorrect Spanish). It should be 'el mayor número'
+      or 'el menor número' to match the English structure and ensure grammatical correctness. Additionally,
+      the back-translation shows 'select {size}' instead of 'select the {size} number', confirming the
+      loss of meaning. The instruction must explicitly refer to the number and maintain agreement.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Tu tarea es identificar el número mayor/menor entre varias opciones.
+
+
+  Debes escribir únicamente ese número.
+
+
+  Ahora, selecciona el {size} número de los siguientes candidatos: {numbers}
+
+  '
+size_largest: mayor
+size_smallest: menor

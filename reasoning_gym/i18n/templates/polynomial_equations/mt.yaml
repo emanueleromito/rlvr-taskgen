@@ -1,0 +1,196 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[0], question_templates[1],
+    question_templates[2], question_templates[3].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Isibu {variable, plural, one {il-valur reali ta’} other {il-valuri reali ta’}} {variable} fl-ekwazzjoni:
+      {polynomial_expanded} = 0'
+    to: 'Isibu {variable, plural, one {il-valur reali ta’} two { iż-żewġ valuri reali ta’} few {il-valuri
+      reali ta’} many {il-valuri reali ta’} other {il-valuri reali ta’}} {variable} fl-ekwazzjoni: {polynomial_expanded}
+      = 0'
+    reason: plural 'variable' misses mt categories ['few', 'many', 'two']
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Iddetermina {variable, plural, one {il-valur reali ta’} other {il-valuri reali ta’}} {variable}
+      li jissodisfa: {polynomial_expanded} = 0'
+    to: 'Iddetermina {variable, plural, one {il-valur reali ta’} two { iż-żewġ valuri reali ta’} few {il-valuri
+      reali ta’} many {il-valuri reali ta’} other {il-valuri reali ta’}} {variable} li jissodisfa: {polynomial_expanded}
+      = 0'
+    reason: plural 'variable' misses mt categories ['few', 'many', 'two']
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Ħlief għal {variable} reali: {polynomial_expanded} = 0'
+    to: 'Solve għal valuri reali ta’ {variable}: {polynomial_expanded} = 0'
+    reason: The Maltese word 'Ħlief' means 'find', but the English instruction 'Solve for real {variable}'
+      is more accurately translated as 'Solve for' rather than 'Find for'. The phrase 'għal {variable}
+      reali' is awkward and unnatural in Maltese. A more natural phrasing would be 'Illumina għal {variable}
+      reali' or 'Solve għal {variable} reali', but 'Ħlief' alone does not convey the mathematical act
+      of solving an equation. The examples confirm the unnatural structure when filled in, e.g., 'Ħlief
+      għal b reali' sounds like 'Find for b real', which is not idiomatic Maltese.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[3]
+    from: 'Ħlief l-ekwazzjoni polinomjali għal {variable} reali:
+
+      {polynomial_expanded} = 0'
+    to: 'Solve l-ekwazzjoni polinomjali għal valuri reali ta’ {variable}:
+
+      {polynomial_expanded} = 0'
+    reason: The Maltese translation 'Ħlief l-ekwazzjoni polinomjali għal {variable} reali' again uses
+      'Ħlief' (find) instead of 'Solve', which is misleading. The correct verb should be 'Illumina' or
+      'Solve' (used as a loanword). Also, 'għal {variable} reali' is an incorrect construction — it should
+      be 'għal {variable} reela' (with correct feminine agreement if needed) or better, 'għal valuri reali
+      ta' {variable}'. The phrase as a whole fails to convey the precise mathematical instruction and
+      sounds unnatural. The example with line break shows the same structural flaw.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nMeta tħalliex l-ekwazzjonijiet, itla’ dawn l-istruzzjonijiet:\n1. Ipprovdi r-riżultati bħala\
+      \ valuri deċimali mifruxa b’virgola. Eżempju: \"-0.3773, 0.4005\"\n2. Jekk ikun hemm soluzzjonijiet\
+      \ li jistgħu jkunu espressi f’forma eżatta (bħal \"u = 2 + sqrt(4560)/172\" u \"u = 2 - sqrt(4560)/172\"\
+      ), ittraduċihom f’forma deċimali fl-aħħar.\n3. Jekk ma jeżistix soluzzjoni reali, ittratta r-riżultat\
+      \ bħala stringa vojta: \"\"\n4. Ifformula r-riżultat skont in-numru ta’ soluzzjonijiet:\n   - Għal\
+      \ soluzzjoni waħda: numru deċimali wieħed\n   - Għal żewġ soluzzjonijiet: żewġ numri deċimali mifruxa\
+      \ b’virgola\n   - Għal tliet soluzzjonijiet jew aktar: il-valuri kollha mifruxa b’virgola\n5. Aqbeż\
+      \ il-valuri deċimali sa 4 postijiet deċimali (aqbeż ‘l isfel meta l-5 post deċimali huwa 5 jew iktar).\n"
+    to: "\nMeta ssolvi l-ekwazzjonijiet, itla’ dawn l-istruzzjonijiet:\n1. Ipprovdi r-riżultati bħala\
+      \ valuri deċimali mifruxa b’virgola. Eżempju: \"-0.3773, 0.4005\"\n2. Għal soluzzjonijiet li jistgħu\
+      \ jkunu espressi f’forma eżatta (bħal \"u = 2 + sqrt(4560)/172\" u \"u = 2 - sqrt(4560)/172\"),\
+      \ ittraduċihom f’forma deċimali fil-riżultat finali tiegħek.\n3. Jekk ma jeżistix soluzzjoni reali,\
+      \ ittratta r-riżultat bħala stringa vojta: \"\"\n4. Ifformula r-riżultat skont in-numru ta’ soluzzjonijiet:\n\
+      \   - Għal soluzzjoni waħda: numru deċimali wieħed\n   - Għal żewġ soluzzjonijiet: żewġ numri deċimali\
+      \ mifruxa b’virgola\n   - Għal {n, plural, one {# soluzzjoni} two {żewġ soluzzjonijiet} few {# soluzzjonijiet}\
+      \ many {# soluzzjonijiet} other {# soluzzjonijiet}} jew aktar: il-valuri kollha mifruxa b’virgola\n\
+      5. Irrondja l-valuri deċimali sa 4 postijiet deċimali (irrondja ‘l isfel meta l-5 post deċimali\
+      \ huwa 5 jew iktar).\n"
+    reason: The word 'aqbeż' in point 5 means 'skip' or 'omit', but the intended meaning is 'round down'.
+      The correct term should be 'punti' or 'irroundja għal isfel', but 'aqbeż' is a serious error because
+      it means to skip entirely, not to round numerically. This changes the instruction completely. Also,
+      'fl-aħħar' in point 2 means 'at the end', but the intended meaning is 'in your final answer', so
+      while close, it's slightly ambiguous. More critically, 'ittraduċihom f’forma deċimali fl-aħħar'
+      could be misinterpreted as 'translate them at the end (of the process)', but the instruction requires
+      conversion in the final answer, not timing. The use of 'stringa vojta' is acceptable as a loan translation,
+      but 'vojta' may not be widely understood; however, this is minor. The major error is 'aqbeż' for
+      rounding.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: "\nMeta ssolvi l-ekwazzjonijiet, itla’ dawn l-istruzzjonijiet:\n1. Ipprovdi r-riżultati bħala\
+      \ valuri deċimali mifruxa b’virgola. Eżempju: \"-0.3773, 0.4005\"\n2. Għal soluzzjonijiet li jistgħu\
+      \ jkunu espressi f’forma eżatta (bħal \"u = 2 + sqrt(4560)/172\" u \"u = 2 - sqrt(4560)/172\"),\
+      \ ittraduċihom f’forma deċimali fil-riżultat finali tiegħek.\n3. Jekk ma jeżistix soluzzjoni reali,\
+      \ ittratta r-riżultat bħala stringa vojta: \"\"\n4. Ifformula r-riżultat skont in-numru ta’ soluzzjonijiet:\n\
+      \   - Għal soluzzjoni waħda: numru deċimali wieħed\n   - Għal żewġ soluzzjonijiet: żewġ numri deċimali\
+      \ mifruxa b’virgola\n   - Għal {n, plural, one {# soluzzjoni} two {żewġ soluzzjonijiet} few {# soluzzjonijiet}\
+      \ many {# soluzzjonijiet} other {# soluzzjonijiet}} jew aktar: il-valuri kollha mifruxa b’virgola\n\
+      5. Irrondja l-valuri deċimali sa 4 postijiet deċimali (irrondja ‘l isfel meta l-5 post deċimali\
+      \ huwa 5 jew iktar).\n"
+    to: "\nMeta ssolvi l-ekwazzjonijiet, itla’ dawn l-istruzzjonijiet:\n1. Ipprovdi r-riżultati bħala\
+      \ valuri deċimali mifruxa b’virgola. Eżempju: \"-0.3773, 0.4005\"\n2. Għal soluzzjonijiet li jistgħu\
+      \ jkunu espressi f’forma eżatta (bħal \"u = 2 + sqrt(4560)/172\" u \"u = 2 - sqrt(4560)/172\"),\
+      \ ittraduċihom f’forma deċimali fil-riżultat finali tiegħek.\n3. Jekk ma jeżistix soluzzjoni reali,\
+      \ ittratta r-riżultat bħala stringa vojta: \"\"\n4. Ifformula r-riżultat skont in-numru ta’ soluzzjonijiet:\n\
+      \   - Għal soluzzjoni waħda: numru deċimali wieħed\n   - Għal żewġ soluzzjonijiet: żewġ numri deċimali\
+      \ mifruxa b’virgola\n   - Għal tliet soluzzjonijiet jew aktar: il-valuri kollha mifruxa b’virgola\n\
+      5. Irrondja l-valuri deċimali sa 4 postijiet deċimali (irrondja ‘l isfel meta l-5 post deċimali\
+      \ huwa 5 jew iktar).\n"
+    reason: placeholders ['n'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Isibu {variable, plural, one {il-valur reali ta’} two { iż-żewġ valuri reali ta’} few {il-valuri
+      reali ta’} many {il-valuri reali ta’} other {il-valuri reali ta’}} {variable} fl-ekwazzjoni: {polynomial_expanded}
+      = 0'
+    to: 'Isibu l-valuri reali ta’ {variable} fl-ekwazzjoni: {polynomial_expanded} = 0'
+    reason: The Maltese draft uses a complex pluralization that does not match natural Maltese usage.
+      The phrase '{variable, plural, one {il-valur reali ta’} two { iż-żewġ valuri reali ta’} few {il-valuri
+      reali ta’} many {il-valuri reali ta’} other {il-valuri reali ta’}}' is an incorrect and unnatural
+      translation. 'il-valur reali ta’' is grammatically wrong because 'valur' is singular while 'reali'
+      is plural (should be 'reali' only with plural nouns, but 'valur' requires singular agreement). This
+      leads to agreement errors in gender and number. Moreover, such dynamic plural forms are not typical
+      in natural Maltese instructional language; simpler phrasing like 'il-valuri reali ta’' regardless
+      of number is preferred in educational contexts.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Iddetermina {variable, plural, one {il-valur reali ta’} two { iż-żewġ valuri reali ta’} few
+      {il-valuri reali ta’} many {il-valuri reali ta’} other {il-valuri reali ta’}} {variable} li jissodisfa:
+      {polynomial_expanded} = 0'
+    to: 'Iddetermina l-valuri reali ta’ {variable} li jissodisfu: {polynomial_expanded} = 0'
+    reason: 'Same issue as in [0]: ''{variable, plural, one {il-valur reali ta’}'' contains the same grammatical
+      error — ''il-valur reali'' mixes singular noun with plural adjective, which is ungrammatical in
+      Maltese. The phrase ''il-valur reali'' should be ''il-valur real'' (singular) or ''il-valuri reali''
+      (plural). Also, the use of dynamic plural forms like this is unnatural in Maltese academic instructions.
+      The construction ''li jissodisfa'' (singular) does not agree when multiple values are expected.
+      It should be ''li jissodisfu'' (plural) if multiple solutions are possible, but the current form
+      forces singular agreement regardless of number.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: 'Solve għal valuri reali ta’ {variable}: {polynomial_expanded} = 0'
+    to: 'Sib il-valuri reali ta’ {variable}: {polynomial_expanded} = 0'
+    reason: The word 'Solve' is left untranslated as 'Solve' at the beginning of the sentence. In Maltese,
+      this should be 'Sib' or 'Ikkalkula' or 'Sib il-valuri'. Using English 'Solve' in an otherwise Maltese
+      sentence is unnatural and inappropriate register for a formal task prompt. The examples show it
+      consistently starts with 'Solve', which is not acceptable in Maltese. The rest of the sentence is
+      otherwise correct, but the use of English verb makes it unsuitable.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[3]
+    from: 'Solve l-ekwazzjoni polinomjali għal valuri reali ta’ {variable}:
+
+      {polynomial_expanded} = 0'
+    to: 'Sib il-valuri reali ta’ {variable} fl-ekwazzjoni polinomjali:
+
+      {polynomial_expanded} = 0'
+    reason: 'Same issue as [1]: the word ''Solve'' is used in English instead of a Maltese equivalent.
+      Although the rest of the sentence is well-formed and the line break is correctly preserved, starting
+      with ''Solve'' in English is not natural Maltese and fails to provide a fully translated instruction.
+      In proper Maltese, it should begin with a Maltese verb like ''Sib'' or ''Ikkalkula''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Isibu l-valuri reali ta’ {variable} fl-ekwazzjoni: {polynomial_expanded} = 0'
+- 'Sib il-valuri reali ta’ {variable}: {polynomial_expanded} = 0'
+- 'Iddetermina l-valuri reali ta’ {variable} li jissodisfu: {polynomial_expanded} = 0'
+- 'Sib il-valuri reali ta’ {variable} fl-ekwazzjoni polinomjali:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nMeta ssolvi l-ekwazzjonijiet, itla’ dawn l-istruzzjonijiet:\n1. Ipprovdi r-riżultati\
+  \ bħala valuri deċimali mifruxa b’virgola. Eżempju: \"-0.3773, 0.4005\"\n2. Għal soluzzjonijiet li jistgħu\
+  \ jkunu espressi f’forma eżatta (bħal \"u = 2 + sqrt(4560)/172\" u \"u = 2 - sqrt(4560)/172\"), ittraduċihom\
+  \ f’forma deċimali fil-riżultat finali tiegħek.\n3. Jekk ma jeżistix soluzzjoni reali, ittratta r-riżultat\
+  \ bħala stringa vojta: \"\"\n4. Ifformula r-riżultat skont in-numru ta’ soluzzjonijiet:\n   - Għal soluzzjoni\
+  \ waħda: numru deċimali wieħed\n   - Għal żewġ soluzzjonijiet: żewġ numri deċimali mifruxa b’virgola\n\
+  \   - Għal tliet soluzzjonijiet jew aktar: il-valuri kollha mifruxa b’virgola\n5. Irrondja l-valuri\
+  \ deċimali sa 4 postijiet deċimali (irrondja ‘l isfel meta l-5 post deċimali huwa 5 jew iktar).\n"

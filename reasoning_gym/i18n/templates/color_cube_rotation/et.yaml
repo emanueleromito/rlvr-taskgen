@@ -1,0 +1,245 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rotations[0]: The phrase 'enne {side} asunud külg' is ambiguous and unnatural. It literally means
+      'the side previously located at {side}', which confuses the role of {side} as a side name (e.g.
+      'front') rather than a position. In context, {side} should refer to a named face (like 'front'),
+      but 'asunud' implies a location in space (like 'on the bottom'), leading to confusion. Also, 'enne
+      {side}' with a side name like 'esikülg' results in ungrammatical phrases like 'enne esikülg asunud
+      külg' — 'before front located side' — which is not idiomatic Estonian.
+    rotations[1]: The phrase '{side} külg satub üles' leads to a pleonastic and ungrammatical construction
+      when instantiated, e.g. 'esikülg külg satub üles' meaning 'front side side ends up on top'. This
+      duplicates 'külg' (side) unnecessarily. Since {side} already includes 'külg' in its value (e.g.
+      'esikülg'), adding another 'külg' creates a redundancy. The placeholder {side} should stand alone
+      as a noun phrase, so the correct form would be '{side} satub üles'.
+    rotations[2]: 'Same issue as rotations[1]: ''{side} külg satub üles'' produces redundant phrases like
+      ''esikülg külg satub üles''. The word {side} already means a side (e.g. ''esikülg'' = ''front side''),
+      so adding ''külg'' after it is incorrect and ungrammatical.'
+    rotations[3]: Again, 'selle {side} külg' results in 'selle esikülg külg', which is redundant and ungrammatical.
+      'selle' (its) already implies possession, but the main issue is the double use of 'külg'. Since
+      {side} is already a full noun (e.g. 'esikülg'), adding another 'külg' is incorrect. Should be 'selle
+      {side}' alone.
+    rotations[4]: The phrase '{side} külg saab ülemiseks küljeks' again duplicates 'külg', resulting in
+      ungrammatical forms like 'esikülg külg saab ülemiseks küljeks'. The word {side} already includes
+      the meaning of 'side', so adding 'külg' is redundant and incorrect. Should be '{side} saab ülemiseks
+      küljeks'.
+    question: 'The phrase ''{side} külje värv'' creates a genitive construction that becomes ungrammatical
+      when instantiated: ''esikülg külje värv'' means ''front side side''s color'', which is redundant
+      and incorrect. Since {side} already means ''front side'' (esikülg), adding ''külje'' (side''s) is
+      unnecessary. The correct form should be ''kuubi {side} värv'' or simply ''{side} värv'', avoiding
+      the double ''side''.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colors.indigo, colors.magenta, colors.violet, question, rotations[0],
+    rotations[1], rotations[2], rotations[3], rotations[4], sides.front.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[0]
+    from: Kuub pööratakse nii, et enne {side} küljel olnud külg on nüüd ülaservas.
+    to: Kuub pööratakse nii, et enne {side} külg oleks nüüd ülaservas.
+    reason: The word 'küljel' in 'enne {side} küljel olnud külg' is incorrect because {side} is already
+      an adjective (e.g. 'esimene', 'vasak') and should not be followed by 'küljel' as that creates a
+      noun phrase mismatch. It results in ungrammatical constructions like 'enne esimene küljel olnud
+      külg' instead of 'enne esimesel küljel olnud külg'. The placeholder {side} must be in the correct
+      grammatical case (inessive) and agree in case and number, but the current structure does not allow
+      for proper case inflection of {side}.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[1]
+    from: Seejärel pööratakse kuub, et {side} külg satuks üles.
+    to: Seejärel pööratakse kuub, et {side} külg satuks ülaservas.
+    reason: The phrase '{side} külg satuks üles' uses 'sattuma', which implies randomness or accidental
+      placement ('ends up'), not intentional rotation. The English original implies deliberate action.
+      Also, 'üles' is an adverb meaning 'upwards', but 'ülaservas' (on top) is the correct locative for
+      'at the top'. The construction should reflect purposeful placement, not accidental arrival.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[2]
+    from: Pärast seda pööratakse kuub nii, et {side} külg jääks üles.
+    to: Pärast seda pööratakse kuub nii, et {side} külg satub ülaservas.
+    reason: The verb 'jääks' (would remain/stay) implies a resulting state of staying, but the English
+      'to make the {side} face the top' describes an active movement, not a passive remaining. Also, 'jääks
+      üles' uses 'üles' (upwards) instead of a locative like 'ülaservas'. This misrepresents the intended
+      meaning and direction.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[3]
+    from: Nüüd pööratakse kuub, et selle {side} külg oleks ülaservas.
+    to: Nüüd pööratakse kuub, nii et selle {side} külg on ülaservas.
+    reason: The phrase 'selle {side} külg oleks ülaservas' uses the conditional 'oleks', which is inappropriate
+      for a factual instruction. It should be a declarative or imperative structure describing a real
+      action. The conditional mood makes it sound hypothetical rather than instructional.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: Järgmisena pööratakse {side} külg üles.
+    to: Järgmisena pööratakse kuub nii, et {side} külg satub ülaservaks.
+    reason: The phrase '{side} külg pööratakse üles' is ungrammatical because a 'side' cannot be rotated
+      upwards by itself — the whole cube is rotated. Also, 'üles' is an adverb of direction, but 'to become
+      the top face' requires a locative result. The subject should be 'kuub' (the cube), not '{side} külg'.
+      This misattributes the action.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colors.magenta
+    from: fuksiavärvi
+    to: magenta
+    reason: '''fuksiavärvi'' is a compound adjective meaning ''magenta-colored'', but the requirement
+      is for a plain word in base form. ''Fuksiavärvi'' is not a standalone noun or color name; it''s
+      a descriptive phrase. The answer must be a single word like ''fuksiin'' or ''magenta'', but ''fuksiavärvi''
+      fails as a base-form color name.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colors.indigo
+    from: indigosinine
+    to: indigo
+    reason: '''indigosinine'' is a compound adjective (''indigo-blue''), but the requirement is for a
+      single base-form color name. It''s not a standard standalone color word in Estonian and is unnecessarily
+      complex. Should be a simpler, conventional term if possible, but more importantly, it''s not a plain
+      word as required.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colors.violet
+    from: violetne
+    to: violet
+    reason: '''violetne'' is an adjective derived from ''violet'', but it''s not a standard base-form
+      color name in Estonian. The more conventional term is ''lilla'' (already used for ''purple''), which
+      creates ambiguity. ''Violetne'' is acceptable in some contexts, but it''s not a plain, conventional
+      standalone color name and may not match expected answers.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.front
+    from: esimene
+    to: esik
+    reason: '''esimene'' means ''first'', not ''front''. While it can be used ordinally, it does not naturally
+      mean ''front'' in spatial orientation. The correct term for ''front'' in such contexts is ''esikülg''
+      or simply ''esimene'' is misleading and ambiguous. The placeholder must be a noun or adjective that
+      naturally denotes ''front'', but ''esimene'' alone does not.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[0]
+    from: Kuub pööratakse nii, et enne {side} külg oleks nüüd ülaservas.
+    to: Kuub pööratakse nii, et enne {side} asunud külg on nüüd ülal.
+    reason: The phrase 'enne {side} külg oleks nüüd ülaservas' uses the conditional 'oleks' (would be),
+      which does not match the English indicative 'is rotated so that... is now at the top'. This creates
+      a hypothetical tone not present in the original. The correct construction should use a factual or
+      purpose clause, not conditional. Also, 'ulaservas' (on top) should be 'ültpool' or 'ülaosas' for
+      better naturalness and case agreement.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[1]
+    from: Seejärel pööratakse kuub, et {side} külg satuks ülaservas.
+    to: Seejärel pööratakse kuub nii, et {side} külg satub üles.
+    reason: The phrase 'satudks ülaservas' is ungrammatical. The correct form should be 'satub üles' or
+      'satub ülaossa'. 'Sattuma' with 'ülal' requires proper case form; 'ülaservas' is incorrect. Also,
+      'pööratakse kuub' should be 'pööratakse kuubi' (partitive) or better 'kuub pööratakse' as subject-first
+      is more natural.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[2]
+    from: Pärast seda pööratakse kuub nii, et {side} külg satub ülaservas.
+    to: Pärast seda pööratakse kuub nii, et {side} külg satub üles.
+    reason: The phrase 'satub ülaservas' is incorrect. 'Satub' requires the illative case to express movement
+      into a position; it should be 'satub ülaossa' or 'satub üles'. 'Ülaservas' is inessive and means
+      'is located on top', not 'moves to the top'. This makes the sentence ungrammatical.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[3]
+    from: Nüüd pööratakse kuub, nii et selle {side} külg on ülaservas.
+    to: Nüüd pööratakse kuub nii, et selle {side} külg satub üles.
+    reason: The phrase 'on ülaservas' describes a state, not the result of rotation. The construction
+      'nii et selle {side} külg on ülaservas' implies the side already is on top, not that it is being
+      moved there. Also, 'ülaservas' is the wrong case; should be illative like 'ülaossa' or 'üles'. The
+      sentence fails to express the action of rotation resulting in a new position.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[4]
+    from: Järgmisena pööratakse kuub nii, et {side} külg satub ülaservaks.
+    to: Järgmisena pööratakse kuub nii, et {side} külg saab ülemiseks küljeks.
+    reason: The phrase 'satub ülaservaks' is awkward and unnatural. While 'satub' can mean 'ends up',
+      'ülaseveks' (into the top side) is not standard. Better would be 'satub üles' or 'saab ülemiseks
+      küljeks'. The current form distorts meaning and is not idiomatic Estonian.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question
+    from: Mis värv on nüüd kuubi {side} küljel?
+    to: Mis on nüüd kuubi {side} külje värv?
+    reason: 'The phrase ''Mis värv on nüüd kuubi {side} küljel?'' uses ''küljel'' (on the side), which
+      refers to location on the surface, not the color *of* the side. The correct phrasing should be ''Mis
+      on nüüd kuubi {side} külje värv?'' or ''Mis värv on nüüd kuubi {side} küljel?'' is acceptable only
+      if ''küljel'' is interpreted as ''on the side'', but it''s ambiguous. However, the bigger issue
+      is case: in examples, ''{side}'' like ''esik'' must be in genitive when modifying ''külje'', so
+      it should be ''esiku'' or ''vasaku'', not ''esik''. The current form lacks proper agreement.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: sides.front
+    from: esik
+    to: esikülg
+    reason: The Estonian word 'esik' is not a standard term for 'front' in this context. The correct and
+      natural word is 'esikülg' or simply 'esimene külg', but as a side name in isolation, 'esik' is not
+      used. Standard Estonian uses 'esikülg', 'tagumine külg', etc. 'esik' is a truncation not found in
+      formal or educational language.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 6
+intro: 'Kuubil on:'
+side_line: '- {side} külg on {color}'
+rotations:
+- Kuub pööratakse nii, et enne {side} asunud külg on nüüd ülal.
+- Seejärel pööratakse kuub nii, et {side} külg satub üles.
+- Pärast seda pööratakse kuub nii, et {side} külg satub üles.
+- Nüüd pööratakse kuub nii, et selle {side} külg satub üles.
+- Järgmisena pööratakse kuub nii, et {side} külg saab ülemiseks küljeks.
+question: Mis on nüüd kuubi {side} külje värv?
+answer_instruction: Vasta ainult värviga, kasutades loendis toodud sõna.
+colors:
+  red: punane
+  green: roheline
+  blue: sinine
+  yellow: kollane
+  white: valge
+  orange: oranž
+  purple: lilla
+  pink: roosa
+  brown: pruun
+  gray: hall
+  cyan: tsüaansinine
+  magenta: magenta
+  gold: kuldne
+  silver: hõbedane
+  indigo: indigo
+  violet: violet
+sides:
+  top: ülemine
+  right: parem
+  front: esikülg
+  left: vasak
+  back: tagumine
+  bottom: alumine

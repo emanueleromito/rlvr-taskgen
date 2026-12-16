@@ -1,0 +1,105 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Slovenian draft has a typo in the English instruction: ''Provide you answer''
+      in the source is incorrectly translated as if it were correct; the Slovenian version correctly says
+      ''Odgovor podajte'', but the instruction about the answer format must reflect the exact corrected
+      version. However, the real issue is that the back-translation shows ''Reverse the order of words:
+      {words}'' while the original English says ''Reverse this list of words: {words}''. The Slovenian
+      ''Obrnite vrstni red besed'' matches well, but ''besed'' (words) lacks the sense of ''list'' which
+      is important for clarity. In context, though, it''s acceptable. More critically, the Slovenian instruction
+      says ''za vsako vejico sledi natanko en presledek'' (exactly one space after each comma), which
+      adds precision not in the original (''a space'' ≠ ''exactly one space''). This added precision changes
+      the instruction slightly and could be considered stricter than the original. Therefore, the Slovenian
+      version is not fully equivalent — it adds specificity about the space, which makes it machine-checked
+      format overly prescriptive compared to the original. Hence, not fully aligned.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Reši naslednjo nalogo.} two {Rešite naslednji nalogi.} few {Rešite naslednje
+      naloge.} other {Rešite naslednje naloge.}}
+
+
+      Podajte odgovor kot seznam besed, ločenih z vejico in presledkom.
+
+
+      Obrnite vrstni red tega seznama besed: {words}
+
+      '
+    to: 'Rešite naslednjo nalogo.
+
+
+      Odgovor podajte kot seznam besed, ločenih z vejico in presledkom.
+
+
+      Obrnite vrstni red tega seznama besed: {words}
+
+      '
+    reason: placeholders ['n', 'words'] != English ['words'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Rešite naslednjo nalogo.
+
+
+      Odgovor podajte kot seznam besed, ločenih z vejico in presledkom.
+
+
+      Obrnite vrstni red tega seznama besed: {words}
+
+      '
+    to: 'Rešite naslednjo nalogo.
+
+
+      Odgovor podajte kot seznam besed, ločenih z vejicami, pri čemer za vsako vejico sledi natanko en
+      presledek.
+
+
+      Obrnite vrstni red besed: {words}'
+    reason: '"Odgovor podajte kot seznam besed, ločenih z vejico in presledkom" implies that the comma
+      and space are part of the formatting instruction, but the required answer format is ''one space
+      after each comma'' — which is standard in Slovenian. However, the phrase ''z vejico in presledkom''
+      (with comma and space) is slightly ambiguous and could be misinterpreted as ''comma and then a space''
+      as a single unit, rather than ''comma-separated with one space after each comma''. More importantly,
+      the English source has a typo: ''Provide you answer'' should be ''Provide your answer''. The Slovenian
+      draft correctly uses ''Odgovor podajte'', which is natural and imperative. Still, the instruction
+      should precisely mirror the fixed machine-checked format. The bigger issue is in the back-translation:
+      ''Provide the answer'' is correct, but the Slovenian draft does not fully align because it says
+      ''seznam besed, ločenih z vejico in presledkom'' — this describes the format acceptably, but ''ločenih
+      z vejico in presledkom'' is not precise enough: it should emphasize that the list is comma-separated
+      with exactly one space after each comma. A more accurate phrasing would be ''ločenih z vejico, za
+      katero sledi en presledek'' or similar. Also, ''tega seznama besed'' refers to ''this list of words'',
+      but the placeholder {words} is inserted directly, which may cause case-agreement issues in Slovenian
+      (e.g., if the words are proper nouns or in different cases). In the example, ''alpha, beta, gamma''
+      are in the nominative and treated as indeclinable, so it''s acceptable. However, the phrase ''Obrnite
+      vrstni red tega seznama besed'' uses ''tega seznama besed'' (this list of words), but {words} is
+      inserted directly after the colon, making the sentence structure slightly awkward — it would be
+      better to say ''besedni vrstni red: {words}'' or rephrase to avoid agreement issues. Overall, the
+      meaning is clear, but the phrasing is not fully precise and slightly unnatural in structure.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Rešite naslednjo nalogo.
+
+
+  Odgovor podajte kot seznam besed, ločenih z vejicami, pri čemer za vsako vejico sledi natanko en presledek.
+
+
+  Obrnite vrstni red besed: {words}'

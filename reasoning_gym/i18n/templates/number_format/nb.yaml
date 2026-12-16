@@ -1,0 +1,95 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Din oppgave er å velge det største/minste tallet blant flere alternativer.
+
+
+      Du skal kun skrive tallet du har valgt.
+
+
+      Velg nå det {size} tallet blant følgende kandidater: {numbers}
+
+      '
+    to: 'Din oppgave er å velge det største eller minste tallet blant flere alternativer.
+
+
+      Du skal kun skrive tallet du har valgt.
+
+
+      Velg nå det {size} tallet blant følgende kandidater: {numbers}
+
+      '
+    reason: The phrase 'det største/minste tallet' in the first sentence uses a slash to present two options,
+      but Norwegian does not typically use slashes this way in running text; it is awkward and unnatural
+      in formal instruction. The instruction expects the student to handle both cases (largest and smallest),
+      but the phrasing should not use a slash. Furthermore, the placeholder {size} is inserted directly
+      into 'det {size} tallet', which will result in correct forms like 'det største tallet' or 'det minste
+      tallet' — that part is acceptable. However, the initial sentence with 'største/minste' mixes both
+      forms ungrammatically. Since the task description says the first sentence must name both 'largest/smallest'
+      and stay consistent, the slash makes it inconsistent and unidiomatic. A natural Norwegian formulation
+      would require rephrasing, e.g., using 'største eller minste' instead of a slash.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Din oppgave er å velge det største eller minste tallet blant flere alternativer.
+
+
+      Du skal kun skrive tallet du har valgt.
+
+
+      Velg nå det {size} tallet blant følgende kandidater: {numbers}
+
+      '
+    to: 'Din oppgave er å velge det {size} tallet blant flere alternativer.
+
+
+      Du skal kun skrive tallet du har valgt. Svaret skal være ett av kandidatene, skrevet med desimalpunktum
+      (komma i kandidatene er tusenskille).
+
+
+      Velg nå det {size} tallet blant følgende kandidater: {numbers}
+
+      '
+    reason: The Norwegian Bokmål draft uses 'det største eller minste tallet' in the first sentence, which
+      means 'the largest or smallest number', but the English source intends for the task to be either
+      picking the largest OR the smallest, as determined by the {size} placeholder. The draft incorrectly
+      presents it as a choice between largest and smallest, which changes the task. This inconsistency
+      remains in the examples, where {size} is correctly replaced with either 'største' or 'minste', but
+      the initial instruction still says 'største eller minste', leading to confusion. The instruction
+      must not present a choice if the task is to follow a specific directive (largest/smallest) given
+      by {size}.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Din oppgave er å velge det {size} tallet blant flere alternativer.
+
+
+  Du skal kun skrive tallet du har valgt. Svaret skal være ett av kandidatene, skrevet med desimalpunktum
+  (komma i kandidatene er tusenskille).
+
+
+  Velg nå det {size} tallet blant følgende kandidater: {numbers}
+
+  '
+size_largest: største
+size_smallest: minste

@@ -1,0 +1,100 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[0], question_templates[1],
+    question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nEkuazioak ebazterakoan, jarraitu ondoko jarraibideak:\n1. Eman erantzunak komaz banatutako\
+      \ hamartar balio gisa. Adibidez: \"-0.3773, 0.4005\"\n2. Erantzun zehatzak (adibidez, \"u = 2 +\
+      \ sqrt(4560)/172\" eta \"u = 2 - sqrt(4560)/172\") hamartar forman bihurtu azken erantzunean.\n\
+      3. Ekuazioa betetzen duten benetako baliorik ez badago, erantzuna hutsik utzi: \"\"\n4. Moldatu\
+      \ erantzuna emaitza kopuruaren arabera:\n   - {n, plural, one {# emaitza badago} other {# emaitza\
+      \ badaude}}: komaz banatutako hamartar balioak\n5. Biribildu hamartar balio guztiak 4 hamartar lekura\
+      \ (5. hamartar lekua 5 edo handiagoa bada, behera biribildu).\n"
+    to: "\nEkuazioak ebazterakoan, jarraitu ondoko jarraibideak:\n1. Eman erantzunak komaz banatutako\
+      \ hamartar balio gisa. Adibidez: \"-0.3773, 0.4005\"\n2. Erantzun zehatzak (adibidez, \"u = 2 +\
+      \ sqrt(4560)/172\" eta \"u = 2 - sqrt(4560)/172\") hamartar forman bihurtu azken erantzunean.\n\
+      3. Ekuazioa betetzen duten benetako baliorik ez badago, erantzuna hutsik utzi: \"\"\n4. Eman erantzuna\
+      \ emaitza kopuruaren arabera:\n   - Emaitza bakarra badago: hamartar zenbaki bakarra\n   - Bi emaitza\
+      \ badaude: bi hamartar zenbaki, komaz banatuta\n   - Hiru emaitza edo gehiago badaude: hamartar\
+      \ zenbaki guztiak, komaz banatuta\n5. Biribildu hamartar balio guztiak 4 hamartar lekura (5. hamartar\
+      \ lekua 5 edo handiagoa bada, behera biribildu).\n"
+    reason: placeholders ['n'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: '{variable} ekuazio honetan hartzen dituen benetako balio(ak) aurkitu: {polynomial_expanded}
+      = 0'
+    to: 'Ebatzi {variable} aldagaia ekuazio honetan: {polynomial_expanded} = 0, benetako balioetarako'
+    reason: '"{variable} ekuazio honetan hartzen dituen" incorrectly implies that the variable takes values
+      in the equation, which is unnatural and slightly ambiguous in Basque; the correct phrasing should
+      indicate solving for the variable. The back-translation is acceptable, but the structure "hartzen
+      dituen benetako balio(ak)" is awkward and not idiomatic in mathematical context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: '{variable} aldagaiaren benetako balioa(k) ebatzi: {polynomial_expanded} = 0'
+    to: Ebatzi {polynomial_expanded} = 0 ekuazioa, {variable} aldagaiaren benetako balioetarako
+    reason: '"balioa(k) ebatzi" is ungrammatical and incorrect; you solve equations, not values. The phrase
+      should be "ebatzi {variable}" or similar, not "{variable} aldagaiaren benetako balioa(k) ebatzi".
+      This misrepresents the action and is not natural Basque.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: '{variable} aldagaiaren benetako balio(ak) zehaztu, honako hau betetzen duena(k): {polynomial_expanded}
+      = 0'
+    to: Zehaztu {polynomial_expanded} = 0 ekuazioa betetzen duten {variable} aldagaiaren benetako balioak
+    reason: The relative clause "honako hau betetzen duena(k)" refers incorrectly to the values (balioak),
+      but the pronoun "honek" (this) has no clear antecedent. The structure is confusing and unnatural.
+      It should refer clearly to the variable satisfying the equation, not the values satisfying 'this'.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Ebatzi {variable} aldagaia ekuazio honetan: {polynomial_expanded} = 0, benetako balioetarako'
+    to: 'Bilatu {variable} aldagaiaren benetako balioak ekuazio honetan: {polynomial_expanded} = 0'
+    reason: 'The Basque draft ''Ebatzi {variable} aldagaia ekuazio honetan: {polynomial_expanded} = 0,
+      benetako balioetarako'' is unnatural and awkward. The structure ''Ebatzi X aldagaia ekuazio honetan''
+      (Solve the variable X in this equation) is not idiomatic in Basque. It should be something like
+      ''Ebatzi X aldagaiarentzat...'' or ''Bilatu X-ren balio errealak...''. Also, the placement of ''benetako
+      balioetarako'' at the end makes the sentence unclear. The back-translation shows a meaning shift:
+      ''Solve for {variable}'' becomes ''Solve {variable} in this equation'', which is less precise. The
+      examples confirm the awkward phrasing when instantiated.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Bilatu {variable} aldagaiaren benetako balioak ekuazio honetan: {polynomial_expanded} = 0'
+- Ebatzi {polynomial_expanded} = 0 ekuazioa, {variable} aldagaiaren benetako balioetarako
+- Zehaztu {polynomial_expanded} = 0 ekuazioa betetzen duten {variable} aldagaiaren benetako balioak
+- 'Ebatzi polinomio-ekuazioa {variable} aldagaiaren benetako balioetarako:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nEkuazioak ebazterakoan, jarraitu ondoko jarraibideak:\n1. Eman erantzunak komaz\
+  \ banatutako hamartar balio gisa. Adibidez: \"-0.3773, 0.4005\"\n2. Erantzun zehatzak (adibidez, \"\
+  u = 2 + sqrt(4560)/172\" eta \"u = 2 - sqrt(4560)/172\") hamartar forman bihurtu azken erantzunean.\n\
+  3. Ekuazioa betetzen duten benetako baliorik ez badago, erantzuna hutsik utzi: \"\"\n4. Eman erantzuna\
+  \ emaitza kopuruaren arabera:\n   - Emaitza bakarra badago: hamartar zenbaki bakarra\n   - Bi emaitza\
+  \ badaude: bi hamartar zenbaki, komaz banatuta\n   - Hiru emaitza edo gehiago badaude: hamartar zenbaki\
+  \ guztiak, komaz banatuta\n5. Biribildu hamartar balio guztiak 4 hamartar lekura (5. hamartar lekua\
+  \ 5 edo handiagoa bada, behera biribildu).\n"

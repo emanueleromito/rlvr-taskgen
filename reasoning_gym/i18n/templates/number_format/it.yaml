@@ -1,0 +1,102 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase "il numero di interesse" is unnatural and imprecise in this context.
+      A more natural Italian expression would be "il numero richiesto" or simply "il numero". The back-translation
+      uses "the number of interest", which is not idiomatic in English either, suggesting a calque that
+      doesn't fit either language well. Additionally, "individuare" is acceptable but slightly more formal
+      than needed; "scegliere" or "trovare" would be more common in instructional contexts. However, the
+      main issue is "di interesse", which does not clearly convey "the one that meets the criterion (largest/smallest)"
+      and may confuse students.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Il tuo compito è individuare il numero più grande/più piccolo tra diverse opzioni.
+
+
+      Il tuo output deve essere solo il numero richiesto.
+
+
+      Ora, individua il numero {size} tra i seguenti candidati: {numbers}
+
+
+      Ricorda che la risposta è uno dei numeri elencati, scritto con il punto decimale (le virgole nei
+      numeri sono separatori delle migliaia).
+
+      '
+    to: 'Il tuo compito è individuare il numero più grande/più piccolo tra diverse opzioni.
+
+
+      L''output deve essere solo il numero di interesse.
+
+
+      Ora, individua il {size} tra i seguenti candidati: {numbers}
+
+      '
+    reason: The Italian draft adds an extra sentence 'Ricorda che la risposta è uno dei numeri elencati...'
+      which is not present in the English source and adds instructional content not in the original. This
+      changes the task by providing additional guidance not in the source, violating the requirement that
+      nothing be added or lost.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Il tuo compito è individuare il numero più grande/più piccolo tra diverse opzioni.
+
+
+      L''output deve essere solo il numero di interesse.
+
+
+      Ora, individua il {size} tra i seguenti candidati: {numbers}
+
+      '
+    to: 'Il tuo compito è individuare il numero più grande/più piccolo tra diverse opzioni.
+
+
+      Il risultato deve essere solo il numero di interesse.
+
+
+      Ora, individua il numero {size} tra i seguenti candidati: {numbers}
+
+      '
+    reason: 'The phrase ''il {size}'' in ''individua il {size} tra i seguenti candidati'' is incorrect
+      because {size} is replaced by ''più grande'' or ''più piccolo'', yielding ''il più grande'' or ''il
+      più piccolo''. However, in Italian, when referring back to ''numero'', it is more natural and grammatically
+      precise to include the noun ''numero'' for clarity and agreement, especially since the instruction
+      specifies that the output must be ''only the number''. Omitting ''numero'' makes the sentence ambiguous
+      and slightly unnatural in a formal instructional context. Furthermore, the initial sentence mentions
+      ''il numero più grande/più piccolo'', so consistency requires repeating ''numero'' in the final
+      sentence. The examples confirm this: ''il più grande'' without ''numero'' sounds incomplete. Correct
+      form should be ''il numero più grande/più piccolo''. Additionally, ''L''output deve essere'' is
+      an unnatural mix of Italian and English; ''output'' should be replaced with ''l''uscita'' or rephrased
+      to ''Il risultato deve essere'' for natural, correct register.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Il tuo compito è individuare il numero più grande/più piccolo tra diverse opzioni.
+
+
+  Il risultato deve essere solo il numero di interesse.
+
+
+  Ora, individua il numero {size} tra i seguenti candidati: {numbers}
+
+  '
+size_largest: più grande
+size_smallest: più piccolo

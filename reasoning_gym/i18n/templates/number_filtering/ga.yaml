@@ -1,0 +1,85 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_keep_larger, question_keep_smaller, question_remove_larger,
+    question_remove_smaller.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_keep_larger
+    from: 'Coinnigh na huimhreacha go léir atá níos mó ná {filter_value} sa liosta seo: {numbers}
+
+      Tabhair an liosta nua sa bhformáid chéanna.'
+    to: 'Coinnigh na huimhreacha go léir atá níos mó ná {filter_value} sa liosta seo: {numbers}
+
+      Tabhair an liosta nua san fhormáid chéanna.'
+    reason: 'The word ''bhformáid'' is a misspelling of ''bhformáid'' should be ''formáid'' (with a single
+      ''h''), and ''sa bhformáid chéanna'' incorrectly uses the defective form; it should be ''i bhformáid
+      chéanna'' or ''san fhormáid céanna''. The mutation is incorrect: ''formáid'' is masculine, so ''sa''
+      + ''formáid'' → ''san fhormáid'', not *''sa bhformáid''. This error appears in all entries.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_keep_smaller
+    from: 'Coinnigh na huimhreacha go léir atá níos lú ná {filter_value} sa liosta seo: {numbers}
+
+      Tabhair an liosta nua sa bhformáid chéanna.'
+    to: 'Coinnigh na huimhreacha go léir atá níos lú ná {filter_value} sa liosta seo: {numbers}
+
+      Tabhair an liosta nua san fhormáid chéanna.'
+    reason: 'Same issue: ''sa bhformáid chéanna'' → incorrect mutation. Should be ''san fhormáid chéanna''.
+      The word ''bhformáid'' is not valid Irish.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_remove_larger
+    from: 'Bain na huimhreacha go léir atá níos mó ná {filter_value} ón liosta seo: {numbers}
+
+      Tabhair an liosta nua sa bhformáid chéanna.'
+    to: 'Bain na huimhreacha go léir atá níos mó ná {filter_value} ón liosta seo: {numbers}
+
+      Tabhair an liosta nua san fhormáid chéanna.'
+    reason: Again, 'sa bhformáid chéanna' is incorrect. The correct form is 'san fhormáid chéanna'. The
+      mutation error persists.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_remove_smaller
+    from: 'Bain na huimhreacha go léir atá níos lú ná {filter_value} ón liosta seo: {numbers}
+
+      Tabhair an liosta nua sa bhformáid chéanna.'
+    to: 'Bain na huimhreacha go léir atá níos lú ná {filter_value} ón liosta seo: {numbers}
+
+      Tabhair an liosta nua san fhormáid chéanna.'
+    reason: 'Same error: ''sa bhformáid chéanna'' is ungrammatical. Should be ''san fhormáid chéanna''.
+      The spelling ''bhformáid'' results from incorrect lenition and should be corrected to ''fhormáid''
+      after ''an''. All instances have this flaw.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_keep_larger: 'Coinnigh na huimhreacha go léir atá níos mó ná {filter_value} sa liosta seo: {numbers}
+
+  Tabhair an liosta nua san fhormáid chéanna.'
+question_keep_smaller: 'Coinnigh na huimhreacha go léir atá níos lú ná {filter_value} sa liosta seo: {numbers}
+
+  Tabhair an liosta nua san fhormáid chéanna.'
+question_remove_larger: 'Bain na huimhreacha go léir atá níos mó ná {filter_value} ón liosta seo: {numbers}
+
+  Tabhair an liosta nua san fhormáid chéanna.'
+question_remove_smaller: 'Bain na huimhreacha go léir atá níos lú ná {filter_value} ón liosta seo: {numbers}
+
+  Tabhair an liosta nua san fhormáid chéanna.'

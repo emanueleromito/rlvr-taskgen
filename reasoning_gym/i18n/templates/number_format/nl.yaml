@@ -1,0 +1,76 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template, size_largest, size_smallest.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: size_largest
+    from: '{size, plural, one {grootste} other {grootste}}'
+    to: grootste
+    reason: placeholders ['size'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: size_smallest
+    from: '{size, plural, one {kleinste} other {kleinste}}'
+    to: kleinste
+    reason: placeholders ['size'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Je opdracht is om uit verschillende opties het grootste/kleinste getal te kiezen.
+
+
+      Je uitvoer moet alleen het gevraagde getal zijn.
+
+
+      Kies nu het {size} getal uit de volgende kandidaten: {numbers}
+
+      Geef het antwoord als één van de kandidaten, geschreven met een decimaalpunt (de komma''s in de
+      kandidaten zijn duizendtallen).
+
+      '
+    to: 'Je taak is om het grootste/kleinste getal uit verschillende opties te kiezen.
+
+
+      Je uitvoer moet alleen het betreffende getal zijn.
+
+
+      Kies nu het {size} getal uit de volgende kandidaten: {numbers}
+
+      '
+    reason: 'The Dutch draft adds instructions not present in the English source: ''Geef het antwoord
+      als één van de kandidaten, geschreven met een decimaalpunt (de komma''s in de kandidaten zijn duizendtallen).''
+      This information is missing in the English source and therefore changes the task by adding explicit
+      formatting instructions. Since the instruction must match the English source exactly in content
+      and the Dutch version introduces new requirements, the meaning is not the same.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Je taak is om het grootste/kleinste getal uit verschillende opties te kiezen.
+
+
+  Je uitvoer moet alleen het betreffende getal zijn.
+
+
+  Kies nu het {size} getal uit de volgende kandidaten: {numbers}
+
+  '
+size_largest: grootste
+size_smallest: kleinste

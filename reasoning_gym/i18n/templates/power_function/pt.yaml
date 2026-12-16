@@ -1,0 +1,99 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'com ponto decimal e o marcador de expoente 'e' em ASCII' adds information
+      not present in the English source, which only requires the answer to be in 'e' notation with a decimal
+      point implicitly understood. The English source does not mention ASCII or the decimal point explicitly
+      in the instruction, only in the example format. Including 'ponto decimal' and 'em ASCII' is redundant
+      and alters the brevity and tone of the original. Additionally, 'algarismos significativos corretos'
+      slightly misrepresents 'correct to 3 significant figures', where 'correct' refers to precision,
+      not accuracy or correctness of digits. A more natural and faithful phrasing would be 'com 3 algarismos
+      significativos' without 'corretos'.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'A tua tarefa é calcular uma exponenciação de um número.
+
+
+      Calcula {base}^{exponent}. Apresenta a resposta final com 3 algarismos significativos.
+
+      Fornece a resposta em notação científica, utilizando a notação ''e'' (por exemplo, 1.23e+4), com
+      ponto decimal.
+
+      '
+    to: 'A tua tarefa é calcular uma exponenciação de um número.
+
+
+      Calcula {base}^{exponent}. Apresenta a resposta final com 3 algarismos significativos.
+
+      Fornece a resposta em notação científica, utilizando a notação ''e'' (por exemplo, 1.23e+4).
+
+      '
+    reason: The phrase 'com ponto decimal' is redundant and awkward because 'notação científica' with
+      'e' already implies a decimal point; adding 'com ponto decimal' may confuse the reader and is not
+      natural in Portuguese. The instruction should not emphasize the decimal point unnecessarily, as
+      it is part of standard scientific notation. Furthermore, the English source does not explicitly
+      mention 'decimal point' in the scientific notation instruction, only the example shows it. Thus,
+      adding 'com ponto decimal' introduces extra detail not in the original, potentially altering the
+      clarity and intent.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'A tua tarefa é calcular uma exponenciação de um número.
+
+
+      Calcula {base}^{exponent}. Apresenta a resposta final com 3 algarismos significativos.
+
+      Fornece a resposta em notação científica, utilizando a notação ''e'' (por exemplo, 1.23e+4).
+
+      '
+    to: 'A tua tarefa é calcular uma exponenciação de um número.
+
+
+      Calcula {base}^{exponent}. Apresenta a resposta final com 3 algarismos significativos corretos.
+
+      Fornece a resposta em notação científica, utilizando a notação ''e'' (exemplo: 1.23e+4), com ponto
+      decimal e o marcador de expoente ''e'' em ASCII.
+
+      '
+    reason: The Portuguese draft uses 'algarismos significativos' which back-translates to 'significant
+      digits' rather than 'significant figures', a less standard term in this context; while understandable,
+      'algarismos significativos' is less common and slightly unnatural in European Portuguese, where
+      'algarismos significativos' might be used but 'casa decimais' or 'casas significativas' would be
+      more typical. More importantly, the instruction says 'com 3 algarismos significativos', but the
+      original requires the result to be *correct to 3 significant figures*, which is a specific precision
+      instruction. The phrase 'com 3 algarismos significativos' is ambiguous — it could mean 'display
+      3 digits' without implying rounding or correctness. This risks imprecision. Additionally, the example
+      uses '1.23e+4' which has 3 significant figures, but the Portuguese does not explicitly state that
+      the answer must be *rounded* or *given to* 3 significant figures, weakening fidelity. The phrase
+      'Apresenta a resposta final com 3 algarismos significativos' should be 'com 3 algarismos significativos
+      corretos' or 'com 3 algarismos significativos de precisão' to match the original intent.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'A tua tarefa é calcular uma exponenciação de um número.
+
+
+  Calcula {base}^{exponent}. Apresenta a resposta final com 3 algarismos significativos corretos.
+
+  Fornece a resposta em notação científica, utilizando a notação ''e'' (exemplo: 1.23e+4), com ponto decimal
+  e o marcador de expoente ''e'' em ASCII.
+
+  '

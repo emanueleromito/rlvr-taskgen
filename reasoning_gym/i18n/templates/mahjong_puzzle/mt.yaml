@@ -1,0 +1,287 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    article_a: The Maltese word 'a' is not a valid Maltese word for the indefinite article; in Maltese,
+      the indefinite article for masculine nouns is 'a' (used in English contexts) but in natural Maltese,
+      it should be 'kart' or 'karta' without an article, or use 'karta waħda'. However, since the specification
+      allows article_a/article_an to be placeholders and may be harmless words or empty, but here 'a'
+      is used as-is, which is unnatural in Maltese. The back-translation shows 'a', which is English,
+      not Maltese. The Maltese draft should not use the English word 'a' if it's meant to be part of a
+      natural Maltese sentence. Thus, using 'a' as a standalone article in Maltese text is incorrect and
+      unnatural.
+    article_an: The Maltese word 'n' is not a valid standalone article; it is a contraction of 'an' (as
+      in 'an apple') but in Maltese, the correct form before vowels would be 'n' only in specific phonetic
+      contexts (e.g., 'n'arċ' for 'an arch'), but as a standalone placeholder, 'n' is not a word. In natural
+      Maltese, one would say 'karta waħda' or simply omit the article. Using 'n' as a direct translation
+      of 'an' is incorrect and unnatural in Maltese. The back-translation shows 'n', which is not a word
+      in English or Maltese in this context. Thus, 'n' is not a valid Maltese article and renders the
+      phrase unnatural.
+    question_template: 'The phrase ''ir-riżultat għandu jkun wieħed minn dawn: Peng, Chi, jew Pass (mingħajr
+      tikeżżimi)'' incorrectly translates ''without quotes'' as ''mingħajr tikeżżimi'' (without explanations),
+      which is a serious error in meaning. The instruction must specify that the output should be exactly
+      one of the three words without quotation marks, not without explanations. This changes the task
+      significantly. Additionally, ''tikeżżimi'' means ''explanations'' or ''justifications'', not ''quotes''.
+      This miscommunication could lead the solver to believe they must not explain their answer, rather
+      than not using quotation marks. Also, the use of English words ''Peng'', ''Chi'', ''Pass'' without
+      Maltese translation is correct per instructions, but the surrounding instruction is flawed. Furthermore,
+      in the example, the operations use English articles ''a'' and ''an'' (e.g., ''Add a H card''), but
+      the Maltese template uses {add_article} which should be replaced by ''a'' or ''n'', but in the example
+      it''s rendered in English, which breaks consistency. The Maltese version should either integrate
+      the Maltese articles properly or omit them as per language rules, but not mix English into the Maltese
+      text.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: article_a, article_an, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_a
+    from: ''
+    to: karta
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_an
+    from: ''
+    to: karta
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Hemm diversi karti bil-ittri, u r-regoli tal-logħba huma dawn:
+
+      1. Fl-istadju inizjali, hemm 13 karta.
+
+      2. Kull darba, tiġi miżjuda karta ġdida, u jiġi determinat riżultat. Imbagħad, tiġi tneħħija karta.
+
+      3. Meta hemm żewġ karti identiċi f’idek, u l-karta ġdida miżjuda hija l-istess ta’ dawn iż-żewġ,
+      ir-riżultat jiġi determinat bħala "Peng".
+
+      4. Jekk hemm żewġ karti f’idek li mal-karta ġdida jistgħu jiffurmaw sequenza ta’ ittri konsekutivi,
+      ir-riżultat jiġi determinat bħala "Chi". Eżempju: ABC, BCD, CDE, eċċ.
+
+      5. Jekk il-karta ġdida ma taqbidx il-kundizzjonijiet ta’ 3 u 4, ir-riżultat jiġi determinat bħala
+      "Pass".
+
+      6. "Peng" għandu prijorità fuq "Chi".
+
+      7. Il-karta li tiġi tneħħija ma taħlix effett fuq id-determinazzjoni tar-riżultat tar-round attwali.
+
+
+      L-output tiegħek għandu jkun wieħed minn dawn: Peng, Chi, jew Pass (minn barra l-ewwel u l-aħħar).
+
+
+      Issa, għall-karti inizjali {cards}, x’inhi r-riżultat wara li ssir dan l-ammont ta’ roundijiet:
+
+      {operations}
+
+      '
+    to: 'Hemm diversi karti bil-ittri, u r-regoli tal-logħba huma dawn:
+
+      1. Fl-istadju inizjali, hemm 13 karta.
+
+      2. Kull darba, tiġi miżjuda karta ġdida, u jiġi determinat riżultat. Imbagħad, tiġi tneħħija karta.
+
+      3. Meta hemm żewġ karti identiċi f’idek, u l-karta ġdida miżjuda hija l-istess ta’ dawn iż-żewġ,
+      ir-riżultat jiġi determinat bħala Peng.
+
+      4. Jekk hemm żewġ karti f’idek li mal-karta ġdida jistgħu jiffurmaw sequenza ta’ ittri konsekutivi,
+      ir-riżultat jiġi determinat bħala Chi. Eżempju: ABC, BCD, CDE, eċċ.
+
+      5. Jekk il-karta ġdida ma taqbidx il-kundizzjonijiet ta’ 3 u 4, ir-riżultat jiġi determinat bħala
+      Pass.
+
+      6. Peng għandu prijorità fuq Chi.
+
+      7. Il-karta li tiġi tneħħija ma taħlix effett fuq id-determinazzjoni tar-riżultat tar-round attwali.
+
+
+      Ir-riżultat għandu jkun wieħed minn dawn: Peng, Chi, jew Pass (minn mingħajr tikeżżiemi).
+
+
+      Issa, għall-karti inizjali {cards}, x’inhi r-riżultat wara li ssir dan l-ammont ta’ rounds:
+
+      {operations}
+
+      '
+    reason: 'The phrase "minn barra l-ewwel u l-aħħar" in the sentence "L-output tiegħek għandu jkun wieħed
+      minn dawn: Peng, Chi, jew Pass (minn barra l-ewwel u l-aħħar)." is incorrect and unnatural. It appears
+      to be a mistranslation of ''without quotes'', but instead says something like ''excluding the first
+      and last'', which changes the meaning. This could confuse the solver about what output is expected.
+      The instruction must clearly state that the answer should be one of the three words without using
+      quotes, but here it wrongly suggests excluding letters or positions. Additionally, ''roundijiet''
+      is a non-standard word; ''rounds'' is typically left untranslated or rendered as ''rounds'' in Maltese
+      context, but ''roundijiet'' sounds like an awkward Anglicism. However, the main issue is the erroneous
+      clarification in parentheses.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: 'Round {round}: Żid {add_article} karta {add} u neħħi {remove_article} karta {remove}.'
+    to: 'Round {round}: Żid il-karta {add} u neħħi l-karta {remove}.'
+    reason: The Maltese template 'Żid {add_article} karta {add}' places the article before 'karta', but
+      the placeholder {add_article} is intended to represent 'a' or 'an' in English, which depend on the
+      following word (the letter name). In Maltese, articles do not change based on the following consonant
+      or vowel in this way, but the structure must still allow for correct English article placement if
+      back-translated. However, the real issue is that the Maltese sentence structure forces {add_article}
+      to be interpreted as a Maltese article, but Maltese does not use 'a/an' like English. The correct
+      approach is to omit articles entirely in Maltese, as per instructions, but the current draft includes
+      {add_article} and {remove_article} as if they were meaningful in Maltese, which they are not. Since
+      the specification allows leaving the article slots out, including them here is incorrect and misleading.
+      The template should not include {add_article} and {remove_article} at all in Maltese.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: round_template
+    from: 'Round {round}: Żid il-karta {add} u neħħi l-karta {remove}.'
+    to: 'Round {round}: Żid {add_article} karta {add} u neħħi {remove_article} karta {remove}.'
+    reason: placeholders ['add', 'remove', 'round'] != English ['add', 'add_article', 'remove', 'remove_article',
+      'round'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: article_a
+    from: karta
+    to: a
+    reason: The Maltese word 'karta' means 'card', not the article 'a'. The placeholder {add_article}
+      should produce the equivalent of 'a' or 'an' based on the following letter. Using 'karta' here is
+      incorrect because it translates the noun, not the article. This misrepresents the function of the
+      template slot. The article must be separate from the noun to allow proper grammatical construction
+      when inserted into sentences like 'Add a H card'. In Maltese, the correct indefinite article for
+      'a' is 'a' or 'n', depending on the following word's initial sound (e.g., 'a H' would need 'a' or
+      'n' before 'H', pronounced 'hā'). Using 'karta' in both article_a and article_an slots leads to
+      ungrammatical phrases such as 'Add karta H card'.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: article_an
+    from: karta
+    to: n
+    reason: 'Same issue as article_a: ''karta'' is not an article but a noun. It incorrectly replaces
+      the article slot with the word for ''card'', which breaks the template logic. The article_an slot
+      must provide a word like ''n'' (used before vowels in Maltese, though not always applied strictly
+      like English ''an''), but not the noun itself. Using ''karta'' here results in ungrammatical constructions
+      when used in round descriptions.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Hemm diversi karti bil-ittri, u r-regoli tal-logħba huma dawn:
+
+      1. Fl-istadju inizjali, hemm 13 karta.
+
+      2. Kull darba, tiġi miżjuda karta ġdida, u jiġi determinat riżultat. Imbagħad, tiġi tneħħija karta.
+
+      3. Meta hemm żewġ karti identiċi f’idek, u l-karta ġdida miżjuda hija l-istess ta’ dawn iż-żewġ,
+      ir-riżultat jiġi determinat bħala Peng.
+
+      4. Jekk hemm żewġ karti f’idek li mal-karta ġdida jistgħu jiffurmaw sequenza ta’ ittri konsekutivi,
+      ir-riżultat jiġi determinat bħala Chi. Eżempju: ABC, BCD, CDE, eċċ.
+
+      5. Jekk il-karta ġdida ma taqbidx il-kundizzjonijiet ta’ 3 u 4, ir-riżultat jiġi determinat bħala
+      Pass.
+
+      6. Peng għandu prijorità fuq Chi.
+
+      7. Il-karta li tiġi tneħħija ma taħlix effett fuq id-determinazzjoni tar-riżultat tar-round attwali.
+
+
+      Ir-riżultat għandu jkun wieħed minn dawn: Peng, Chi, jew Pass (minn mingħajr tikeżżiemi).
+
+
+      Issa, għall-karti inizjali {cards}, x’inhi r-riżultat wara li ssir dan l-ammont ta’ rounds:
+
+      {operations}
+
+      '
+    to: 'Hemm diversi karti bil-ittri, u r-regoli tal-logħba huma dawn:
+
+      1. Fl-istadju inizjali, hemm 13 karta.
+
+      2. Kull darba, tiġi miżjuda karta ġdida, u jiġi determinat riżultat. Imbagħad, tiġi tneħħija karta.
+
+      3. Meta hemm żewġ karti identiċi f’idek, u l-karta ġdida miżjuda hija l-istess ta’ dawn iż-żewġ,
+      ir-riżultat jiġi determinat bħala Peng.
+
+      4. Jekk hemm żewġ karti f’idek li mal-karta ġdida jistgħu jiffurmaw sequenza ta’ ittri konsekutivi,
+      ir-riżultat jiġi determinat bħala Chi. Eżempju: ABC, BCD, CDE, eċċ.
+
+      5. Jekk il-karta ġdida ma taqbidx il-kundizzjonijiet ta’ 3 u 4, ir-riżultat jiġi determinat bħala
+      Pass.
+
+      6. Peng għandu prijorità fuq Chi.
+
+      7. Il-karta li tiġi tneħħija ma taħlix effett fuq id-determinazzjoni tar-riżultat tar-round attwali.
+
+
+      Ir-riżultat għandu jkun wieħed minn dawn: Peng, Chi, jew Pass (mingħajr tikeżżimi).
+
+
+      Issa, għall-karti inizjali {cards}, x’inhi r-riżultat wara li jkunu saru dawn ir-rounds:
+
+      {operations}
+
+      '
+    reason: 'The phrase ''minn mingħajr tikeżżiemi'' in the instruction ''Ir-riżultat għandu jkun wieħed
+      minn dawn: Peng, Chi, jew Pass (minn mingħajr tikeżżiemi)'' is a back-translation artifact and ungrammatical
+      in Maltese. The correct phrasing should be ''mingħajr tikeżżimi'' (without quotes) or ''mingħajr
+      virgoli għall-quotation'' but ''minn mingħajr tikeżżiemi'' is nonsensical. Additionally, ''ammont
+      ta’ rounds'' is unnatural Maltese; ''ammont'' means ''amount'', which is inappropriate here. It
+      should be ''rounds'' or ''rounds mogħtija'' or ''dawn ir-rounds''. Also, ''x’inhi r-riżultat wara
+      li ssir dan l-ammont ta’ rounds'' translates awkwardly as ''what is the result after this amount
+      of rounds is done'' — ''ammont'' should be replaced with ''numru'' or simply ''dawn ir-rounds''.
+      Furthermore, the instruction says ''ir-riżultat'' (the result) singular, but multiple rounds are
+      performed — implying multiple results — yet the task expects one final output. This could be acceptable
+      if interpreted as the result of the last round, but the phrasing ''warra li ssir dan l-ammont ta’
+      rounds'' suggests cumulative effect, which is ambiguous. The original English asks for ''the result
+      at the end of performing the following rounds'', which implies the final round''s result, but the
+      Maltese phrasing is unclear. Also, in the example, ''Add a H card'' becomes ''Add a H card'' — but
+      with article_a = ''karta'', it would become ''Add karta H card'', which is clearly wrong. Thus,
+      due to article misuse and ungrammatical/nonsensical phrases, the template fails.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 3
+question_template: 'Hemm diversi karti bil-ittri, u r-regoli tal-logħba huma dawn:
+
+  1. Fl-istadju inizjali, hemm 13 karta.
+
+  2. Kull darba, tiġi miżjuda karta ġdida, u jiġi determinat riżultat. Imbagħad, tiġi tneħħija karta.
+
+  3. Meta hemm żewġ karti identiċi f’idek, u l-karta ġdida miżjuda hija l-istess ta’ dawn iż-żewġ, ir-riżultat
+  jiġi determinat bħala Peng.
+
+  4. Jekk hemm żewġ karti f’idek li mal-karta ġdida jistgħu jiffurmaw sequenza ta’ ittri konsekutivi,
+  ir-riżultat jiġi determinat bħala Chi. Eżempju: ABC, BCD, CDE, eċċ.
+
+  5. Jekk il-karta ġdida ma taqbidx il-kundizzjonijiet ta’ 3 u 4, ir-riżultat jiġi determinat bħala Pass.
+
+  6. Peng għandu prijorità fuq Chi.
+
+  7. Il-karta li tiġi tneħħija ma taħlix effett fuq id-determinazzjoni tar-riżultat tar-round attwali.
+
+
+  Ir-riżultat għandu jkun wieħed minn dawn: Peng, Chi, jew Pass (mingħajr tikeżżimi).
+
+
+  Issa, għall-karti inizjali {cards}, x’inhi r-riżultat wara li jkunu saru dawn ir-rounds:
+
+  {operations}
+
+  '
+round_template: 'Round {round}: Żid {add_article} karta {add} u neħħi {remove_article} karta {remove}.'
+article_a: a
+article_an: n

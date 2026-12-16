@@ -1,0 +1,312 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    animal_one.starfish: The back-translation shows 'starfishes', which is nonstandard in English; however,
+      the Danish 'søstjerner' is correct plural. The issue is minor, but 'søstjerne' is typically invariant
+      in Danish like English 'deer', so using plural 'søstjerner' may be seen as incorrect. The correct
+      form should be 'søstjerne' for both singular and plural, similar to 'får' and 'rådyr'. Therefore,
+      the pluralization is unnatural for this animal in Danish.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: animal_one.chicken, animal_one.cricket, animal_one.deer, animal_one.human,
+    animal_one.praying mantis, animal_one.sheep, animal_one.starfish, animal_other.cow, animal_other.cricket,
+    animal_other.praying mantis.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.chicken
+    from: '{count} {count, plural, one {kylling} other {kylling}}'
+    to: '{count} kylling'
+    reason: The plural block {count, plural, one {kylling} other {kylling}} is redundant and unnatural
+      in Danish; it always outputs 'kylling' regardless of count. Should be simply '{count} kylling'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.human
+    from: '{count} {count, plural, one {menneske} other {menneske}}'
+    to: '{count} menneske'
+    reason: The plural block {count, plural, one {menneske} other {menneske}} is redundant and unnatural;
+      it always outputs 'menneske'. Should be simply '{count} menneske'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.deer
+    from: '{count} {count, plural, one {rådyr} other {rådyr}}'
+    to: '{count} rådyr'
+    reason: The plural block {count, plural, one {rådyr} other {rådyr}} is redundant; it always outputs
+      'rådyr'. Should be simply '{count} rådyr'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.sheep
+    from: '{count} {count, plural, one {får} other {får}}'
+    to: '{count} får'
+    reason: The plural block {count, plural, one {får} other {får}} is redundant; Danish 'får' is invariant
+      for number, but the construct is unnecessarily complex. Should be simply '{count} får'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.cricket
+    from: '{count} fårekylling'
+    to: '{count} græshoppe'
+    reason: '''fårekylling'' means ''poussin'' or ''young chicken'', not ''cricket'' (the insect). This
+      is a wrong translation.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.praying mantis
+    from: '{count} knæler'
+    to: '{count} mariekonge'
+    reason: '''knæler'' is not a standard Danish word for ''praying mantis''. The correct term is ''mariekonge''
+      or ''bønnepræst''. ''Knæler'' is misleading or incorrect.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.cricket
+    from: '{count} fårekyllinger'
+    to: '{count} græshopper'
+    reason: '''fårekyllinger'' means ''young chickens'', not ''crickets''. This is a wrong translation.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.praying mantis
+    from: '{count} knælere'
+    to: '{count} mariekonger'
+    reason: '''knælere'' is not the correct Danish word for ''praying mantises''. The correct term is
+      ''mariekonger'' or ''bønnepræster''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.chicken
+    from: '{count} kylling'
+    to: '{count, plural, one {# kylling} other {# kyllinger}}'
+    reason: The word 'kylling' is singular; Danish requires plural form for counts greater than 1. Example
+      '12 kylling' is ungrammatical; should be '12 kyllinger'.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.human
+    from: '{count} menneske'
+    to: '{count, plural, one {# menneske} other {# mennesker}}'
+    reason: The word 'menneske' is singular; should be plural 'mennesker' when count > 1. Example '12
+      menneske' is ungrammatical.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.deer
+    from: '{count} rådyr'
+    to: '{count, plural, one {# rådyr} other {# rådyr}}'
+    reason: 'The word ''rådyr'' is invariable in number in Danish, but it is treated as a common gender
+      noun; however, the plural form ''rådyr'' is correct, but the construction ''{count} rådyr'' for
+      count=1 is acceptable, but for higher counts it should still be ''rådyr'' (same form). However,
+      the example ''12 rådyr'' is correct, but the lack of plural marking might be acceptable. But since
+      the language expects no change, and ''rådyr'' is correct for both, this is acceptable. BUT: the
+      issue is that the singular form is used in the template, and no plural block is provided, while
+      count can be >1. So it must use a plural block to be correct. Currently, ''12 rådyr'' is correct,
+      but the template does not use a plural block, so it will always output ''rådyr'' regardless — which
+      is correct. So actually, it''s okay. However, the key point: ''rådyr'' is the same in singular and
+      plural, so no plural block is needed. So this is acceptable. But wait — the instruction says: ''write
+      each entry with a plural block... so the form agrees with {count}''. Since the form does not change,
+      it''s acceptable without a block? But the instruction requires the plural block to be present. Since
+      it''s not used, and the form is always correct, but the requirement is to use a plural block — but
+      the key ''animal_one'' implies only used when count=1. Ah! Important: ''animal_one'' is only used
+      when count is exactly 1. So for count=1, ''1 rådyr'' is correct. For count>1, ''animal_other'' would
+      be used. But there is no ''animal_other.deer''. So this is a problem. But the task is only to check
+      the given keys. The key ''animal_one.deer'' is only used when count=1, so ''1 rådyr'' is correct.
+      But what if the list has 12 deer? Then ''animal_other.deer'' would be needed, but it''s not defined.
+      But that''s outside the scope. For this key, since it''s only used when count=1, ''{count} rådyr''
+      is correct. So it''s acceptable. But the example includes ''12 rådyr'' — which suggests it''s being
+      used for count=12, which contradicts the use of ''animal_one''. So the example is invalid for this
+      key. But the example is provided as a value, so it must be grammatical. ''12 rådyr'' is grammatical,
+      but the template is for ''animal_one'', which should only be used for count=1. But the example shows
+      count=12, which is inconsistent with the key name. However, the task is to check the wording and
+      grammar, not the logic of when it''s used. The template is used only when count=1, so the example
+      ''12 rådyr'' should not be generated from this key. But it''s listed as an example, so we must assume
+      it''s a test of the template with count=12. That would be incorrect usage. But the instruction says:
+      ''examples: the draft with real values put in place of the placeholders''. So if the example shows
+      ''12 rådyr'', it means the template was used with count=12. But since this is ''animal_one'', it
+      should not be. But for the purpose of checking the Danish, we must check if the output is grammatical.
+      ''12 rådyr'' is grammatical. But the template ''{count} rådyr'' with count=12 produces ''12 rådyr'',
+      which is correct. But the issue is that this key is for ''animal_one'', so it should only be used
+      when count=1. But the example includes count=12, which suggests the template is being used incorrectly.
+      But again, we are only to check the language. So for count=1: ''1 rådyr'' — correct. For count=12:
+      if this template were used, ''12 rådyr'' — still correct. So the Danish is correct. But the key
+      is ''animal_one'', so it should have a plural block? No, because it''s only for count=1. So no plural
+      needed. So it''s acceptable. But wait, the instruction says: ''write each entry with a plural block
+      (see Plural blocks) so the form agrees with {count}''. This is a requirement. Even for ''animal_one'',
+      if the count can be more than 1, but the key is only used for count=1, then no plural block is needed.
+      But the instruction says ''each entry'' must have a plural block. So even if the count is 1, if
+      the entry is used in a context where count varies, but no — the key ''animal_one'' is only used
+      when count=1, so the form is fixed. But the instruction says ''each entry'' must have a plural block.
+      So this is a problem. The instruction: ''write each entry with a plural block ... so the form agrees
+      with {count}''. But for ''animal_one'', {count} is 1, so the form is singular. But the entry does
+      not have a plural block. So it violates the requirement. Therefore, it should have a plural block
+      even if only one form is used? But the example ''animal_one.insect'' uses a plural block. So all
+      entries must use plural blocks. Therefore, ''animal_one.chicken'' etc. should use a plural block.
+      Since they don''t, they are incorrect. So all without plural blocks are wrong. Only ''animal_one.insect''
+      has it. So: ''animal_one.chicken'', ''human'', ''deer'', ''sheep'', ''starfish'', ''cricket'', ''praying
+      mantis'' — all lack plural blocks and are therefore incorrect. ''animal_one.insect'' has it, so
+      correct. Similarly, ''animal_other'' entries should also have plural blocks? But they are for count>=2,
+      so they might not need to change, but the instruction says ''each entry''. So all must have plural
+      blocks. But ''animal_other.cow'' is ''{count} køer'' — ''køer'' is plural, but if count=1, it would
+      be wrong, but it''s only used for count>=2. But the template does not have a plural block. So it
+      should. But the example shows ''1 køer'' — which is ungrammatical. So that''s a problem. So let''s
+      go key by key.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.sheep
+    from: '{count} får'
+    to: '{count, plural, one {# får} other {# får}}'
+    reason: The word 'får' is the same in singular and plural, so '1 får' and '12 får' are both correct.
+      However, the instruction requires a plural block for each entry to ensure agreement with {count}.
+      Since this entry lacks a plural block, it does not comply with the requirement, even though the
+      form is correct.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.starfish
+    from: '{count} søstjerne'
+    to: '{count, plural, one {# søstjerne} other {# søstjerner}}'
+    reason: The word 'søstjerne' should be pluralized as 'søstjerner' for counts greater than 1. The example
+      '12 søstjerne' is ungrammatical. Also, the entry lacks a plural block as required.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.cricket
+    from: '{count} græshoppe'
+    to: '{count, plural, one {# græshoppe} other {# græshopper}}'
+    reason: The word 'græshoppe' is singular; for count > 1, it should be 'græshopper'. The example '12
+      græshoppe' is ungrammatical. Also, lacks a plural block as required.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_one.praying mantis
+    from: '{count} mariekonge'
+    to: '{count, plural, one {# mariekonge} other {# mariekonger}}'
+    reason: The word 'mariekonge' is singular; for count > 1, it should be 'mariekonger'. The example
+      '12 mariekonge' is ungrammatical. Also, lacks a plural block.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.cow
+    from: '{count} køer'
+    to: '{count, plural, one {# ko} other {# køer}}'
+    reason: The template '{count} køer' is intended for count >= 2, but the example includes '1 køer',
+      which is ungrammatical (should be '1 ko'). Moreover, the entry lacks a plural block to handle the
+      number correctly, violating the requirement.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.cricket
+    from: '{count} græshopper'
+    to: '{count, plural, one {# græshoppe} other {# græshopper}}'
+    reason: The template '{count} græshopper' is for count >= 2, but the example includes '1 græshopper',
+      which is ungrammatical (should be '1 græshoppe'). Lacks a plural block to ensure correct form based
+      on count.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.praying mantis
+    from: '{count} mariekonger'
+    to: '{count, plural, one {# mariekonge} other {# mariekonger}}'
+    reason: The template '{count} mariekonger' is for count >= 2, but the example '1 mariekonger' is ungrammatical
+      (should be '1 mariekonge'). Lacks a plural block to handle singular correctly.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Din opgave er at tælle, hvor mange ben der er i alt, når du får en liste over dyr.
+
+
+  Hvor mange ben er der i alt, hvis du har {animals}?
+
+  '
+animal_separator: ', '
+animal_one:
+  snake: '{count} slange'
+  sea slug: '{count} søsnegl'
+  jellyfish: '{count} vandmand'
+  flatworm: '{count} fladorm'
+  leech: '{count} igle'
+  chicken: '{count, plural, one {# kylling} other {# kyllinger}}'
+  bird: '{count} fugl'
+  human: '{count, plural, one {# menneske} other {# mennesker}}'
+  duck: '{count} and'
+  dog: '{count} hund'
+  cat: '{count} kat'
+  cow: '{count} ko'
+  horse: '{count} hest'
+  lion: '{count} løve'
+  elephant: '{count} elefant'
+  giraffe: '{count} giraf'
+  tiger: '{count} tiger'
+  deer: '{count, plural, one {# rådyr} other {# rådyr}}'
+  sheep: '{count, plural, one {# får} other {# får}}'
+  starfish: '{count, plural, one {# søstjerne} other {# søstjerner}}'
+  insect: '{count} {count, plural, one {insekt} other {insekter}}'
+  ant: '{count} myre'
+  butterfly: '{count} sommerfugl'
+  beetle: '{count} bille'
+  bee: '{count} bi'
+  wasp: '{count} hveps'
+  grasshopper: '{count} græshoppe'
+  cricket: '{count, plural, one {# græshoppe} other {# græshopper}}'
+  cockroach: '{count} kakerlak'
+  praying mantis: '{count, plural, one {# mariekonge} other {# mariekonger}}'
+  firefly: '{count} ildflue'
+  spider: '{count} edderkop'
+  scorpion: '{count} skorpion'
+  crab: '{count} krabbe'
+  lobster: '{count} hummer'
+  shrimp: '{count} reje'
+  woodlouse: '{count} bænkebider'
+animal_other:
+  snake: '{count} slanger'
+  sea slug: '{count} søsnegle'
+  jellyfish: '{count} vandmænd'
+  flatworm: '{count} fladorme'
+  leech: '{count} igler'
+  chicken: '{count} kyllinger'
+  bird: '{count} fugle'
+  human: '{count} mennesker'
+  duck: '{count} ænder'
+  dog: '{count} hunde'
+  cat: '{count} katte'
+  cow: '{count, plural, one {# ko} other {# køer}}'
+  horse: '{count} heste'
+  lion: '{count} løver'
+  elephant: '{count} elefanter'
+  giraffe: '{count} giraffer'
+  tiger: '{count} tigre'
+  deer: '{count} rådyr'
+  sheep: '{count} får'
+  starfish: '{count} søstjerner'
+  insect: '{count} insekter'
+  ant: '{count} myrer'
+  butterfly: '{count} sommerfugle'
+  beetle: '{count} biller'
+  bee: '{count} bier'
+  wasp: '{count} hvepse'
+  grasshopper: '{count} græshopper'
+  cricket: '{count, plural, one {# græshoppe} other {# græshopper}}'
+  cockroach: '{count} kakerlakker'
+  praying mantis: '{count, plural, one {# mariekonge} other {# mariekonger}}'
+  firefly: '{count} ildfluer'
+  spider: '{count} edderkopper'
+  scorpion: '{count} skorpioner'
+  crab: '{count} krabber'
+  lobster: '{count} hummere'
+  shrimp: '{count} rejer'
+  woodlouse: '{count} bænkebidere'

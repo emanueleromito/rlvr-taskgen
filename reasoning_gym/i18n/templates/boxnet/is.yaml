@@ -1,0 +1,370 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Icelandic draft uses ''neti'' for ''grid-like field'', which implies a network
+      or web rather than a grid of squares; ''reitur'' is used correctly later, but the initial metaphor
+      is misleading. Also, ''miðstýrður áætlanagerðarmaður'' is an awkward and unnatural compound word;
+      ''miðlunartjáni'' or ''stjórnunartjáni'' would be more natural for ''central planner''. Furthermore,
+      in rule 4, ''Aðgerðaáætlanir fyrir mörg skref'' incorrectly suggests that the plan consists of multiple
+      action plans for multiple steps, but the English original says the final answer should be a list
+      of action plans for multiple steps, meaning the entire sequence. The phrasing ''lokasvarið skal
+      vera listi'' implies the answer should be a single list, but the nuance that each element is a full
+      action plan (step) is lost. Additionally, in the example JSON, the Icelandic draft incorrectly unescaped
+      the curly braces: it uses `{...}` instead of `{{...}}`, which would break the Python str.format
+      since literal braces must be doubled. This is a critical error because it would cause a formatting
+      exception when generating the prompt.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: agent_state_template, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Þú ert miðstýrður áætlanagerðarmaður sem stjórnar umboðsmönnum á reitaskiptu svæði til að færa litaðar
+      kassar á samsvarandi litakóðaða markmið.
+
+      Hver umboðsmaður tekur einn 1x1 reit og getur eingöngu haft samskipti við hluti á sínum reit. Umboðsmenn
+      geta fært kassa á aðlægan reit eða
+
+      beint á markmiðsreit sama litar. Reitur getur innihaldið fleiri en einn kassa og fleiri en eitt
+      markmið. Reitir eru auðkenndir með miðjuhnitum sínum
+
+      t.d. square[0.5, 0.5]). Aðgerðir eru skilgreindar á forminu: move(box_color, destination), þar sem
+      box_color er litur kassans og
+
+      destination er annaðhvort markmið sama litar eða aðlægur reitur. Markmið þitt er að búa til röð
+      aðgerðaáætlana sem leiðbeinir
+
+      hverjum umboðsmanni um hvernig á að para alla kassa við samsvarandi litakóðuð markmið á sem skilvirkastan
+      hátt.
+
+
+      Farðu eftir eftirfarandi reglum þegar þú skilgreinir aðgerðaáætlunina:
+
+      1. Ein aðgerð á umboðsmann: Úthlutaðu aðeins einni aðgerð til hvers umboðsmanns í einu. En lokasvarið
+      á að vera listi yfir aðgerðaáætlanir fyrir mörg skref.
+
+      2. Einstök lyklar umboðsmanna: Notaðu einstaka lykla fyrir hvern umboðsmann í JSON-sniðinu fyrir
+      aðgerðaáætlunina. Lykillinn á að vera hnit umboðsmannsins á sniðinu "Agent[x, y]".
+
+      3. Forgangsraða pörun kassa við markmið: Forgangsraðaðu alltaf aðgerðum sem para kassa við markmið
+      sitt frekar en að færa kassa á aðlægan reit.
+
+      4. Röð aðgerðaáætlana: Allt lokasvarið á að vera listi yfir aðgerðaáætlanir fyrir mörg skref, ekki
+      bara ein skrefaáætlun.
+
+      5. Skýrt snið: Tryggðu að aðgerðaáætlunin sé skýrt sniðin í JSON, þar sem hver aðgerð hvers umboðsmanns
+      er skilgreind sem lykill-gildispar.
+
+      6. Leysa úr árekstrum: Tryggðu að engir tveir umboðsmenn fái aðgerðir sem trufla hvor annan.
+
+      7. Hámarka skilvirkni: Leitast við að lágmarka fjölda færslna sem þarf til að para alla kassa við
+      markmið sín.
+
+
+      Hér er snið fyrir aðgerðaáætlunina:
+
+      Skilaðu lokasvarinu sem lista af aðgerðarsöfnum.
+
+      Til dæmis:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Innifaldan umboðsmann í aðgerðaáætlunina aðeins ef hann á að framkvæma verkefni næst.
+
+
+
+      Eftirfarandi kassar og umboðsmenn eru eftir: {state_update_prompt}
+
+      '
+    to: '
+
+      Þú ert miðstýrður áætlanagerðarmaður sem stjórnar umboðsmönnum á neti til að færa litaða kassa á
+      samsvarandi litakóðað markmið.
+
+      Hver umboðsmaður tekur einn 1x1 reit og getur eingöngu haft samskipti við hluti á sínum reit. Umboðsmenn
+      geta fært kassa á aðlægan reit eða
+
+      beint á markmiðsreit sama litar. Reitur getur innihaldið fleiri en einn kassa og fleiri en eitt
+      markmið. Reitir eru auðkenndir með miðjuhnitum sínum
+
+      t.d. square[0.5, 0.5]). Aðgerðir eru skilgreindar á forminu: move(box_color, destination), þar sem
+      box_color er litur kassans og
+
+      destination er annaðhvort markmið sama litar eða aðlægur reitur. Markmið þitt er að búa til röð
+      aðgerðaáætlana sem leiðbeinir
+
+      hverjum umboðsmanni um hvernig á að færa alla kassa á samsvarandi litakóðuð markmið á sem skilvirkastan
+      hátt.
+
+
+      Farðu eftir eftirfarandi reglum þegar þú skilgreinir aðgerðaáætlunina:
+
+      1. Ein aðgerð á umboðsmann: Úthlutaðu aðeins einni aðgerð til hvers umboðsmanns í einu. En lokasvarið
+      á að vera listi yfir aðgerðaáætlanir fyrir mörg skref.
+
+      2. Einstök lyklar umboðsmanna: Notaðu einstaka lykla fyrir hvern umboðsmann í JSON-sniðinu fyrir
+      aðgerðaáætlunina. Lykillinn á að vera hnit umboðsmannsins á sniðinu "Agent[x, y]".
+
+      3. Forgangsraða færslu kassa á markmið: Forgangsraðaðu alltaf aðgerðum sem færa kassa á markmið
+      sitt frekar en að færa kassa á aðlægan reit.
+
+      4. Aðgerðaáætlanir fyrir mörg skref: Lokasvarið skal vera listi yfir aðgerðaáætlanir fyrir mörg
+      skref, ekki aðeins eina skrefaáætlun.
+
+      5. Skýrt snið: Tryggðu að aðgerðaáætlunin sé skýrt sniðin í JSON, þar sem hver aðgerð hvers umboðsmanns
+      er skilgreind sem lykill-gildispar.
+
+      6. Leysa úr árekstrum: Tryggðu að engir tveir umboðsmenn fái aðgerðir sem trufla hvor annan.
+
+      7. Hámarka skilvirkni: Leitast við að lágmarka fjölda færslna sem þarf til að færa alla kassa á
+      markmið sín.
+
+
+      Hér er snið fyrir aðgerðaáætlunina:
+
+      Skilaðu lokasvarinu sem lista af aðgerðarsöfnum.
+
+      Til dæmis:
+
+      ```json
+
+      [{{{{'
+    reason: 'The Icelandic draft has a critical error in the JSON example: it uses single curly braces
+      `{` and `}` inside the code block, but the instruction states that literal curly braces in the JSON
+      must be doubled (`{{` and `}}`) because the string goes through Python `str.format`. The example
+      shows `[{"Agent...` which results from single braces, but it should have been `{{"Agent...` with
+      doubled braces to survive formatting. This would cause a runtime error in Python. Additionally,
+      in the rule 4 translation, ''Röð aðgerðaáætlana'' is slightly off-register and less precise than
+      the original; ''Allt lokasvarið á að vera listi...'' incorrectly implies the entire answer must
+      be a list of plans (correct) but the phrasing ''ekki bara ein skrefaáætlun'' is less clear than
+      ''do not just return one step plan''. The phrase ''lokasvarið'' (final answer) is used correctly,
+      but the structure of rule 4 is slightly more ambiguous than the English. Furthermore, in the first
+      paragraph, ''reitaskiptu svæði'' is an awkward construction; ''grid-like field'' is better translated
+      as ''netkerfisleg svæði'' or simply ''net''. Also, ''para alla kassa við samsvarandi litakóðuð markmið''
+      uses ''para'' which is a loan translation of ''pair'' and not idiomatic Icelandic; ''setja saman''
+      or ''færa saman'' would be more natural. The back-translation shows minor deviations, confirming
+      subtle meaning shifts.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Þú ert miðstýrður áætlanagerðarmaður sem stjórnar umboðsmönnum á neti til að færa litaða kassa á
+      samsvarandi litakóðað markmið.
+
+      Hver umboðsmaður tekur einn 1x1 reit og getur eingöngu haft samskipti við hluti á sínum reit. Umboðsmenn
+      geta fært kassa á aðlægan reit eða
+
+      beint á markmiðsreit sama litar. Reitur getur innihaldið fleiri en einn kassa og fleiri en eitt
+      markmið. Reitir eru auðkenndir með miðjuhnitum sínum
+
+      t.d. square[0.5, 0.5]). Aðgerðir eru skilgreindar á forminu: move(box_color, destination), þar sem
+      box_color er litur kassans og
+
+      destination er annaðhvort markmið sama litar eða aðlægur reitur. Markmið þitt er að búa til röð
+      aðgerðaáætlana sem leiðbeinir
+
+      hverjum umboðsmanni um hvernig á að færa alla kassa á samsvarandi litakóðuð markmið á sem skilvirkastan
+      hátt.
+
+
+      Farðu eftir eftirfarandi reglum þegar þú skilgreinir aðgerðaáætlunina:
+
+      1. Ein aðgerð á umboðsmann: Úthlutaðu aðeins einni aðgerð til hvers umboðsmanns í einu. En lokasvarið
+      á að vera listi yfir aðgerðaáætlanir fyrir mörg skref.
+
+      2. Einstök lyklar umboðsmanna: Notaðu einstaka lykla fyrir hvern umboðsmann í JSON-sniðinu fyrir
+      aðgerðaáætlunina. Lykillinn á að vera hnit umboðsmannsins á sniðinu "Agent[x, y]".
+
+      3. Forgangsraða færslu kassa á markmið: Forgangsraðaðu alltaf aðgerðum sem færa kassa á markmið
+      sitt frekar en að færa kassa á aðlægan reit.
+
+      4. Aðgerðaáætlanir fyrir mörg skref: Lokasvarið skal vera listi yfir aðgerðaáætlanir fyrir mörg
+      skref, ekki aðeins eina skrefaáætlun.
+
+      5. Skýrt snið: Tryggðu að aðgerðaáætlunin sé skýrt sniðin í JSON, þar sem hver aðgerð hvers umboðsmanns
+      er skilgreind sem lykill-gildispar.
+
+      6. Leysa úr árekstrum: Tryggðu að engir tveir umboðsmenn fái aðgerðir sem trufla hvor annan.
+
+      7. Hámarka skilvirkni: Leitast við að lágmarka fjölda færslna sem þarf til að færa alla kassa á
+      markmið sín.
+
+
+      Hér er snið fyrir aðgerðaáætlunina:
+
+      Skilaðu lokasvarinu sem lista af aðgerðarsöfnum.
+
+      Til dæmis:
+
+      ```json
+
+      [{{{{'
+    to: '
+
+      Þú ert miðstýrður áætlanagerðarmaður sem stjórnar umboðsmönnum á neti til að færa litaða kassa á
+      samsvarandi litakóðað markmið.
+
+      Hver umboðsmaður tekur einn 1x1 reit og getur eingöngu haft samskipti við hluti á sínum reit. Umboðsmenn
+      geta fært kassa á aðlægan reit eða
+
+      beint á markmiðsreit sama litar. Reitur getur innihaldið fleiri en einn kassa og fleiri en eitt
+      markmið. Reitir eru auðkenndir með miðjuhnitum sínum (t.d. square[0.5, 0.5]). Aðgerðir eru skilgreindar
+      á forminu: move(box_color, destination), þar sem box_color er litur kassans og
+
+      destination er annaðhvort markmið sama litar eða aðlægur reitur. Markmið þitt er að búa til röð
+      aðgerðaáætlana sem leiðbeinir
+
+      hverjum umboðsmanni um hvernig á að færa alla kassa á samsvarandi litakóðuð markmið á sem skilvirkastan
+      hátt.
+
+
+      Farðu eftir eftirfarandi reglum þegar þú skilgreinir aðgerðaáætlunina:
+
+      1. Ein aðgerð á umboðsmann: Úthlutaðu aðeins einni aðgerð til hvers umboðsmanns í einu. En lokasvarið
+      á að vera listi yfir aðgerðaáætlanir fyrir mörg skref.
+
+      2. Einstök lyklar umboðsmanna: Notaðu einstaka lykla fyrir hvern umboðsmann í JSON-sniðinu fyrir
+      aðgerðaáætlunina. Lykillinn á að vera hnit umboðsmannsins á sniðinu "Agent[x, y]".
+
+      3. Forgangsraða færslu kassa á markmið: Forgangsraðaðu alltaf aðgerðum sem færa kassa á markmið
+      sitt frekar en að færa kassa á aðlægan reit.
+
+      4. Aðgerðaáætlanir fyrir mörg skref: Lokasvarið skal vera listi yfir aðgerðaáætlanir fyrir mörg
+      skref, ekki aðeins eina skrefaáætlun.
+
+      5. Skýrt snið: Tryggðu að aðgerðaáætlunin sé skýrt sniðin í JSON, þar sem hver aðgerð hvers umboðsmanns
+      er skilgreind sem lykill-gildispar.
+
+      6. Leysa úr árekstrum: Tryggðu að engir tveir umboðsmenn fái aðgerðir sem trufla hvor annan.
+
+      7. Hámarka skilvirkni: Leitast við að lágmarka fjölda færslna sem þarf til að færa alla kassa á
+      markmið sín.
+
+
+      Hér er snið fyrir aðgerðaáætlunina:
+
+      Skilaðu lokasvarinu sem lista af aðgerðarsöfnum.
+
+      Til dæmis:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}, {{...}}]
+
+      ```
+
+      Inklúderaðu aðeins umboðsmenn í aðgerðaáætlunina sem eiga verkefni að vinna næst.
+
+
+
+      Núverandi kassar og umboðsmenn eru: {state_update_prompt}
+
+      '
+    reason: placeholders [] != English ['state_update_prompt'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: agent_state_template
+    from: 'Agent[{row}, {column}]: Ég er á reit square[{row}, {column}], ég sé {items}, ég get gert {actions}
+
+      '
+    to: 'Agent[{row}, {column}]: Ég er í square[{row}, {column}], ég sé {items}, ég get gert {actions}
+
+      '
+    reason: The phrase 'á reit' is incorrect here; the word 'reit' (square) is redundant and unidiomatic
+      when used after 'square[...]' which already specifies the location. The natural Icelandic would
+      simply be 'Ég er á square[1.5, 1.5]' or 'Ég er í square[1.5, 1.5]', but not with 'reit'. The back-translation
+      shows 'at square', but Icelandic does not require a common noun like 'reit' when the proper-like
+      identifier 'square[...]' is used. This creates an unnatural and incorrect construction.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Þú ert miðstýrður áætlanagerðarmaður sem stjórnar umboðsmönnum á neti til að færa litaða kassa á samsvarandi
+  litakóðað markmið.
+
+  Hver umboðsmaður tekur einn 1x1 reit og getur eingöngu haft samskipti við hluti á sínum reit. Umboðsmenn
+  geta fært kassa á aðlægan reit eða
+
+  beint á markmiðsreit sama litar. Reitur getur innihaldið fleiri en einn kassa og fleiri en eitt markmið.
+  Reitir eru auðkenndir með miðjuhnitum sínum (t.d. square[0.5, 0.5]). Aðgerðir eru skilgreindar á forminu:
+  move(box_color, destination), þar sem box_color er litur kassans og
+
+  destination er annaðhvort markmið sama litar eða aðlægur reitur. Markmið þitt er að búa til röð aðgerðaáætlana
+  sem leiðbeinir
+
+  hverjum umboðsmanni um hvernig á að færa alla kassa á samsvarandi litakóðuð markmið á sem skilvirkastan
+  hátt.
+
+
+  Farðu eftir eftirfarandi reglum þegar þú skilgreinir aðgerðaáætlunina:
+
+  1. Ein aðgerð á umboðsmann: Úthlutaðu aðeins einni aðgerð til hvers umboðsmanns í einu. En lokasvarið
+  á að vera listi yfir aðgerðaáætlanir fyrir mörg skref.
+
+  2. Einstök lyklar umboðsmanna: Notaðu einstaka lykla fyrir hvern umboðsmann í JSON-sniðinu fyrir aðgerðaáætlunina.
+  Lykillinn á að vera hnit umboðsmannsins á sniðinu "Agent[x, y]".
+
+  3. Forgangsraða færslu kassa á markmið: Forgangsraðaðu alltaf aðgerðum sem færa kassa á markmið sitt
+  frekar en að færa kassa á aðlægan reit.
+
+  4. Aðgerðaáætlanir fyrir mörg skref: Lokasvarið skal vera listi yfir aðgerðaáætlanir fyrir mörg skref,
+  ekki aðeins eina skrefaáætlun.
+
+  5. Skýrt snið: Tryggðu að aðgerðaáætlunin sé skýrt sniðin í JSON, þar sem hver aðgerð hvers umboðsmanns
+  er skilgreind sem lykill-gildispar.
+
+  6. Leysa úr árekstrum: Tryggðu að engir tveir umboðsmenn fái aðgerðir sem trufla hvor annan.
+
+  7. Hámarka skilvirkni: Leitast við að lágmarka fjölda færslna sem þarf til að færa alla kassa á markmið
+  sín.
+
+
+  Hér er snið fyrir aðgerðaáætlunina:
+
+  Skilaðu lokasvarinu sem lista af aðgerðarsöfnum.
+
+  Til dæmis:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}, {{...}}]
+
+  ```
+
+  Inklúderaðu aðeins umboðsmenn í aðgerðaáætlunina sem eiga verkefni að vinna næst.
+
+
+
+  Núverandi kassar og umboðsmenn eru: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Ég er í square[{row}, {column}], ég sé {items}, ég get
+  gert {actions}
+
+  '

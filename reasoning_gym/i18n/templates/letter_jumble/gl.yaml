@@ -1,0 +1,132 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'A túa tarefa é descifrar as palabras dunha oración que están desordenadas.
+
+
+      En cada palabra dunha oración, as letras poden estar mesturadas ao chou. O teu obxectivo é descifrar
+      esas palabras.
+
+
+      A orde das palabras na oración mantense. Ademais, consérvase o estilo da oración (é dicir, puntuación,
+      maiúsculas, saltos de liña etc.).
+
+
+      A túa resposta debe ser a oración coas palabras xa descifradas.
+
+
+      Agora, descifra estas palabras: {words}
+
+      '
+    to: 'A túa tarefa é reordenar as letras das palabras dunha oración que foron mesturadas.
+
+
+      En cada palabra dunha oración, as letras poden estar desordenadas ao chou. O teu obxectivo é reordenar
+      as letras de cada palabra.
+
+
+      A orde das palabras na oración mantense. Ademais, consérvase o estilo da oración (é dicir, puntuación,
+      maiúsculas, saltos de liña etc.).
+
+
+      A túa resposta debe ser a oración coas letras de cada palabra xa reordenadas.
+
+
+      Agora, reordena estas palabras: {words}
+
+      '
+    reason: '"descifrar" is used incorrectly; ''descifrar'' means ''to decipher'' (as in decoding a cipher
+      or code), but the task is about unscrambling letters in words, not decoding encrypted messages.
+      The correct term should be ''desembarazar'' or ''reordenar'' or ''desordenar'' in a context like
+      ''desembarazar as letras''. The word ''descifrar'' gives the impression of cracking a code rather
+      than rearranging shuffled letters, which changes the meaning. Also, ''palabras que están desordenadas''
+      suggests the words themselves are out of order, but the task specifies that the word order is preserved
+      — only the letters within each word are shuffled. This could mislead the solver.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'A túa tarefa é reordenar as letras das palabras dunha oración que foron mesturadas.
+
+
+      En cada palabra dunha oración, as letras poden estar desordenadas ao chou. O teu obxectivo é reordenar
+      as letras de cada palabra.
+
+
+      A orde das palabras na oración mantense. Ademais, consérvase o estilo da oración (é dicir, puntuación,
+      maiúsculas, saltos de liña etc.).
+
+
+      A túa resposta debe ser a oración coas letras de cada palabra xa reordenadas.
+
+
+      Agora, reordena estas palabras: {words}
+
+      '
+    to: 'A túa tarefa é desembarazar as palabras dunha oración cuxas letras foron mesturadas.
+
+
+      En cada palabra dunha oración, as letras poden estar desordenadas ao chou. O teu obxectivo é desembarazar
+      cada palabra.
+
+
+      A orde das palabras na oración mantense. Ademais, consérvase o estilo da oración (é dicir, puntuación,
+      maiúsculas, saltos de liña etc.).
+
+
+      A túa resposta debe ser a oración coas palabras xa desembarazadas.
+
+
+      Agora, desembaraza estas palabras: {words}
+
+      '
+    reason: 'The English source uses ''unscramble words'', meaning to restore each word by rearranging
+      its letters, while the Galician draft consistently uses ''reordenar as letras das palabras'' (reorder
+      the letters of the words), which shifts the focus from unscrambling whole words to reordering letters.
+      Although this captures the mechanism, it changes the framing of the task slightly. More importantly,
+      the English typo ''unsramble'' should be corrected to ''unscramble'' in the source, but the Galician
+      must match the intended meaning. The phrase ''reordenar as letras de cada palabra'' is more technical
+      and less natural in Galician than a phrase like ''desembarazar as palabras''. Additionally, ''reordenar''
+      is not idiomatic in this context—Galician would more naturally use ''desembarazar'' or ''desordenar
+      e volver ordear'' in informal educational contexts. The back-translation confirms the mismatch:
+      ''reorder the letters'' instead of ''unscramble the words''. Thus, while the meaning is close, the
+      register and naturalness are off, and the task description is slightly misrepresented.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'A túa tarefa é desembarazar as palabras dunha oración cuxas letras foron mesturadas.
+
+
+  En cada palabra dunha oración, as letras poden estar desordenadas ao chou. O teu obxectivo é desembarazar
+  cada palabra.
+
+
+  A orde das palabras na oración mantense. Ademais, consérvase o estilo da oración (é dicir, puntuación,
+  maiúsculas, saltos de liña etc.).
+
+
+  A túa resposta debe ser a oración coas palabras xa desembarazadas.
+
+
+  Agora, desembaraza estas palabras: {words}
+
+  '

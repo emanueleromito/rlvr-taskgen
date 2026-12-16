@@ -1,0 +1,94 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[1]: The phrase 'raunverulegt gildi á {variable}' means 'a real value of {variable}',
+      but the original asks to 'solve for real {variable}', which is more accurately rendered as 'leysta
+      fyrir {variable} í rauntölum' or 'finna raunlausnir fyrir {variable}'. The current phrasing incorrectly
+      implies solving for a single real value rather than finding all real solutions. Additionally, 'leysa
+      jöfnuna' adds 'jöfnuna' (the equation), which is not in the source and slightly changes the focus.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nVið lausn jafna skaltu fylgja eftirfarandi leiðbeiningum:\n1. Skráðu allar lausnir sem kommutölur\
+      \ aðskildar með kommu. Dæmi: \"-0.3773, 0.4005\"\n2. Ef lausnirnar má tjá í nákvæmu formi (til dæmis\
+      \ \"u = 2 + sqrt(4560)/172\" og \"u = 2 - sqrt(4560)/172\"), skal breyta þeim í tugabrot í lokasvari.\n\
+      3. Ef engin raunveruleg gildi uppfylla jöfnuna, skal skila tómum streng: \"\"\n4. Svar skal vera\
+      \ í eftirfarandi formi eftir fjölda lausna:\n   - Fyrir 1 lausn: ein tala í tugabroti\n   - Fyrir\
+      \ 2 lausnir: tvær tölur aðskildar með kommu\n   - Fyrir 3 {n, plural, one {lausn} other {lausnir}}\
+      \ eða fleiri: allar tölur aðskildar með kommu\n5. Námundaðu allar tölur í tugabroti að 4 aukastöfum\
+      \ (námundaðu niður ef 5. aukastafur er 5 eða hærri).\n"
+    to: "\nVið lausn jafna skaltu fylgja eftirfarandi leiðbeiningum:\n1. Skráðu allar lausnir sem kommutölur\
+      \ aðskildar með kommu. Dæmi: \"-0.3773, 0.4005\"\n2. Ef lausnirnar má tjá í nákvæmu formi (til dæmis\
+      \ \"u = 2 + sqrt(4560)/172\" og \"u = 2 - sqrt(4560)/172\"), skal breyta þeim í tugabrot í lokasvari.\n\
+      3. Ef engin raunveruleg gildi uppfylla jöfnuna, skal skila tómum streng: \"\"\n4. Svar skal vera\
+      \ í eftirfarandi formi eftir fjölda lausna:\n   - Fyrir 1 lausn: ein tala í tugabroti\n   - Fyrir\
+      \ 2 lausnir: tvær tölur aðskildar með kommu\n   - Fyrir 3 lausnir eða fleiri: allar tölur aðskildar\
+      \ með kommu\n5. Námundaðu allar tölur í tugabroti að 4 aukastöfum (námundaðu niður ef 5. aukastafur\
+      \ er 5 eða hærri).\n"
+    reason: placeholders ['n'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Leystu fyrir raunverulegt {variable}: {polynomial_expanded} = 0'
+    to: 'Leystu fyrir raunverulegar lausnir á {variable}: {polynomial_expanded} = 0'
+    reason: 'raunverulegt {variable}: ''raunverulegt'' is an adjective and must agree in gender, number
+      and case with the noun it modifies; here it incorrectly modifies the variable letter, which is not
+      a noun and cannot carry grammatical gender; this construction is ungrammatical and unnatural in
+      Icelandic'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Ákvarðaðu raunverulegt gildi/gildin á {variable} sem uppfyllir: {polynomial_expanded} = 0'
+    to: 'Ákvarðaðu raunverulegt gildi/gildin á {variable} sem uppfylla: {polynomial_expanded} = 0'
+    reason: 'sem uppfyllir: the verb ''uppfyllir'' is singular, but the subject ''gildi/gildin'' can be
+      plural; it should be ''sem uppfylla'' to agree with plural ''gildin''; this is a subject-verb agreement
+      error'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: 'Leystu fyrir raunverulegar lausnir á {variable}: {polynomial_expanded} = 0'
+    to: 'Leysu jöfnuna fyrir raunverulegt gildi á {variable}: {polynomial_expanded} = 0'
+    reason: 'The phrase ''Leystu fyrir raunverulegar lausnir á {variable}'' is unnatural and unidiomatic.
+      The verb ''leystu'' (solve) is not typically used with ''fyrir'' in this construction in Icelandic.
+      A more natural phrasing would be ''Leys duðu jöfnuna for {variable}'' or similar. Additionally,
+      ''raunverulegar lausnir'' (real solutions) is redundant here because the instruction is to solve
+      for {variable}, and the context of real values is already implied by the task. The back-translation
+      also shows a shift in meaning: ''solve for real solutions in {variable}'' is not the same as ''solve
+      for real {variable}''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Finndu raunverulegt gildi/gildin á {variable} í jöfnunni: {polynomial_expanded} = 0'
+- 'Leysu jöfnuna fyrir raunverulegt gildi á {variable}: {polynomial_expanded} = 0'
+- 'Ákvarðaðu raunverulegt gildi/gildin á {variable} sem uppfylla: {polynomial_expanded} = 0'
+- 'Leystu margliðujöfnuna fyrir raunverulegt {variable}:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nVið lausn jafna skaltu fylgja eftirfarandi leiðbeiningum:\n1. Skráðu allar lausnir\
+  \ sem kommutölur aðskildar með kommu. Dæmi: \"-0.3773, 0.4005\"\n2. Ef lausnirnar má tjá í nákvæmu formi\
+  \ (til dæmis \"u = 2 + sqrt(4560)/172\" og \"u = 2 - sqrt(4560)/172\"), skal breyta þeim í tugabrot\
+  \ í lokasvari.\n3. Ef engin raunveruleg gildi uppfylla jöfnuna, skal skila tómum streng: \"\"\n4. Svar\
+  \ skal vera í eftirfarandi formi eftir fjölda lausna:\n   - Fyrir 1 lausn: ein tala í tugabroti\n  \
+  \ - Fyrir 2 lausnir: tvær tölur aðskildar með kommu\n   - Fyrir 3 lausnir eða fleiri: allar tölur aðskildar\
+  \ með kommu\n5. Námundaðu allar tölur í tugabroti að 4 aukastöfum (námundaðu niður ef 5. aukastafur\
+  \ er 5 eða hærri).\n"

@@ -1,0 +1,73 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: add_template, divide_template, multiply_template, subtract_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: add_template
+    from: 'Eragin konplexu zenbakien batuketa: ({a}) + ({b})'
+    to: 'Batuketa egin zenbaki konplexuekin: ({a}) + ({b})'
+    reason: '''Eragin konplexu zenbakien batuketa'' uses ''eragin'' which means ''execute'' or ''carry
+      out'', but it is not the natural imperative form a teacher would use; ''batuketa'' is a noun, so
+      ''batuketa egin'' would be more natural, but here the structure is awkward and not idiomatic. The
+      phrase ''konplexu zenbakien'' is also an unnatural word order; ''zenbaki konplexuen'' is the correct
+      genitive form in Basque.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: subtract_template
+    from: 'Eragin konplexu zenbakien kenketa: ({a}) - ({b})'
+    to: 'Kendu zenbaki konplexuak: ({a}) - ({b})'
+    reason: 'Same issue as ''add_template'': ''Eragin konplexu zenbakien kenketa'' has incorrect word
+      order ''konplexu zenbakien'' instead of ''zenbaki konplexuen'', and ''eragin'' + noun is not a natural
+      imperative; should be a verb like ''ken'' or ''kendu''. ''Kenketa'' is a noun, not a verb.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: multiply_template
+    from: 'Eragin konplexu zenbakien biderketa: ({a}) × ({b})'
+    to: 'Biderkatu zenbaki konplexuak: ({a}) × ({b})'
+    reason: 'Same structural problem: ''Eragin konplexu zenbakien biderketa'' uses incorrect word order
+      ''konplexu zenbakien'' and an unnatural construction with ''eragin'' + noun. In natural Basque,
+      one would say ''Biderkatu zenbaki konplexuak'' or similar, not a noun phrase with ''eragin''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: divide_template
+    from: 'Eragin konplexu zenbakien zatiketa: ({a}) ÷ ({b})'
+    to: 'Zatitu zenbaki konplexuak: ({a}) ÷ ({b})'
+    reason: 'Same issue: ''Eragin konplexu zenbakien zatiketa'' has incorrect word order and unnatural
+      use of ''eragin'' with a noun. The correct and natural imperative would be ''Zatu zenbaki konplexuak''
+      or similar. ''Konplexu zenbakien'' should be ''zenbaki konplexuen''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: add_template
+    from: 'Batuketa egin zenbaki konplexuekin: ({a}) + ({b})'
+    to: 'Batukatu zenbaki konplexuak: ({a}) + ({b})'
+    reason: The phrase 'Batuketa egin zenbaki konplexuekin' translates to 'Do addition with complex numbers',
+      which is less direct and slightly unnatural compared to the imperative 'Add the complex numbers'.
+      A natural Basque imperative would be 'Batuketa egin zenbaki konplexuei' or better 'Batukatu zenbaki
+      konplexuak'. The current wording is awkward and not how a teacher would typically phrase an instruction.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+add_template: 'Batukatu zenbaki konplexuak: ({a}) + ({b})'
+subtract_template: 'Kendu zenbaki konplexuak: ({a}) - ({b})'
+multiply_template: 'Biderkatu zenbaki konplexuak: ({a}) × ({b})'
+divide_template: 'Zatitu zenbaki konplexuak: ({a}) ÷ ({b})'

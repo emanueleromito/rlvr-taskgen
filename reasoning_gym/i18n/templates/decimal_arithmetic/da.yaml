@@ -1,0 +1,69 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"rund af til nærmeste ved halve" is inaccurate and unnatural. The phrase ''rounding
+      up from the half'' in the English source means to round half up (e.g., 2.5 → 3), but the Danish
+      draft implies rounding to the nearest value in case of halves (which could be interpreted as round
+      half to even or standard rounding), not specifically ''up''. This changes the rounding rule. The
+      correct instruction should explicitly state ''rund halve op'' to preserve the meaning.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Løs venligst følgende opgave med højst {precision} betydende cifre, og rund op fra det halve.
+      Svar kun med det endelige resultat, som skal angives med decimalkomma.
+
+      {problem}'
+    to: 'Løs venligst denne opgave med højst {precision} betydende cifre, og rund op fra det halve. Svar
+      kun med den endelige værdi, som skal angives med decimalpunkt.
+
+      {problem}'
+    reason: The phrase 'decimalkomma' is incorrect in this context. Danish uses a decimal point (not comma)
+      in line with English notation as specified in the task description. The instruction should state
+      that the answer uses a decimal point, not comma. Using 'decimalkomma' contradicts the requirement
+      and may mislead the solver.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Løs venligst denne opgave med højst {precision} betydende cifre, og rund op fra det halve.
+      Svar kun med den endelige værdi, som skal angives med decimalpunkt.
+
+      {problem}'
+    to: 'Løs venligst denne opgave med højst {precision} betydende cifre, og rund af til nærmeste ved
+      halve. Svar kun med den endelige værdi.
+
+      {problem}'
+    reason: 'The phrase ''rund op fra det halve'' incorrectly translates ''rounding half up'' as ''round
+      up from the half'', which means to always round up when there is a 0.5, rather than the standard
+      ''round half up'' convention. This changes the meaning: ''rund op fra det halve'' implies rounding
+      0.5 upward but does not specify how to handle values below 0.5, and sounds like ''round up starting
+      from 0.5'', which is ambiguous and misleading. The correct term should be ''rund af til nærmeste
+      ved halve'' or ''rund normalt (op ved 5)''. Additionally, ''Svar kun med den endelige værdi, som
+      skal angives med decimalpunkt'' is redundant and slightly unnatural; ''angives med decimalpunkt''
+      is unnecessary since decimal notation is standard in Danish. The instruction to use a decimal point
+      is over-specified and awkward, especially since the examples use ''.'' which is already the Danish
+      standard. The phrase ''med decimalpunkt'' could be omitted or rephrased more naturally as ''med
+      punktum som decimaltegn'' if emphasis is required, but it''s not needed here.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Løs venligst denne opgave med højst {precision} betydende cifre, og rund af til nærmeste
+  ved halve. Svar kun med den endelige værdi.
+
+  {problem}'

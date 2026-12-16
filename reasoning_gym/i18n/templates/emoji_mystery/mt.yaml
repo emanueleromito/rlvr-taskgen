@@ -1,0 +1,139 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: hint_function, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Dan l-emoji ha jkun kodifikat b’jumtata.
+
+
+      Iddeċifra l-jumtata li jinsab fl-emoji li ġej: {sentence}
+
+
+      {hint_function}
+
+
+      Daħħal il-jumtata sigrieta bħala tweġiba finali tiegħek.
+
+      '
+    to: 'Dan l-emoji huwa kodifikat b’sentenza sigrieta.
+
+
+      Iddeċifra s-sentenza sigrieta mill-emoji li ġej: {sentence}
+
+
+      {hint_function}
+
+
+      Irrispondi bis-sentenza sigrieta bħala tweġiba finali tiegħek.
+
+      '
+    reason: 'The Maltese draft uses ''jumtata'' (message) instead of ''sentenza sigrieta'' (secret sentence)
+      as in the original task description; also ''Dan l-emoji ha jkun kodifikat b’jumtata'' translates
+      to ''This emoji will be encoded with a message'', which is future tense and incorrect — the encoding
+      is already done. The correct meaning should be that the emoji *is* encoded (present perfect or passive)
+      with a sentence. The phrase ''Iddeċifra l-jumtata li jinsab fl-emoji li ġej'' is awkward and unnatural
+      Maltese; ''li ġej'' (that comes) is redundant and unidiomatic. The back-translation confirms a meaning
+      drift: ''will be encoded'' instead of ''is encoded''. Furthermore, ''Daħħal il-jumtata sigrieta
+      bħala tweġiba finali tiegħek'' uses ''Daħħal'' (imperative of ''enter'') which does not match ''Return''
+      and is more technical than natural in this context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: hint_function
+    from: "Għal għajnuna:\n```python\ndef variance_selector_to_byte(variation_selector):\n    variation_selector_codepoint\
+      \ = ord(variation_selector)\n    if 0xFE00 <= variation_selector_codepoint <= 0xFE0F:\n        return\
+      \ variation_selector_codepoint - 0xFE00\n    elif 0xE0100 <= variation_selector_codepoint <= 0xE01EF:\n\
+      \        return variation_selector_codepoint - 0xE0100 + 16\n    else:\n        return None\n\n\
+      def decode(encoded_sentence):\n    decoded_bytes = []\n    variation_selectors_part = encoded_sentence[1:]\n\
+      \    for char in variation_selectors_part:\n        byte_val = variance_selector_to_byte(char)\n\
+      \        if byte_val is not None:\n            decoded_bytes.append(byte_val)\n    return bytes(decoded_bytes).decode('utf-8')\n\
+      ```\n"
+    to: "Hawn il-konsegġ:\n```python\ndef variance_selector_to_byte(variation_selector):\n    variation_selector_codepoint\
+      \ = ord(variation_selector)\n    if 0xFE00 <= variation_selector_codepoint <= 0xFE0F:\n        return\
+      \ variation_selector_codepoint - 0xFE00\n    elif 0xE0100 <= variation_selector_codepoint <= 0xE01EF:\n\
+      \        return variation_selector_codepoint - 0xE0100 + 16\n    else:\n        return None\n\n\
+      def decode(encoded_sentence):\n    decoded_bytes = []\n    variation_selectors_part = encoded_sentence[1:]\n\
+      \    for char in variation_selectors_part:\n        byte_val = variance_selector_to_byte(char)\n\
+      \        if byte_val is not None:\n            decoded_bytes.append(byte_val)\n    return bytes(decoded_bytes).decode('utf-8')\n\
+      ```\n"
+    reason: The translation of 'Here is a hint:' as 'Għal għajnuna:' means 'For help:' which is not equivalent.
+      'Here is a hint:' is a direct announcement of a hint following, while 'Għal għajnuna' is more general
+      and does not match the expected phrasing. The instruction requires only the line before the code
+      block to be translated, and it must preserve the exact function — 'Here is a hint:' should be translated
+      as something like 'Hawn il-konsegġ:' or 'Dan huwa konsegġ:', not a rephrasing to 'For help'. This
+      changes the register and formality slightly and does not match the original structure.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Dan l-emoji huwa kodifikat b’sentenza sigrieta.
+
+
+      Iddeċifra s-sentenza sigrieta mill-emoji li ġej: {sentence}
+
+
+      {hint_function}
+
+
+      Irrispondi bis-sentenza sigrieta bħala tweġiba finali tiegħek.
+
+      '
+    to: 'F’dan l-emoji hemm sentenza moħbija.
+
+
+      Iddeċifra s-sentenza li ġej mill-emoji: {sentence}
+
+
+      {hint_function}
+
+
+      Daħħal is-sentenza moħbija bħala tweġiba finali tiegħek.
+
+      '
+    reason: The Maltese draft says 'Iddeċifra s-sentenza sigrieta mill-emoji li ġej', which implies the
+      secret sentence is already known or revealed, but the English original asks to decode 'the following
+      sentence' without presupposing its secrecy or prior knowledge. The phrase 'sentenza sigrieta' appears
+      twice in the Maltese where the English only uses 'a sentence' initially and 'the following sentence'
+      later, thus adding emphasis on 'secret' not present in the source. This changes the tone and instruction.
+      Also, 'Irrispondi bis-sentenza sigrieta' uses 'the secret sentence' as definite, while the English
+      says 'a secret sentence' as part of the task, not a known entity. The definite article in Maltese
+      makes it unnatural and slightly misleading.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'F’dan l-emoji hemm sentenza moħbija.
+
+
+  Iddeċifra s-sentenza li ġej mill-emoji: {sentence}
+
+
+  {hint_function}
+
+
+  Daħħal is-sentenza moħbija bħala tweġiba finali tiegħek.
+
+  '
+hint_function: "Hawn il-konsegġ:\n```python\ndef variance_selector_to_byte(variation_selector):\n    variation_selector_codepoint\
+  \ = ord(variation_selector)\n    if 0xFE00 <= variation_selector_codepoint <= 0xFE0F:\n        return\
+  \ variation_selector_codepoint - 0xFE00\n    elif 0xE0100 <= variation_selector_codepoint <= 0xE01EF:\n\
+  \        return variation_selector_codepoint - 0xE0100 + 16\n    else:\n        return None\n\ndef decode(encoded_sentence):\n\
+  \    decoded_bytes = []\n    variation_selectors_part = encoded_sentence[1:]\n    for char in variation_selectors_part:\n\
+  \        byte_val = variance_selector_to_byte(char)\n        if byte_val is not None:\n            decoded_bytes.append(byte_val)\n\
+  \    return bytes(decoded_bytes).decode('utf-8')\n```\n"

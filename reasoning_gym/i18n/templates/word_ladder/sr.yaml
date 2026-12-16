@@ -1,0 +1,68 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Pretvori reč ''{start}'' u reč ''{end}'' menjajući jedno slovo u svakom koraku.
+
+      Odgovor navedi kao niz reči ispisanih velikim slovima, razdvojenih zarezima, bez razmaka.
+
+      Svaki korak mora biti ispravna srpska reč.'
+    to: 'Pretvori rečnu lestvicu ''{start}'' u ''{end}'' menjajući jedno slovo u svakom koraku.
+
+      Odgovor navedi kao niz reči ispisanih velikim slovima, razdvojenih zarezima, bez razmaka.
+
+      Svaki korak mora biti ispravna reč na jeziku zadatih reči.'
+    reason: The phrase 'ispravna srpska reč' is problematic because it specifies 'Serbian word', but the
+      task is language-agnostic and should refer to the target language of the words given, not necessarily
+      Serbian. The English source says 'valid English word', but in a localized version it should say
+      'valid [target language] word'. Since the Serbian version explicitly says 'srpska' (Serbian), it
+      incorrectly restricts the validity to Serbian words, which may not match the intended language of
+      the task. This introduces a wrong meaning. Additionally, if the task words are in English, requiring
+      them to be 'Serbian words' is factually incorrect.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Pretvori rečnu lestvicu ''{start}'' u ''{end}'' menjajući jedno slovo u svakom koraku.
+
+      Odgovor navedi kao niz reči ispisanih velikim slovima, razdvojenih zarezima, bez razmaka.
+
+      Svaki korak mora biti ispravna reč na jeziku zadatih reči.'
+    to: 'Pretvori reči-lestvicu ''{start}'' u ''{end}'' menjajući jedno slovo u svakom koraku.
+
+      Odgovor navedi kao niz reči velikim slovima, odvojenih zarezima bez razmaka.
+
+      Svaki korak mora biti ispravna reč na ciljnom jeziku.'
+    reason: The phrase 'rečnu lestvicu' is unnatural and incorrect; the correct term for 'word ladder'
+      in Serbian is 'reči-lествица' or simply 'lествица reči'. The expression 'na jeziku zadatih reči'
+      is awkward and unclear — it should be 'na ciljnom jeziku' or 'na jeziku u kojem su zadate reči'
+      for clarity and natural flow. Additionally, 'niz reči ispisanih velikim slovima, razdvojenih zarezima,
+      bez razmaka' is wordy and slightly unnatural; a more natural phrasing would be 'niz reči velikim
+      slovima, odvojenih zarezima bez razmaka'. The back-translation shows improved clarity, indicating
+      the original Serbian draft is not optimal. The example inherits these issues.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Pretvori reči-lestvicu ''{start}'' u ''{end}'' menjajući jedno slovo u svakom koraku.
+
+  Odgovor navedi kao niz reči velikim slovima, odvojenih zarezima bez razmaka.
+
+  Svaki korak mora biti ispravna reč na ciljnom jeziku.'

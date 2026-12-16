@@ -1,0 +1,89 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    side_line: 'The phrase “o față {side} de culoare {color}” is unnatural and incorrect in Romanian.
+      The word order and preposition usage are wrong: ‘față {side}’ implies the side name is an adjective
+      (e.g., ‘față din față’ meaning ‘front face’) but placing it before ‘de culoare {color}’ creates
+      a mismatch in structure. Moreover, in the example, ‘culoare roșu’ is incorrect because ‘roșu’ is
+      a noun here and should not follow ‘culoare’ in this way—it leads to redundancy (‘color red’ instead
+      of just ‘red’). The correct phrasing should use the color as an adjective directly modifying ‘față’,
+      e.g., ‘o față {side} {color}’. Also, ‘față din față’ in the example is ungrammatical: ‘din față’
+      is a prepositional phrase, not an adjective; it should be ‘față frontală’ or similar. The structure
+      fails both syntactically and semantically.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: side_line
+    from: '- o față {side} de culoare {color}'
+    to: '- o față {side} {color}'
+    reason: '"o față {side} de culoare {color}" creates a grammatical mismatch when placeholders are replaced,
+      e.g., "o față din față de culoare roșu" — "față din față" is redundant and unnatural; "din față"
+      is not a proper adjective to modify "față", leading to incorrect noun-adjective agreement and awkward
+      phrasing.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: side_line
+    from: '- o față {side} {color}'
+    to: '- o față {side} de culoare {color}'
+    reason: 'The example ''- o față din față roșu'' is ungrammatical and unnatural. The word order in
+      ''față {side} {color}'' leads to incorrect agreement and placement: ''roșu'' (masculine) does not
+      agree with ''față'' (feminine), and ''{side}'' as a noun (e.g. ''din față'') inserted between ''față''
+      and the color creates a nonsensical construction. In Romanian, adjectives agreeing in gender and
+      number must follow the noun and match it, but here the structure treats {color} as an invariable
+      noun rather than an adjective, which contradicts Romanian grammar. Moreover, ''față din față'' is
+      redundant and incorrect. The correct form should use an adjective in feminine singular (e.g. ''roșie'')
+      and proper word order: ''o față {color} {side}'', but even then, {side} must be an adjective (e.g.
+      ''anterioară''), not a noun. The current draft fails both syntactically and semantically.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+intro: 'Un cub are:'
+side_line: '- o față {side} de culoare {color}'
+rotations:
+- Cubul este rotit astfel încât fața care era înainte la {side} să ajungă acum în partea de sus.
+- Apoi, cubul este rotit pentru a aduce fața {side} în partea de sus.
+- După aceea, cubul este întors astfel încât fața {side} să ajungă în partea de sus.
+- Acum, cubul este rotit pentru a plasa fața {side} în partea de sus.
+- În continuare, fața {side} este rotită pentru a deveni fața de sus.
+question: Care este acum culoarea feței {side} a cubului?
+answer_instruction: Scrie doar cuvântul care denumește culoarea, așa cum apare în listă.
+colors:
+  red: roșu
+  green: verde
+  blue: albastru
+  yellow: galben
+  white: alb
+  orange: portocaliu
+  purple: mov
+  pink: roz
+  brown: maro
+  gray: gri
+  cyan: turcoaz
+  magenta: magenta
+  gold: auriu
+  silver: argintiu
+  indigo: indigo
+  violet: violet
+sides:
+  top: de sus
+  right: din dreapta
+  front: din față
+  left: din stânga
+  back: din spate
+  bottom: de jos

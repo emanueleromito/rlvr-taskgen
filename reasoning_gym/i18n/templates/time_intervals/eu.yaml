@@ -1,0 +1,64 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[4], question_templates[9].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[4]
+    from: Sistema eragiketa bat {start}-ean hasi eta {end}-ean amaitu zen. Zenbat iraun zuen eragiketak?
+      Erantzuna eman {format} formatuan.
+    to: Sistemaren eragiketa bat {start}-ean hasi eta {end}-ean amaitu zen. Zenbat iraun zuen eragiketak?
+      Erantzuna eman {format} formatuan.
+    reason: '''Sistema eragiketa'' translates back as ''operating system operation'', but the original
+      English is ''system operation'', which is more general. ''Sistema eragiketa'' is too specific and
+      may imply an operating system, which is not intended. The phrase should be more neutral like ''sistemaren
+      eragiketa'' or ''eragiketa sistemiko'' to avoid confusion.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[9]
+    from: Bileraldi bat {start}-ean hasi eta {end}-ean bukatu zen. Zenbat iraun zuen bileraldiak? Erantzuna
+      eman {format} formatuan.
+    to: Dei konferentzia bat {start}-ean hasi eta {end}-ean bukatu zen. Zenbat iraun zuen konferentziak?
+      Erantzuna eman {format} formatuan.
+    reason: '''Bileraldi'' means ''bilateral meeting'' or ''negotiation'', not ''conference call''. The
+      back-translation confirms this error: ''A negotiation...'' instead of ''A conference call...''.
+      The word ''bileraldi'' incorrectly narrows the meaning and introduces a different concept. A more
+      accurate term would be ''bideo-deia'' (as in template 7) or ''dei konferentzia'' to reflect ''conference
+      call''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- '{start} eta {end} artean zenbat denbora igaro da? Erantzuna eman {format} formatuan.'
+- '{start} eta {end} artean dagoen denbora aldea kalkulatu. Emaitza adierazi {format} formatuan.'
+- Zenbat denbora igaro da {start}-tik {end}-ra? Erantzuna eman {format} formatuan.
+- Bilera bat {start}-ean hasi eta {end}-ean bukatu zen. Zenbat iraun zuen bilerak? Erantzuna eman {format}
+  formatuan.
+- Sistemaren eragiketa bat {start}-ean hasi eta {end}-ean amaitu zen. Zenbat iraun zuen eragiketak? Erantzuna
+  eman {format} formatuan.
+- Datu-base kontsulta bat {start}-ean hasi eta {end}-ean bukatu zen. Zenbat iraun zuen kontsultak? Erantzuna
+  eman {format} formatuan.
+- Hegaldi bat {start}-ean irten eta {end}-ean iritsi zen. Zenbat iraun zuen hegaldiak? Erantzuna eman
+  {format} formatuan.
+- Bideo-deia bat {start}-ean hasi eta {end}-ean bukatu zen. Zenbat iraun zuen deiak? Erantzuna eman {format}
+  formatuan.
+- Sistemaren babeskopia bat {start}-ean hasi eta {end}-ean amaitu zen. Zenbat iraun zuen babeskopiak guztira?
+  Erantzuna eman {format} formatuan.
+- Dei konferentzia bat {start}-ean hasi eta {end}-ean bukatu zen. Zenbat iraun zuen konferentziak? Erantzuna
+  eman {format} formatuan.

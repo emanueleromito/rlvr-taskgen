@@ -1,0 +1,109 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Romanian draft adds information not present in the English source: it explicitly
+      states ''scris cu punct zecimal (virgulele din candidați sunt separatoare de mii)'', which instructs
+      how to write the answer. While helpful, this detail is not in the original English instruction and
+      thus changes the task specification by adding a requirement. Additionally, the phrase ''numărul
+      ales'' (the chosen number) in the second sentence does not mirror the neutral ''number of interest''
+      from the source, slightly shifting the register. The examples confirm that this added instruction
+      is included in the output, making the Romanian version more prescriptive than the English. Therefore,
+      the meaning is not exactly the same.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Sarcina ta este să alegi cel mai mare/cel mai mic număr dintre mai multe opțiuni.
+
+
+      Rezultatul tău trebuie să fie doar numărul dorit.
+
+
+      Acum, alege {size} număr dintre următoarele variante: {numbers}
+
+
+      Atenție: răspunsul trebuie să fie una dintre valorile date, scris cu punct zecimal (virgulele din
+      numere sunt separatoare de mii).
+
+      '
+    to: 'Sarcina ta este să alegi cel mai mare/cel mai mic număr dintre mai multe opțiuni.
+
+
+      Rezultatul trebuie să fie doar numărul de interes.
+
+
+      Acum, alege numărul {size} dintre următoarele variante: {numbers}
+
+      '
+    reason: 'The Romanian draft adds an extra instruction not present in the English source: ''Atenție:
+      răspunsul trebuie să fie una dintre valorile date, scris cu punct zecimal (virgulele din numere
+      sunt separatoare de mii).'' While this information is relevant, its addition makes the Romanian
+      version more detailed than the source, which only says ''Your output should be only the number of
+      interest.'' Since the task must convey the same instruction without additions, this constitutes
+      a deviation. Additionally, the phrase ''scris cu punct zecimal'' is slightly unnatural in Romanian
+      when referring to number formatting in this context; a more natural phrasing would be ''scris cu
+      virgulă zecimală'' or rephrased to match standard usage. Furthermore, in the example, ''scris''
+      does not agree in gender with ''răspunsul'' (neuter in Romanian), so it should be ''scris'' (correct
+      for neuter singular) — this part is actually acceptable, but the addition of the entire note remains
+      the main issue.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Sarcina ta este să alegi cel mai mare/cel mai mic număr dintre mai multe opțiuni.
+
+
+      Rezultatul trebuie să fie doar numărul de interes.
+
+
+      Acum, alege numărul {size} dintre următoarele variante: {numbers}
+
+      '
+    to: 'Sarcina ta este să alegi cel mai mare/cel mai mic număr dintre mai mulți candidați.
+
+
+      Răspunsul trebuie să fie doar numărul ales, scris cu punct zecimal (virgulele din candidați sunt
+      separatoare de mii).
+
+
+      Acum, alege {size} dintre următorii candidați: {numbers}
+
+      '
+    reason: The Romanian draft uses 'variante' (options) in the last sentence, but the English source
+      and the task context refer to 'candidates'. While seemingly synonymous, 'variante' introduces ambiguity
+      because it can imply choices or forms rather than explicit numerical candidates. The correct term
+      should be 'candidați' or 'numerele date' to maintain precision. Additionally, 'Rezultatul trebuie
+      să fie doar numărul de interes' is less direct and slightly unnatural; a more natural and precise
+      phrasing would be 'Răspunsul trebuie să fie doar numărul ales' or similar. The phrase 'numărul de
+      interes' (the number of interest) is a calque from English and not idiomatic in Romanian in this
+      context.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Sarcina ta este să alegi cel mai mare/cel mai mic număr dintre mai mulți candidați.
+
+
+  Răspunsul trebuie să fie doar numărul ales, scris cu punct zecimal (virgulele din candidați sunt separatoare
+  de mii).
+
+
+  Acum, alege {size} dintre următorii candidați: {numbers}
+
+  '
+size_largest: cel mai mare
+size_smallest: cel mai mic

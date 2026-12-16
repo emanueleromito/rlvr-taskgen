@@ -1,0 +1,297 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: animal_one.bird, animal_one.cat, animal_one.chicken, animal_one.cow,
+    animal_one.dog, animal_one.duck, animal_one.elephant, animal_one.flatworm, animal_one.giraffe, animal_one.horse,
+    animal_one.human, animal_one.jellyfish, animal_one.leech, animal_one.lion, animal_one.sea slug, animal_one.snake,
+    animal_one.starfish, animal_one.tiger, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Jūsų užduotis – suskaičiuoti, kiek iš viso yra kojų, pateikus gyvūnų sąrašą.
+
+
+      Kiek iš viso kojų turi {animals}?'
+    to: 'Jūsų užduotis – suskaičiuoti, kiek iš viso yra kojų, kai pateikiamas gyvūnų sąrašas.
+
+
+      Kiek iš viso kojų turėsite, jei jums pateikiamas sąrašas: {animals}?'
+    reason: The Lithuanian draft 'Kiek iš viso kojų turi {animals}?' translates literally to 'How many
+      legs do {animals} have in total?' which changes the original instruction. The original English specifies
+      that the task is to count legs *when given a list of animals*, making it clear that the list is
+      provided as input. The Lithuanian version omits this preparatory instruction ('Your task is to count...
+      when given...'), making the prompt less clear. Additionally, 'tu' (you) is implied but not explicitly
+      stated, which could reduce clarity. The back-translation confirms a slight shift in focus from 'your
+      task' to a direct question. Thus, the meaning is not fully preserved.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.snake
+    from: '{count} gyvatė'
+    to: '{count, plural, one {{count} gyvatė} few {{count} gyvatės} other {{count} gyvačių}}'
+    reason: The example '12 gyvatė' is incorrect. The noun 'gyvatė' must be in the genitive plural form
+      when count > 1. For '12 gyvatės' or '12 gyvačių', the correct form should be '12 gyvačių' (for counts
+      over 10, Lithuanian typically uses the genitive plural). The current form uses nominative singular,
+      which is ungrammatical. The plural block is missing here, unlike in animal_other.snake. This entry
+      lacks a plural block, making it incorrect for counts ≠ 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.sea slug
+    from: '{count} jūros šliužas'
+    to: '{count, plural, one {{count} jūros šliužas} few {{count} jūros šliužai} other {{count} jūros
+      šliužų}}'
+    reason: The example '12 jūros šliužas' uses the singular form 'šliužas' with a plural count, which
+      is grammatically incorrect. The noun must agree with the number. For count > 1, a plural block is
+      required. The current form lacks a plural block, unlike the corresponding animal_other entry. Should
+      use genitive plural 'jūros šliužų' for 12.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.jellyfish
+    from: '{count} medūza'
+    to: '{count, plural, one {{count} medūza} few {{count} medūzos} other {{count} medūzų}}'
+    reason: 'The example ''12 medūza'' incorrectly uses the singular form with a plural count. The noun
+      must be in the genitive plural: ''medūzų''. The entry lacks a plural block, making it ungrammatical
+      for counts > 1. Compare with animal_other.jellyfish, which correctly uses plural forms.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.flatworm
+    from: '{count} plokščiasis kirminas'
+    to: '{count, plural, one {{count} plokščiasis kirminas} few {{count} plokšieji kirminai} other {{count}
+      plokščiųjų kirmėlių}}'
+    reason: The example '12 plokščiasis kirminas' uses the singular nominative form with a plural count.
+      The correct form should be genitive plural 'plokščiųjų kirmėlių'. The entry lacks a plural block,
+      unlike animal_other.flatworm, which correctly uses one. This makes it ungrammatical for count >
+      1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.leech
+    from: '{count} dėlė'
+    to: '{count, plural, one {{count} dėlė} few {{count} dėlės} other {{count} dėlių}}'
+    reason: The example '12 dėlė' uses the singular form with a plural count. The correct form should
+      be genitive plural 'dėlių'. The entry lacks a plural block, unlike animal_other.leech, which correctly
+      uses one. This makes it ungrammatical for count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.chicken
+    from: '{count} višta'
+    to: '{count, plural, one {{count} višta} few {{count} vištos} other {{count} vištų}}'
+    reason: The example '12 višta' uses the singular form with a plural count. The correct form should
+      be genitive plural 'vištų'. The entry lacks a plural block, unlike animal_other.chicken, which correctly
+      uses one. This makes it ungrammatical for count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.bird
+    from: '{count} paukštis'
+    to: '{count, plural, one {{count} paukštis} few {{count} paukščiai} other {{count} paukščių}}'
+    reason: The example '12 paukštis' uses the singular form with a plural count. The correct form should
+      be genitive plural 'paukščių'. The entry lacks a plural block, unlike animal_other.bird, which correctly
+      uses one. This makes it ungrammatical for count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.human
+    from: '{count} žmogus'
+    to: '{count, plural, one {{count} žmogus} few {{count} žmonės} other {{count} žmonių}}'
+    reason: The example '12 žmogus' uses the singular form with a plural count. The correct form should
+      be genitive plural 'žmonių'. The entry lacks a plural block, unlike animal_other.human, which correctly
+      uses one. This makes it ungrammatical for count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.duck
+    from: '{count} antis'
+    to: '{count, plural, one {{count} antis} few {{count} antys} other {{count} ančių}}'
+    reason: The example '12 antis' uses the singular form with a plural count. The correct form should
+      be genitive plural 'ančių'. The entry lacks a plural block, unlike animal_other.duck, which correctly
+      uses one. This makes it ungrammatical for count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.dog
+    from: '{count} šuo'
+    to: '{count, plural, one {{count} šuo} few {{count} šunys} other {{count} šunų}}'
+    reason: The example '12 šuo' uses the singular form with a plural count. The correct form should be
+      genitive plural 'šunų'. The entry lacks a plural block, unlike animal_other.dog, which correctly
+      uses one. This makes it ungrammatical for count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.cat
+    from: '{count} katė'
+    to: '{count, plural, one {{count} katė} few {{count} katės} other {{count} kačių}}'
+    reason: The example '12 katė' uses the singular form with a plural count. The correct form should
+      be genitive plural 'kačių'. The entry lacks a plural block, unlike animal_other.cat, which correctly
+      uses one. This makes it ungrammatical for count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.cow
+    from: '{count} karvė'
+    to: '{count, plural, one {{count} karvė} few {{count} karvės} other {{count} karvių}}'
+    reason: The example '12 karvė' uses the singular form with a plural count. The correct form should
+      be genitive plural 'karvių'. The entry lacks a plural block, unlike animal_other.cow, which correctly
+      uses one. This makes it ungrammatical for count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.horse
+    from: '{count} arklys'
+    to: '{count, plural, one {{count} arklys} few {{count} arkliai} other {{count} arklių}}'
+    reason: The example '12 arklys' uses the singular form with a plural count. The correct form should
+      be genitive plural 'arklių'. The entry lacks a plural block, unlike animal_other.horse, which correctly
+      uses one. This makes it ungrammatical for count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.lion
+    from: '{count} liūtas'
+    to: '{count, plural, one {{count} liūtas} few {{count} liūtai} other {{count} liūtų}}'
+    reason: The example '12 liūtas' uses the singular form with a plural count. The correct form should
+      be genitive plural 'liūtų'. The entry lacks a plural block, unlike animal_other.lion, which correctly
+      uses one. This makes it ungrammatical for count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.elephant
+    from: '{count} dramblys'
+    to: '{count, plural, one {{count} dramblys} few {{count} drambliai} other {{count} dramblių}}'
+    reason: The example '12 dramblys' uses the singular form with a plural count. The correct form should
+      be genitive plural 'dramblių'. The entry lacks a plural block, unlike animal_other.elephant, which
+      correctly uses one. This makes it ungrammatical for count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.giraffe
+    from: '{count} žirafa'
+    to: '{count, plural, one {{count} žirafa} few {{count} žirafos} other {{count} žirafų}}'
+    reason: The example '12 žirafa' uses the singular form with a plural count. The correct form should
+      be genitive plural 'žirafų'. The entry lacks a plural block, unlike animal_other.giraffe, which
+      correctly uses one. This makes it ungrammatical for count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.tiger
+    from: '{count} tigras'
+    to: '{count, plural, one {{count} tigras} few {{count} tigrai} other {{count} tigrų}}'
+    reason: The example '12 tigras' uses the singular form with a plural count. The correct form should
+      be genitive plural 'tigrų'. The entry lacks a plural block, unlike animal_other.tiger, which correctly
+      uses one. This makes it ungrammatical for count > 1.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.starfish
+    from: '{count} jūrų žvaigždė'
+    to: '{count, plural, one {{count} jūrų žvaigždė} few {{count} jūrų žvaigždės} other {{count} jūrų
+      žvaigždžių}}'
+    reason: The example '12 jūrų žvaigždė' uses the singular form with a plural count. The correct form
+      should be genitive plural 'jūrų žvaigždžių'. The entry lacks a plural block, unlike animal_other.starfish,
+      which correctly uses one. This makes it ungrammatical for count > 1.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Jūsų užduotis – suskaičiuoti, kiek iš viso yra kojų, kai pateikiamas gyvūnų sąrašas.
+
+
+  Kiek iš viso kojų turėsite, jei jums pateikiamas sąrašas: {animals}?'
+animal_separator: ', '
+animal_one:
+  snake: '{count, plural, one {{count} gyvatė} few {{count} gyvatės} other {{count} gyvačių}}'
+  sea slug: '{count, plural, one {{count} jūros šliužas} few {{count} jūros šliužai} other {{count} jūros
+    šliužų}}'
+  jellyfish: '{count, plural, one {{count} medūza} few {{count} medūzos} other {{count} medūzų}}'
+  flatworm: '{count, plural, one {{count} plokščiasis kirminas} few {{count} plokšieji kirminai} other
+    {{count} plokščiųjų kirmėlių}}'
+  leech: '{count, plural, one {{count} dėlė} few {{count} dėlės} other {{count} dėlių}}'
+  chicken: '{count, plural, one {{count} višta} few {{count} vištos} other {{count} vištų}}'
+  bird: '{count, plural, one {{count} paukštis} few {{count} paukščiai} other {{count} paukščių}}'
+  human: '{count, plural, one {{count} žmogus} few {{count} žmonės} other {{count} žmonių}}'
+  duck: '{count, plural, one {{count} antis} few {{count} antys} other {{count} ančių}}'
+  dog: '{count, plural, one {{count} šuo} few {{count} šunys} other {{count} šunų}}'
+  cat: '{count, plural, one {{count} katė} few {{count} katės} other {{count} kačių}}'
+  cow: '{count, plural, one {{count} karvė} few {{count} karvės} other {{count} karvių}}'
+  horse: '{count, plural, one {{count} arklys} few {{count} arkliai} other {{count} arklių}}'
+  lion: '{count, plural, one {{count} liūtas} few {{count} liūtai} other {{count} liūtų}}'
+  elephant: '{count, plural, one {{count} dramblys} few {{count} drambliai} other {{count} dramblių}}'
+  giraffe: '{count, plural, one {{count} žirafa} few {{count} žirafos} other {{count} žirafų}}'
+  tiger: '{count, plural, one {{count} tigras} few {{count} tigrai} other {{count} tigrų}}'
+  deer: '{count, plural, one {# elnias} few {# elniai} other {# elnių}}'
+  sheep: '{count, plural, one {# avis} few {# avys} other {# avių}}'
+  starfish: '{count, plural, one {{count} jūrų žvaigždė} few {{count} jūrų žvaigždės} other {{count} jūrų
+    žvaigždžių}}'
+  insect: '{count, plural, one {# vabzdys} few {# vabzdžiai} other {# vabzdžių}}'
+  ant: '{count, plural, one {# skruzdėlė} few {# skruzdėlės} other {# skruzdėlių}}'
+  butterfly: '{count, plural, one {# drugelis} few {# drugeliai} other {# drugelių}}'
+  beetle: '{count, plural, one {# vabalas} few {# vabalai} other {# vabalų}}'
+  bee: '{count, plural, one {# bitė} few {# bitės} other {# bičių}}'
+  wasp: '{count, plural, one {# vapsva} few {# vapsvos} other {# vapsvų}}'
+  grasshopper: '{count, plural, one {# žiogas} few {# žiogai} other {# žiogų}}'
+  cricket: '{count, plural, one {# svirplys} few {# svirpliai} other {# svirplių}}'
+  cockroach: '{count, plural, one {# tarakonas} few {# tarakonai} other {# tarakonų}}'
+  praying mantis: '{count, plural, one {# maldininkas} few {# maldininkai} other {# maldininkų}}'
+  firefly: '{count, plural, one {# jonvabalis} few {# jonvabaliai} other {# jonvabalių}}'
+  spider: '{count, plural, one {# voras} few {# vorai} other {# vorų}}'
+  scorpion: '{count, plural, one {# skorpionas} few {# skorpionai} other {# skorpionų}}'
+  crab: '{count, plural, one {# krabas} few {# krabai} other {# krabų}}'
+  lobster: '{count, plural, one {# omaras} few {# omarai} other {# omarų}}'
+  shrimp: '{count, plural, one {# krevetė} few {# krevetės} other {# krevečių}}'
+  woodlouse: '{count, plural, one {# vėdarėlis} few {# vėdarėliai} other {# vėdarėlių}}'
+animal_other:
+  snake: '{count, plural, one {# gyvatė} few {# gyvatės} other {# gyvačių}}'
+  sea slug: '{count, plural, one {# jūros šliužas} few {# jūros šliužai} other {# jūros šliužų}}'
+  jellyfish: '{count, plural, one {# medūza} few {# medūzos} other {# medūzų}}'
+  flatworm: '{count, plural, one {# plokščiasis kirminas} few {# plokščieji kirminai} other {# plokščiųjų
+    kirmėlių}}'
+  leech: '{count, plural, one {# dėlė} few {# dėlės} other {# dėlių}}'
+  chicken: '{count, plural, one {# višta} few {# vištos} other {# vištų}}'
+  bird: '{count, plural, one {# paukštis} few {# paukščiai} other {# paukščių}}'
+  human: '{count, plural, one {# žmogus} few {# žmonės} other {# žmonių}}'
+  duck: '{count, plural, one {# antis} few {# antys} other {# ančių}}'
+  dog: '{count, plural, one {# šuo} few {# šunys} other {# šunų}}'
+  cat: '{count, plural, one {# katė} few {# katės} other {# kačių}}'
+  cow: '{count, plural, one {# karvė} few {# karvės} other {# karvių}}'
+  horse: '{count, plural, one {# arklys} few {# arkliai} other {# arklių}}'
+  lion: '{count, plural, one {# liūtas} few {# liūtai} other {# liūtų}}'
+  elephant: '{count, plural, one {# dramblys} few {# drambliai} other {# dramblių}}'
+  giraffe: '{count, plural, one {# žirafa} few {# žirafos} other {# žirafų}}'
+  tiger: '{count, plural, one {# tigras} few {# tigrai} other {# tigrų}}'
+  deer: '{count, plural, one {# elnias} few {# elniai} other {# elnių}}'
+  sheep: '{count, plural, one {# avis} few {# avys} other {# avių}}'
+  starfish: '{count, plural, one {# jūrų žvaigždė} few {# jūrų žvaigždės} other {# jūrų žvaigždžių}}'
+  insect: '{count, plural, one {# vabzdys} few {# vabzdžiai} other {# vabzdžių}}'
+  ant: '{count, plural, one {# skruzdėlė} few {# skruzdėlės} other {# skruzdėlių}}'
+  butterfly: '{count, plural, one {# drugelis} few {# drugeliai} other {# drugelių}}'
+  beetle: '{count, plural, one {# vabalas} few {# vabalai} other {# vabalų}}'
+  bee: '{count, plural, one {# bitė} few {# bitės} other {# bičių}}'
+  wasp: '{count, plural, one {# vapsva} few {# vapsvos} other {# vapsvų}}'
+  grasshopper: '{count, plural, one {# žiogas} few {# žiogai} other {# žiogų}}'
+  cricket: '{count, plural, one {# svirplys} few {# svirpliai} other {# svirplių}}'
+  cockroach: '{count, plural, one {# tarakonas} few {# tarakonai} other {# tarakonų}}'
+  praying mantis: '{count, plural, one {# maldininkas} few {# maldininkai} other {# maldininkų}}'
+  firefly: '{count, plural, one {# jonvabalis} few {# jonvabaliai} other {# jonvabalių}}'
+  spider: '{count, plural, one {# voras} few {# vorai} other {# vorų}}'
+  scorpion: '{count, plural, one {# skorpionas} few {# skorpionai} other {# skorpionų}}'
+  crab: '{count, plural, one {# krabas} few {# krabai} other {# krabų}}'
+  lobster: '{count, plural, one {# omaras} few {# omarai} other {# omarų}}'
+  shrimp: '{count, plural, one {# krevetė} few {# krevetės} other {# krevečių}}'
+  woodlouse: '{count, plural, one {# vėdarėlis} few {# vėdarėliai} other {# vėdarėlių}}'

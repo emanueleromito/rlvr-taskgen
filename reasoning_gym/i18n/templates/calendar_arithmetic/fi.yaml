@@ -1,0 +1,395 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    count_business_days_templates[2]: 'The Finnish draft uses ''välillä'' which typically means ''between''
+      in a spatial or temporal sense but can imply exclusion of endpoints in Finnish usage, while the
+      English specifies ''counting both dates''. The phrase ''molemmat päivät mukaan lukien'' is correct
+      but placed at the end, which may lead to ambiguity. More critically, the date format uses dots (27.February.2022)
+      which is unnatural in Finnish; standard Finnish uses spaces or slashes, not dots between day, month,
+      and year. The correct format would be ''27. helmikuuta 2022'' with the month in genitive and written
+      out. Also, {start_weekday}, {end_weekday} are in English (e.g., Sunday) but inserted into Finnish
+      text, which breaks natural flow — they should be in Finnish if the question is in Finnish. However,
+      per task instructions, {weekday} etc. come from lists and are to be kept as is only if they are
+      in English; but here the instruction expects Finnish weekday names. Since the task says ''translate
+      each entry'' in weekday_names, they should be in Finnish, so this is acceptable only if the placeholder
+      is replaced by Finnish weekday. But in the example, ''Sunday'' and ''Saturday'' are left in English
+      — this is incorrect. So: ''Sunday, 27.February.2022'' inserted verbatim makes the sentence ungrammatical
+      and unnatural in Finnish. The format should be ''sunnuntaina, 27. helmikuuta 2022''. Therefore,
+      the current draft is unnatural and does not match the expected input format in Finnish.'
+    recurring_event_templates[0]: The phrase '{month}ta' is incorrect. The month name should be in the
+      partitive case, which for most months ends in '-ta' or '-tä', but the correct form requires the
+      month name to be inflected. However, the placeholder {month} is expected to be a translated Finnish
+      month name (e.g., 'huhtikuuta'), so writing '{month}ta' results in a double case ending, e.g., 'Aprilta'
+      as seen in the example, which is wrong. It should be just '{month}' if the month is already in the
+      correct partitive form in the list. But since the instruction says to translate month_names into
+      standard Finnish names, they must be provided in the correct form (e.g., 'huhtikuuta' for April).
+      Therefore, appending 'ta' is incorrect and leads to malformed words like 'Aprilta'. This makes the
+      sentence ungrammatical.
+    recurring_event_templates[1]: 'Same issue as recurring_event_templates[0]: ''{month}ta'' produces
+      incorrect forms like ''Mayta''. The partitive case is already included in the translated month name,
+      so adding ''ta'' results in a double case ending. The correct version should use only ''{month}''
+      assuming the month list provides the partitive form. The example shows ''Mayta'', which is not Finnish.'
+    recurring_event_templates[2]: 'Same problem: ''{month}ta'' leads to incorrect forms like ''Aprilta''.
+      The month name should already be in the partitive case in the translation, so no additional ''ta''
+      should be added. The example ''Aprilta'' is not valid Finnish.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: count_business_days_templates[0], count_business_days_templates[1],
+    count_business_days_templates[2], count_days_templates[0], count_days_templates[1], count_days_templates[2],
+    count_question_templates[4], first_day_templates[0], first_day_templates[1], first_day_templates[2],
+    recurring_event_templates[0], recurring_event_templates[1], recurring_event_templates[2], weekday_names_plural[0],
+    weekday_names_plural[1], weekday_names_plural[2], weekday_names_plural[3], weekday_names_plural[4],
+    weekday_names_plural[5], weekday_names_plural[6].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_business_days_templates[0]
+    from: 'Kuinka monta arkipäivää (maanantai–perjantai) on välillä {start_day}.{start_month} {year} –
+      {end_day}.{end_month} {year} (molemmat päivät mukaan lukien)? '
+    to: 'Kuinka monta arkipäivää (maanantai–perjantai) on välillä {start_weekday}, {start_day}.{start_month}
+      {year} – {end_weekday}, {end_day}.{end_month} {year} (molemmat päivät mukaan lukien)? '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'year'] != English ['end_day',
+      'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_business_days_templates[1]
+    from: 'Laske arkipäivät (viikonloput pois lukien) välillä {start_day}.{start_month} {year} – {end_day}.{end_month}
+      {year} (molemmat päivät mukaan lukien). '
+    to: 'Laske arkipäivät (viikonloput pois lukien) välillä {start_weekday}, {start_day}.{start_month}
+      {year} – {end_weekday}, {end_day}.{end_month} {year} (molemmat päivät mukaan lukien). '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'year'] != English ['end_day',
+      'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_business_days_templates[2]
+    from: 'Kuinka monta arkipäivää (maanantai–perjantai) on välillä {start_day}.{start_month} {year} –
+      {end_day}.{end_month} {year} (molemmat päivät mukaan lukien)? '
+    to: 'Kuinka monta arkipäivää (maanantai–perjantai) on välillä {start_weekday}, {start_day}.{start_month}
+      {year} – {end_weekday}, {end_day}.{end_month} {year} (molemmat päivät mukaan lukien)? '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'year'] != English ['end_day',
+      'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_days_templates[0]
+    from: 'Kuinka monta {weekday_plural} on välillä {start_day}.{start_month} {year} – {end_day}.{end_month}
+      {year} (molemmat päivät mukaan lukien)? '
+    to: 'Kuinka monta {weekday_plural} on välillä {start_weekday}, {start_day}.{start_month} {year} –
+      {end_weekday}, {end_day}.{end_month} {year} (molemmat päivät mukaan lukien)? '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'weekday_plural', 'year']
+      != English ['end_day', 'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday',
+      'weekday_plural', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_days_templates[1]
+    from: 'Laske, kuinka monta kertaa {weekday} esiintyy välillä {start_day}.{start_month} {year} – {end_day}.{end_month}
+      {year} (molemmat päivät mukaan lukien). '
+    to: 'Laske, kuinka monta kertaa {weekday} esiintyy välillä {start_weekday}, {start_day}.{start_month}
+      {year} – {end_weekday}, {end_day}.{end_month} {year} (molemmat päivät mukaan lukien). '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'weekday', 'year'] != English
+      ['end_day', 'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday', 'weekday',
+      'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_days_templates[2]
+    from: 'Kuinka monta kertaa {weekday} esiintyy välillä {start_day}.{start_month} {year} – {end_day}.{end_month}
+      {year} (molemmat päivät mukaan lukien)? '
+    to: 'Kuinka monta kertaa {weekday} esiintyy välillä {start_weekday}, {start_day}.{start_month} {year}
+      – {end_weekday}, {end_day}.{end_month} {year} (molemmat päivät mukaan lukien)? '
+    reason: placeholders ['end_day', 'end_month', 'start_day', 'start_month', 'weekday', 'year'] != English
+      ['end_day', 'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday', 'weekday',
+      'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: weekday_names_plural[0]
+    from: maanantait
+    to: maanantai
+    reason: '"maanantait" is an incorrect plural form; the correct plural in Finnish is "maanantaista"
+      or more naturally in this context, the form should be part of a pattern like "joka maanantai", but
+      as a standalone plural nominative for listing, "maanantait" is non-standard and unidiomatic. The
+      correct standard plural form is "maanantaipäivät", but since the instruction asks for simple names
+      that fit in templates and avoid case issues, the singular form "maanantai" should be used consistently
+      like in English (Mondays -> maanantai), as Finnish often uses singular for recurring weekdays.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: weekday_names_plural[1]
+    from: tiistait
+    to: tiistai
+    reason: '"tiistait" is incorrect; same issue as above. Should be "tiistai" to match the pattern of
+      using singular for recurring weekdays.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: weekday_names_plural[2]
+    from: keskiviikot
+    to: keskiviikko
+    reason: '"keskiviikot" is actually the correct plural of "keskiviikko", but in the context of recurring
+      events (like ''Wednesdays''), Finnish typically uses the singular form "keskiviikko" in such templates.
+      Using plural here creates inconsistency and may cause grammatical issues in templates. Should be
+      singular to match usage pattern.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: weekday_names_plural[3]
+    from: torstait
+    to: torstai
+    reason: '"torstait" is incorrect; should be "torstai" (singular) for consistency and natural Finnish
+      usage in recurring events.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: weekday_names_plural[4]
+    from: perjantait
+    to: perjantai
+    reason: '"perjantait" is incorrect; should be "perjantai".'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: weekday_names_plural[5]
+    from: lauantait
+    to: lauantai
+    reason: '"lauantait" is incorrect; should be "lauantai".'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: weekday_names_plural[6]
+    from: sunnuntait
+    to: sunnuntai
+    reason: '"sunnuntait" is incorrect; should be "sunnuntai".'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: first_day_templates[0]
+    from: 'Jos vuoden ensimmäinen päivä oli {first_day}, mikä viikonpäivä on {day}.{month}? '
+    to: Jos vuoden ensimmäinen päivä oli {first_day}, mikä viikonpäivä on {day}.{month}?
+    reason: judge gave no verdict
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: first_day_templates[1]
+    from: 'Kun tammikuun ensimmäinen päivä oli {first_day}, mikä viikonpäivä on {day}.{month}? '
+    to: Kun tammikuun ensimmäinen päivä oli {first_day}, mikä viikonpäivä on {day}.{month}?
+    reason: judge gave no verdict
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: first_day_templates[2]
+    from: 'Vuonna, jolloin tammikuun ensimmäinen päivä oli {first_day}, nimeä viikonpäivä {day}.{month}. '
+    to: Vuonna, jolloin tammikuun ensimmäinen päivä oli {first_day}, nimeä viikonpäivä {day}.{month}.
+    reason: judge gave no verdict
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_business_days_templates[2]
+    from: 'Kuinka monta arkipäivää (maanantai–perjantai) on välillä {start_weekday}, {start_day}.{start_month}
+      {year} – {end_weekday}, {end_day}.{end_month} {year} (molemmat päivät mukaan lukien)? '
+    to: 'Kuinka monta arkipäivää (maanantai–perjantai) on välillä {start_weekday}, {start_day}.{start_month}.{year}
+      ja {end_weekday}, {end_day}.{end_month}.{year} (molemmat päivät mukaan lukien)? '
+    reason: same as item [0] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: weekday_names_plural[0]
+    from: maanantai
+    to: maanantaita
+    reason: '''maanantai'' is singular; should be plural ''maanantaita'' to match ''Mondays''. However,
+      Finnish often uses singular in plural meaning, but in this context with ''kuinka monta'' (how many),
+      partitive plural is expected. Correct form should be ''maanantaita''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: weekday_names_plural[1]
+    from: tiistai
+    to: tiistaita
+    reason: '''tiistai'' is singular; should be ''tiistaita'' (partitive plural) to grammatically match
+      ''kuinka monta''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: weekday_names_plural[2]
+    from: keskiviikko
+    to: keskiviikkoja
+    reason: '''keskiviikko'' is singular; should be ''keskiviikkoja'' (partitive plural).'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: weekday_names_plural[3]
+    from: torstai
+    to: torstaita
+    reason: '''torstai'' is singular; should be ''torstaita''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: weekday_names_plural[4]
+    from: perjantai
+    to: perjantaita
+    reason: '''perjantai'' is singular; should be ''perjantaita''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: weekday_names_plural[5]
+    from: lauantai
+    to: lauantaita
+    reason: '''lauantai'' is singular; should be ''lauantaita''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: weekday_names_plural[6]
+    from: sunnuntai
+    to: sunnuntaita
+    reason: '''sunnuntai'' is singular; should be ''sunnuntaita''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_question_templates[4]
+    from: Anna lukumäärä numeroina.
+    to: Anna lukumäärä numerona.
+    reason: '''numeroina'' is unnatural; standard phrasing is ''numerona''. ''Numeroina'' sounds awkward
+      and is not typical in this context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: recurring_event_templates[0]
+    from: 'Jos kokous järjestetään {month} {year} {ordinal} {weekday}, mikä päivä kuukaudessa se on? '
+    to: 'Jos kokous järjestetään {ordinal} {weekday} {month}ta {year}, mikä päivä kuukaudessa se on? '
+    reason: 'Word order issue: ''{month} {year} {ordinal} {weekday}'' is unnatural. Should be ''{ordinal}
+      {weekday} {month} {year}'' for natural Finnish syntax, e.g., ''viimeinen tiistai huhtikuussa 2022''.
+      As written, it''s confusing and not idiomatic.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: recurring_event_templates[1]
+    from: 'Jos tapahtuma toistuu {month} {year} {ordinal} {weekday}, mikä on tapahtuman päivämäärä (kuukauden
+      päivä)? '
+    to: 'Jos tapahtuma toistuu {ordinal} {weekday} {month}ta {year}, mikä on tapahtuman päivä kuukaudessa? '
+    reason: 'Same issue: ''{month} {year} {ordinal} {weekday}'' has incorrect word order. Should be ''{ordinal}
+      {weekday} {month} {year}''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: recurring_event_templates[2]
+    from: 'Määritä kuukauden päivä {month} {year} {ordinal} {weekday} kohdalla. '
+    to: 'Mikä päivä kuukaudessa on {ordinal} {weekday} {month}ta {year}? '
+    reason: 'Unnatural phrasing: ''kuukauden päivä ... kohdalla'' is awkward. Better: ''mikä päivä ...
+      on'' or ''määritä päivän numero''. Also, word order ''{month} {year} {ordinal} {weekday}'' is incorrect.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 4
+weekday_names:
+- maanantai
+- tiistai
+- keskiviikko
+- torstai
+- perjantai
+- lauantai
+- sunnuntai
+weekday_names_plural:
+- maanantaita
+- tiistaita
+- keskiviikkoja
+- torstaita
+- perjantaita
+- lauantaita
+- sunnuntaita
+month_names:
+- tammikuu
+- helmikuu
+- maaliskuu
+- huhtikuu
+- toukokuu
+- kesäkuu
+- heinäkuu
+- elokuu
+- syyskuu
+- lokakuu
+- marraskuu
+- joulukuu
+ordinal_names:
+- ensimmäinen
+- toinen
+- kolmas
+- neljäs
+- viimeinen
+day_question_templates:
+- Vastaa viikonpäivän nimellä englanniksi (esimerkiksi Monday, Tuesday jne.).
+- Ilmoita viikonpäivä kokonaisella englanninkielisellä nimellä.
+- Kerro viikonpäivä (Monday–Sunday) englanniksi.
+- Anna viikonpäivän koko nimi englanniksi.
+- Vastaa pelkällä viikonpäivän englanninkielisellä nimellä.
+- Kirjoita viikonpäivän koko nimi englanniksi.
+- Ilmoita viikonpäivä englanniksi (Monday–Sunday).
+- Vastaa käyttäen viikonpäivän koko englanninkielistä nimeä.
+- Nimeä viikonpäivä kokonaisuudessaan englanniksi.
+count_question_templates:
+- Vastaa numerolla.
+- Ilmoita lukumäärä numerona.
+- Vastaa pelkällä numerolla.
+- Kirjoita kokonaismäärä numerona.
+- Anna lukumäärä numerona.
+- Ilmoita määrä numerona.
+- Vastaa numeerisella arvolla.
+- Ilmaise vastauksesi numerona.
+offset_forward_templates:
+- 'Jos tänään on {weekday}, {day}.{month} {year}, mikä viikonpäivä on {offset, plural, one {# päivän}
+  other {# päivän}} kuluttua? '
+- 'Lähtien päivästä {weekday}, {day}.{month} {year}, mikä viikonpäivä on {offset, plural, one {# päivän}
+  other {# päivän}} hyppäyksen jälkeen? '
+- 'Laske eteenpäin {offset, plural, one {# päivä} other {# päivää}} päivästä {weekday}, {day}.{month}
+  {year} – mikä on viikonpäivä? '
+offset_backward_templates:
+- 'Jos tänään on {weekday}, {day}.{month} {year}, mikä viikonpäivä oli {offset, plural, one {# päivä}
+  other {# päivää}} sitten? '
+- 'Lähtien päivästä {weekday}, {day}.{month} {year}, mikä viikonpäivä oli {offset, plural, one {# päivä}
+  other {# päivää}} ennen? '
+- 'Laske taaksepäin {offset, plural, one {# päivä} other {# päivää}} päivästä {weekday}, {day}.{month}
+  {year} – mikä on viikonpäivä? '
+weekday_of_date_templates:
+- Mikä viikonpäivä oli {day}.{month} {year}?
+- Millä viikonpäivällä {day}.{month} {year} oli?
+- Nimeä viikonpäivä päivämäärälle {date_numeric}.
+first_day_templates:
+- Jos vuoden ensimmäinen päivä oli {first_day}, mikä viikonpäivä on {day}.{month}?
+- Kun tammikuun ensimmäinen päivä oli {first_day}, mikä viikonpäivä on {day}.{month}?
+- Vuonna, jolloin tammikuun ensimmäinen päivä oli {first_day}, nimeä viikonpäivä {day}.{month}.
+recurring_event_templates:
+- 'Jos kokous järjestetään {ordinal} {weekday} {month}ta {year}, mikä päivä kuukaudessa se on? '
+- 'Jos tapahtuma toistuu {ordinal} {weekday} {month}ta {year}, mikä on tapahtuman päivä kuukaudessa? '
+- 'Mikä päivä kuukaudessa on {ordinal} {weekday} {month}ta {year}? '
+recurring_event_note: Vastaa -1, jos järjestysluku ei ole olemassa kuukaudessa.
+count_days_templates:
+- 'Kuinka monta {weekday_plural} on välillä {start_weekday}, {start_day}.{start_month} {year} – {end_weekday},
+  {end_day}.{end_month} {year} (molemmat päivät mukaan lukien)? '
+- 'Laske, kuinka monta kertaa {weekday} esiintyy välillä {start_weekday}, {start_day}.{start_month} {year}
+  – {end_weekday}, {end_day}.{end_month} {year} (molemmat päivät mukaan lukien). '
+- 'Kuinka monta kertaa {weekday} esiintyy välillä {start_weekday}, {start_day}.{start_month} {year} –
+  {end_weekday}, {end_day}.{end_month} {year} (molemmat päivät mukaan lukien)? '
+count_business_days_templates:
+- 'Kuinka monta arkipäivää (maanantai–perjantai) on välillä {start_weekday}, {start_day}.{start_month}
+  {year} – {end_weekday}, {end_day}.{end_month} {year} (molemmat päivät mukaan lukien)? '
+- 'Laske arkipäivät (viikonloput pois lukien) välillä {start_weekday}, {start_day}.{start_month} {year}
+  – {end_weekday}, {end_day}.{end_month} {year} (molemmat päivät mukaan lukien). '
+- 'Kuinka monta arkipäivää (maanantai–perjantai) on välillä {start_weekday}, {start_day}.{start_month}.{year}
+  ja {end_weekday}, {end_day}.{end_month}.{year} (molemmat päivät mukaan lukien)? '
+leap_year_templates:
+- 'Selvitä, onko vuosi {year} karkausvuosi. '
+- 'Onko {year} karkausvuosi? '
+- 'Kerro, onko {year} karkausvuosi. '
+leap_year_note: Vastaa englanniksi Yes tai No.

@@ -1,0 +1,113 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    article_a: The Portuguese word "um" is used for both 'a' and 'an' in English, but in this context,
+      where 'an' is specifically required before vowels, using 'um' for both fails to distinguish the
+      phonetic rule ("an" before A, E, I, O, U). Since the system relies on correct article selection
+      based on the following letter, using the same word "um" for both article_a and article_an will lead
+      to incorrect article usage before vowels. The draft must allow differentiation — either through
+      actual distinct words or empty strings — but here it incorrectly merges two distinct rules into
+      one form, leading to loss of meaning.
+    article_an: 'Same issue as article_a: using "um" for both ''a'' and ''an'' ignores the required distinction
+      before vowels. The back-translation incorrectly maps ''an'' to ''um'', which does not reflect the
+      intended phonetic rule. The system expects different strings for article_a and article_an to apply
+      correct English article logic; using identical strings breaks this mechanism and misrepresents the
+      task logic.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: article_a, article_an, round_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_a
+    from: ''
+    to: uma
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_an
+    from: ''
+    to: um
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: 'Rodada {round}: Adiciona-se {add} carta e remove-se {remove} carta.'
+    to: 'Rodada {round}: Adicione {add_article} carta {add} e remova {remove_article} carta {remove}.'
+    reason: placeholders ['add', 'remove', 'round'] != English ['add', 'add_article', 'remove', 'remove_article',
+      'round'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: article_a
+    from: uma
+    to: um
+    reason: 'The word "uma" means "a" in Portuguese but it is feminine, while "carta" (card) is feminine,
+      so agreement is correct. However, in the context of card games, especially when referring to ''a
+      card'' generically in instructions, the masculine "um" is often used invariable in Portuguese, even
+      with feminine nouns, due to convention or gender-neutral usage in game contexts. But more importantly,
+      the back-translation is "a", and the original English uses "a" for non-vowel-starting letters. The
+      real issue is with article_an: using "um" for "an" is incorrect because "um" is not the equivalent
+      of "an"—it''s just "a" (masculine). Portuguese does not have a direct equivalent of "an" (the ''n''
+      sound before vowels), so typically "um" or "uma" is used depending on gender. However, since the
+      system relies on article_a/article_an to be distinct and mapped to English "a"/"an", and here article_an
+      is translated as "um", which is the same form as would be used for "a", this creates ambiguity.
+      The correct approach would be to use "um" for both or distinguish via context, but since the specification
+      requires article_a and article_an to be present and distinguishable (even if only by being different
+      strings), having article_a="uma" and article_an="um" leads to incorrect gender agreement (because
+      "carta" is feminine) and potential confusion. For example, before a vowel-initial letter like "A",
+      one would expect "an A", hence article_an="an", but in Portuguese, it should still be "uma carta
+      A" (feminine), not "um carta A" (masculine). Therefore, using "um" for article_an is incorrect because
+      it forces masculine form before vowels, leading to ungrammatical or unnatural phrases like "um carta
+      A". The correct and natural Portuguese would use "uma" for both, or accept that articles don''t
+      change like in English. Thus, both article_a and article_an should be "uma" or the system should
+      avoid gendered articles. Since the current mapping leads to ungrammatical constructions in examples,
+      it''s invalid.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: 'Há várias cartas com letras e as regras do jogo são as seguintes:
+
+  1. Inicialmente, há 13 cartas.
+
+  2. Em cada jogada, adiciona-se uma nova carta, determina-se um resultado e, em seguida, remove-se uma
+  carta.
+
+  3. Quando houver duas cartas iguais na mão e a carta recém-adicionada for igual a essas duas, o resultado
+  é determinado como "Peng".
+
+  4. Se houver duas cartas na mão de modo que a nova carta possa formar uma sequência consecutiva de letras
+  com elas, o resultado é determinado como "Chi". Exemplos: ABC, BCD, CDE, etc.
+
+  5. Se a nova carta não atender às condições dos pontos 3 e 4, o resultado é determinado como "Pass".
+
+  6. "Peng" tem precedência sobre "Chi".
+
+  7. A carta que é removida não afeta a determinação do resultado da rodada atual.
+
+
+  A sua resposta deve ser uma das seguintes opções: "Peng", "Chi" ou "Pass" (sem aspas).
+
+
+  Agora, dadas as cartas iniciais {cards}, qual é o resultado após realizar as seguintes rodadas de operações:
+
+  {operations}
+
+  '
+round_template: 'Rodada {round}: Adicione {add_article} carta {add} e remova {remove_article} carta {remove}.'
+article_a: um
+article_an: um

@@ -1,0 +1,101 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase "in-numru meħtieġ" in the second sentence back-translates to 'the required
+      number', which does not clearly convey that the output must be one of the original candidates written
+      with a decimal point as in the input. The original English specifies that the answer is one of the
+      candidates and emphasizes preserving the exact notation (especially regarding commas as thousand
+      separators and decimal points), but the Maltese draft lacks this crucial detail. Additionally, "meħtieġ"
+      is vague and could mislead the solver into thinking any correct numerical value suffices, even if
+      reformatted. This omission changes the task's precision and violates the requirement to explicitly
+      state the answer must be one of the given candidates in their original format.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Il-ħolm tiegħek hu li tagħżel in-numru l-akbar/ iż-żgħir minn diversi għażliet.
+
+
+      L-iffultat għandu jkun biss in-numru li jinteressak.
+
+
+      Issa, agħżel {size} numru minn dawn il-kandidati: {numbers}
+
+      '
+    to: 'Il-ħidma tiegħek hi li tagħżel in-numru l-akbar/iż-żgħir minn diversi għażliet.
+
+
+      L-output għandu jkun biss in-numru li jinteressak, u dan għandu jkun wieħed mill-kandidati u jinkiteb
+      b’punt deċimali (il-virgoli fil-kandidati huma separaturi ta’ eluf).
+
+
+      Issa, agħżel in-numru {size} minn dawn il-kandidati: {numbers}
+
+      '
+    reason: '"Il-ħolm tiegħek hu li" means ''Your dream is that...'' which is a wrong meaning and wrong
+      register; it should be ''Your task is...'' or similar. The phrase "L-iffultat għandu jkun" means
+      ''The difficulty should be'', which is incorrect and unnatural; it should refer to ''output''. The
+      back-translation confirms the mistranslation of key terms. The examples also show incorrect phrasing:
+      ''agħżel {size} numru'' lacks the definite article agreement (should be ''l-akbar numru'' or ''iż-żgħir
+      numru'', but structure is still awkward). The instruction fails to explicitly state that the answer
+      must be one of the candidates written with a decimal point, as required.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Il-ħidma tiegħek hi li tagħżel in-numru l-akbar/iż-żgħir minn diversi għażliet.
+
+
+      L-output għandu jkun biss in-numru li jinteressak, u dan għandu jkun wieħed mill-kandidati u jinkiteb
+      b’punt deċimali (il-virgoli fil-kandidati huma separaturi ta’ eluf).
+
+
+      Issa, agħżel in-numru {size} minn dawn il-kandidati: {numbers}
+
+      '
+    to: 'Il-ħidma tiegħek hi li tagħżel in-numru l-akbar/iż-żgħir minn diversi għażliet.
+
+
+      L-output għandu jkun biss in-numru meħtieġ.
+
+
+      Issa, agħżel in-numru {size} minn dawn il-kandidati: {numbers}
+
+      '
+    reason: 'The Maltese draft adds information not present in the English source: it says ''u dan għandu
+      jkun wieħed mill-kandidati u jinkiteb b’punt deċimali'', which instructs the solver that the answer
+      must be one of the candidates and written with a decimal point. While this clarification is accurate
+      and helpful, it was not part of the original English instruction, so the meaning is not perfectly
+      aligned. Additionally, the phrase ''li jinteressak'' ("that interests you") is an imprecise translation
+      of "of interest" in this context and sounds unnatural in Maltese; a more natural and precise phrasing
+      would be ''mistoħni'' or ''mejmur''. The back-translation confirms this addition, showing that the
+      Maltese version conveys more than the source. Therefore, the instruction is not fully equivalent.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Il-ħidma tiegħek hi li tagħżel in-numru l-akbar/iż-żgħir minn diversi għażliet.
+
+
+  L-output għandu jkun biss in-numru meħtieġ.
+
+
+  Issa, agħżel in-numru {size} minn dawn il-kandidati: {numbers}
+
+  '
+size_largest: l-akbar
+size_smallest: iż-żgħir

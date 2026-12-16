@@ -1,0 +1,60 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nBij het oplossen van vergelijkingen gelden de volgende instructies:\n1. Geef alle antwoorden\
+      \ als decimale getallen, gescheiden door komma's. Bijvoorbeeld: \"-0.3773, 0.4005\"\n2. Voor oplossingen\
+      \ die in exacte vorm kunnen worden uitgedrukt (zoals \"u = 2 + sqrt(4560)/172\" en \"u = 2 - sqrt(4560)/172\"\
+      ), zet je ze om naar decimale vorm in je eindantwoord.\n3. Als er geen reële waarden zijn die aan\
+      \ de vergelijking voldoen, geef je als antwoord een lege string: \"\"\n4. Formatteer je antwoord\
+      \ op basis van het aantal oplossingen:\n   - Voor {n, plural, one {# oplossing} other {# oplossingen}}:\
+      \ {n, plural, one {een enkel decimaal getal} other {alle waarden als kommagescheiden decimale getallen}}\n\
+      5. Rond alle decimale waarden af op 4 decimalen (rond naar beneden af als het 5e decimaal 5 of groter\
+      \ is).\n"
+    to: "\nBij het oplossen van vergelijkingen gelden de volgende instructies:\n1. Geef alle antwoorden\
+      \ als decimale getallen, gescheiden door komma's. Bijvoorbeeld: \"-0.3773, 0.4005\"\n2. Voor oplossingen\
+      \ die in exacte vorm kunnen worden uitgedrukt (zoals \"u = 2 + sqrt(4560)/172\" en \"u = 2 - sqrt(4560)/172\"\
+      ), zet je ze om naar decimale vorm in je eindantwoord.\n3. Als er geen reële waarden zijn die aan\
+      \ de vergelijking voldoen, geef je als antwoord een lege string: \"\"\n4. Formatteer je antwoord\
+      \ op basis van het aantal oplossingen:\n   - Bij 1 oplossing: een enkel decimaal getal\n   - Bij\
+      \ 2 oplossingen: twee decimale getallen, gescheiden door een komma\n   - Bij 3 of meer oplossingen:\
+      \ alle waarden als kommagescheiden decimale getallen\n5. Rond alle decimale waarden af op 4 decimalen\
+      \ (rond naar beneden af als het 5e decimaal 5 of groter is).\n"
+    reason: placeholders ['n'] != English [] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Bepaal de reële waarde(n) van {variable} in de vergelijking: {polynomial_expanded} = 0'
+- 'Los op voor reële {variable}: {polynomial_expanded} = 0'
+- 'Vind de reële waarde(n) van {variable} die voldoet/voldoen aan: {polynomial_expanded} = 0'
+- 'Los de veeltermvergelijking op voor reële {variable}:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nBij het oplossen van vergelijkingen gelden de volgende instructies:\n1. Geef alle\
+  \ antwoorden als decimale getallen, gescheiden door komma's. Bijvoorbeeld: \"-0.3773, 0.4005\"\n2. Voor\
+  \ oplossingen die in exacte vorm kunnen worden uitgedrukt (zoals \"u = 2 + sqrt(4560)/172\" en \"u =\
+  \ 2 - sqrt(4560)/172\"), zet je ze om naar decimale vorm in je eindantwoord.\n3. Als er geen reële waarden\
+  \ zijn die aan de vergelijking voldoen, geef je als antwoord een lege string: \"\"\n4. Formatteer je\
+  \ antwoord op basis van het aantal oplossingen:\n   - Bij 1 oplossing: een enkel decimaal getal\n  \
+  \ - Bij 2 oplossingen: twee decimale getallen, gescheiden door een komma\n   - Bij 3 of meer oplossingen:\
+  \ alle waarden als kommagescheiden decimale getallen\n5. Rond alle decimale waarden af op 4 decimalen\
+  \ (rond naar beneden af als het 5e decimaal 5 of groter is).\n"

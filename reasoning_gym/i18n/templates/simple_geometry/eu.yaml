@@ -1,0 +1,65 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Ganbil bat den {n_sides}-gono baten barne-angeluetako lehenengo {n_minus_1} hauek dira: {angle_list}.
+      Zein da geratzen den angeluaren neurria?Eman soilik angelua erantzun gisa.Ez eman unitateak erantzunean.'
+    to: '{n_sides}-gono ganbil baten lehenengo {n_minus_1, plural, one {barne-angelua} other {barne-angeluak}}
+      hauek dira: {angle_list}. Zein da geratzen den angeluaren neurria? Return only the angle as your
+      answer. Do not give the units in your answer.'
+    reason: '''Ganbil bat den {n_sides}-gono baten'' is awkward and unnatural Basque. The structure ''ganbil
+      bat den'' ("which is convex") placed before the noun it modifies is overly literal and unidiomatic;
+      in natural Basque, adjectives or descriptive clauses typically follow the noun or are restructured
+      for fluency. A more natural phrasing would be ''{n_sides}-gono ganbil baten'' similar to the other
+      templates. This affects readability and register, making it sound stilted rather than teacher-like.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: '{n_sides}-gono ganbil baten lehenengo {n_minus_1, plural, one {barne-angelua} other {barne-angeluak}}
+      hauek dira: {angle_list}. Zein da geratzen den angeluaren neurria? Return only the angle as your
+      answer. Do not give the units in your answer.'
+    to: '{n_sides}-gono ganbil baten lehenengo {n_minus_1} barne-angelu{ n_minus_1, plural, one {a} other
+      {ak} } hauek dira: {angle_list}. Zein da geratzen den barne-angeluaren neurria? Return only the
+      angle as your answer. Do not give the units in your answer.'
+    reason: The phrase '{n_minus_1, plural, one {barne-angelua} other {barne-angeluak}}' is incorrectly
+      structured in Basque because the plural logic is embedded inside a plural block that doesn't function
+      in the translation layer as intended. In the examples, the correct form 'barne-angeluak' (plural)
+      is used for {n_minus_1}=2,4,5, but if {n_minus_1}=1, it should be 'barne-angelua'. However, the
+      current implementation uses a mixed syntax (with {n_minus_1, plural, ...}) that is not valid in
+      Basque string templates and would not be processed correctly by a runtime i18n system. This leads
+      to ungrammatical or broken inflection in actual usage. Additionally, 'geratzen den angeluaren neurria'
+      is understandable but slightly unnatural; a more natural phrasing would be 'geratzen den barne-angeluaren
+      neurria' for clarity and parallelism. The lack of agreement handling in a proper Basque localization
+      framework makes this draft fail both linguistic correctness and robustness in variable contexts.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- '{n_sides} alde dituen poligono ganbil baten barne-angeluetako lehenengo {n_minus_1} hauek dira: {angle_list}.
+  Zein da geratzen den barne-angeluaren neurria (gradutan)?Eman soilik angelua erantzun gisa.Ez eman unitateak
+  erantzunean.'
+- '{n_sides} alde dituen poligono ganbil batek barne-angeluetako lehenengo {n_minus_1} hauen neurriak
+  ditu: {angle_list}. Zein da azken barne-angeluaren neurria?Eman soilik angelua erantzun gisa.Ez eman
+  unitateak erantzunean.'
+- '{n_sides}-gono ganbil baten lehenengo {n_minus_1} barne-angelu{ n_minus_1, plural, one {a} other {ak}
+  } hauek dira: {angle_list}. Zein da geratzen den barne-angeluaren neurria? Return only the angle as
+  your answer. Do not give the units in your answer.'

@@ -1,0 +1,53 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Uzraksti šo vārdu pretējā secībā (piemērs: suns -> snus): {word}'
+    to: 'Uzraksti šo vārdu apgrieztā kārtībā (piemērs: suns -> snus): {word}'
+    reason: 'The word ''pretējā'' is incorrect in this context; it means ''opposite'' or ''adverse'' rather
+      than ''reverse order''. The correct and natural term for ''backward'' or ''in reverse'' in Latvian
+      would be ''atpakaļ'' or ''apgrieztā kārtībā''. ''Pretējā secībā'' misleadingly suggests ''opposite
+      order'' with possible antonym connotation, not letter-by-letter reversal. Additionally, the example
+      uses ''suns -> snus'', but the reversal ''snus'' is incorrect; reversing ''suns'' letter by letter
+      should yield ''snus'' → wait, ''suns'' reversed is ''snus'' (s-u-n-s → s-n-u-s), which is correct
+      spelling-wise, but the real issue is lexical: ''snus'' is not a recognizable word, which is fine,
+      but the problem is the instruction wording. However, the main flaw is ''pretējā secībā'' — unnatural
+      and inaccurate for ''backward spelling''. A natural and correct phrasing would be ''Uzraksti šo
+      vārdu atpakaļ (piemērs: suns -> snus): {word}'' or better, ''apgrieztā kārtībā''. Thus, the draft
+      uses an unnatural and misleading expression.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Uzraksti šo vārdu apgrieztā kārtībā (piemērs: suns -> snus): {word}'
+    to: 'Uzraksti šo vārdu apgrieztā kārtībā (piemērs: māja -> ajām): {word}'
+    reason: The word 'suns' in the example is not a valid Latvian word; the correct common word should
+      be used. Additionally, the reversal 'snus' is incorrect because reversing 'suns' letter by letter
+      should yield 'snus' (which coincidentally matches), but 'suns' means 'dog' in Latvian, which is
+      unrelated to the English example 'sun'. The example should use a common, real Latvian word that
+      naturally fits the context and is correctly reversed. Using 'suns' may confuse learners as it is
+      a real word but unrelated to 'sun', and the task expects a neutral, clear example. A better choice
+      would be a simple, unambiguous Latvian word like 'māja' -> 'ajām' or 'lapsa' -> 'aspal'. The current
+      example is misleading and not pedagogically appropriate.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Uzraksti šo vārdu apgrieztā kārtībā (piemērs: māja -> ajām): {word}'

@@ -1,0 +1,56 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase '(γράψτε την απάντηση με δεκαδική τελεία)' is added in parentheses,
+      which is not in the original English instruction. This addition, while informative, changes the
+      structure and tone of the prompt by introducing an aside rather than integrating the requirement
+      naturally. In natural Greek instructional language, such a detail would typically be integrated
+      without parentheses. Additionally, the English source does not explicitly mention writing with a
+      decimal point, so including it in the Greek makes the instruction more specific than the original,
+      violating the requirement to keep the same task without additions. Thus, the instruction is not
+      equivalent.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Βρείτε το τελικό αποτέλεσμα της παρακάτω αριθμητικής πράξης:} other {Βρείτε
+      τα τελικά αποτελέσματα των παρακάτω αριθμητικών πράξεων:}} {expression} = (γράψτε την απάντηση με
+      υποδιαστολή)'
+    to: 'Γράψτε το τελικό αποτέλεσμα της παρακάτω αριθμητικής πράξης: {expression} = (γράψτε την απάντηση
+      με υποδιαστολή)'
+    reason: placeholders ['expression', 'n'] != English ['expression'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Γράψτε το τελικό αποτέλεσμα της παρακάτω αριθμητικής πράξης: {expression} = (γράψτε την απάντηση
+      με υποδιαστολή)'
+    to: 'Δώστε το τελικό αποτέλεσμα της παρακάτω αριθμητικής πράξης: {expression} = (γράψτε την απάντηση
+      με δεκαδική τελεία)'
+    reason: The phrase '(γράψτε την απάντηση με υποδιαστολή)' is added in parentheses, which is not in
+      the original English and makes the instruction less natural. In Greek, 'υποδιαστολή' refers to a
+      decimal comma, not a decimal point, which creates ambiguity since the task requires a decimal point
+      (as per English notation). This could mislead the student into using a comma instead of a point.
+      The instruction should explicitly mention 'δεκαδική τελεία' if emphasis is needed, but the parenthetical
+      remark is redundant and potentially confusing. Furthermore, the addition of explanatory text not
+      present in the source violates the requirement to keep the same instruction without additions.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Δώστε το τελικό αποτέλεσμα της παρακάτω αριθμητικής πράξης: {expression} = (γράψτε
+  την απάντηση με δεκαδική τελεία)'

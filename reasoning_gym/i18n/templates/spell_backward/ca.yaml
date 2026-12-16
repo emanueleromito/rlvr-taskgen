@@ -1,0 +1,58 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The example ''sol -> los'' is incorrect because reversing ''sol'' letter by letter
+      should result in ''los''? No: ''sol'' reversed is ''los'' — wait, actually ''s-o-l'' reversed is
+      ''l-o-s'', which is ''los''. But ''los'' is a valid Catalan word, and the reversal is correct. However,
+      the example uses ''sol -> los'', which is correct in reversal, but the instruction says ''al revés''
+      and the example shows a real word reversed into another real word, which is fine. The issue is that
+      the back-translation says ''sol -> los'' which matches, and the structure matches the English. The
+      word ''al revés'' is natural Catalan for ''backwards''. The phrasing ''Escriu aquesta paraula al
+      revés'' is natural and matches the English instruction. The placeholder {word} is correctly placed.
+      The example with ''WORD'' is grammatical when replaced. However, the reversal of ''sol'' is ''los'',
+      which is correct letter-by-letter including no accents — so it''s accurate. Therefore, everything
+      checks out.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Escriu aquesta paraula al revés (exemple: os -> so): {word}'
+    to: 'Escriu aquesta paraula al revés (exemple: som -> mos): {word}'
+    reason: 'The example ''os -> so'' is incorrect because reversing ''os'' should give ''so'', but ''os''
+      is not a valid word in Catalan (it means ''bone'' in Spanish, but in Catalan ''os'' is not a common
+      word); the correct example should use a real Catalan word like ''sol'' -> ''los'' (though ''los''
+      is also not a common word), or better, a palindrome or clearly reversible common word. A better
+      example would be ''nit'' -> ''tin'' (but ''tin'' is not a word) or ''som'' -> ''mos'' (which is
+      valid: ''som'' means ''we are'' and ''mos'' is a pronoun). However, the main issue is that ''os''
+      is not a common Catalan word, making the example misleading or confusing. The instruction itself
+      is clear and natural, but the example uses an invalid word.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Escriu aquesta paraula al revés (exemple: som -> mos): {word}'
+    to: 'Escriu aquesta paraula al revés (exemple: sol -> los): {word}'
+    reason: The example 'som -> mos' is incorrect because 'som' means 'we are' in Catalan, but reversing
+      it to 'mos' does not yield a valid reversal example. The correct reversal should preserve all letters
+      and diacritics. Additionally, 'mos' is not the reverse of a common Catalan word used in such examples.
+      A better example would use a real common word like 'sol' -> 'los', which mirrors the English 'sun
+      -> nus'. The current example undermines the clarity of the task.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Escriu aquesta paraula al revés (exemple: sol -> los): {word}'

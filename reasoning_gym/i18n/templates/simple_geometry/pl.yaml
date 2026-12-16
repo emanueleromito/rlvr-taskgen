@@ -1,0 +1,149 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[2]: 'The phrase ''{n_sides, plural, one {trójkąt} few {czworokąt} many {wielokąt
+      o # bokach} other {wielokąt o # bokach}}'' incorrectly maps {n_sides} to specific shapes only for
+      3 and 4 sides, but uses a generic form for 5 and 6. This contradicts the English source, which uniformly
+      uses ''{n_sides}-gon'' (a systematic name) for all values. In Polish, ''trójkąt'' and ''czworokąt''
+      are correct for 3 and 4, but the pattern breaks for n=5 and n=6 by falling back to ''wielokąt o
+      # bokach'' instead of using systematic forms like ''pięciokąt'', ''sześciokąt''. This creates an
+      inconsistent and misleading naming scheme. The English source treats all cases uniformly with ''{n_sides}-gon'',
+      so the translation should either use ''wielokąt o # bokach'' for all cases or use systematic Polish
+      names (trójkąt, czworokąt, pięciokąt, sześciokąt) consistently. The current mix is non-uniform and
+      thus inaccurate.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Dany jest wypukły wielokąt o {n_sides, plural, one {# boku} few {# bokach} many {# bokach}
+      other {# bokach}}. Jego pierwsze {n_minus_1, plural, one {# kąt wewnętrzny} few {# kąty wewnętrzne}
+      many {# kątów wewnętrznych} other {# kątów wewnętrznych}} mają miary: {angle_list}. Jaka jest miara
+      pozostałego kąta wewnętrznego (w stopniach)?Zwróć tylko miarę kąta jako odpowiedź.Nie podawaj jednostek
+      w odpowiedzi.'
+    to: 'Dany jest wypukły wielokąt o {n_sides, plural, one {# boku} few {# bokach} many {# bokach} other
+      {# bokach}}. Jego pierwsze {n_minus_1, plural, one {# kąt wewnętrzny ma miarę} few {# kąty wewnętrzne
+      mają miary} many {# kątów wewnętrznych ma miary} other {# kątów wewnętrznych ma miary}}: {angle_list}.
+      Jaka jest miara pozostałego kąta wewnętrznego?Zwróć tylko miarę kąta jako odpowiedź.Nie podawaj
+      jednostek w odpowiedzi.'
+    reason: 'The phrase ''Dany jest wypukły wielokąt o {n_sides, plural, one {# boku} few {# bokach} many
+      {# bokach} other {# bokach}}'' uses incorrect plural forms for ''bok'' (side). For ''3 boki'', it
+      should be ''3 bokach'' (locative plural), but the plural rule incorrectly assigns ''few'' to 3,
+      while in Polish, ''few'' applies to 2-4, but only when not part of a larger pattern. However, the
+      main issue is that ''o 3 bokach'' is grammatically correct, but ''o 5 bokach'' and ''o 6 bokach''
+      are correct too, so the plural form selection is actually acceptable. However, the phrase ''pierwsze
+      {n_minus_1} kąty wewnętrzne'' fails when {n_minus_1}=5: ''pierwsze 5 kątów wewnętrznych'' — ''pierwsze''
+      requires genitive plural only if the noun is in genitive, but ''pierwsze'' is an adjective agreeing
+      with ''kąty'', so it should be nominative plural. But in Polish, after numerals greater than 4,
+      the noun is in genitive plural, and adjectives agree in gender and number but take the genitive
+      form. So ''pierwsze 5 kątów wewnętrznych'' is correct. However, for {n_minus_1}=2, it says ''pierwsze
+      2 kąty wewnętrzne'' — here ''kąty'' is nominative plural, which is correct after 2, but ''pierwsze''
+      agrees with plural neuter, which is fine. But the plural rule uses ''few'' for 2-4, which triggers
+      ''kąty wewnętrzne'', but in the draft it''s written as ''kąty wewnętrzne'' for ''few'', which is
+      correct. However, in the example with 5, it says ''pierwsze 5 kątów wewnętrznych'' — correct. But
+      the plural rule says ''many {# kątów wewnętrznych}'' — correct. So the grammar is correct. However,
+      the phrase ''Jaka jest miara pozostałego kąta wewnętrznego (w stopniach)?'' includes ''(w stopniach)''
+      which was not in the original English and adds information (units), which might mislead the solver
+      into including units, even though later instructions say not to. This addition of ''(w stopniach)''
+      is not present in the English source and introduces potential confusion. Therefore, it''s an added
+      detail that could mislead, violating the requirement to convey the same instruction.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Rozważ wypukły {n_sides, plural, one {#-kąt} few {#-kąt} many {#-kąt} other {#-kąt}}, którego
+      pierwsze {n_minus_1, plural, one {# kąt wewnętrzny} few {# kąty wewnętrzne} many {# kątów wewnętrznych}
+      other {# kątów wewnętrznych}} mają miary: {angle_list}. Wyznacz miarę pozostałego kąta.Zwróć tylko
+      miarę kąta jako odpowiedź.Nie podawaj jednostek w odpowiedzi.'
+    to: 'Rozważ wypukły {n_sides}-kąt, którego pierwsze {n_minus_1, plural, one {# kąt wewnętrzny ma miarę}
+      few {# kąty wewnętrzne mają miary} many {# kątów wewnętrznych ma miary} other {# kątów wewnętrznych
+      ma miary}}: {angle_list}. Wyznacz miarę pozostałego kąta wewnętrznego.Zwróć tylko miarę kąta jako
+      odpowiedź.Nie podawaj jednostek w odpowiedzi.'
+    reason: 'The phrase ''Rozważ wypukły {n_sides, plural, one {#-kąt} few {#-kąt} many {#-kąt} other
+      {#-kąt}}'' uses the same form ''#-kąt'' for all cases, but in Polish, when combining a number with
+      ''-kąt'', the form should be like ''3-kąt'', ''5-kąt'', etc., which is acceptable. However, the
+      plural selector is redundant because it doesn''t change the form. But more importantly, in Polish,
+      the word ''wypukły'' must agree in gender with the noun. The noun ''{n_sides}-kąt'' is masculine
+      (e.g. trójkąt, pięciokąt), so ''wypukły'' is correct. However, the issue is that the plural selector
+      is unnecessary and misleading because it doesn''t change the output, but it''s not incorrect. The
+      main problem is in the instruction: ''Wyznacz miarę pozostałego kąta'' — ''kąta'' (singular genitive)
+      is correct, but the English says ''remaining interior angle'', and the Polish omits ''wewnętrznego''.
+      This is a loss of meaning: the remaining angle could be misinterpreted (e.g. exterior). The original
+      English specifies ''interior angle'', and the Polish draft in template [2] drops ''wewnętrznego''
+      in ''pozostałego kąta'', while in the list it was present (''kątów wewnętrznych''). So ''pozostałego
+      kąta'' alone is ambiguous. This omission changes the clarity of the task and loses specificity,
+      making it potentially ambiguous. Therefore, the instruction is not equivalent.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Dany jest wypukły wielokąt o {n_sides, plural, one {# boku} few {# bokach} many {# bokach}
+      other {# bokach}}. Jego pierwsze {n_minus_1, plural, one {# kąt wewnętrzny ma miarę} few {# kąty
+      wewnętrzne mają miary} many {# kątów wewnętrznych ma miary} other {# kątów wewnętrznych ma miary}}:
+      {angle_list}. Jaka jest miara pozostałego kąta wewnętrznego?Zwróć tylko miarę kąta jako odpowiedź.Nie
+      podawaj jednostek w odpowiedzi.'
+    to: 'Dany jest wypukły wielokąt o {n_sides, plural, one {# boku} few {# bokach} many {# bokach} other
+      {# bokach}}. {n_minus_1, plural, one {Jego pierwszy kąt wewnętrzny ma miarę} few {Jego pierwsze
+      # kąty wewnętrzne mają miary} many {Jego pierwszych # kątów wewnętrznych ma miary} other {Jego pierwszych
+      # kątów wewnętrznych ma miary}}: {angle_list}. Jaka jest miara pozostałego kąta wewnętrznego? Zwróć
+      tylko miarę kąta jako odpowiedź. Nie podawaj jednostek w odpowiedzi.'
+    reason: 'The phrase ''Jego pierwsze {n_minus_1, plural, ...}'' incorrectly uses ''pierwsze'' (feminine
+      plural) with masculine nouns ''kąt/kąty/kątów wewnętrzny/ch''. The correct form should agree in
+      gender and number. For example, when {n_minus_1} = 1, it should be ''pierwszy kąt wewnętrzny ma
+      miarę'', not ''pierwsze... kąt''. This mismatch occurs across all plural forms, making the construction
+      grammatically incorrect in Polish. The examples confirm the error: ''pierwsze 2 kąty wewnętrzne''
+      should be ''pierwsze dwa kąty wewnętrzne'' (which is acceptable), but ''pierwsze 5 kątów wewnętrznych''
+      is incorrect—''pierwszych pięciu kątów wewnętrznych'' would be correct. The current draft fails
+      to maintain proper case and gender agreement.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Rozważ wypukły {n_sides}-kąt, którego pierwsze {n_minus_1, plural, one {# kąt wewnętrzny ma
+      miarę} few {# kąty wewnętrzne mają miary} many {# kątów wewnętrznych ma miary} other {# kątów wewnętrznych
+      ma miary}}: {angle_list}. Wyznacz miarę pozostałego kąta wewnętrznego.Zwróć tylko miarę kąta jako
+      odpowiedź.Nie podawaj jednostek w odpowiedzi.'
+    to: 'Rozważ wypukły {n_sides, plural, one {trójkąt} few {czworokąt} many {wielokąt o # bokach} other
+      {wielokąt o # bokach}}, którego {n_minus_1, plural, one {pierwszy kąt wewnętrzny ma miarę} few {pierwsze
+      # kąty wewnętrzne mają miary} many {pierwszych # kątów wewnętrznych ma miary} other {pierwszych
+      # kątów wewnętrznych ma miary}}: {angle_list}. Wyznacz miarę pozostałego kąta wewnętrznego. Zwróć
+      tylko miarę kąta jako odpowiedź. Nie podawaj jednostek w odpowiedzi.'
+    reason: 'The phrase ''{n_sides}-kąt'' is not standard in Polish mathematical language. While understandable,
+      native speakers typically use ''wielokąt o {n_sides} bokach'' or spell out names like ''pięciokąt'',
+      ''sześciokąt''. Using ''{n_sides}-kąt'' (e.g., ''3-kąt'') is artificial and non-idiomatic in Polish,
+      even if used in some informal contexts. It reads as a direct calque from English and would not be
+      used by a teacher. Additionally, the plural agreement issue in ''pierwsze {n_minus_1, plural...}''
+      repeats the same grammatical error as in template 0: ''pierwsze 5 kątów wewnętrznych'' should be
+      ''pierwszych pięciu kątów wewnętrznych''. The examples show this flaw clearly.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Dany jest wypukły wielokąt o {n_sides, plural, one {# boku} few {# bokach} many {# bokach} other {#
+  bokach}}. {n_minus_1, plural, one {Jego pierwszy kąt wewnętrzny ma miarę} few {Jego pierwsze # kąty
+  wewnętrzne mają miary} many {Jego pierwszych # kątów wewnętrznych ma miary} other {Jego pierwszych #
+  kątów wewnętrznych ma miary}}: {angle_list}. Jaka jest miara pozostałego kąta wewnętrznego? Zwróć tylko
+  miarę kąta jako odpowiedź. Nie podawaj jednostek w odpowiedzi.'
+- 'Wypukły wielokąt ma {n_sides, plural, one {# bok} few {# boki} many {# boków} other {# boków}}. Miary
+  pierwszych {n_minus_1, plural, one {# kąta wewnętrznego} few {# kątów wewnętrznych} many {# kątów wewnętrznych}
+  other {# kątów wewnętrznych}} wynoszą: {angle_list}. Oblicz miarę ostatniego kąta wewnętrznego.Zwróć
+  tylko miarę kąta jako odpowiedź.Nie podawaj jednostek w odpowiedzi.'
+- 'Rozważ wypukły {n_sides, plural, one {trójkąt} few {czworokąt} many {wielokąt o # bokach} other {wielokąt
+  o # bokach}}, którego {n_minus_1, plural, one {pierwszy kąt wewnętrzny ma miarę} few {pierwsze # kąty
+  wewnętrzne mają miary} many {pierwszych # kątów wewnętrznych ma miary} other {pierwszych # kątów wewnętrznych
+  ma miary}}: {angle_list}. Wyznacz miarę pozostałego kąta wewnętrznego. Zwróć tylko miarę kąta jako odpowiedź.
+  Nie podawaj jednostek w odpowiedzi.'

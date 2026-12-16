@@ -1,0 +1,123 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Трябва да завършите общо {num_courses, plural, one {# курс} other {# курса}}, номерирани от
+      0 до {last_index}.
+
+
+      Даден ви е следният списък с предварителни изисквания, където prerequisites[i] = (a_i, b_i) означава,
+      че трябва първо да завършите курса b_i, за да запишете курса a_i:
+
+      {prerequisites}
+
+
+      Върнете True, ако е възможно да завършите всички курсове при тези условия, или False в противен
+      случай.
+
+      '
+    to: 'Трябва да вземете общо {num_courses, plural, one {# курс} other {# курса}}, номерирани от 0 до
+      {last_index}.
+
+
+      Даден ви е следният списък с предварителни изисквания, където prerequisites[i] = (a_i, b_i) означава,
+      че трябва първо да вземете курса b_i, за да можете да вземете курса a_i:
+
+      {prerequisites}
+
+
+      Върнете True, ако е възможно да вземете всички курсове при тези условия, или False в противен случай.
+
+      '
+    reason: 'The phrase ''завършите курса b_i, за да запишете курса a_i'' uses two different verbs: ''завършите''
+      (complete) and ''запишете'' (enroll in). This creates a mismatch in meaning — the original English
+      says you must complete course b_i before taking course a_i, but the Bulgarian implies you must complete
+      b_i in order to enroll in a_i, which is not equivalent. The act of enrolling is not the same as
+      taking or completing. The correct logic should be about taking or completing a_i only after completing
+      b_i. Additionally, ''завършите курса b_i'' (complete course b_i) is inconsistent with ''запишете
+      курса a_i'' (enroll in course a_i) — both should refer to the same type of action (e.g., ''вземете''
+      or ''завършите''). This inconsistency distorts the prerequisite relationship. The examples confirm
+      this issue persists with real values.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Трябва да вземете общо {num_courses, plural, one {# курс} other {# курса}}, номерирани от 0
+      до {last_index}.
+
+
+      Даден ви е следният списък с предварителни изисквания, където prerequisites[i] = (a_i, b_i) означава,
+      че трябва първо да вземете курса b_i, за да можете да вземете курса a_i:
+
+      {prerequisites}
+
+
+      Върнете True, ако е възможно да вземете всички курсове при тези условия, или False в противен случай.
+
+      '
+    to: 'Трябва да вземете общо {num_courses} курса, номерирани от 0 до {last_index}.
+
+
+      Даден ви е следният списък с предварителни изисквания, където prerequisites[i] = (a_i, b_i) означава,
+      че трябва първо да вземете курса b_i, за да можете да вземете курса a_i:
+
+      {prerequisites}
+
+
+      Върнете True, ако е възможно да вземете всички курсове при тези условия, или False в противен случай.
+
+      '
+    reason: 'The phrase ''{num_courses, plural, one {# курс} other {# курса}}'' uses incorrect pluralization
+      for Bulgarian. In Bulgarian, the noun ''курс'' should be in the plural form ''курса'' for numbers
+      greater than 1, but the correct form here should be ''курса'' only when used with the number (e.g.
+      ''4 курса''), however the construction ''обща сума от # курса'' is unnatural. The more natural and
+      grammatically correct phrasing would be ''обща сума от # курса'' only if the number triggers the
+      partitive or plural form correctly. However, in standard Bulgarian, it is more natural to say ''трябва
+      да вземете общо # курса'' for any number greater than 1, but the singular ''курс'' with ''един''
+      is used only for one. The issue is that the plural form ''курса'' is acceptable in colloquial use,
+      but in formal instruction language, it''s better to use ''курса'' consistently for plural counts.
+      However, the real problem is with agreement and case: ''обща сума от 4 курса'' is correct, but the
+      pattern breaks with the placeholder syntax. The actual error is in the back-translation mismatch:
+      the English says ''labeled from 0 to {last_index}'', but the Bulgarian says ''номерирани от 0 до
+      {last_index}'' — this is acceptable. However, the main issue is that the Bulgarian draft uses ''курса''
+      in the plural after a number, which is correct, but the structure ''обща сума от # курса'' is slightly
+      unnatural. A more natural phrasing would be ''Трябва да вземете {num_courses} курса, номерирани
+      от 0 до {last_index}.'' or ''Общо има {num_courses} курса...''. The current version is awkward because
+      ''обща сума от'' is redundant and not idiomatic in this context. ''Обща сума'' is used for money
+      or abstract totals, not for counting courses. This makes the sentence sound unnatural. Correct expression
+      would be simply ''Трябва да вземете {num_courses} курса, номерирани от 0 до {last_index}.'' Therefore,
+      the problem is: ''обща сума от # курса'' — unnatural collocation; ''обща сума'' should not be used
+      here.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Трябва да вземете общо {num_courses} курса, номерирани от 0 до {last_index}.
+
+
+  Даден ви е следният списък с предварителни изисквания, където prerequisites[i] = (a_i, b_i) означава,
+  че трябва първо да вземете курса b_i, за да можете да вземете курса a_i:
+
+  {prerequisites}
+
+
+  Върнете True, ако е възможно да вземете всички курсове при тези условия, или False в противен случай.
+
+  '

@@ -1,0 +1,79 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'noapaļojot pēc standarta noteikumiem (5 un vairāk — uz augšu)' inaccurately
+      translates 'rounding up from the half'. The original specifies 'rounding half up', which is a precise
+      rounding rule, while the draft generalizes it as 'standard rules' and adds an explanatory clause
+      in parentheses. This could mislead or confuse the solver. Additionally, 'precizitāti līdz {precision}
+      nozīmīgajiem cipariem' is less natural; 'ar maksimāli {precision} nozīmīgajiem cipariem' would better
+      match the intended meaning and register. The requirement to use a decimal point is correctly included,
+      but the instruction could be more concise and accurate.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: "{precision, plural, zero {Lūdzu, aprēķiniet šo uzdevumu ar ne vairāk kā # nozīmīgo ciparu precizitāti,\
+      \ noapaļojot uz augšu no puses. Atbildē norādiet tikai gala vērtību.}\n one {Lūdzu, aprēķiniet šo\
+      \ uzdevumu ar ne vairāk kā # nozīmīgo ciparu precizitāti, noapaļojot uz augšu no puses. Atbildē\
+      \ norādiet tikai gala vērtību.}\n other {Lūdzu, aprēķiniet šo uzdevumu ar ne vairāk kā # nozīmīgajiem\
+      \ cipariem precizitāti, noapaļojot uz augšu no puses. Atbildē norādiet tikai gala vērtību, izmantojot\
+      \ decimālpunktu.}}\n{problem}"
+    to: 'Lūdzu, aprēķiniet šo uzdevumu ar ne vairāk kā {precision, plural, zero {# nozīmīgajiem cipariem}
+      one {# nozīmīgo ciparu} other {# nozīmīgajiem cipariem}} precizitāti, noapaļojot pusi uz augšu.
+      Atbildē norādiet tikai gala vērtību, izmantojot decimālpunktu.
+
+      {problem}'
+    reason: The phrase 'noapaļojot uz augšu no puses' incorrectly translates 'rounding half up' as 'rounding
+      up from halfway', which is ambiguous and not the standard term for the rounding rule. The correct
+      instruction should be 'noapaļojot uz augšu, ja puse vai vairāk' or 'noapaļojot pusi uz augšu'. Additionally,
+      the instruction to 'use a decimal point' is only included in the 'other' form of the plural, but
+      it should be present in all cases to meet the requirement that the answer explicitly uses a decimal
+      point. In the examples, the decimal point is present in the problem but not emphasized in the instruction
+      across all forms.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Lūdzu, aprēķiniet šo uzdevumu ar ne vairāk kā {precision, plural, zero {# nozīmīgajiem cipariem}
+      one {# nozīmīgo ciparu} other {# nozīmīgajiem cipariem}} precizitāti, noapaļojot pusi uz augšu.
+      Atbildē norādiet tikai gala vērtību, izmantojot decimālpunktu.
+
+      {problem}'
+    to: 'Lūdzu, aprēķiniet šo uzdevumu ar precizitāti līdz {precision, plural, zero {# nozīmīgajiem cipariem}
+      one {# nozīmīgam ciparam} other {# nozīmīgiem cipariem}}, noapaļojot pēc standarta noteikumiem (5
+      un vairāk — uz augšu). Atbildē jānorāda tikai gala vērtība, izmantojot decimālo punktu.
+
+      {problem}'
+    reason: 'The phrase "noapaļojot pusi uz augšu" is an incorrect translation of ''rounding up from the
+      half''. It literally means ''rounding half up'', which is acceptable, but the Latvian wording ''noapaļojot
+      pusi uz augšu'' is awkward and unnatural. The correct and natural phrasing in Latvian would be ''noapaļojot,
+      sākot no puses'' or ''noapaļojot pēc standarta noteikumiem (5 un vairāk — uz augšu)''. Additionally,
+      ''ar ne vairāk kā # nozīmīgajiem cipariem precizitāti'' is grammatically incorrect — the correct
+      form should be ''ar precizitāti līdz # nozīmīgajiem cipariem'' or ''ne vairāk kā # nozīmīgi cipari''.
+      The plural form ''nozīmīgajiem cipariem'' (dative case) does not agree with the structure; it should
+      be ''nozīmīgi cipari'' in nominative or genitive depending on construction. The examples confirm
+      the grammatical issue: ''12 nozīmīgajiem cipariem'' is incorrect — it should be ''12 nozīmīgiem
+      cipariem'' (locative) or rephrased entirely.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Lūdzu, aprēķiniet šo uzdevumu ar precizitāti līdz {precision, plural, zero {# nozīmīgajiem
+  cipariem} one {# nozīmīgam ciparam} other {# nozīmīgiem cipariem}}, noapaļojot pēc standarta noteikumiem
+  (5 un vairāk — uz augšu). Atbildē jānorāda tikai gala vērtība, izmantojot decimālo punktu.
+
+  {problem}'

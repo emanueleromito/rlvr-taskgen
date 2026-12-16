@@ -1,0 +1,73 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'kerekítés fél fölfele módszerével' is incorrect and unnatural. The
+      correct term in Hungarian for 'rounding half up' is 'kerekítés fél-től felfelé', but more naturally
+      it would be expressed as 'felfelé kerekítés, ha a levágandó rész legalább 5'. Additionally, 'tizedesponttal'
+      is misleading because it refers to the character (dot) rather than specifying the format explicitly
+      as in the English 'use a decimal point'; however, in context it may be acceptable. The bigger issue
+      is the awkward and incorrect rendering of the rounding method, which could confuse students.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Oldd meg a következő feladatot legfeljebb {precision} értékes jegy pontossággal, fél egész
+      értéktől felfelé kerekítve. A válaszban tizedesvessző helyett tizedespontot használj. Csak a végeredményt
+      add meg.
+
+      {problem}'
+    to: 'Oldd meg a következő feladatot legfeljebb {precision} értékes jegy pontossággal, kerekítés fél
+      felett felfelé. A válaszban használj tizedespontot. Csak a végeredményt add meg.
+
+      {problem}'
+    reason: '''fél egész értéktől felfelé kerekítve'' is incorrect; the original says ''rounding half
+      up'', which means rounding up when the discarded part is >= 0.5, not ''from the nearest half integer''.
+      This misrepresents the rounding rule. The correct phrasing should be ''fél felett felfelé kerekítve''
+      or ''kerekítés fél felett felfelé''. Also, ''tizedesvessző helyett tizedespontot használj'' is unnecessarily
+      wordy and slightly unnatural in Hungarian; a more natural version would be ''használj tizedespontot''.
+      The instruction about decimal point is important but could be integrated more smoothly.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Oldd meg a következő feladatot legfeljebb {precision} értékes jegy pontossággal, kerekítés
+      fél felett felfelé. A válaszban használj tizedespontot. Csak a végeredményt add meg.
+
+      {problem}'
+    to: 'Oldd meg a következő feladatot legfeljebb {precision} szignifikáns jegy pontossággal, kerekítés
+      fél fölfele módszerével. Csak a végeredményt add meg, tizedesponttal.
+
+      {problem}'
+    reason: The phrase 'kerekítés fél felett felfelé' is an incorrect and unnatural rendering of 'rounding
+      up from the half'. The correct and natural Hungarian term for 'rounding half up' is 'kerekítés fél
+      fölfele' or 'fél felett kerekítés felfelé' — 'fél felett' means 'above half', but 'fél felett felfelé'
+      is redundant and awkward. The standard phrase is 'kerekítés fél fölfele'. Additionally, 'értékes
+      jegy' is acceptable but 'szignifikáns jegy' is more commonly used in technical contexts. The instruction
+      also adds 'A válaszban használj tizedespontot' which is not in the original English — while not
+      incorrect, it makes the instruction more explicit than the source, thus adding content. Since the
+      instruction must match exactly in intent and not add information, this addition violates fidelity.
+      Furthermore, the original English says 'rounding up from the half', which is slightly different
+      from 'rounding half up' — but the Hungarian draft misrepresents this nuance. The examples are grammatically
+      correct but inherit the same issues.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Oldd meg a következő feladatot legfeljebb {precision} szignifikáns jegy pontossággal,
+  kerekítés fél fölfele módszerével. Csak a végeredményt add meg, tizedesponttal.
+
+  {problem}'

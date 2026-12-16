@@ -1,0 +1,47 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Adierazi honako adierazpena modu sinplifikatuan: {polynomial_expr}'
+    to: 'Sinplifikatu honako adierazpena: {polynomial_expr}'
+    reason: '"Adierazi honako adierazpena modu sinplifikatuan" incorrectly translates to "Express the
+      following expression in simplified form", which is not the same as "Simplify this expression". The
+      Basque version focuses on expressing rather than simplifying, and "modu sinplifikatuan" is an unnatural
+      phrasing for a math task in Basque. A more natural and accurate instruction would be "Sinplifikatu
+      honako adierazpena".'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Sinplifikatu honako adierazpena: {polynomial_expr}'
+- 'Kalkulatu ondokoa: {polynomial_expr}'
+answer_instruction: '
+
+  Kalkuluak egitean, jarraitu ondoko jarraibideak:
+
+  1. Erabili ** ikurra ^ ikurraren ordez berretzaileak adierazteko. Adibidez, idatzi 7*X**2 7*X^2 idatzi
+  beharrean.
+
+  2. Erabili beti * ikurra biderketa eragiketak adierazteko zure arrazoibideetan. Adibidez, idatzi `-3*X**3*sin(X)
+  - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C` idatzi
+  beharrean.
+
+  '

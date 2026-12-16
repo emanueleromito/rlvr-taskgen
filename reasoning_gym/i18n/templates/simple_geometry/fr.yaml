@@ -1,0 +1,121 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[2]: 'The French draft uses ''3-gone'' and ''{n_sides}-gone'', but the correct mathematical
+      term in French for an n-sided polygon is ''{n_sides}-gone'' only for specific values (e.g., pentagone,
+      hexagone), but in generic cases, it''s more natural and correct to use ''polygone à {n_sides} côtés''.
+      While ''n-gone'' is occasionally used in informal or technical contexts, it is not standard in formal
+      French mathematical language. Furthermore, the back-translation shows that ''first interior angle
+      is'' vs. ''first # interior angles are'' relies on a pluralization that works in English but is
+      awkward in French when combined with ''les # premiers'' — the placeholder insertion in the example
+      ''les 2 premiers angles intérieurs sont'' is grammatically correct, but ''les 2 premiers'' sounds
+      slightly unnatural in French; ''les deux premiers'' would be better. However, the main issue is
+      ''3-gone'', ''5-gone'', etc., which are not standard French terms. The correct phrasing should use
+      ''polygone convexe à {n_sides} côtés''. Thus, the term ''{n_sides}-gone'' is incorrect register
+      and usage in formal French mathematical context.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'On considère un polygone convexe à {n_sides, plural, one {# côté} other {# côtés}}. Ses {n_minus_1,
+      plural, one {# premier angle intérieur est} other {# premiers angles intérieurs sont}} : {angle_list}.
+      Quelle est la mesure de l’angle intérieur restant (en degrés) ? Retournez uniquement la valeur de
+      l’angle comme réponse. Ne donnez pas les unités dans votre réponse.'
+    to: 'On considère un polygone convexe à {n_sides, plural, one {# côté} other {# côtés}}. {n_minus_1,
+      plural, one {Son premier angle intérieur est} other {Ses # premiers angles intérieurs sont}} : {angle_list}.
+      Quelle est la mesure de l’angle intérieur restant (en degrés) ? Retournez uniquement la valeur de
+      l’angle comme réponse. Ne donnez pas les unités dans votre réponse.'
+    reason: 'The phrase ''ses {n_minus_1, plural, one {# premier angle intérieur est} other {# premiers
+      angles intérieurs sont}}'' has a grammatical agreement error: when n_minus_1=1, it produces ''1
+      premier angle intérieur est'', which is incorrect because ''premier'' should agree with the singular
+      ''angle'' but the construction ''premier angle'' is redundant and awkward. More importantly, the
+      pluralization block leads to incorrect syntax: ''ses 1 premier angle intérieur est'' is ungrammatical
+      in French. It should be ''son premier angle intérieur est'' for singular. The current form does
+      not handle possessive agreement correctly for singular n_minus_1, making the sentence unnatural
+      and misleading.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Un polygone convexe possède {n_sides, plural, one {# côté} other {# côtés}}. Les mesures de
+      ses {n_minus_1, plural, one {# premier angle intérieur sont} other {# premiers angles intérieurs
+      sont}} : {angle_list}. Trouvez la mesure du dernier angle intérieur. Retournez uniquement la valeur
+      de l’angle comme réponse. Ne donnez pas les unités dans votre réponse.'
+    to: 'Un polygone convexe possède {n_sides, plural, one {# côté} other {# côtés}}. {n_minus_1, plural,
+      one {La mesure de son premier angle intérieur est} other {Les mesures de ses # premiers angles intérieurs
+      sont}} : {angle_list}. Trouvez la mesure du dernier angle intérieur. Retournez uniquement la valeur
+      de l’angle comme réponse. Ne donnez pas les unités dans votre réponse.'
+    reason: 'The phrase ''Les mesures de ses {n_minus_1, plural, one {# premier angle intérieur sont}
+      other {# premiers angles intérieurs sont}}'' contains a subject-verb agreement error: the singular
+      ''mesure'' (implied by ''les mesures'') does not match the verb ''sont'' when n_minus_1=1. In the
+      singular case, it becomes ''Les mesures de ses 1 premier angle intérieur sont'', which is incorrect
+      on two counts: (1) ''mesures'' is plural but refers to a single angle, and (2) the verb ''sont''
+      remains plural even when n_minus_1=1. This creates a mismatch in number agreement, making the sentence
+      ungrammatical in French.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Considérons un {n_sides}-gone convexe dont les {n_minus_1, plural, one {# premier angle intérieur
+      est} other {# premiers angles intérieurs sont}} : {angle_list}. Déterminez la mesure de l’angle
+      restant. Retournez uniquement la valeur de l’angle comme réponse. Ne donnez pas les unités dans
+      votre réponse.'
+    to: 'Considérons un polygone convexe {n_sides, plural, one {à # côté} other {à # côtés}} dont {n_minus_1,
+      plural, one {le premier angle intérieur est} other {les # premiers angles intérieurs sont}} : {angle_list}.
+      Déterminez la mesure de l’angle restant. Retournez uniquement la valeur de l’angle comme réponse.
+      Ne donnez pas les unités dans votre réponse.'
+    reason: The term '{n_sides}-gone' is not standard French. In French, numerical prefixes for polygons
+      are not typically combined with '-gone' in this way; instead, words like 'triangle', 'quadrilatère',
+      'pentagone', 'hexagone' are used. While 'n-gone' might be understood in mathematical contexts, it
+      is not natural or conventional in standard French educational language. The back-translation shows
+      'gon' which is not a French word form. Thus, '{n_sides}-gone' is an unnatural and incorrect rendering
+      in French, making the prompt confusing for a typical French-speaking student.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Considérons un polygone convexe {n_sides, plural, one {à # côté} other {à # côtés}} dont {n_minus_1,
+      plural, one {le premier angle intérieur est} other {les # premiers angles intérieurs sont}} : {angle_list}.
+      Déterminez la mesure de l’angle restant. Retournez uniquement la valeur de l’angle comme réponse.
+      Ne donnez pas les unités dans votre réponse.'
+    to: 'Considérons un {n_sides}-gone convexe dont {n_minus_1, plural, one {le premier angle intérieur
+      est} other {les # premiers angles intérieurs sont}} : {angle_list}. Déterminez la mesure de l’angle
+      restant. Retournez uniquement la valeur de l’angle comme réponse. Ne donnez pas les unités dans
+      votre réponse.'
+    reason: 'The French draft uses ''polygone convexe {n_sides, plural, one {à # côté} other {à # côtés}}''
+      which translates back as ''convex polygon with # sides'', but the English source specifies ''{n_sides}-gon'',
+      a technical term naming the polygon by its number of sides (e.g., pentagon, hexagon). The French
+      version does not preserve the term ''{n_sides}-gon'' and instead rephrases it more generically as
+      ''polygone convexe à # côtés'', losing the precise mathematical wording. Although the meaning is
+      close, it does not match the source instruction''s terminology exactly, which matters in technical
+      contexts. Thus, the instruction is not fully equivalent.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'On considère un polygone convexe à {n_sides, plural, one {# côté} other {# côtés}}. {n_minus_1, plural,
+  one {Son premier angle intérieur est} other {Ses # premiers angles intérieurs sont}} : {angle_list}.
+  Quelle est la mesure de l’angle intérieur restant (en degrés) ? Retournez uniquement la valeur de l’angle
+  comme réponse. Ne donnez pas les unités dans votre réponse.'
+- 'Un polygone convexe possède {n_sides, plural, one {# côté} other {# côtés}}. {n_minus_1, plural, one
+  {La mesure de son premier angle intérieur est} other {Les mesures de ses # premiers angles intérieurs
+  sont}} : {angle_list}. Trouvez la mesure du dernier angle intérieur. Retournez uniquement la valeur
+  de l’angle comme réponse. Ne donnez pas les unités dans votre réponse.'
+- 'Considérons un {n_sides}-gone convexe dont {n_minus_1, plural, one {le premier angle intérieur est}
+  other {les # premiers angles intérieurs sont}} : {angle_list}. Déterminez la mesure de l’angle restant.
+  Retournez uniquement la valeur de l’angle comme réponse. Ne donnez pas les unités dans votre réponse.'

@@ -1,0 +1,93 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Gitt en konveks mangekant med {n_sides, plural, one {# side} other {# sider}}, er de {n_minus_1,
+      plural, one {# første indre vinkelen} other {# første indre vinklene}}: {angle_list}. Hva er målet
+      på den siste indre vinkelen (i grader)?Return kun vinkelen som svaret ditt.Ikke oppgi enheten i
+      svaret ditt.'
+    to: 'Gitt en konveks mangekant med {n_sides, plural, one {# side} other {# sider}}, er de {n_minus_1}
+      første indre vinklene: {angle_list}. Hvor stor er den siste indre vinkelen (i grader)?Return kun
+      vinkelen som svaret ditt. Ikke oppgi enheten i svaret ditt.'
+    reason: The phrase '{n_minus_1, plural, one {# første indre vinkelen} other {# første indre vinklene}}'
+      is incorrect because 'første' (first) should not be pluralized based on the count; it is a fixed
+      part of the phrase 'de X første' (the first X). The correct form should be 'de {n_minus_1} første
+      indre vinklene' regardless of number. In the example with 2 angles, 'de 2 første indre vinklene'
+      is correct, but the pluralization logic applied to 'vinkelen/vinklene' inside the plural block is
+      redundant and grammatically awkward because 'første' does not change. The current construction incorrectly
+      ties the noun inflection to the plural category of n_minus_1 in a way that conflicts with Norwegian
+      syntax. The correct pattern is to use 'de [number] første [plural noun]' always. Also, 'målet på
+      den siste indre vinkelen' is acceptable but slightly unnatural; 'størrelsen på' or simply 'hvor
+      stor er' would be more natural, but this is minor. The main issue is the incorrect plural handling
+      in the middle of the phrase.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'En konveks mangekant har {n_sides, plural, one {# side} other {# sider}}. Målene på de {n_minus_1,
+      plural, one {# første indre vinkelen} other {# første indre vinklene}} er: {angle_list}. Finn målet
+      på den siste indre vinkelen.Return kun vinkelen som svaret ditt.Ikke oppgi enheten i svaret ditt.'
+    to: 'En konveks mangekant har {n_sides, plural, one {# side} other {# sider}}. De {n_minus_1} første
+      indre vinklene har målene: {angle_list}. Finn størrelsen på den siste indre vinkelen. Return kun
+      vinkelen som svaret ditt. Ikke oppgi enheten i svaret ditt.'
+    reason: 'Same issue as in [0]: ''{n_minus_1, plural, one {# første indre vinkelen} other {# første
+      indre vinklene}}'' incorrectly applies pluralization to the noun inside the phrase. In Norwegian,
+      ''de X første indre vinklene'' is always plural when X > 1, and the word ''første'' does not change.
+      The construction should not use a plural selector on the noun based on n_minus_1 in this way. For
+      example, ''de 2 første indre vinklene'' is correct, but the template generates ''de 2 første indre
+      vinklene'' only in the ''other'' branch — which is correct — but the ''one'' branch produces ''1
+      første indre vinkelen'', which would be used for n_minus_1=1, but ''de 1 første indre vinkelen''
+      is ungrammatical. It should be ''den første indre vinkelen'' or ''de første indre vinklene'' depending
+      on phrasing, but ''de 1 første'' is not used. The correct form for n_minus_1=1 would be ''den første
+      indre vinkelen'', not ''de 1 første...''. Thus, the plural construction is flawed both in logic
+      and grammar.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Betrakt en konveks {n_sides}-kant der de {n_minus_1, plural, one {# første indre vinkelen}
+      other {# første indre vinklene}} er: {angle_list}. Bestem målet på den siste vinkelen.Return kun
+      vinkelen som svaret ditt.Ikke oppgi enheten i svaret ditt.'
+    to: 'Betrakt en konveks {n_sides}-kant der de {n_minus_1} første indre vinklene er: {angle_list}.
+      Bestem målet på den siste indre vinkelen. Return kun vinkelen som svaret ditt. Ikke oppgi enheten
+      i svaret ditt.'
+    reason: 'The phrase ''{n_minus_1, plural, one {# første indre vinkelen} other {# første indre vinklene}}''
+      has the same grammatical error as in [0] and [1]. Additionally, in the example with real values,
+      ''Betrakt en konveks 3-kant der de 2 første indre vinklene er: 16.0°, 80.0°'' is acceptable, but
+      again, the pluralization logic is flawed. For n_minus_1=1, it would produce ''de 1 første indre
+      vinkelen'', which is incorrect. The correct phrasing should be ''de {n_minus_1} første indre vinklene''
+      without a plural selector on the noun, or rephrased entirely. Furthermore, ''den siste vinkelen''
+      drops ''indre'', which was present in the English (''last interior angle''), so it omits information
+      — the task is about interior angles, and dropping ''indre'' makes it ambiguous. The Norwegian should
+      retain ''indre'' for consistency and clarity.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Gitt en konveks mangekant med {n_sides, plural, one {# side} other {# sider}}, er de {n_minus_1} første
+  indre vinklene: {angle_list}. Hvor stor er den siste indre vinkelen (i grader)?Return kun vinkelen som
+  svaret ditt. Ikke oppgi enheten i svaret ditt.'
+- 'En konveks mangekant har {n_sides, plural, one {# side} other {# sider}}. De {n_minus_1} første indre
+  vinklene har målene: {angle_list}. Finn størrelsen på den siste indre vinkelen. Return kun vinkelen
+  som svaret ditt. Ikke oppgi enheten i svaret ditt.'
+- 'Betrakt en konveks {n_sides}-kant der de {n_minus_1} første indre vinklene er: {angle_list}. Bestem
+  målet på den siste indre vinkelen. Return kun vinkelen som svaret ditt. Ikke oppgi enheten i svaret
+  ditt.'

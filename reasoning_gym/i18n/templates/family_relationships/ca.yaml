@@ -1,0 +1,89 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    story_married: The word 'casat' agrees in gender; the example 'Isabella està casat amb Edward.' uses
+      masculine 'casat' with a female name 'Isabella', which is grammatically incorrect. It should be
+      'casada' for feminine subjects. The draft does not account for gender agreement of the adjective,
+      making it incorrect in context.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: story_children.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_married
+    from: '{person1} està casat amb {person2}.'
+    to: '{person1} està casada amb {person2}. {person1, plural, one {} other {s}}'
+    reason: The phrase '{person1} està casat amb {person2}.' uses the masculine singular form 'casat',
+      which does not agree with feminine names. For example, in 'Isabella està casat amb Edward.', 'casat'
+      should be 'casada' if Isabella is female. Since the placeholder {person1} can be any name (male
+      or female), the current form is grammatically incorrect when applied to a woman. The sentence must
+      either use gender-neutral phrasing or ensure agreement; as written, it fails for female names.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_children
+    from: Tenen {first} i {last} com a fills.
+    to: Els seus fills es diuen {first} i {last}.
+    reason: The structure 'Tenen {first} i {last} com a fills.' is unnatural and awkward in Catalan. The
+      phrase 'com a fills' (as children) is not idiomatic in this context. A natural phrasing would be
+      'Tenen com a fills {first} i {last}' or better, 'Tenen uns fills que es diuen {first} i {last}'
+      or 'Els noms dels seus fills són {first} i {last}.' Furthermore, the example 'Tenen Noah, Patricia
+      i Charlotte com a fills.' incorrectly treats a list of three names as if 'i' connects only the last
+      two, but the template assumes {first} is a comma-separated list and {last} is the final name. The
+      current Catalan version does not integrate {first} and {last} properly — it simply concatenates
+      them, leading to ungrammatical output like 'Tenen Noah, Patricia i Charlotte com a fills.' which
+      repeats 'i' in the middle of a list. The structure fails to produce a naturally flowing list with
+      'i' only before the last item.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_married
+    from: '{person1} està casada amb {person2}. {person1, plural, one {} other {s}}'
+    to: '{person1} està casat amb {person2}.'
+    reason: The Catalan draft includes a plural marker interpolation `{person1, plural, one {} other {s}}`
+      which is not present in the English source and makes no sense in Catalan syntax. This breaks the
+      sentence and adds nonsense text. The correct form should simply be `{person1} està casada amb {person2}.`
+      for feminine or `{person1} està casat amb {person2}.` for masculine, but the current draft incorrectly
+      injects `{s}` for plural, which is both grammatically incorrect and not part of the original meaning.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- Quina relació té {person1} amb {person2}? Respon només amb la paraula que descriu el parentiu.
+- Com està emparentat {person1} amb {person2}? Indica la relació amb una sola paraula.
+- Quin parentiu té {person1} amb {person2}? Contesta amb una única paraula.
+story_married: '{person1} està casat amb {person2}.'
+story_child: Tenen un fill que es diu {child}.
+story_children: Els seus fills es diuen {first} i {last}.
+relationships:
+  mother: mare
+  father: pare
+  sister: germana
+  brother: germà
+  daughter: filla
+  son: fill
+  wife: dona
+  husband: marit
+  grandmother: àvia
+  grandfather: avi
+  aunt: tia
+  uncle: oncle
+  niece: neboda
+  nephew: nebot
+  mother-in-law: sogra
+  father-in-law: sogre
+  daughter-in-law: nora
+  son-in-law: gendre

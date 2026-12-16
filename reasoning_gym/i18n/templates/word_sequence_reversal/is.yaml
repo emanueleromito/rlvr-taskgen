@@ -1,0 +1,85 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'Gefðu svarið' is incorrect; it should be 'Gefðu svariᜊut' (correct
+      spelling of 'your answer'). The current wording 'Gefðu svarið' means 'Give the answer', which is
+      not equivalent to the intended 'Provide your answer'. This is a missing possessive pronoun error,
+      making the instruction less clear and not fully aligned with the English source.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Leystu eftirfarandi dæmi.
+
+
+      Settu svarið fram sem kommuaðraða orðalista með bili á eftir hverju kommu.
+
+
+      Snúðu þessum orðalista við: {words}
+
+      '
+    to: 'Leystu eftirfarandi verkefni.
+
+
+      Gefðu svarið sem orð aðskilin með kommu og einu bili.
+
+
+      Snúðu þessum orðum við: {words}'
+    reason: The phrase 'kommuaðraða orðalista' is unnatural and incorrect; the correct and natural term
+      would be 'orð í kommum' or 'orð skilin með kommu'. Additionally, 'Settu svarið fram sem' is awkward;
+      a more natural phrasing would be 'Skrifðu svarið sem' or 'Gefðu svarið sem'. The phrase 'með bili
+      á eftir hverju kommu' is understandable but overly literal; the natural instruction would be 'með
+      einu bili á eftir hverja kommu' or simply 'aðskilin með kommu og einu bili'. Furthermore, 'Snúðu
+      þessum orðalista við' uses 'þessum' which refers to a previously mentioned list, but in the template
+      it's introduced for the first time — this pronoun may cause confusion. The example sentence is grammatically
+      acceptable but inherits the unnatural phrasing.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Leystu eftirfarandi verkefni.
+
+
+      Gefðu svarið sem orð aðskilin með kommu og einu bili.
+
+
+      Snúðu þessum orðum við: {words}'
+    to: 'Leystu eftirfarandi verkefni.
+
+
+      Gefðu svarið sem lista af orðum aðskildum með kommu og einu bili á eftir hverri kommu.
+
+
+      Snúðu röð þessara orða við: {words}'
+    reason: The phrase 'orð aðskilin með kommu og einu bili' is inaccurate and unnatural. It should specify
+      'a comma-separated list with one space after each comma' as in the original. The current wording
+      omits the crucial detail that the space comes after *each* comma, not just one space total. Also,
+      'Gefðu svarið' contains a typo in the English source ('you' instead of 'your'), but the Icelandic
+      should still reflect the correct intent. The correct instruction should preserve the exact answer
+      format specification. Furthermore, 'Snúðu þessum orðum við' is acceptable but slightly informal;
+      however, the main issue is the imprecise answer format description.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Leystu eftirfarandi verkefni.
+
+
+  Gefðu svarið sem lista af orðum aðskildum með kommu og einu bili á eftir hverri kommu.
+
+
+  Snúðu röð þessara orða við: {words}'

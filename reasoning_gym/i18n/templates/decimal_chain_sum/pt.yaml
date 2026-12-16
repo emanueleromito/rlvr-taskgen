@@ -1,0 +1,49 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The instruction does not explicitly state that the answer must be written with
+      a decimal point, as required. The phrase 'Indica o resultado final' does not make it clear that
+      the decimal point notation must be used, which is a key requirement in the task description.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Indica o resultado final do seguinte problema aritmético: {expression} =}
+      other {Indiquem o resultado final do seguinte problema aritmético: {expression} =}} Escreve o resultado
+      com ponto decimal.'
+    to: 'Indica o resultado final do seguinte problema aritmético: {expression} =. Escreve o resultado
+      com ponto decimal.'
+    reason: placeholders ['expression', 'n'] != English ['expression'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Indica o resultado final do seguinte problema aritmético: {expression} =. Escreve o resultado
+      com ponto decimal.'
+    to: 'Indica o resultado final do seguinte problema aritmético: {expression} ='
+    reason: The Portuguese draft adds an extra sentence 'Escreve o resultado com ponto decimal.' which
+      is not in the original English instruction. While the requirement about decimal point is mentioned
+      in the task description, the English source does not include it explicitly in the prompt. Since
+      the instruction must match exactly in intent and content, and the addition of this sentence introduces
+      a directive not present in the source, it deviates from the original. Furthermore, the examples
+      show that this sentence is appended in every case, making it part of the instruction, which over-specifies
+      compared to the source.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Indica o resultado final do seguinte problema aritmético: {expression} ='

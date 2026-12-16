@@ -1,0 +1,76 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''rounding up from the half'' is inaccurately translated as ''bir-rounding
+      ''l fuq min-nofs'', which literally means ''with rounding up from the half'' — this is awkward and
+      not natural Maltese. The correct and natural way to express ''rounding half up'' in Maltese should
+      be ''b''arrumdwil (rounding half up)'' or ''b''arrumdwil min-nofs''. Additionally, ''xifer signifikanti''
+      is incorrect; the correct term is ''ċifra sinifikanti'' (singular) or ''ċifri sinifikanti'' (plural).
+      The plural form in Maltese requires correct agreement: ''ċifra'' is feminine, so it should be ''ċifri
+      sinifikanti'' for plural, but the quantifier construction with numbers above one requires the plural
+      form properly. The current draft uses ''xifer'', which is not a valid Maltese word. This error appears
+      in all examples, making the instruction both wrong and unnatural.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{precision, plural, one {Għolli dan il-problema sa {precision} xifer signifikanti, ittra bil-qalba
+      għolja. Irrispondi biss bil-valur finali.} few {Għolli dan il-problema sa {precision} xifer signifikanti,
+      ittra bil-qalba għolja. Irrispondi biss bil-valur finali.} many {Għolli dan il-problema sa {precision}
+      xifer signifikanti, ittra bil-qalba għolja. Irrispondi biss bil-valur finali.} other {Għolli dan
+      il-problema sa {precision} xifer signifikanti, ittra bil-qalba għolja. Irrispondi biss bil-valur
+      finali.}}
+
+      {problem}
+
+      Nota: Il-valur finali għandu jkun bil-punt deċimali.'
+    to: 'Għolli dan il-problema sa {precision, plural, one {# xifer signifikanti} two {# xifer signifikanti}
+      few {# xuffejiet signifikanti} many {# xifer signifikanti} other {# xifer signifikanti}}, ittra
+      bil-qalba għolja. Irrispondi biss bil-valur finali, u żgur li tuża punt deċimali.
+
+      {problem}'
+    reason: plural 'precision' misses mt categories ['two']
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Għolli dan il-problema sa {precision, plural, one {# xifer signifikanti} two {# xifer signifikanti}
+      few {# xuffejiet signifikanti} many {# xifer signifikanti} other {# xifer signifikanti}}, ittra
+      bil-qalba għolja. Irrispondi biss bil-valur finali, u żgur li tuża punt deċimali.
+
+      {problem}'
+    to: 'Fejjaħ dan il-problema sa {precision, plural, one {# xifer signifikanti} two {# xifer signifikanti}
+      few {# xuffejiet signifikanti} many {# xifer signifikanti} other {# xifer signifikanti}}, bir-rounding
+      ''l fuq min-nofs. Irrispondi biss bil-valur finali, u żgur li tuża punt deċimali.
+
+      {problem}'
+    reason: The phrase 'ittra bil-qalba għolja' is a mistranslation and does not make sense in Maltese;
+      it appears to be a literal and incorrect translation of 'rounding up from the half', likely intended
+      to mean 'rounding half up'. The correct term should be 'irroundja 'l fuq minn nofs' or similar.
+      Additionally, 'Għolli' means 'raise' or 'lift', which is incorrect in this context — the correct
+      verb should be 'Irrundja' (round). The instruction also adds 'uppercase letter with capital' which
+      is nonsensical and clearly a back-translation error from a misrendered phrase. The requirement to
+      'use a decimal point' is correctly included but the overall instruction is confused and unnatural.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Fejjaħ dan il-problema sa {precision, plural, one {# xifer signifikanti} two {# xifer
+  signifikanti} few {# xuffejiet signifikanti} many {# xifer signifikanti} other {# xifer signifikanti}},
+  bir-rounding ''l fuq min-nofs. Irrispondi biss bil-valur finali, u żgur li tuża punt deċimali.
+
+  {problem}'

@@ -1,0 +1,54 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase '(odgovor se piše sa decimalnom tačkom)' is in parentheses and sounds
+      like an added note, not a natural part of the instruction. While the meaning is correct, the register
+      is slightly unnatural in Bosnian—teachers would typically integrate such information more smoothly.
+      A more natural phrasing would be without parentheses and with a complete sentence structure. Additionally,
+      the instruction should explicitly state the decimal point requirement without relying on a parenthetical
+      aside.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Izračunaj konačan rezultat sljedećeg računskog zadatka:} few {Izračunajte
+      konačan rezultat sljedećih računskih zadataka:} other {Izračunajte konačan rezultat sljedećeg računskog
+      zadatka:}} {expression} = (odgovor napišite sa decimalnom tačkom)'
+    to: 'Izračunajte konačan rezultat sljedećeg računskog zadatka: {expression} = (odgovor napišite sa
+      decimalnom tačkom)'
+    reason: placeholders ['expression', 'n'] != English ['expression'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Izračunajte konačan rezultat sljedećeg računskog zadatka: {expression} = (odgovor napišite
+      sa decimalnom tačkom)'
+    to: 'Navedite konačan odgovor na sljedeći računski zadatak: {expression} = (odgovor se piše sa decimalnom
+      tačkom)'
+    reason: The Bosnian draft changes the instruction from 'State the final answer' to 'Calculate the
+      final result', which alters the task slightly by emphasizing calculation rather than stating the
+      answer. Additionally, the parenthetical remark '(odgovor napišite sa decimalnom tačkom)' is unnatural
+      in register and structure for a standard instructional prompt; it should be integrated more smoothly.
+      While the meaning is mostly preserved, the phrasing is not as natural as a teacher would write,
+      and the directive about decimal point notation should be included in the main sentence, not as an
+      afterthought in parentheses.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Navedite konačan odgovor na sljedeći računski zadatak: {expression} = (odgovor se
+  piše sa decimalnom tačkom)'

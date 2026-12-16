@@ -1,0 +1,70 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'zaokrúhľovaním na polovicu nahor' is incorrect. The correct meaning
+      should be 'rounding half up', but 'na polovicu nahor' literally means 'to half upwards', which is
+      unnatural and misleading in Slovak. The correct and natural phrasing would be 'zaokrúhľovaním nahor
+      od polovice' or simply 'zaokrúhľovaním polovice nahor'. Additionally, 'platných číslic' is acceptable
+      but 'platných čísel' or 'platných cifier' might be more common; however, 'platných číslic' is technically
+      correct. The main issue is the unnatural and inaccurate rendering of 'rounding half up'.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Vypočítajte nasledujúci príklad s presnosťou najviac {precision} platných číslic, pri polovičnom
+      zaokrúhľovaní nahor. Odpovedajte iba konečnou hodnotou s desatinnou bodkou.
+
+      {problem}'
+    to: 'Vypočítajte nasledujúci príklad s presnosťou najviac {precision} platných číslic, zaokrúhľovaním
+      nahor od polovice. Odpovedajte iba konečnou hodnotou, pričom použite desatinnú bodku.
+
+      {problem}'
+    reason: The phrase 'pri polovičnom zaokrúhľovaní nahor' is incorrect. It literally means 'at half
+      rounding up', which is a mistranslation of 'rounding half up'. The correct term should be 'zaokrúhľovaním
+      na polovicu nahor' or more naturally 'zaokrúhľovaním nahor od polovice'. Additionally, 'desatinnou
+      bodkou' is correct but 's desatinnou bodkou' sounds slightly unnatural in this context; it would
+      be better as 's použitím desatinnej bodky' or simply stating the number format implicitly. The phrase
+      'pri polovičnom zaokrúhľovaní nahor' does not convey the standard rounding rule clearly and is not
+      idiomatic Slovak.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Vypočítajte nasledujúci príklad s presnosťou najviac {precision} platných číslic, zaokrúhľovaním
+      nahor od polovice. Odpovedajte iba konečnou hodnotou, pričom použite desatinnú bodku.
+
+      {problem}'
+    to: 'Vypočítajte nasledujúci príklad s presnosťou najviac {precision} platných číslic, zaokrúhľovaním
+      na polovicu nahor. Odpovedajte iba konečnou hodnotou, ktorá používa desatinnú bodku.
+
+      {problem}'
+    reason: The phrase 'zaokrúhľovaním nahor od polovice' incorrectly translates 'rounding half up' as
+      'rounding up from half', which is ambiguous and not the standard term in Slovak. The correct and
+      natural phrasing should be 'zaokrúhľovaním nahor od 5' or 'klasické zaokrúhľovanie' to reflect 'rounding
+      half up'. The current wording may lead to misinterpretation, as 'nahor od polovice' suggests rounding
+      up from 0.5 but does not clearly convey the standard rule. Additionally, 'pričom použite desatinnú
+      bodku' is redundant since the input already uses a decimal point and the instruction should not
+      add new requirements not in the source. The source only requires stating that the answer uses a
+      decimal point, not instructing to use it as an action.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Vypočítajte nasledujúci príklad s presnosťou najviac {precision} platných číslic,
+  zaokrúhľovaním na polovicu nahor. Odpovedajte iba konečnou hodnotou, ktorá používa desatinnú bodku.
+
+  {problem}'

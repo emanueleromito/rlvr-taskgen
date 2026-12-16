@@ -1,0 +1,384 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The JSON example in the Norwegian Nynorsk draft has quadruple curly braces {{
+      {{ ... }} }} instead of double {{ ... }} as required; this would break Python str.format. Specifically:
+      ''{{{{Agent[0.5, 0.5]...'' and similar lines incorrectly quadruple-escape the braces, while they
+      should only double-escape them like {{"Agent[0.5, 0.5]...}} to produce valid JSON after formatting.
+      This violates the instruction that ''every literal curly brace in the JSON example must stay DOUBLED
+      ({{ and }})''. The rest of the translation is accurate and natural, but this technical error would
+      cause a formatting failure.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: agent_state_template, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Du er ein sentral planleggjar som skal styra agentar på eit rutenett for å flytta farga kassar til
+      dei tilsvarande måla med same farge.
+
+      Kvar agent opptar ein 1x1-rute og kan berre samhandle med objekt innanfor sin eigen rute. Agentar
+      kan flytta ein kasse til ei naborute eller
+
+      direkte til ei målrute med same farge. Ei rute kan innehalda fleire kassar og mål. Rutene er identifiserte
+      ved sentrumskoordinatane sine (t.d. square[0.5, 0.5]). Handlingar blir skrivne som: move(box_color,
+      destination), der box_color er fargen på kassen og
+
+      destination er anten eit mål med same farge eller ei naborute. Målet ditt er å laga ein handlingsplan
+      som instruerer kvar agent til å få alle kassane på plass på dei farga måla på mest effektiv måte.
+
+
+      Følg desse reglane når du set opp handlingsplanen:
+
+      1. Éin handling per agent: Gje berre éin handling til kvar agent om gongen. Det endelege svaret
+      skal likevel vera ei liste med handlingsplanar for fleire steg.
+
+      2. Unike agentnøklar: Bruk unike nøklar for kvar agent i JSON-handlingsplanen. Nøkkelen skal vera
+      agenten sine koordinatar på forma "Agent[x, y]".
+
+      3. Prioriter å få kassar på mål: Prioriter alltid handlingar som plasserer ein kasse på målet sitt
+      framfor å flytta kassen til ei naborute.
+
+      4. Sekvensiell handlingsplanlegging: Heile svaret skal vera ei liste med handlingsplanar for fleire
+      steg, ikkje berre éin enkel plan.
+
+      5. Tydleg formatering: Sørg for at handlingsplanen er tydeleg formatert i JSON, der kvar agent si
+      handling er spesifisert som eit nøkkel-verdi-par.
+
+      6. Konfliktløysing: Sørg for at ingen agentar får handlingar som kjem i konflikt med kvarandre.
+
+      7. Optimaliser effektivitet: Prøv å minimera talet på flyttingar som trengst for å få alle kassane
+      på plass på måla sine.
+
+
+      Her er formatet for handlingsplanen din:
+
+      Gje det endelege svaret ditt som ei liste med handlingsordbøker.
+
+      Til dømes:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Ta med ein agent i handlingsplanen berre viss den har ei oppgåve å utføra neste steg.
+
+
+
+      Dei attverande kassane og agentane er: {state_update_prompt}
+
+      '
+    to: '
+
+      Du er ein sentral planleggjar som skal styra agentar på eit rutenett for å flytta farga kassar til
+      dei tilsvarande måla med same farge.
+
+      Kvar agent opptar ein 1x1-rute og kan berre samhandle med objekt innanfor sin eigen rute. Agentar
+      kan flytta ein kasse til ei naborute eller
+
+      direkte til ei målrute med same farge. Ei rute kan innehalda fleire kassar og mål. Rutene er identifiserte
+      ved sentrumskoordinatane sine (t.d. square[0.5, 0.5]). Handlingar blir skrivne som: move(box_color,
+      destination), der box_color er fargen på kassen og
+
+      destination er anten eit mål med same farge eller ei naborute. Målet ditt er å laga ein handlingsplan
+      som instruerer kvar agent til å få alle kassane til dei farga måla på mest effektiv måte.
+
+
+      Følg desse reglane når du set opp handlingsplanen:
+
+      1. Éin handling per agent: Gje berre éin handling til kvar agent om gongen. Det endelege svaret
+      skal likevel vera ei liste med handlingsplanar for fleire steg.
+
+      2. Unike agentnøklar: Bruk unike nøklar for kvar agent i JSON-handlingsplanen. Nøkkelen skal vera
+      agenten sine koordinatar på forma "Agent[x, y]".
+
+      3. Prioriter å få kassar til mål: Prioriter alltid handlingar som plasserer ein kasse på målet sitt
+      framfor å flytta kassen til ei naborute.
+
+      4. Sekvensiell handlingsplanlegging: Heile svaret skal vera ei liste med handlingsplanar for fleire
+      steg, ikkje berre éin enkel plan.
+
+      5. Tydleg formatering: Sørg for at handlingsplanen er tydeleg formatert i JSON, der kvar agent si
+      handling er spesifisert som eit nøkkel-verdi-par.
+
+      6. Konfliktløysing: Sørg for at ingen agentar får handlingar som kjem i konflikt med kvarandre.
+
+      7. Optimaliser effektivitet: Prøv å minimera talet på flyttingar som trengst for å få alle kassane
+      til måla sine.
+
+
+      Her er formatet for handlingsplanen din:
+
+      Gje det endelege svaret ditt som ei liste med handlingsordbøker.
+
+      Til dømes:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Ta med ein agent i handlingsplanen berre viss den har ei oppgåve å utføra neste steg.
+
+
+      Dei gjenverande kassane og agentane er: {state_update_prompt}
+
+      '
+    reason: The phrase 'Dei attverande kassane og agentane er' is problematic. 'attverande' is not a standard
+      Norwegian Nynorsk word; it appears to be a malformed compound. The correct term should be 'gjenverande'
+      (remaining). This error affects clarity and naturalness. Additionally, 'handlingsordbøker' (action
+      dictionaries) is an unnatural translation of 'action dictionaries' in this context; 'handlingar
+      i ordbokform' or simply 'handlingar' would be better, but the expected technical term in JSON contexts
+      is usually kept closer to English. The back-translation shows 'action dictionaries', which is standard,
+      so the Norwegian should reflect that understanding without awkward calquing. Also, 'på plass på
+      dei farga måla' is redundant and awkward; 'til dei farga måla' suffices. These issues affect meaning
+      and register.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: agent_state_template
+    from: 'Agent[{row}, {column}]: Eg står i square[{row}, {column}], eg kan sjå {items}, eg kan gjera
+      {actions}
+
+      '
+    to: 'Agent[{row}, {column}]: Eg er i square[{row}, {column}], eg kan observera {items}, eg kan gjera
+      {actions}
+
+      '
+    reason: The phrase 'Eg står i square[{row}, {column}]' uses 'står', which implies physical standing,
+      but agents are abstract entities in a grid. 'Eg er i' (I am in) would be more accurate and natural.
+      The back-translation 'I am standing at' inherits this issue, but in context, 'I am in' is expected.
+      Also, 'sjå' (see) is acceptable but 'observera' (observe) would better match the technical tone.
+      However, the main issue is 'står', which gives an incorrect physical connotation. The example with
+      real values confirms the grammatical correctness but not the register or appropriateness for a technical
+      planner context.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Du er ein sentral planleggjar som skal styra agentar på eit rutenett for å flytta farga kassar til
+      dei tilsvarande måla med same farge.
+
+      Kvar agent opptar ein 1x1-rute og kan berre samhandle med objekt innanfor sin eigen rute. Agentar
+      kan flytta ein kasse til ei naborute eller
+
+      direkte til ei målrute med same farge. Ei rute kan innehalda fleire kassar og mål. Rutene er identifiserte
+      ved sentrumskoordinatane sine (t.d. square[0.5, 0.5]). Handlingar blir skrivne som: move(box_color,
+      destination), der box_color er fargen på kassen og
+
+      destination er anten eit mål med same farge eller ei naborute. Målet ditt er å laga ein handlingsplan
+      som instruerer kvar agent til å få alle kassane til dei farga måla på mest effektiv måte.
+
+
+      Følg desse reglane når du set opp handlingsplanen:
+
+      1. Éin handling per agent: Gje berre éin handling til kvar agent om gongen. Det endelege svaret
+      skal likevel vera ei liste med handlingsplanar for fleire steg.
+
+      2. Unike agentnøklar: Bruk unike nøklar for kvar agent i JSON-handlingsplanen. Nøkkelen skal vera
+      agenten sine koordinatar på forma "Agent[x, y]".
+
+      3. Prioriter å få kassar til mål: Prioriter alltid handlingar som plasserer ein kasse på målet sitt
+      framfor å flytta kassen til ei naborute.
+
+      4. Sekvensiell handlingsplanlegging: Heile svaret skal vera ei liste med handlingsplanar for fleire
+      steg, ikkje berre éin enkel plan.
+
+      5. Tydleg formatering: Sørg for at handlingsplanen er tydeleg formatert i JSON, der kvar agent si
+      handling er spesifisert som eit nøkkel-verdi-par.
+
+      6. Konfliktløysing: Sørg for at ingen agentar får handlingar som kjem i konflikt med kvarandre.
+
+      7. Optimaliser effektivitet: Prøv å minimera talet på flyttingar som trengst for å få alle kassane
+      til måla sine.
+
+
+      Her er formatet for handlingsplanen din:
+
+      Gje det endelege svaret ditt som ei liste med handlingsordbøker.
+
+      Til dømes:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Ta med ein agent i handlingsplanen berre viss den har ei oppgåve å utføra neste steg.
+
+
+      Dei gjenverande kassane og agentane er: {state_update_prompt}
+
+      '
+    to: '
+
+      Du er ein sentral planleggjar som skal styra agentar på eit rutenett for å flytta farga kassar til
+      dei tilsvarande måla med same farge.
+
+      Kvar agent opptar ein 1x1-rute og kan berre samhandle med objekt innanfor sin eigen rute. Agentar
+      kan flytta ein kasse til ei naborute eller
+
+      direkte til ei målrute med same farge. Ei rute kan innehalda fleire kassar og mål. Rutene er identifiserte
+      ved sentrumskoordinatane sine (t.d. square[0.5, 0.5]). Handlingar blir skrivne som: move(box_color,
+      destination), der box_color er fargen på kassen og
+
+      destination er anten eit mål med same farge eller ei naborute. Målet ditt er å laga ein handlingsplan
+      som instruerer kvar agent til å få alle kassane til dei farga måla på mest effektiv måte.
+
+
+      Følg desse reglane når du set opp handlingsplanen:
+
+      1. Éin handling per agent: Gje berre éin handling til kvar agent om gongen. Det endelege svaret
+      skal vera ei liste med handlingsplanar for fleire steg.
+
+      2. Unike agentnøklar: Bruk unike nøklar for kvar agent i JSON-handlingsplanen. Nøkkelen skal vera
+      agenten sine koordinatar på forma "Agent[x, y]".
+
+      3. Prioriter å få kassar til mål: Prioriter alltid handlingar som plasserer ein kasse på målet sitt
+      framfor å flytta kassen til ei naborute.
+
+      4. Sekvensiell handlingsplanlegging: Heile svaret skal vera ei liste med handlingsplanar for fleire
+      steg, ikkje berre éin enkel plan.
+
+      5. Tydleg formatering: Sørg for at handlingsplanen er tydeleg formatert i JSON, der kvar agent si
+      handling er spesifisert som eit nøkkel-verdi-par.
+
+      6. Konfliktløysing: Sørg for at ingen agentar får handlingar som kjem i konflikt med kvarandre.
+
+      7. Optimaliser effektivitet: Prøv å minimera talet på flyttingar som trengst for å få alle kassane
+      til måla sine.
+
+
+      Her er formatet for handlingsplanen din:
+
+      Gje det endelege svaret ditt som ei liste med handlingsordbøker.
+
+      Til dømes:
+
+      ```json
+
+      [{{{{Agent[0.5, 0.5]:"move(box_blue, square[0.5, 1.5])", Agent[1.5, 0.5]:"move(box_red, target_red)"}}}},
+      {{{{Agent[0.5, 1.5]:"move(box_blue, target_blue)", Agent[2.5, 0.5]:"move..."}}}}, {{{{...}}}}...]
+
+      ```
+
+      Ta med ein agent i handlingsplanen berre viss den har ei oppgåve å utføra neste steg.
+
+
+      Dei gjenverande kassane og agentane er: {state_update_prompt}
+
+      '
+    reason: 'In rule 1, ''Det endelege svaret skal likevel vera ei liste med handlingsplanar for fleire
+      steg'' incorrectly adds ''likevel'' (however) which weakens the imperative; the original says ''the
+      final answer should be a list'', not contrasting it with the previous sentence. Also, in the example
+      JSON output, the draft uses single braces in the back-translation check, but the instruction requires
+      doubled braces {{ and }} to survive Python str.format — the draft fails to double them, risking
+      format errors. The line ```json
+
+      [{"Agent..." is missing the required doubling of braces around the dictionaries, which must be {{
+      and }} per spec.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: agent_state_template
+    from: 'Agent[{row}, {column}]: Eg er i square[{row}, {column}], eg kan observera {items}, eg kan gjera
+      {actions}
+
+      '
+    to: 'Agent[{row}, {column}]: Eg er i square[{row}, {column}], eg ser {items}, eg kan gjere {actions}
+
+      '
+    reason: The word 'observera' is a non-standard verb form in Norwegian Nynorsk; the correct and natural
+      form is 'observere' or better yet 'sjå' or 'ser'. 'Observera' appears to be an erroneous derivation.
+      In the example, 'eg kan observera ['target_green']' is ungrammatical; should be 'eg kan observere'
+      or 'eg ser'. Additionally, 'gjera' is acceptable, but 'utføre' or 'gjere' (depending on variant)
+      is more standard; 'gjera' is dialectal and less formal. However, the main issue is 'observera'.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Du er ein sentral planleggjar som skal styra agentar på eit rutenett for å flytta farga kassar til dei
+  tilsvarande måla med same farge.
+
+  Kvar agent opptar ein 1x1-rute og kan berre samhandle med objekt innanfor sin eigen rute. Agentar kan
+  flytta ein kasse til ei naborute eller
+
+  direkte til ei målrute med same farge. Ei rute kan innehalda fleire kassar og mål. Rutene er identifiserte
+  ved sentrumskoordinatane sine (t.d. square[0.5, 0.5]). Handlingar blir skrivne som: move(box_color,
+  destination), der box_color er fargen på kassen og
+
+  destination er anten eit mål med same farge eller ei naborute. Målet ditt er å laga ein handlingsplan
+  som instruerer kvar agent til å få alle kassane til dei farga måla på mest effektiv måte.
+
+
+  Følg desse reglane når du set opp handlingsplanen:
+
+  1. Éin handling per agent: Gje berre éin handling til kvar agent om gongen. Det endelege svaret skal
+  vera ei liste med handlingsplanar for fleire steg.
+
+  2. Unike agentnøklar: Bruk unike nøklar for kvar agent i JSON-handlingsplanen. Nøkkelen skal vera agenten
+  sine koordinatar på forma "Agent[x, y]".
+
+  3. Prioriter å få kassar til mål: Prioriter alltid handlingar som plasserer ein kasse på målet sitt
+  framfor å flytta kassen til ei naborute.
+
+  4. Sekvensiell handlingsplanlegging: Heile svaret skal vera ei liste med handlingsplanar for fleire
+  steg, ikkje berre éin enkel plan.
+
+  5. Tydleg formatering: Sørg for at handlingsplanen er tydeleg formatert i JSON, der kvar agent si handling
+  er spesifisert som eit nøkkel-verdi-par.
+
+  6. Konfliktløysing: Sørg for at ingen agentar får handlingar som kjem i konflikt med kvarandre.
+
+  7. Optimaliser effektivitet: Prøv å minimera talet på flyttingar som trengst for å få alle kassane til
+  måla sine.
+
+
+  Her er formatet for handlingsplanen din:
+
+  Gje det endelege svaret ditt som ei liste med handlingsordbøker.
+
+  Til dømes:
+
+  ```json
+
+  [{{{{Agent[0.5, 0.5]:"move(box_blue, square[0.5, 1.5])", Agent[1.5, 0.5]:"move(box_red, target_red)"}}}},
+  {{{{Agent[0.5, 1.5]:"move(box_blue, target_blue)", Agent[2.5, 0.5]:"move..."}}}}, {{{{...}}}}...]
+
+  ```
+
+  Ta med ein agent i handlingsplanen berre viss den har ei oppgåve å utføra neste steg.
+
+
+  Dei gjenverande kassane og agentane er: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Eg er i square[{row}, {column}], eg ser {items}, eg kan
+  gjere {actions}
+
+  '

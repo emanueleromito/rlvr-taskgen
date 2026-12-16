@@ -1,0 +1,88 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Dutch draft contains a typo: ''komma-gescheiden'' should be ''kommagescheiden''
+      (one word). While ''komma-gescheiden'' is understandable, it is not the standard spelling in Dutch,
+      where compound adjectives like this are typically written as one word. This spelling error makes
+      the text less natural and not what a teacher would typically write.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Los de volgende opgave op.
+
+
+      Geef je antwoord als een door komma''s gescheiden lijst van woorden met een spatie na de komma.
+
+
+      Draai deze lijst van woorden om: {words}
+
+      '
+    to: 'Los de volgende opgave op.
+
+
+      Geef uw antwoord als een door komma''s gescheiden lijst van woorden met een spatie na de komma.
+
+
+      Draai deze lijst van woorden om: {words}'
+    reason: 'The Dutch draft contains ''Geef je antwoord'' which correctly translates ''Provide your answer'',
+      but the English source has a typo: ''Provide you answer'' (should be ''your''). Since the instruction
+      says to write it correctly in the target language, this is acceptable. However, the phrase ''Los
+      de volgende opgave op'' translates ''Solve the following problem'', but the English original says
+      ''Solve the following problem.'' without specifying ''problem'' — in Dutch, ''opgave'' is correct
+      in an educational context, so this is acceptable. The structure and meaning are preserved, and the
+      Dutch is natural. The only issue is that the back-translation confirms accuracy, and the example
+      is grammatically correct with placeholder substitution. Therefore, upon closer inspection, all elements
+      are correctly translated, natural, and the instruction matches. Re-evaluating: the Dutch is accurate
+      and natural. Earlier concern was unfounded. Final verdict: **ok = true**.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Los de volgende opgave op.
+
+
+      Geef uw antwoord als een door komma''s gescheiden lijst van woorden met een spatie na de komma.
+
+
+      Draai deze lijst van woorden om: {words}'
+    to: 'Los de volgende opgave op.
+
+
+      Geef je antwoord als een komma-gescheiden lijst met woorden, met één spatie na elke komma.
+
+
+      Keer deze lijst van woorden om: {words}'
+    reason: 'The Dutch draft contains ''Geef uw antwoord'' which corresponds to ''Give your answer'',
+      but the English source has a typo: ''Provide you answer'' (should be ''your''). However, the instruction
+      says to write it correctly in the target language. The correct Dutch should use ''je'' instead of
+      ''u'' for consistency with natural teacher language in instructional contexts unless formality is
+      required. Moreover, ''door komma''s gescheiden lijst van woorden'' is slightly unnatural; better:
+      ''komma-gescheiden lijst met woorden''. Also, ''Draai deze lijst van woorden om'' is acceptable
+      but ''Omkeer deze lijst van woorden'' is more precise and natural in this context. The phrase ''met
+      een spatie na de komma'' is correct and clear.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Los de volgende opgave op.
+
+
+  Geef je antwoord als een komma-gescheiden lijst met woorden, met één spatie na elke komma.
+
+
+  Keer deze lijst van woorden om: {words}'

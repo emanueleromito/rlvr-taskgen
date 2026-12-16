@@ -1,0 +1,135 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase "позначені від 0 до {last_index}" is problematic because the courses
+      are labeled *from* 0 *to* {last_index}, inclusive, but the plural form "позначені" (labeled) does
+      not agree with singular "курс" in the 'one' case. In the example with num_courses=4, it correctly
+      becomes 'курси', but if num_courses=1, it would say "1 курс, позначені від 0 до 0", which is ungrammatical
+      — 'позначені' is plural, but 'курс' is singular. This creates a noun-adjective agreement error in
+      Ukrainian. The correct form should use a singular participle 'позначений' in the singular case.
+      Additionally, 'від 0 до {last_index}' implies a range of labels, but when num_courses=1, the label
+      is just 0, so saying 'від 0 до 0' is awkward, though technically correct. However, the agreement
+      error is the main issue.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{num_courses, plural, one {Вам потрібно пройти всього # курс, позначений від 0 до {last_index}.}
+      few {Вам потрібно пройти всього # курси, позначені від 0 до {last_index}.} many {Вам потрібно пройти
+      всього # курсів, позначених від 0 до {last_index}.} other {Вам потрібно пройти всього # курсу, позначені
+      від 0 до {last_index}.}}
+
+
+      Надано такий список передумов, де prerequisites[i] = (a_i, b_i) означає, що для проходження курсу
+      a_i спочатку потрібно пройти курс b_i:
+
+      {prerequisites}
+
+
+      Поверніть True, якщо ви можете завершити всі курси з урахуванням передумов, або False в іншому випадку.
+      Відповідь має бути одним із цих двох слів.'
+    to: 'Вам потрібно пройти всього {num_courses, plural, one {# курс, позначений від 0 до {last_index}}
+      few {# курси, позначені від 0 до {last_index}} many {# курсів, позначених від 0 до {last_index}}
+      other {# курсу, позначені від 0 до {last_index}}}.
+
+
+      Надано такий список передумов, де prerequisites[i] = (a_i, b_i) означає, що для проходження курсу
+      a_i спочатку потрібно пройти курс b_i:
+
+      {prerequisites}
+
+
+      Поверніть True, якщо ви можете завершити всі курси з урахуванням передумов, або False в іншому випадку.'
+    reason: 'The phrase ''позначений від 0 до {last_index}'' is incorrect because it uses singular ''позначений''
+      with plural courses. In the plural forms (few, many, other), the correct agreement should be ''позначені''
+      for ''курси'' (nominative plural) or ''курсів'' (genitive plural). However, in the ''many'' case,
+      it says ''курсів, позначених'' — here ''позначених'' is correctly in genitive plural, but ''курсів''
+      is also genitive plural, which is acceptable if the number requires genitive, but the structure
+      ''всього # курсів, позначених від 0 до {last_index}'' is awkward and unnatural. The correct phrasing
+      should use consistent case and number. For example, ''позначені від 0 до {last_index}'' only works
+      with nominative plural, but ''курси'' (nominative plural) is used in ''few'', while ''курсів'' (genitive
+      plural) is used in ''many'' — so the participle must match: ''позначені'' vs ''позначених''. In
+      the ''many'' case, it says ''курсів, позначених'' — this is grammatically correct but stylistically
+      inconsistent across plural forms. Moreover, in the ''other'' category, it uses ''курсу, позначені''
+      — this mixes singular noun ''курсу'' with plural adjective ''позначені'', which is a clear agreement
+      error. This makes the sentence ungrammatical. Additionally, the phrase ''Поверніть True... Відповідь
+      має бути одним із цих двох слів'' is redundant and not in the original; the original says only ''Return
+      True if... or False otherwise.'' — the added sentence, while clarifying, changes the instruction
+      slightly and could be considered as adding information not present in the source. However, the main
+      issue is the noun-adjective agreement in the plural forms, especially in the ''other'' case where
+      ''курсу, позначені'' is ungrammatical.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Вам потрібно пройти всього {num_courses, plural, one {# курс, позначений від 0 до {last_index}}
+      few {# курси, позначені від 0 до {last_index}} many {# курсів, позначених від 0 до {last_index}}
+      other {# курсу, позначені від 0 до {last_index}}}.
+
+
+      Надано такий список передумов, де prerequisites[i] = (a_i, b_i) означає, що для проходження курсу
+      a_i спочатку потрібно пройти курс b_i:
+
+      {prerequisites}
+
+
+      Поверніть True, якщо ви можете завершити всі курси з урахуванням передумов, або False в іншому випадку.'
+    to: 'Вам потрібно пройти всього {num_courses, plural, one {# курс, позначений від 0 до {last_index}}
+      few {# курси, позначені від 0 до {last_index}} many {# курсів, позначені від 0 до {last_index}}
+      other {# курсів, позначені від 0 до {last_index}}}.
+
+
+      Надано такий список попередніх умов, де prerequisites[i] = (a_i, b_i) означає, що курс b_i потрібно
+      пройти перед курсом a_i:
+
+      {prerequisites}
+
+
+      Поверніть True, якщо ви можете завершити всі курси з урахуванням попередніх умов, або False в іншому
+      випадку.
+
+      '
+    reason: 'The Ukrainian draft uses ''передумов'' for ''prerequisites'', which is a calque from Russian
+      and not the natural Ukrainian word; the correct term should be ''попередні умови'' or ''вимоги''.
+      Additionally, the phrase ''для проходження курсу a_i спочатку потрібно пройти курс b_i'' is awkward
+      and reverses the natural order of dependency: it should express that b_i must be taken before a_i,
+      not that to take a_i you must first take b_i — this misrepresents the logical direction. The back-translation
+      shows a meaning shift: ''in order to take course a_i you must first take course b_i'' is acceptable,
+      but the Ukrainian phrasing is less clear and slightly unnatural in academic context. Also, the plural
+      agreement in the first sentence with ''курси, позначені'' works for 4, but the plural form in the
+      ''other'' category (''# курсу'') is incorrect and ungrammatical for numbers above 4; it should consistently
+      use ''курсів'' for many. The example with 6 uses ''курсів'' correctly, but the plural rule is inconsistently
+      applied in the CLDR ''other'' category, which may result in incorrect forms for certain numbers.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Вам потрібно пройти всього {num_courses, plural, one {# курс, позначений від 0 до
+  {last_index}} few {# курси, позначені від 0 до {last_index}} many {# курсів, позначені від 0 до {last_index}}
+  other {# курсів, позначені від 0 до {last_index}}}.
+
+
+  Надано такий список попередніх умов, де prerequisites[i] = (a_i, b_i) означає, що курс b_i потрібно
+  пройти перед курсом a_i:
+
+  {prerequisites}
+
+
+  Поверніть True, якщо ви можете завершити всі курси з урахуванням попередніх умов, або False в іншому
+  випадку.
+
+  '

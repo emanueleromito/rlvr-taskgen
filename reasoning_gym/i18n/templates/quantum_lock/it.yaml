@@ -1,0 +1,165 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: 'The phrase ''cambia tra rosso e verde'' in the Italian draft inaccurately
+      translates the original ''toggles between red and green''. ''Cambia'' means ''changes'' but does
+      not convey the deterministic alternation (red→green→red) implied by ''toggle''. A better translation
+      would be ''alterna tra rosso e verde''. Also, ''valore obiettivo'' is a calque of ''target value''
+      but sounds unnatural in Italian; ''obiettivo'' is more commonly used in goal-oriented contexts,
+      not numerical targets. ''Target'' or ''valore target'' is acceptable in technical contexts, but
+      ''raggiungere il valore target'' would be clearer if kept consistent. Furthermore, in the examples,
+      the phrase ''Valore iniziale: 0 (rossa)'' uses the feminine adjective ''rossa'' to describe ''luce''
+      (feminine), but the placeholder {initial_state} is rendered as a standalone noun-like phrase. However,
+      ''rossa'' is correct here because it agrees with ''luce''. Still, the instruction says the light
+      starts red, and the Italian uses ''rossa'' correctly. However, the instruction says ''the light
+      starts red'', and the Italian draft does not explicitly state that the initial state is red — it
+      just shows it in parentheses. This is acceptable since it''s mirrored from the template. The main
+      issue is ''cambia'' vs ''toggle''. Hence, the translation is not fully accurate in capturing the
+      toggle mechanic.'
+    operation_multiply: 'The Italian ''Moltiplica per'' is incomplete as a template fragment. It should
+      be ''Moltiplica per {value}'' to match the structure, but as a standalone phrase in the glossary,
+      it''s acceptable only if the value is appended. However, in context, it works. But the back-translation
+      is ''Multiply by'', while the English source is ''Multiply''. The source ''Multiply'' is imperative
+      and expects a value (e.g., ''Multiply 2''), whereas ''Moltiplica per'' implies ''Multiply by'',
+      which requires a number after ''per''. This leads to constructions like ''Moltiplica per 2'', which
+      is correct. However, the English source is just ''Multiply'', not ''Multiply by''. This is a mismatch:
+      the Italian adds ''per'', changing the structure. To align, either the English should be ''Multiply
+      by'' or the Italian should be ''Moltiplica'' (which would require restructuring to ''Moltiplica
+      di 2'', but that is unidiomatic). In practice, ''Moltiplica per'' is the natural Italian for ''Multiply
+      by'', so the issue is that the English source ''Multiply'' is too terse and should be ''Multiply
+      by'' to match intent. Given that the actual operation involves a number (e.g., ''Multiply 2''),
+      the English should include ''by''. Therefore, the Italian is correct and natural, but only if the
+      English source were ''Multiply by''. Since it''s not, there''s a mismatch. Thus, the Italian is
+      natural but does not match the source verb form exactly. However, in context, it''s necessary for
+      grammaticality. Given that, the Italian is functionally correct. But strictly speaking, the source
+      says ''Multiply'', not ''Multiply by'', so the Italian adds a preposition not in the source. This
+      could mislead if the template were parsed strictly. Therefore, ''ok'' is false due to structural
+      mismatch between source and translation.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Hai davanti a te alcuni pulsanti, una luce e un numero. La luce cambierà da rossa a verde ogni
+      volta che premi un pulsante. Ogni pulsante esegue un''operazione matematica sul numero, ma l''operazione
+      potrebbe dipendere dallo stato della luce.
+
+      Devi premere la sequenza più breve di pulsanti corretta per raggiungere il valore obiettivo. La
+      tua risposta deve essere una sequenza di pulsanti separati da ''→'', ad esempio: A → B → C
+
+
+      Partenza: {initial_value} ({initial_state})
+
+      Obiettivo: {target_value}
+
+      Pulsanti:
+
+      {buttons}'
+    to: 'Hai davanti a te alcuni pulsanti, una luce e un numero. La luce alterna tra rosso e verde ogni
+      volta che premi un pulsante. Ogni pulsante esegue un''operazione matematica sul numero, ma l''operazione
+      potrebbe dipendere dallo stato della luce.
+
+      Devi premere la sequenza più breve di pulsanti corretta per raggiungere il valore obiettivo. La
+      tua risposta deve essere una sequenza di pulsanti separati da ''→'', ad esempio: A → B → C
+
+
+      Partenza: {initial_value} ({initial_state})
+
+      Obiettivo: {target_value}
+
+      Pulsanti:
+
+      {buttons}'
+    reason: 'The phrase ''cambierà da rossa a verde'' incorrectly implies the light changes from red to
+      green specifically, but not back; it does not capture the toggling behavior (red ↔ green). The correct
+      meaning should be that the light toggles between the two colors, not just shifts from red to green.
+      This misrepresents the mechanism. A better phrasing would be ''la luce alterna tra rosso e verde''
+      or ''la luce cambia stato tra rosso e verde ogni volta''. Also, in the example, ''Partenza: 0 (rossa)''
+      uses ''rossa'' correctly as adjective agreeing with a feminine noun, but the noun ''luce'' is feminine,
+      so ''rossa'' is correct. However, the verb ''cambierà da rossa a verde'' suggests a one-way transition,
+      not a toggle. This is a critical error in task description.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Hai davanti a te alcuni pulsanti, una luce e un numero. La luce alterna tra rosso e verde ogni
+      volta che premi un pulsante. Ogni pulsante esegue un''operazione matematica sul numero, ma l''operazione
+      potrebbe dipendere dallo stato della luce.
+
+      Devi premere la sequenza più breve di pulsanti corretta per raggiungere il valore obiettivo. La
+      tua risposta deve essere una sequenza di pulsanti separati da ''→'', ad esempio: A → B → C
+
+
+      Partenza: {initial_value} ({initial_state})
+
+      Obiettivo: {target_value}
+
+      Pulsanti:
+
+      {buttons}'
+    to: 'Hai davanti alcuni pulsanti, una luce e un numero. La luce cambia tra rosso e verde ogni volta
+      che premi un pulsante. Ogni pulsante esegue un''operazione matematica sul numero, ma l''operazione
+      può dipendere dallo stato della luce.
+
+      Devi premere la sequenza corretta più breve di pulsanti per raggiungere il valore obiettivo. La
+      risposta deve essere una sequenza di pulsanti separati da ''→'', ad esempio: A → B → C
+
+
+      Valore iniziale: {initial_value} ({initial_state})
+
+      Valore target: {target_value}
+
+      Pulsanti:
+
+      {buttons}'
+    reason: 'The word ''alterna'' implies a regular alternation, but the light toggles on every press,
+      which is deterministic but not necessarily alternating in a symmetric way. The correct term should
+      be ''commuta'' or ''cambia''. Also, ''Partenza'' and ''Obiettivo'' are acceptable but slightly less
+      natural than ''Valore iniziale'' and ''Valore obiettivo''; however, minor. More importantly, in
+      the example, ''{initial_state}'' becomes ''rossa'' (feminine), which is correct because ''luce''
+      is feminine, so agreement is fine. However, the phrase ''la sequenza più breve di pulsanti corretta''
+      is awkward word order; better: ''la sequenza corretta più breve di pulsanti'' or ''la più breve
+      sequenza corretta di pulsanti''. It''s understandable but unnatural. Also, ''valore obiettivo''
+      is a calque of ''target value''; in Italian, ''valore target'' or simply ''obiettivo'' is acceptable,
+      but ''valore obiettivo'' sounds translated. The back-translation is accurate, but the Italian draft
+      has slight unnaturalness in phrasing and word choice.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_templates:
+- 'Hai davanti alcuni pulsanti, una luce e un numero. La luce cambia tra rosso e verde ogni volta che
+  premi un pulsante. Ogni pulsante esegue un''operazione matematica sul numero, ma l''operazione può dipendere
+  dallo stato della luce.
+
+  Devi premere la sequenza corretta più breve di pulsanti per raggiungere il valore obiettivo. La risposta
+  deve essere una sequenza di pulsanti separati da ''→'', ad esempio: A → B → C
+
+
+  Valore iniziale: {initial_value} ({initial_state})
+
+  Valore target: {target_value}
+
+  Pulsanti:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (quando {state})'
+operation_add: Aggiungi
+operation_subtract: Sottrai
+operation_multiply: Moltiplica per
+state_red: rossa
+state_green: verde
+state_any: qualsiasi

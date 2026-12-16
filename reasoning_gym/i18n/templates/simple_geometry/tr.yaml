@@ -1,0 +1,136 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: 'The phrase ''{n_minus_1, plural, one {açısı} other {açıları}}'' is grammatically
+      incorrect in context. The possessive construction ''iç açıları'' already implies plurality, so adding
+      a plural suffix via the pluralization block creates redundancy and unnatural phrasing. It should
+      be ''iç açısı'' or ''iç açıları'' based on {n_minus_1}, but the way it''s embedded breaks agreement.
+      In the example with {n_minus_1}=2: ''ilk 2 iç açıları'' is incorrect; it should be ''ilk 2 iç açısı''
+      (treating ''ilk 2'' as a singular noun phrase modifying ''açısı'') or rephrased entirely. The correct
+      form would require restructuring, e.g., ''ilk {n_minus_1} iç açı'' (invariant plural form without
+      suffix clash).'
+    question_templates[1]: The phrase '{n_minus_1, plural, one {açısının} other {açılarının}}' leads to
+      incorrect possessive agreement. For example, when {n_minus_1}=2, it becomes 'iç açılarının', resulting
+      in 'ilk 2 iç açılarının ölçüleri', which is ungrammatical in Turkish. The numeral '2' cannot grammatically
+      modify a possessive plural form like 'açılarının'. It should be 'ilk {n_minus_1} iç açının ölçüleri'
+      (singular genitive) regardless of number, or rephrased to avoid the clash. This construction is
+      unnatural and would not be used by a native speaker or teacher.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: '{n_sides, plural, one {Kenarı olan} other {Kenarı olan}} dışbükey bir çokgenin ilk {n_minus_1,
+      plural, one {iç açısı} other {iç açısı}} şunlardır: {angle_list}. Kalan iç açının ölçüsü kaç derecedir?Yalnızca
+      açıyı yanıt olarak verin.Birimleri belirtmeyin.'
+    to: '{n_sides, plural, one {# kenarı olan} other {# kenarlı}} dışbükey bir çokgenin ilk {n_minus_1}
+      iç {n_minus_1, plural, one {açısı} other {açısı}} şunlardır: {angle_list}. Kalan iç açının ölçüsü
+      kaç derecedir? Yalnızca açıyı yanıt olarak verin. Birimleri belirtmeyin.'
+    reason: 'The phrase ''{n_sides, plural, one {Kenarı olan} other {Kenarı olan}}'' is incorrect because
+      it does not vary with number — both singular and plural forms are written identically as ''Kenarı
+      olan'', which is wrong. It should be ''kenarı olan'' for singular and ''kenarlı olan'' or similar
+      for plural to match Turkish grammar. Also, ''ilk ... iç açısı şunlardır'' uses singular ''açısı''
+      with plural verb ''şunlardır'', which creates a subject-verb disagreement when n_minus_1 > 1. For
+      example, in the first example, ''ilk iç açısı şunlardır: 16.0°, 80.0°'' incorrectly uses singular
+      ''açısı'' with a list of two angles. This makes the sentence ungrammatical and confusing.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Dışbükey bir çokgenin {n_sides, plural, one {kenarı} other {kenarı}} vardır. İlk {n_minus_1,
+      plural, one {iç açısının} other {iç açısının}} ölçüleri şunlardır: {angle_list}. Son iç açının ölçüsünü
+      bulun.Yalnızca açıyı yanıt olarak verin.Birimleri belirtmeyin.'
+    to: 'Dışbükey bir çokgenin {n_sides, plural, one {# kenarı} other {# kenarı}} vardır. İlk {n_minus_1}
+      iç {n_minus_1, plural, one {açısının} other {açısının}} ölçüleri şunlardır: {angle_list}. Son iç
+      açının ölçüsünü bulun. Yalnızca açıyı yanıt olarak verin. Birimleri belirtmeyin.'
+    reason: 'The phrase ''Dışbükey bir çokgenin {n_sides, plural, one {kenarı} other {kenarı}} vardır''
+      incorrectly uses the same form ''kenarı'' for both singular and plural. It should be ''kenarı''
+      for singular (n=3) but ''kenarları'' (with plural suffix) for n>3. Using ''kenarı'' for both is
+      grammatically incorrect in Turkish. Additionally, ''ilk {n_minus_1, plural, one {iç açısının} other
+      {iç açısının}} ölçüleri'' again uses the same form regardless of number, leading to ungrammatical
+      constructions like ''ilk iç açısının ölçüleri şunlardır: 116.0°, 134.0°, ...'' — here ''açısının''
+      (singular genitive) clashes with plural ''ölçüleri'' and multiple angles in the list. This creates
+      agreement errors in number.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: '{n_sides, plural, one {Kenarlı} other {Kenarlı}} dışbükey bir çokgenin ilk {n_minus_1, plural,
+      one {iç açısı} other {iç açısı}} şunlardır: {angle_list}. Kalan açının ölçüsünü belirleyin.Yalnızca
+      açıyı yanıt olarak verin.Birimleri belirtmeyin.'
+    to: '{n_sides, plural, one {#-kenarlı} other {#-kenarlı}} dışbükey bir çokgenin ilk {n_minus_1} iç
+      {n_minus_1, plural, one {açısı} other {açısı}} şunlardır: {angle_list}. Kalan açının ölçüsünü belirleyin.
+      Yalnızca açıyı yanıt olarak verin. Birimleri belirtmeyin.'
+    reason: The phrase '{n_sides, plural, one {Kenarlı} other {Kenarlı}}' fails to distinguish between
+      singular and plural forms — both are 'Kenarlı', but for n=3 it should be '3-kenarlı' or 'üçgen'
+      (though template uses -gon style), and the plural suffix should not be an issue, but the lack of
+      variation in the plural rule is suspicious. However, more critically, 'ilk {n_minus_1, plural, one
+      {iç açısı} other {iç açısı}} şunlardır' again uses the same singular form 'iç açısı' for both singular
+      and plural, causing agreement errors. For example, when multiple angles are listed, 'ilk iç açısı
+      şunlardır' incorrectly uses singular 'açısı' with plural 'şunlardır' and a list — it should be 'açıları'
+      for plural. This results in ungrammatical Turkish.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: '{n_sides, plural, one {# kenarı olan} other {# kenarlı}} dışbükey bir çokgenin ilk {n_minus_1}
+      iç {n_minus_1, plural, one {açısı} other {açısı}} şunlardır: {angle_list}. Kalan iç açının ölçüsü
+      kaç derecedir? Yalnızca açıyı yanıt olarak verin. Birimleri belirtmeyin.'
+    to: '{n_sides}-kenarlı dışbükey bir çokgenin ilk {n_minus_1} iç {n_minus_1, plural, one {açısı} other
+      {açıları}} şunlardır: {angle_list}. Kalan iç açının ölçüsü kaç derecedir? Yalnızca açıyı yanıt olarak
+      verin. Birimleri belirtmeyin.'
+    reason: The Turkish draft uses '{n_sides, plural, one {# kenarı olan} other {# kenarlı}}' which is
+      inconsistent in structure and unnatural. For example, '3 kenarı olan' (literally 'having 3 sides')
+      is grammatically awkward when followed by 'dışbükey bir çokgenin'—it creates a double genitive construction.
+      The correct and natural form would be '#-kenarlı' consistently for all numbers. Additionally, 'iç
+      {n_minus_1, plural, one {açısı} other {açısı}}' incorrectly uses the same form for singular and
+      plural; it should be 'açısı' (singular) vs. 'açıları' (plural). In the example, 'ilk 2 iç açısı'
+      should be 'açıları' because it refers to multiple angles. This agreement error makes the sentence
+      ungrammatical in Turkish.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: 'Dışbükey bir çokgenin {n_sides, plural, one {# kenarı} other {# kenarı}} vardır. İlk {n_minus_1}
+      iç {n_minus_1, plural, one {açısının} other {açısının}} ölçüleri şunlardır: {angle_list}. Son iç
+      açının ölçüsünü bulun. Yalnızca açıyı yanıt olarak verin. Birimleri belirtmeyin.'
+    to: 'Dışbükey bir çokgenin {n_sides} kenarı vardır. İlk {n_minus_1} iç {n_minus_1, plural, one {açısının}
+      other {açılarının}} ölçüleri şunlardır: {angle_list}. Son iç açının ölçüsünü bulun. Yalnızca açıyı
+      yanıt olarak verin. Birimleri belirtmeyin.'
+    reason: 'The phrase ''{n_sides, plural, one {# kenarı} other {# kenarı}}'' incorrectly uses the same
+      form for singular and plural. It should be ''kenarı'' (singular) vs. ''kenarları'' (plural). In
+      the example, ''Dışbükey bir çokgenin 3 kenarı vardır'' is correct, but if n_sides=1 it would incorrectly
+      say ''1 kenarı'' instead of using a different form. However, since n_sides ranges from 3 to 6, the
+      plural form should always be used, making the singular case irrelevant. Still, the pluralization
+      rule is malformed—''other'' should trigger a plural suffix like ''-ları'', but it doesn''t. Also,
+      ''iç {n_minus_1, plural, one {açısının} other {açısının}}'' fails to pluralize: it should be ''açısının''
+      (singular) vs. ''açılarının'' (plural). In the example with n_minus_1=2 or more, ''ilk 2 iç açısının
+      ölçüleri'' is incorrect; it should be ''açılarının'' to match plural possession. This agreement
+      error renders the sentence ungrammatical.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_templates:
+- '{n_sides}-kenarlı dışbükey bir çokgenin ilk {n_minus_1} iç {n_minus_1, plural, one {açısı} other {açıları}}
+  şunlardır: {angle_list}. Kalan iç açının ölçüsü kaç derecedir? Yalnızca açıyı yanıt olarak verin. Birimleri
+  belirtmeyin.'
+- 'Dışbükey bir çokgenin {n_sides} kenarı vardır. İlk {n_minus_1} iç {n_minus_1, plural, one {açısının}
+  other {açılarının}} ölçüleri şunlardır: {angle_list}. Son iç açının ölçüsünü bulun. Yalnızca açıyı yanıt
+  olarak verin. Birimleri belirtmeyin.'
+- '{n_sides, plural, one {#-kenarlı} other {#-kenarlı}} dışbükey bir çokgenin ilk {n_minus_1} iç {n_minus_1,
+  plural, one {açısı} other {açısı}} şunlardır: {angle_list}. Kalan açının ölçüsünü belirleyin. Yalnızca
+  açıyı yanıt olarak verin. Birimleri belirtmeyin.'

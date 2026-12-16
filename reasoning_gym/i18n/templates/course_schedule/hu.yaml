@@ -1,0 +1,119 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"Adja vissza a True értéket, ha az előfeltételek figyelembevételével minden kurzust
+      elvégezhetsz, egyébként pedig a False értéket." uses formal imperative ''Adja'' (polite form), but
+      the rest of the sentence is in informal second person (''elvégezned'', ''elvégezhetsz''). This creates
+      a register mismatch. The instruction should consistently use informal ''te'' form to match the tone
+      of the first sentence. Correct: ''Add vissza a True értéket...''. Also, ''az a_i kurzus felvételéhez
+      először a b_i kurzust kell elvégezned'' is awkward; better: ''az a_i kurzus elvégzéséhez előbb el
+      kell végezni a b_i kurzust''. However, the main issue is the mixed register.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{num_courses, plural, one {Összesen # kurzust kell elvégezned, amelyeket 0-tól {last_index}-ig
+      számoztunk.} other {Összesen # kurzust kell elvégezned, amelyeket 0-tól {last_index}-ig számoztunk.}}
+
+
+      A következő előfeltételek listáját kaptad, ahol prerequisites[i] = (a_i, b_i) azt jelenti, hogy
+      a b_i kurzust előbb kell elvégezned, ha az a_i kurzust fel szeretnéd venni:
+
+      {prerequisites}
+
+
+      Add meg, hogy True értékkel, ha a megadott előfeltételek mellett minden kurzust elvégezhetsz, vagy
+      False értékkel, ha nem.
+
+      '
+    to: '{num_courses, plural, one {Összesen # kurzust kell elvégezned, amely 0-tól {last_index}-ig van
+      számozva.} other {Összesen # kurzust kell elvégezned, amelyeket 0-tól {last_index}-ig számoztunk.}}
+
+
+      A következő előfeltételek listáját kaptad, ahol prerequisites[i] = (a_i, b_i) azt jelenti, hogy
+      az a_i kurzus felvételéhez először a b_i kurzust kell elvégezned:
+
+      {prerequisites}
+
+
+      Válaszolj True-val, ha a megadott előfeltételek mellett minden kurzust elvégezhetsz, különben False-sal.
+
+      '
+    reason: The phrase 'Add meg, hogy True értékkel, ha ... vagy False értékkel, ha nem' is unnatural
+      and awkward in Hungarian. The correct and natural phrasing would be something like 'Add vissza a
+      True értéket, ha ... különben False értéket.' or 'Válaszolj True-val, ha ... különben False-al.'
+      The current version misuses the structure 'hogy' with 'értékkel' and creates a confusing subordinate
+      clause. Additionally, 'fel szeretnéd venni' (would like to take) slightly changes the meaning from
+      the neutral 'want to take' or 'wish to take' in a formal instruction context — though acceptable,
+      it introduces an unnecessary nuance of desire. The back-translation shows fidelity in meaning, but
+      the Hungarian output is not natural for a test prompt.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '{num_courses, plural, one {Összesen # kurzust kell elvégezned, amely 0-tól {last_index}-ig
+      van számozva.} other {Összesen # kurzust kell elvégezned, amelyeket 0-tól {last_index}-ig számoztunk.}}
+
+
+      A következő előfeltételek listáját kaptad, ahol prerequisites[i] = (a_i, b_i) azt jelenti, hogy
+      az a_i kurzus felvételéhez először a b_i kurzust kell elvégezned:
+
+      {prerequisites}
+
+
+      Válaszolj True-val, ha a megadott előfeltételek mellett minden kurzust elvégezhetsz, különben False-sal.
+
+      '
+    to: '{num_courses, plural, one {Összesen # kurzust kell elvégezned, amely 0-tól {last_index}-ig van
+      számozva.} other {Összesen # kurzust kell elvégezned, amelyeket 0-tól {last_index}-ig számoztunk.}}
+
+
+      A következő előfeltételek listáját kaptad, ahol prerequisites[i] = (a_i, b_i) azt jelenti, hogy
+      az a_i kurzus felvételéhez először a b_i kurzust kell elvégezned:
+
+      {prerequisites}
+
+
+      Adja vissza a True értéket, ha az előfeltételek figyelembevételével minden kurzust elvégezhetsz,
+      egyébként pedig a False értéket.
+
+      '
+    reason: The Hungarian draft uses 'Válaszolj True-val... különben False-sal', which translates to 'Answer
+      with True... otherwise with False', but the original English asks to 'Return True... or False otherwise',
+      implying a direct return value, not an answer format. The verb 'válaszolj' (answer) changes the
+      register to a more conversational tone, while the task is programming-oriented and should use 'return'
+      (visszaadni). Additionally, 'megadott előfeltételek mellett' (given the provided prerequisites)
+      is slightly redundant and not in the original; the original simply says 'considering the prerequisites'.
+      The examples are grammatically correct, but the phrasing still carries the same issues.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '{num_courses, plural, one {Összesen # kurzust kell elvégezned, amely 0-tól {last_index}-ig
+  van számozva.} other {Összesen # kurzust kell elvégezned, amelyeket 0-tól {last_index}-ig számoztunk.}}
+
+
+  A következő előfeltételek listáját kaptad, ahol prerequisites[i] = (a_i, b_i) azt jelenti, hogy az a_i
+  kurzus felvételéhez először a b_i kurzust kell elvégezned:
+
+  {prerequisites}
+
+
+  Adja vissza a True értéket, ha az előfeltételek figyelembevételével minden kurzust elvégezhetsz, egyébként
+  pedig a False értéket.
+
+  '

@@ -1,0 +1,149 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    colleagues_templates[0]: 'The phrase ''Osoby z kręgu {male_name}a'' uses the genitive form ''{male_name}a''
+      which is grammatically correct for masculine names ending in a consonant, but the placeholder {male_name}
+      might not always decline this way (e.g., if the name ends in a soft consonant or is foreign). The
+      instruction requires not declining the name, but here the Polish draft forces declension by appending
+      ''a''. This violates the requirement: ''keep the meaning (the brother of that person) without declining
+      the name if the language needs it''. The same issue appears in ''{male_name}a'' later in the text.
+      Additionally, ''należąc do jej kręgu'' refers to {female_name} with ''jej'', which is correct, but
+      the antecedent must be unambiguous — this is acceptable. However, the forced name declension makes
+      the draft incorrect per instructions.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colleagues_templates[0], friends_templates[0], siblings_templates[0],
+    siblings_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[0]
+    from: '{female_name} ma {num_brothers, plural, one {# brata} few {# braci} many {# braci} other {#
+      braci}} i {num_sisters, plural, one {# siostrę} few {# siostry} many {# sióstr} other {# sióstr}}.
+      Ilu sióstr ma brat {female_name}?'
+    to: '{female_name} ma {num_brothers, plural, one {# brata} few {# braci} many {# braci} other {# braci}}
+      i {num_sisters, plural, one {# siostrę} few {# siostry} many {# sióstr} other {# sióstr}}. Ile sióstr
+      ma brat {female_name}?'
+    reason: The question 'Ilu sióstr ma brat {female_name}?' uses the masculine accusative form 'Ilust'
+      (implied in 'Ilust sióstr') which is incorrect; it should be 'Ile sióstr' for feminine plural. 'Ilust'
+      is not a word — the correct interrogative for countable feminine nouns in plural is 'Ile', not 'Ilust'.
+      This is a grammatical error making the sentence unnatural and incorrect in Polish.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[1]
+    from: '{female_name} ma {num_sisters, plural, one {# siostrę} few {# siostry} many {# sióstr} other
+      {# sióstr}} i {num_brothers, plural, one {# brata} few {# braci} many {# braci} other {# braci}}.
+      Ilu sióstr ma brat {male_name}?'
+    to: '{female_name} ma {num_sisters, plural, one {# siostrę} few {# siostry} many {# sióstr} other
+      {# sióstr}} i {num_brothers, plural, one {# brata} few {# braci} many {# braci} other {# braci}}.
+      Ile sióstr ma brat {male_name}?'
+    reason: 'Same error as in [0]: ''Ilust sióstr'' is incorrect. The word ''Ilust'' does not exist in
+      Polish. The correct form is ''Ile sióstr''. The sentence ''Ilust sióstr ma brat {male_name}?'' is
+      ungrammatical and would not be used by a native speaker or teacher.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: friends_templates[0]
+    from: '{female_name} ma {num_male, plural, one {# przyjaciela} few {# przyjaciół} many {# przyjaciół}
+      other {# przyjaciół}} i {num_female, plural, one {# przyjaciółkę} few {# przyjaciółki} many {# przyjaciółek}
+      other {# przyjaciółek}}. Wszyscy są ze sobą zaprzyjaźnieni i nie mają innych przyjaciół. Ilu przyjaciółek
+      ma {male_name}, przyjaciel {female_name}?'
+    to: '{female_name} ma {num_male, plural, one {# przyjaciela} few {# przyjaciół} many {# przyjaciół}
+      other {# przyjaciół}} i {num_female, plural, one {# przyjaciółkę} few {# przyjaciółki} many {# przyjaciółek}
+      other {# przyjaciółek}}. Wszyscy są ze sobą zaprzyjaźnieni i nie mają innych przyjaciół. Ile przyjaciółek
+      ma {male_name}, przyjaciel {female_name}?'
+    reason: The question 'Ilust przyjaciółek ma {male_name}, przyjaciel {female_name}?' again uses the
+      non-existent word 'Ilust'. It should be 'Ile'. This mistake makes the sentence incorrect and unnatural
+      in Polish, despite otherwise accurate translation and structure.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colleagues_templates[0]
+    from: '{female_name} ma {num_male_colleagues_alice_circle, plural, one {# kolegę} few {# kolegów}
+      many {# kolegów} other {# kolegów}} i {num_female_colleagues_alice_circle, plural, one {# koleżankę}
+      few {# koleżanki} many {# koleżanek} other {# koleżanek}}. To wszyscy jej koledzy. Wszyscy wymienieni
+      w otoczeniu {female_name} są swoimi kolegami. {male_name} ma łącznie {num_male_colleagues_bob_circle,
+      plural, one {# kolegę} few {# kolegów} many {# kolegów} other {# kolegów}} i {num_female_colleagues_bob_circle,
+      plural, one {# koleżankę} few {# koleżanki} many {# koleżanek} other {# koleżanek}}. Wszyscy wymienieni
+      w otoczeniu {male_name} są swoimi kolegami. Osoby z kręgu {male_name} nie mają innych kolegów –
+      z wyjątkiem Matyldy. Ona jest koleżanką {male_name} i jednocześnie koleżanką {female_name}, należąc
+      do jej kręgu. Wszyscy wymienieni nie mają innych kolegów poza opisaną grupą. Ilu koleżanek ma Matylda?'
+    to: '{female_name} ma {num_male_colleagues_alice_circle, plural, one {# kolegę} few {# kolegów} many
+      {# kolegów} other {# kolegów}} i {num_female_colleagues_alice_circle, plural, one {# koleżankę}
+      few {# koleżanki} many {# koleżanek} other {# koleżanek}}. To wszyscy jej koledzy. Wszyscy wymienieni
+      w otoczeniu {female_name} są swoimi kolegami. {male_name} ma łącznie {num_male_colleagues_bob_circle,
+      plural, one {# kolegę} few {# kolegów} many {# kolegów} other {# kolegów}} i {num_female_colleagues_bob_circle,
+      plural, one {# koleżankę} few {# koleżanki} many {# koleżanek} other {# koleżanek}}. Wszyscy wymienieni
+      w otoczeniu {male_name} są swoimi kolegami. Osoby z kręgu {male_name} nie mają innych kolegów –
+      z wyjątkiem Matyldy. Ona jest koleżanką {male_name} i jednocześnie koleżanką {female_name}, należąc
+      do jej kręgu. Wszyscy wymienieni nie mają innych kolegów poza opisaną grupą. Ile koleżanek ma Matylda?'
+    reason: 'The final question ''Ilust koleżanek ma Matylda?'' repeats the same error: ''Ilust'' is not
+      a valid Polish word. It should be ''Ile''. Although the rest of the text is grammatically correct
+      and natural, this error in the key question renders the prompt incorrect and confusing for a Polish
+      speaker.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colleagues_templates[0]
+    from: '{female_name} ma {num_male_colleagues_alice_circle, plural, one {# kolegę} few {# kolegów}
+      many {# kolegów} other {# kolegów}} i {num_female_colleagues_alice_circle, plural, one {# koleżankę}
+      few {# koleżanki} many {# koleżanek} other {# koleżanek}}. To wszyscy jej koledzy. Wszyscy wymienieni
+      w otoczeniu {female_name} są swoimi kolegami. {male_name} ma łącznie {num_male_colleagues_bob_circle,
+      plural, one {# kolegę} few {# kolegów} many {# kolegów} other {# kolegów}} i {num_female_colleagues_bob_circle,
+      plural, one {# koleżankę} few {# koleżanki} many {# koleżanek} other {# koleżanek}}. Wszyscy wymienieni
+      w otoczeniu {male_name} są swoimi kolegami. Osoby z kręgu {male_name} nie mają innych kolegów –
+      z wyjątkiem Matyldy. Ona jest koleżanką {male_name} i jednocześnie koleżanką {female_name}, należąc
+      do jej kręgu. Wszyscy wymienieni nie mają innych kolegów poza opisaną grupą. Ile koleżanek ma Matylda?'
+    to: '{female_name} ma {num_male_colleagues_alice_circle, plural, one {# kolegę} few {# kolegów} many
+      {# kolegów} other {# kolegów}} i {num_female_colleagues_alice_circle, plural, one {# koleżankę}
+      few {# koleżanki} many {# koleżanek} other {# koleżanek}}. To wszyscy jej koledzy. Wszyscy wymienieni
+      w otoczeniu {female_name} są swoimi kolegami. {male_name} ma łącznie {num_male_colleagues_bob_circle,
+      plural, one {# kolegę} few {# kolegów} many {# kolegów} other {# kolegów}} i {num_female_colleagues_bob_circle,
+      plural, one {# koleżankę} few {# koleżanki} many {# koleżanek} other {# koleżanek}}. Wszyscy wymienieni
+      w otoczeniu {male_name} są swoimi kolegami. Osoby z kręgu {male_name}a nie mają innych kolegów –
+      z wyjątkiem Matyldy. Ona jest koleżanką {male_name}a i jednocześnie koleżanką {female_name}, należąc
+      do jej kręgu. Wszyscy wymienieni nie mają innych kolegów poza opisaną grupą. Ile koleżanek ma Matylda?'
+    reason: 'The phrase ''Ona jest koleżanką Bob i jednocześnie koleżanką Alice'' uses incorrect grammar:
+      ''koleżanką Bob'' should be ''koleżanką Boga'' (or more naturally ''koleżanką Boga i jednocześnie
+      koleżanką Alice'') — but more importantly, the name ''Bob'' is not declined in the Polish draft,
+      while it should be declined to ''Boba'' in the genitive/locative case after prepositions or in possessive
+      constructions. The current form ''Bob'' is incorrect; it must be ''Boba'' to agree with Polish grammar.
+      This error appears in the example and the template, making the sentence ungrammatical.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+siblings_templates:
+- '{female_name} ma {num_brothers, plural, one {# brata} few {# braci} many {# braci} other {# braci}}
+  i {num_sisters, plural, one {# siostrę} few {# siostry} many {# sióstr} other {# sióstr}}. Ile sióstr
+  ma brat {female_name}?'
+- '{female_name} ma {num_sisters, plural, one {# siostrę} few {# siostry} many {# sióstr} other {# sióstr}}
+  i {num_brothers, plural, one {# brata} few {# braci} many {# braci} other {# braci}}. Ile sióstr ma
+  brat {male_name}?'
+friends_templates:
+- '{female_name} ma {num_male, plural, one {# przyjaciela} few {# przyjaciół} many {# przyjaciół} other
+  {# przyjaciół}} i {num_female, plural, one {# przyjaciółkę} few {# przyjaciółki} many {# przyjaciółek}
+  other {# przyjaciółek}}. Wszyscy są ze sobą zaprzyjaźnieni i nie mają innych przyjaciół. Ile przyjaciółek
+  ma {male_name}, przyjaciel {female_name}?'
+colleagues_templates:
+- '{female_name} ma {num_male_colleagues_alice_circle, plural, one {# kolegę} few {# kolegów} many {#
+  kolegów} other {# kolegów}} i {num_female_colleagues_alice_circle, plural, one {# koleżankę} few {#
+  koleżanki} many {# koleżanek} other {# koleżanek}}. To wszyscy jej koledzy. Wszyscy wymienieni w otoczeniu
+  {female_name} są swoimi kolegami. {male_name} ma łącznie {num_male_colleagues_bob_circle, plural, one
+  {# kolegę} few {# kolegów} many {# kolegów} other {# kolegów}} i {num_female_colleagues_bob_circle,
+  plural, one {# koleżankę} few {# koleżanki} many {# koleżanek} other {# koleżanek}}. Wszyscy wymienieni
+  w otoczeniu {male_name} są swoimi kolegami. Osoby z kręgu {male_name}a nie mają innych kolegów – z wyjątkiem
+  Matyldy. Ona jest koleżanką {male_name}a i jednocześnie koleżanką {female_name}, należąc do jej kręgu.
+  Wszyscy wymienieni nie mają innych kolegów poza opisaną grupą. Ile koleżanek ma Matylda?'

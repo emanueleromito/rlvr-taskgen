@@ -1,0 +1,130 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"reordenar les lletres de les paraules" implies reordering letters, but the task
+      is to unscramble whole words without changing word order; the phrase "reordenar-les" (reorder them)
+      is ambiguous and could mislead the solver into thinking letters are to be rearranged across words
+      or that word order might change. The correct concept is unscrambling each word independently while
+      preserving word order, which the Catalan draft does not clearly convey. Also, ''reordenar les lletres''
+      is less precise than ''desbarrejar les paraules'' or ''desfer el barallat de cadascuna de les paraules''.
+      The back-translation matches the intent of the English, but the Catalan wording risks misunderstanding.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'La teva tasca és descodificar les paraules d''una oració.
+
+
+      En cada paraula d''una oració, les lletres poden haver estat barrejades a l''atzar. La teva tasca
+      és descodificar-les.
+
+
+      L''ordre de les paraules a l''oració es manté. A més, es conserva l''estil de l''oració (és a dir,
+      la puntuació, les majúscules, els salts de línia, etc.).
+
+
+      El resultat ha de ser una oració amb les paraules descodificades.
+
+
+      Ara, descodifica aquestes paraules: {words}
+
+      '
+    to: 'La teva tasca és desbarrejar les paraules d''una oració.
+
+
+      En cada paraula d''una oració, les lletres poden haver estat barrejades a l''atzar. La teva tasca
+      és desbarrejar-les.
+
+
+      L''ordre de les paraules a l''oració es manté. A més, es conserva l''estil de l''oració (és a dir,
+      la puntuació, les majúscules, els salts de línia, etc.).
+
+
+      El resultat ha de ser una oració amb les paraules desbarrejades.
+
+
+      Ara, desbarreja aquestes paraules: {words}
+
+      '
+    reason: '"descodificar" is used instead of "desbarrejar" or "reordenar", which would more accurately
+      convey the meaning of unscrambling letters; "descodificar" implies decoding a cipher or code, which
+      changes the task''s meaning and could mislead the student. The back-translation confirms this shift
+      in meaning ("decode" instead of "unscramble"). The instruction should reflect letter-level scrambling,
+      not encoding/decoding.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'La teva tasca és desbarrejar les paraules d''una oració.
+
+
+      En cada paraula d''una oració, les lletres poden haver estat barrejades a l''atzar. La teva tasca
+      és desbarrejar-les.
+
+
+      L''ordre de les paraules a l''oració es manté. A més, es conserva l''estil de l''oració (és a dir,
+      la puntuació, les majúscules, els salts de línia, etc.).
+
+
+      El resultat ha de ser una oració amb les paraules desbarrejades.
+
+
+      Ara, desbarreja aquestes paraules: {words}
+
+      '
+    to: 'La teva tasca és reordenar les lletres de les paraules d''una oració.
+
+
+      En cada paraula d''una oració, les lletres poden haver estat barrejades a l''atzar. La teva tasca
+      és reordenar-les per formar les paraules originals.
+
+
+      L''ordre de les paraules a l''oració es manté. A més, es conserva l''estil de l''oració (és a dir,
+      la puntuació, les majúscules, els salts de línia, etc.).
+
+
+      El resultat ha de ser una oració amb les paraules correctament reordenades.
+
+
+      Ara, reordena les lletres d''aquestes paraules: {words}
+
+      '
+    reason: '"desbarrejar" is not a real word in Catalan; it appears to be a mix of "desordenar" and "barrejar",
+      but it''s not standard or natural. The correct and natural term would be something like "desfer
+      el barall" or "reordenar les lletres", but ''desbarrejar'' is incorrect and confusing. This makes
+      the instruction misleading and unnatural.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'La teva tasca és reordenar les lletres de les paraules d''una oració.
+
+
+  En cada paraula d''una oració, les lletres poden haver estat barrejades a l''atzar. La teva tasca és
+  reordenar-les per formar les paraules originals.
+
+
+  L''ordre de les paraules a l''oració es manté. A més, es conserva l''estil de l''oració (és a dir, la
+  puntuació, les majúscules, els salts de línia, etc.).
+
+
+  El resultat ha de ser una oració amb les paraules correctament reordenades.
+
+
+  Ara, reordena les lletres d''aquestes paraules: {words}
+
+  '

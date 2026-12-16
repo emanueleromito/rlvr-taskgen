@@ -1,0 +1,131 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Irish draft uses ''cúlacht'' which means ''responsibility'' or ''duty'', but
+      the English source uses ''task'' ("Your task is..."). While somewhat close in meaning, ''cúlacht''
+      is an unnatural and overly formal choice here; a more natural phrasing would be ''ba é do chúise''
+      or simply starting with ''Is é do chúise''. Additionally, in the third sentence, ''{size}'' is inserted
+      as ''is mó'' or ''is lú'' directly before ''uimhir'', resulting in ungrammatical Irish: ''an is
+      mó uimhir'' or ''an is lú uimhir'' — this violates Irish grammar because the superlative must be
+      inflected as a single unit (e.g. ''an uimhir is mó''). The correct structure would require ''{size}''
+      to be replaced with a full phrase like ''is mó'' or ''is lú'' embedded properly, but the placeholder
+      insertion as implemented breaks grammar in the examples. For instance, ''roghnaigh an is mó uimhir''
+      is incorrect; it should be ''roghnaigh an uimhir is mó''. This error appears in both examples, making
+      the output ungrammatical. Furthermore, the back-translation shows ''decimals'' instead of ''candidates'',
+      which slightly shifts meaning — the original refers to ''options'' or ''candidates'', not necessarily
+      decimal numbers. Finally, the note at the end, while helpful, adds information not in the original
+      (about correct answer format), which slightly exceeds the source instruction. Though clarifying,
+      this addition could be seen as introducing new requirements. Overall: unnatural word choice, grammatical
+      errors in critical phrases, and minor content addition.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Is é do chuid oibre an uimhir is mó/is lú a roghnú as roghanna éagsúla.
+
+
+      Níor chóir duit ach an uimhir sin a thabhairt mar fhreagra.
+
+
+      Anois, roghnaigh an uimhir {size} as na hiarrthóirí seo a leanas: {numbers}
+
+
+      Tabhair faoi deara gur ceann de na hiarrthóirí thuasluaite, scríofa le ponc deachúil, an freagra
+      ceart. (Tá na camóga sna hiarrthóirí ina gcomharthaí míle.)
+
+      '
+    to: 'Is é atá i do chuid oibre an uimhir is mó/is lú a roghnú as roghanna éagsúla.
+
+
+      Níor chóir duit ach an uimhir sin a thabhairt mar fhreagra.
+
+
+      Anois, roghnaigh an uimhir {size} as na hiarrthóirí seo a leanas: {numbers}
+
+
+      Tabhair faoi deara gur ceann díobh siúd luaite thuas, ina bhfoirm bunaidh le ponc deachúil, an freagra
+      ceart. (Is comharthaí míle na camóga sna hiarrthóirí.)
+
+      '
+    reason: 'The phrase ''scríofa le ponc deachúil'' in the note is problematic because it could imply
+      that the answer must be rewritten with a decimal point, whereas the instruction requires outputting
+      the candidate exactly as given. This contradicts the requirement: ''the answer is one of the candidates,
+      written with a decimal point''. The note should clarify that the correct answer is one of the listed
+      candidates (with its original formatting) and not a reformatted version. Additionally, ''thuasluaite''
+      is awkward and uncommon; ''luaite thuas'' or ''luaite os ard'' would be more natural. The phrase
+      ''gur ceann de na hiarrthóirí thuasluaite... an freagra ceart'' is also syntactically awkward and
+      could mislead the solver into thinking the answer is not one of the exact candidates. The back-translation
+      shows a subtle shift in meaning: ''one of the above-mentioned options, written with a decimal point,
+      is the correct answer'' suggests a transformation, while the original English keeps the candidates
+      unaltered.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Is é atá i do chuid oibre an uimhir is mó/is lú a roghnú as roghanna éagsúla.
+
+
+      Níor chóir duit ach an uimhir sin a thabhairt mar fhreagra.
+
+
+      Anois, roghnaigh an uimhir {size} as na hiarrthóirí seo a leanas: {numbers}
+
+
+      Tabhair faoi deara gur ceann díobh siúd luaite thuas, ina bhfoirm bunaidh le ponc deachúil, an freagra
+      ceart. (Is comharthaí míle na camóga sna hiarrthóirí.)
+
+      '
+    to: 'Ba é do chúlacht an uimhir is mó/is lú a roghnú as roinnt iarrthóirí uimhríochta.
+
+
+      Níor chóir duit ach an uimhir sin a thabhairt mar fhreagra.
+
+
+      Anois, roghnaigh an {size} uimhir as na hiarrthóirí seo a leanas: {numbers}
+
+
+      Tabhair faoi deara gur ceann díobh siúd luaite thuas, scríofa le ponc deachúil, an freagra ceart.
+      (Is comharthaí míle na camóga sna hiarrthóirí.)
+
+      '
+    reason: The phrase "Is é atá i do chuid oibre" is ungrammatical and unnatural in Irish; it appears
+      to be a calque of English syntax. The correct structure should be something like "Ba é do chúlacht..."
+      or "Tá do chúlacht i...". Additionally, "chuid oibre" is not standard phrasing for 'your task';
+      "do chúlacht" or "do dhualgas" would be more natural. The back-translation confirms the intended
+      meaning is 'Your task is...', but the Irish fails to convey this naturally or correctly. The example
+      sentences inherit this error. Furthermore, "roghanna éagsúla" (various options) does not clearly
+      reflect the intended meaning of 'several candidate numbers', risking ambiguity. The note at the
+      end is clear and accurate, but the core instruction is flawed in grammar and register.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Ba é do chúlacht an uimhir is mó/is lú a roghnú as roinnt iarrthóirí uimhríochta.
+
+
+  Níor chóir duit ach an uimhir sin a thabhairt mar fhreagra.
+
+
+  Anois, roghnaigh an {size} uimhir as na hiarrthóirí seo a leanas: {numbers}
+
+
+  Tabhair faoi deara gur ceann díobh siúd luaite thuas, scríofa le ponc deachúil, an freagra ceart. (Is
+  comharthaí míle na camóga sna hiarrthóirí.)
+
+  '
+size_largest: is mó
+size_smallest: is lú

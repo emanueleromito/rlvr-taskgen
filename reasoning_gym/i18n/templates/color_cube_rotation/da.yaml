@@ -1,0 +1,161 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    side_line: The phrase 'en {side} side i {color}' implies 'a {side} side in {color}', which reverses
+      the intended meaning. The English original '- a {color} {side} side' describes a side by its position
+      ({side}) and color ({color}), but the Danish draft uses 'i {color}' (in {color}), which is unnatural
+      and suggests the side is located inside the color. This is not idiomatic when describing surface
+      colors. The correct phrasing should use an attributive adjective, e.g., '{color} {side} side'. Additionally,
+      the example '- en forreste side i rød' is ungrammatical because 'rød' should be in base form and
+      agree in gender/number; however, 'rød' (common gender) works with 'side', but 'i rød' is still incorrect—it
+      should be 'rød forreste side' or similar. The structure fails to match the required pattern and
+      register.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question, rotations[0], rotations[1], rotations[2],
+    rotations[3], rotations[4], side_line.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: side_line
+    from: '- en {side}-side i farven {color}'
+    to: '- en {color} {side}-side'
+    reason: '"en {side}-side i farven {color}" is unnatural Danish; it should be something like "en {color}
+      {side}-side" to match natural word order. The current structure with ''i farven'' sounds awkward
+      and is not how a teacher would typically describe it.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[0]
+    from: Terningen drejes, så den side, der før var {side}, nu er øverst.
+    to: Terningen drejes, så den side, der før var på {side}, nu er øverst.
+    reason: The phrase "der før var {side}" is ambiguous and incorrect. The placeholder {side} is a noun
+      (e.g. 'forreste'), but 'var forreste' means 'was front', which is ungrammatical without a noun.
+      It should be something like 'var på {side}' to indicate position. The current phrasing implies the
+      side was *named* 'forreste', not that it was located at the front.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[1]
+    from: Derefter drejes terningen, så {side}-siden kommer øverst.
+    to: Derefter drejes terningen, så den {side} side kommer øverst.
+    reason: The phrase "{side}-siden kommer øverst" assumes {side} can directly modify 'siden', but {side}
+      values like 'forreste', 'højre', 'venstre' are adjectives or determiners, not nouns. This construction
+      works only if {side} is used attributively, but 'forreste-siden' is acceptable; however, consistency
+      across all side terms is questionable. More critically, the English says 'bring the {side} side
+      to the top', implying movement of that side, but the Danish says 'so the {side}-side comes to the
+      top', which is passive and less precise.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[2]
+    from: Herefter vendes terningen, så {side}-siden vender opad.
+    to: Herefter vendes terningen, så den {side} side vender opad.
+    reason: 'The phrase "{side}-siden vender opad" uses ''vender opad'' (faces upward), but ''opad'' is
+      an adverb meaning ''upwards'', and ''vender'' (turns) may not clearly convey that the side becomes
+      the top. Also, same issue as [1]: {side} must function as an adjective, but the construction assumes
+      it can modify ''siden'' directly, which works only if {side} is an attributive adjective. However,
+      ''bagerste-siden'' or ''nederste-siden'' would be redundant if already implied by position. The
+      core issue is that {side} refers to a direction, not an inherent property, so using it as a compound
+      modifier is misleading.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[3]
+    from: Nu drejes terningen, så {side}-siden placeres øverst.
+    to: Nu drejes terningen, så den {side} side er øverst.
+    reason: 'Same structural issue: "{side}-siden placeres øverst" assumes {side} can be used attributively
+      before ''siden'', but {side} values like ''forreste'', ''højre'' are not nouns and should not be
+      hyphenated this way in natural Danish. Also, ''placeres'' (is placed) is more formal and less natural
+      than ''kommer til at være'' or similar. The instruction is clear but not natural.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: Til sidst drejes {side}-siden, så den bliver den øverste side.
+    to: Til sidst drejes terningen, så den {side} side bliver den øverste side.
+    reason: The phrase "Til sidst drejes {side}-siden, så den bliver den øverste side" is problematic
+      because it says the {side} side itself is rotated — but you don't rotate a side, you rotate the
+      cube. This misattributes the action and is physically incorrect. Also, same issue with "{side}-siden"
+      construction. Should refer to rotating the cube so that the {side} becomes top.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question
+    from: Hvilken farve har {side}-siden af terningen nu?
+    to: Hvilken farve har den {side} side af terningen nu?
+    reason: The phrase "{side}-siden" again forces a compound construction that may not be grammatical
+      with all {side} values. For example, 'højre-siden' is acceptable, but 'top-siden' or 'nederste-siden'
+      are redundant or awkward. Better phrasing would be 'den {side} side' or 'siden {side}'. Also, 'af
+      terningen' is correct but slightly more formal than needed; however, not wrong. Main issue is unnatural
+      compounding.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: Angiv kun farven som dit endelige svar i den form, der er angivet på listen.
+    to: Angiv kun farven som dit endelige svar.
+    reason: The phrase 'i den form, der er angivet på listen' adds content not in the English ('as listed'),
+      which may not be accurate if the list isn't visible. The English says only to provide the color
+      word, but this Danish version adds a condition about form from a list, which could confuse. Also,
+      'angiv' is fine, but the whole instruction is more wordy and adds assumptions.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: side_line
+    from: '- en {color} {side}-side'
+    to: '- en {side} side i {color}'
+    reason: The compound 'forreste-side' in the example is ungrammatical and unnatural in Danish. In Danish,
+      when combining an adjective with a noun like 'side', it should not be hyphenated in this context,
+      and 'forreste side' is already correct without a hyphen. The correct form would be 'en rød forreste
+      side' without the hyphen. The current form '{color} {side}-side' creates a redundant and incorrect
+      double use of 'side' (once in the placeholder and once as a word).
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+intro: 'En terning har:'
+side_line: '- en {side} side i {color}'
+rotations:
+- Terningen drejes, så den side, der før var på {side}, nu er øverst.
+- Derefter drejes terningen, så den {side} side kommer øverst.
+- Herefter vendes terningen, så den {side} side vender opad.
+- Nu drejes terningen, så den {side} side er øverst.
+- Til sidst drejes terningen, så den {side} side bliver den øverste side.
+question: Hvilken farve har den {side} side af terningen nu?
+answer_instruction: Angiv kun farven som dit endelige svar.
+colors:
+  red: rød
+  green: grøn
+  blue: blå
+  yellow: gul
+  white: hvid
+  orange: orange
+  purple: lilla
+  pink: lyserød
+  brown: brun
+  gray: grå
+  cyan: cyan
+  magenta: magenta
+  gold: guld
+  silver: sølv
+  indigo: indigo
+  violet: violet
+sides:
+  top: top
+  right: højre
+  front: forreste
+  left: venstre
+  back: bagerste
+  bottom: nederste

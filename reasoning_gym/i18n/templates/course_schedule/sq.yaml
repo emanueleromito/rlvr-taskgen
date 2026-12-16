@@ -1,0 +1,116 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Keni për t’u regjistruar në gjithsej {num_courses, plural, one {# lëndë} other {# lëndë}},
+      të numëruara nga 0 deri në {last_index}.
+
+
+      Ju jepet lista e parakushteve vijuese, ku prerequisites[i] = (a_i, b_i) tregon se duhet të mbaroni
+      së pari lëndën b_i nëse dëshironi të ndiqni lëndën a_i:
+
+      {prerequisites}
+
+
+      Ktheni True nëse mund të mbaroni të gjitha lëndët duke marrë parasysh parakushte, përndryshe kthejeni
+      False. Përgjigja duhet të jetë vetëm një nga këto dy fjalë: True ose False.
+
+      '
+    to: 'Ju duhet të mbaroni gjithsej {num_courses, plural, one {# lëndë} other {# lëndë}}, të etiketuara
+      nga 0 deri në {last_index}.
+
+
+      Ju jepet lista e mëposhtme e parakushteve, ku prerequisites[i] = (a_i, b_i) tregon se duhet të mbaroni
+      së pari lëndën b_i nëse dëshironi të mbaroni lëndën a_i:
+
+      {prerequisites}
+
+
+      Kthejeni True nëse mund të mbaroni të gjitha lëndët duke marrë parasysh parakushtet, përndryshe
+      kthejeni False. Përgjigja duhet të jetë vetëm një nga këto dy fjalë: True ose False.
+
+      '
+    reason: The phrase 'keni për t’u regjistruar' (you have to register) introduces a different meaning
+      than the original 'you have to take'. The obligation is about taking the courses, not registering
+      for them. This changes the task's meaning. Additionally, 'parakushte' (prerequisites) should be
+      'parakushtet' for correct definite plural form in Albanian. Also, in the examples, 'lëndët' is correct,
+      but the phrase 'duke marrë parasysh parakushte' lacks the definite article; it should be 'parakushtet',
+      making it 'duke marrë parasysh parakushtet'. These errors affect accuracy and naturalness.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Ju duhet të mbaroni gjithsej {num_courses, plural, one {# lëndë} other {# lëndë}}, të etiketuara
+      nga 0 deri në {last_index}.
+
+
+      Ju jepet lista e mëposhtme e parakushteve, ku prerequisites[i] = (a_i, b_i) tregon se duhet të mbaroni
+      së pari lëndën b_i nëse dëshironi të mbaroni lëndën a_i:
+
+      {prerequisites}
+
+
+      Kthejeni True nëse mund të mbaroni të gjitha lëndët duke marrë parasysh parakushtet, përndryshe
+      kthejeni False. Përgjigja duhet të jetë vetëm një nga këto dy fjalë: True ose False.
+
+      '
+    to: 'Keni gjithsej {num_courses, plural, one {# kurs} other {# kurse}} për t''u marrë, të etiketuara
+      nga 0 deri në {last_index}.
+
+
+      Ju jepet lista e mëposhtme e parakushteve, ku prerequisites[i] = (a_i, b_i) tregon se duhet të merrni
+      së pari kursin b_i nëse dëshironi të merrni kursin a_i:
+
+      {prerequisites}
+
+
+      Kthejeni True nëse mund të merrni të gjitha kurset duke marrë parasysh parakushtet, përndryshe kthejeni
+      False.
+
+      '
+    reason: 'The phrase ''Ju duhet të mbaroni'' implies an obligation that is not present in the original
+      English ''you have to take''; the correct nuance should be ''There are... courses you have to take''
+      rather than ''You need to finish''. The verb ''mbaroni'' (to finish) is too strong and changes the
+      meaning: the original refers to taking courses (enrolling/attending), not necessarily finishing
+      them. Additionally, ''lëndë'' is an acceptable translation for ''courses'' in an academic context,
+      but ''kurset'' would be more natural and commonly used in Albanian for university-level courses.
+      The back-translation uses ''finish all subjects'', which diverges from the original ''take''. Furthermore,
+      the instruction adds ''Përgjigja duhet të jetë vetëm një nga këto dy fjalë: True ose False'' which
+      is not in the original English source — this addition, while helpful, makes the instruction different
+      and thus invalidates ''ok = true''. The examples confirm this extra sentence is consistently added.
+      Therefore, the draft alters the original meaning, adds content, and uses slightly unnatural phrasing.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Keni gjithsej {num_courses, plural, one {# kurs} other {# kurse}} për t''u marrë,
+  të etiketuara nga 0 deri në {last_index}.
+
+
+  Ju jepet lista e mëposhtme e parakushteve, ku prerequisites[i] = (a_i, b_i) tregon se duhet të merrni
+  së pari kursin b_i nëse dëshironi të merrni kursin a_i:
+
+  {prerequisites}
+
+
+  Kthejeni True nëse mund të merrni të gjitha kurset duke marrë parasysh parakushtet, përndryshe kthejeni
+  False.
+
+  '

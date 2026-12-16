@@ -1,0 +1,124 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase "roghnóirí athraithe Unicode gan leithéid" is inaccurate and unnatural;
+      the correct term for 'variation selectors' should be something like "roghnóirí ionadaigh Unicode",
+      and "gan leithéid" (without equivalents) misrepresents the original 'invisible Unicode variation
+      selectors'. This distorts the technical meaning. Also, "i bhfoirm emoji anseo" (in the form of emoji
+      here) adds 'anseo' (here) not in the original and slightly misrepresents the encoding mechanism.
+      The back-translation shows added detail ('without equivalents') and a shift in focus. The instruction
+      should clearly state that the sentence is hidden *within* one emoji via invisible variation selectors,
+      not just 'encoded here in emoji form'. The example preserves the code correctly, but the surrounding
+      Irish misleads.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Tá abairt rúnda i bhfoirm emoji seo a leanas.
+
+
+      Díchódaigh an abairt seo a leanas ón emoji: {sentence}
+
+
+      {hint_function}
+
+
+      Tabhair an abairt rúnda mar fhreagra deiridh.
+
+      '
+    to: 'Tá abairt faoi cheilt laistigh den emoji seo a leanas trí úsáid roghnóirí athraithe Unicode.
+
+
+      Díchódaigh an abairt ón emoji seo: {sentence}
+
+
+      {hint_function}
+
+
+      Tabhair an abairt rúnda mar do fhreagra deiridh.
+
+      '
+    reason: The term "rúnda" is not standard or natural Irish for 'hidden'; it is more commonly associated
+      with 'secret' in a mystical or esoteric sense, not in the context of encoding or steganography.
+      The more accurate and natural term would be "faoi cheilt" or "folaithe". Additionally, "i bhfoirm
+      emoji" ('in emoji form') does not accurately reflect "encoded with a sentence" — the emoji contains
+      an encoded sentence via Unicode variation selectors, not that the sentence is in emoji form. The
+      Irish draft misrepresents the technical task. The back-translation shows 'hidden sentence', but
+      the phrasing in Irish does not convey the correct encoding mechanism. Also, "Díchódaigh an abairt
+      seo a leanas ón emoji" incorrectly suggests the sentence is already visible ('this following sentence')
+      when in fact it is hidden and must be decoded from variation selectors — so "seo a leanas" is misleading.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Tá abairt faoi cheilt laistigh den emoji seo a leanas trí úsáid roghnóirí athraithe Unicode.
+
+
+      Díchódaigh an abairt ón emoji seo: {sentence}
+
+
+      {hint_function}
+
+
+      Tabhair an abairt rúnda mar do fhreagra deiridh.
+
+      '
+    to: 'Tá abairt rúnda i bhfoirm emoji anseo trí úsáid roghnóirí athraithe Unicode gan leithéid.
+
+
+      Díchódaigh an abairt seo ón emoji: {sentence}
+
+
+      {hint_function}
+
+
+      Tabhair an abairt rúnda mar do fhreagra deiridh.
+
+      '
+    reason: The phrase 'Tá abairt faoi cheilt' incorrectly translates to 'There is a sentence about Celts'
+      (cheilt = Celts), whereas the original English means 'a sentence is hidden using Unicode variation
+      selectors'. The correct term should be 'faoi cheilt' in the sense of 'hidden', but 'cheilt' here
+      is a misinterpretation of 'cipher' or 'encoding', not an ethnic reference. The word 'cheilt' as
+      used in the draft appears to be a false cognate or spelling error; it should be 'Tá abairt faoi
+      cheilt' only if 'cheilt' meant 'hidden', but in Irish, 'cheilt' (genitive of 'ceilt') means 'of
+      Celts'. The correct phrasing for 'hidden' would be 'faoi shíochur' or 'faoi cheilt' only if 'cheilt'
+      were a noun meaning 'hiding', which it is not. The correct word for 'hidden' is 'faoi shíochur'
+      or 'díchóidithe'. Thus, 'Tá abairt faoi cheilt' is both factually and linguistically incorrect,
+      leading to a misunderstanding of the task.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Tá abairt rúnda i bhfoirm emoji anseo trí úsáid roghnóirí athraithe Unicode gan leithéid.
+
+
+  Díchódaigh an abairt seo ón emoji: {sentence}
+
+
+  {hint_function}
+
+
+  Tabhair an abairt rúnda mar do fhreagra deiridh.
+
+  '
+hint_function: "Seo leid:\n```python\ndef variance_selector_to_byte(variation_selector):\n    variation_selector_codepoint\
+  \ = ord(variation_selector)\n    if 0xFE00 <= variation_selector_codepoint <= 0xFE0F:\n        return\
+  \ variation_selector_codepoint - 0xFE00\n    elif 0xE0100 <= variation_selector_codepoint <= 0xE01EF:\n\
+  \        return variation_selector_codepoint - 0xE0100 + 16\n    else:\n        return None\n\ndef decode(encoded_sentence):\n\
+  \    decoded_bytes = []\n    variation_selectors_part = encoded_sentence[1:]\n    for char in variation_selectors_part:\n\
+  \        byte_val = variance_selector_to_byte(char)\n        if byte_val is not None:\n            decoded_bytes.append(byte_val)\n\
+  \    return bytes(decoded_bytes).decode('utf-8')\n```\n"

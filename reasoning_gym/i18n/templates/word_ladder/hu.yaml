@@ -1,0 +1,67 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The English source specifies 'Each step must be a valid English word', but the
+      Hungarian draft incorrectly states 'Minden lépésben egy valódi magyar szó szerepeljen.' (Hungarian
+      word), which contradicts the instruction to use English words. This changes the task language and
+      misleads the solver.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Alakítsd át a ''{start}'' szót ''{end}'' szóvá úgy, hogy egyszerre csak egy betűt változtatsz!
+
+      A megoldást vesszőkkel elválasztott, szóköz nélküli nagybetűs sorozatként add meg.
+
+      Minden lépésben egy valódi magyar szó szerepeljen.'
+    to: 'Alakítsd át a ''{start}'' szót ''{end}'' szóvá úgy, hogy egyszerre csak egy betűt változtatsz!
+
+      A megoldást vesszőkkel elválasztott, szóköz nélküli nagybetűs sorozatként add meg.
+
+      Minden lépésben egy valódi angol szó szerepeljen.'
+    reason: The English source specifies 'Each step must be a valid English word', but the Hungarian draft
+      incorrectly states 'Minden lépésben egy valódi magyar szó szerepeljen.' (Hungarian word), which
+      contradicts the instruction to use English words. This changes the task language and misleads the
+      solver.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Alakítsd át a ''{start}'' szót ''{end}'' szóvá úgy, hogy egyszerre csak egy betűt változtatsz!
+
+      A megoldást vesszőkkel elválasztott, szóköz nélküli nagybetűs sorozatként add meg.
+
+      Minden lépésben egy valódi angol szó szerepeljen.'
+    to: 'Alakítsd át a ''{start}'' szót ''{end}'' szóvá úgy, hogy egyszerre csak egy betűt változtatsz!
+
+      A megoldást vesszőkkel elválasztott, szóköz nélküli nagybetűs sorozatként add meg.
+
+      Minden lépésben egy valódi magyar szó szerepeljen.'
+    reason: The phrase 'valódi angol szó' incorrectly specifies 'angol' (English) word, but the task should
+      refer to valid words in the target language, which is not necessarily English. The instruction must
+      be language-neutral, using the target language name instead of 'angol'. This creates a mismatch
+      with the intended generic task description.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Alakítsd át a ''{start}'' szót ''{end}'' szóvá úgy, hogy egyszerre csak egy betűt
+  változtatsz!
+
+  A megoldást vesszőkkel elválasztott, szóköz nélküli nagybetűs sorozatként add meg.
+
+  Minden lépésben egy valódi magyar szó szerepeljen.'

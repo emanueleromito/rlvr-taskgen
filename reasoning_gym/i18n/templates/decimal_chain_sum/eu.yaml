@@ -1,0 +1,55 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Basque draft changes the instruction from 'State the final answer' to 'Solve...
+      and express the result', which adds an extra step not present in the original. The original asks
+      only to state the answer, not to perform the calculation. Also, 'batuketa eta kenketa hauek egitearen
+      emaitza' implies solving the operations, going beyond 'stating the answer'. This alters the task.
+      Furthermore, 'hamartar puntuarekin adierazi' is less precise than requiring the answer to be written
+      with a decimal point; it could be misinterpreted as merely mentioning the decimal point. The examples
+      confirm that the structure works grammatically, but the meaning divergence remains.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{expression} = aritmetika-eragiketaren emaitza zein den idatzi, hamartar puntuarekin adierazita.'
+    to: 'Honako eragiketa hauen emaitza kalkulatu eta hamartar puntuarekin idatzi: {expression} ='
+    reason: The Basque draft starts with '{expression} =', which places the equals sign before the instruction,
+      potentially confusing the solver about where to write the answer. The English source starts with
+      an instruction followed by the expression. Additionally, 'aritmetika-eragiketaren emaitza zein den
+      idatzi' is awkward and unnatural; a more natural phrasing would be 'kalkulatu honako eragiketa hauen
+      emaitza' or similar. The phrase 'hamartar puntuarekin adierazita' is correct but would read better
+      integrated earlier. The structure disrupts the expected order and clarity.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Honako eragiketa hauen emaitza kalkulatu eta hamartar puntuarekin idatzi: {expression} ='
+    to: 'Honako batuketa eta kenketa hauek egitearen emaitza hamartar puntuarekin adierazi: {expression}
+      ='
+    reason: The Basque draft says 'kalkulatu eta hamartar puntuarekin idatzi' (calculate and write with
+      a decimal point), but the English source only asks to 'state' the final answer, not to calculate
+      it. This adds an instruction not present in the original. Additionally, 'ebooko eragiketa hauen
+      emaitza' is slightly redundant and less natural; a more natural phrasing would be 'Honako batuketa
+      eta kenketa hauek egitearen emaitza' or similar. The requirement to write the answer with a decimal
+      point is correctly included, but the added verb 'kalkulatu' changes the instruction's focus.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Honako batuketa eta kenketa hauek egitearen emaitza hamartar puntuarekin adierazi:
+  {expression} ='

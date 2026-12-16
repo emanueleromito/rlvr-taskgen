@@ -1,0 +1,95 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Italian draft adds 'con un punto decimale' which is not in the original English
+      instruction. While the requirement for a decimal point is mentioned in the task description, the
+      original source does not explicitly state it in the prompt itself. Including it here introduces
+      a discrepancy. Furthermore, the phrase 'con un punto decimale' is redundant and awkward because
+      scientific notation with 'e' already implies a decimal point; its addition may confuse the student.
+      The back-translation shows this addition, confirming it was not part of the original instruction.
+      Therefore, the instruction is not identical in meaning.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Il tuo compito è calcolare una potenza di un numero.
+
+
+      Calcola {base}^{exponent}. Fornisci il risultato corretto a 3 cifre significative.
+
+      Esprimi la risposta in notazione scientifica utilizzando la ''e'' (ad esempio, 1.23e+4), con il
+      punto decimale.
+
+      '
+    to: 'Il tuo compito è calcolare una potenza di un numero.
+
+
+      Calcola {base}^{exponent}. Fornisci il risultato corretto a 3 cifre significative.
+
+      Esprimi la risposta in notazione scientifica utilizzando la ''e'' (ad esempio, 1.23e+4).
+
+      '
+    reason: The phrase 'con il punto decimale' is redundant and unnatural in this context. The instruction
+      already specifies 'utilizzando la \u0027e\u0027', which implies the use of a decimal point in scientific
+      notation. Adding 'con il punto decimale' may confuse the student by over-specifying a detail that
+      is inherent in the 'e' notation. Furthermore, the English source does not mention 'decimal point'
+      explicitly in the instruction, only in the description of the format via the example. The Italian
+      draft thus adds information not present in the original, altering the instruction slightly. Also,
+      the back-translation includes 'with the decimal point', which is not in the original English, confirming
+      the addition. Therefore, the Italian version is not fully equivalent in meaning.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Il tuo compito è calcolare una potenza di un numero.
+
+
+      Calcola {base}^{exponent}. Fornisci il risultato corretto a 3 cifre significative.
+
+      Esprimi la risposta in notazione scientifica utilizzando la ''e'' (ad esempio, 1.23e+4).
+
+      '
+    to: 'Il tuo compito è calcolare l''elevamento a potenza di un numero.
+
+
+      Calcola {base}^{exponent}. Restituisci il risultato arrotondato a 3 cifre significative.
+
+      Fornisci la risposta in notazione scientifica usando la notazione ''e'' (ad esempio, 1.23e+4) con
+      un punto decimale.
+
+      '
+    reason: The Italian draft uses 'una potenza di un numero' which back-translates to 'a power of a number',
+      but the original English says 'an exponentiation of a number'. While related, 'potenza' refers to
+      the result, whereas 'exponentiation' refers to the operation. The more accurate translation would
+      be 'l'elevamento a potenza'. Also, 'Fornisci il risultato corretto a 3 cifre significative' implies
+      the answer is inherently correct to 3 significant figures, which may mislead; the original says
+      'correct to 3 significant figures', meaning rounded accordingly. The phrase 'Esprimi la risposta'
+      is slightly more formal than necessary; 'Fornisci' would be consistent. However, the main issue
+      is slight imprecision in conveying the mathematical operation and rounding instruction.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Il tuo compito è calcolare l''elevamento a potenza di un numero.
+
+
+  Calcola {base}^{exponent}. Restituisci il risultato arrotondato a 3 cifre significative.
+
+  Fornisci la risposta in notazione scientifica usando la notazione ''e'' (ad esempio, 1.23e+4) con un
+  punto decimale.
+
+  '

@@ -1,0 +1,45 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Разгледај конвексен {n_sides}-агол чиишто први {n_minus_1, plural, one {# внатрешен агол} other
+      {# внатрешни агли}} се: {angle_list}. Одреди ја мерката на преостанатиот агол.Врати само аголот
+      како одговор.Не наведувај ги единиците во одговорот.'
+    to: 'Разгледај конвексен {n_sides}-аголник чиишто први {n_minus_1, plural, one {# внатрешен агол}
+      other {# внатрешни агли}} се: {angle_list}. Одреди ја мерката на преостанатиот агол. Врати само
+      аголот како одговор. Не наведувај ги единиците во одговорот.'
+    reason: '"{n_sides}-агол" is incorrect; the proper term in Macedonian for an n-sided polygon is "{n_sides}-аголник",
+      not "{n_sides}-агол". The word "агол" means ''angle'', so "{n_sides}-агол" misleadingly suggests
+      ''n angles'' rather than ''n-sided polygon''. This changes the meaning and is unnatural. The correct
+      form should be "{n_sides}-аголник" to match "n-gon".'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Даден е конвексен многуаголник со {n_sides, plural, one {# страна} other {# страни}}, чиишто први {n_minus_1,
+  plural, one {# внатрешен агол} other {# внатрешни агли}} се: {angle_list}. Колкав е мерката на преостанатиот
+  внатрешен агол (во степени)?Врати само аголот како одговор.Не наведувај ги единиците во одговорот.'
+- 'Конвексен многуаголник има {n_sides, plural, one {# страна} other {# страни}}. Мерките на првите {n_minus_1,
+  plural, one {# внатрешен агол} other {# внатрешни агли}} се: {angle_list}. Пронајди ја мерката на последниот
+  внатрешен агол.Врати само аголот како одговор.Не наведувај ги единиците во одговорот.'
+- 'Разгледај конвексен {n_sides}-аголник чиишто први {n_minus_1, plural, one {# внатрешен агол} other
+  {# внатрешни агли}} се: {angle_list}. Одреди ја мерката на преостанатиот агол. Врати само аголот како
+  одговор. Не наведувај ги единиците во одговорот.'

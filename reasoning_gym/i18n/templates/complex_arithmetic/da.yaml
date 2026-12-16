@@ -1,0 +1,44 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: subtract_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: subtract_template
+    from: 'Træk de komplekse tal fra hinanden: ({a}) - ({b})'
+    to: 'Subtrahér de komplekse tal: ({a}) - ({b})'
+    reason: '"Træk ... fra hinanden" implies mutual subtraction, which is ambiguous; the English "Subtract
+      the complex numbers: ({a}) - ({b})" clearly means ({a}) minus ({b}), not symmetric operation. A
+      natural and correct phrasing would be "Træk {b} fra {a}" or "Subtrahér de komplekse tal", but as
+      written, it misrepresents the operation.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: subtract_template
+    from: 'Subtrahér de komplekse tal: ({a}) - ({b})'
+    to: 'Subtraher de komplekse tal: ({a}) - ({b})'
+    reason: The verb 'Subtrahér' is an incorrect or unnatural form in Danish. The correct imperative form
+      would be 'Subtraher' (without the acute accent). The use of 'Subtrahér' suggests a non-native or
+      erroneous spelling, which would not be used by a teacher in a natural context.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+add_template: 'Læg de komplekse tal sammen: ({a}) + ({b})'
+subtract_template: 'Subtraher de komplekse tal: ({a}) - ({b})'
+multiply_template: 'Gang de komplekse tal med hinanden: ({a}) × ({b})'
+divide_template: 'Divider de komplekse tal: ({a}) ÷ ({b})'

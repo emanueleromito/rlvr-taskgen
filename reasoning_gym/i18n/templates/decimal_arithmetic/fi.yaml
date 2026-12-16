@@ -1,0 +1,71 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'pyöristämällä puolikkaat ylöspäin' is incorrect; it should be 'pyöristämällä
+      puolikkaat ylös' or 'pyöristämällä täsmälleen puolet ylöspäin' to correctly convey 'rounding half
+      up'. 'Puolikkaat ylöspäin' inaccurately suggests rounding all halves upward without specifying the
+      'half' condition properly, and sounds unnatural in Finnish. The correct term in technical Finnish
+      is 'pyöristetään puolikkaat ylös', but even that could be ambiguous. The standard way to express
+      'rounding half up' is 'pyöristäminen puolikkaasta ylöspäin' or 'pyöristä ylös puolikkaasta'. Also,
+      'käyttäen desimaalipistettä' is redundant since decimal point is standard in Finnish numerical notation,
+      but the instruction requires explicit mention — however, it's acceptable. The main issue is the
+      inaccurate rounding description.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Ratkaise seuraava tehtävä enintään {precision} merkitsevän numeron tarkkuudella pyöristämällä
+      puoleen väliin ylöspäin. Vastaa pelkällä lopullisella arvolla desimaalipisteellä.
+
+      {problem}'
+    to: 'Ratkaise seuraava tehtävä enintään {precision} merkitsevän numeron tarkkuudella pyöristämällä
+      puolikkaasta ylöspäin. Anna vastaus pelkällä lopullisella arvolla käyttäen desimaalipistettä.
+
+      {problem}'
+    reason: The phrase 'pyöristämällä puoleen väliin ylöspäin' is incorrect and unnatural Finnish. The
+      correct and natural expression for 'rounding half up' is 'pyöristäen ylös puolikkaasta ylöspäin'
+      or more commonly 'pyöristäen ylös 0.5:sta ylöspäin'. The current wording 'puoleen väliin ylöspäin'
+      literally means 'up to the middle' and does not convey the intended rounding rule. Additionally,
+      'desimaalipisteellä' is awkward and redundant since decimal notation with a point is standard; the
+      instruction should simply state that the answer must use a decimal point if emphasis is needed,
+      but the current phrasing is unnatural.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Ratkaise seuraava tehtävä enintään {precision} merkitsevän numeron tarkkuudella pyöristämällä
+      puolikkaasta ylöspäin. Anna vastaus pelkällä lopullisella arvolla käyttäen desimaalipistettä.
+
+      {problem}'
+    to: 'Laske lauseke enintään {precision} merkitsevän numeron tarkkuudella pyöristämällä puolikkaat
+      ylöspäin. Vastaa vain lopullisella arvolla käyttäen desimaalipistettä.
+
+      {problem}'
+    reason: The phrase 'pyöristämällä puolikkaasta ylöspäin' incorrectly translates 'rounding up from
+      the half' — it should be 'pyöristämällä puolesta ylöspäin' or more accurately 'pyöristämällä puolikkaat
+      ylöspäin' to match 'rounding half up'. The current wording is unnatural and slightly ambiguous in
+      Finnish. Additionally, 'pelkällä lopullisella arvolla käyttäen desimaalipistettä' is awkward; 'vain
+      lopullinen arvo, käyttäen desimaalipistettä' would be smoother. The instruction also adds 'seuraava
+      tehtävä' (the following task), which is not in the original and slightly changes the tone.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Laske lauseke enintään {precision} merkitsevän numeron tarkkuudella pyöristämällä
+  puolikkaat ylöspäin. Vastaa vain lopullisella arvolla käyttäen desimaalipistettä.
+
+  {problem}'

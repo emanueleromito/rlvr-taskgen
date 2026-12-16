@@ -1,0 +1,108 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Poredajte ove brojeve po {direction} redu: {numbers}
+
+      Slijedite upute u nastavku:
+
+      ## 1. Sve odgovore navedite kao popis brojeva. Umjesto da odgovor zapišete kao -69, -13, 1, 7, 11,
+      43, 59, 61, koristite [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Sve brojeve u uglatim zagradama pretvorite u nizove. Na primjer, [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      Brojevi koriste decimalnu točku.
+
+      '
+    to: 'Poredajte ove brojeve u {direction} redoslijedu: {numbers}
+
+      Slijedite upute u nastavku:
+
+      ## 1. Sve odgovore navedite kao popis brojeva u obliku stringova, koristeći decimalnu točku. Umjesto
+      da odgovor zapišete kao -69, -13, 1, 7, 11, 43, 59, 61, koristite [''-69'', ''-13'', ''1'', ''7'',
+      ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Sve brojeve u uglatim zagradama navedite kao stringove. Na primjer, [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: '"pretvorite u nizove" is incorrect; ''nizove'' means ''sequences'' or ''arrays'', but the
+      intended meaning is ''strings'' (string data type). The correct term should be ''nizove znakova''
+      or simply ''stringove'' to match the Python context. Also, ''Brojevi koriste decimalnu točku.''
+      is placed at the end and not integrated well; it should be part of the instruction earlier to ensure
+      clarity. The phrase is grammatically correct but poorly positioned and uses an inaccurate translation
+      for ''strings''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Poredajte ove brojeve u {direction} redoslijedu: {numbers}
+
+      Slijedite upute u nastavku:
+
+      ## 1. Sve odgovore navedite kao popis brojeva u obliku stringova, koristeći decimalnu točku. Umjesto
+      da odgovor zapišete kao -69, -13, 1, 7, 11, 43, 59, 61, koristite [''-69'', ''-13'', ''1'', ''7'',
+      ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Sve brojeve u uglatim zagradama navedite kao stringove. Na primjer, [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Poredajte ove brojeve u {direction} redoslijedu: {numbers}
+
+      Slijedite upute u nastavku:
+
+      ## 1. Odgovor navedite kao popis brojeva u obliku Python liste, pri čemu su svi brojevi zapisani
+      kao stringovi. Umjesto da odgovor zapišete kao -69, -13, 1, 7, 11, 43, 59, 61, koristite [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Brojeve u uglatim zagradama uvijek navodite kao stringove, npr. [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']. Brojevi koriste decimalnu točku.
+
+      '
+    reason: The phrase 'u obliku stringova, koristeći decimalnu točku' is problematic because 'stringova'
+      is an unnatural loanword in Croatian; the more natural term would be 'nizova znakova' or simply
+      rephrased to avoid technical jargon. Additionally, the instruction mentions 'koristeći decimalnu
+      točku', but this is redundant since the numbers already use decimal points and it's not clearly
+      tied to the formatting requirement. The back-translation shows that 'using a decimal point' was
+      added in the Croatian version, which was not in the original English source, thus adding unintended
+      emphasis. Furthermore, in the examples, the placeholder {direction} is correctly inflected ('uzlaznom',
+      'silaznom'), which is good, but the instruction still fails to precisely mirror the English in intent
+      and naturalness. The phrase 'Sve odgovore navedite kao popis brojeva u obliku stringova' is awkward
+      and overly technical for a typical Croatian teacher's phrasing.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Poredajte ove brojeve u {direction} redoslijedu: {numbers}
+
+  Slijedite upute u nastavku:
+
+  ## 1. Odgovor navedite kao popis brojeva u obliku Python liste, pri čemu su svi brojevi zapisani kao
+  stringovi. Umjesto da odgovor zapišete kao -69, -13, 1, 7, 11, 43, 59, 61, koristite [''-69'', ''-13'',
+  ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  ## 2. Brojeve u uglatim zagradama uvijek navodite kao stringove, npr. [''-69'', ''-13'', ''1'', ''7'',
+  ''11'', ''43'', ''59'', ''61'']. Brojevi koriste decimalnu točku.
+
+  '
+direction_ascending: uzlaznom
+direction_descending: silaznom

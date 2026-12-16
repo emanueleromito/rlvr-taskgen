@@ -1,0 +1,160 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    colleagues_templates[0]: 'The phrase ''Matilda, {female_name}’ın da meslektaşıdır. Matilda, {female_name}’ın
+      çevresindeki kişiler arasında yer alır.'' implies Matilda is part of {female_name}''s circle, but
+      the original English states that Matilda is part of {female_name}''s circle only in the sense of
+      being her colleague — not necessarily one of the counted colleagues. The Turkish version incorrectly
+      suggests Matilda is included in the {num_female_colleagues_alice_circle} count by stating she is
+      among the people around {female_name}, which affects the logic. This changes the meaning: in the
+      English, Matilda is an additional colleague outside the initial count for {female_name}, but the
+      Turkish phrasing makes it sound like she is one of the already counted colleagues. Therefore, the
+      instruction is misleading and alters the puzzle''s logic.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colleagues_templates[0], friends_templates[0], siblings_templates[0],
+    siblings_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[0]
+    from: '{female_name}''ın {num_brothers, plural, one {# erkek kardeşi} other {# erkek kardeşi}} ve
+      ayrıca {num_sisters, plural, one {# kız kardeşi} other {# kız kardeşi}} var. {female_name}''ın erkek
+      kardeşinin kaç kız kardeşi vardır?'
+    to: '{female_name}''ın {num_brothers} erkek kardeşi ve ayrıca {num_sisters} kız kardeşi var. {female_name}''ın
+      erkek kardeşinin kaç kız kardeşi var?'
+    reason: The phrase '{female_name}'ın erkek kardeşinin kaç kız kardeşi vardır?' uses a formal register
+      with 'vardır', which is unnatural in modern Turkish for this context. The natural way would be 'kaç
+      kız kardeşi var?'. Also, the plural blocks are redundant since Turkish doesn't require plural markers
+      in numerically quantified noun phrases — '{num_brothers} erkek kardeşi' already implies number agreement.
+      While grammatically understandable, the phrasing feels stilted and not how a teacher would write
+      it. The example sentence is grammatical but still uses 'vardır', which is unnecessarily formal.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[1]
+    from: '{female_name}''ın {num_sisters, plural, one {# kız kardeşi} other {# kız kardeşi}} ve ayrıca
+      {num_brothers, plural, one {# erkek kardeşi} other {# erkek kardeşi}} var. {male_name}''ın erkek
+      kardeşinin kaç kız kardeşi vardır?'
+    to: '{female_name}''ın {num_sisters} kız kardeşi ve ayrıca {num_brothers} erkek kardeşi var. {male_name}''ın
+      erkek kardeşinin kaç kız kardeşi var?'
+    reason: 'Same issues as siblings_templates[0]: use of ''vardır'' at the end is overly formal and unnatural
+      in a task prompt; should be ''var''. Also, the plural formatting is redundant. Additionally, the
+      logic is inconsistent: the question asks about ''{male_name}’s brother'', but {male_name} was not
+      introduced in the first sentence — only {female_name} was. This creates confusion because {male_name}
+      appears out of nowhere, breaking coherence. The example shows ''John'' appearing without prior mention,
+      which misleads the solver.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: friends_templates[0]
+    from: '{female_name}''ın {num_male, plural, one {# erkek arkadaşı} other {# erkek arkadaşı}} ve ayrıca
+      {num_female, plural, one {# kız arkadaşı} other {# kız arkadaşı}} var. Hepsi birbirleriyle arkadaş
+      ve başka arkadaşları yok. {female_name}''ın bir erkek arkadaşı olan {male_name}''ın kaç kız arkadaşı
+      vardır?'
+    to: '{female_name}''ın {num_male} erkek arkadaşı ve ayrıca {num_female} kız arkadaşı var. Hepsi birbirleriyle
+      arkadaş ve başka arkadaşları yok. {female_name}''ın bir erkek arkadaşı olan {male_name}''ın kaç
+      kız arkadaşı var?'
+    reason: The phrase 'Hepsi birbirleriyle arkadaş ve başka arkadaşları yok' is missing a verb — it should
+      be 'arkadaştır' or 'arkadaşlar' to be grammatical. It reads as incomplete. Also, 'kaç kız arkadaşı
+      vardır?' again uses 'vardır', which is too formal and unnatural. Natural Turkish would use 'var'.
+      The structure 'Mary'ın bir erkek arkadaşı olan William'ın...' is correct and clear, but the overall
+      tone remains too stiff for a student prompt.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colleagues_templates[0]
+    from: '{female_name}''ın {num_male_colleagues_alice_circle, plural, one {# erkek meslektaşı} other
+      {# erkek meslektaşı}} ve ayrıca {num_female_colleagues_alice_circle, plural, one {# kadın meslektaşı}
+      other {# kadın meslektaşı}} var. Bunlar {female_name}''ın tüm meslektaşlarıdır. Bahsedilen {female_name}
+      çevresindeki tüm kişiler birbirlerinin meslektaşlarıdır. {male_name}''ın toplam {num_male_colleagues_bob_circle,
+      plural, one {# erkek meslektaşı} other {# erkek meslektaşı}} ve {num_female_colleagues_bob_circle,
+      plural, one {# kadın meslektaşı} other {# kadın meslektaşı}} var. Bahsedilen {male_name} çevresindeki
+      tüm kişiler birbirlerinin meslektaşlarıdır. {male_name} çevresindeki kişilerin Matilda hariç başka
+      meslektaşları yoktur. Matilda, {male_name}''ın meslektaşıdır ve aynı zamanda {female_name}''ın da
+      meslektaşı olup {female_name}''ın çevresinin bir parçasıdır. Bahsedilen tüm kişilerin, tanımlanan
+      grup dışında başka meslektaşları yoktur. Matilda''nın kaç kadın meslektaşı vardır?'
+    to: '{female_name}''ın {num_male_colleagues_alice_circle} erkek meslektaşı ve {num_female_colleagues_alice_circle}
+      kadın meslektaşı var. Bunlar {female_name}''ın tüm meslektaşlarıdır. {female_name}''ın grubundaki
+      tüm kişiler birbirlerinin meslektaşlarıdır. {male_name}''ın {num_male_colleagues_bob_circle} erkek
+      meslektaşı ve {num_female_colleagues_bob_circle} kadın meslektaşı var. {male_name}''ın grubundaki
+      tüm kişiler birbirlerinin meslektaşlarıdır. {male_name}''ın grubundaki kişilerin Matilda dışında
+      başka meslektaşları yok. Matilda, {male_name}''ın meslektaşıdır ve aynı zamanda {female_name}''ın
+      da meslektaşı olup {female_name}''ın grubunun bir parçasıdır. Bahsedilen tüm kişilerin tanımlanan
+      grup dışında başka meslektaşları yok. Matilda''nın kaç kadın meslektaşı var?'
+    reason: 'Multiple issues: (1) ''vardır'' appears again — should be ''var'' for naturalness. (2) The
+      sentence ''{male_name}''ın toplam {num_male_colleagues_bob_circle}... var'' is awkward; ''toplam''
+      should precede the number or be rephrased. (3) ''Bahsedilen {female_name} çevresindeki tüm kişiler''
+      is unclear — ''çevresindeki'' is vague; better would be ''etrafındaki kişiler'' or ''grubundaki
+      kişiler''. (4) The sentence ''Bob çevresindeki kişilerin Matilda hariç başka meslektaşları yoktur''
+      is ambiguous — does it mean they have no colleagues except Matilda, or that Matilda is the only
+      extra colleague? The English specifies Matilda is an exception to the ''no other colleagues'' rule,
+      but the Turkish phrasing could be misread. (5) The final question uses ''Matilda''nın kaç kadın
+      meslektaşı vardır?'' — again, ''vardır'' is too formal. Overall, the meaning is mostly preserved
+      but the register is unnatural and some parts are syntactically awkward or ambiguous.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colleagues_templates[0]
+    from: '{female_name}''ın {num_male_colleagues_alice_circle} erkek meslektaşı ve {num_female_colleagues_alice_circle}
+      kadın meslektaşı var. Bunlar {female_name}''ın tüm meslektaşlarıdır. {female_name}''ın grubundaki
+      tüm kişiler birbirlerinin meslektaşlarıdır. {male_name}''ın {num_male_colleagues_bob_circle} erkek
+      meslektaşı ve {num_female_colleagues_bob_circle} kadın meslektaşı var. {male_name}''ın grubundaki
+      tüm kişiler birbirlerinin meslektaşlarıdır. {male_name}''ın grubundaki kişilerin Matilda dışında
+      başka meslektaşları yok. Matilda, {male_name}''ın meslektaşıdır ve aynı zamanda {female_name}''ın
+      da meslektaşı olup {female_name}''ın grubunun bir parçasıdır. Bahsedilen tüm kişilerin tanımlanan
+      grup dışında başka meslektaşları yok. Matilda''nın kaç kadın meslektaşı var?'
+    to: '{female_name}''ın {num_male_colleagues_alice_circle} erkek meslektaşı ve {num_female_colleagues_alice_circle}
+      kadın meslektaşı var. Bunlar {female_name}''ın sahip olduğu tüm meslektaşlarıdır. {female_name}''ın
+      çevresindeki tüm bu kişiler birbirlerinin meslektaşlarıdır. {male_name}''ın toplam {num_male_colleagues_bob_circle}
+      erkek meslektaşı ve {num_female_colleagues_bob_circle} kadın meslektaşı bulunmaktadır. {male_name}''ın
+      çevresindeki tüm bu kişiler birbirlerinin meslektaşlarıdır. {male_name}''ın çevresindeki kişilerin
+      Matilda dışında başka meslektaşları yoktur; Matilda, {male_name}''ın meslektaşıdır ve ayrıca {female_name}''ın
+      da meslektaşıdır. Matilda, {female_name}''ın çevresindeki kişiler arasında yer alır. Bahsedilen
+      tüm kişilerin, tanımlanan grup dışında başka meslektaşları yoktur. Matilda''nın kaç kadın meslektaşı
+      vardır?'
+    reason: The Turkish draft incorrectly states 'Matilda, {male_name}'ın meslektaşıdır ve aynı zamanda
+      {female_name}'ın da meslektaşı olup {female_name}'ın grubunun bir parçasıdır.' This implies Matilda
+      is part of {female_name}'s circle, but the English source specifies that Matilda is part of {female_name}'s
+      circle *and* a colleague of {male_name}, not necessarily part of {male_name}'s circle. However,
+      the critical error is in the phrase 'Bob'ın grubundaki kişilerin Matilda dışında başka meslektaşları
+      yok' — this translates to 'the people in Bob's group have no other colleagues except Matilda', but
+      the original English says '{male_name} has ... colleagues in total' and 'the people in the circle
+      around {male_name} do not have other colleagues aside - with the only exception of Matilda'. The
+      Turkish version incorrectly attributes the exception to the whole group, implying Matilda is an
+      external colleague for all of them, while the logic requires that Matilda is an additional colleague
+      only to {male_name}, not necessarily to others in his circle. This misrepresents the relational
+      structure and could mislead the solver about the network. Thus, the meaning is not preserved.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+siblings_templates:
+- '{female_name}''ın {num_brothers} erkek kardeşi ve ayrıca {num_sisters} kız kardeşi var. {female_name}''ın
+  erkek kardeşinin kaç kız kardeşi var?'
+- '{female_name}''ın {num_sisters} kız kardeşi ve ayrıca {num_brothers} erkek kardeşi var. {male_name}''ın
+  erkek kardeşinin kaç kız kardeşi var?'
+friends_templates:
+- '{female_name}''ın {num_male} erkek arkadaşı ve ayrıca {num_female} kız arkadaşı var. Hepsi birbirleriyle
+  arkadaş ve başka arkadaşları yok. {female_name}''ın bir erkek arkadaşı olan {male_name}''ın kaç kız
+  arkadaşı var?'
+colleagues_templates:
+- '{female_name}''ın {num_male_colleagues_alice_circle} erkek meslektaşı ve {num_female_colleagues_alice_circle}
+  kadın meslektaşı var. Bunlar {female_name}''ın sahip olduğu tüm meslektaşlarıdır. {female_name}''ın
+  çevresindeki tüm bu kişiler birbirlerinin meslektaşlarıdır. {male_name}''ın toplam {num_male_colleagues_bob_circle}
+  erkek meslektaşı ve {num_female_colleagues_bob_circle} kadın meslektaşı bulunmaktadır. {male_name}''ın
+  çevresindeki tüm bu kişiler birbirlerinin meslektaşlarıdır. {male_name}''ın çevresindeki kişilerin Matilda
+  dışında başka meslektaşları yoktur; Matilda, {male_name}''ın meslektaşıdır ve ayrıca {female_name}''ın
+  da meslektaşıdır. Matilda, {female_name}''ın çevresindeki kişiler arasında yer alır. Bahsedilen tüm
+  kişilerin, tanımlanan grup dışında başka meslektaşları yoktur. Matilda''nın kaç kadın meslektaşı vardır?'

@@ -1,0 +1,36 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{text}, kolikrát se v něm vyskytuje písmeno "{letter}"?'
+    to: 'Kolikrát se písmeno "{letter}" vyskytuje v textu: "{text}"?'
+    reason: 'The Czech draft starts with ''{text},'', which incorrectly places the text at the beginning
+      of the sentence, making it seem like an afterthought or apposition, rather than clearly presenting
+      the text as the object being analyzed. The correct structure should introduce the task first, then
+      specify the text. Additionally, ''v něm'' (in it) is ambiguous without a clear antecedent when the
+      text is given as a string of words. The back-translation shows a grammatical English sentence, but
+      the Czech word order and pronoun reference are unnatural and confusing. A natural Czech formulation
+      would be something like: ''Kolikrát se písmeno "{letter}" vyskytuje v textu: "{text}"?'' to match
+      the clarity and structure of the English original.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Kolikrát se písmeno "{letter}" vyskytuje v textu: "{text}"?'

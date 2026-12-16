@@ -1,0 +1,124 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: 'The Greek draft uses a semicolon '';'' instead of a question mark ''?'' to
+      end the first sentence. This creates a grammatical error in Greek, as the sentence is a question
+      and must end with a question mark. The correct punctuation would be ''Ποια είναι η διάρκεια μεταξύ
+      {start} και {end};'' → ''Ποια είναι η διάρκεια μεταξύ {start} και {end};'' is acceptable only if
+      both clauses are questions, but here the second is an imperative. Better: use a period or split
+      into two sentences. However, the use of a semicolon to connect a question and an imperative is unnatural
+      in Greek. Also, ''Παρακαλώ δώστε'' is polite but slightly redundant with ''Παρακαλώ'' already implying
+      politeness; however, that''s acceptable. Main issue: punctuation makes the sentence structure awkward
+      and ungrammatical.'
+    question_templates[2]: 'Same punctuation issue: ''Πόσος χρόνος πέρασε από {start} έως {end}; Δώστε
+      την απάντησή σας σε {format}.'' uses a semicolon to join a question and an imperative, which is
+      unnatural in Greek. It should be two separate sentences or use a period. The back-translation is
+      accurate, and the meaning is preserved, but the register is slightly off due to the awkward punctuation.
+      In natural Greek, this would be written as two sentences or with a period. Example: ''Πόσος χρόνος
+      πέρασε από 09:44 έως 12:22; Δώστε την απάντησή σας σε HH:MM.'' — the semicolon after the question
+      is incorrect; it should be a question mark. The example shows a semicolon, but it should be a question
+      mark. So the error is consistent: wrong punctuation.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2], question_templates[8].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: Ποια είναι η διάρκεια μεταξύ {start} και {end}; Παρακαλώ δώστε την απάντηση σε {format}.
+    to: Ποια είναι η διάρκεια μεταξύ {start} και {end}; Παρακαλώ δώστε την απάντηση σε {format}?
+    reason: The Greek draft uses a semicolon ';' instead of a question mark '?' after the first sentence,
+      which is incorrect punctuation. The original English uses a question mark, and the Greek should
+      too. This makes the sentence look unnatural and may confuse the reader.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: Πόσος χρόνος μεσολάβησε από {start} έως {end}; Δώστε την απάντηση σε {format}.
+    to: Πόσος χρόνος μεσολάβησε από {start} έως {end}; Δώστε την απάντησή σας σε {format}?
+    reason: The Greek draft ends the first sentence with a semicolon ';' instead of a question mark '?'.
+      This is incorrect punctuation and makes the sentence appear unnatural. The back-translation also
+      reflects this error. It should be a question mark to match the interrogative form.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[8]
+    from: Μια δημιουργία αντιγράφου ασφαλείας συστήματος ξεκίνησε στις {start} και ολοκληρώθηκε στις {end}.
+      Ποια ήταν η συνολική διάρκεια της δημιουργίας αντιγράφου; Απαντήστε σε {format}.
+    to: Ένα backup συστήματος ξεκίνησε στις {start} και ολοκληρώθηκε στις {end}. Ποια ήταν η συνολική
+      διάρκεια του backup; Απαντήστε σε {format}.
+    reason: The phrase 'δημιουργία αντιγράφου ασφαλείας συστήματος' is unnecessarily long and awkward.
+      While accurate, it's more natural in Greek to say 'ένα αντίγραφο ασφαλείας συστήματος' or use a
+      compound noun like 'backup συστήματος' in technical contexts. Also, 'δημιουργίας αντιγράφου' at
+      the end is redundant and unnatural — 'διάρκεια του backup' or 'διάρκεια της διαδικασίας' would be
+      smoother. The current phrasing is grammatically correct but stilted and not how a native speaker
+      or teacher would write it.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: Ποια είναι η διάρκεια μεταξύ {start} και {end}; Παρακαλώ δώστε την απάντηση σε {format}?
+    to: Ποια είναι η διάρκεια μεταξύ {start} και {end}; Παρακαλώ δώστε την απάντηση σε {format}.
+    reason: The Greek draft uses a semicolon ';' to separate the two clauses, but it should be a period
+      or question mark. The first part is a question and should end with '?', and the second part is an
+      imperative, so the punctuation is incorrect. Also, the back-translation shows a semicolon mid-sentence,
+      which is unnatural in English and reflects awkwardness in the Greek. The correct punctuation would
+      improve clarity and naturalness.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: Πόσος χρόνος μεσολάβησε από {start} έως {end}; Δώστε την απάντησή σας σε {format}?
+    to: Πόσος χρόνος πέρασε από {start} έως {end}; Δώστε την απάντησή σας σε {format}.
+    reason: 'The word ''μεσολάβησε'' implies an elapsed time that ''passed between'' two points, which
+      is acceptable, but it is slightly more abstract and less common in everyday Greek than simpler alternatives
+      like ''πέρασε'' or ''διήρκησε''. While not incorrect, it borders on unnatural register — a teacher
+      would more likely use simpler phrasing. Additionally, the same punctuation issue: a semicolon after
+      the first clause instead of a period or question mark followed by a capital. This affects readability
+      and naturalness.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[8]
+    from: Ένα backup συστήματος ξεκίνησε στις {start} και ολοκληρώθηκε στις {end}. Ποια ήταν η συνολική
+      διάρκεια του backup; Απαντήστε σε {format}.
+    to: Η δημιουργία αντιγράφου ασφαλείας του συστήματος ξεκίνησε στις {start} και ολοκληρώθηκε στις {end}.
+      Ποια ήταν η συνολική διάρκεια της δημιουργίας αντιγράφου ασφαλείας; Απαντήστε σε {format}.
+    reason: The word 'backup' is used untranslated in the Greek sentence ('backup συστήματος', 'του backup').
+      While loanwords are common, in formal or instructional contexts, Greek typically uses 'δημιουργία
+      αντιγράφου ασφαλείας' or 'δημιουργία αντιγράφου'. Using 'backup' twice in the same sentence, especially
+      in an educational prompt, is unnatural and unidiomatic. The instruction should use a fully Greek
+      term or a widely accepted calque. This affects both register and naturalness.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_templates:
+- Ποια είναι η διάρκεια μεταξύ {start} και {end}; Παρακαλώ δώστε την απάντηση σε {format}.
+- Υπολογίστε τη χρονική διαφορά μεταξύ {start} και {end}. Εκφράστε το αποτέλεσμα σε {format}.
+- Πόσος χρόνος πέρασε από {start} έως {end}; Δώστε την απάντησή σας σε {format}.
+- Μια συνάντηση ξεκίνησε στις {start} και ολοκληρώθηκε στις {end}. Πόση ώρα διήρκεσε η συνάντηση; Απαντήστε
+  σε {format}.
+- Μια λειτουργία συστήματος ξεκίνησε στις {start} και ολοκληρώθηκε στις {end}. Ποια ήταν η διάρκεια της
+  λειτουργίας; Απαντήστε σε {format}.
+- Ένα ερώτημα βάσης δεδομένων ξεκίνησε στις {start} και ολοκληρώθηκε στις {end}. Πόση ώρα χρειάστηκε το
+  ερώτημα; Απαντήστε σε {format}.
+- Μια πτήση αναχώρησε στις {start} και προσγειώθηκε στις {end}. Πόση ώρα διήρκεσε η πτήση; Απαντήστε σε
+  {format}.
+- Μια βιντεοκλήση ξεκίνησε στις {start} και ολοκληρώθηκε στις {end}. Πόση ώρα διήρκεσε η κλήση; Απαντήστε
+  σε {format}.
+- Η δημιουργία αντιγράφου ασφαλείας του συστήματος ξεκίνησε στις {start} και ολοκληρώθηκε στις {end}.
+  Ποια ήταν η συνολική διάρκεια της δημιουργίας αντιγράφου ασφαλείας; Απαντήστε σε {format}.
+- Μια τηλεδιάσκεψη ξεκίνησε στις {start} και ολοκληρώθηκε στις {end}. Πόση ώρα διήρκεσε η τηλεδιάσκεψη;
+  Απαντήστε σε {format}.

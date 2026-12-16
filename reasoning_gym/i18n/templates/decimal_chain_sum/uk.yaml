@@ -1,0 +1,62 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Ukrainian draft uses 'такого' (meaning 'such' or 'this') which implies a specific
+      example already mentioned, but the context presents a general instruction. The more natural and
+      neutral word would be 'наступного' (following), as in the back-translation. While the meaning is
+      close, 'такого' introduces a slight contextual mismatch. Also, the instruction does not explicitly
+      state that the answer must be written with a decimal point, as required.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{expression, plural, one {Знайдіть кінцевий результат такого арифметичного виразу: {expression}
+      =} few {Знайдіть кінцеві результати таких арифметичних виразів: {expression} =} many {Знайдіть кінцеві
+      результати таких арифметичних виразів: {expression} =} other {Знайдіть кінцевий результат такого
+      арифметичного виразу: {expression} =}} Відповідь запишіть з використанням десяткової крапки.'
+    to: 'Визначте кінцевий результат такого арифметичного виразу: {expression} = Відповідь запишіть з
+      використанням десяткової крапки.'
+    reason: The Ukrainian draft uses a plural form handling ("один", "декілька", "багато") for {expression},
+      but {expression} is a single placeholder representing one arithmetic expression, not a countable
+      noun. This leads to confusion — the back-translation shows 'results' in plural for 'few' and 'many',
+      which contradicts the singular nature of the task. Additionally, the instruction splits the sentence
+      awkwardly by inserting the plural logic in the middle, making it unnatural. The phrase 'Відповідь
+      запишіть з використанням десяткової крапки.' is correct and clear, but it's attached after the pluralized
+      structure, creating a mismatch. The example would not grammatically work if {expression} were replaced,
+      because the plural logic doesn't apply to a single expression. The instruction must clearly state
+      that the answer is to be written with a decimal point, which it does, but the structure is flawed
+      due to incorrect pluralization logic applied to a non-countable placeholder.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Визначте кінцевий результат такого арифметичного виразу: {expression} = Відповідь запишіть
+      з використанням десяткової крапки.'
+    to: 'Визначте кінцевий результат такого арифметичного виразу: {expression} ='
+    reason: The phrase 'Відповідь запишіть з використанням десяткової крапки.' is redundant and awkward
+      because the instruction already implies decimal notation by the format of the numbers in {expression}.
+      The English source does not explicitly state this part; it only requires that the answer be written
+      with a decimal point, which is already preserved in the placeholder and expected format. However,
+      adding a separate sentence about using a decimal point is not present in the original and introduces
+      unnecessary instruction. This alters the tone and adds redundancy, making it less natural. Also,
+      in the examples, the resulting sentences are grammatically correct but sound repetitive and stilted
+      due to the extra sentence.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Визначте кінцевий результат такого арифметичного виразу: {expression} ='

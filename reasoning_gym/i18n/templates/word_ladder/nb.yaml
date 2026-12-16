@@ -1,0 +1,74 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Norwegian Bokmål draft incorrectly replaces 'English word' with 'ord på målspråket'
+      (word in the target language), which changes the instruction from the English source. The original
+      specifies 'Each step must be a valid English word', but the Norwegian version generalizes it to
+      'the target language', which may not be English. This creates a discrepancy in meaning. Additionally,
+      'komma-separert oppstilling av ordene' is less natural and more wordy than the clearer 'kommaseparert
+      liste' or 'adskilt med komma'; 'oppstilling' implies an arrangement or lineup, which is less precise
+      here. The example inherits this issue, making it grammatically correct but semantically misaligned
+      with the source.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Gjør om ordstigen fra ''{start}'' til ''{end}'' ved å endre én bokstav om gangen.
+
+      Gi svaret ditt som en komma-separert sekvens med store bokstaver uten mellomrom.
+
+      Hvert trinn må være et gyldig norsk ord.'
+    to: 'Gjør om ''{start}'' til ''{end}'' ved å endre én bokstav om gangen, slik at hvert trinn er et
+      gyldig norsk ord.
+
+      Gi svaret ditt som en komma-separert oppstilling av ordene i store bokstaver uten mellomrom.'
+    reason: 'The phrase ''ordstigen'' (word ladder) is incorrectly used here as if it were a property
+      of the words themselves; the correct and more natural term in Norwegian Bokmål would be ''ordtrappen''.
+      Additionally, the instruction says ''sekvens med store bokstaver'' (sequence of uppercase letters),
+      but the expected answer is a sequence of uppercase *words*, not letters. This misrepresents the
+      task. The back-translation reveals this error: ''uppercase letters'' instead of ''uppercase words''.
+      Furthermore, ''gyldig norsk ord'' correctly specifies the target language, but the rest of the phrasing
+      compounds the error by focusing on letters rather than words. The example inherits these issues,
+      making it ungrammatical and misleading in context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Gjør om ''{start}'' til ''{end}'' ved å endre én bokstav om gangen, slik at hvert trinn er
+      et gyldig norsk ord.
+
+      Gi svaret ditt som en komma-separert oppstilling av ordene i store bokstaver uten mellomrom.'
+    to: 'Gjør om ''{start}'' til ''{end}'' ved å endre én bokstav om gangen, slik at hvert trinn er et
+      gyldig ord på målspråket.
+
+      Gi svaret ditt som en komma-separert oppstilling av ordene i store bokstaver uten mellomrom.'
+    reason: The Norwegian Bokmål draft incorrectly specifies 'norsk ord' (Norwegian word) instead of using
+      a placeholder for the target language. The instruction should refer to 'gyldig [språk] ord' (valid
+      [language] word), where [språk] is the target language, not necessarily Norwegian. This changes
+      the meaning from the English source, which refers generically to 'English word' (as a placeholder
+      for the target language). Since the task description requires that 'Each step must be a valid English
+      word' must name the target language instead of English, the Norwegian version must reflect that
+      flexibility. Using 'norsk ord' hardcodes the language, which is incorrect if the target language
+      differs. Therefore, the draft fails to convey the same instruction as the English source.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Gjør om ''{start}'' til ''{end}'' ved å endre én bokstav om gangen, slik at hvert
+  trinn er et gyldig ord på målspråket.
+
+  Gi svaret ditt som en komma-separert oppstilling av ordene i store bokstaver uten mellomrom.'

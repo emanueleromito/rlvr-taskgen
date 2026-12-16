@@ -1,0 +1,74 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2], question_templates[3].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Bestem den reelle værdi {variable, plural, one {#} other {#}}, der opfylder: {polynomial_expanded}
+      = 0'
+    to: 'Bestem de reelle værdier af {variable}, der opfylder: {polynomial_expanded} = 0'
+    reason: The Danish phrase 'Bestem den reelle værdi {variable, plural, one {#} other {#}}, der opfylder'
+      is incorrect and unnatural. The plural logic is broken and results in 'den reelle værdi b' (singular)
+      even when multiple values are expected. It should use plural 'værdier' and agree grammatically.
+      The placeholder syntax {variable, plural, ...} is not valid Danish and leads to malformed sentences
+      in examples, e.g., 'Bestem den reelle værdi b, der opfylder' — which incorrectly uses singular 'værdi'
+      and awkwardly inserts the variable. This fails both meaning and naturalness.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[3]
+    from: 'Løs polynomiet for reelle {variable}:
+
+      {polynomial_expanded} = 0'
+    to: 'Løs ligningen for reelle {variable}:
+
+      {polynomial_expanded} = 0'
+    reason: The Danish phrase 'Løs polynomiet for reelle {variable}' is inaccurate. 'Løs polynomiet' means
+      'solve the polynomial', but one solves an equation, not a polynomial. The correct phrasing should
+      be 'løs ligningen' (solve the equation). This misrepresentation changes the mathematical meaning
+      and is not standard terminology in Danish math education.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[3]
+    from: 'Løs ligningen for reelle {variable}:
+
+      {polynomial_expanded} = 0'
+    to: 'Find løsningerne til polynomieligningen for reelle {variable}:
+
+      {polynomial_expanded} = 0'
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Find de reelle værdi(er) for {variable} i ligningen: {polynomial_expanded} = 0'
+- 'Løs ligningen for reelle {variable}: {polynomial_expanded} = 0'
+- 'Bestem de reelle værdier af {variable}, der opfylder: {polynomial_expanded} = 0'
+- 'Find løsningerne til polynomieligningen for reelle {variable}:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nVed løsning af ligninger skal du følge disse instruktioner:\n1. Angiv alle løsninger\
+  \ som decimaltal adskilt af kommaer. Eksempel: \"-0.3773, 0.4005\"\n2. Hvis løsninger kan udtrykkes\
+  \ i eksakt form (f.eks. \"u = 2 + sqrt(4560)/172\" og \"u = 2 - sqrt(4560)/172\"), skal de omregnes\
+  \ til decimalform i det endelige svar.\n3. Hvis der ikke findes reelle løsninger, angives svaret som\
+  \ en tom streng: \"\"\n4. Formater dit svar efter antallet af løsninger:\n   - For 1 løsning: ét decimaltal\n\
+  \   - For 2 løsninger: to decimaltal adskilt af komma\n   - For 3 eller flere løsninger: alle værdier\
+  \ som decimaltal adskilt af kommaer\n5. Afrund alle decimaltal til 4 decimaler (afrund nedad, hvis 5.\
+  \ decimal er 5 eller større).\n"

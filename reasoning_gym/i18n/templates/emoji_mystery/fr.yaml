@@ -1,0 +1,113 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The French draft changes 'a sentence' to 'a secret phrase' ('une phrase secrète')
+      in the first sentence, which adds information not present in the English source (the secrecy of
+      the sentence is not mentioned until later). Additionally, 'cachée' (hidden) in 'Décodez la phrase
+      cachée' introduces the idea of 'hidden' earlier than in the original, which only says 'encoded'.
+      This shifts the emphasis and adds detail prematurely. While the rest is natural, these additions
+      alter the original instruction's neutrality and precision.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'L’émoji suivant contient une phrase secrète codée.
+
+
+      Décrypte la phrase cachée dans cet émoji : {sentence}
+
+
+      {hint_function}
+
+
+      Donne la phrase secrète comme réponse finale.
+
+      '
+    to: 'L’émoji suivant est encodé avec une phrase.
+
+
+      Décode la phrase suivante à partir de l’émoji : {sentence}
+
+
+      {hint_function}
+
+
+      Rends la phrase secrète comme réponse finale.
+
+      '
+    reason: '"contient une phrase secrète codée" implies the sentence is inherently part of the emoji,
+      while the English says the emoji is ''encoded with a sentence'', meaning the encoding is applied
+      to the emoji. The French draft misrepresents the technical setup. Also, ''cet émoji'' introduces
+      a definite article and demonstrative that aren''t in the source, potentially affecting clarity.
+      The instruction should preserve the neutral ''following emoji'''
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'L’émoji suivant est encodé avec une phrase.
+
+
+      Décode la phrase suivante à partir de l’émoji : {sentence}
+
+
+      {hint_function}
+
+
+      Rends la phrase secrète comme réponse finale.
+
+      '
+    to: 'L’émoji suivant contient une phrase secrète encodée.
+
+
+      Décodez la phrase cachée dans cet émoji : {sentence}
+
+
+      {hint_function}
+
+
+      Fournissez la phrase secrète en tant que réponse finale.
+
+      '
+    reason: The word "Rends" is informal and imperative; in a formal task context, a more neutral or polite
+      form like "Fournissez" or "Donnez" would be expected. Additionally, "comme réponse finale" sounds
+      slightly unnatural; a more natural phrasing would be "comme votre réponse finale" or "en tant que
+      réponse finale". The back-translation shows 'Return', which is neutral, but the French draft uses
+      a less appropriate register.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'L’émoji suivant contient une phrase secrète encodée.
+
+
+  Décodez la phrase cachée dans cet émoji : {sentence}
+
+
+  {hint_function}
+
+
+  Fournissez la phrase secrète en tant que réponse finale.
+
+  '
+hint_function: "Voici un indice :\n```python\ndef variance_selector_to_byte(variation_selector):\n   \
+  \ variation_selector_codepoint = ord(variation_selector)\n    if 0xFE00 <= variation_selector_codepoint\
+  \ <= 0xFE0F:\n        return variation_selector_codepoint - 0xFE00\n    elif 0xE0100 <= variation_selector_codepoint\
+  \ <= 0xE01EF:\n        return variation_selector_codepoint - 0xE0100 + 16\n    else:\n        return\
+  \ None\n\ndef decode(encoded_sentence):\n    decoded_bytes = []\n    variation_selectors_part = encoded_sentence[1:]\n\
+  \    for char in variation_selectors_part:\n        byte_val = variance_selector_to_byte(char)\n   \
+  \     if byte_val is not None:\n            decoded_bytes.append(byte_val)\n    return bytes(decoded_bytes).decode('utf-8')\n\
+  ```\n"

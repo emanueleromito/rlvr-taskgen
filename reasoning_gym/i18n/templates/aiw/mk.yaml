@@ -1,0 +1,85 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    siblings_templates[1]: The Macedonian draft uses 'има {num_brothers, plural, one {# брат} other {#
+      браќа}}' which translates to 'has ... brother/brothers', but the English source says 'she also has
+      {num_brothers} brothers' — the word 'also' is missing in the Macedonian, which may affect logical
+      emphasis. Additionally, in the example, 'Jennifer има 6 сестри и 3 браќа' — the name 'Jennifer'
+      is left undeclined, which is acceptable in modern Macedonian when borrowing names, but 'браќа' is
+      the correct plural form; however, the bigger issue is that the possessive construction 'братот на
+      John' — while grammatically correct — refers to a specific brother (the one), whereas the English
+      'brother' could be interpreted as any or the brother in general. But more critically, the logic
+      of the riddle depends on understanding that {male_name}'s brother is part of the sibling group —
+      but since {male_name} is male and not previously mentioned in the family, the Macedonian version
+      does not clarify that {male_name} is part of the same family as {female_name}, leading to potential
+      ambiguity. The English implies a shared family via context, but the Macedonian lacks that link.
+      Thus, the meaning is not fully preserved — the core logic of the riddle is compromised.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: siblings_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[1]
+    from: '{female_name} има {num_sisters, plural, one {# сестра} other {# сестри}} и исто така има {num_brothers,
+      plural, one {# брат} other {# браќа}}. Колку сестри има братот на {male_name}?'
+    to: '{female_name} има {num_sisters, plural, one {# сестра} other {# сестри}} и {num_brothers, plural,
+      one {# брат} other {# браќа}}. Братот на {male_name} е еден од нејзините браќа. Колку сестри има
+      братот на {male_name}?'
+    reason: 'The question asks about ''brother of {male_name}'', but {male_name} was not introduced in
+      the first sentence which only talks about {female_name}. This creates a disconnect: {male_name}
+      appears out of nowhere. In the English source, {male_name} is used in the question only, so it''s
+      acceptable if previously defined, but here in Macedonian, there''s no prior mention or link to {male_name},
+      making the reference confusing and logically incomplete. The draft fails to establish who {male_name}
+      is, unlike the siblings_templates[0] where the brother belongs to the already-introduced {female_name}.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: siblings_templates[1]
+    from: '{female_name} има {num_sisters, plural, one {# сестра} other {# сестри}} и {num_brothers, plural,
+      one {# брат} other {# браќа}}. Братот на {male_name} е еден од нејзините браќа. Колку сестри има
+      братот на {male_name}?'
+    to: '{female_name} има {num_sisters, plural, one {# сестра} other {# сестри}} и {num_brothers, plural,
+      one {# брат} other {# браќа}}. Колку сестри има братот на {male_name}?'
+    reason: 'The sentence ''Братот на {male_name} е еден од нејзините браќа'' adds information not present
+      in the original: namely, that {male_name}''s brother is one of {female_name}''s brothers. This is
+      an unwarranted assumption — the original English does not state or imply any familial relationship
+      between {female_name} and {male_name}. This addition changes the logic of the riddle and could mislead
+      the solver. Furthermore, in the example, ''нејзините браќа'' refers back to Jennifer''s brothers,
+      but linking John''s brother to them is not justified by the source. The instruction must not insert
+      such a connection.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+siblings_templates:
+- '{female_name} има {num_brothers, plural, one {# брат} other {# браќа}} и исто така има {num_sisters,
+  plural, one {# сестра} other {# сестри}}. Колку сестри има братот на {female_name}?'
+- '{female_name} има {num_sisters, plural, one {# сестра} other {# сестри}} и {num_brothers, plural, one
+  {# брат} other {# браќа}}. Колку сестри има братот на {male_name}?'
+friends_templates:
+- '{female_name} има {num_male, plural, one {# машки пријател} other {# машки пријатели}} и исто така
+  има {num_female, plural, one {# женски пријател} other {# женски пријатели}}. Сите тие се пријатели
+  меѓу себе и немаат други пријатели освен овие. Колку женски пријатели има {male_name}, машки пријател
+  на {female_name}?'
+colleagues_templates:
+- '{female_name} има {num_male_colleagues_alice_circle, plural, one {# машки колега} other {# машки колеги}}
+  и исто така има {num_female_colleagues_alice_circle, plural, one {# женски колега} other {# женски колеги}}.
+  Овие се сите колеги што ги има {female_name}. Сите споменати лица околу {female_name} се колеги меѓу
+  себе. {male_name} има вкупно {num_male_colleagues_bob_circle, plural, one {# машки колега} other {#
+  машки колеги}} и {num_female_colleagues_bob_circle, plural, one {# женски колега} other {# женски колеги}}.
+  Сите споменати лица околу {male_name} се колеги меѓу себе. Луѓето во кругот околу {male_name} немаат
+  други колеги освен овие — со единствен исклучок на Матилда. Таа е колега на {male_name} и исто така
+  е колега на {female_name}, бидејќи е дел од кругот на {female_name}. Сите споменати лица немаат колеги
+  надвор од веќе опишаната група. Колку женски колеги има Матилда?'

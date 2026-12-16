@@ -1,0 +1,129 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Tu tarea consiste en descifrar las palabras de una oración.
+
+
+      En cada palabra de la oración, las letras pueden haber sido mezcladas al azar. Debes descifrar las
+      palabras.
+
+
+      El orden de las palabras en la oración se mantiene. Además, se conserva el estilo de la oración
+      (es decir, puntuación, mayúsculas, saltos de línea, etc.).
+
+
+      Tu respuesta debe ser una oración con las palabras descifradas.
+
+
+      Ahora, descifra estas palabras: {words}
+
+      '
+    to: 'Tu tarea consiste en reordenar las letras de las palabras en una oración.
+
+
+      En cada palabra de la oración, las letras pueden haber sido mezcladas al azar. Debes reordenar las
+      letras para formar las palabras originales.
+
+
+      El orden de las palabras en la oración se mantiene. Además, se conserva el estilo de la oración
+      (es decir, puntuación, mayúsculas, saltos de línea, etc.).
+
+
+      Tu respuesta debe ser una oración con las palabras reordenadas correctamente.
+
+
+      Ahora, reordena estas palabras: {words}
+
+      '
+    reason: '"descifrar" implies ''decipher'' (as in code-breaking), which has a different meaning than
+      ''unscramble'' in this context; the correct and more natural term would be "reordenar" or "desordenar"
+      to convey unscrambling shuffled letters. The word "descifrar" is misleading and not the right register
+      for a simple letter rearrangement task.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Tu tarea consiste en reordenar las letras de las palabras en una oración.
+
+
+      En cada palabra de la oración, las letras pueden haber sido mezcladas al azar. Debes reordenar las
+      letras para formar las palabras originales.
+
+
+      El orden de las palabras en la oración se mantiene. Además, se conserva el estilo de la oración
+      (es decir, puntuación, mayúsculas, saltos de línea, etc.).
+
+
+      Tu respuesta debe ser una oración con las palabras reordenadas correctamente.
+
+
+      Ahora, reordena estas palabras: {words}
+
+      '
+    to: 'Tu tarea consiste en descifrar las palabras de una oración cuyas letras han sido mezcladas.
+
+
+      En cada palabra de la oración, las letras pueden aparecer en un orden aleatorio. Debes descifrar
+      cada palabra para recuperar su forma original.
+
+
+      El orden de las palabras en la oración se mantiene. Además, se conserva el estilo de la oración
+      (como puntuación, mayúsculas, saltos de línea, etc.).
+
+
+      Tu respuesta debe ser la oración con las palabras descifradas.
+
+
+      Ahora, descifra estas palabras: {words}
+
+      '
+    reason: 'The Spanish draft uses ''reordenar las letras de las palabras'' and ''reordenar estas palabras'',
+      which inaccurately translates the intended task. The English original asks to ''unscramble words''
+      (i.e., restore each scrambled word to its correct form), not to ''reorder the letters'' or ''reorder
+      the words''. While ''reordenar las letras'' might be understood in context, it emphasizes the action
+      of reordering rather than unscrambling or restoring, and ''reordena estas palabras'' incorrectly
+      suggests reordering the word sequence, which contradicts the instruction that word order is preserved.
+      A more accurate and natural phrasing would use ''descifrar'', ''desenredar'', or ''desarmar'' or
+      explicitly ''descifrar las palabras desordenadas''. Furthermore, ''reordenar estas palabras: lapha
+      teba'' implies rearranging the two words as units, not fixing the letters within each word. This
+      could mislead the solver about the task. Thus, the Spanish does not convey the same task as the
+      English.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Tu tarea consiste en descifrar las palabras de una oración cuyas letras han sido mezcladas.
+
+
+  En cada palabra de la oración, las letras pueden aparecer en un orden aleatorio. Debes descifrar cada
+  palabra para recuperar su forma original.
+
+
+  El orden de las palabras en la oración se mantiene. Además, se conserva el estilo de la oración (como
+  puntuación, mayúsculas, saltos de línea, etc.).
+
+
+  Tu respuesta debe ser la oración con las palabras descifradas.
+
+
+  Ahora, descifra estas palabras: {words}
+
+  '

@@ -1,0 +1,182 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    count_days_templates[1]: The phrase 'jinqabdu' is incorrect in this context; it means 'are captured'
+      or 'are caught', which is not the intended meaning. The correct verb should be 'jiġi' (occurs) or
+      'jiġru' (happen) to match the English 'occurrences'. The phrase 'kemm-il darba jinqabdu' thus inaccurately
+      translates 'count the occurrences'. This leads to a wrong meaning and unnatural Maltese.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: count_business_days_templates[1], count_days_templates[1], count_question_templates[3],
+    day_question_templates[3], first_day_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[3]
+    from: Agħti l-isem sħiħ tal-jum tal-ġimgħa.
+    to: Agħti l-isem sħiħ tal-jum tal-ġimgħa bl-Ingliż (Monday, Tuesday, ...).
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_question_templates[3]
+    from: Iktib in-numru kollu.
+    to: Iktib in-numru totali.
+    reason: '''in-numru kollu'' means ''the whole number'', not ''total number''; it could be misinterpreted
+      as asking for an integer without decimal places rather than a sum or count'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: first_day_templates[1]
+    from: 'Għalkemm Jannar 1 kien {first_day}, liema jum tal-ġimgħa jiġri fuq {month} {day}? '
+    to: 'Jekk Jannar 1 kien {first_day}, liema jum tal-ġimgħa jiġri fuq {month} {day}? '
+    reason: '''Għalkemm'' means ''although'', which introduces a contrast not present in the original;
+      it changes the meaning to imply contradiction, whereas the original is neutral conditional'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_days_templates[1]
+    from: 'Għodd kemm {weekday} hemm minn {start_weekday}, {start_month} {start_day} sa {end_weekday},
+      {end_month} {end_day}, {year} (inklużiż it-tnejn id-dati). '
+    to: 'Għodd kemm-il darba jidher {weekday} minn {start_weekday}, {start_month} {start_day} sa {end_weekday},
+      {end_month} {end_day}, {year} (inkluż it-tnejn id-dati). '
+    reason: uses singular {weekday} in Maltese draft ('Tuesday', 'Saturday') but expects plural count;
+      should be plural form like {weekday_plural} to match context
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_business_days_templates[1]
+    from: 'Għodd il-jiem tax-xogħol (esklużi s-Sibt u l-Ħadd) minn {start_weekday}, {start_month} {start_day}
+      sa {end_weekday}, {end_month} {end_day}, {year} (inklużiż it-tnejn id-dati). '
+    to: Għodd il-jiem tax-xogħol (esklużi s-Sibt u l-Ħadd) minn {start_weekday}, {start_month} {start_day}
+      sa {end_weekday}, {end_month} {end_day}, {year} (inkluż it-tnejn id-dati).
+    reason: uses singular {weekday} in instruction but counts multiple days; should refer to 'weekdays'
+      or 'business days' consistently; also 'jiġri' is singular, but counting occurrences requires plural
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_days_templates[1]
+    from: 'Għodd kemm-il darba jidher {weekday} minn {start_weekday}, {start_month} {start_day} sa {end_weekday},
+      {end_month} {end_day}, {year} (inkluż it-tnejn id-dati). '
+    to: 'Agħmel il-kont ta’ kemm-il darba jinqabdu {weekday} minn {start_weekday}, {start_month} {start_day}
+      sa {end_weekday}, {end_month} {end_day}, {year} (inklużiż-żewġ datijiet). '
+    reason: '''kemm-il darba jidher'' implies ''how many times does it appear'', which is less precise
+      than ''count the occurrences''. The phrase ''jidher'' (appears) may not clearly convey counting
+      calendar occurrences in a formal task context; ''numru ta'' darbiet li'' would be more accurate
+      and natural for a math/calendar task.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+weekday_names:
+- It-Tnejn
+- It-Tlieta
+- L-Erbgħa
+- Il-Ħamis
+- Il-Ġimgħa
+- Is-Sibt
+- Il-Ħadd
+weekday_names_plural:
+- Tnejn
+- Tlieta
+- Erbgħat
+- Ħamisi
+- Ġimgħat
+- Sibtijiet
+- Ħdud
+month_names:
+- Jannar
+- Frar
+- Marzu
+- April
+- Mejju
+- Ġunju
+- Lulju
+- Awwissu
+- Settembru
+- Ottubru
+- Novembru
+- Diċembru
+ordinal_names:
+- l-ewwel
+- it-tieni
+- it-tielet
+- ir-raba’
+- l-aħħar
+day_question_templates:
+- Wieġeb bl-isem tal-jum tal-ġimgħa (eż. It-Tnejn, It-Tlieta, eċċ).
+- Agħti l-isem sħiħ tal-jum tal-ġimgħa.
+- Stqarr il-jum tal-ġimgħa (It-Tnejn sa Il-Ħadd).
+- Agħti l-isem sħiħ tal-jum tal-ġimgħa bl-Ingliż (Monday, Tuesday, ...).
+- Rrispondi biss bl-isem tal-jum tal-ġimgħa.
+- Iktib l-isem sħiħ tal-jum tal-ġimgħa.
+- Rrispondi bl-isem tal-jum tal-ġimgħa (It-Tnejn-Il-Ħadd).
+- Wieġeb bl-isem sħiħ tal-jum tal-ġimgħa.
+- Semmi l-jum tal-ġimgħa sħiħ.
+count_question_templates:
+- Wieġeb b’numru.
+- Agħti l-għadd bħala numru.
+- Rrispondi biss bin-numru.
+- Iktib in-numru totali.
+- Agħti l-għadd numerikament.
+- Stqarr l-ammont bħala numru.
+- Rrispondi bl-valur numeriku.
+- Esprimi t-tweġiba bħala numru.
+offset_forward_templates:
+- 'Jekk illum hu {weekday}, {month} {day}, {year}, x’inhi l-ġimgħa wara {offset, plural, one {jum} two
+  {jumejn} few {jiem} many {jum} other {jum}}? '
+- 'Billi tibda minn {weekday}, {month} {day}, {year}, liema jum tal-ġimgħa jiġi wara {offset, plural,
+  one {jum} two {jumejn} few {jiem} many {jum} other {jum}}? '
+- 'Għodd {offset, plural, one {jum} two {jumejn} few {jiem} many {jum} other {jum}} ‘il quddiem minn {weekday},
+  {month} {day}, {year} – x’inhi l-ġimgħa? '
+offset_backward_templates:
+- 'Jekk illum hu {weekday}, {month} {day}, {year}, x’inhi kienet il-ġimgħa {offset, plural, one {jum}
+  two {jumejn} few {jiem} many {jum} other {jum}} ilu? '
+- 'Billi tibda minn {weekday}, {month} {day}, {year}, liema jum tal-ġimgħa kien {offset, plural, one {jum}
+  two {jumejn} few {jiem} many {jum} other {jum}} qabel? '
+- 'Għodd lura {offset, plural, one {jum} two {jumejn} few {jiem} many {jum} other {jum}} minn {weekday},
+  {month} {day}, {year} – x’inhi l-ġimgħa? '
+weekday_of_date_templates:
+- X’inhi l-ġimgħa ta’ {month} {day}, {year}?
+- Fuq liema jum tal-ġimgħa waqa’ {month} {day}, {year}?
+- Semmi l-jum tal-ġimgħa għal {date_numeric}.
+first_day_templates:
+- 'Jekk l-ewwel jum tas-sena kien {first_day}, x’inhi l-ġimgħa ta’ {month} {day}? '
+- 'Jekk Jannar 1 kien {first_day}, liema jum tal-ġimgħa jiġri fuq {month} {day}? '
+- 'F’sena fejn {first_day} hu Jannar l-ewwel, semmi l-ġimgħa ta’ {month} {day}. '
+recurring_event_templates:
+- 'Jekk laqgħa tkun imħejjija għall-{ordinal} {weekday} ta’ {month} {year}, fuq liema jum tal-xahar jiġri? '
+- 'F’{month} {year}, jekk avveniment jiġri repetutament fuq l-{ordinal} {weekday}, x’inhi d-data (jum
+  tax-xahar) tal-avveniment? '
+- 'Stabbilix il-jum tax-xahar għall-{ordinal} {weekday} f’{month} {year}. '
+recurring_event_note: Wieġeb b’-1 jekk l-ordinal ma jeżistix fix-xahar.
+count_days_templates:
+- 'Kemm hemm {weekday_plural} minn {start_weekday}, {start_month} {start_day}, {year} sa {end_weekday},
+  {end_month} {end_day}, {year} (inklużiż it-tnejn)? '
+- 'Agħmel il-kont ta’ kemm-il darba jinqabdu {weekday} minn {start_weekday}, {start_month} {start_day}
+  sa {end_weekday}, {end_month} {end_day}, {year} (inklużiż-żewġ datijiet). '
+- 'Bejn {start_weekday}, {start_month} {start_day}, {year} u {end_weekday}, {end_month} {end_day}, {year}
+  (tgħodd it-tnejn), kemm darba jiġri {weekday}? '
+count_business_days_templates:
+- 'Kemm hemm jiem tax-xogħol (It-Tnejn sa l-Ġimgħa) minn {start_weekday}, {start_month} {start_day}, {year}
+  sa {end_weekday}, {end_month} {end_day}, {year} (inklużiż it-tnejn)? '
+- Għodd il-jiem tax-xogħol (esklużi s-Sibt u l-Ħadd) minn {start_weekday}, {start_month} {start_day} sa
+  {end_weekday}, {end_month} {end_day}, {year} (inkluż it-tnejn id-dati).
+- 'Bejn {start_weekday}, {start_month} {start_day}, {year} u {end_weekday}, {end_month} {end_day}, {year}
+  (tgħodd it-tnejn), x’inhi l-għadd kollu ta’ jiem tax-xogħol (It-Tnejn sa l-Ġimgħa)? '
+leap_year_templates:
+- 'Stabbil jekk is-sena {year} hija sena bissextili. '
+- '{year} hija sena bissextili? '
+- 'Għidli jekk {year} hija sena bissextili. '
+leap_year_note: Wieġeb b’Yes jew No.

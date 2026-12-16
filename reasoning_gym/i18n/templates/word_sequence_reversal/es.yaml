@@ -1,0 +1,100 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'Proporcione su respuesta' uses a formal imperative ('Proporcione'),
+      which is inconsistent with the informal 'Resuelve' at the beginning. The register shift is unnatural.
+      Additionally, 'Invierte' is informal imperative, while 'Proporcione' is formal, creating a mismatch
+      in tone. To maintain consistency, both should be either formal or informal. Given that 'Resuelve'
+      is informal, the rest should follow suit.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Resuelve el siguiente problema.
+
+
+      Escribe tu respuesta como una lista de palabras separadas por comas, con un espacio después de cada
+      coma.
+
+
+      Invierte este listado de palabras: {words}
+
+      '
+    to: 'Resuelve el siguiente problema.
+
+
+      Proporciona tu respuesta como una lista de palabras separadas por comas con un espacio después de
+      cada coma.
+
+
+      Invierte esta lista de palabras: {words}
+
+      '
+    reason: '"Escribe tu respuesta" implies a different phrasing than the fixed instruction which must
+      be preserved exactly: the original says "Provide you answer" (despite the typo) and the Spanish
+      should reflect the same structure and wording as closely as possible while correcting only the typo.
+      The phrase "lista de palabras separadas por comas, con un espacio después de cada coma" is acceptable,
+      but the instruction should mirror the exact format instruction. The correct Spanish should be closer
+      to: "Proporciona tu respuesta como una lista de palabras separadas por comas con un espacio después
+      de cada coma." Additionally, "listado" is less standard than "lista" in this context. The example
+      shows no grammatical errors, but the wording does not match the required answer format instruction
+      precisely enough.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Resuelve el siguiente problema.
+
+
+      Proporciona tu respuesta como una lista de palabras separadas por comas con un espacio después de
+      cada coma.
+
+
+      Invierte esta lista de palabras: {words}
+
+      '
+    to: 'Resuelve el siguiente problema.
+
+
+      Proporcione su respuesta como una lista de palabras separadas por comas, con un espacio después
+      de cada coma.
+
+
+      Invierte esta lista de palabras: {words}
+
+      '
+    reason: 'The Spanish draft contains a typo: ''Proporciona tu respuesta'' was intended to correct the
+      English typo ''Provide you answer'', but the draft incorrectly uses ''tu'' instead of ''su'' which
+      is more appropriate in formal instructional contexts. While ''tu'' is grammatically correct, ''su''
+      is preferred in formal or neutral academic instructions to maintain impersonal tone. Additionally,
+      ''lista de palabras separadas por comas con un espacio después de cada coma'' is accurate but slightly
+      redundant; however, clarity is prioritized here. The main issue is register: ''tu'' is too informal
+      for a test prompt.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Resuelve el siguiente problema.
+
+
+  Proporcione su respuesta como una lista de palabras separadas por comas, con un espacio después de cada
+  coma.
+
+
+  Invierte esta lista de palabras: {words}
+
+  '

@@ -1,0 +1,104 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[2]: 'The phrase "{n_minus_1, plural, one {sisenurk} other {sisenurka}}" is incorrectly
+      formed in Estonian. The correct construction for partitive case in plural after a number greater
+      than one should be ''sisenurka'' (which is correct), but the singular form ''sisenurk'' is not needed
+      in this context because the number {n_minus_1} is always at least 2 (as per task description: 2
+      to 5). Since {n_minus_1} ≥ 2, the singular form will never be used, making the plural rule misleading
+      and the conditional unnecessary. Moreover, in Estonian, when listing measured angles, ''sisenurgad''
+      (nominative plural) or ''sisenurkade'' (genitive) would be more natural depending on structure,
+      but here the partitive ''sisenurka'' is acceptable due to the verb ''on järgmised''. However, the
+      use of the plural selector with ''one {sisenurk}'' is problematic because it introduces a singular
+      form that contradicts the actual input range (2 to 5). This creates a linguistic inconsistency.
+      A simpler and correct form would be just ''sisenurka'' without a plural rule, or using a fixed plural
+      form. Additionally, ''kumerat {n_sides}-nurkset hulknurka'' is slightly unnatural; ''kumerat {n_sides}-nurkset''
+      is redundant because ''-nurkne'' already means ''n-cornered/polygonal''. Better: ''{n_sides}-nurkne
+      kumer hulknurk''. Thus, the current draft is unnatural and contains structural issues despite being
+      understandable.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Kumeral hulknurgal, millel on {n_sides, plural, one {# külg} other {# külge}}, on esimesed
+      {n_minus_1, plural, one {# sisenurk} other {# sisenurka}} järgmised: {angle_list}. Kui suur on ülejäänud
+      sisenuhk (kraadides)?Tagasta vastuseks ainult nurga suurus.Ära märgi ühikuid vastuses.'
+    to: 'Kumeral hulknurgal, millel on {n_sides} {n_sides, plural, one {külg} other {külge}}, on esimesed
+      {n_minus_1} {n_minus_1, plural, one {sisenurk} other {sisenurka}} järgmised: {angle_list}. Kui suur
+      on ülejäänud sisenurk (kraadides)? Return only the angle as your answer. Do not give the units in
+      your answer.'
+    reason: 'Typo in ''sisenuhk'' (should be ''sisenurk'') and unnatural phrasing. ''Kumeral hulknurgal,
+      millel on # külge'' is redundant when ''külgi'' already implies count; better to use simpler structure.
+      Also, ''sisenurk'' vs ''sisenurka'' agreement is correct in plural, but ''sisenuhk'' error invalidates
+      the example sentences.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Kumeral hulknurgal on {n_sides, plural, one {# külg} other {# külge}}. Esimesed {n_minus_1,
+      plural, one {# sisenuhk} other {# sisenurka}} on järgmised: {angle_list}. Leia viimase sisenuhu
+      suurus.Tagasta vastuseks ainult nurga suurus.Ära märgi ühikuid vastuses.'
+    to: 'Kumeral hulknurgal on {n_sides} {n_sides, plural, one {külg} other {külge}}. Esimesed {n_minus_1}
+      {n_minus_1, plural, one {sisenurk} other {sisenurka}} on järgmised: {angle_list}. Leia viimase sisenurga
+      suurus. Return only the angle as your answer. Do not give the units in your answer.'
+    reason: 'Typo in ''sisenuhk'' (should be ''sisenurk'') in both singular and plural forms. ''Leia viimase
+      sisenuhu suurus'' has incorrect form: ''sisenuhu'' should be ''sisenurga''. These errors make the
+      sentence ungrammatical and confusing despite otherwise natural structure.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Vaatle kumerat {n_sides}-nurkset, mille esimesed {n_minus_1, plural, one {# sisenuhk} other
+      {# sisenurka}} on järgmised: {angle_list}. Määra ülejäänud nurga suurus.Tagasta vastuseks ainult
+      nurga suurus.Ära märgi ühikuid vastuses.'
+    to: 'Vaatle kumerat {n_sides}-nurkset, mille esimesed {n_minus_1} {n_minus_1, plural, one {sisenurk}
+      other {sisenurka}} on järgmised: {angle_list}. Määra ülejäänud nurga suurus. Return only the angle
+      as your answer. Do not give the units in your answer.'
+    reason: 'The word ''nurkset'' in ''{n_sides}-nurkset'' is incorrect. The correct form for a polygon
+      name like ''n-nurkne'' should be in adjective form: ''{n_sides}-nurkne hulknurk'' or simply ''{n_sides}-nurk''.
+      Using ''{n_sides}-nurkset'' (partitive case of incorrect form) is ungrammatical. Also, ''sisenuhk''
+      should be ''sisenurk''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Vaatle kumerat {n_sides}-nurkset, mille esimesed {n_minus_1} {n_minus_1, plural, one {sisenurk}
+      other {sisenurka}} on järgmised: {angle_list}. Määra ülejäänud nurga suurus. Return only the angle
+      as your answer. Do not give the units in your answer.'
+    to: 'Vaatle kumerat {n_sides}-nurkset hulknurka, mille esimesed {n_minus_1} {n_minus_1, plural, one
+      {sisenurk} other {sisenurka}} on järgmised: {angle_list}. Määra ülejäänud nurga suurus. Return only
+      the angle as your answer. Do not give the units in your answer.'
+    reason: '"{n_sides}-nurkset" is incorrect; the correct form should be "{n_sides}-nurk", as in Template
+      0''s "hulknurk" or common usage. "3-nurkset" sounds unnatural and is not standard Estonian for a
+      polygon; it incorrectly implies a derived form like ''three-cornered'' rather than a standard term
+      for a polygon. The word "nurk" alone means ''corner'', not ''gon'', so "{n_sides}-gon" should not
+      be translated this way. The correct term for an n-sided polygon in Estonian is typically expressed
+      as "{n_sides}-nurkne hulknurk" or simply using "hulknurk", not "{n_sides}-nurk".'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Kumeral hulknurgal, millel on {n_sides} {n_sides, plural, one {külg} other {külge}}, on esimesed {n_minus_1}
+  {n_minus_1, plural, one {sisenurk} other {sisenurka}} järgmised: {angle_list}. Kui suur on ülejäänud
+  sisenurk (kraadides)? Return only the angle as your answer. Do not give the units in your answer.'
+- 'Kumeral hulknurgal on {n_sides} {n_sides, plural, one {külg} other {külge}}. Esimesed {n_minus_1} {n_minus_1,
+  plural, one {sisenurk} other {sisenurka}} on järgmised: {angle_list}. Leia viimase sisenurga suurus.
+  Return only the angle as your answer. Do not give the units in your answer.'
+- 'Vaatle kumerat {n_sides}-nurkset hulknurka, mille esimesed {n_minus_1} {n_minus_1, plural, one {sisenurk}
+  other {sisenurka}} on järgmised: {angle_list}. Määra ülejäänud nurga suurus. Return only the angle as
+  your answer. Do not give the units in your answer.'

@@ -1,0 +1,113 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"af nokkrum valkostum" translates to ''from several options'', but the original
+      specifies ''out of several options'' in a mathematical comparison context; ''valkostum'' (options)
+      introduces ambiguity, as it may imply selection from a menu rather than numerical comparison. Additionally,
+      ''sem valin er'' (''that is chosen'') in the second sentence is redundant and slightly unnatural;
+      better phrasing would directly reflect ''the number of interest''. The phrase ''Veldu nú {size}
+      töluna af eftirfarandi'' uses ''af'' which is less precise than ''af eftirfarandi tölum'' or ''meðal
+      eftirfarandi talna'' to clearly indicate selection from a list of numbers. The examples show correct
+      substitution, but the preposition ''af'' with ''eftirfarandi'' feels awkward without a noun like
+      ''tölum''; as written, it reads like ''choose the smallest number of the following'', expecting
+      a quantity, not a list. More natural Icelandic would use ''meðal eftirfarandi talna'' (''among the
+      following numbers'').'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Verkefnið þitt er að velja stærsta/minnsta töluna úr nokkrum valkostum.
+
+
+      Úttakið á að vera einungis talan sem um ræðir.
+
+
+      Veldu nú {size} tölu af eftirfarandi kostum: {numbers}
+
+
+      Athugaðu að svarið á að vera ein af gefnu tölunum, rituð með punkti sem aukastafaskil (komman í
+      tölunum er þúsundaskil).
+
+      '
+    to: 'Verkefnið þitt er að velja stærstu/minnstu tölu úr nokkrum valkostum.
+
+
+      Úttakið á að vera einungis talan sem um ræðir.
+
+
+      Veldu nú {size} töluna af eftirfarandi: {numbers}
+
+      '
+    reason: 'The phrase ''af eftirfarandi kostum'' is unnatural and incorrect in this context; ''kostum''
+      means ''costs'' or ''drinks'', not ''candidates'' or ''options''. The correct term should be ''kandidátum'',
+      ''tölum'', or ''valkostum''. Additionally, ''Veldu nú {size} tölu'' should agree in gender with
+      ''tala'' (feminine), so it should be ''töluna'' for definite form to match the context. The instruction
+      also adds a note not present in the English source: ''Athugaðu að svarið á að vera ein af gefnu
+      tölunum...'', which adds information not in the original, violating the requirement to keep the
+      same instruction. This addition, while clarifying, makes the meaning not fully aligned. Furthermore,
+      the back-translation shows added content not in the English source, indicating deviation.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Verkefnið þitt er að velja stærstu/minnstu tölu úr nokkrum valkostum.
+
+
+      Úttakið á að vera einungis talan sem um ræðir.
+
+
+      Veldu nú {size} töluna af eftirfarandi: {numbers}
+
+      '
+    to: 'Verkefnið þitt er að velja stærstu/minnstu töluna af nokkrum valkostum.
+
+
+      Úttakið á að vera einungis talan sem valin er.
+
+
+      Veldu nú {size} töluna af eftirfarandi: {numbers}
+
+      '
+    reason: 'The phrase ''stærstu/minnstu'' in the first sentence uses the superlative form in the genitive
+      case due to ''af'', but the structure ''velja stærstu/minnstu tölu úr nokkrum valkostum'' is awkward
+      and unnatural. The correct and natural phrasing would require the nominative case after ''velja'',
+      and the construction ''úr nokkrum valkostum'' is not idiomatic in this context. A more natural phrasing
+      would be ''velja stærstu/minnstu töluna af eftirfarandi tölum'' or similar. Additionally, the placeholder
+      {size} is inserted as ''stærsta'' or ''minnsta'', but in the draft it appears as ''stærstu/minnstu''
+      in the first sentence and then as ''{size}'' in the third, creating inconsistency. The instruction
+      requires consistency between ''largest/smallest'' in the first sentence and the {size} placeholder,
+      but the draft fails to maintain this structure correctly. Furthermore, the phrase ''talan sem um
+      ræðir'' is awkward and not standard in Icelandic academic or instructional language; a simpler ''talan
+      sem á við'' or ''valin tala'' would be better. The examples confirm the grammatical mismatch: ''Veldu
+      nú stærsta tóluna af eftirfarandi: 25011730.212000 25011725.713000'' — here ''stærsta'' is in the
+      nominative, which is correct, but the initial instruction uses ''stærstu'' (genitive), creating
+      inconsistency. The draft does not handle case agreement properly across the template.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Verkefnið þitt er að velja stærstu/minnstu töluna af nokkrum valkostum.
+
+
+  Úttakið á að vera einungis talan sem valin er.
+
+
+  Veldu nú {size} töluna af eftirfarandi: {numbers}
+
+  '
+size_largest: stærsta
+size_smallest: minnsta

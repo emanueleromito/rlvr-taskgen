@@ -1,0 +1,81 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: statement_1, statement_2, statement_3, statement_4.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_1
+    from: 'Udsagn 1: ''Mindst {a} af disse 7 udsagn {a, plural, one {er sandt} other {er sande}}.'''
+    to: 'Udsagn 1: ''Mindst {a} af disse 7 udsagn er sande.'''
+    reason: 'The plural handling is incorrect: ''{a, plural, one {er sandt} other {er sande}}'' uses ''er''
+      (are) with singular agreement in the ''one'' case, but ''sandt'' is neuter singular while ''sande''
+      is plural. However, ''udsagn'' is neuter plural, so the verb ''er'' is correct for both singular
+      and plural in Danish, but the adjective should agree in number. ''Sandt'' is correct for singular
+      neuter, ''sande'' for plural. The issue is that when {a}=1, it refers to ''at least 1'', which could
+      still mean multiple statements are true, so the truth value of the statement depends on the total
+      count, not {a}. But more importantly, in Danish, when saying ''at least one of these statements
+      is true'', we say ''er sandt'' (singular) if we treat ''one'' as singular, but the subject ''udsagn''
+      is plural, so this creates a grammatical conflict. The correct form should use plural ''sande''
+      regardless of {a}, because ''udsagn'' is plural and we are talking about multiple statements. Using
+      singular ''sandt'' when {a}=1 is ungrammatical because the subject is plural. Example: ''Mindst
+      1 af disse 7 udsagn er sandt'' is ungrammatical; it should be ''er sande'' to match plural subject.
+      Thus, the plural form should always be ''sande'' and the verb ''er'' is fine. The current draft
+      incorrectly uses singular adjective form for singular numeral.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_2
+    from: 'Udsagn 2: ''Højst {b} af disse 7 udsagn {b, plural, one {er falsk} other {er falske}}.'''
+    to: 'Udsagn 2: ''Højst {b} af disse 7 udsagn er falske.'''
+    reason: 'Same issue as statement_1: ''{b, plural, one {er falsk} other {er falske}}'' — ''falsk''
+      is singular, ''falske'' is plural. But the subject ''udsagn'' is plural, so the adjective must be
+      plural ''falske'' regardless of the number {b}. The phrase ''Højst {b} af disse 7 udsagn er falsk''
+      when {b}=1 is ungrammatical because ''udsagn'' is plural and requires plural adjective ''falske''.
+      Example: ''Højst 1 af disse 7 udsagn er falsk'' is incorrect; it should be ''er falske''. So the
+      plural form should not depend on {b}; it should always be ''falske''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_3
+    from: 'Udsagn 3: ''Præcis {c} af disse 7 udsagn {c, plural, one {er sandt} other {er sande}}.'''
+    to: 'Udsagn 3: ''Præcis {c} af disse 7 udsagn er sande.'''
+    reason: 'Same grammatical error: ''{c, plural, one {er sandt} other {er sande}}'' — when {c}=1, it
+      gives ''er sandt'', but subject ''udsagn'' is plural, so ''sande'' is required. ''Præcis 1 af disse
+      7 udsagn er sandt'' is ungrammatical; it must be ''er sande''. The adjective must agree with the
+      plural subject, not the numeral. So always ''sande'' is needed.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_4
+    from: 'Udsagn 4: ''Præcis {d} af disse 7 udsagn {d, plural, one {er falsk} other {er falske}}.'''
+    to: 'Udsagn 4: ''Præcis {d} af disse 7 udsagn er falske.'''
+    reason: 'Same issue: ''{d, plural, one {er falsk} other {er falske}}'' — for {d}=1, it produces ''er
+      falsk'', but ''udsagn'' is plural, so ''falske'' is required. ''Præcis 1 af disse 7 udsagn er falsk''
+      is ungrammatical; must be ''er falske''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_intro: "Givet sandhedsværdien af disse udsagn, bedes du angive antallet af mulige løsninger:\
+  \ \n"
+statement_1: 'Udsagn 1: ''Mindst {a} af disse 7 udsagn er sande.'''
+statement_2: 'Udsagn 2: ''Højst {b} af disse 7 udsagn er falske.'''
+statement_3: 'Udsagn 3: ''Præcis {c} af disse 7 udsagn er sande.'''
+statement_4: 'Udsagn 4: ''Præcis {d} af disse 7 udsagn er falske.'''
+statement_5: 'Udsagn 5: ''Enten Udsagn 3 eller Udsagn 4 er sandt, men ikke begge.'''
+statement_6: 'Udsagn 6: ''Antallet af sande udsagn er et primtal.'''
+statement_7: 'Udsagn 7: ''Antallet af falske udsagn er et sammensat tal.'''

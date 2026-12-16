@@ -1,0 +1,192 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: The phrase 'b’{n_sides, plural, ...}' uses the preposition 'b’' (with) which
+      is grammatically incorrect in this context when referring to a polygon having sides. The correct
+      construction should be 'Poligonu konveksu li għandu ... ġenbiet' or 'Poligonu konveksu ta’ ... ġenbiet'.
+      Using 'b’' here is unnatural and misleading. Additionally, 'kawwa' is not the standard Maltese term
+      for 'angle'; the correct term is 'kawnt' or more precisely 'kawnt intern' for 'interior angle'.
+      The word 'kawwa' appears to be a false friend or error. This affects all examples, making them ungrammatical
+      and semantically incorrect.
+    question_templates[1]: While the structure 'għandu {n_sides} ġenbiet' is correct, the term 'kawwa
+      interna' is again incorrect. 'Kawwa' is not a valid Maltese word for 'angle'; the correct term is
+      'kawnt' (angle), so 'kawnt intern' should be used. The plural form 'kawwiet interni' is therefore
+      also wrong. This error makes the entire sentence misleading and unnatural. The instruction is otherwise
+      clear, but the technical term is fatally flawed, leading to confusion.
+    question_templates[2]: The term '{n_sides}-gon' is used as-is, which is acceptable in technical contexts,
+      but 'Ftakar poligonu konveksu {n_sides}-gon' is awkward. More importantly, 'kawwa' and 'kawwiet
+      interni' are again incorrect; the proper term is 'kawnt' or 'kawnt intern'. Also, 'iddetermina l-misura
+      tal-kawwa li baqgħet' uses 'kawwa', which is wrong. The possessive 'tiegħu' is correctly used, but
+      the lexical error in 'kawwa' undermines the entire prompt. All examples suffer from the same lexical
+      mistake.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Figura konvexa b’{n_sides, plural, one {ġenb} two {ġenbajn} few {ġenb} many {ġenb} other {ġenb}}
+      għandha l-ewwel {n_minus_1, plural, one {daqs intern} two {daqsin interni} few {daqsi interni} many
+      {daqsi interni} other {daqsi interni}} li huma: {angle_list}. X’inhi l-misura tad-daqs intern li
+      fadal (f’gradi)?Return only the angle as your answer.Do not give the units in your answer.'
+    to: 'Poligonu konveksu b’{n_sides, plural, one {ġenb} two {ġenbajn} few {ġenb} many {ġenb} other {ġenb}}
+      għandu l-ewwel {n_minus_1, plural, one {daqs intern} two {daqsin interni} few {daqsi interni} many
+      {daqsi interni} other {daqsi interni}}. Dawn huma: {angle_list}. X’inhi l-misura tad-daqs intern
+      li fadal (f’gradi)?Return only the angle as your answer.Do not give the units in your answer.'
+    reason: 'The word ''Figura'' is too generic; ''poligonu'' should be used as in the English source.
+      Also, ''konvexa'' is an adjective form that is less standard in Maltese technical contexts compared
+      to ''konveksu'' used for masculine nouns like ''poligonu''. Furthermore, in the examples, ''b''ġenb''
+      (with one side) is incorrect because a polygon must have at least 3 sides; however, this is a placeholder
+      issue, not a translation one. The plural agreement for ''ġenb'' is incorrect: ''ġenb'' is used for
+      all plural cases except ''two'', but Maltese requires ''ġenb'' only for ''one'', ''ġenbajn'' for
+      ''two'', and ''ġenb'' for three or more is not standard; it should be ''ġenb'' for one, ''ġenbajn''
+      for two, and ''ġenb'' for three or more is acceptable in some contexts but not consistently applied
+      here. More critically, ''daqsin interni'' and ''daqsi interni'' are not correctly formed: ''daqsin''
+      is dual but used after plural ''n_minus_1'' values greater than 2, which is ungrammatical. The correct
+      plural form should be ''daqsi interni'' for plural, but ''daqsin interni'' is incorrectly used for
+      ''two'', and ''daqsi interni'' for others, which is inconsistent and unnatural. Also, ''li huma''
+      after a singular noun like ''l-ewwel daqsin interni'' (which is dual) creates agreement issues.
+      Overall, the grammar and noun-adjective agreement are flawed.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Poligonu konveksu għandu {n_sides, plural, one {ġenb} two {ġenbajn} few {ġenb} many {ġenb}
+      other {ġenb}}. Il-misura tal-ewwel {n_minus_1, plural, one {daqs intern} two {daqsin interni} few
+      {daqsi interni} many {daqsi interni} other {daqsi interni}} hija: {angle_list}. Sab il-misura tad-daqs
+      intern li jfadal.Return only the angle as your answer.Do not give the units in your answer.'
+    to: 'Poligonu konveksu għandu {n_sides, plural, one {ġenb} two {ġenbajn} few {ġenb} many {ġenb} other
+      {ġenb}}. Il-misuri tal-ewwel {n_minus_1, plural, one {daqs intern} two {daqsin interni} few {daqsi
+      interni} many {daqsi interni} other {daqsi interni}} huma: {angle_list}. Isib il-misura tad-daqs
+      intern li jfadal.Return only the angle as your answer.Do not give the units in your answer.'
+    reason: 'The plural forms for ''ġenb'' are incorrectly handled: ''ġenb'' is used for all cases except
+      ''two'', but Maltese requires ''ġenb'' (singular), ''ġenbajn'' (dual), and ''ġenb'' (plural) is
+      not standard; it should be ''ġenb'' for one, ''ġenbajn'' for two, and ''ġenb'' for three or more
+      is not correct; instead, ''ġenb'' as plural is not standard — it should be ''ġenb'' only for singular,
+      ''ġenbajn'' for two, and ''ġenb'' for three or more is not used; the correct plural is ''ġenb''
+      only in some dialects, but standard Maltese uses ''ġenb'' for singular and ''ġenb'' for plural is
+      not correct. The correct plural is ''ġenb'' only when used with numbers, but the plural form should
+      be ''ġenb'' for one, ''ġenbajn'' for two, and ''ġenb'' for three or more is not standard; it should
+      be ''ġenb'' for one, ''ġenbajn'' for two, and ''ġenb'' for three or more is not correct. Also, ''daqsin
+      interni'' is used for ''two'', which is correct dual, but ''daqsi interni'' for others is acceptable,
+      though ''daqsi interni'' after ''l-ewwel'' with plural numbers is awkward. The phrase ''il-misura
+      tal-ewwel daqsin interni hija'' uses singular ''hija'' with dual ''daqsin'', which is incorrect
+      — it should be ''humma'' for plural or dual. ''Hija'' is singular, but ''daqsin interni'' is dual
+      or plural, so agreement fails. This makes the sentence ungrammatical in the examples.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Ftakar poligonu konveksu b’{n_sides, plural, one {ġenb} two {ġenbajn} few {ġenb} many {ġenb}
+      other {ġenb}} li l-ewwel {n_minus_1, plural, one {daqs intern tiegħu} two {daqsin interni tiegħu}
+      few {daqsi interni tiegħu} many {daqsi interni tiegħu} other {daqsi interni tiegħu}} huma: {angle_list}.
+      Iddetermina l-misura tad-daqs li baqa’.Return only the angle as your answer.Do not give the units
+      in your answer.'
+    to: 'Ftakar poligonu konveksu {n_sides, plural, one {{n_sides}-gon b’ġenb} two {{n_sides}-gon b’ġenbajn}
+      few {{n_sides}-gon b’ġenb} many {{n_sides}-gon b’ġenb} other {{n_sides}-gon b’ġenb}} li l-ewwel
+      {n_minus_1, plural, one {daqs intern tiegħu} two {daqsin interni tiegħu} few {daqsi interni tiegħu}
+      many {daqsi interni tiegħu} other {daqsi interni tiegħu}} huma: {angle_list}. Iddetermina l-misura
+      tad-daqs intern li baqa’.Return only the angle as your answer.Do not give the units in your answer.'
+    reason: 'The phrase ''Ftakar poligonu konveksu b’{n_sides} ġenb'' uses ''ġenb'' for all plural counts,
+      which is incorrect; Maltese requires ''ġenb'' for one, ''ġenbajn'' for two, and ''ġenb'' for three
+      or more is not standard. Also, ''daqsi li baqa’'' is vague — ''daqs'' should be ''daqs intern''
+      for clarity, as in the source. The phrase ''tad-daqs li baqa’'' omits ''intern'', losing precision.
+      Furthermore, ''li l-ewwel daqsin interni tiegħu huma'' has agreement issues: ''daqsin'' is dual
+      but used with {n_minus_1} which can be 4 or 5, requiring plural ''daqsi''. The use of ''daqsin''
+      (dual) for values >2 is ungrammatical. Also, ''baqa’'' is singular, but ''remaining angle'' is singular,
+      so that part is okay, but the antecedent ''daqsi interni'' is plural, so ''li baqa’'' (singular)
+      contradicts the plural subject. This creates a number disagreement. The phrase ''Iddetermina l-misura
+      tad-daqs li baqa’'' implies one remaining angle, which is correct, but the preceding list uses plural
+      forms that don''t match the count, leading to confusion.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Poligonu konveksu b’{n_sides, plural, one {ġenb} two {ġenbajn} few {ġenb} many {ġenb} other
+      {ġenb}} għandu l-ewwel {n_minus_1, plural, one {daqs intern} two {daqsin interni} few {daqsi interni}
+      many {daqsi interni} other {daqsi interni}}. Dawn huma: {angle_list}. X’inhi l-misura tad-daqs intern
+      li fadal (f’gradi)?Return only the angle as your answer.Do not give the units in your answer.'
+    to: 'Poligonu konveksu b’{n_sides, plural, one {ġenb} two {ġenbejn} few {ġenbiet} many {ġenbiet} other
+      {ġenbiet}} għandu l-ewwel {n_minus_1, plural, one {kawwa interna} two {kawwiet interni} few {kawwiet
+      interni} many {kawwiet interni} other {kawwiet interni}}. Dawn huma: {angle_list}. X’inhi l-misura
+      tal-kawwa interna li baqgħet (f’gradi)?Return only the angle as your answer.Do not give the units
+      in your answer.'
+    reason: The phrase 'b’{n_sides, plural, one {ġenb} two {ġenbajn} few {ġenb} many {ġenb} other {ġenb}}'
+      uses 'ġenb' for all plural cases except 'two', but Maltese requires 'ġenb' only for singular and
+      'ġenb' in plural should be 'ġenbiet' or 'ġenb'. The correct plural form for 'sides' is 'ġenbiet',
+      and the current draft incorrectly uses 'ġenb' for plural counts (e.g., 3, 4, 5, 6 sides). This leads
+      to ungrammatical Maltese in examples like 'b’ġenb' when n_sides=3 or more. Also, 'daqsin interni'
+      and 'daqsi interni' are not correctly formed; 'daqsi' is not standard Maltese for 'angles'; the
+      correct word is 'kawwiet' or 'kawwiet interni'. The term 'daqs' means 'measure', not 'angle'; the
+      correct term for 'angle' is 'kawwa'. Thus, 'daqs intern' is misleading and incorrect. The draft
+      uses wrong terminology and incorrect plural forms, making it unnatural and misleading.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: 'Poligonu konveksu għandu {n_sides, plural, one {ġenb} two {ġenbajn} few {ġenb} many {ġenb}
+      other {ġenb}}. Il-misuri tal-ewwel {n_minus_1, plural, one {daqs intern} two {daqsin interni} few
+      {daqsi interni} many {daqsi interni} other {daqsi interni}} huma: {angle_list}. Isib il-misura tad-daqs
+      intern li jfadal.Return only the angle as your answer.Do not give the units in your answer.'
+    to: 'Poligonu konveksu għandu {n_sides, plural, one {ġenb} two {ġenbejn} few {ġenbiet} many {ġenbiet}
+      other {ġenbiet}}. Il-misuri tal-ewwel {n_minus_1, plural, one {kawwa interna} two {kawwiet interni}
+      few {kawwiet interni} many {kawwiet interni} other {kawwiet interni}} huma: {angle_list}. Isib il-misura
+      tal-kawwa interna li baqgħet.Return only the angle as your answer.Do not give the units in your
+      answer.'
+    reason: 'Same issues as in template 0: ''ġenb'' is used for all plural forms instead of ''ġenbiet''
+      for plural sides. Also, ''daqs intern'' is incorrect terminology — ''daqs'' means ''measure'', not
+      ''angle''; the correct term is ''kawwa'' or ''kawwa interna''. The phrase ''daqsin interni'' and
+      ''daqsi interni'' are malformed and not standard Maltese. The use of ''daqs'' instead of ''kawwa''
+      leads to confusion. In examples, ''ġenb'' appears again for multiple sides, which is grammatically
+      incorrect. The instruction ''Isib il-misura tad-daqs intern li jfadal'' incorrectly implies ''the
+      measure of the interior measure that remains'', not ''angle''. This is semantically wrong and unnatural
+      in Maltese.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Ftakar poligonu konveksu {n_sides, plural, one {{n_sides}-gon b’ġenb} two {{n_sides}-gon b’ġenbajn}
+      few {{n_sides}-gon b’ġenb} many {{n_sides}-gon b’ġenb} other {{n_sides}-gon b’ġenb}} li l-ewwel
+      {n_minus_1, plural, one {daqs intern tiegħu} two {daqsin interni tiegħu} few {daqsi interni tiegħu}
+      many {daqsi interni tiegħu} other {daqsi interni tiegħu}} huma: {angle_list}. Iddetermina l-misura
+      tad-daqs intern li baqa’.Return only the angle as your answer.Do not give the units in your answer.'
+    to: 'Ftakar poligonu konveksu {n_sides}-gon li l-ewwel {n_minus_1, plural, one {kawwa interna tiegħu}
+      two {kawwiet interni tiegħu} few {kawwiet interni tiegħu} many {kawwiet interni tiegħu} other {kawwiet
+      interni tiegħu}} huma: {angle_list}. Iddetermina l-misura tal-kawwa li baqgħet.Return only the angle
+      as your answer.Do not give the units in your answer.'
+    reason: The phrase '{n_sides}-gon b’ġenb' incorrectly combines English '-gon' with Maltese 'b’ġenb',
+      which is unnatural. In Maltese, one would not say '3-gon b’ġenb' — this is a hybrid construction
+      that doesn't belong in natural Maltese. Also, 'ġenb' is again used incorrectly for plural counts
+      instead of 'ġenbiet'. The term 'daqs intern' is again used incorrectly instead of 'kawwa interna'.
+      The phrase 'daqsi interni tiegħu' uses 'daqsi', which is not a valid Maltese word. The correct plural
+      for 'interior angle' should be 'kawwiet interni'. The entire construction is unnatural and uses
+      incorrect vocabulary and grammar, making it unsuitable for a Maltese speaker.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 3
+question_templates:
+- 'Poligonu konveksu b’{n_sides, plural, one {ġenb} two {ġenbejn} few {ġenbiet} many {ġenbiet} other {ġenbiet}}
+  għandu l-ewwel {n_minus_1, plural, one {kawwa interna} two {kawwiet interni} few {kawwiet interni} many
+  {kawwiet interni} other {kawwiet interni}}. Dawn huma: {angle_list}. X’inhi l-misura tal-kawwa interna
+  li baqgħet (f’gradi)?Return only the angle as your answer.Do not give the units in your answer.'
+- 'Poligonu konveksu għandu {n_sides, plural, one {ġenb} two {ġenbejn} few {ġenbiet} many {ġenbiet} other
+  {ġenbiet}}. Il-misuri tal-ewwel {n_minus_1, plural, one {kawwa interna} two {kawwiet interni} few {kawwiet
+  interni} many {kawwiet interni} other {kawwiet interni}} huma: {angle_list}. Isib il-misura tal-kawwa
+  interna li baqgħet.Return only the angle as your answer.Do not give the units in your answer.'
+- 'Ftakar poligonu konveksu {n_sides}-gon li l-ewwel {n_minus_1, plural, one {kawwa interna tiegħu} two
+  {kawwiet interni tiegħu} few {kawwiet interni tiegħu} many {kawwiet interni tiegħu} other {kawwiet interni
+  tiegħu}} huma: {angle_list}. Iddetermina l-misura tal-kawwa li baqgħet.Return only the angle as your
+  answer.Do not give the units in your answer.'

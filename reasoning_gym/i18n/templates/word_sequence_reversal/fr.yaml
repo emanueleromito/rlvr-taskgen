@@ -1,0 +1,108 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The English source has a typo: ''Provide you answer'' should be ''Provide your
+      answer''. The French draft correctly uses ''Répondez par une liste...'', which is a natural and
+      correct rendering of the intended instruction. However, the back-translation shows that the meaning
+      is preserved accurately, and the French is natural. The issue is that the French draft actually
+      *corrects* the English typo rather than mirroring it. Since the task requires matching the *intended*
+      instruction (not replicating the typo), and the French is natural and accurate, this should be acceptable.
+      But the instruction says: ''The English "Provide you answer" has a typo upstream; write it correctly
+      in the target language.'' The French draft does exactly that — it correctly says ''Répondez par
+      une liste...'' instead of mimicking the error. Therefore, the French is both accurate and natural.
+      The example is also grammatically correct with placeholder substitution. Thus, the draft should
+      be accepted as correct.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Résolvez le problème suivant.
+
+
+      Donnez votre réponse sous la forme d’une liste de mots séparés par des virgules, avec une espace
+      après chaque virgule.
+
+
+      Inversez cette liste de mots : {words}
+
+      '
+    to: 'Résolvez le problème suivant.
+
+
+      Fournissez votre réponse sous la forme d’une liste de mots séparés par des virgules, avec un espace
+      après chaque virgule.
+
+
+      Inversez cette liste de mots : {words}
+
+      '
+    reason: 'Typo in ''une espace'' → should be ''un espace'' (feminine ''espace'' requires ''un'' due
+      to historical gender assignment in French, though ''espace'' is masculine; correct form is ''un
+      espace''). Also, ''Donnez votre réponse'' incorrectly translates ''Provide you answer'' (which is
+      itself a typo in English) — should be ''Provide your answer''. However, since the instruction says
+      to correct it in the target language, the French should fix the typo. Thus, ''Donnez votre réponse''
+      is correct and natural, but ''une espace'' is ungrammatical. The error is in article-gender agreement:
+      ''espace'' is masculine, so must be ''un'', not ''une''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Résolvez le problème suivant.
+
+
+      Fournissez votre réponse sous la forme d’une liste de mots séparés par des virgules, avec un espace
+      après chaque virgule.
+
+
+      Inversez cette liste de mots : {words}
+
+      '
+    to: 'Résolvez le problème suivant.
+
+
+      Répondez par une liste de mots séparés par des virgules, avec un espace après la virgule.
+
+
+      Inversez cette liste de mots : {words}
+
+      '
+    reason: '"Fournissez votre réponse" is correct, but the original English has a typo: "Provide you
+      answer" (should be "your"). The French draft correctly uses "votre" (not "vous"). However, the instruction
+      says to ''write it correctly in the target language'', which the French does. The real issue is
+      with ''sous la forme d’une liste de mots séparés par des virgules, avec un espace après chaque virgule''
+      — while grammatically correct, it is slightly more wordy than the English and adds ''sous la forme
+      de'' which isn''t in the original. A more direct and natural match would be ''Répondez par une liste
+      de mots séparés par des virgules, avec un espace après chaque virgule.'' Additionally, ''chaque
+      virgule'' is less idiomatic than simply ''la virgule'' in this context. The phrase ''avec un espace
+      après la virgule'' is more standard. Also, the example shows ''alpha, beta, gamma'' — the French
+      draft handles the placeholder correctly and agreement is fine. However, the instruction should mirror
+      the concise format. The French is understandable and mostly accurate, but the phrasing is slightly
+      off in register and naturalness for a task prompt. Thus: unnatural phrasing (''après chaque virgule''),
+      and minor register issue.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Résolvez le problème suivant.
+
+
+  Répondez par une liste de mots séparés par des virgules, avec un espace après la virgule.
+
+
+  Inversez cette liste de mots : {words}
+
+  '

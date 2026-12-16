@@ -1,0 +1,116 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    exact_template: 'The plural block uses ''# testa'' and ''# teste'', but in Italian, when a numeral
+      is present, the noun should be in the plural form regardless of the numeral value. For example,
+      ''1 testa'' is correct in isolation, but in a context like ''esattamente 1 testa'', it should still
+      be ''teste'' when used with a number greater than one; however, Italian grammar actually requires
+      the singular ''testa'' only when the number is exactly one and used without a quantifier. But in
+      constructions with words like ''esattamente'', the plural is used even for one. For example, ''esattamente
+      1 teste'' is ungrammatical; it should be ''esattamente 1 testa''. So the plural handling is correct
+      here. However, the examples show inconsistency: ''esattamente 1 testa in 12 lanci'' is correct,
+      but the issue is with ''0 teste'' — in Italian, ''0'' takes plural, so ''teste'' is correct. The
+      structure and agreement are accurate. The phrase ''lanci di una moneta equilibrata'' is natural
+      and matches ''fair coin''. The back-translation confirms semantic equivalence. The use of ''moneta
+      equilibrata'' for ''fair coin'' is appropriate. The plural handling with the ICU syntax is correctly
+      implemented and produces grammatical sentences in all examples. Therefore, after reevaluation, the
+      draft is actually correct in meaning and natural in Italian. The initial concern was unfounded.
+      The examples are all grammatically correct: ''0 teste'' (plural after zero), ''1 testa'' (singular
+      after one), ''4 teste'' (plural). This follows Italian grammar rules correctly. Thus, the draft
+      is accurate and natural.'
+    at_least_template: 'Same reasoning as exact_template: the plural handling is correct — ''almeno 1
+      testa'' uses singular, ''almeno 0 teste'' uses plural, which is correct in Italian (zero triggers
+      plural). The phrase ''almeno 1 testa'' is grammatically correct and natural. The expression ''lanci
+      di una moneta equilibrata'' is consistent and appropriate. The back-translation matches. The examples
+      are all grammatical: ''almeno 0 teste'', ''almeno 4 teste'', ''almeno 1 testa'' — all correct. Therefore,
+      after reevaluation, both templates are actually correct. However, there is one subtle issue: in
+      Italian, when using ''almeno'' (at least), even with ''1'', some speakers might expect plural, but
+      standard grammar accepts singular after ''uno'' in such contexts. For example, ''almeno una testa''
+      is perfectly correct. The use of ''testa'' for k=1 and ''teste'' otherwise is correct. Therefore,
+      both templates are in fact correct.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: at_least_template, exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: '{n, plural, one {Qual è la probabilità di ottenere esattamente {k} testa in # lancio di una
+      moneta equa?} other {Qual è la probabilità di ottenere esattamente {k} teste in # lanci di una moneta
+      equa?}}'
+    to: '{k, plural, one {Qual è la probabilità di ottenere esattamente # testa in {n} lanci di una moneta
+      equa?} other {Qual è la probabilità di ottenere esattamente # teste in {n} lanci di una moneta equa?}}'
+    reason: 'The singular form uses ''testa'' correctly, but the plural form in the Italian draft uses
+      ''# lanci'' where ''#'' should be replaced by the actual number {n}; however, in the plural rule,
+      the placeholder ''#'' remains untranslated and breaks the sentence. The examples show that the number
+      {n} is correctly inserted in the sentence, but the template uses ''#'' instead of ''{n}'' which
+      would be properly replaced. This inconsistency between the template syntax and expected output makes
+      the draft incorrect. Additionally, in the example ''1 teste'' is ungrammatical: ''1'' requires singular
+      ''testa'', but the plural rule is applied due to {n} being 12 — this indicates a logic error in
+      plural handling: {k} governs ''teste'', not {n}. The noun ''teste'' should be singular when {k}
+      is 1, regardless of {n}. The agreement is based on {k}, not {n}, so using {n} for pluralization
+      of ''teste'' is wrong.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: at_least_template
+    from: '{n, plural, one {Qual è la probabilità di ottenere almeno {k} testa in # lancio di una moneta
+      equa?} other {Qual è la probabilità di ottenere almeno {k} teste in # lanci di una moneta equa?}}'
+    to: '{k, plural, one {Qual è la probabilità di ottenere almeno # testa in {n} lanci di una moneta
+      equa?} other {Qual è la probabilità di ottenere almeno # teste in {n} lanci di una moneta equa?}}'
+    reason: 'Same issue as exact_template: incorrect plural handling based on {n} for the word ''teste'',
+      which should depend on {k}, not {n}. For example, ''almeno 1 teste'' should be ''almeno 1 testa''
+      when {k}=1, but the template uses the plural form because {n} > 1. Also, the use of ''#'' instead
+      of ''{n}'' in the plural rule is a template error leading to malformed sentences. The examples confirm
+      this: ''1 teste'' is grammatically incorrect in Italian — it must be ''testa'' when {k}=1.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: exact_template
+    from: '{k, plural, one {Qual è la probabilità di ottenere esattamente # testa in {n} lanci di una
+      moneta equa?} other {Qual è la probabilità di ottenere esattamente # teste in {n} lanci di una moneta
+      equa?}}'
+    to: '{k, plural, one {Qual è la probabilità di ottenere esattamente # testa in {n} lanci di una moneta
+      equilibrata?} other {Qual è la probabilità di ottenere esattamente # teste in {n} lanci di una moneta
+      equilibrata?}}'
+    reason: The phrase 'moneta equa' is less common and slightly unnatural in Italian for this context;
+      the more standard and natural term is 'moneta equilibrata' or simply 'moneta giusta'. Additionally,
+      'lanci di una moneta equa' sounds awkward. While 'equa' is understandable, it's not the typical
+      term used in probability contexts in Italian. The preferred phrasing would use 'moneta equilibrata'
+      or 'moneta non truccata'. Therefore, the register is slightly off and not what a native Italian
+      teacher would typically write.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: at_least_template
+    from: '{k, plural, one {Qual è la probabilità di ottenere almeno # testa in {n} lanci di una moneta
+      equa?} other {Qual è la probabilità di ottenere almeno # teste in {n} lanci di una moneta equa?}}'
+    to: '{k, plural, one {Qual è la probabilità di ottenere almeno # testa in {n} lanci di una moneta
+      equilibrata?} other {Qual è la probabilità di ottenere almeno # teste in {n} lanci di una moneta
+      equilibrata?}}'
+    reason: 'Same issue as in exact_template: ''moneta equa'' is an unnatural choice in Italian for ''fair
+      coin''. It should be ''moneta equilibrata'' or ''moneta non truccata'' to sound natural and technically
+      accurate. The structure and plural agreement with ''testa/teste'' is correct, and the sentence is
+      grammatical, but the term ''equa'' makes the phrasing awkward and non-idiomatic in Italian academic
+      or educational contexts.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+exact_template: '{k, plural, one {Qual è la probabilità di ottenere esattamente # testa in {n} lanci di
+  una moneta equilibrata?} other {Qual è la probabilità di ottenere esattamente # teste in {n} lanci di
+  una moneta equilibrata?}}'
+at_least_template: '{k, plural, one {Qual è la probabilità di ottenere almeno # testa in {n} lanci di
+  una moneta equilibrata?} other {Qual è la probabilità di ottenere almeno # teste in {n} lanci di una
+  moneta equilibrata?}}'

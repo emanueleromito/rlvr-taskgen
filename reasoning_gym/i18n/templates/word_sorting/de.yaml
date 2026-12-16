@@ -1,0 +1,97 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The German draft uses 'geben Sie' (formal) which conflicts with 'Deine' (informal)
+      at the start; inconsistent register. The pronoun 'Du' (Deine) requires informal imperative 'gib',
+      but the draft uses formal 'geben Sie'. This creates a register clash. Also, in the examples, 'geben
+      Sie' should be 'gib sie' to match the informal address.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Deine Aufgabe ist es, Wörter nach aufsteigender oder absteigender ASCII/Unicode-Reihenfolge
+      zu sortieren.
+
+
+      Deine Ausgabe soll eine kommagetrennte Liste der Wörter sein, z. B. word_1, word_2, word_3.
+
+
+      Sortiere nun diese Wörter in {direction} Reihenfolge (nach ASCII/Unicode) und gib sie als kommagetrennte
+      Liste zurück: {words}
+
+      '
+    to: 'Deine Aufgabe ist es, Wörter in aufsteigender oder absteigender ASCII/Unicode-Reihenfolge zu
+      sortieren.
+
+
+      Deine Ausgabe soll eine kommagetrennte Liste der Wörter sein, z. B. word_1, word_2, word_3.
+
+
+      Sortiere nun diese Wörter in {direction} Reihenfolge (nach ASCII/Unicode) und gib sie als kommagetrennte
+      Liste zurück: {words}'
+    reason: '"nach aufsteigender oder absteigender ASCII/Unicode-Reihenfolge zu sortieren" implies sorting
+      by either ascending or descending order, but the instruction should allow the user to choose one
+      direction based on the {direction} placeholder; the current phrasing suggests both orders are involved,
+      which changes the task meaning'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Deine Aufgabe ist es, Wörter in aufsteigender oder absteigender ASCII/Unicode-Reihenfolge zu
+      sortieren.
+
+
+      Deine Ausgabe soll eine kommagetrennte Liste der Wörter sein, z. B. word_1, word_2, word_3.
+
+
+      Sortiere nun diese Wörter in {direction} Reihenfolge (nach ASCII/Unicode) und gib sie als kommagetrennte
+      Liste zurück: {words}'
+    to: 'Deine Aufgabe ist es, Wörter nach ASCII/Unicode-Ordnung in auf- oder absteigender Reihenfolge
+      zu sortieren.
+
+
+      Die Ausgabe soll eine kommagetrennte Liste der Wörter sein, z. B. word_1, word_2, word_3.
+
+
+      Sortiere diese Wörter nun in {direction} Reihenfolge (nach ASCII/Unicode-Ordnung) und geben Sie
+      sie als kommagetrennte Liste zurück: {words}'
+    reason: The German draft uses 'aufsteigender oder absteigender ASCII/Unicode-Reihenfolge' in the first
+      sentence, which implies the student can choose between ascending and descending order. However,
+      the English source specifies that the task is to sort in either ascending or descending order, determined
+      by the placeholder {direction}. This creates ambiguity in the German version, as it suggests both
+      options are possible regardless of {direction}, while the actual instruction should depend on the
+      value of {direction}. Additionally, 'z. B.' should be followed by a space in 'z. B. word_1, word_2,
+      word_3' for correct German punctuation, but it is missing. The phrase 'gib sie als kommagetrennte
+      Liste zurück' is slightly informal; 'gib sie zurück' could be more formally phrased as 'geben Sie
+      sie zurück' in an instructional context, though this is minor. The main issue is the mismatch in
+      task specification due to premature mention of both directions.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Deine Aufgabe ist es, Wörter nach ASCII/Unicode-Ordnung in auf- oder absteigender
+  Reihenfolge zu sortieren.
+
+
+  Die Ausgabe soll eine kommagetrennte Liste der Wörter sein, z. B. word_1, word_2, word_3.
+
+
+  Sortiere diese Wörter nun in {direction} Reihenfolge (nach ASCII/Unicode-Ordnung) und geben Sie sie
+  als kommagetrennte Liste zurück: {words}'
+directions:
+  ascending: aufsteigender
+  descending: absteigender

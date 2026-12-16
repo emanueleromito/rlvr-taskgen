@@ -1,0 +1,91 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    exact_template: '''õiglaste müntide # viske'' incorrectly implies multiple fair coins, while the English
+      specifies a single fair coin flipped multiple times. The phrase ''õiglase mündi ühe viske'' for
+      n=1 is correct, but the plural form ''õiglaste müntide'' creates a mismatch in meaning. The correct
+      construction should refer to a single fair coin flipped {n} times, not multiple coins. Also, ''pead''
+      should agree in partitive plural as ''peasid'' when used with ''saada'' and a count (e.g., ''täpselt
+      {k} peasid'').'
+    at_least_template: 'Same issues as in exact_template: ''õiglaste müntide # viske'' wrongly uses plural
+      for the coin, suggesting multiple coins instead of multiple flips of one fair coin. Also, ''pead''
+      should be ''peasid'' in the partitive case after ''saada'' with a numeral. For example, ''vähemalt
+      4 pead'' is ungrammatical; it should be ''vähemalt 4 peasid''. The examples confirm this error persists.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: at_least_template, exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: Kui suur on tõenäosus saada täpselt {k} {k, plural, one {kruus} other {kruusi}} {n} {n, plural,
+      one {mündiviske} other {mündiviskesse}} õiglase mündiga?
+    to: Kui suur on tõenäosus saada täpselt {k} kruuni {n} õiglase mündi mündiviske?
+    reason: 'The phrase ''{k, plural, one {kruus} other {kruusi}}'' is incorrect because ''kruus'' should
+      not be pluralized in this way; in Estonian, ''kruun'' (heads) is a noun and should be in the partitive
+      case for both singular and plural when expressing quantity, so it should be ''kruuni'' regardless
+      of number. The correct form should use ''kruuni'' for both singular and plural due to partitive
+      case agreement after numbers. Also, ''{n, plural, one {mündiviske} other {mündiviskesse}}'' is wrong:
+      after a number, the word ''mündiviske'' should be in the partitive plural ''mündiviske'', not the
+      illative ''mündiviskesse''. The use of illative here is grammatically incorrect. Example ''3 mündiviskesse''
+      means ''into 3 coin tosses'', which is nonsensical. It should be ''3 mündiviske'' (partitive plural).'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: at_least_template
+    from: Kui suur on tõenäosus saada vähemalt {k} {k, plural, one {kruus} other {kruusi}} {n} {n, plural,
+      one {mündiviske} other {mündiviskesse}} õiglase mündiga?
+    to: Kui suur on tõenäosus saada vähemalt {k} kruuni {n} õiglase mündi mündiviske?
+    reason: 'Same issues as in exact_template: ''{k, plural, one {kruus} other {kruusi}}'' should be ''kruuni''
+      (partitive singular) regardless of number, and ''{n, plural, one {mündiviske} other {mündiviskesse}}''
+      incorrectly uses illative case ''mündiviskesse'' instead of partitive plural ''mündiviske''. The
+      phrase ''12 mündiviskesse'' means ''into 12 coin tosses'', which is ungrammatical and semantically
+      incorrect. The correct construction should use the partitive case for both nouns: ''saada vähemalt
+      {k} kruuni {n} mündiviske''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: exact_template
+    from: Kui suur on tõenäosus saada täpselt {k} kruuni {n} õiglase mündi mündiviske?
+    to: 'Kui suur on tõenäosus saada täpselt {k} pead {n, plural, one {õiglase mündi ühe viske} other
+      {õiglaste müntide # viske}} korral?'
+    reason: The phrase '{n} õiglase mündi mündiviske' is incorrect because 'mündiviske' should be in the
+      partitive plural to match the count {n}, and 'õiglase mündi' (genitive singular) does not agree
+      in number with the intended meaning of '{n} flips'. It should be 'õiglast mündi' (partitive singular)
+      or better rephrased as 'õiget mündi' (partitive singular) with 'mündiviske' correctly inflected.
+      The correct construction would be '{n} korda õiget mündi viskamisel' or '{n} õiglase mündi viske
+      korral', but as written, it is ungrammatical and unnatural. Example '3 õiglase mündi mündiviske'
+      is not a valid Estonian phrase; it lacks proper case and number agreement.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: at_least_template
+    from: Kui suur on tõenäosus saada vähemalt {k} kruuni {n} õiglase mündi mündiviske?
+    to: 'Kui suur on tõenäosus saada vähemalt {k} pead {n, plural, one {õiglase mündi ühe viske} other
+      {õiglaste müntide # viske}} korral?'
+    reason: 'Same issue as in exact_template: ''{n} õiglase mündi mündiviske'' has incorrect case and
+      number agreement. ''õiglase mündi'' is genitive singular, but it should be partitive singular ''õiget
+      mündi'' and ''mündiviske'' should be in partitive plural or replaced with a construction like ''mündivisket''
+      (partitive plural) or rephrased entirely. The examples show the same error, e.g., ''3 õiglase mündi
+      mündiviske'' is ungrammatical. The correct form would require ''n korda õiget mündi viskamisel''
+      or ''n õiget mündi visates''. The current phrasing is unnatural and would not be used by a native
+      Estonian speaker or teacher.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+exact_template: 'Kui suur on tõenäosus saada täpselt {k} pead {n, plural, one {õiglase mündi ühe viske}
+  other {õiglaste müntide # viske}} korral?'
+at_least_template: 'Kui suur on tõenäosus saada vähemalt {k} pead {n, plural, one {õiglase mündi ühe viske}
+  other {õiglaste müntide # viske}} korral?'

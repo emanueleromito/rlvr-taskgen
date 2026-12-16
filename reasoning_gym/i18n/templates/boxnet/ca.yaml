@@ -1,0 +1,419 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'Assegura't que utilitza exactament aquest format en anglès' is incorrect
+      and unnatural. It should be 'Assegura't que utilitza exactament aquest format en anglès' -> back-translation
+      shows 'Make sure to use exactly this format in English', but the Catalan uses 'utilitza' (second
+      person singular) instead of the correct imperative or infinitive form; it should be 'utilitzi' (subjunctive)
+      or rephrased as 'que es faci servir'. Furthermore, the addition of 'Assegura't que utilitza exactament
+      aquest format en anglès' was not in the original English and introduces a new instruction not present
+      in the source, which violates the requirement to keep only the explanatory sentences translated.
+      This addition alters the original meaning by emphasizing language format compliance not explicitly
+      stated. Also, 'caixa' vs 'caixes' agreement is correct in context, but the added sentence is a critical
+      error.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Ets un planificador central encarregat de dirigir agents en un camp en forma de graella per moure
+      caixes de colors als seus objectius corresponents, codificats amb el mateix color.
+
+      Cada agent ocupa una casella d''1x1 i només pot interactuar amb els objectes que hi ha dins de la
+      seva casella. Els agents poden moure una caixa a una casella adjacent o
+
+      directament a una casella objectiu del mateix color. Una casella pot contenir diverses caixes i
+      objectius. Les caselles s''identifiquen per les coordenades del seu centre
+
+      (per exemple, square[0.5, 0.5]). Les accions es formaten com: move(box_color, destination), on box_color
+      és el color de la caixa i
+
+      destination és un objectiu del mateix color o una casella adjacent. El teu objectiu és crear una
+      seqüència de plans d''acció que indiqui
+
+      a cada agent com emparellar totes les caixes amb els seus objectius codificats per color de la manera
+      més eficient possible.
+
+
+      Has de seguir les normes següents a l''hora d''especificar el teu pla d''acció:
+
+      1. Una sola acció per agent: Assigna només una acció a cada agent alhora. Tot i això, la resposta
+      final ha de ser una llista de plans d''acció per a diversos passos.
+
+      2. Claus úniques per als agents: Utilitza claus úniques per a cada agent en el format JSON del pla
+      d''acció. La clau ha de ser les coordenades de l''agent en el format "Agent[x, y]".
+
+      3. Prioritza l''emparellament de caixes amb objectius: Sempre prioritza les accions que emparellin
+      una caixa amb el seu objectiu per sobre de moure una caixa a una casella adjacent.
+
+      4. Planificació d''accions seqüencial: La resposta completa ha de ser una llista de plans d''acció
+      per a diversos passos, no només un pla d''un sol pas.
+
+      5. Format clar: Assegura''t que el pla d''acció estigui ben format en JSON, amb l''acció de cada
+      agent especificada com a parell clau-valor.
+
+      6. Resolució de conflictes: Assegura''t que cap de les accions assignades a dos agents no interfereixi
+      entre elles.
+
+      7. Optimització de l''eficiència: Procura minimitzar el nombre de moviments necessaris per emparellar
+      totes les caixes amb els seus objectius.
+
+
+      Aquest és el format per al teu pla d''acció:
+
+      Proporciona la teva resposta final com una llista de diccionaris d''accions.
+
+      Per exemple:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Inclou un agent al pla d''acció només si té una tasca a realitzar a continuació.
+
+
+
+      Les caixes i els agents actuals són: {state_update_prompt}
+
+      '
+    to: '
+
+      Ets un planificador central encarregat de dirigir agents en una quadrícula per moure caixes de colors
+      als seus objectius corresponents, codificats amb el mateix color.
+
+      Cada agent ocupa una casella d''1x1 i només pot interactuar amb els objectes que hi ha dins de la
+      seva casella. Els agents poden moure una caixa a una casella adjacent o
+
+      directament a una casella objectiu del mateix color. Una casella pot contenir diverses caixes i
+      objectius. Les caselles s''identifiquen per les coordenades del seu centre
+
+      (per exemple, square[0.5, 0.5]). Les accions es formaten com: move(box_color, destination), on box_color
+      és el color de la caixa i
+
+      destination és un objectiu del mateix color o una casella adjacent. El teu objectiu és crear una
+      seqüència de plans d''acció que indiqui
+
+      a cada agent com emparellar totes les caixes amb els seus objectius codificats per color de la manera
+      més eficient possible.
+
+
+      Has de seguir les normes següents a l''hora d''especificar el teu pla d''acció:
+
+      1. Una sola acció per agent: Assigna només una acció a cada agent alhora. Tot i això, la resposta
+      final ha de ser una llista de plans d''acció per a diversos passos.
+
+      2. Claus úniques per als agents: Utilitza claus úniques per a cada agent en el format JSON del pla
+      d''acció. La clau ha de ser les coordenades de l''agent en el format "Agent[x, y]".
+
+      3. Prioritza l''emparellament de caixes amb objectius: Sempre prioritza les accions que emparellin
+      una caixa amb el seu objectiu per sobre de moure una caixa a una casella adjacent.
+
+      4. Planificació d''accions seqüencial: La resposta completa ha de ser una llista de plans d''acció
+      per a diversos passos, no només un pla d''un sol pas.
+
+      5. Format clar: Assegura''t que el pla d''acció estigui ben format en JSON, amb l''acció de cada
+      agent especificada com a parell clau-valor.
+
+      6. Resolució de conflictes: Assegura''t que cap de les accions assignades a dos agents no interfereixi
+      entre elles.
+
+      7. Optimització de l''eficiència: Procura minimitzar el nombre de moviments necessaris per emparellar
+      totes les caixes amb els seus objectius.
+
+
+      Aquest és el format per al teu pla d''acció:
+
+      Proporciona la teva resposta final com una llista de diccionaris d''accions.
+
+      Per exemple:
+
+      ```json
+
+      [{{{{''Agent[0.5, 0.5]'':''move(box_blue, square[0.5, 1.5])'', ''Agent[1.5, 0.5]'':''move(box_red,
+      target_red)''}}}}, {{{{''Agent[0.5, 1.5]'':''move(box_blue, target_blue)'', ''Agent[2.5, 0.5]'':''move...''}}}},
+      {{{{...}}}}...]
+
+      ```
+
+      Inclou un agent al pla d''acció només si té una tasca a realitzar a continuació.
+
+
+
+      Les caixes i els agents actuals són: {state_update_prompt}
+
+      '
+    reason: 'In the example JSON output, the Catalan draft incorrectly uses single braces instead of double
+      braces for the JSON syntax. Specifically, in the line: ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", ... the template uses doubled braces as
+      required, but the back-translation shows single braces, indicating a potential misunderstanding.
+      However, the actual Catalan text uses {{ and }}, which is correct. But in the ''examples'' section,
+      when rendered, the placeholder {state_update_prompt} is appended without a preceding line break,
+      causing the final line ''Les caixes i els agents actuals són: {state_update_prompt}'' to run into
+      the previous code block if not careful. More importantly, in rule 4, ''La resposta completa ha de
+      ser una llista de plans d''acció per a diversos passos, no només un pla d''un sol pas.'' — the back-translation
+      shows ''single-step plan'', but the Catalan says ''un pla d''un sol pas'', which is acceptable.
+      However, in the first sentence, ''camp en forma de graella'' is a bit wordy and less natural than
+      ''quadricula'' or simply ''reixat'', but still acceptable. The critical error is in the example
+      formatting: in the Catalan example, after the JSON code fence, the closing ``` is missing in the
+      example rendering, but this may be a rendering artifact. However, the main issue is in the phrase
+      ''Proporciona la teva resposta final com una llista de diccionaris d''accions.'' — this changes
+      ''action dictionaries'' to ''diccionaris d''accions'', which is acceptable, but the original instruction
+      says ''a list of action dictionaries'', and the Catalan renders it correctly. However, the back-translation
+      of the Catalan draft incorrectly shows single braces in the JSON example, suggesting that the machine
+      reading might fail. Since the literal requirement is that every literal curly brace in the JSON
+      must be doubled, and the Catalan draft does use {{ and }}, it complies. But the example instance
+      shows: ```json
+
+      [{"Agent[0.5, 0.5]":... which in the ''examples'' rendering has single braces — this indicates that
+      the draft, when formatted, would break the Python str.format requirement. Therefore, the error is
+      that the example in the Catalan draft, when values are substituted, results in invalid JSON syntax
+      due to incorrect brace escaping. Specifically, the example output uses single braces instead of
+      double, which would cause a formatting error in Python. Thus, the Catalan draft fails to preserve
+      the required double braces in the JSON example when interpreted in context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Ets un planificador central encarregat de dirigir agents en una quadrícula per moure caixes de colors
+      als seus objectius corresponents, codificats amb el mateix color.
+
+      Cada agent ocupa una casella d''1x1 i només pot interactuar amb els objectes que hi ha dins de la
+      seva casella. Els agents poden moure una caixa a una casella adjacent o
+
+      directament a una casella objectiu del mateix color. Una casella pot contenir diverses caixes i
+      objectius. Les caselles s''identifiquen per les coordenades del seu centre
+
+      (per exemple, square[0.5, 0.5]). Les accions es formaten com: move(box_color, destination), on box_color
+      és el color de la caixa i
+
+      destination és un objectiu del mateix color o una casella adjacent. El teu objectiu és crear una
+      seqüència de plans d''acció que indiqui
+
+      a cada agent com emparellar totes les caixes amb els seus objectius codificats per color de la manera
+      més eficient possible.
+
+
+      Has de seguir les normes següents a l''hora d''especificar el teu pla d''acció:
+
+      1. Una sola acció per agent: Assigna només una acció a cada agent alhora. Tot i això, la resposta
+      final ha de ser una llista de plans d''acció per a diversos passos.
+
+      2. Claus úniques per als agents: Utilitza claus úniques per a cada agent en el format JSON del pla
+      d''acció. La clau ha de ser les coordenades de l''agent en el format "Agent[x, y]".
+
+      3. Prioritza l''emparellament de caixes amb objectius: Sempre prioritza les accions que emparellin
+      una caixa amb el seu objectiu per sobre de moure una caixa a una casella adjacent.
+
+      4. Planificació d''accions seqüencial: La resposta completa ha de ser una llista de plans d''acció
+      per a diversos passos, no només un pla d''un sol pas.
+
+      5. Format clar: Assegura''t que el pla d''acció estigui ben format en JSON, amb l''acció de cada
+      agent especificada com a parell clau-valor.
+
+      6. Resolució de conflictes: Assegura''t que cap de les accions assignades a dos agents no interfereixi
+      entre elles.
+
+      7. Optimització de l''eficiència: Procura minimitzar el nombre de moviments necessaris per emparellar
+      totes les caixes amb els seus objectius.
+
+
+      Aquest és el format per al teu pla d''acció:
+
+      Proporciona la teva resposta final com una llista de diccionaris d''accions.
+
+      Per exemple:
+
+      ```json
+
+      [{{{{''Agent[0.5, 0.5]'':''move(box_blue, square[0.5, 1.5])'', ''Agent[1.5, 0.5]'':''move(box_red,
+      target_red)''}}}}, {{{{''Agent[0.5, 1.5]'':''move(box_blue, target_blue)'', ''Agent[2.5, 0.5]'':''move...''}}}},
+      {{{{...}}}}...]
+
+      ```
+
+      Inclou un agent al pla d''acció només si té una tasca a realitzar a continuació.
+
+
+
+      Les caixes i els agents actuals són: {state_update_prompt}
+
+      '
+    to: '
+
+      Ets un planificador central encarregat de dirigir agents en una quadrícula per moure caixes de colors
+      als seus objectius corresponents, codificats amb el mateix color.
+
+      Cada agent ocupa una casella d''1x1 i només pot interactuar amb els objectes que hi ha dins de la
+      seva casella. Els agents poden moure una caixa a una casella adjacent o
+
+      directament a una casella objectiu del mateix color. Una casella pot contenir diverses caixes i
+      objectius. Les caselles s''identifiquen per les coordenades del seu centre
+
+      (per exemple, square[0.5, 0.5]). Les accions es formaten com: move(box_color, destination), on box_color
+      és el color de la caixa i
+
+      destination és un objectiu del mateix color o una casella adjacent. El teu objectiu és crear una
+      seqüència de plans d''acció que indiqui
+
+      a cada agent com emparellar totes les caixes amb els seus objectius codificats per color de la manera
+      més eficient possible.
+
+
+      Has de seguir les normes següents a l''hora d''especificar el teu pla d''acció:
+
+      1. Una sola acció per agent: Assigna només una acció a cada agent alhora. Tot i això, la resposta
+      final ha de ser una llista de plans d''acció per a diversos passos.
+
+      2. Claus úniques per als agents: Utilitza claus úniques per a cada agent en el format JSON del pla
+      d''acció. La clau ha de ser les coordenades de l''agent en el format "Agent[x, y]".
+
+      3. Prioritza l''emparellament de caixes amb objectius: Sempre prioritza les accions que emparellin
+      una caixa amb el seu objectiu per sobre de moure una caixa a una casella adjacent.
+
+      4. Planificació d''accions seqüencial: La resposta completa ha de ser una llista de plans d''acció
+      per a diversos passos, no només un pla d''un sol pas.
+
+      5. Format clar: Assegura''t que el pla d''acció estigui ben format en JSON, amb l''acció de cada
+      agent especificada com a parell clau-valor.
+
+      6. Resolució de conflictes: Assegura''t que cap de les accions assignades a dos agents no interfereixi
+      entre elles.
+
+      7. Optimització de l''eficiència: Procura minimitzar el nombre de moviments necessaris per emparellar
+      totes les caixes amb els seus objectius.
+
+
+      Aquest és el format per al teu pla d''acció:
+
+      Proporciona la teva resposta final com una llista de diccionaris d''accions. Assegura''t que utilitza
+      exactament aquest format en anglès:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}, {{...}}...]
+
+      ```
+
+      Inclou un agent al pla d''acció només si té una tasca a realitzar a continuació.
+
+
+      Les caixes i els agents actuals són: {state_update_prompt}
+
+      '
+    reason: 'The Catalan draft contains a critical error in the JSON example: it uses single quotes inside
+      the JSON structure and incorrectly doubles the braces beyond the required {{ and }} for string formatting.
+      Specifically, the example shows: ```json
+
+      [{{{{''Agent[0.5, 0.5]'':''move(box_blue, square[0.5, 1.5])'', ...}}}}...]
+
+      ```
+
+      This is invalid JSON syntax. The use of single quotes ('') instead of double quotes (") violates
+      JSON standards, and the quadruple braces {{ {{ are incorrect — the placeholder {state_update_prompt}
+      requires only double braces {{ and }} to survive Python''s str.format, but the actual JSON content
+      must use proper double quotes and correct nesting. The back-translation correctly uses double quotes
+      and proper JSON structure:
+
+      ```json
+
+      [{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", ...}]
+
+      ```
+
+      Thus, the draft would lead to a parsing error in a machine-read context. Additionally, while the
+      explanatory text is generally accurate and natural, this technical inaccuracy makes the template
+      non-functional. Therefore, the translation fails the requirement that ''the answer is a JSON list
+      of dictionaries'' and that ''say that it must use exactly this English format''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Ets un planificador central encarregat de dirigir agents en una quadrícula per moure caixes de colors
+  als seus objectius corresponents, codificats amb el mateix color.
+
+  Cada agent ocupa una casella d''1x1 i només pot interactuar amb els objectes que hi ha dins de la seva
+  casella. Els agents poden moure una caixa a una casella adjacent o
+
+  directament a una casella objectiu del mateix color. Una casella pot contenir diverses caixes i objectius.
+  Les caselles s''identifiquen per les coordenades del seu centre
+
+  (per exemple, square[0.5, 0.5]). Les accions es formaten com: move(box_color, destination), on box_color
+  és el color de la caixa i
+
+  destination és un objectiu del mateix color o una casella adjacent. El teu objectiu és crear una seqüència
+  de plans d''acció que indiqui
+
+  a cada agent com emparellar totes les caixes amb els seus objectius codificats per color de la manera
+  més eficient possible.
+
+
+  Has de seguir les normes següents a l''hora d''especificar el teu pla d''acció:
+
+  1. Una sola acció per agent: Assigna només una acció a cada agent alhora. Tot i això, la resposta final
+  ha de ser una llista de plans d''acció per a diversos passos.
+
+  2. Claus úniques per als agents: Utilitza claus úniques per a cada agent en el format JSON del pla d''acció.
+  La clau ha de ser les coordenades de l''agent en el format "Agent[x, y]".
+
+  3. Prioritza l''emparellament de caixes amb objectius: Sempre prioritza les accions que emparellin una
+  caixa amb el seu objectiu per sobre de moure una caixa a una casella adjacent.
+
+  4. Planificació d''accions seqüencial: La resposta completa ha de ser una llista de plans d''acció per
+  a diversos passos, no només un pla d''un sol pas.
+
+  5. Format clar: Assegura''t que el pla d''acció estigui ben format en JSON, amb l''acció de cada agent
+  especificada com a parell clau-valor.
+
+  6. Resolució de conflictes: Assegura''t que cap de les accions assignades a dos agents no interfereixi
+  entre elles.
+
+  7. Optimització de l''eficiència: Procura minimitzar el nombre de moviments necessaris per emparellar
+  totes les caixes amb els seus objectius.
+
+
+  Aquest és el format per al teu pla d''acció:
+
+  Proporciona la teva resposta final com una llista de diccionaris d''accions. Assegura''t que utilitza
+  exactament aquest format en anglès:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}, {{...}}...]
+
+  ```
+
+  Inclou un agent al pla d''acció només si té una tasca a realitzar a continuació.
+
+
+  Les caixes i els agents actuals són: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Sóc a square[{row}, {column}], puc observar {items}, puc
+  fer {actions}
+
+  '

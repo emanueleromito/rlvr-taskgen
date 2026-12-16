@@ -1,0 +1,126 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: statement_1, statement_2, statement_3, statement_4.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_1
+    from: 'İfade 1: ''Bu 7 ifadeden {a, plural, one {en az #’i} other {en az #’si}} doğru.'''
+    to: 'İfade 1: ''Bu 7 ifadeden {a, plural, one {en az biri} other {en az # tanesi}} doğrudur.'''
+    reason: 'The plural formatting {a, plural, one {en az #\''i} other {en az #\''si}} leads to incorrect
+      case marking: for a=1, it produces ''en az 1\''i'' which uses the accusative suffix -i, but here
+      a partitive or genitive is needed. The correct form should be ''en az biri'' or ''en az 1\''i''
+      only if the numeral is treated as singular, but Turkish requires agreement in number and case. In
+      example ''en az 1\''i doğru'', it should be ''en az biri doğrudur'' or ''en az bir tanesi doğrudur''
+      for naturalness. The current construction is grammatically questionable and potentially misleading.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_2
+    from: 'İfade 2: ''Bu 7 ifadeden {b, plural, one {en çok #’ü} other {en çok #’si}} yanlış.'''
+    to: 'İfade 2: ''Bu 7 ifadeden {b, plural, one {en çok biri} other {en çok # tanesi}} yanlıştır.'''
+    reason: 'Similar to statement_1, the plural formatting {b, plural, one {en çok #\''u} other {en çok
+      #\''si}} causes agreement issues. For b=1, it yields ''en çok 1\''ü yanlış'', which uses the accusative
+      -u, but the expected construction should reflect possession and number agreement. ''En çok biri''
+      or ''en çok bir tanesi'' would be more appropriate. The form ''1\''ü'' is accusative and does not
+      fit the genitive/partitive sense required. This leads to unnatural and possibly incorrect grammar.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_3
+    from: 'İfade 3: ''Bu 7 ifadeden {c, plural, one {tam #’ü} other {tam #’si}} doğru.'''
+    to: 'İfade 3: ''Bu 7 ifadeden {c, plural, one {tam biri} other {tam # tanesi}} doğrudur.'''
+    reason: 'The plural rule {c, plural, one {tam #\''u} other {tam #\''si}} results in ''tam 1\''ü doğru''
+      for c=1, which again uses the accusative case incorrectly. The correct form should be ''tam biri
+      doğrudur'' or ''tam olarak bir tanesi doğrudur''. The suffix -u here is not appropriate for the
+      subject or subject of a copular sentence. The construction fails grammaticality in the singular
+      case.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_4
+    from: 'İfade 4: ''Bu 7 ifadeden {d, plural, one {tam #’ü} other {tam #’si}} yanlış.'''
+    to: 'İfade 4: ''Bu 7 ifadeden {d, plural, one {tam biri} other {tam # tanesi}} yanlıştır.'''
+    reason: 'Same issue as statement_3: {d, plural, one {tam #\''u} other {tam #\''si}} produces ''tam
+      1\''ü yanlış'' for d=1, which incorrectly uses the accusative suffix -u. The expected form should
+      be ''tam biri yanlıştır'' or ''tam olarak bir tanesi yanlıştır''. The current form is ungrammatical
+      in Turkish for the singular.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_1
+    from: 'İfade 1: ''Bu 7 ifadeden {a, plural, one {en az biri} other {en az # tanesi}} doğrudur.'''
+    to: 'İfade 1: ''Bu 7 ifadeden en az {a} tanesi doğrudur.'''
+    reason: 'The Turkish draft uses ''İfade'' instead of ''İfade'' which is acceptable, but the main issue
+      is in the plural handling: ''{a, plural, one {en az biri} other {en az # tanesi}}'' leads to unnatural
+      phrasing when a=1. While ''en az biri'' is grammatically correct, the construction ''en az biri
+      doğrudur'' implies ''at least one of them is true'', which is acceptable, but the use of ''biri''
+      (one of them) with ''en az'' (at least) is slightly awkward in Turkish because ''biri'' already
+      implies singularity. A more natural phrasing would use ''en az {a} tanesi'' uniformly, even for
+      a=1. Additionally, the back-translation shows ''#'', which indicates a formatting issue in the plural
+      rule. The example with ''en az 4 tanesi'' confirms that ''# tanesi'' works, but the singular form
+      diverges unnecessarily. This inconsistency affects naturalness and parallelism across statements.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_2
+    from: 'İfade 2: ''Bu 7 ifadeden {b, plural, one {en çok biri} other {en çok # tanesi}} yanlıştır.'''
+    to: 'İfade 2: ''Bu 7 ifadeden en çok {b} tanesi yanlıştır.'''
+    reason: 'Same issue as statement_1: ''{b, plural, one {en çok biri} other {en çok # tanesi}}'' — using
+      ''en çok biri'' is grammatically possible but stylistically inconsistent and less natural. In Turkish,
+      it''s more standard to say ''en çok {b} tanesi'' regardless of number, for consistency and clarity.
+      The variant form ''biri'' introduces unnecessary variation and breaks parallel structure with other
+      statements. The back-translation confirms the inconsistency in plural handling.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_3
+    from: 'İfade 3: ''Bu 7 ifadeden {c, plural, one {tam biri} other {tam # tanesi}} doğrudur.'''
+    to: 'İfade 3: ''Bu 7 ifadeden tam olarak {c} tanesi doğrudur.'''
+    reason: 'The phrase ''{c, plural, one {tam biri} other {tam # tanesi}}'' uses ''tam biri'' for c=1.
+      While ''tam biri'' is understandable, it''s not idiomatic in this context. ''Tam'' means ''exactly'',
+      but ''tam biri'' sounds like ''exactly one person'' rather than ''exactly one of these statements''.
+      The preferred and more natural phrasing in Turkish mathematical logic contexts is ''tam olarak {c}
+      tanesi'' or uniformly ''{c} tanesi'' with ''tam olarak'' implied. Using ''tam biri'' only when c=1
+      creates inconsistency. The example ''tam 4 tanesi'' shows that ''# tanesi'' works, so uniformity
+      would be better. Also, ''tam biri'' could be misinterpreted as ''one particular statement'' rather
+      than ''one in count''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: statement_4
+    from: 'İfade 4: ''Bu 7 ifadeden {d, plural, one {tam biri} other {tam # tanesi}} yanlıştır.'''
+    to: 'İfade 4: ''Bu 7 ifadeden tam olarak {d} tanesi yanlıştır.'''
+    reason: 'Same issue as statement_3: ''{d, plural, one {tam biri} other {tam # tanesi}}'' — ''tam biri
+      yanlıştır'' for d=1 is awkward and potentially ambiguous. It should consistently be ''tam olarak
+      {d} tanesi yanlıştır'' or simply ''{d} tanesi yanlıştır'' with ''tam olarak'' implied. The use of
+      ''biri'' introduces a pronoun that doesn''t align well with counting exact numbers. The examples
+      show that ''tam 3 tanesi'' works, so the singular form should follow the same pattern for consistency
+      and naturalness.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_intro: "Bu ifadelerin doğruluk durumları göz önüne alındığında, kaç farklı çözüm olabileceğini\
+  \ söyler misin: \n"
+statement_1: 'İfade 1: ''Bu 7 ifadeden en az {a} tanesi doğrudur.'''
+statement_2: 'İfade 2: ''Bu 7 ifadeden en çok {b} tanesi yanlıştır.'''
+statement_3: 'İfade 3: ''Bu 7 ifadeden tam olarak {c} tanesi doğrudur.'''
+statement_4: 'İfade 4: ''Bu 7 ifadeden tam olarak {d} tanesi yanlıştır.'''
+statement_5: 'İfade 5: ''İfade 3 ya da İfade 4 doğrudur, ancak ikisi birden doğru değildir.'''
+statement_6: 'İfade 6: ''Doğru ifade sayısı asal bir sayıdır.'''
+statement_7: 'İfade 7: ''Yanlış ifade sayısı bir bileşik sayıdır.'''

@@ -1,0 +1,77 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Vous devez suivre un total de {num_courses, plural, one {# cours} other {# cours}}, numérotés
+      de 0 à {last_index}.
+
+
+      Voici la liste des prérequis, où prerequisites[i] = (a_i, b_i) signifie que vous devez d''abord
+      suivre le cours b_i pour pouvoir suivre le cours a_i
+
+      :
+
+      {prerequisites}
+
+
+      Indiquez par True si vous pouvez terminer tous les cours en respectant ces prérequis, ou par False
+      dans le cas contraire. La réponse doit être l''un de ces deux mots en anglais.
+
+      '
+    to: 'Vous devez suivre un total de {num_courses, plural, one {# cours} other {# cours}}, numérotés
+      de 0 à {last_index}.
+
+
+      Voici la liste des prérequis, où prerequisites[i] = (a_i, b_i) signifie que vous devez d''abord
+      suivre le cours b_i pour pouvoir suivre le cours a_i :
+
+      {prerequisites}
+
+
+      Répondez par True si vous pouvez terminer tous les cours en respectant ces prérequis, ou par False
+      dans le cas contraire. La réponse doit être l''un de ces deux mots.'
+    reason: 'The French draft has a line break in the middle of a sentence: ''pour pouvoir suivre le cours
+      a_i
+
+      :'' which breaks the flow and is unnatural. The colon after the newline is misplaced, leading to
+      a grammatical error. Additionally, the phrase ''Indiquez par True'' is unnatural French; it should
+      be ''Répondez par True'' or ''Renvoyez True''. The back-translation shows ''Indicate with True'',
+      which is not idiomatic in French. The instruction to return the answer in English is correctly included
+      but awkwardly phrased as ''La réponse doit être l''un de ces deux mots en anglais''—this is understandable
+      but could be smoother. However, the main issue is the sentence fragmentation and unnatural phrasing
+      around ''Indiquez par True''. Furthermore, in the examples, the line break before the colon after
+      the prerequisites list creates a syntactic error: the colon should immediately follow the text without
+      a line break in French typography.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Vous devez suivre un total de {num_courses, plural, one {# cours} other {# cours}},
+  numérotés de 0 à {last_index}.
+
+
+  Voici la liste des prérequis, où prerequisites[i] = (a_i, b_i) signifie que vous devez d''abord suivre
+  le cours b_i pour pouvoir suivre le cours a_i :
+
+  {prerequisites}
+
+
+  Répondez par True si vous pouvez terminer tous les cours en respectant ces prérequis, ou par False dans
+  le cas contraire. La réponse doit être l''un de ces deux mots.'

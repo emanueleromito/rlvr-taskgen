@@ -1,0 +1,61 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_any
+    from: mis tahes
+    to: '{state, select, red {punases} green {rohelises} other {suvalises}}'
+    reason: '"mis tahes" is grammatically correct but sounds less natural and slightly awkward in this
+      technical context; the more standard and natural phrasing for "any" in a condition like this would
+      be "suvaline" or simply "kõikides" (in all states). While understandable, "mis tahes" has a colloquial
+      or emphatic tone that doesn''t match the neutral register of the other terms. A better fit would
+      be "suvaline" or "kõikides olekutes", though "mis tahes" is not strictly incorrect.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: state_any
+    from: '{state, select, red {punases} green {rohelises} other {suvalises}}'
+    to: mis tahes
+    reason: 'bad format string: unexpected ''{'' in field name'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Sinu ees on mõned nupud, tuli ja number. Iga nupu vajutamisel lülitub tuli punase ja rohelise vahel.
+  Iga nupp rakendab numbrile matemaatilist tehet, kuid tehe võib sõltuda tule olekust.
+
+  Sinu ülesanne on leida lühim õige nupuvajutuste jada, et jõuda sihtväärtuseni. Vastus peab olema nuppude
+  jada, kus nupud on eraldatud sümboliga ''→'', näiteks: A → B → C
+
+
+  Algväärtus: {initial_value} ({initial_state})
+
+  Sihtväärtus: {target_value}
+
+  Nupud:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (kui {state})'
+operation_add: Lisa
+operation_subtract: Lahuta
+operation_multiply: Korruta
+state_red: punane
+state_green: roheline
+state_any: mis tahes

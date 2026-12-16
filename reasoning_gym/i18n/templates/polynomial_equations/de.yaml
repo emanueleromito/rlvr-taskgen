@@ -1,0 +1,82 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nBeim Lösen von Gleichungen sind folgende Anweisungen zu beachten:\n1. Gib alle Lösungen als\
+      \ durch Kommas getrennte Dezimalzahlen an. Beispiel: \"-0.3773, 0.4005\"\n2. Falls Lösungen in exakter\
+      \ Form vorliegen (z. B. \"u = 2 + sqrt(4560)/172\" und \"u = 2 - sqrt(4560)/172\"), wandle sie in\
+      \ Dezimalform um.\n3. Gibt es keine reellen Lösungen, so ist die Antwort ein leerer String: \"\"\
+      \n4. Formatiere deine Antwort je nach Anzahl der Lösungen:\n   - Bei {n, plural, one {# Lösung}\
+      \ other {# Lösungen}}: {n, plural, one {die entsprechende Dezimalzahl} other {alle durch Kommas\
+      \ getrennten Dezimalzahlen}}\n5. Runde alle Dezimalzahlen auf 4 Nachkommastellen (abrunden, wenn\
+      \ die 5. Nachkommastelle 5 oder größer ist).\n"
+    to: "\nBeim Lösen von Gleichungen sind folgende Anweisungen zu beachten:\n1. Gib alle Lösungen als\
+      \ durch Kommas getrennte Dezimalzahlen an. Beispiel: \"-0.3773, 0.4005\"\n2. Falls Lösungen in exakter\
+      \ Form vorliegen (z. B. \"u = 2 + sqrt(4560)/172\" und \"u = 2 - sqrt(4560)/172\"), wandle sie in\
+      \ Dezimalform um.\n3. Gibt es keine reellen Lösungen, so ist die Antwort ein leerer String: \"\"\
+      \n4. Formatiere deine Antwort je nach Anzahl der Lösungen:\n   - Bei einer Lösung: eine einzelne\
+      \ Dezimalzahl\n   - Bei zwei Lösungen: zwei durch Kommas getrennte Dezimalzahlen\n   - Bei drei\
+      \ oder mehr Lösungen: alle Werte als durch Kommas getrennte Dezimalzahlen\n5. Runde alle Dezimalzahlen\
+      \ auf 4 Nachkommastellen (abrunden, wenn die 5. Nachkommastelle 5 oder größer ist).\n"
+    reason: placeholders ['n'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Löse nach reellem {variable} auf: {polynomial_expanded} = 0'
+    to: 'Löse nach reellen {variable} auf: {polynomial_expanded} = 0'
+    reason: The word 'reellem' is incorrect; it should be 'reellen'. 'Reell' is an adjective meaning 'real'
+      (in the mathematical sense), and it must agree in case, gender, and number with the noun it modifies.
+      Here, '{variable}' is a placeholder for a variable (treated as masculine or neuter singular), and
+      'reellen' is the correct form in the dative case after 'nach'. Using 'reellem' (with 'e' instead
+      of 'ee') is a spelling mistake and not standard German.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: 'Löse nach reellen {variable} auf: {polynomial_expanded} = 0'
+    to: 'Finde die reellen Lösungen für {variable}: {polynomial_expanded} = 0'
+    reason: 'The phrase ''Löse nach reellen {variable} auf'' is unnatural and incorrect in German mathematical
+      context. The preposition ''nach'' is not used correctly here. In German, one does not ''solve nach
+      einer Variablen'' when referring to finding real solutions. Instead, the correct phrasing would
+      be ''Finde reelle Lösungen für {variable}'' or ''Löse die Gleichung nach reellen Werten von {variable}
+      auf''. The current wording suggests solving for the variable in a way that conflicts with standard
+      mathematical German. The examples confirm the issue: ''Löse nach reellen b auf'' is not idiomatic
+      or grammatically correct.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Ermittle den/die reellen Wert(e) von {variable} in der Gleichung: {polynomial_expanded} = 0'
+- 'Finde die reellen Lösungen für {variable}: {polynomial_expanded} = 0'
+- 'Bestimme den/die reellen Wert(e) von {variable}, der/die die Gleichung erfüllt: {polynomial_expanded}
+  = 0'
+- 'Löse die Polynomgleichung für reelles {variable}:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nBeim Lösen von Gleichungen sind folgende Anweisungen zu beachten:\n1. Gib alle\
+  \ Lösungen als durch Kommas getrennte Dezimalzahlen an. Beispiel: \"-0.3773, 0.4005\"\n2. Falls Lösungen\
+  \ in exakter Form vorliegen (z. B. \"u = 2 + sqrt(4560)/172\" und \"u = 2 - sqrt(4560)/172\"), wandle\
+  \ sie in Dezimalform um.\n3. Gibt es keine reellen Lösungen, so ist die Antwort ein leerer String: \"\
+  \"\n4. Formatiere deine Antwort je nach Anzahl der Lösungen:\n   - Bei einer Lösung: eine einzelne Dezimalzahl\n\
+  \   - Bei zwei Lösungen: zwei durch Kommas getrennte Dezimalzahlen\n   - Bei drei oder mehr Lösungen:\
+  \ alle Werte als durch Kommas getrennte Dezimalzahlen\n5. Runde alle Dezimalzahlen auf 4 Nachkommastellen\
+  \ (abrunden, wenn die 5. Nachkommastelle 5 oder größer ist).\n"

@@ -1,0 +1,191 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: animal_one.chicken, animal_other.chicken.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.chicken
+    from: '{count, plural, one {{count} piščanec} two {{count} piščanca} few {{count} piščanci} other
+      {{count} piščancev}}'
+    to: '{count, plural, one {{count} kokoš} two {{count} kokoši} few {{count} kokoši} other {{count}
+      kokoši}}'
+    reason: The back-translation shows 'rooster' instead of 'chicken'. The Slovenian word 'piščanec' specifically
+      means 'rooster' or 'cockerel', not the general term for 'chicken' (which could be gender-neutral).
+      For consistency with the English 'chicken' (which can refer to any age/gender), a more appropriate
+      term like 'kur' (hen/fowl) or 'piščanec' in a broader sense might be acceptable, but 'piščanec'
+      is masculine and typically not used for females. This creates a mismatch in meaning.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.chicken
+    from: '{count, plural, one {{count} piščanec} two {{count} piščanca} few {{count} piščanci} other
+      {{count} piščancev}}'
+    to: '{count, plural, one {{count} kokoš} two {{count} kokoši} few {{count} kokoši} other {{count}
+      kokoš}}'
+    reason: 'Same issue as animal_one.chicken: ''piščanec'' refers specifically to a male chicken (rooster),
+      not a general ''chicken''. The English term ''chickens'' is gender-neutral and includes hens and
+      chicks. Using ''piščanec'' in plural forms (''piščanci'', ''piščancev'') still implies males, which
+      misrepresents the general term. This leads to a meaning mismatch.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.chicken
+    from: '{count, plural, one {{count} kokoš} two {{count} kokoši} few {{count} kokoši} other {{count}
+      kokoš}}'
+    to: '{count, plural, one {{count} kokoš} two {{count} kokoši} few {{count} kokoši} other {{count}
+      kokoši}}'
+    reason: The plural form for 'kokoš' when count is 12 should be 'kokoši' (nominative plural), but the
+      draft uses 'kokoš' which is incorrect. In the example '12 kokoš' the noun is in the wrong grammatical
+      form; it should be '12 kokoši'. The plural block incorrectly maps 'other' to 'kokoš', which is singular.
+      This leads to a grammatical error in Slovenian.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Naloga je prešteti, koliko nog je skupaj na seznamu živali.
+
+
+  Koliko nog je skupaj, če imaš {animals}?
+
+  '
+animal_separator: ', '
+animal_one:
+  snake: '{count, plural, one {{count} kača} two {{count} kači} few {{count} kače} other {{count} kač}}'
+  sea slug: '{count, plural, one {{count} morska polžica} two {{count} morski polžici} few {{count} morske
+    polžice} other {{count} morskih polžic}}'
+  jellyfish: '{count, plural, one {{count} meduza} two {{count} meduzi} few {{count} meduze} other {{count}
+    meduz}}'
+  flatworm: '{count, plural, one {{count} ploski črv} two {{count} ploska črva} few {{count} ploski črvi}
+    other {{count} ploskih črvov}}'
+  leech: '{count, plural, one {{count} pijavka} two {{count} pijavki} few {{count} pijavke} other {{count}
+    pijavk}}'
+  chicken: '{count, plural, one {{count} kokoš} two {{count} kokoši} few {{count} kokoši} other {{count}
+    kokoši}}'
+  bird: '{count, plural, one {{count} ptica} two {{count} ptici} few {{count} ptice} other {{count} ptic}}'
+  human: '{count, plural, one {{count} človek} two {{count} človeka} few {{count} ljudje} other {{count}
+    ljudi}}'
+  duck: '{count, plural, one {{count} raca} two {{count} raci} few {{count} race} other {{count} rac}}'
+  dog: '{count, plural, one {{count} pes} two {{count} psa} few {{count} psi} other {{count} psov}}'
+  cat: '{count, plural, one {{count} mačka} two {{count} mački} few {{count} mačke} other {{count} mačk}}'
+  cow: '{count, plural, one {{count} krava} two {{count} kravi} few {{count} krave} other {{count} krav}}'
+  horse: '{count, plural, one {{count} konj} two {{count} konja} few {{count} konji} other {{count} konj}}'
+  lion: '{count, plural, one {{count} lev} two {{count} leva} few {{count} levi} other {{count} levov}}'
+  elephant: '{count, plural, one {{count} slon} two {{count} slona} few {{count} sloni} other {{count}
+    slonov}}'
+  giraffe: '{count, plural, one {{count} žirafa} two {{count} žirafi} few {{count} žirafe} other {{count}
+    žiraf}}'
+  tiger: '{count, plural, one {{count} tiger} two {{count} tigra} few {{count} tigri} other {{count} tigrov}}'
+  deer: '{count, plural, one {{count} jelen} two {{count} jelena} few {{count} jeleni} other {{count}
+    jelenov}}'
+  sheep: '{count, plural, one {{count} ovca} two {{count} ovci} few {{count} ovce} other {{count} ovac}}'
+  starfish: '{count, plural, one {{count} morska zvezda} two {{count} morski zvezdi} few {{count} morske
+    zvezde} other {{count} morskih zvezd}}'
+  insect: '{count, plural, one {{count} žuželka} two {{count} žuželki} few {{count} žuželke} other {{count}
+    žuželk}}'
+  ant: '{count, plural, one {{count} mravlja} two {{count} mravlji} few {{count} mravlje} other {{count}
+    mravelj}}'
+  butterfly: '{count, plural, one {{count} metulj} two {{count} metulja} few {{count} metulji} other {{count}
+    metuljev}}'
+  beetle: '{count, plural, one {{count} hrošč} two {{count} hrošča} few {{count} hrošči} other {{count}
+    hroščev}}'
+  bee: '{count, plural, one {{count} čebela} two {{count} čebeli} few {{count} čebele} other {{count}
+    čebel}}'
+  wasp: '{count, plural, one {{count} osa} two {{count} osi} few {{count} ose} other {{count} os}}'
+  grasshopper: '{count, plural, one {{count} kobilica} two {{count} kobilici} few {{count} kobilice} other
+    {{count} kobilic}}'
+  cricket: '{count, plural, one {{count} cvrček} two {{count} cvrčka} few {{count} cvrčki} other {{count}
+    cvrčkov}}'
+  cockroach: '{count, plural, one {{count} ščurek} two {{count} ščurka} few {{count} ščurki} other {{count}
+    ščurkov}}'
+  praying mantis: '{count, plural, one {{count} bogomolka} two {{count} bogomolki} few {{count} bogomolke}
+    other {{count} bogomolk}}'
+  firefly: '{count, plural, one {{count} kresnica} two {{count} kresnici} few {{count} kresnice} other
+    {{count} kresnic}}'
+  spider: '{count, plural, one {{count} pajek} two {{count} pajka} few {{count} pajki} other {{count}
+    pajkov}}'
+  scorpion: '{count, plural, one {{count} škorpijon} two {{count} škorpijona} few {{count} škorpijoni}
+    other {{count} škorpijonov}}'
+  crab: '{count, plural, one {{count} rak} two {{count} raka} few {{count} raki} other {{count} rakov}}'
+  lobster: '{count, plural, one {{count} jastog} two {{count} jastoga} few {{count} jastogi} other {{count}
+    jastogov}}'
+  shrimp: '{count, plural, one {{count} kozica} two {{count} kozici} few {{count} kozice} other {{count}
+    kozic}}'
+  woodlouse: '{count, plural, one {{count} suhozemni raček} two {{count} suhozemna račka} few {{count}
+    suhozemni rački} other {{count} suhozemnih račkov}}'
+animal_other:
+  snake: '{count, plural, one {{count} kača} two {{count} kači} few {{count} kače} other {{count} kač}}'
+  sea slug: '{count, plural, one {{count} morska polžica} two {{count} morski polžici} few {{count} morske
+    polžice} other {{count} morskih polžic}}'
+  jellyfish: '{count, plural, one {{count} meduza} two {{count} meduzi} few {{count} meduze} other {{count}
+    meduz}}'
+  flatworm: '{count, plural, one {{count} ploski črv} two {{count} ploska črva} few {{count} ploski črvi}
+    other {{count} ploskih črvov}}'
+  leech: '{count, plural, one {{count} pijavka} two {{count} pijavki} few {{count} pijavke} other {{count}
+    pijavk}}'
+  chicken: '{count, plural, one {{count} kokoš} two {{count} kokoši} few {{count} kokoši} other {{count}
+    kokoši}}'
+  bird: '{count, plural, one {{count} ptica} two {{count} ptici} few {{count} ptice} other {{count} ptic}}'
+  human: '{count, plural, one {{count} človek} two {{count} človeka} few {{count} ljudje} other {{count}
+    ljudi}}'
+  duck: '{count, plural, one {{count} raca} two {{count} raci} few {{count} race} other {{count} rac}}'
+  dog: '{count, plural, one {{count} pes} two {{count} psa} few {{count} psi} other {{count} psov}}'
+  cat: '{count, plural, one {{count} mačka} two {{count} mački} few {{count} mačke} other {{count} mačk}}'
+  cow: '{count, plural, one {{count} krava} two {{count} kravi} few {{count} krave} other {{count} krav}}'
+  horse: '{count, plural, one {{count} konj} two {{count} konja} few {{count} konji} other {{count} konj}}'
+  lion: '{count, plural, one {{count} lev} two {{count} leva} few {{count} levi} other {{count} levov}}'
+  elephant: '{count, plural, one {{count} slon} two {{count} slona} few {{count} sloni} other {{count}
+    slonov}}'
+  giraffe: '{count, plural, one {{count} žirafa} two {{count} žirafi} few {{count} žirafe} other {{count}
+    žiraf}}'
+  tiger: '{count, plural, one {{count} tiger} two {{count} tigra} few {{count} tigri} other {{count} tigrov}}'
+  deer: '{count, plural, one {{count} jelen} two {{count} jelena} few {{count} jeleni} other {{count}
+    jelenov}}'
+  sheep: '{count, plural, one {{count} ovca} two {{count} ovci} few {{count} ovce} other {{count} ovac}}'
+  starfish: '{count, plural, one {{count} morska zvezda} two {{count} morski zvezdi} few {{count} morske
+    zvezde} other {{count} morskih zvezd}}'
+  insect: '{count, plural, one {{count} žuželka} two {{count} žuželki} few {{count} žuželke} other {{count}
+    žuželk}}'
+  ant: '{count, plural, one {{count} mravlja} two {{count} mravlji} few {{count} mravlje} other {{count}
+    mravelj}}'
+  butterfly: '{count, plural, one {{count} metulj} two {{count} metulja} few {{count} metulji} other {{count}
+    metuljev}}'
+  beetle: '{count, plural, one {{count} hrošč} two {{count} hrošča} few {{count} hrošči} other {{count}
+    hroščev}}'
+  bee: '{count, plural, one {{count} čebela} two {{count} čebeli} few {{count} čebele} other {{count}
+    čebel}}'
+  wasp: '{count, plural, one {{count} osa} two {{count} osi} few {{count} ose} other {{count} os}}'
+  grasshopper: '{count, plural, one {{count} kobilica} two {{count} kobilici} few {{count} kobilice} other
+    {{count} kobilic}}'
+  cricket: '{count, plural, one {{count} cvrček} two {{count} cvrčka} few {{count} cvrčki} other {{count}
+    cvrčkov}}'
+  cockroach: '{count, plural, one {{count} ščurek} two {{count} ščurka} few {{count} ščurki} other {{count}
+    ščurkov}}'
+  praying mantis: '{count, plural, one {{count} bogomolka} two {{count} bogomolki} few {{count} bogomolke}
+    other {{count} bogomolk}}'
+  firefly: '{count, plural, one {{count} kresnica} two {{count} kresnici} few {{count} kresnice} other
+    {{count} kresnic}}'
+  spider: '{count, plural, one {{count} pajek} two {{count} pajka} few {{count} pajki} other {{count}
+    pajkov}}'
+  scorpion: '{count, plural, one {{count} škorpijon} two {{count} škorpijona} few {{count} škorpijoni}
+    other {{count} škorpijonov}}'
+  crab: '{count, plural, one {{count} rak} two {{count} raka} few {{count} raki} other {{count} rakov}}'
+  lobster: '{count, plural, one {{count} jastog} two {{count} jastoga} few {{count} jastogi} other {{count}
+    jastogov}}'
+  shrimp: '{count, plural, one {{count} kozica} two {{count} kozici} few {{count} kozice} other {{count}
+    kozic}}'
+  woodlouse: '{count, plural, one {{count} suhozemni raček} two {{count} suhozemna račka} few {{count}
+    suhozemni rački} other {{count} suhozemnih račkov}}'

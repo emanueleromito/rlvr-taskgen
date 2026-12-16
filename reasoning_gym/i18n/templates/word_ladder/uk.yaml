@@ -1,0 +1,76 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''ланцюжок слів'' is less accurate than ''word ladder'', which is commonly
+      translated as ''ланцюг слів'' or ''словесний ланцюг'' in Ukrainian; ''ланцюжок'' sounds diminutive
+      and informal. Also, ''існуючим українським словом'' incorrectly specifies Ukrainian as the target
+      language, while the original refers to English words — this must reflect the target language of
+      the task, which in the source is English. Since the instruction is language-specific, stating ''українським
+      словом'' contradicts the task if the actual words are in English. The back-translation confirms
+      this mismatch: it refers to Ukrainian words, which alters the original meaning.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Перетворіть сходинки слів із ''{start}'' на ''{end}'', змінюючи по одній літері за раз.
+
+      Дайте відповідь у вигляді послідовності слів великими літерами, розділених комами, без пробілів.
+
+      Кожен крок має бути дійсним українським словом.'
+    to: 'Перетворіть словникову драбину з ''{start}'' на ''{end}'', змінюючи по одній літері за раз.
+
+      Надайте відповідь у вигляді послідовності слів великими літерами, розділених комами, без пробілів.
+
+      Кожен крок має бути дійсним українським словом.'
+    reason: The phrase 'сходинки слів' is an unnatural translation of 'word ladder'; the correct and more
+      natural term in Ukrainian would be 'лестницю слів' or simply 'слівну лестницю'. Additionally, 'із'
+      is less standard than 'з' in this context, though not incorrect; however, the bigger issue is that
+      'word ladder' as 'сходинки слів' sounds like a literal, awkward calque. Native Ukrainian educational
+      materials typically use 'лестниця слів'. Furthermore, the instruction says 'дійсним українським
+      словом' (valid Ukrainian word), which correctly replaces 'English', but the rest of the phrasing
+      could be smoother. The back-translation matches the intent, but the Ukrainian draft is awkward and
+      non-idiomatic in its metaphor use.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Перетворіть словникову драбину з ''{start}'' на ''{end}'', змінюючи по одній літері за раз.
+
+      Надайте відповідь у вигляді послідовності слів великими літерами, розділених комами, без пробілів.
+
+      Кожен крок має бути дійсним українським словом.'
+    to: 'Перетворіть ланцюжок слів ''{start}'' на ''{end}'', змінюючи по одній літері за крок.
+
+      Надайте відповідь у вигляді послідовності слів великими літерами, розділених комами, без пробілів.
+
+      Кожен крок має бути існуючим українським словом.'
+    reason: '''словникову драбину'' is an unnatural translation of ''word ladder''; the correct and commonly
+      used term in Ukrainian is ''ланцюжок слів'' or ''слівний ланцюжок''. The phrase ''драбину з'' is
+      awkward and not idiomatic. Additionally, ''дійсним українським словом'' uses ''дійсним'' (meaning
+      ''real'' in the sense of ''actual'') which is less natural than ''існуючим'' or ''правильним'' in
+      this context; ''валідним'' or ''існуючим українським словом'' would be more appropriate. The back-translation
+      shows fidelity to meaning but the Ukrainian draft does not read naturally as a teacher would write
+      it.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Перетворіть ланцюжок слів ''{start}'' на ''{end}'', змінюючи по одній літері за крок.
+
+  Надайте відповідь у вигляді послідовності слів великими літерами, розділених комами, без пробілів.
+
+  Кожен крок має бути існуючим українським словом.'

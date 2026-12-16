@@ -1,0 +1,58 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Laske funktion {integrand} integraalifunktio: ∫ {integrand} dx'
+    to: 'Määritä integraalifunktio: ∫ {integrand} dx'
+    reason: 'The Finnish draft adds ''funktion {integrand}'' which makes the sentence redundant and awkward
+      because the integrand is already present in the integral notation. The phrase ''Laske funktion {integrand}
+      integraalifunktio: ∫ {integrand} dx'' repeats the same expression twice, which is not present in
+      the English source and may confuse the student. The English source only says ''Calculate the antiderivative:
+      ∫ {integrand} dx'', so the Finnish version should not introduce the function name explicitly before
+      the integral.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: 'Määritä integraalifunktio: ∫ {integrand} dx'
+    to: 'Määritä antiderivaatta: ∫ {integrand} dx'
+    reason: same as item [0] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Määritä integraalifunktio: ∫ {integrand} dx'
+- 'Määritä antiderivaatta: ∫ {integrand} dx'
+- 'Määritä annetun funktion integraalifunktio: ∫ {integrand} dx'
+answer_instruction: '
+
+  Laskutoimituksissa noudata seuraavia ohjeita:
+
+  Käytä tehtävässä annettuja muuttujasymboleja
+
+  1. Käytä potensseissa merkintää ** eikä ^. Esimerkiksi kirjoita 7*X**2, älä 7*X^2.
+
+  2. Merkitse kertomerkki * aina näkyviin laskutoimituksissa. Esimerkiksi kirjoita `-3*X**3*sin(X) - 9*X**2*cos(X)
+  + 18*X*sin(X) + 18*cos(X) + C` eikä `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C`.
+
+  3. Käytä eksponenttifunktiolle merkintää `exp(x)` tai `E**(x)` (eli Eulerin luvulle iso E).
+
+  '

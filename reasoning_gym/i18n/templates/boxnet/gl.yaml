@@ -1,0 +1,89 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: none.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: '
+
+  Es un planificador central encargado de dirixir axentes nun campo en forma de grella para mover caixas
+  de cores aos seus obxectivos correspondentes da mesma cor.
+
+  Cada axente ocupa un cadrado de 1x1 e só pode interactuar cos obxectos que se atopan no seu cadrado.
+  Os axentes poden mover unha caixa a un cadrado adxacente ou
+
+  directamente a un cadrado obxectivo da mesma cor. Un cadrado pode conter varias caixas e obxectivos.
+  Os cadrados identifícanse polas súas coordenadas centrais
+
+  (exemplo: square[0.5, 0.5]). As accións formúlanse así: move(box_color, destination), onde box_color
+  é a cor da caixa e
+
+  destination é ben un obxectivo da mesma cor ou ben un cadrado adxacente. O obxectivo é crear unha secuencia
+  de plans de acción que indique
+
+  a cada axente como emparellar todas as caixas cos seus obxectivos da mesma cor da maneira máis eficiente.
+
+
+  Cumpre as seguintes regras ao especificar o plan de acción:
+
+  1. Unha acción por axente: Asigna só unha acción a cada axente de cada vez. Non obstante, a resposta
+  final debe ser unha lista de plans de acción para varios pasos.
+
+  2. Claves únicas para os axentes: Usa claves únicas para cada axente no plan de acción en formato JSON.
+  A clave debe ser as coordenadas do axente no formato "Agent[x, y]".
+
+  3. Prioriza o emparellamento de caixas cos obxectivos: Sempre prioriza as accións que emparellen unha
+  caixa co seu obxectivo fronte a mover unha caixa a un cadrado adxacente.
+
+  4. Planificación secuencial de accións: A resposta completa debe ser unha lista de plans de acción para
+  varios pasos, non devolvas só un plan dun paso.
+
+  5. Formato claro: Asegúrate de que o plan de acción estea claramente formateado en JSON, con cada acción
+  dun axente especificada como un par chave-valor.
+
+  6. Resolución de conflitos: Asegúrate de que non se asignen accións a dous axentes que poidan interferir
+  entre si.
+
+  7. Optimiza a eficiencia: Procura minimizar o número de movementos necesarios para emparellar todas
+  as caixas cos seus obxectivos.
+
+
+  Este é o formato para o teu plan de acción:
+
+  Proporciona a túa resposta final como unha lista de dicionarios de accións.
+
+  Por exemplo:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+  ```
+
+  Inclúe un axente no plan de acción só se ten unha tarefa que realizar a continuación.
+
+
+
+  As caixas que quedan e os axentes son: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Estou en square[{row}, {column}], observo {items}, podo
+  facer {actions}
+
+  '

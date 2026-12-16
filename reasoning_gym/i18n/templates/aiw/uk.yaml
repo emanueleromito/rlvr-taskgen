@@ -1,0 +1,156 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    colleagues_templates[0]: 'The Ukrainian draft changes the meaning in the sentence about Matilda. The
+      original English states that Matilda is part of {female_name}''s circle and is a colleague of {male_name},
+      but does not say she is excluded from {male_name}''s circle. The Ukrainian version says: ''Єдина
+      особа, яка не входить до кола {male_name}, але є його колегою'' — this incorrectly implies Matilda
+      is not in {male_name}''s circle, while in the English version, she *is* in his circle (she is his
+      colleague and part of the described group). The phrase ''does not have other colleagues aside -
+      with the only exception of Matilda'' in English means Matilda is the *only additional* colleague
+      outside the circle, not that she is excluded from it. Thus, the Ukrainian misrepresents the logic.
+      Also, ''належить до її кола'' (''belongs to her circle'') adds a term (''коло'') not in the original
+      and introduces ambiguity. The structure is also less clear than the source.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colleagues_templates[0], siblings_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[1]
+    from: '{female_name} має {num_sisters, plural, one {# сестру} few {# сестри} many {# сестер} other
+      {# сестер}} і {num_brothers, plural, one {# брата} few {# братів} many {# братів} other {# братів}}.
+      Скільки сестер має брат {male_name}?'
+    to: '{female_name} має {num_sisters, plural, one {# сестру} few {# сестри} many {# сестер} other {#
+      сестер}} та {num_brothers, plural, one {# брата} few {# братів} many {# братів} other {# братів}}.
+      Скільки сестер має брат цієї особи, якщо його звуть {male_name}?'
+    reason: The back-translation shows that the Ukrainian version incorrectly implies that {male_name}
+      is {female_name}'s brother (via apposition), but the English source does not state this relationship.
+      The Ukrainian sentence 'Скільки сестер має брат {male_name}?' treats {male_name} as a standalone
+      name, but the logic of the riddle depends on {male_name} being unrelated to {female_name}. The phrasing
+      may mislead the solver into assuming a familial connection that isn't there. The original English
+      keeps {male_name} independent, while the Ukrainian draft, especially in context, risks implying
+      a false link.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colleagues_templates[0]
+    from: '{female_name} має {num_male_colleagues_alice_circle, plural, one {# колегу-чоловіка} few {#
+      колег-чоловіків} many {# колег-чоловіків} other {# колег-чоловіків}} і {num_female_colleagues_alice_circle,
+      plural, one {# колегу-жінку} few {# колег-жінок} many {# колег-жінок} other {# колег-жінок}}. Це
+      всі колеги, які є в {female_name}. Усі згадані особи в оточенні {female_name} є колегами одне одного.
+      {male_name} має загалом {num_male_colleagues_bob_circle, plural, one {# колегу-чоловіка} few {#
+      колег-чоловіків} many {# колег-чоловіків} other {# колег-чоловіків}} і {num_female_colleagues_bob_circle,
+      plural, one {# колегу-жінку} few {# колег-жінок} many {# колег-жінок} other {# колег-жінок}}. Усі
+      згадані особи в оточенні {male_name} є колегами одне одного. Люди з кола {male_name} не мають інших
+      колег, окрім Матильди. Вона є колегою {male_name} і також колегою {female_name}, належачи до кола
+      {female_name}. Усі згадані особи не мають інших колег, окрім уже описаної групи людей. Скільки колег-жінок
+      має Матильда?'
+    to: '{female_name} має {num_male_colleagues_alice_circle, plural, one {# колегу-чоловіка} few {# колег-чоловіків}
+      many {# колег-чоловіків} other {# колег-чоловіків}} і {num_female_colleagues_alice_circle, plural,
+      one {# колегу-жінку} few {# колег-жінок} many {# колег-жінок} other {# колег-жінок}}. Це всі колеги
+      {female_name}. Усі згадані особи в оточенні {female_name} є колегами одне одного. {male_name} має
+      загалом {num_male_colleagues_bob_circle, plural, one {# колегу-чоловіка} few {# колег-чоловіків}
+      many {# колег-чоловіків} other {# колег-чоловіків}} і {num_female_colleagues_bob_circle, plural,
+      one {# колегу-жінку} few {# колег-жінок} many {# колег-жінок} other {# колег-жінок}}. Усі згадані
+      особи в оточенні {male_name} є колегами одне одного. Люди з кола {male_name} не мають інших колег,
+      окрім як Матильду. Вона є колегою {male_name} і також колегою {female_name}, належачи до кола {female_name}.
+      Усі згадані особи не мають інших колег, окрім уже описаної групи людей. Скільки колег-жінок має
+      Матильда?'
+    reason: The phrase 'Люди з кола {male_name} не мають інших колег, окрім Матильди' means 'The people
+      from {male_name}'s circle have no other colleagues except Matilda', which reverses the intended
+      meaning. The English source says Matilda is an *additional* colleague outside the circle, not the
+      *only* colleague. The correct meaning is that they have no other colleagues *aside from* Matilda
+      — i.e., Matilda is the exception *to the exclusion*, not the sole colleague. The Ukrainian phrasing
+      incorrectly suggests Matilda is their only colleague, which breaks the logic. It should be 'не мають
+      інших колег, крім як Матильди' or better rephrased to avoid ambiguity, but as written, it distorts
+      the meaning.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: siblings_templates[1]
+    from: '{female_name} має {num_sisters, plural, one {# сестру} few {# сестри} many {# сестер} other
+      {# сестер}} та {num_brothers, plural, one {# брата} few {# братів} many {# братів} other {# братів}}.
+      Скільки сестер має брат цієї особи, якщо його звуть {male_name}?'
+    to: '{female_name} має {num_sisters, plural, one {# сестру} few {# сестри} many {# сестер} other {#
+      сестер}} та {num_brothers, plural, one {# брата} few {# братів} many {# братів} other {# братів}}.
+      Скільки сестер має брат {male_name}?'
+    reason: 'The phrase ''брат цієї особи, якщо його звуть {male_name}'' incorrectly changes the meaning.
+      The original specifies ''{male_name}’s brother'', but the Ukrainian refers to ''this person’s brother
+      whose name is {male_name}'', which implies that {male_name} is the brother, not the person whose
+      brother is being asked about. This creates confusion: it suggests {male_name} is the brother of
+      {female_name}, but the logic requires counting sisters of {male_name}’s brother — i.e., the brother
+      of {male_name}, not of {female_name}. The Ukrainian version misattributes the brother relationship
+      and thus alters the puzzle''s logic. Additionally, ''цієї особи'' (this person) is vague and not
+      equivalent to ''{female_name}'' as the anchor.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colleagues_templates[0]
+    from: '{female_name} має {num_male_colleagues_alice_circle, plural, one {# колегу-чоловіка} few {#
+      колег-чоловіків} many {# колег-чоловіків} other {# колег-чоловіків}} і {num_female_colleagues_alice_circle,
+      plural, one {# колегу-жінку} few {# колег-жінок} many {# колег-жінок} other {# колег-жінок}}. Це
+      всі колеги {female_name}. Усі згадані особи в оточенні {female_name} є колегами одне одного. {male_name}
+      має загалом {num_male_colleagues_bob_circle, plural, one {# колегу-чоловіка} few {# колег-чоловіків}
+      many {# колег-чоловіків} other {# колег-чоловіків}} і {num_female_colleagues_bob_circle, plural,
+      one {# колегу-жінку} few {# колег-жінок} many {# колег-жінок} other {# колег-жінок}}. Усі згадані
+      особи в оточенні {male_name} є колегами одне одного. Люди з кола {male_name} не мають інших колег,
+      окрім як Матильду. Вона є колегою {male_name} і також колегою {female_name}, належачи до кола {female_name}.
+      Усі згадані особи не мають інших колег, окрім уже описаної групи людей. Скільки колег-жінок має
+      Матильда?'
+    to: '{female_name} має {num_male_colleagues_alice_circle, plural, one {# колегу-чоловіка} few {# колег-чоловіків}
+      many {# колег-чоловіків} other {# колег-чоловіків}} і {num_female_colleagues_alice_circle, plural,
+      one {# колегу-жінку} few {# колег-жінок} many {# колег-жінок} other {# колег-жінок}}. Це всі колеги
+      {female_name}. Усі згадані особи в оточенні {female_name} є колегами одне одного. {male_name} має
+      загалом {num_male_colleagues_bob_circle, plural, one {# колегу-чоловіка} few {# колег-чоловіків}
+      many {# колег-чоловіків} other {# колег-чоловіків}} і {num_female_colleagues_bob_circle, plural,
+      one {# колегу-жінку} few {# колег-жінок} many {# колег-жінок} other {# колег-жінок}}. Усі згадані
+      особи в оточенні {male_name} є колегами одне одного. Єдина особа, яка не входить до кола {male_name},
+      але є його колегою, — це Матильда. Вона також є колегою {female_name} і належить до її кола. Усі
+      згадані особи не мають інших колег, окрім уже описаних. Скільки колег-жінок має Матильда?'
+    reason: 'The phrase ''Люди з кола {male_name} не мають інших колег, окрім як Матильду'' is ungrammatical
+      and unnatural. ''окрім як'' is incorrect syntax; it should be ''окрім Матильди''. Furthermore, the
+      sentence structure implies that the people in {male_name}''s circle have no colleagues except Matilda
+      — but Matilda is not part of that circle, which contradicts the intended meaning. The correct meaning
+      is that Matilda is an additional colleague connecting the two circles. The phrasing ''Вона є колегою
+      {male_name} і також колегою {female_name}, належачи до кола {female_name}'' is ambiguous: ''належачи
+      до кола {female_name}'' suggests she is only in {female_name}''s circle, but she must be shared.
+      The logic requires her to be in both circles, but the Ukrainian implies she belongs exclusively
+      to {female_name}''s. This distorts the network structure and misleads the solver.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+siblings_templates:
+- '{female_name} має {num_brothers, plural, one {# брата} few {# братів} many {# братів} other {# братів}}
+  і {num_sisters, plural, one {# сестру} few {# сестри} many {# сестер} other {# сестер}}. Скільки сестер
+  має брат {female_name}?'
+- '{female_name} має {num_sisters, plural, one {# сестру} few {# сестри} many {# сестер} other {# сестер}}
+  та {num_brothers, plural, one {# брата} few {# братів} many {# братів} other {# братів}}. Скільки сестер
+  має брат {male_name}?'
+friends_templates:
+- '{female_name} має {num_male, plural, one {# друга} few {# друзів} many {# друзів} other {# друзів}}
+  і {num_female, plural, one {# подругу} few {# подруг} many {# подруг} other {# подруг}}. Усі вони дружать
+  між собою і не мають інших друзів. Скільки подруг має {male_name}, один із друзів {female_name}?'
+colleagues_templates:
+- '{female_name} має {num_male_colleagues_alice_circle, plural, one {# колегу-чоловіка} few {# колег-чоловіків}
+  many {# колег-чоловіків} other {# колег-чоловіків}} і {num_female_colleagues_alice_circle, plural, one
+  {# колегу-жінку} few {# колег-жінок} many {# колег-жінок} other {# колег-жінок}}. Це всі колеги {female_name}.
+  Усі згадані особи в оточенні {female_name} є колегами одне одного. {male_name} має загалом {num_male_colleagues_bob_circle,
+  plural, one {# колегу-чоловіка} few {# колег-чоловіків} many {# колег-чоловіків} other {# колег-чоловіків}}
+  і {num_female_colleagues_bob_circle, plural, one {# колегу-жінку} few {# колег-жінок} many {# колег-жінок}
+  other {# колег-жінок}}. Усі згадані особи в оточенні {male_name} є колегами одне одного. Єдина особа,
+  яка не входить до кола {male_name}, але є його колегою, — це Матильда. Вона також є колегою {female_name}
+  і належить до її кола. Усі згадані особи не мають інших колег, окрім уже описаних. Скільки колег-жінок
+  має Матильда?'

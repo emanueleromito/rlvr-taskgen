@@ -1,0 +1,145 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: article_a, article_an, question_template, round_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_a
+    from: ''
+    to: eit
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_an
+    from: ''
+    to: eit
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: 'Runde {round}: Legg til {add} og fjern {remove}.'
+    to: 'Runde {round}: Legg til {add_article} {add}-kort og fjern {remove_article} {remove}-kort.'
+    reason: placeholders ['add', 'remove', 'round'] != English ['add', 'add_article', 'remove', 'remove_article',
+      'round'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Det er fleire bokstavkort, og spelet følgjer desse reglane:
+
+      1. Til byrjinga er det 13 kort.
+
+      2. Kvar gong blir eit nytt kort lagt til, og eit resultat blir avgjort. Deretter blir eitt kort
+      fjerna.
+
+      3. Viss det er to like kort på handa, og det nyaste kortet er det same som desse to, blir resultatet
+      «Peng».
+
+      4. Viss det er to kort på handa slik at det nye kortet kan danne ein samanhengande bokstavfølgje
+      med dei, blir resultatet «Chi». Døme: ABC, BCD, CDE og så bortetter.
+
+      5. Viss det nye kortet ikkje oppfyller vilkåra i punkt 3 og 4, blir resultatet «Pass».
+
+      6. «Peng» går føre «Chi».
+
+      7. Kortet som blir fjerna, påverkar ikkje resultatet i denne runden.
+
+
+      Svaret ditt skal vere eitt av desse orda: Peng, Chi eller Pass.
+
+
+      No, med dei opphavlege korta {cards}, kva blir resultatet etter å ha utført desse rundane:
+
+      {operations}
+
+      '
+    to: 'Det er fleire bokstavkort, og spelet følgjer desse reglane:
+
+      1. Til byrjinga er det 13 kort.
+
+      2. Kvar gong blir eit nytt kort lagt til, og eit resultat blir avgjort. Deretter blir eitt kort
+      fjerna.
+
+      3. Viss det er to like kort på handa, og det nyaste kortet er det same som desse to, blir resultatet
+      Peng.
+
+      4. Viss det er to kort på handa slik at det nye kortet kan danne ein konsekutiv bokstavrekke med
+      dei, blir resultatet Chi. Døme: ABC, BCD, CDE og så bortetter.
+
+      5. Viss det nye kortet ikkje oppfyller vilkåra i punkt 3 og 4, blir resultatet Pass.
+
+      6. Peng går føre Chi.
+
+      7. Kortet som blir fjerna, påverkar ikkje resultatet i denne runden.
+
+
+      Svaret ditt skal vere eitt av desse tre orda: Peng, Chi eller Pass.
+
+
+      No, med dei opphavlege korta {cards}, kva blir resultatet etter å ha utført desse rundane:
+
+      {operations}
+
+      '
+    reason: 'The phrase "samanhengande bokstavfølgje" is less precise than the English ''consecutive letter
+      sequence'' and could be interpreted more loosely; the correct and more natural term in Norwegian
+      Nynorsk for ''consecutive sequence'' in this context would be "samanhengjande rekkjefølge" or "konsekutiv
+      bokstavrekke". Additionally, the use of «Peng», «Chi», «Pass» in guillemets is acceptable, but the
+      instruction says ''svaret ditt skal vere eitt av desse orda: Peng, Chi eller Pass'' without quotation
+      marks, which is correct per requirements — however, the example output in the rule list uses guillemets
+      while the instruction line does not, creating inconsistency. The rules must consistently present
+      the words without quotes, as per task requirement: ''must stay exactly "Peng", "Chi", "Pass" ...
+      without quotes'' in output instruction. Furthermore, ''dette orda'' should be ''eines av desse tre
+      ordene'' to match the required precision and avoid ambiguity. The back-translation shows minor deviations
+      (e.g., ''original cards'' vs ''initial cards''), but the main issue is the lack of exact terminology
+      and register consistency in a technical rule description.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Det er fleire bokstavkort, og spelet følgjer desse reglane:
+
+  1. Til byrjinga er det 13 kort.
+
+  2. Kvar gong blir eit nytt kort lagt til, og eit resultat blir avgjort. Deretter blir eitt kort fjerna.
+
+  3. Viss det er to like kort på handa, og det nyaste kortet er det same som desse to, blir resultatet
+  Peng.
+
+  4. Viss det er to kort på handa slik at det nye kortet kan danne ein konsekutiv bokstavrekke med dei,
+  blir resultatet Chi. Døme: ABC, BCD, CDE og så bortetter.
+
+  5. Viss det nye kortet ikkje oppfyller vilkåra i punkt 3 og 4, blir resultatet Pass.
+
+  6. Peng går føre Chi.
+
+  7. Kortet som blir fjerna, påverkar ikkje resultatet i denne runden.
+
+
+  Svaret ditt skal vere eitt av desse tre orda: Peng, Chi eller Pass.
+
+
+  No, med dei opphavlege korta {cards}, kva blir resultatet etter å ha utført desse rundane:
+
+  {operations}
+
+  '
+round_template: 'Runde {round}: Legg til {add_article} {add}-kort og fjern {remove_article} {remove}-kort.'
+article_a: eit
+article_an: eit

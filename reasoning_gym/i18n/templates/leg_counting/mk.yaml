@@ -1,0 +1,141 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: animal_one.beetle, animal_other.beetle, animal_other.human, animal_other.lobster.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.beetle
+    from: '{count} бубачки'
+    to: '{count, plural, one {# бубачка} other {# бубачки}}'
+    reason: '"{count} бубачки" is incorrect for singular count. The example shows "1 бубачки", which is
+      grammatically wrong — it should be "бубачка" for singular. The plural block is missing, and the
+      form does not change with count.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.beetle
+    from: '{count, plural, one {# бубачки} other {# бубачки}}'
+    to: '{count, plural, one {# бубачка} other {# бубачки}}'
+    reason: The plural block "{count, plural, one {# бубачки} other {# бубачки}}" always uses "бубачки",
+      which is incorrect for singular. It should be "бубачка" for singular. The singular form is missing
+      — the current form uses plural for both cases. The example "1 бубачки" is ungrammatical.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.lobster
+    from: '{count, plural, one {# јастог} other {# јастози}}'
+    to: '{count, plural, one {# јастог} other {# јастоци}}'
+    reason: The plural form "јастози" is incorrect. The correct plural of "јастог" is "јастоци". "Јастози"
+      is not a valid form in Macedonian.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.human
+    from: '{count, plural, one {# човек} other {# луѓе}}'
+    to: '{count, plural, one {# човек} other {# човеци}}'
+    reason: The translation uses 'луѓе' (people) for plural, which is a different semantic category than
+      'humans'. 'Луѓе' refers to persons in a social context, while 'humans' as a biological category
+      should consistently be translated as 'човек' in singular and 'луѓе' is not the correct plural form
+      in scientific or counting contexts. The correct plural should be 'човека' for 'humans' to maintain
+      technical accuracy.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Вашата задача е да пресметате колку нозе има вкупно кога ви е даден список на животни.
+
+
+  Колку нозе има вкупно ако имате {animals}?
+
+  '
+animal_separator: ', '
+animal_one:
+  snake: '{count} змија'
+  sea slug: '{count} морски полжав'
+  jellyfish: '{count} медуза'
+  flatworm: '{count} сплескан црв'
+  leech: '{count} пијавица'
+  chicken: '{count} кокошка'
+  bird: '{count} птица'
+  human: '{count} човек'
+  duck: '{count} патка'
+  dog: '{count} куче'
+  cat: '{count} мачка'
+  cow: '{count} крава'
+  horse: '{count} коњ'
+  lion: '{count} лав'
+  elephant: '{count} слон'
+  giraffe: '{count} жирафа'
+  tiger: '{count} тигар'
+  deer: '{count, plural, one {# срна} other {# срни}}'
+  sheep: '{count} овца'
+  starfish: '{count} морска ѕвезда'
+  insect: '{count} инсект'
+  ant: '{count} мравка'
+  butterfly: '{count} пеперутка'
+  beetle: '{count, plural, one {# бубачка} other {# бубачки}}'
+  bee: '{count} пчела'
+  wasp: '{count} оса'
+  grasshopper: '{count} скакулец'
+  cricket: '{count} штурче'
+  cockroach: '{count} бубашваба'
+  praying mantis: '{count} богомолка'
+  firefly: '{count} светулка'
+  spider: '{count} пајак'
+  scorpion: '{count} скорпија'
+  crab: '{count} рак'
+  lobster: '{count} јастог'
+  shrimp: '{count} ракче'
+  woodlouse: '{count} стоногалка'
+animal_other:
+  snake: '{count, plural, one {# змија} other {# змии}}'
+  sea slug: '{count, plural, one {# морски полжав} other {# морски полжави}}'
+  jellyfish: '{count, plural, one {# медуза} other {# медузи}}'
+  flatworm: '{count, plural, one {# сплескан црв} other {# сплескани црви}}'
+  leech: '{count, plural, one {# пијавица} other {# пијавици}}'
+  chicken: '{count, plural, one {# кокошка} other {# кокошки}}'
+  bird: '{count, plural, one {# птица} other {# птици}}'
+  human: '{count, plural, one {# човек} other {# човеци}}'
+  duck: '{count, plural, one {# патка} other {# патки}}'
+  dog: '{count, plural, one {# куче} other {# кучиња}}'
+  cat: '{count, plural, one {# мачка} other {# мачки}}'
+  cow: '{count, plural, one {# крава} other {# крави}}'
+  horse: '{count, plural, one {# коњ} other {# коњи}}'
+  lion: '{count, plural, one {# лав} other {# лавови}}'
+  elephant: '{count, plural, one {# слон} other {# слонови}}'
+  giraffe: '{count, plural, one {# жирафа} other {# жирафи}}'
+  tiger: '{count, plural, one {# тигар} other {# тигри}}'
+  deer: '{count, plural, one {# срна} other {# срни}}'
+  sheep: '{count, plural, one {# овца} other {# овци}}'
+  starfish: '{count, plural, one {# морска ѕвезда} other {# морски ѕвезди}}'
+  insect: '{count, plural, one {# инсект} other {# инсекти}}'
+  ant: '{count, plural, one {# мравка} other {# мравки}}'
+  butterfly: '{count, plural, one {# пеперутка} other {# пеперутки}}'
+  beetle: '{count, plural, one {# бубачка} other {# бубачки}}'
+  bee: '{count, plural, one {# пчела} other {# пчели}}'
+  wasp: '{count, plural, one {# оса} other {# оси}}'
+  grasshopper: '{count, plural, one {# скакулец} other {# скакулци}}'
+  cricket: '{count, plural, one {# штурче} other {# штурчиња}}'
+  cockroach: '{count, plural, one {# бубашваба} other {# бубашваби}}'
+  praying mantis: '{count, plural, one {# богомолка} other {# богомолки}}'
+  firefly: '{count, plural, one {# светулка} other {# светулки}}'
+  spider: '{count, plural, one {# пајак} other {# пајаци}}'
+  scorpion: '{count, plural, one {# скорпија} other {# скорпии}}'
+  crab: '{count, plural, one {# рак} other {# ракови}}'
+  lobster: '{count, plural, one {# јастог} other {# јастоци}}'
+  shrimp: '{count, plural, one {# ракче} other {# ракчиња}}'
+  woodlouse: '{count, plural, one {# стоногалка} other {# стоногалки}}'

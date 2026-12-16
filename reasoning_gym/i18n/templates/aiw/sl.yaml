@@ -1,0 +1,233 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    siblings_templates[0]: The phrase 'brat osebe z imenom {female_name}' is unnecessarily formal and
+      unnatural in Slovenian. While grammatically correct, it sounds bureaucratic or overly explicit for
+      a puzzle context. The natural phrasing would be '{female_name}'s brat' (without declining the name),
+      as names are typically not declined in such constructions in modern Slovenian. The current version
+      adds complexity and distance from the intended meaning, which should mirror the simple possessive
+      in the English original.
+    siblings_templates[1]: 'Same issue as siblings_templates[0]: ''brat osebe z imenom {male_name}'' is
+      unnatural and overly formal. It should be ''{male_name}''s brat'' or simply ''brat osebe {male_name}''
+      without ''z imenom'' to sound natural. The current phrasing disrupts fluency and does not reflect
+      how a teacher would phrase the question in Slovenian.'
+    friends_templates[0]: The phrase 'moški prijatelj {female_name}, {male_name}' is ambiguous and awkward.
+      In Slovenian, appositions require correct word order and case agreement. The correct and natural
+      phrasing would be '{male_name}, moški prijatelj {female_name}', placing the name first followed
+      by the descriptor. As written, it sounds like {male_name} is an afterthought or parenthetical, which
+      confuses the syntax. Also, 'Vsi so prijatelji med seboj' is acceptable but slightly unnatural; 'Vsi
+      so si medsebojno prijatelji' or 'Vsi so prijatelji drug z drugim' would be better, though this is
+      minor. The main issue is word order in the apposition.
+    colleagues_templates[0]: The phrase 'kolegica {male_name}' is incorrect — it should be 'kolegica {male_name}-a'
+      (genitive) to show possession, but in Slovenian, when using names with possessive constructions,
+      the correct form is to use the genitive particle or structure. However, in modern usage, it's more
+      natural to say 'kolegica {male_name}' without declension, especially with foreign names. But the
+      bigger issue is 'Ljudje v krogu okoli Bob' — 'okoli Bob' should be 'okoli Boba' (genitive required
+      after 'okoli'). Similarly, 'kolegica Bob' should be 'kolegica Boba'. These missing genitive endings
+      make the examples ungrammatical. Example sentence has 'Bob' instead of 'Boba', which is incorrect.
+      This affects grammaticality with placeholder values.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colleagues_templates[0], friends_templates[0], siblings_templates[0],
+    siblings_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[0]
+    from: '{female_name} ima {num_brothers, plural, one {# brata} two {# brata} few {# brate} other {#
+      bratov}} in ima tudi {num_sisters, plural, one {# sestro} two {# sestri} few {# sestre} other {#
+      sester}}. Koliko sester ima brat od {female_name}?'
+    to: '{female_name} ima {num_brothers, plural, one {# brata} two {# brata} few {# brate} other {# bratov}}
+      in ima tudi {num_sisters, plural, one {# sestro} two {# sestri} few {# sestre} other {# sester}}.
+      Koliko sester ima {female_name}in brat?'
+    reason: 'The phrase ''brat od {female_name}'' is unnatural and incorrect in Slovenian. The correct
+      possessive form should be ''{female_name}in brat'' (without declining the name) to mean ''the brother
+      of {female_name}''. The use of ''od'' here is unidiomatic and does not reflect how possession is
+      typically expressed for family relations in Slovenian. Example sentence: ''Koliko sester ima brat
+      od Jennifer?'' is grammatically incorrect; it should be ''Koliko sester ima Jenniferin brat?'''
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[1]
+    from: '{female_name} ima {num_sisters, plural, one {# sestro} two {# sestri} few {# sestre} other
+      {# sester}} in ima tudi {num_brothers, plural, one {# brata} two {# brata} few {# brate} other {#
+      bratov}}. Koliko sester ima brat od {male_name}?'
+    to: '{female_name} ima {num_sisters, plural, one {# sestro} two {# sestri} few {# sestre} other {#
+      sester}} in ima tudi {num_brothers, plural, one {# brata} two {# brata} few {# brate} other {# bratov}}.
+      Koliko sester ima {male_name}in brat?'
+    reason: 'Same issue as siblings_templates[0]: ''brat od {male_name}'' is incorrect and unnatural.
+      It should be ''{male_name}in brat'' to correctly express possession. In the example, ''brat od John''
+      should be ''Johnov brat'' (or ''Johnin brat'' with correct diacritics if needed); the current phrasing
+      is not how a native Slovenian speaker or teacher would write it'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: friends_templates[0]
+    from: '{female_name} ima {num_male, plural, one {# moškega prijatelja} two {# moška prijatelja} few
+      {# moške prijatelje} other {# moških prijateljev}} in ima tudi {num_female, plural, one {# žensko
+      prijateljico} two {# ženski prijateljici} few {# ženske prijateljice} other {# ženskih prijateljic}}.
+      Vsi so prijatelji med seboj in nimajo drugih prijateljev. Koliko ženskih prijateljic ima {male_name},
+      moški prijatelj od {female_name}?'
+    to: '{female_name} ima {num_male, plural, one {# moškega prijatelja} two {# moška prijatelja} few
+      {# moške prijatelje} other {# moških prijateljev}} in ima tudi {num_female, plural, one {# žensko
+      prijateljico} two {# ženski prijateljici} few {# ženske prijateljice} other {# ženskih prijateljic}}.
+      Vsi so prijatelji in nimajo drugih prijateljev. Koliko ženskih prijateljic ima {female_name}in moški
+      prijatelj {male_name}?'
+    reason: The phrase 'moški prijatelj od {female_name}' is unidiomatic. The correct and natural way
+      to express possession in this context is '{female_name}in moški prijatelj'. The use of 'od' here
+      is incorrect for possessive constructions involving named individuals. Additionally, 'Vsi so prijatelji
+      med seboj' is slightly awkward; 'med seboj' is redundant since 'Vsi so prijatelji' suffices. However,
+      the main issue is the possessive construction
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colleagues_templates[0]
+    from: '{female_name} ima {num_male_colleagues_alice_circle, plural, one {# moškega kolego} two {#
+      moška kolega} few {# moške kolege} other {# moških kolegov}} in ima tudi {num_female_colleagues_alice_circle,
+      plural, one {# žensko kolegico} two {# ženski kolegici} few {# ženske kolegice} other {# ženskih
+      kolegic}}. To so vsi kolegi, ki jih ima {female_name}. Vsi omenjeni ljudje okoli {female_name} so
+      kolegi med seboj. {male_name} ima skupaj {num_male_colleagues_bob_circle, plural, one {# moškega
+      kolego} two {# moška kolega} few {# moške kolege} other {# moških kolegov}} in {num_female_colleagues_bob_circle,
+      plural, one {# žensko kolegico} two {# ženski kolegici} few {# ženske kolegice} other {# ženskih
+      kolegic}}. Vsi omenjeni ljudje okoli {male_name} so kolegi med seboj. Ljudje v krogu okoli {male_name}
+      nimajo drugih kolegov – razen Matilde. Ona je kolegica {male_name} in je tudi kolegica {female_name},
+      saj je del kroga okoli {female_name}. Vsi omenjeni nimajo drugih kolegov kot že opisana skupina
+      ljudi. Koliko ženskih kolegic ima Matilda?'
+    to: '{female_name} ima {num_male_colleagues_alice_circle, plural, one {# moškega kolego} two {# moška
+      kolega} few {# moške kolege} other {# moških kolegov}} in ima tudi {num_female_colleagues_alice_circle,
+      plural, one {# žensko kolegico} two {# ženski kolegici} few {# ženske kolegice} other {# ženskih
+      kolegic}}. To so vsi kolegi, ki jih ima {female_name}. Vsi omenjeni ljudje so kolegi med seboj.
+      {male_name} ima skupaj {num_male_colleagues_bob_circle, plural, one {# moškega kolego} two {# moška
+      kolega} few {# moške kolege} other {# moških kolegov}} in {num_female_colleagues_bob_circle, plural,
+      one {# žensko kolegico} two {# ženski kolegici} few {# ženske kolegice} other {# ženskih kolegic}}.
+      Vsi omenjeni ljudje so kolegi med seboj. Ljudje v {male_name}inem krogu nimajo drugih kolegov –
+      razen Matilde. Ona je {male_name}ina kolegica in je tudi {female_name}ina kolegica, saj je del {female_name}inega
+      kroga. Vsi omenjeni nimajo drugih kolegov kot že opisana skupina ljudi. Koliko ženskih kolegic ima
+      Matilda?'
+    reason: The phrase 'kolegica {male_name}' lacks proper possessive marking. In Slovenian, it should
+      be '{male_name}in kolegica' to correctly express 'colleague of {male_name}'. The current form omits
+      the possessive suffix and article agreement, making it grammatically incorrect. Similarly, 'del
+      kroga okoli {female_name}' should be rephrased more naturally as 'del {female_name}inega kroga'
+      or similar. The phrase 'Ljudje v krogu okoli Bob' in the example lacks possessive marking and should
+      be 'Ljudje v krogu okoli Bova' or better 'v Bobovem krogu'. The current draft fails to properly
+      decline names or use possessive forms, which is essential in Slovenian
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: siblings_templates[0]
+    from: '{female_name} ima {num_brothers, plural, one {# brata} two {# brata} few {# brate} other {#
+      bratov}} in ima tudi {num_sisters, plural, one {# sestro} two {# sestri} few {# sestre} other {#
+      sester}}. Koliko sester ima {female_name}in brat?'
+    to: '{female_name} ima {num_brothers, plural, one {# brata} two {# brata} few {# brate} other {# bratov}}
+      in ima tudi {num_sisters, plural, one {# sestro} two {# sestri} few {# sestre} other {# sester}}.
+      Koliko sester ima brat osebe z imenom {female_name}?'
+    reason: The possessive construction '{female_name}in brat' is incorrect in Slovenian. Names in possessive
+      constructions must either remain undeclined with a preposition (e.g., 'brat osebe imena {female_name}')
+      or use a properly declined form if the name allows it. 'Jenniferin brat' is acceptable only if 'Jennifer'
+      is treated as a fully Slovenized noun, which is not reliable across names. This form may be perceived
+      as unnatural or grammatically incorrect, especially with non-Slovene names. The construction should
+      be rephrased to avoid incorrect possessive morphology.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: siblings_templates[1]
+    from: '{female_name} ima {num_sisters, plural, one {# sestro} two {# sestri} few {# sestre} other
+      {# sester}} in ima tudi {num_brothers, plural, one {# brata} two {# brata} few {# brate} other {#
+      bratov}}. Koliko sester ima {male_name}in brat?'
+    to: '{female_name} ima {num_sisters, plural, one {# sestro} two {# sestri} few {# sestre} other {#
+      sester}} in ima tudi {num_brothers, plural, one {# brata} two {# brata} few {# brate} other {# bratov}}.
+      Koliko sester ima brat osebe z imenom {male_name}?'
+    reason: 'Same issue as siblings_templates[0]: ''{male_name}in brat'' (e.g., ''Johnin brat'') is grammatically
+      problematic. The possessive form incorrectly assumes that foreign names can be freely declined with
+      ''-in'' in Slovenian. This is not standard or natural in formal or educational Slovenian. The construction
+      leads to unnatural phrasing and should be avoided.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: friends_templates[0]
+    from: '{female_name} ima {num_male, plural, one {# moškega prijatelja} two {# moška prijatelja} few
+      {# moške prijatelje} other {# moških prijateljev}} in ima tudi {num_female, plural, one {# žensko
+      prijateljico} two {# ženski prijateljici} few {# ženske prijateljice} other {# ženskih prijateljic}}.
+      Vsi so prijatelji in nimajo drugih prijateljev. Koliko ženskih prijateljic ima {female_name}in moški
+      prijatelj {male_name}?'
+    to: '{female_name} ima {num_male, plural, one {# moškega prijatelja} two {# moška prijatelja} few
+      {# moške prijatelje} other {# moških prijateljev}} in ima tudi {num_female, plural, one {# žensko
+      prijateljico} two {# ženski prijateljici} few {# ženske prijateljice} other {# ženskih prijateljic}}.
+      Vsi so prijatelji med seboj in nimajo drugih prijateljev. Koliko ženskih prijateljic ima moški prijatelj
+      {female_name}, {male_name}?'
+    reason: The phrase '{female_name}in moški prijatelj {male_name}' (e.g., 'Maryin moški prijatelj William')
+      again uses the incorrect possessive form '{female_name}in', which is not natural or grammatically
+      correct for foreign names in Slovenian. This construction forces declension of names that are not
+      typically declined, making it sound unnatural. A better phrasing would use 'moški prijatelj {female_name},
+      {male_name}' or similar structure to avoid possessive name inflection.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colleagues_templates[0]
+    from: '{female_name} ima {num_male_colleagues_alice_circle, plural, one {# moškega kolego} two {#
+      moška kolega} few {# moške kolege} other {# moških kolegov}} in ima tudi {num_female_colleagues_alice_circle,
+      plural, one {# žensko kolegico} two {# ženski kolegici} few {# ženske kolegice} other {# ženskih
+      kolegic}}. To so vsi kolegi, ki jih ima {female_name}. Vsi omenjeni ljudje so kolegi med seboj.
+      {male_name} ima skupaj {num_male_colleagues_bob_circle, plural, one {# moškega kolego} two {# moška
+      kolega} few {# moške kolege} other {# moških kolegov}} in {num_female_colleagues_bob_circle, plural,
+      one {# žensko kolegico} two {# ženski kolegici} few {# ženske kolegice} other {# ženskih kolegic}}.
+      Vsi omenjeni ljudje so kolegi med seboj. Ljudje v {male_name}inem krogu nimajo drugih kolegov –
+      razen Matilde. Ona je {male_name}ina kolegica in je tudi {female_name}ina kolegica, saj je del {female_name}inega
+      kroga. Vsi omenjeni nimajo drugih kolegov kot že opisana skupina ljudi. Koliko ženskih kolegic ima
+      Matilda?'
+    to: '{female_name} ima {num_male_colleagues_alice_circle, plural, one {# moškega kolego} two {# moška
+      kolega} few {# moške kolege} other {# moških kolegov}} in ima tudi {num_female_colleagues_alice_circle,
+      plural, one {# žensko kolegico} two {# ženski kolegici} few {# ženske kolegice} other {# ženskih
+      kolegic}}. To so vsi kolegi, ki jih ima {female_name}. Vsi omenjeni so kolegi med seboj. {male_name}
+      ima skupaj {num_male_colleagues_bob_circle, plural, one {# moškega kolego} two {# moška kolega}
+      few {# moške kolege} other {# moških kolegov}} in {num_female_colleagues_bob_circle, plural, one
+      {# žensko kolegico} two {# ženski kolegici} few {# ženske kolegice} other {# ženskih kolegic}}.
+      Vsi omenjeni so kolegi med seboj. Ljudje v krogu okoli {male_name} nimajo drugih kolegov – razen
+      Matilde. Ona je kolegica {male_name} in je tudi kolegica {female_name}, saj je del kroga okoli {female_name}.
+      Vsi omenjeni nimajo drugih kolegov kot že opisana skupina ljudi. Koliko ženskih kolegic ima Matilda?'
+    reason: 'The possessive constructions ''{male_name}ina kolegica'' and ''{female_name}ina kolegica''
+      (e.g., ''Bobina kolegica'', ''Aliceina kolegica'') repeat the same error: incorrectly declining
+      foreign names with ''-ina'' to form possessives. This is not standard in Slovenian, especially in
+      formal or educational contexts. Additionally, ''ljudje v {male_name}inem krogu'' (''people in {male_name}''s
+      circle'') uses ''{male_name}inem'', another invalid possessive form. These forms are unnatural and
+      grammatically questionable. The text should use invariable names with prepositions or rephrased
+      constructions to avoid declining names.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 4
+siblings_templates:
+- '{female_name} ima {num_brothers, plural, one {# brata} two {# brata} few {# brate} other {# bratov}}
+  in ima tudi {num_sisters, plural, one {# sestro} two {# sestri} few {# sestre} other {# sester}}. Koliko
+  sester ima brat osebe z imenom {female_name}?'
+- '{female_name} ima {num_sisters, plural, one {# sestro} two {# sestri} few {# sestre} other {# sester}}
+  in ima tudi {num_brothers, plural, one {# brata} two {# brata} few {# brate} other {# bratov}}. Koliko
+  sester ima brat osebe z imenom {male_name}?'
+friends_templates:
+- '{female_name} ima {num_male, plural, one {# moškega prijatelja} two {# moška prijatelja} few {# moške
+  prijatelje} other {# moških prijateljev}} in ima tudi {num_female, plural, one {# žensko prijateljico}
+  two {# ženski prijateljici} few {# ženske prijateljice} other {# ženskih prijateljic}}. Vsi so prijatelji
+  med seboj in nimajo drugih prijateljev. Koliko ženskih prijateljic ima moški prijatelj {female_name},
+  {male_name}?'
+colleagues_templates:
+- '{female_name} ima {num_male_colleagues_alice_circle, plural, one {# moškega kolego} two {# moška kolega}
+  few {# moške kolege} other {# moških kolegov}} in ima tudi {num_female_colleagues_alice_circle, plural,
+  one {# žensko kolegico} two {# ženski kolegici} few {# ženske kolegice} other {# ženskih kolegic}}.
+  To so vsi kolegi, ki jih ima {female_name}. Vsi omenjeni so kolegi med seboj. {male_name} ima skupaj
+  {num_male_colleagues_bob_circle, plural, one {# moškega kolego} two {# moška kolega} few {# moške kolege}
+  other {# moških kolegov}} in {num_female_colleagues_bob_circle, plural, one {# žensko kolegico} two
+  {# ženski kolegici} few {# ženske kolegice} other {# ženskih kolegic}}. Vsi omenjeni so kolegi med seboj.
+  Ljudje v krogu okoli {male_name} nimajo drugih kolegov – razen Matilde. Ona je kolegica {male_name}
+  in je tudi kolegica {female_name}, saj je del kroga okoli {female_name}. Vsi omenjeni nimajo drugih
+  kolegov kot že opisana skupina ljudi. Koliko ženskih kolegic ima Matilda?'

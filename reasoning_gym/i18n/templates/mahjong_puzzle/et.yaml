@@ -1,0 +1,131 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: article_a, article_an, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_a
+    from: ''
+    to: '""'
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_an
+    from: ''
+    to: '""'
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Käes on mitu tähekaarti ning mängu reeglid on järgmised:
+
+      1. Alguses on 13 kaarti.
+
+      2. Iga voorus lisatakse üks uus kaart, määratakse tulemus ning seejärel eemaldatakse üks kaart.
+
+      3. Kui käes on kaks ühesugust kaarti ning vast lisatud kaart on sama nagu need kaks, on tulemus
+      "Peng".
+
+      4. Kui käes on kaks kaarti, millega vast lisatud kaart moodustab järjestikuste tähtede jada (nt
+      ABC, BCD, CDE jne), on tulemus "Chi".
+
+      5. Kui vast lisatud kaart ei vasta punktide 3 ja 4 tingimustele, on tulemus "Pass".
+
+      6. "Peng" on prioriteetsem kui "Chi".
+
+      7. Eemaldatav kaart ei mõjuta selle vooru tulemuse määramist.
+
+
+      Sinu vastus peab olema üks järgmistest: Peng, Chi või Pass.
+
+
+      Kui algkaardid on {cards}, milline on tulemus pärast alljärgnevate voorude sooritamist:
+
+      {operations}
+
+      '
+    to: 'Käes on mitu tähekaarti ning mängu reeglid on järgmised:
+
+      1. Alguses on 13 kaarti.
+
+      2. Iga voorus lisatakse üks uus kaart, määratakse tulemus ning seejärel eemaldatakse üks kaart.
+
+      3. Kui käes on kaks ühesugust kaarti ning vast lisatud kaart on sama nagu need kaks, on tulemus
+      "Peng".
+
+      4. Kui käes on kaks kaarti, millega vast lisatud kaart moodustab järjestikuste tähtede jada (nt
+      ABC, BCD, CDE jne), on tulemus "Chi".
+
+      5. Kui vast lisatud kaart ei vasta punktide 3 ja 4 tingimustele, on tulemus "Pass".
+
+      6. "Peng" on prioriteetsem kui "Chi".
+
+      7. Eemaldatav kaart ei mõjuta selle vooru tulemuse määramist.
+
+
+      Sinu väljund peab olema üks järgmistest: "Peng", "Chi" või "Pass" (ilma jutumärkideta).
+
+
+      Kui algkaardid on {cards}, milline on tulemus pärast alljärgnevate voorude sooritamist:
+
+      {operations}
+
+      '
+    reason: 'In the sentence "Sinu vastus peab olema üks järgmistest: Peng, Chi või Pass.", the words
+      "Peng", "Chi", and "Pass" should be in quotes to match the English source and ensure machine-comparison
+      clarity. The instruction says the answer must be one of these three words (without quotes), but
+      in the Estonian version, the quotes are missing both in the list and in the instruction. This could
+      lead to ambiguity, as the requirement for exact, case-sensitive output ("Peng", "Chi", "Pass") is
+      not clearly emphasized. Additionally, the example uses ''Peng, Chi või Pass'' without quotes, which
+      deviates from the required format. The rule about exact matching implies that quotes should be present
+      in the instruction to highlight the literal expected output, even if not included in the final answer.
+      Their absence may mislead the solver about formatting expectations.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Käes on mitu tähekaarti ning mängu reeglid on järgmised:
+
+  1. Alguses on 13 kaarti.
+
+  2. Iga voorus lisatakse üks uus kaart, määratakse tulemus ning seejärel eemaldatakse üks kaart.
+
+  3. Kui käes on kaks ühesugust kaarti ning vast lisatud kaart on sama nagu need kaks, on tulemus "Peng".
+
+  4. Kui käes on kaks kaarti, millega vast lisatud kaart moodustab järjestikuste tähtede jada (nt ABC,
+  BCD, CDE jne), on tulemus "Chi".
+
+  5. Kui vast lisatud kaart ei vasta punktide 3 ja 4 tingimustele, on tulemus "Pass".
+
+  6. "Peng" on prioriteetsem kui "Chi".
+
+  7. Eemaldatav kaart ei mõjuta selle vooru tulemuse määramist.
+
+
+  Sinu väljund peab olema üks järgmistest: "Peng", "Chi" või "Pass" (ilma jutumärkideta).
+
+
+  Kui algkaardid on {cards}, milline on tulemus pärast alljärgnevate voorude sooritamist:
+
+  {operations}
+
+  '
+round_template: '{round}. voor: Lisa {add_article} {add} kaart ja eemalda {remove_article} {remove} kaart.'
+article_a: '""'
+article_an: '""'

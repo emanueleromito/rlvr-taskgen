@@ -1,0 +1,152 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: 'The Serbian draft has a redundant and confusing construction: after ''{n_sides,
+      plural...}'' it continues with another ''{n_minus_1, plural...}'' that repeats the number of angles,
+      leading to ungrammatical and duplicated phrasing in the examples, e.g., ''čijih su prva 6 unutrašnjih
+      uglova: 5 unutrašnjih uglova su:''. This creates a double mention of the angle count and is incorrect.
+      The structure should not repeat the number of angles with a second plural block. The back-translation
+      shows this redundancy (''whose first # internal angles are: # internal angles are:''), confirming
+      the error.'
+    question_templates[2]: 'The Serbian draft uses ''#-ougao'' which is not standard Serbian word formation;
+      it should be ''{n_sides}-tougao'' or written as a full word like ''trougao'', ''četvorougao'', etc.
+      The form ''5-ougao'' or ''6-ougao'' is unnatural and not used in Serbian mathematical language.
+      Additionally, the example shows ''Posmatraj konveksni 3-ougao'', which is incorrect; it should be
+      ''trougao''. The template fails to produce natural or correct terms for polygons. Also, ''čije je
+      prvo # unutrašnje ugle'' mixes singular and plural (prvo with ugle), which is grammatically wrong.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: '{n_sides, plural, one {Dat je konveksni mnogougao sa # stranom, čiji su prvih # unutrašnji
+      ugao:} few {Dat je konveksni mnogougao sa # strane, čiji su prvih # unutrašnja ugla:} other {Dat
+      je konveksni mnogougao sa # strana, čiji su prvih # unutrašnjih uglova:}} {angle_list}. Kolika je
+      mera preostalog unutrašnjeg ugla (u stepenima)?Vrati samo ugao kao odgovor.Nemoj navoditi jedinice
+      u odgovoru.'
+    to: '{n_sides, plural, one {Dat je konveksni mnogougao sa # stranom, čija su prva # unutrašnja ugla:}
+      few {Dat je konveksni mnogougao sa # strane, čijih su prva # unutrašnjih uglova:} other {Dat je
+      konveksni mnogougao sa # strana, čijih su prva # unutrašnjih uglova:}} {angle_list}. Kolika je mera
+      preostalog unutrašnjeg ugla (u stepenima)?Vrati samo ugao kao odgovor.Nemoj navoditi jedinice u
+      odgovoru.'
+    reason: placeholders ['angle_list', 'n_sides'] != English ['angle_list', 'n_minus_1', 'n_sides'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: '{n_sides, plural, one {Posmatraj konveksni #-ougao čiji je prvi # unutrašnji ugao:} few {Posmatraj
+      konveksni #-ougao čija su prva # unutrašnja ugla:} other {Posmatraj konveksni #-ougao čijih je prvih
+      # unutrašnjih uglova:}} {angle_list}. Odredi meru preostalog ugla.Vrati samo ugao kao odgovor.Nemoj
+      navoditi jedinice u odgovoru.'
+    to: '{n_sides, plural, one {Posmatraj konveksni #-ougao čije je prvo # unutrašnje ugle:} few {Posmatraj
+      konveksni #-ougao čijih su prva # unutrašnjih uglova:} other {Posmatraj konveksni #-ougao čijih
+      su prva # unutrašnjih uglova:}} {angle_list}. Odredi meru preostalog ugla.Vrati samo ugao kao odgovor.Nemoj
+      navoditi jedinice u odgovoru.'
+    reason: placeholders ['angle_list', 'n_sides'] != English ['angle_list', 'n_minus_1', 'n_sides'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: '{n_sides, plural, one {Konveksni mnogougao ima # stranu.} few {Konveksni mnogougao ima # strane.}
+      other {Konveksni mnogougao ima # strana.}} Mere prvih {n_minus_1, plural, one {# unutrašnjeg ugla
+      su:} few {# unutrašnja ugla su:} other {# unutrašnjih uglova su:}} {angle_list}. Odredi meru poslednjeg
+      unutrašnjeg ugla.Vrati samo ugao kao odgovor.Nemoj navoditi jedinice u odgovoru.'
+    to: '{n_sides, plural, one {Konveksni mnogougao ima # stranu.} few {Konveksni mnogougao ima # strane.}
+      other {Konveksni mnogougao ima # strana.}} Mere prvih {n_minus_1, plural, one {# unutrašnjeg ugla
+      su:} few {# unutrašnjih uglova su:} other {# unutrašnjih uglova su:}} {angle_list}. Odredi meru
+      poslednjeg unutrašnjeg ugla.Vrati samo ugao kao odgovor.Nemoj navoditi jedinice u odgovoru.'
+    reason: 'The phrase ''prvih {n_minus_1, plural, ...}'' incorrectly uses the plural form for the count
+      of angles in all cases except ''one'', but the grammar does not match Serbian case requirements.
+      In the example with n_minus_1=2: ''prvih 2 unutrašnja ugla su'' — here, ''unutrašnja'' is the wrong
+      form; it should be ''unutrašnja ugla'' (with genitive plural ''uglova'') to agree with ''prvih''
+      and the number 2. Correct would be ''prvih 2 unutrašnja ugla'' → should be ''prvih 2 unutrašnja
+      ugla'' only if it''s colloquial, but formally it requires ''uglova'' — however, the adjective must
+      also match: ''unutrašnjih uglova''. The correct form is ''prvih {n_minus_1} unutrašnjih uglova su''
+      for n_minus_1 >= 2 in genitive plural. The current draft uses ''unutrašnja ugla'' for ''few'', which
+      is grammatically incorrect. It should be ''unutrašnjih uglova'' for both ''few'' and ''other'' in
+      this context because ''prvih'' requires genitive plural. Thus, the draft has incorrect noun-adjective
+      agreement in Serbian.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: '{n_sides, plural, one {Dat je konveksni mnogougao sa # stranom, čija su prva # unutrašnja ugla:}
+      few {Dat je konveksni mnogougao sa # strane, čijih su prva # unutrašnjih uglova:} other {Dat je
+      konveksni mnogougao sa # strana, čijih su prva # unutrašnjih uglova:}} {angle_list}. Kolika je mera
+      preostalog unutrašnjeg ugla (u stepenima)?Vrati samo ugao kao odgovor.Nemoj navoditi jedinice u
+      odgovoru.'
+    to: '{n_sides, plural, one {Dat je konveksni mnogougao sa # stranom, čija su prva # unutrašnja ugla:}
+      few {Dat je konveksni mnogougao sa # strane, čijih su prva # unutrašnjih uglova:} other {Dat je
+      konveksni mnogougao sa # strana, čijih su prva # unutrašnjih uglova:}} {n_minus_1, plural, one {#
+      unutrašnji ugao je:} few {# unutrašnja ugla su:} other {# unutrašnjih uglova su:}} {angle_list}.
+      Kolika je mera preostalog unutrašnjeg ugla (u stepenima)? Vrati samo ugao kao odgovor. Nemoj davati
+      jedinice u odgovoru.'
+    reason: placeholders ['angle_list', 'n_sides'] != English ['angle_list', 'n_minus_1', 'n_sides'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: '{n_sides, plural, one {Posmatraj konveksni #-ougao čije je prvo # unutrašnje ugle:} few {Posmatraj
+      konveksni #-ougao čijih su prva # unutrašnjih uglova:} other {Posmatraj konveksni #-ougao čijih
+      su prva # unutrašnjih uglova:}} {angle_list}. Odredi meru preostalog ugla.Vrati samo ugao kao odgovor.Nemoj
+      navoditi jedinice u odgovoru.'
+    to: '{n_sides, plural, one {Posmatraj konveksni #-ougao čije je prvo # unutrašnje ugle:} few {Posmatraj
+      konveksni #-ougao čijih su prva # unutrašnjih uglova:} other {Posmatraj konveksni #-ougao čijih
+      su prva # unutrašnjih uglova:}} {n_minus_1, plural, one {# unutrašnji ugao je:} few {# unutrašnja
+      ugla su:} other {# unutrašnjih uglova su:}} {angle_list}. Odredi meru preostalog ugla. Vrati samo
+      ugao kao odgovor. Nemoj davati jedinice u odgovoru.'
+    reason: placeholders ['angle_list', 'n_sides'] != English ['angle_list', 'n_minus_1', 'n_sides'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: '{n_sides, plural, one {Konveksni mnogougao ima # stranu.} few {Konveksni mnogougao ima # strane.}
+      other {Konveksni mnogougao ima # strana.}} Mere prvih {n_minus_1, plural, one {# unutrašnjeg ugla
+      su:} few {# unutrašnjih uglova su:} other {# unutrašnjih uglova su:}} {angle_list}. Odredi meru
+      poslednjeg unutrašnjeg ugla.Vrati samo ugao kao odgovor.Nemoj navoditi jedinice u odgovoru.'
+    to: '{n_sides, plural, one {Konveksni mnogougao ima # stranu.} few {Konveksni mnogougao ima # strane.}
+      other {Konveksni mnogougao ima # strana.}} Mere prvih {n_minus_1, plural, one {# unutrašnjeg ugla
+      su:} few {# unutrašnjih uglova su:} other {# unutrašnjih uglova su:}} {angle_list}. Odredi meru
+      poslednjeg unutrašnjeg ugla. Vrati samo ugao kao odgovor. Nemoj davati jedinice u odgovoru.'
+    reason: 'The phrase ''Vrati samo ugao kao odgovor.'' and ''Nemoj navoditi jedinice u odgovoru.'' lack
+      spaces after the preceding sentence and before the next instruction, which makes them run together
+      unnaturally in Serbian. In the examples, we see that they are concatenated without spaces: ''Odredi
+      meru poslednjeg unutrašnjeg ugla.Vrati samo ugao kao odgovor.Nemoj navoditi jedinice u odgovoru.''
+      This creates a punctuation and spacing error — in natural Serbian, a space should follow the period.
+      While the meaning is preserved, the lack of spacing renders the text unnatural and unprofessional,
+      as if machine-generated. Teachers would write with proper spacing. Additionally, ''navoditi'' is
+      slightly off-register; ''navoditi'' means ''to mention'' or ''to cite'', but in this context, ''nemoj
+      davati'' or ''ne uključuj'' would be more natural for ''do not give/include''. However, the main
+      issue is the missing spaces between sentences.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_templates:
+- '{n_sides, plural, one {Dat je konveksni mnogougao sa # stranom, čija su prva # unutrašnja ugla:} few
+  {Dat je konveksni mnogougao sa # strane, čijih su prva # unutrašnjih uglova:} other {Dat je konveksni
+  mnogougao sa # strana, čijih su prva # unutrašnjih uglova:}} {n_minus_1, plural, one {# unutrašnji ugao
+  je:} few {# unutrašnja ugla su:} other {# unutrašnjih uglova su:}} {angle_list}. Kolika je mera preostalog
+  unutrašnjeg ugla (u stepenima)? Vrati samo ugao kao odgovor. Nemoj davati jedinice u odgovoru.'
+- '{n_sides, plural, one {Konveksni mnogougao ima # stranu.} few {Konveksni mnogougao ima # strane.} other
+  {Konveksni mnogougao ima # strana.}} Mere prvih {n_minus_1, plural, one {# unutrašnjeg ugla su:} few
+  {# unutrašnjih uglova su:} other {# unutrašnjih uglova su:}} {angle_list}. Odredi meru poslednjeg unutrašnjeg
+  ugla. Vrati samo ugao kao odgovor. Nemoj davati jedinice u odgovoru.'
+- '{n_sides, plural, one {Posmatraj konveksni #-ougao čije je prvo # unutrašnje ugle:} few {Posmatraj
+  konveksni #-ougao čijih su prva # unutrašnjih uglova:} other {Posmatraj konveksni #-ougao čijih su prva
+  # unutrašnjih uglova:}} {n_minus_1, plural, one {# unutrašnji ugao je:} few {# unutrašnja ugla su:}
+  other {# unutrašnjih uglova su:}} {angle_list}. Odredi meru preostalog ugla. Vrati samo ugao kao odgovor.
+  Nemoj davati jedinice u odgovoru.'

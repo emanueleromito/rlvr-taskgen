@@ -1,0 +1,101 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Portuguese draft incorrectly specifies ''palavra {start} na palavra {end}''
+      which back-translates to ''word {start} into the word {end}'', but the original English uses ''Transform
+      the word ladder \''{start}\'' to \''{end}\'''', meaning the entire ladder transformation is between
+      two words. The phrase ''Transforme a palavra {start} na palavra {end}'' suggests transforming one
+      word into another directly, not via a ladder of intermediate steps. While the rest of the instruction
+      captures the one-letter change and valid words, the key concept of a ''word ladder'' is lost. Additionally,
+      ''palavra {start}'' is awkward — it should be ''a palavra {start}'' or better, repeat the quotes
+      as in the source. Also, the original specifies the answer format as ''comma-separated sequence of
+      uppercase letters'', but the Portuguese says ''sequência de palavras em maiúsculas'', which is correct,
+      but ''letters'' vs ''palavras'' shows a mismatch: the solver must output words, not letters. However,
+      the main flaw is the omission of the term ''word ladder'' concept and slightly imprecise phrasing
+      affecting task clarity.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Transforma a escada de palavras de ''{start}'' para ''{end}'', mudando uma letra de cada vez.
+
+      Apresente a sua resposta como uma sequência de palavras em maiúsculas separadas por vírgulas, sem
+      espaços.
+
+      Cada passo deve ser uma palavra válida em português.'
+    to: 'Converta a palavra ''{start}'' em ''{end}'' através de uma escada de palavras, alterando uma
+      letra de cada vez.
+
+      Apresente a sua resposta como uma sequência de palavras em maiúsculas separadas por vírgulas, sem
+      espaços.
+
+      Cada passo deve ser uma palavra válida na língua-alvo.'
+    reason: The phrase 'escada de palavras' is an unnatural translation of 'word ladder'; the correct
+      and commonly used term in Portuguese is 'escada de palavras' but it's typically introduced with
+      a clearer context. However, the main error is in the instruction 'mudando uma letra de cada vez'
+      which back-translates correctly but 'Transforma a escada de palavras de' is awkward phrasing. More
+      critically, the original English specifies 'each step must be a valid English word', but the Portuguese
+      incorrectly requires 'palavra válida em português', which changes the target language. Since the
+      task involves words in the target language (which could be English or another), but the prompt refers
+      to '{start}' and '{end}' as upper-case words of the target language, the instruction must reflect
+      that language. Here, it mandates Portuguese words, which contradicts the general specification.
+      Thus, the instruction imposes a different language constraint than intended, altering the task.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Converta a palavra ''{start}'' em ''{end}'' através de uma escada de palavras, alterando uma
+      letra de cada vez.
+
+      Apresente a sua resposta como uma sequência de palavras em maiúsculas separadas por vírgulas, sem
+      espaços.
+
+      Cada passo deve ser uma palavra válida na língua-alvo.'
+    to: 'Transforme a palavra {start} na palavra {end} mudando uma letra de cada vez, de modo que cada
+      passo forme uma palavra válida em português.
+
+      Apresente a resposta como uma sequência de palavras em maiúsculas separadas por vírgulas, sem espaços.'
+    reason: 'The phrase ''uma escada de palavras'' is not a natural or commonly used expression in Portuguese
+      for ''word ladder''; the more accurate and natural term would be ''escada de palavras'' only if
+      contextually clear, but even then it''s a calque. However, the main issue is in the instruction:
+      ''sequência de palavras em maiúsculas separadas por vírgulas, sem espaços'' — while understandable,
+      it inaccurately simplifies the required format. The original specifies ''comma-separated sequence
+      of uppercase letters'', but the Portuguese draft says ''palavras em maiúsculas'' (uppercase words),
+      which changes meaning: it should be clear that entire words (not just letters) are uppercase and
+      separated by commas. More critically, the back-translation shows ''sequence of uppercase words'',
+      which matches intent, but the instruction to ''alterando uma letra de cada vez'' refers to changing
+      one letter at a time — this is acceptable. However, the key flaw is in the answer format description:
+      ''sequência de palavras em maiúsculas separadas por vírgulas, sem espaços'' implies no spaces after
+      commas, which is correct, but the phrasing could mislead. The bigger issue is that the original
+      says ''uppercase letters'', but the Portuguese interprets as ''palavras em maiúsculas'' — this is
+      acceptable in context, since words are written in uppercase, but the mismatch between ''letters''
+      and ''words'' in translation causes ambiguity. However, the critical error is: ''Cada passo deve
+      ser uma palavra válida na língua-alvo.'' — this correctly replaces ''English'' with ''target language'',
+      as required. Yet, in the example, ''COLD'' and ''WARM'' are used, and the sentence remains grammatical
+      with placeholders. The main problem is unnatural phrasing: ''através de uma escada de palavras''
+      — ''escada de palavras'' is not idiomatic; better would be ''transforme a palavra ... em ... mudando
+      uma letra por vez, formando uma palavra válida a cada passo''. Thus, the draft is not fully natural
+      and slightly misleading in structure, though technically comprehensible. Therefore, ''ok'' is false
+      due to unnatural phrasing and potential ambiguity in format description.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Transforme a palavra {start} na palavra {end} mudando uma letra de cada vez, de modo
+  que cada passo forme uma palavra válida em português.
+
+  Apresente a resposta como uma sequência de palavras em maiúsculas separadas por vírgulas, sem espaços.'

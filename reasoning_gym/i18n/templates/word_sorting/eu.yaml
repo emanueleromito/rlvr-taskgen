@@ -1,0 +1,102 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'ASCII/Unicode ordenaren arabera' is used, but 'ASCII/Unicode' should
+      be kept as is, not translated or adapted. The correct form should retain 'ASCII/Unicode' without
+      adding 'ordenaren arabera' which alters the intended instruction to use raw ASCII/Unicode code point
+      ordering. Additionally, 'goranzko/beheranzko ordenan ordenatzea' is redundant and unnatural; 'ordenatzea'
+      appears twice in similar form. A more natural and accurate phrasing would avoid repetition and preserve
+      the technical term 'ASCII/Unicode' verbatim.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Zure lana hitzak ASCII/Unicode ordenaren arabera goranzko edo beheranzko ordenan sailkatzea
+      da.
+
+
+      Emaitza hitz zerrenda bat izan behar da, komaz bereizita, adibidez: word_1, word_2, word_3
+
+
+      Orain, ondorengo hitzak {direction} ordenan (ASCII/Unicode ordena erabiliz) sailkatu eta komaz bereizitako
+      zerrenda gisa itzuli: {words}
+
+      '
+    to: 'Zure lana hitzak ASCII/Unicode ordenaren arabera goranzko edo beheranzko ordenan ordenatzea da.
+
+
+      Emaitza hitz zerrenda bat izan behar da, komaz bereizita, adibidez: word_1, word_2, word_3
+
+
+      Orain, ondorengo hitzak {direction} ordenan (ASCII/Unicode ordena erabiliz) ordenatu eta komaz bereizitako
+      zerrenda gisa itzuli: {words}
+
+      '
+    reason: The Basque draft uses 'sailkatzea' (classify) which does not match the English 'sort' in meaning;
+      'sailkatu' implies categorizing into classes rather than ordering a list. The correct term for 'sort'
+      in this context would be 'ordenatu'. This leads to a mismatch in task description.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Zure lana hitzak ASCII/Unicode ordenaren arabera goranzko edo beheranzko ordenan ordenatzea
+      da.
+
+
+      Emaitza hitz zerrenda bat izan behar da, komaz bereizita, adibidez: word_1, word_2, word_3
+
+
+      Orain, ondorengo hitzak {direction} ordenan (ASCII/Unicode ordena erabiliz) ordenatu eta komaz bereizitako
+      zerrenda gisa itzuli: {words}
+
+      '
+    to: 'Zure lana hitzak ASCII/Unicode ordenaren arabera {direction} ordenan ordenatzea da.
+
+
+      Emaitza hitz zerrenda bat izan behar da, komaz bereizita, adibidez: word_1, word_2, word_3
+
+
+      Orain, ondorengo hitzak {direction} ordenan (ASCII/Unicode ordena erabiliz) ordenatu eta komaz bereizitako
+      zerrenda gisa itzuli: {words}
+
+      '
+    reason: 'The phrase "goranzko edo beheranzko ordenan" in the Basque draft implies the solver must
+      choose between ascending or descending order, while the English source asks to sort in a direction
+      that is specified by the placeholder {direction}. This creates a mismatch: the Basque version should
+      not fix the direction options in the first sentence but leave {direction} as a variable. The instruction
+      should not pre-specify ''goranzko edo beheranzko'' but instead remain neutral until the placeholder
+      is filled. Additionally, in the examples, the use of ''goranzko ordenan'' and ''beheranzko ordenan''
+      is correct and matches {direction}, but the initial sentence wrongly generalizes the choice. This
+      adds information not present in the source and may confuse the solver about whether they are to
+      choose the direction or follow a given one.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Zure lana hitzak ASCII/Unicode ordenaren arabera {direction} ordenan ordenatzea da.
+
+
+  Emaitza hitz zerrenda bat izan behar da, komaz bereizita, adibidez: word_1, word_2, word_3
+
+
+  Orain, ondorengo hitzak {direction} ordenan (ASCII/Unicode ordena erabiliz) ordenatu eta komaz bereizitako
+  zerrenda gisa itzuli: {words}
+
+  '
+directions:
+  ascending: goranzko
+  descending: beheranzko

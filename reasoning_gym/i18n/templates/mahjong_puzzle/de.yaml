@@ -1,0 +1,110 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    round_template: 'The phrase ''{add_article} {add}-Karte'' and ''{remove_article} {remove}-Karte''
+      inserts ''eine'' (from article_a) directly before the card letter, but in German, compound nouns
+      like ''A-Karte'' do not require an article when used predicatively or in instructions like this.
+      The use of ''eine'' leads to unnatural phrasing: ''Füge eine A-Karte hinzu'' sounds incorrect in
+      a game-rule context where bare nouns are expected. Native German instructions would typically say
+      ''Füge die Karte A hinzu'' or ''Füge ein A hinzu'' (using the letter as a noun), but not ''eine
+      A-Karte''. The back-translation shows the structure mirrors English too closely, sacrificing natural
+      German. The correct and natural phrasing would avoid the article and use ''Füge die Karte {add}
+      hinzu'' or ''Füge ein {add} hinzu''. Thus, the current draft is unnatural and misleading.'
+    article_a: The German word 'eine' implies the English 'a', but in the context of game rules and with
+      placeholder {add_article}, using 'eine' forces an article into constructions where it shouldn't
+      appear in German (e.g., 'eine A-Karte'). German does not use indefinite articles in such instructional
+      contexts when referring to adding a card by letter. Moreover, since the template combines {add_article}
+      with {add}-Karte, and 'eine' is inserted, it creates ungrammatical or unnatural phrases. For a language
+      without articles, the slot should be left empty or use a neutral placeholder, but 'eine' is semantically
+      and syntactically incorrect here. Thus, 'eine' is not harmless—it actively breaks the grammar when
+      inserted.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: article_a, article_an, round_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_a
+    from: ''
+    to: eine
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_an
+    from: ''
+    to: eine
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: 'Runde {round}: {add_article} {add}-Karte hinzufügen und {remove_article} {remove}-Karte entfernen.'
+    to: 'Runde {round}: {add}-Karte hinzufügen und {remove}-Karte entfernen.'
+    reason: 'The German draft uses ''{add_article} {add}-Karte'' and ''{remove_article} {remove}-Karte'',
+      but the article slots (article_a/article_an) are meant to be filled with ''a'' or ''an'' in English,
+      which do not have direct equivalents in German since German does not use ''a/an'' articles before
+      nouns in this context. However, the instruction requires that the placeholders {add_article} and
+      {remove_article} must still exist and not be renamed — they may be empty or harmless. In this German
+      version, including ''ein'' or ''eine'' would be the correct way to mirror ''a/an'', but leaving
+      the placeholders as-is without any article makes the sentence grammatically incorrect in German.
+      For example, ''Runde 1: a H-Karte hinzufügen'' is ungrammatical. The correct form should either
+      omit the article placeholders entirely (if allowed) or replace them with appropriate German articles
+      (''eine H-Karte'', ''eine I-Karte'') based on gender and case. Since the specification allows the
+      language to leave the slots out, the current version should not include {add_article} and {remove_article}
+      literally. Their presence as-is leads to ungrammatical output when values are inserted, e.g., ''a
+      H-Karte hinzufügen''. Therefore, the template is incorrect.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: round_template
+    from: 'Runde {round}: {add}-Karte hinzufügen und {remove}-Karte entfernen.'
+    to: 'Runde {round}: Füge {add_article} {add}-Karte hinzu und entferne {remove_article} {remove}-Karte.'
+    reason: placeholders ['add', 'remove', 'round'] != English ['add', 'add_article', 'remove', 'remove_article',
+      'round'] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: 'Es gibt mehrere Buchstabenkarten, und die Spielregeln lauten wie folgt:
+
+  1. Zu Beginn hat man 13 Karten.
+
+  2. In jeder Runde wird eine neue Karte hinzugefügt, ein Ergebnis ermittelt und anschließend eine Karte
+  entfernt.
+
+  3. Wenn zwei gleiche Karten auf der Hand sind und die neu hinzugefügte Karte mit diesen beiden identisch
+  ist, lautet das Ergebnis „Peng“.
+
+  4. Gibt es zwei Karten auf der Hand, mit denen die neue Karte eine aufeinanderfolgende Buchstabenfolge
+  bilden kann, lautet das Ergebnis „Chi“. Beispiele: ABC, BCD, CDE usw.
+
+  5. Erfüllt die neue Karte weder die Bedingung aus Regel 3 noch aus Regel 4, lautet das Ergebnis „Pass“.
+
+  6. „Peng“ hat Vorrang vor „Chi“.
+
+  7. Die entfernte Karte hat keinen Einfluss auf die Ergebnisermittlung der aktuellen Runde.
+
+
+  Deine Antwort muss einer der folgenden Werte sein: Peng, Chi oder Pass.
+
+
+  Gegeben sind die Startkarten {cards}. Welches Ergebnis ergibt sich nach Durchführung der folgenden Runden:
+
+  {operations}
+
+  '
+round_template: 'Runde {round}: Füge {add_article} {add}-Karte hinzu und entferne {remove_article} {remove}-Karte.'
+article_a: eine
+article_an: eine

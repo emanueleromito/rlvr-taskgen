@@ -1,0 +1,104 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'enten det største eller det mindste' (either the largest or the smallest)
+      introduces ambiguity by suggesting a choice between picking the largest or the smallest, whereas
+      the English source specifies that the task is to pick the largest/smallest — meaning the instruction
+      will specify which one (via {size}). This contradicts the variable {size} being either 'largest'
+      or 'smallest' deterministically. The Danish draft should reflect that the student is to pick the
+      {size} number, not choose between 'largest' and 'smallest'. Additionally, the back-translation confirms
+      this misinterpretation. The instruction must consistently refer to '{size} number' without introducing
+      an alternative option.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Din opgave er at finde det største/mindste tal blandt flere muligheder.
+
+
+      Du skal kun skrive tallet af interesse som dit svar.
+
+
+      Find nu det {size} tal blandt følgende kandidater: {numbers}
+
+
+      Bemærk, at svaret skal være et af de anførte tal, skrevet med decimalpunktum (kommaerne i nogle
+      af tallene er tusindtalsseparatorer).
+
+      '
+    to: 'Din opgave er at vælge det største/mindste tal blandt flere muligheder.
+
+
+      Du skal kun udskrive det relevante tal.
+
+
+      Vælg nu det {size} tal blandt følgende kandidater: {numbers}
+
+      '
+    reason: The Danish draft adds 'Bemærk, at svaret skal være et af de anførte tal, skrevet med decimalpunktum
+      (kommaerne i nogle af tallene er tusindtalsseparatorer).' which is not in the English source. This
+      instruction is important, but since it is not part of the original English task description, including
+      it makes the Danish version differ in content (adding information not present in the source). The
+      task requires exact parity in meaning and structure.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Din opgave er at vælge det største/mindste tal blandt flere muligheder.
+
+
+      Du skal kun udskrive det relevante tal.
+
+
+      Vælg nu det {size} tal blandt følgende kandidater: {numbers}
+
+      '
+    to: 'Din opgave er at vælge enten det største eller det mindste tal blandt flere muligheder.
+
+
+      Du skal kun udskrive det tal, der er af interesse, og det skal være et af de anførte kandidater,
+      skrevet med decimalpunktum.
+
+
+      Vælg nu det {size} tal blandt følgende kandidater: {numbers}
+
+      '
+    reason: The phrase 'det største/mindste tal blandt flere muligheder' in the first sentence uses a
+      slash to present alternatives, but the placeholder {size} is meant to be either 'største' or 'mindste'
+      individually. The draft incorrectly retains both options with a slash, while the task requires consistency
+      with {size}, which will be one of them. This creates a mismatch between the instruction and the
+      actual task setup. Additionally, the phrase 'det relevante tal' (the relevant number) is vague and
+      does not explicitly state that the output must be one of the candidates written with a decimal point
+      as specified. The instruction should explicitly mention that the answer is one of the given candidates
+      and must be output in its original format with a decimal point, especially since formatting is part
+      of the task.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Din opgave er at vælge enten det største eller det mindste tal blandt flere muligheder.
+
+
+  Du skal kun udskrive det tal, der er af interesse, og det skal være et af de anførte kandidater, skrevet
+  med decimalpunktum.
+
+
+  Vælg nu det {size} tal blandt følgende kandidater: {numbers}
+
+  '
+size_largest: største
+size_smallest: mindste

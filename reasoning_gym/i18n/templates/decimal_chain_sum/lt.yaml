@@ -1,0 +1,54 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'Nurodykite šio aritmetinio uždavinio galutinį atsakymą' does not explicitly
+      state that the answer must be written with a decimal point, which is a required part of the instruction.
+      The English source does not include this requirement either, but the task description mandates that
+      the Lithuanian instruction must explicitly say so. Therefore, the draft fails to include a necessary
+      instruction.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{expression} = – apskaičiuokite galutinį rezultatą ir parašykite jį naudodami dešimtainį tašką.'
+    to: 'Apskaičiuokite šio aritmetinio uždavinio galutinį rezultatą ir parašykite jį naudodami dešimtainį
+      tašką: {expression} ='
+    reason: The Lithuanian draft starts with '{expression} = –', which places the equals sign before the
+      instruction, potentially confusing the solver about where to write the answer. The English source
+      starts with an instruction and ends with '{expression} =', which clearly presents the expression
+      as part of the prompt format. Additionally, the phrase '– apskaičiuokite galutinį rezultatą' uses
+      a dash that incorrectly attaches the imperative to the expression, altering the structure and emphasis.
+      The correct structure should present the expression after the instruction, keeping '{expression}
+      =' at the end as in the original. This affects clarity and task alignment.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Apskaičiuokite šio aritmetinio uždavinio galutinį rezultatą ir parašykite jį naudodami dešimtainį
+      tašką: {expression} ='
+    to: 'Nurodykite šio aritmetinio uždavinio galutinį atsakymą: {expression} ='
+    reason: The Lithuanian draft adds 'ir parašykite jį naudodami dešimtainį tašką' (and write it using
+      a decimal point), which is not present in the English source. The English instruction does not explicitly
+      mention the decimal point notation in the prompt, so this addition changes the instruction by emphasizing
+      a detail not in the original. While the requirement about decimal point notation is part of the
+      task description, the English source does not include it in the prompt itself. Therefore, the Lithuanian
+      version introduces extra information not in the source, making it non-equivalent.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Nurodykite šio aritmetinio uždavinio galutinį atsakymą: {expression} ='

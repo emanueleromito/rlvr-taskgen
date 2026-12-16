@@ -1,0 +1,108 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Ukrainian draft contains a typo: ''Надайте відповідь'' is correct, but the
+      English source has ''Provide you answer'' (should be ''your''). However, the Ukrainian sentence
+      itself is correct and natural. The issue is in the back-translation note: it says ''Provide the
+      answer'' while the source says ''Provide you answer'', but this does not affect the Ukrainian quality.
+      The actual problem is that the Ukrainian uses ''Переверніть цей список слів: {words}.'', which is
+      grammatically correct and matches the task. The example is also correct: ''alpha, beta, gamma''
+      becomes ''gamma, beta, alpha'' in reverse, and the formatting with a space after commas is preserved.
+      However, the word ''наступну'' in ''наступну задачу'' sounds slightly unnatural in this context;
+      ''наступна задача'' is more typical in instructional language. More natural would be ''Розв’яжіть
+      задачу'' or ''Розв’яжіть наступне завдання''. ''Задачу'' is feminine, so ''наступну'' agrees in
+      gender, but ''завдання'' is neuter and more commonly used in instructional contexts. Using ''задачу''
+      is not wrong, but less typical. However, the main issue is minor. The bigger issue: the English
+      source says ''Provide you answer'' — a clear typo for ''your''. The Ukrainian correctly says ''Надайте
+      відповідь'', which implies ''your answer'' contextually, so it fixes the error. Since the Ukrainian
+      is natural, correct, and conveys the intended instruction accurately, despite the upstream typo,
+      it should be accepted. Re-evaluating: the Ukrainian is natural, grammatically correct, and matches
+      the task. The example is well-formed. The only discrepancy is the upstream typo in English, which
+      the Ukrainian correctly fixes. Therefore, the translation is functionally and linguistically accurate.
+      Final verdict: ok = true.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Розв’яжіть наступну задачу.
+
+
+      Надайте відповідь у вигляді списку слів, розділених комами з пробілом після кожної коми.
+
+
+      Змініть порядок слів у цьому списку на зворотний: {words}
+
+      '
+    to: 'Розв’яжіть наступну задачу.
+
+
+      Надайте відповідь у вигляді списку слів, розділених комами з пробілом після кожної коми.
+
+
+      Перелічіть слова у зворотному порядку: {words}.'
+    reason: 'The Ukrainian draft contains a typo in the English instruction: ''Provide you answer'' should
+      be ''Provide your answer'' in English, but the Ukrainian translation uses the correct meaning (''Надайте
+      відповідь''). However, the Ukrainian text itself is accurate, natural, and conveys the same instruction
+      as the intended English. The issue is upstream in the English source. Since the Ukrainian draft
+      correctly translates the *intended* instruction and reads naturally, it would be acceptable if not
+      for one detail: the phrase ''з пробілом після кожної коми'' is slightly redundant because the required
+      format is already specified as ''списку слів, розділених комами з пробілом''. More importantly,
+      the instruction says ''Змініть порядок слів у цьому списку на зворотний: {words}'', which places
+      {words} at the end of the sentence, potentially implying that {words} is part of the instruction
+      rather than a placeholder to be replaced. In the example, it correctly becomes ''alpha, beta, gamma'',
+      but the phrasing might confuse the solver into thinking they need to reverse the entire sentence.
+      A better phrasing would isolate the list. Thus, the issue is with clarity and potential misinterpretation
+      due to placement of {words}. Therefore, ''ok'' is false because the instruction structure could
+      lead to confusion when the placeholder is substituted.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Розв’яжіть наступну задачу.
+
+
+      Надайте відповідь у вигляді списку слів, розділених комами з пробілом після кожної коми.
+
+
+      Перелічіть слова у зворотному порядку: {words}.'
+    to: 'Розв’яжіть наступну задачу.
+
+
+      Надайте відповідь у вигляді списку слів, розділених комами з пробілом після кожної коми.
+
+
+      Переверніть цей список слів: {words}.'
+    reason: '"Перелічіть слова у зворотному порядку" implies ''list the words in reverse order'' rather
+      than ''reverse this list of words'', which slightly shifts the focus and could be interpreted as
+      an instruction to enumerate rather than transform. The more accurate and direct translation of ''Reverse
+      this list of words'' would be "Переверніть цей список слів" or "Запишіть цей список слів у зворотному
+      порядку". The current phrasing is not incorrect per se, but it''s less precise and slightly changes
+      the task framing. Additionally, the typo "you" in "Provide you answer" in the English source should
+      be corrected to "your" in the Ukrainian translation, but the Ukrainian version uses "відповідь"
+      correctly; however, the instruction to ''provide your answer'' is rendered adequately, so that part
+      is acceptable.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Розв’яжіть наступну задачу.
+
+
+  Надайте відповідь у вигляді списку слів, розділених комами з пробілом після кожної коми.
+
+
+  Переверніть цей список слів: {words}.'

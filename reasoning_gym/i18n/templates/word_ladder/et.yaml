@@ -1,0 +1,78 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'sihtkeeles' (in the target language) is incorrect because the original
+      English specifies 'English word', but the task description states that this must be replaced with
+      the target language name. Here, 'sihtkeeles' is too vague—it doesn't name the actual target language
+      (e.g. 'inglise keeles' for English) and thus fails to meet the instruction requirement. Additionally,
+      'vahetades ühe tähe korraga' is slightly unnatural; better would be 'muutes korraga ühte tähte'.
+      However, the main issue is the failure to substitute 'sihtkeeles' with the actual language name
+      as required.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Muuda sõnaastmikul sõna ''{start}'' sõnaks ''{end}'', muutes korraga ühe tähe.
+
+      Vasta suurtähtedega sõnade jadana, komadega eraldatult, tühikuteta.
+
+      Iga samm peab olema korrektne eesti sõna.'
+    to: 'Muuda sõna ''{start}'' sõnaks ''{end}'', vahetades ühe tähe korraga.
+
+      Vasta suurtähtedega sõnade jadana, komadega eraldatult, tühikuteta.
+
+      Iga samm peab olema kehtiv eesti keele sõna.'
+    reason: 'The phrase ''sõnaastmikul'' (on the word ladder) is incorrect and unnatural in this context.
+      The correct and natural phrasing would be ''sõnaastmega'' (with a word ladder) or simply rephrased
+      to ''Muuda sõna ''{start}'' sõnaks ''{end}''...''. Additionally, ''korraga ühe tähe'' (one letter
+      at once) is slightly awkward; the more natural phrasing would be ''ühe tähe korraga'' or better
+      ''ühe tähe vahetusega'' (by changing one letter). Furthermore, ''korrektne eesti sõna'' is inaccurate
+      — the instruction should say ''kehtiv eesti keele sõna'' (valid Estonian word), as ''korrektne''
+      is not the standard term for valid words in this context. The back-translation reveals a meaning
+      shift: the original refers to ''word ladder'' as a puzzle type, but the Estonian draft misrepresents
+      the structure. The example with ''COLD'' and ''WARM'' shows that the placeholders are correctly
+      replaced, but the sentence remains unidiomatic due to the above issues.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Muuda sõna ''{start}'' sõnaks ''{end}'', vahetades ühe tähe korraga.
+
+      Vasta suurtähtedega sõnade jadana, komadega eraldatult, tühikuteta.
+
+      Iga samm peab olema kehtiv eesti keele sõna.'
+    to: 'Muuda sõna ''{start}'' sõnaks ''{end}'', vahetades ühe tähe korraga.
+
+      Vasta suurtähtedega sõnade jadana, komadega eraldatult, tühikuteta.
+
+      Iga samm peab olema kehtiv sõna sihtkeeles.'
+    reason: The Estonian draft incorrectly specifies 'eesti keele sõna' (Estonian language word) instead
+      of referring to the target language generically. Since the task description states that '{start}
+      and {end} are upper-case words of the target language', the instruction must refer to 'valid [target
+      language] word', not specifically 'Estonian'. Using 'eesti keele sõna' hardcodes the language, which
+      contradicts the variable nature of the task and may mislead the solver if the actual language is
+      not Estonian. This creates a mismatch with the English source, which uses 'English word' only as
+      an example placeholder for the target language.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Muuda sõna ''{start}'' sõnaks ''{end}'', vahetades ühe tähe korraga.
+
+  Vasta suurtähtedega sõnade jadana, komadega eraldatult, tühikuteta.
+
+  Iga samm peab olema kehtiv sõna sihtkeeles.'

@@ -1,0 +1,63 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Rekn ut antideriverte: ∫ {integrand} dx'
+    to: 'Rekn ut antiderivert funksjon: ∫ {integrand} dx'
+    reason: '''antideriverte'' is incorrect; should be ''antiderivert'' (singular) or ''antiderivert funksjon'',
+      as ''antideriverte'' is plural and does not match the singular expected object of ''Rekn ut'' (calculate
+      the antiderivative). This creates a grammatical mismatch and may confuse students.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: 'Rekn ut antiderivert funksjon: ∫ {integrand} dx'
+    to: 'Finn antideriverta: ∫ {integrand} dx'
+    reason: The term 'antiderivert funksjon' is incorrect; the correct term in Norwegian Nynorsk is 'antiderivert'
+      or 'det ubestemte integralet'. The word 'antiderivert' is an adjective or noun used attributively,
+      but 'antiderivert funksjon' incorrectly implies a noun phrase meaning 'antiderivative function',
+      which is not standard terminology. The back-translation 'antiderivative function' does not match
+      the source 'antiderivative', which refers to the mathematical expression, not a function per se.
+      The natural and correct phrasing would be 'Rekn ut antideriverta' or 'Finn antideriverta'. Furthermore,
+      'Rekn ut' is acceptable but slightly informal; however, it is not the main issue. The examples show
+      that the structure remains ungrammatical with the placeholder, as 'antiderivert funksjon' does not
+      agree in gender or number with typical mathematical objects.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Finn det ubestemte integralet: ∫ {integrand} dx'
+- 'Finn antideriverta: ∫ {integrand} dx'
+- 'Rekn ut det ubestemte integralet: ∫ {integrand} dx'
+answer_instruction: '
+
+  Når du reknar ut, følg desse retningslinjene:
+
+  Bruk same variabelsymbol som i oppgåva
+
+  1. Bruk ** i staden for ^ for å markere potensar. Til dømes skriv `7*X**2` i staden for `7*X^2`.
+
+  2. Ta alltid med * for multiplikasjon i utrekningane dine. Til dømes skriv `-3*X**3*sin(X) - 9*X**2*cos(X)
+  + 18*X*sin(X) + 18*cos(X) + C` i staden for `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C`.
+
+  3. Bruk `exp(x)` eller `E**(x)` for eksponentialfunksjonen (altså stor E for Eulers tal).
+
+  '

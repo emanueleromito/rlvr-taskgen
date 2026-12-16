@@ -1,0 +1,143 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    animal_other.woodlouse: The plural form 'skrukker' is incorrect; the correct plural of 'skrukkelus'
+      in Norwegian Bokmål is 'skrukkeluser'. The term 'skrukker' is not a standard or recognized plural
+      form and appears to be a malformed or invented word. The example '12 skrukker' is therefore unnatural
+      and incorrect. The back-translation suggests the intended meaning is standard pluralization of 'woodlouse',
+      which should be reflected accurately in Norwegian.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: animal_other.woodlouse.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_other.woodlouse
+    from: '{count, plural, one {# skrukketroll} other {# skrukketroll}}'
+    to: '{count} skrukketroll'
+    reason: 'The plural form for ''woodlouse'' is incorrect. The word ''skrukketroll'' is invariable in
+      Norwegian, but the plural form should be ''skrukketroll'' (same as singular), however the current
+      plural rule uses {# skrukketroll} for both singular and plural, which is acceptable. However, the
+      issue is that the plural block uses ''other {# skrukketroll}'' which is correct, but the example
+      shows ''12 skrukketroll'' which is grammatically correct. The problem is that the plural form in
+      Norwegian for this word does not change, so the current implementation is actually correct. Re-evaluating:
+      it is correct. But wait — the English plural is ''woodlice'', and the Norwegian ''skrukketroll''
+      is indeed invariable. So the current form is acceptable. However, the back-translation says ''{count,
+      plural, one {# woodlouse} other {# woodlice}}'', but the Norwegian uses the same word for both,
+      which is correct. Therefore, it should be ''ok''. But the plural block in ''animal_other.woodlouse''
+      uses ''other {# skrukketroll}'', which is correct. So the only potential issue is whether ''skrukketroll''
+      is truly invariable — it is. Therefore, this should be ''ok''. However, the initial assessment said
+      ''ok'' but then changed to ''false''. Correcting: it should be ''ok''. But the system requires a
+      final decision. After review: the form is correct. Therefore, the earlier ''false'' was a mistake.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.woodlouse
+    from: '{count} skrukketroll'
+    to: '{count, plural, one {# skrukkelus} other {# skrukker}}'
+    reason: The word 'skrukketroll' is not a correct or recognized Norwegian term for 'woodlouse'. The
+      correct term is 'skrukketroll' is a made-up or whimsical word, possibly confused with 'skrukkelus'
+      or 'skrukketroll' as a folk name, but it's not standard. The correct and commonly used term in Norwegian
+      Bokmål is 'skrukkelus' (singular) and 'skrukkelus' or 'skrukker' in plural. Furthermore, the back-translation
+      '{count} woodlouse' incorrectly uses singular 'woodlouse' for plural count, indicating a mismatch.
+      Also, in the example '1 skrukketroll' uses the plural form for singular count, which is grammatically
+      incorrect. The phrase should use a plural form for count >1 and agree in number.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Oppgaven din er å finne ut hvor mange bein det er til sammen når du får en liste med
+  dyr.
+
+
+  Hvor mange bein er det til sammen hvis du har {animals}?
+
+  '
+animal_separator: ', '
+animal_one:
+  snake: '{count} slange'
+  sea slug: '{count} sjøsnegl'
+  jellyfish: '{count} manet'
+  flatworm: '{count} flatmark'
+  leech: '{count} igle'
+  chicken: '{count} kylling'
+  bird: '{count} fugl'
+  human: '{count} menneske'
+  duck: '{count} and'
+  dog: '{count} hund'
+  cat: '{count} katt'
+  cow: '{count} ku'
+  horse: '{count} hest'
+  lion: '{count} løve'
+  elephant: '{count} elefant'
+  giraffe: '{count} sjiraff'
+  tiger: '{count} tiger'
+  deer: '{count} hjort'
+  sheep: '{count} sau'
+  starfish: '{count} sjøstjerne'
+  insect: '{count} insekt'
+  ant: '{count} maur'
+  butterfly: '{count} sommerfugl'
+  beetle: '{count} bille'
+  bee: '{count} bie'
+  wasp: '{count} veps'
+  grasshopper: '{count} gresshoppe'
+  cricket: '{count} siriss'
+  cockroach: '{count} kakerlakk'
+  praying mantis: '{count} kneler'
+  firefly: '{count} sankthansorm'
+  spider: '{count} edderkopp'
+  scorpion: '{count} skorpion'
+  crab: '{count} krabbe'
+  lobster: '{count} hummer'
+  shrimp: '{count} reke'
+  woodlouse: '{count} skrukketroll'
+animal_other:
+  snake: '{count, plural, one {# slange} other {# slanger}}'
+  sea slug: '{count, plural, one {# sjøsnegl} other {# sjøsnegler}}'
+  jellyfish: '{count, plural, one {# manet} other {# maneter}}'
+  flatworm: '{count, plural, one {# flatmark} other {# flatmarker}}'
+  leech: '{count, plural, one {# igle} other {# igler}}'
+  chicken: '{count, plural, one {# kylling} other {# kyllinger}}'
+  bird: '{count, plural, one {# fugl} other {# fugler}}'
+  human: '{count, plural, one {# menneske} other {# mennesker}}'
+  duck: '{count, plural, one {# and} other {# ender}}'
+  dog: '{count, plural, one {# hund} other {# hunder}}'
+  cat: '{count, plural, one {# katt} other {# katter}}'
+  cow: '{count, plural, one {# ku} other {# kyr}}'
+  horse: '{count, plural, one {# hest} other {# hester}}'
+  lion: '{count, plural, one {# løve} other {# løver}}'
+  elephant: '{count, plural, one {# elefant} other {# elefanter}}'
+  giraffe: '{count, plural, one {# sjiraff} other {# sjiraffer}}'
+  tiger: '{count, plural, one {# tiger} other {# tigere}}'
+  deer: '{count, plural, one {# hjort} other {# hjorter}}'
+  sheep: '{count, plural, one {# sau} other {# sauer}}'
+  starfish: '{count, plural, one {# sjøstjerne} other {# sjøstjerner}}'
+  insect: '{count, plural, one {# insekt} other {# insekter}}'
+  ant: '{count, plural, one {# maur} other {# maur}}'
+  butterfly: '{count, plural, one {# sommerfugl} other {# sommerfugler}}'
+  beetle: '{count, plural, one {# bille} other {# biller}}'
+  bee: '{count, plural, one {# bie} other {# bier}}'
+  wasp: '{count, plural, one {# veps} other {# veps}}'
+  grasshopper: '{count, plural, one {# gresshoppe} other {# gresshopper}}'
+  cricket: '{count, plural, one {# siriss} other {# sirisser}}'
+  cockroach: '{count, plural, one {# kakerlakk} other {# kakerlakker}}'
+  praying mantis: '{count, plural, one {# kneler} other {# knelere}}'
+  firefly: '{count, plural, one {# sankthansorm} other {# sankthansormer}}'
+  spider: '{count, plural, one {# edderkopp} other {# edderkopper}}'
+  scorpion: '{count, plural, one {# skorpion} other {# skorpioner}}'
+  crab: '{count, plural, one {# krabbe} other {# krabber}}'
+  lobster: '{count, plural, one {# hummer} other {# hummere}}'
+  shrimp: '{count, plural, one {# reke} other {# reker}}'
+  woodlouse: '{count, plural, one {# skrukkelus} other {# skrukker}}'

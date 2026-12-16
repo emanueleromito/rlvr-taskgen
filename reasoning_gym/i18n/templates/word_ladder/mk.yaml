@@ -1,0 +1,80 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'валиден збор во македонскиот јазик' incorrectly specifies Macedonian
+      as the target language, but the original English instruction refers to 'English word'. This creates
+      a mismatch in the task definition. The instruction must state the target language instead of English,
+      but here it hardcodes 'македонскиот јазик', which is wrong if the actual task is about English words.
+      Also, the back-translation confirms this error by reflecting 'Macedonian language' instead of the
+      intended target language placeholder.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Преобрати ја скалата од зборови од „{start}“ во „{end}“, менувајќи по една буква одеднаш.
+
+      Дај го одговорот како низа од зборови со големи букви, одделени со запирки, без празни места.
+
+      Секој чекор мора да биде валиден македонски збор.'
+    to: 'Преобрати ја лествицата од „{start}“ во „{end}“, менувајќи по една буква одеднаш.
+
+      Дај го одговорот како низа од зборови со големи букви, одделени со запирки, без празни места.
+
+      Секој чекор мора да биде валиден македонски збор.'
+    reason: The phrase 'скалата од зборови' (the word scale) is an incorrect translation of 'word ladder';
+      the correct term should be 'лествица од зборови' or simply 'лествица'. The term 'скалата' (scale)
+      is unnatural and misleading in this context. Additionally, 'низа од зборови' (array of words) is
+      less accurate than simply stating 'низа од зборови со големи букви, одделени со запирки' — while
+      understandable, it's wordier and slightly less natural. More critically, the instruction says 'валиден
+      македонски збор' (valid Macedonian word), which correctly replaces 'English', so that part is accurate.
+      However, the key error is 'скалата од зборови' — this does not correspond to the established concept
+      of a 'word ladder' in any natural way in Macedonian.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Преобрати ја лествицата од „{start}“ во „{end}“, менувајќи по една буква одеднаш.
+
+      Дај го одговорот како низа од зборови со големи букви, одделени со запирки, без празни места.
+
+      Секој чекор мора да биде валиден македонски збор.'
+    to: 'Промени го зборот {start} во {end} буква по буква, така што секој чекор е валиден збор во македонскиот
+      јазик.
+
+      Дај го одговорот како низа од зборови со големи букви, одделени со запирки, без празни места.'
+    reason: The phrase 'лествицата од „{start}“ во „{end}“' incorrectly translates 'word ladder' as 'лествицата
+      од... во...' which implies 'the ladder from... to...' rather than the standard term 'word ladder'.
+      The correct and natural term in Macedonian for 'word ladder' is 'лествица на зборови'. Additionally,
+      'Преобрати ја' is unnatural; the more appropriate verb would be 'Промени' or 'Трансформирај'. The
+      instruction 'низа од зборови со големи букви, одделени со запирки, без празни места' is acceptable
+      but could be smoother; however, the critical error is using 'македонски збор' instead of the target
+      language — here it should be 'валиден збор во македонскиот јазик' if Macedonian is indeed the target,
+      but the template uses 'English' as placeholder, so it must be replaced accordingly. Since the back-translation
+      correctly uses 'Macedonian word', but the original instruction refers to 'English', there is a mismatch.
+      However, per task description, 'Each step must be a valid English word' must name the *target* language
+      — here, Macedonian — so this part is correctly adapted. Still, 'Преобрати ја лествицата од... во...'
+      is structurally and idiomatically incorrect. The correct phrasing should be 'Промени го зборот {start}
+      во {end} буква по буква, така што секој меѓучекор е валиден збор, со по една променета буква всека
+      врста'. Hence, the current draft is inaccurate and unnatural.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Промени го зборот {start} во {end} буква по буква, така што секој чекор е валиден
+  збор во македонскиот јазик.
+
+  Дај го одговорот како низа од зборови со големи букви, одделени со запирки, без празни места.'

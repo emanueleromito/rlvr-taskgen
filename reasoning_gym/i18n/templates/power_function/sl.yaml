@@ -1,0 +1,101 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Slovenian draft adds 'in z decimalno piko' (and with a decimal point), which
+      is not present in the original English instruction. While the task requires the answer to use a
+      decimal point, the English source does not explicitly state this in the instruction text — it only
+      shows it in the example. However, the instruction must explicitly state that the answer uses a decimal
+      point, as per the task requirements. Therefore, the omission in the English source is an oversight,
+      and the Slovenian version correctly includes this detail. But the back-translation shows 'and with
+      a decimal point' added at the end, which makes the Slovenian version more explicit than the English
+      source. Since the task instructions require that the Slovenian version must explicitly state the
+      use of a decimal point, and the English source does not, the Slovenian version is actually more
+      accurate to the full task requirements. However, the Slovenian phrase 'z decimalno piko' is correctly
+      placed and natural. The only issue is that the example sentences include '^0' and '^ -2' — in the
+      second example, there is no space after the caret before the negative exponent, which may lead to
+      parsing issues. But since the placeholders are to be replaced directly and the caret and exponent
+      are in the template, the lack of space is acceptable as it reflects the input format. The phrase
+      'na 3 značilne števke' is natural and correct. The phrase 'v znanstveni obliki z uporabo 'e' notacije'
+      is slightly redundant (since 'e' notation implies scientific notation), but acceptable. Overall,
+      the Slovenian version fulfills the task requirements better than the English source by explicitly
+      mentioning the decimal point. However, the instruction says to match the English source exactly
+      in meaning — and since the English source does not explicitly mention the decimal point, adding
+      it constitutes a deviation. Therefore, 'ok' must be false due to addition of information not present
+      in the source, even if it aligns with deeper task requirements.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Tvoja naloga je izračunati potenciranje števila.
+
+
+      Izračunaj {base}^{exponent}. Rezultat podaj na 3 značilne števke.
+
+      Odgovor navedi v znanstveni obliki z uporabo ''e'' notacije (npr. 1.23e+4) in decimalno piko.
+
+      '
+    to: 'Tvoja naloga je izračunati potenciranje števila.
+
+
+      Izračunaj {base}^{exponent}. Rezultat podaj na 3 značilne števke v znanstveni obliki z uporabo ''e''
+      notacije (npr. 1.23e+4).
+
+      '
+    reason: The phrase 'in decimalno piko' (and decimal point) is redundant and incorrectly placed. The
+      example '1.23e+4' already implies the use of a decimal point, and scientific notation with 'e' inherently
+      uses a decimal point. Adding 'in decimalno piko' suggests that the student must explicitly write
+      the decimal point as a separate requirement, which is not in the original English. Moreover, the
+      instruction becomes awkward and unnatural in Slovenian because it adds information not present in
+      the source, potentially confusing the solver. The original English does not emphasize the decimal
+      point separately, so this addition alters the instruction's clarity and fidelity.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Tvoja naloga je izračunati potenciranje števila.
+
+
+      Izračunaj {base}^{exponent}. Rezultat podaj na 3 značilne števke v znanstveni obliki z uporabo ''e''
+      notacije (npr. 1.23e+4).
+
+      '
+    to: 'Tvoja naloga je izračunati vrednost potence.
+
+
+      Izračunaj {base}^{exponent}. Rezultat podaj na 3 značilne števke v znanstveni obliki z uporabo ''e''
+      notacije (npr. 1.23e+4) in z decimalno piko.
+
+      '
+    reason: The phrase 'potenciranje števila' is unnatural and less precise; the more natural and commonly
+      used term in Slovenian mathematical context would be 'potenco' or 'vrednost potence'. Additionally,
+      'Rezultat podaj na 3 značilne števke' is slightly awkward; the more natural phrasing would be 'podaj
+      rezultat na 3 značilne števke'. While the meaning is mostly preserved, the register is slightly
+      off for a teacher's instruction, sounding a bit mechanical. The example with negative base and negative
+      exponent is correctly formatted, but the instruction should clearly specify that the answer must
+      use a decimal point, which it currently does not — this is a requirement stated in the task description
+      but missing in the Slovenian draft.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Tvoja naloga je izračunati vrednost potence.
+
+
+  Izračunaj {base}^{exponent}. Rezultat podaj na 3 značilne števke v znanstveni obliki z uporabo ''e''
+  notacije (npr. 1.23e+4) in z decimalno piko.
+
+  '

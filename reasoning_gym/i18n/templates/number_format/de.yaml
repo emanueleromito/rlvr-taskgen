@@ -1,0 +1,123 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The German draft adds an instruction that is not in the English source: ''Die
+      Antwort muss eine der angegebenen Zahlen sein, mit einem Dezimalpunkt geschrieben (die Kommas in
+      den Zahlen sind Tausendertrennzeichen).''. This sentence is missing in the English source but present
+      in the German, which makes the instruction more detailed than the original. Since the task requires
+      exact equivalence in meaning (same task, nothing added or lost), this addition violates the requirement.
+      Furthermore, the English source does not explicitly state that the answer must be written with a
+      decimal point or clarify the role of commas — although this information is necessary, its inclusion
+      in the German version makes it diverge from the source. Thus, the German version is not a faithful
+      translation.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Deine Aufgabe ist es, aus mehreren Möglichkeiten die größte/kleinste Zahl auszuwählen.
+
+
+      Deine Antwort soll nur die gesuchte Zahl sein.
+
+
+      Wähle nun die {size} Zahl aus den folgenden Kandidaten aus: {numbers}
+
+
+      Beachte: Die Antwort muss eine der angegebenen Zahlen sein, geschrieben mit einem Dezimalpunkt (die
+      Kommas in den Zahlen sind Tausendertrennzeichen).
+
+      '
+    to: 'Deine Aufgabe ist es, aus mehreren Möglichkeiten die größte/kleinste Zahl auszuwählen.
+
+
+      Deine Ausgabe soll nur die gesuchte Zahl sein.
+
+
+      Wähle nun die {size} Zahl aus den folgenden Kandidaten: {numbers}
+
+
+      Die Antwort muss eine der angegebenen Zahlen sein und wird mit einem Dezimalpunkt geschrieben (die
+      Kommas in den Zahlen sind Tausendertrennzeichen).
+
+      '
+    reason: 'The German draft adds a note (''Beachte: ...'') that is not present in the English source,
+      which introduces additional instructions about the format of the answer (requiring a decimal point
+      and explaining commas as thousand separators). This information must be included per task requirements,
+      but the English source does not contain it, so including it in the German makes the instruction
+      diverge in content. Therefore, the German draft conveys more information than the English source,
+      violating the requirement to preserve the same instruction without additions.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Deine Aufgabe ist es, aus mehreren Möglichkeiten die größte/kleinste Zahl auszuwählen.
+
+
+      Deine Ausgabe soll nur die gesuchte Zahl sein.
+
+
+      Wähle nun die {size} Zahl aus den folgenden Kandidaten: {numbers}
+
+
+      Die Antwort muss eine der angegebenen Zahlen sein und wird mit einem Dezimalpunkt geschrieben (die
+      Kommas in den Zahlen sind Tausendertrennzeichen).
+
+      '
+    to: 'Deine Aufgabe ist es, aus mehreren Möglichkeiten die größte oder kleinste Zahl auszuwählen.
+
+
+      Deine Ausgabe soll nur die gesuchte Zahl sein.
+
+
+      Wähle nun die {size} Zahl aus den folgenden Kandidaten: {numbers}
+
+
+      Die Antwort muss eine der angegebenen Zahlen sein, mit einem Dezimalpunkt geschrieben (die Kommas
+      in den Zahlen sind Tausendertrennzeichen).
+
+      '
+    reason: The phrase 'die größte/kleinste Zahl auszuwählen' in the first sentence introduces ambiguity
+      because it uses a slash to present two options, but the placeholder {size} later specifies only
+      one (either 'largest' or 'smallest'). This inconsistency between the generic introduction and the
+      specific instruction in the third sentence could confuse the solver. Additionally, the back-translation
+      shows that the added sentence about answer format was not in the original English source, which
+      means the German draft adds instructions not present in the source—specifically, 'Die Antwort muss
+      eine der angegebenen Zahlen sein und wird mit einem Dezimalpunkt geschrieben...'—thus deviating
+      from the source. While this addition clarifies formatting, the task specifies that the instruction
+      must explicitly state this, so its absence in the English source but presence in the German draft
+      constitutes an addition, not a faithful translation. Therefore, the German version does not match
+      the English source exactly in content, violating the requirement to preserve the same instruction
+      without additions.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Deine Aufgabe ist es, aus mehreren Möglichkeiten die größte oder kleinste Zahl auszuwählen.
+
+
+  Deine Ausgabe soll nur die gesuchte Zahl sein.
+
+
+  Wähle nun die {size} Zahl aus den folgenden Kandidaten: {numbers}
+
+
+  Die Antwort muss eine der angegebenen Zahlen sein, mit einem Dezimalpunkt geschrieben (die Kommas in
+  den Zahlen sind Tausendertrennzeichen).
+
+  '
+size_largest: größte
+size_smallest: kleinste

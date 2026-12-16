@@ -1,0 +1,63 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'í hástöfum' is incorrect because the instruction says the answer should
+      be in upper case as given, but the original cipher text already includes upper-case letters and
+      spaces, and the expected answer is the decrypted text in upper case. However, the Icelandic draft
+      says 'í hástöfum' (in uppercase), which adds an unnecessary specification not present in the English
+      source — the English does not say 'uppercase' but implies the format is preserved as given. The
+      original English says 'as given', meaning the decrypted text should be presented in the same format
+      (upper-case) as {cipher_text}, but the Icelandic version explicitly adds 'í hástöfum' which may
+      mislead or over-specify. Furthermore, the back-translation incorrectly adds 'in uppercase letters',
+      which is not in the original English. The original English says 'only the decrypted text, in upper
+      case as given', meaning case is preserved from input format, but the Icelandic version emphasizes
+      'í hástöfum' which could be seen as a change in instruction. Thus, the meaning is slightly altered
+      and the register is overly prescriptive.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Afkóðaðu þessa Caesars-dulmálsgrein: {cipher_text}. Gefðu aðeins afkóðaða textann sem lokasvar.'
+    to: 'Afkóðaðu þennan texta með Caesar-dulkóðun: {cipher_text}. Gefðu aðeins upprunalega textann í
+      hástöfum sem lokasvar.'
+    reason: '"Caesars-dulmálsgrein" is an unnatural and incorrect construction in Icelandic. The correct
+      term for ''Caesar cipher'' in Icelandic is typically ''Caesar-dulkóðun'' or ''Caesarshifting'',
+      and ''dulmálsgrein'' (cipher text) is not commonly used in this context. The phrase sounds forced
+      and would not be used by a native teacher. Additionally, ''afkóðaða textann'' while understandable,
+      is less standard than ''upprunalega textann'' or ''reyndan textann''; however, that part is acceptable.
+      The main issue is the unnatural rendering of ''Caesar cipher''. Furthermore, the example with inserted
+      ciphertext is grammatically correct but inherits the terminology problem.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Afkóðaðu þennan texta með Caesar-dulkóðun: {cipher_text}. Gefðu aðeins upprunalega textann
+      í hástöfum sem lokasvar.'
+    to: 'Afkóðaðu þennan texta með Caesar-dulkóðun: {cipher_text}. Gefðu aðeins afkóðaða textann í hástöfum
+      sem lokasvar.'
+    reason: '"Gefðu aðeins upprunalega textann í hástöfum sem lokasvar" is problematic because it specifies
+      uppercase (hástöfum), but the original English says the plaintext is in lowercase (a-z only), and
+      the instruction to output in uppercase contradicts the task description. Also, the example output
+      would not match the machine check which expects uppercase, but the description of the plaintext
+      being in lowercase creates confusion. The instruction should clarify that the answer must be given
+      in uppercase, as per the machine check, but this is not clearly reconciled in the Icelandic.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Afkóðaðu þennan texta með Caesar-dulkóðun: {cipher_text}. Gefðu aðeins afkóðaða textann
+  í hástöfum sem lokasvar.'

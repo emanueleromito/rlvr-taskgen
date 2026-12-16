@@ -1,0 +1,76 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'zaokrouhlete nahoru od půlky' incorrectly translates 'rounding half
+      up' as 'round up from half', which means something different in Czech. 'Nahoru od půlky' suggests
+      always rounding up starting at 0.5, but the correct instruction for 'rounding half up' should be
+      'zaokrouhlete nahoru, je-li na místě poloviny nebo více' or simply 'zaokrouhlete matematicky' or
+      'zaokrouhlete standardně'. The current wording could mislead the solver into using a non-standard
+      rounding method. Additionally, 's desetinnou tečkou' is redundant since decimal numbers in Czech
+      use a point by convention in technical contexts, and the instruction should not imply that a comma
+      might be expected. However, the requirement to use a decimal point is part of the task specification,
+      so explicitly stating it is acceptable. The main issue is the incorrect rounding instruction.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Vypočítejte následující příklad s přesností na maximálně {precision, plural, one {# platnou
+      číslici} few {# platné číslice} other {# platných číslic}} a zaokrouhlujte od poloviny nahoru. Odpověď
+      uveďte pouze jako konečnou číselnou hodnotu s desetinnou tečkou.
+
+      {problem}'
+    to: 'Vypočítejte následující příklad s přesností na maximálně {precision, plural, one {# platnou číslici}
+      few {# platné číslice} other {# platných číslic}} a zaokrouhlujte podle pravidla zaokrouhlování
+      nahoru od poloviny. Odpovězte pouze konečnou číselnou hodnotou s desetinnou tečkou.
+
+      {problem}'
+    reason: The phrase 'zaokrouhlujte od poloviny nahoru' is incorrect. It should be 'zaokrouhlujte nahoru
+      od poloviny' or 'zaokrouhlujte směrem nahoru od poloviny' to correctly express 'rounding half up'.
+      The current wording suggests rounding from the half upwards in a potentially misleading way, and
+      'od poloviny nahoru' is not a standard or natural expression in Czech for the rounding rule. The
+      correct and natural way would be 'zaokrouhlete nahoru od půlky' or 'zaokrouhlete podle pravidla
+      zaokrouhlování nahoru od poloviny'. This formulation could confuse students.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Vypočítejte následující příklad s přesností na maximálně {precision, plural, one {# platnou
+      číslici} few {# platné číslice} other {# platných číslic}} a zaokrouhlujte podle pravidla zaokrouhlování
+      nahoru od poloviny. Odpovězte pouze konečnou číselnou hodnotou s desetinnou tečkou.
+
+      {problem}'
+    to: 'Vypočítejte následující příklad s maximálně {precision, plural, one {# platnou číslicí} few {#
+      platnými číslicemi} other {# platnými číslicemi}} a zaokrouhlete nahoru od půlky. Odpovězte pouze
+      konečnou hodnotou s desetinnou tečkou.
+
+      {problem}'
+    reason: The phrase 'zaokrouhlujte podle pravidla zaokrouhlování nahoru od poloviny' is unnatural and
+      incorrectly worded. The correct and natural way to express 'rounding half up' in Czech is 'zaokrouhlete
+      nahoru od půlky' or 'zaokrouhlete podle pravidla poloviny nahoru'; the current wording is redundant
+      and awkward. Additionally, 's přesností na maximálně {precision} platných číslic' is slightly off—'přesnost'
+      typically refers to decimal places, not significant digits; a better phrasing would be 's maximálně
+      {precision} platnými číslicemi'. The examples confirm that the structure works grammatically, but
+      the technical inaccuracy and unnatural phrasing remain.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Vypočítejte následující příklad s maximálně {precision, plural, one {# platnou číslicí}
+  few {# platnými číslicemi} other {# platnými číslicemi}} a zaokrouhlete nahoru od půlky. Odpovězte pouze
+  konečnou hodnotou s desetinnou tečkou.
+
+  {problem}'

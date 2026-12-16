@@ -1,0 +1,120 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Norwegian Nynorsk draft uses ''største eller minste'' in the first sentence,
+      which corresponds to ''largest or smallest'', but the instruction later uses the placeholder {size}
+      which will be either ''største'' or ''minste'' alone. This creates inconsistency: the initial description
+      mentions both largest and smallest, while the actual task asks for only one. The English source
+      maintains consistency by saying ''largest/smallest'' in the first sentence and then specifying ''the
+      {size} number'' later. To be consistent, the Norwegian should also use a parallel construction,
+      such as ''det største/minste talet'' or rephrase to avoid mixing plural alternatives with singular
+      selection. Furthermore, ''plukke ut'' is acceptable but slightly informal; however, the main issue
+      is the logical mismatch between presenting both options initially and then asking for one without
+      clarification. This could confuse the solver about whether both are considered in the same task.
+      The examples confirm the inconsistency: the first sentence refers to both ''største eller minste'',
+      while the actual instruction asks for only one (e.g., ''største talet'').'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Oppgåva di er å finne det største/minste talet av fleire alternativ.
+
+
+      Du skal berre skrive ut det talet du er ute etter.
+
+
+      No skal du finne det {size} talet blant desse kandidatane: {numbers}
+
+
+      Merk at svaret er eitt av tala ovanfor, og det skal skrivast med desimalpunktum (komma i tala er
+      tusenskiljar).
+
+      '
+    to: 'Oppgåva di er å plukke ut det største/minste talet frå fleire alternativ.
+
+
+      Du skal berre skrive ut det aktuelle talet.
+
+
+      No skal du plukke ut det {size} talet blant desse kandidatane: {numbers}
+
+      '
+    reason: The phrase 'det største/minste talet av fleire alternativ' incorrectly back-translates to
+      'the largest/smallest number among several alternatives', but the original English says 'out of
+      several options', which is slightly different in nuance. More importantly, the draft uses 'finne'
+      (find) while the original instructs to 'pick'. Although similar, 'pick' implies an active selection
+      from given options, which is not fully captured by 'finne' (which can mean 'discover'). Additionally,
+      the instruction in Norwegian adds 'av fleire alternativ' (from several alternatives) where the English
+      says 'out of several options'—this is acceptable, but the key issue is that the Norwegian version
+      later says 'blant desse kandidatane' (among these candidates), which is correct, but the initial
+      phrasing mixes 'alternativ' and 'kandidatar', introducing slight inconsistency in terminology. However,
+      the main flaw is that the Norwegian instruction adds a note about decimal point and thousand separators
+      that is not in the original English source, thus adding information not originally present. This
+      makes the instruction not fully equivalent. Therefore, although the overall task is clear, the added
+      note and slight shift in verb choice ('finne' vs 'pick') mean the instruction is not identical in
+      intent and content.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Oppgåva di er å plukke ut det største/minste talet frå fleire alternativ.
+
+
+      Du skal berre skrive ut det aktuelle talet.
+
+
+      No skal du plukke ut det {size} talet blant desse kandidatane: {numbers}
+
+      '
+    to: 'Oppgåva di er å plukke ut det største eller minste talet blant fleire alternativ.
+
+
+      Du skal berre skrive ut det aktuelle talet.
+
+
+      No skal du plukke ut det {size} talet blant desse kandidatane: {numbers}
+
+      '
+    reason: The phrase 'det største/minste talet' in the first sentence mixes both 'largest' and 'smallest'
+      in a way that is not consistent with the placeholder {size}, which should be replaced by either
+      'største' or 'minste' depending on context. The instruction requires that the first sentence name
+      both 'largest' and 'smallest' (as in 'largest/smallest') to stay consistent, but in Norwegian Nynorsk,
+      writing 'største/minste' directly in the text like this within a natural sentence structure is awkward
+      and ambiguous. A more natural and correct phrasing would use a construction like 'det største eller
+      minste talet' to clearly express 'the largest or smallest number'. Additionally, the placeholder
+      {size} is inserted into 'det {size} talet', which assumes that {size} will be inflected correctly
+      as a neuter singular form (e.g., 'største' or 'minste'), but the instruction says {size} is 'size_largest
+      or size_smallest' in the form that fits 'the ... number' — this part works if properly implemented.
+      However, the presence of both terms with a slash in the first sentence makes it unclear and unidiomatic.
+      The examples show that when instantiated, it becomes 'det største talet' or 'det minste talet',
+      which is correct, but the initial instruction with the slash notation is not phrased naturally in
+      Norwegian Nynorsk.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Oppgåva di er å plukke ut det største eller minste talet blant fleire alternativ.
+
+
+  Du skal berre skrive ut det aktuelle talet.
+
+
+  No skal du plukke ut det {size} talet blant desse kandidatane: {numbers}
+
+  '
+size_largest: største
+size_smallest: minste

@@ -1,0 +1,129 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: 'The phrase ''{n_sides, plural, one {# latură} few {# laturi} other {# laturi}}''
+      is incorrect because Romanian uses a different pluralization system: ''one'' (singular) and ''few''
+      (used for 2-4) are appropriate, but ''other'' should be used for 0 and 5+, not just ''other'' for
+      all remaining. Here, for {n_sides}=5 or 6, it will still say ''laturi'', which is grammatically
+      correct, but the plural rule is misapplied since ''few'' incorrectly covers 2-4 only, while ''other''
+      covers 0,5,6,... However, in the examples, ''5 laturi'' and ''6 laturi'' are correctly formed, so
+      the output is acceptable. BUT: the bigger issue is ''primele {n_minus_1} unghiuri interioare sunt''
+      — the verb ''sunt'' is included in the plural block, which leads to ungrammatical structure when
+      inserted: ''Primele 2 unghiuri interioare sunt: ...'' creates a colon after the verb, making the
+      sentence feel fragmented and unnatural. The verb should not be part of the plural selector; it should
+      be outside. This makes the sentence structure awkward and less natural for a teacher-written prompt.'
+    question_templates[2]: The term '{n_sides}-gon' is left untranslated as '3-gon', '5-gon', etc., but
+      in Romanian, such terms are typically translated as 'triunghi', 'pentagon', 'hexagon', etc., or
+      at least adapted as 'poligon cu 3 laturi'. Using '3-gon' is unnatural and not standard in Romanian
+      mathematical language. Additionally, 'poligon convex 3-gon' is redundant and awkward — 'poligon
+      convex' and '3-gon' mean the same thing, and combining them is unnatural. The phrase 'ale cărui
+      prime...' is grammatically correct but slightly formal; however, the main issue is the use of '3-gon',
+      which fails to conform to Romanian conventions.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Se dă un poligon convex cu {n_sides, plural, one {# latură} few {# laturi} other {# de laturi}},
+      ale cărui prime {n_minus_1, plural, one {# unghi interior este} few {# unghiuri interioare sunt}
+      other {# de unghiuri interioare sunt}}: {angle_list}. Care este măsura unghiului interior rămas
+      (în grade)?Return only the angle as your answer.Do not give the units in your answer.'
+    to: 'Se dă un poligon convex cu {n_sides, plural, one {# latură} few {# laturi} other {# de laturi}}.
+      Primele {n_minus_1, plural, one {# unghi interior este} few {# unghiuri interioare sunt} other {#
+      de unghiuri interioare sunt}}: {angle_list}. Care este măsura ultimului unghi interior (în grade)?Return
+      only the angle as your answer.Do not give the units in your answer.'
+    reason: '"ale cărui prime {n_minus_1, plural, one {# unghi interior este} few {# unghiuri interioare
+      sunt} other {# de unghiuri interioare sunt}}" is grammatically incorrect and unnatural. The relative
+      clause structure with plural agreement on ''sunt'' attached to a singular subject ''unghi'' in the
+      singular case (when n_minus_1=1) creates a disagreement. For example, ''prime 1 unghi interior este''
+      would produce ''prime 1 unghi interior este'', but ''prime'' is plural and clashes with singular
+      ''unghi''. Also, ''unghi interior rămas'' is acceptable but slightly less natural than ''ultimul
+      unghi interior''. The construction feels convoluted and not idiomatic in Romanian.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Considerați un {n_sides, plural, one {#-gon convex} few {#-gon convex} other {poligon convex
+      cu # laturi}} ale cărui prime {n_minus_1, plural, one {# unghi interior este} few {# unghiuri interioare
+      sunt} other {# de unghiuri interioare sunt}}: {angle_list}. Determinați măsura unghiului rămas.Return
+      only the angle as your answer.Do not give the units in your answer.'
+    to: 'Considerați un poligon convex cu {n_sides, plural, one {# latură} few {# laturi} other {# laturi}}.
+      Primele {n_minus_1, plural, one {# unghi interior este} few {# unghiuri interioare sunt} other {#
+      de unghiuri interioare sunt}}: {angle_list}. Determinați măsura unghiului rămas.Return only the
+      angle as your answer.Do not give the units in your answer.'
+    reason: 'The Romanian draft uses "{n_sides, plural, one {#-gon convex} few {#-gon convex} other {poligon
+      convex cu # laturi}}", which mixes English-style ''-gon'' terminology (e.g., ''3-gon'') with native
+      Romanian. While ''n-gon'' is sometimes understood in technical contexts, it is not standard or natural
+      in Romanian mathematical language at school level. The use of ''5-gon convex'' or ''6-gon convex''
+      is unnatural and jarring; Romanian would always say ''poligon cu 5 laturi''. The fallback to ''poligon
+      convex cu # laturi'' in ''other'' is correct, but the use of ''#-gon'' in ''one'' and ''few'' cases
+      makes the phrasing inconsistent and inappropriate for a Romanian speaker. Examples like ''3-gon
+      convex'' are not idiomatic.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Se dă un poligon convex cu {n_sides, plural, one {# latură} few {# laturi} other {# de laturi}}.
+      Primele {n_minus_1, plural, one {# unghi interior este} few {# unghiuri interioare sunt} other {#
+      de unghiuri interioare sunt}}: {angle_list}. Care este măsura ultimului unghi interior (în grade)?Return
+      only the angle as your answer.Do not give the units in your answer.'
+    to: 'Se dă un poligon convex cu {n_sides, plural, one {# latură} few {# laturi} other {# laturi}}.
+      Primele {n_minus_1, plural, one {# unghi interior este} few {# unghiuri interioare sunt} other {#
+      unghiuri interioare sunt}}: {angle_list}. Care este măsura unghiului interior rămas (în grade)?Return
+      only the angle as your answer.Do not give the units in your answer.'
+    reason: 'The phrase ''{n_sides, plural, one {# latură} few {# laturi} other {# de laturi}}'' uses
+      incorrect pluralization: ''de laturi'' in the ''other'' case is unnatural and incorrect for this
+      context. For ''5 laturi'' or ''6 laturi'', it should simply be ''laturi'' without ''de''. The correct
+      plural form for 3 to 6 sides in Romanian is ''laturi'' (without article or preposition). Also, ''ultimului
+      unghi interior'' implies ''the last'' too specifically, while the English says ''the remaining'',
+      which is more neutral. The examples show ''6 laturi'' which is correct, but the plural rule inserts
+      ''de'' unnecessarily in ''other'', which would produce ungrammatical forms like ''6 de laturi''
+      — incorrect in this context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Considerați un poligon convex cu {n_sides, plural, one {# latură} few {# laturi} other {# laturi}}.
+      Primele {n_minus_1, plural, one {# unghi interior este} few {# unghiuri interioare sunt} other {#
+      de unghiuri interioare sunt}}: {angle_list}. Determinați măsura unghiului rămas.Return only the
+      angle as your answer.Do not give the units in your answer.'
+    to: 'Considerați un poligon convex {n_sides}-gon ale cărui prime {n_minus_1, plural, one {# unghi
+      interior este} few {# unghiuri interioare sunt} other {# unghiuri interioare sunt}}: {angle_list}.
+      Determinați măsura unghiului rămas.Return only the angle as your answer.Do not give the units in
+      your answer.'
+    reason: 'The phrase ''{n_sides, plural, one {# latură} few {# laturi} other {# laturi}}'' incorrectly
+      uses the same form for ''few'' and ''other'', but more importantly, the template says ''poligon
+      convex cu {n_sides} laturi'' instead of ''{n_sides}-gon'' as required. The English source uses ''{n_sides}-gon''
+      (e.g., ''5-gon''), but the Romanian translation avoids this and uses ''cu # laturi'', which changes
+      the phrasing and loses the technical term. The instruction requires using ''{n_sides}-gon'', so
+      this deviation makes the translation incorrect. Also, ''unghiului rămas'' is acceptable for ''remaining
+      angle'', but the failure to use ''{n_sides}-gon'' violates the template specification.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_templates:
+- 'Se dă un poligon convex cu {n_sides, plural, one {# latură} few {# laturi} other {# laturi}}. Primele
+  {n_minus_1, plural, one {# unghi interior este} few {# unghiuri interioare sunt} other {# unghiuri interioare
+  sunt}}: {angle_list}. Care este măsura unghiului interior rămas (în grade)?Return only the angle as
+  your answer.Do not give the units in your answer.'
+- 'Un poligon convex are {n_sides, plural, one {# latură} few {# laturi} other {# de laturi}}. Măsurile
+  primelor {n_minus_1, plural, one {# unghi interior sunt} few {# unghiuri interioare sunt} other {# de
+  unghiuri interioare sunt}}: {angle_list}. Aflați măsura ultimului unghi interior.Return only the angle
+  as your answer.Do not give the units in your answer.'
+- 'Considerați un poligon convex {n_sides}-gon ale cărui prime {n_minus_1, plural, one {# unghi interior
+  este} few {# unghiuri interioare sunt} other {# unghiuri interioare sunt}}: {angle_list}. Determinați
+  măsura unghiului rămas.Return only the angle as your answer.Do not give the units in your answer.'

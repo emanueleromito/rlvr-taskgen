@@ -1,0 +1,67 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'sana-askelilla' is unnatural and not a standard Finnish term; the correct
+      and natural term would be 'sana-askelia' or better 'sanojen muodostamisessa' or simply 'muunna sana
+      sanoiksi'. Additionally, 'sanaksi' implies transformation into the end word directly, which misrepresents
+      the step-by-step ladder process. The instruction should describe a sequence of intermediate words,
+      not a direct transformation. Also, 'jono ilman välilyöntejä' is less natural than 'pilkuilla erotettu
+      lista sanoja ilman välilyöntejä' or similar. The back-translation shows 'comma-separated string',
+      but the Finnish should reflect a sequence of words, not a string. Furthermore, 'kelvollinen suomenkielinen
+      sana' is correct in meaning but 'suomenkielinen' contradicts the task description which states the
+      target language is not necessarily Finnish — it should refer to the target language generically
+      or by placeholder.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Muuta sanaportaita pitkin sana ''{start}'' sanaksi ''{end}'' vaihtamalla yksi kirjain kerrallaan.
+
+      Vastauksesi tulee olla isoilla kirjaimilla kirjoitettu pilkuilla erotettu jono ilman välilyöntejä.
+
+      Jokaisen vaiheen on oltava suomenkielinen sana.'
+    to: 'Muunna sana ''{start}'' sanaksi ''{end}'' sanamontun avulla vaihtamalla yksi kirjain kerrallaan.
+
+      Vastauksesi tulee olla isoilla kirjaimilla kirjoitettu, pilkuilla erotettu jono ilman välilyöntejä.
+
+      Jokaisen vaiheen on oltava kelvollinen {target_language}-kielinen sana.'
+    reason: '''sanaportaita pitkin'' is an unnatural and incorrect rendering of ''word ladder''; the correct
+      term in Finnish is ''sanamonttu''. The phrase ''Muuta sanaportaita pitkin sana'' misrepresents the
+      task as ''changing via word ladders'' rather than ''transform the word using a word ladder''. Also,
+      ''Jokaisen vaiheen on oltava suomenkielinen sana'' incorrectly specifies ''Finnish word'' while
+      the task should refer to valid words in the target language (which may not be Finnish); this contradicts
+      the instruction to use the target language instead of English. The example inherits these errors.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Muunna sana ''{start}'' sanaksi ''{end}'' sanamontun avulla vaihtamalla yksi kirjain kerrallaan.
+
+      Vastauksesi tulee olla isoilla kirjaimilla kirjoitettu, pilkuilla erotettu jono ilman välilyöntejä.
+
+      Jokaisen vaiheen on oltava kelvollinen {target_language}-kielinen sana.'
+    to: Muunna sana-askelilla '{start}' sanaksi '{end}' vaihtamalla yksi kirjain kerrallaan. Vastauksen
+      tulee olla isoilla kirjaimilla kirjoitettu, pilkuilla erotettu jono ilman välilyöntejä. Jokaisen
+      vaiheen on oltava kelvollinen suomenkielinen sana.
+    reason: placeholders ['end', 'start', 'target_language'] != English ['end', 'start'] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: Muunna sana-askelilla '{start}' sanaksi '{end}' vaihtamalla yksi kirjain kerrallaan.
+  Vastauksen tulee olla isoilla kirjaimilla kirjoitettu, pilkuilla erotettu jono ilman välilyöntejä. Jokaisen
+  vaiheen on oltava kelvollinen suomenkielinen sana.

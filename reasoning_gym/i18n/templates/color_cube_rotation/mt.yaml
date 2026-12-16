@@ -1,0 +1,101 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    side_line: The Maltese draft uses 'il-{side}' which implies a definite article before the side name,
+      but the instruction requires the side name to be used in base form without any article or preposition
+      that might interfere with placeholder substitution. In the example, 'il-quddiem' forces the side
+      name to be used with a definite article, which may cause agreement or grammatical issues when filling
+      the slot. The structure should allow the side name to stand alone without added determiners to ensure
+      compatibility with the placeholder {side} in its base form.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colors.purple, colors.violet, side_line.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: side_line
+    from: '- ġo {side} għandu l-injam: {color}'
+    to: '- fuq il-{side} għandu l-injam: {color}'
+    reason: '"ġo {side}" is unnatural; should be "fuq il-{side}" or similar. "ġo" means ''under'', which
+      contradicts the intended meaning of ''on''. The example "- ġo quddiem għandu l-injam: aħmar" incorrectly
+      suggests the color is under the front, not on it.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colors.purple
+    from: vjola
+    to: purpura
+    reason: The Maltese word 'vjola' translates to 'violet', but the English is 'purple'. In Maltese,
+      'vjola' typically refers to violet, not purple; 'purple' as a distinct color may require a different
+      term or clarification. However, since 'vjola' is used for both in some contexts, this may be acceptable,
+      but the back-translation says 'violet', while the English says 'purple', indicating a mismatch.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colors.violet
+    from: vjola ċara
+    to: vjola
+    reason: The Maltese 'vjola ċara' means 'dark violet', but the English is 'violet'. This adds 'dark'
+      which is not in the original. Also, 'vjola' is already used for 'purple', creating potential ambiguity.
+      The color name should be a single, unmodified word as per instructions.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: side_line
+    from: '- fuq il-{side} għandu l-injam: {color}'
+    to: '- il-{side} ta’ lewn {color}'
+    reason: 'The Maltese draft ''- fuq il-{side} għandu l-injam: {color}'' uses ''l-injam'' (the jam)
+      which does not correspond to ''color'' and introduces a completely wrong meaning. The back-translation
+      ''has the jam'' confirms this mistranslation. It should refer to colour, not jam. Additionally,
+      ''fuq il-{side}'' with ''il-'' introduces a definite article which may not be appropriate when substituting
+      side names (e.g. ''il-quddiem'' is correct, but the structure should allow for any side name without
+      forcing article agreement). The phrase is unnatural and misleading.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+intro: 'Kubus għandu:'
+side_line: '- il-{side} ta’ lewn {color}'
+rotations:
+- Il-kubus jiġi mġiegħel biex il-ġenb li kien qabel fil-{side} issa jkun fil-fuq.
+- Imbagħad il-kubus jiġi mġiegħel biex il-ġenb {side} jitqiegħed fil-fuq.
+- Wara dan, il-kubus jiġi mġiegħel biex il-ġenb {side} jġie fil-fuq.
+- Issa il-kubus jiġi mġiegħel biex il-ġenb tiegħu {side} jitqiegħed fil-fuq.
+- Li jmiss, il-ġenb {side} jiġi mġiegħel biex isir il-fuq.
+question: X’injam għandu issa il-ġenb {side} tal-kubus?
+answer_instruction: Agħti biss l-injam bħala tweġiba finali, bl-istess forma kif huwa mogħti fil-lista.
+colors:
+  red: aħmar
+  green: aħdar
+  blue: blu
+  yellow: isfar
+  white: abjad
+  orange: oranġjo
+  purple: purpura
+  pink: roża
+  brown: kannella
+  gray: griż
+  cyan: ċjan
+  magenta: maġenta
+  gold: dahab
+  silver: fidda
+  indigo: indigo
+  violet: vjola
+sides:
+  top: fuq
+  right: lemin
+  front: quddiem
+  left: xellug
+  back: wara
+  bottom: isfel

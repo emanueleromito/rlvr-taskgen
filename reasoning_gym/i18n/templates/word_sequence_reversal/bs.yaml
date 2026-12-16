@@ -1,0 +1,98 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'Navedite odgovor kao listu riječi odvojenih zarezom, s jednim razmakom
+      nakon svakog zareza.' is slightly unnatural and overly literal. A more natural phrasing in Bosnian
+      would be 'Odgovor navedite kao zarezom razdvojene riječi, s jednim razmakom nakon svakog zareza.'
+      Additionally, 'listu riječi odvojenih zarezom' may be misinterpreted as 'a list (of items) separated
+      by commas' rather than emphasizing the format of the answer. The instruction should clearly state
+      the expected output format without ambiguity. The back-translation is accurate, but the Bosnian
+      phrasing lacks the fluency expected in natural teacher-written prompts.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Riješi sljedeći zadatak.
+
+
+      Odgovor napiši kao listu riječi odvojenih zarezom i razmakom.
+
+
+      Obrni redoslijed sljedeće liste riječi: {words}
+
+      '
+    to: 'Riješi sljedeći zadatak.
+
+
+      Odgovor navedi kao listu riječi odvojenih zarezom, s jednim razmakom nakon svakog zareza.
+
+
+      Obrni redoslijed sljedeće liste riječi: {words}
+
+      '
+    reason: '"Odgovor napiši kao listu riječi odvojenih zarezom i razmakom" is inaccurate and unnatural.
+      The phrase ''zarezom i razmakom'' (comma and space) does not correctly reflect the instruction to
+      have ''one space after each comma''. In natural Bosnian, this should specify the punctuation format
+      more precisely. The correct and natural phrasing would be something like ''razdvojene zarezom i
+      razmakom'' or ''zarezom, nakon kojeg sledi razmak'', but as written, it''s ambiguous and could be
+      interpreted as alternating comma and space in a non-standard way. Also, ''Provide you answer'' typo
+      in source was not corrected in target as required.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Riješi sljedeći zadatak.
+
+
+      Odgovor navedi kao listu riječi odvojenih zarezom, s jednim razmakom nakon svakog zareza.
+
+
+      Obrni redoslijed sljedeće liste riječi: {words}
+
+      '
+    to: 'Riješite sljedeći zadatak.
+
+
+      Navedite odgovor kao listu riječi odvojenih zarezom, s jednim razmakom nakon svakog zareza.
+
+
+      Obrnite redoslijed sljedeće liste riječi: {words}
+
+      '
+    reason: 'The phrase ''Odgovor navedi'' is imperative and slightly unnatural in this context; a more
+      natural phrasing would be ''Odgovorite'' or ''Navedite odgovor''. Additionally, ''sljedeće liste
+      riječi'' uses the genitive singular ''liste'' which does not agree with the plural ''riječi'' —
+      it should be ''lista riječi'' (genitive plural: ''lista'' agrees with ''riječi''). The correct form
+      should be ''sljedeću listu riječi'' (accusative) or ''redoslijed sljedeće liste riječi'' is acceptable
+      if ''lista'' is feminine singular, but ''riječi'' is plural, so the correct phrasing should be ''sljedeću
+      listu riječi'' or ''ovu listu riječi''. The agreement and case are off. Also, ''Provide you answer''
+      in the source has a typo (''you'' instead of ''your'') but the Bosnian version correctly conveys
+      ''your answer'', so that part is fixed — but the instruction ''Odgovor navedi'' is too direct and
+      not idiomatic for a task prompt in educational context.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Riješite sljedeći zadatak.
+
+
+  Navedite odgovor kao listu riječi odvojenih zarezom, s jednim razmakom nakon svakog zareza.
+
+
+  Obrnite redoslijed sljedeće liste riječi: {words}
+
+  '

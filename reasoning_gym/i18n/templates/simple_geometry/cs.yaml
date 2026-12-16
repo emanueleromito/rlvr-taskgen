@@ -1,0 +1,90 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[2]: 'The phrase ''první 2 vnitřní úhly je'' in the example has a subject-verb agreement
+      error: ''úhly'' (nominative plural) requires ''jsou'', not ''je''. The verb ''je'' is singular,
+      but the subject is plural when n_minus_1 > 1. This occurs in the second and third examples: ''první
+      2 vnitřní úhly je'', ''prvních 5 vnitřních úhlů je'' — in both cases, the verb should be ''jsou''
+      to agree with the plural subject. This makes the sentence ungrammatical in Czech, even though the
+      meaning is otherwise correct. The draft fails to maintain grammatical correctness with actual values
+      inserted.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Uvažuj konvexní {n_sides, plural, one {#-úhelník} few {#-úhelník} other {#-úhelník}}, jehož
+      první {n_minus_1, plural, one {# vnitřní úhel} few {# vnitřní úhly} other {# vnitřních úhlů}} jsou:
+      {angle_list}. Urči velikost zbývajícího úhlu.Vrať pouze velikost úhlu jako odpověď.Neuveď jednotky
+      v odpovědi.'
+    to: 'Uvažuj konvexní {n_sides, plural, one {trojúhelník} few {čtyřúhelník} other {#-úhelník}}, jehož
+      první {n_minus_1, plural, one {# vnitřní úhel} few {# vnitřní úhly} other {# vnitřních úhlů}} jsou:
+      {angle_list}. Urči velikost zbývajícího úhlu. Vrať pouze velikost úhlu jako odpověď. Neuveď jednotky
+      v odpovědi.'
+    reason: '"{n_sides, plural, one {#-úhelník} few {#-úhelník} other {#-úhelník}}" is incorrect because
+      Czech does not use a general "#-úhelník" form; the correct suffix depends on the number: e.g., 3-úhelník
+      should be "trojúhelník", 4-úhelník "čtyřúhelník", etc. Using "{n_sides}-úhelník" is morphologically
+      invalid and not natural in Czech. The pluralization rule here fails to reflect actual Czech word
+      formation for polygon names.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Uvažuj konvexní {n_sides, plural, one {trojúhelník} few {čtyřúhelník} other {#-úhelník}}, jehož
+      první {n_minus_1, plural, one {# vnitřní úhel} few {# vnitřní úhly} other {# vnitřních úhlů}} jsou:
+      {angle_list}. Urči velikost zbývajícího úhlu. Vrať pouze velikost úhlu jako odpověď. Neuveď jednotky
+      v odpovědi.'
+    to: 'Uvažuj konvexní {n_sides, plural, one {trojúhelník} few {čtyřúhelník} other {#-úhelník}}, jehož
+      {n_minus_1, plural, one {první vnitřní úhel} few {první # vnitřní úhly} other {prvních # vnitřních
+      úhlů}} je: {angle_list}. Urči velikost zbývajícího úhlu. Vrať pouze velikost úhlu jako odpověď.
+      Neuveď jednotky v odpovědi.'
+    reason: 'The plural form in ''první {n_minus_1, plural, one {# vnitřní úhel} few {# vnitřní úhly}
+      other {# vnitřních úhlů}}'' uses the genitive case ''vnitřních úhlů'' for ''other'', which is incorrect
+      in this context. The sentence structure requires the nominative case because the angles are the
+      subject of the verb ''jsou''. It should be ''vnitřní úhly'' for the plural nominative, not ''vnitřních
+      úhlů'' (which is genitive or locative plural). This causes a grammatical disagreement in the example
+      with n_minus_1=5: ''první 5 vnitřních úhlů jsou'' is incorrect; it should be ''první 5 vnitřních
+      úhlů'' only if governed by a preposition requiring genitive, but here ''jsou'' requires nominative
+      subject. Thus, ''5 vnitřní úhly'' is needed, but Czech typically uses ''úhly'' only for 2–4, and
+      ''úhlů'' for 5+, making the correct form ''5 vnitřních úhlů'' in genitive, which conflicts with
+      the nominative requirement. This reveals a deeper issue: Czech does not use cardinal numerals with
+      plural nominative freely; for numbers 5+, the genitive plural is used regardless of syntactic role.
+      However, the verb then agrees in plural, so ''jsou'' is correct. But the phrase ''první 5 vnitřních
+      úhlů'' is grammatically correct in Czech because ''5 vnitřních úhlů'' is a genitive partitive construction,
+      which is standard. However, ''první'' agrees in gender and case with ''úhlů'' (masculine inanimate
+      genitive plural), so ''prvních'' is required, not ''první''. The error is that ''první'' is invariant
+      here, but it should be ''prvních'' for numbers 5 and above. The draft uses ''první'' for all cases,
+      but it should be ''první'' only for 1–4 (with appropriate noun form) and ''prvních'' for 5+. Since
+      {n_minus_1} can be up to 5, and in the example with 5, it says ''první 5 vnitřních úhlů'', but ''první''
+      should be ''prvních'' to agree with the genitive plural. Therefore, the correct form should use
+      plural selector on {n_minus_1} to adjust ''první'' to ''prvních'' for ''other'' (5+). The current
+      draft fails to decline ''první'' correctly, leading to ungrammatical forms in higher numbers.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'U konvexního mnohoúhelníku s {n_sides, plural, one {# stranou} few {# stranami} other {# stranami}}
+  jsou první {n_minus_1, plural, one {# vnitřní úhel} few {# vnitřní úhly} other {# vnitřních úhlů}}:
+  {angle_list}. Jakou velikost má zbývající vnitřní úhel (ve stupních)?Vrať pouze velikost úhlu jako odpověď.Neuveď
+  jednotky v odpovědi.'
+- 'Konvexní mnohoúhelník má {n_sides, plural, one {# stranu} few {# strany} other {# stran}}. Velikosti
+  prvních {n_minus_1, plural, one {# vnitřního úhlu} few {# vnitřních úhlů} other {# vnitřních úhlů}}
+  jsou: {angle_list}. Urči velikost posledního vnitřního úhlu.Vrať pouze velikost úhlu jako odpověď.Neuveď
+  jednotky v odpovědi.'
+- 'Uvažuj konvexní {n_sides, plural, one {trojúhelník} few {čtyřúhelník} other {#-úhelník}}, jehož {n_minus_1,
+  plural, one {první vnitřní úhel} few {první # vnitřní úhly} other {prvních # vnitřních úhlů}} je: {angle_list}.
+  Urči velikost zbývajícího úhlu. Vrať pouze velikost úhlu jako odpověď. Neuveď jednotky v odpovědi.'

@@ -1,0 +1,128 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    exact_template: 'The phrase ''iškristi lygiai {k, plural, ...}'' uses the verb ''iškristi'' (to land,
+      to come up) with a noun ''herbas'' (head) in the dative case (''herbui'', ''herbams'', ''herbų''),
+      which is grammatically incorrect. The correct construction should use the accusative case for the
+      result: ''gauti lygiai {k} herbai'' or more naturally ''iškristi lygiai {k} herbų''. However, ''iškristi''
+      governs the genitive case, so ''lygiai {k} herbų'' is correct, but the plural forms in the template
+      incorrectly mix cases: e.g., ''4 herbams'' (dative) is used in an example instead of ''4 herbų''
+      (genitive). The example ''iškristi lygiai 4 herbams?'' is ungrammatical. The correct form should
+      be ''iškristi lygiai {k} herbų'' for all k>1, and ''vienas herbas'' for k=1 would require special
+      handling. Also, ''lygiai 0 herbų'' is acceptable, but ''lygiai 1 herbui'' is incorrect — should
+      be ''lygiai vieną herbą'' (accusative) or rephrased. The current template fails to produce grammatically
+      correct Lithuanian across all values of k.'
+    at_least_template: 'Same issue as in exact_template: ''bent {k, plural, one {# herbui} few {# herbams}
+      other {# herbų}}'' incorrectly uses dative case forms (''herbui'', ''herbams'') where genitive (''herbų'')
+      is required after ''bent'' and ''iškristi''. The example ''bent 4 herbams?'' is ungrammatical. The
+      correct form should be ''bent {k} herbų'' for k≠1, and for k=1 a special accusative form ''bent
+      vieną herbą'' would be needed. The current template produces incorrect case forms, making the sentence
+      unnatural and incorrect in Lithuanian.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: at_least_template, exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: Kokia tikimybė, kad metant {n, plural, one {# monetą} few {# monetas} other {# monetų}} sąžininga
+      monetą, gausime lygiai {k, plural, one {# герbą} few {# герbus} other {# герbų}}?
+    to: Kokia tikimybė, metant sąžiningą monetą {n, plural, one {# kartą} few {# kartus} other {# kartų}},
+      gauti lygiai {k, plural, one {# herbą} few {# herbus} other {# herbų}}?
+    reason: The phrase 'metant {n} sąžininga monetą' is incorrect because 'sąžininga monetą' (accusative
+      singular) does not agree with the plural number of flips implied by {n}. It should be 'sąžiningą
+      monetą' (accusative singular) if referring to one coin repeatedly, but the structure suggests multiple
+      coins. The correct phrasing should use singular 'monetą' for the coin being tossed repeatedly. However,
+      the draft uses plural forms for the coin count ('monetas', 'monetų') which implies multiple coins,
+      conflicting with 'sąžininga monetą' (one fair coin). This creates a grammatical and logical inconsistency.
+      Also, 'герbą' is not a Lithuanian word — it should be 'herbą' (heads side of a coin). The use of
+      'герbą' appears to be a Cyrillic character mix-up. This makes the draft both factually and linguistically
+      incorrect.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: at_least_template
+    from: Kokia tikimybė, kad metant {n, plural, one {# monetą} few {# monetas} other {# monetų}} sąžininga
+      monetą, gausime bent {k, plural, one {# герbą} few {# герbus} other {# герbų}}?
+    to: Kokia tikimybė, metant sąžiningą monetą {n, plural, one {# kartą} few {# kartus} other {# kartų}},
+      gauti bent {k, plural, one {# herbą} few {# herbus} other {# herbų}}?
+    reason: 'Same issues as in exact_template: incorrect noun agreement — ''metant {n} monetas/monetų''
+      with ''sąžininga monetą'' creates a number and case disagreement. The word ''герbą'' is not valid
+      Lithuanian; it should be ''herbą''. The use of Cyrillic characters (''г'') instead of Latin ''h''
+      makes the text incorrect and unnatural. The examples confirm the error persists with actual values.
+      The instruction is not clearly or correctly conveyed in natural Lithuanian.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: exact_template
+    from: Kokia tikimybė, metant sąžiningą monetą {n, plural, one {# kartą} few {# kartus} other {# kartų}},
+      gauti lygiai {k, plural, one {# herbą} few {# herbus} other {# herbų}}?
+    to: Kokia tikimybė, metant sąžiningą monetą {n, plural, one {# kartą} few {# kartus} other {# kartų}},
+      iškristi lygiai {k, plural, one {# herbui} few {# herbams} other {# herbų}}?
+    reason: 'The phrase ''metant sąžiningą monetą {n} kartą/kartus/kartų'' incorrectly uses the singular
+      ''monetą'' (accusative singular) with a plural count {n}, which should require a plural noun form.
+      In Lithuanian, when referring to multiple flips, it should be ''sąžiningas monetas'' (accusative
+      plural) to agree with the plural count. The current phrasing is grammatically incorrect and unnatural.
+      Example: ''metant sąžiningą monetą 3 kartus'' should be ''metant sąžiningas monetas 3 kartus''.
+      Also, ''herbas'' as a translation for ''head (of a coin)'' is technically correct but very rare
+      and unnatural in this context; ''skaičius'' (number) or more commonly ''herbas'' is used in coin
+      flip contexts, but the plural forms must agree in case and number. However, the main issue is noun
+      agreement with the count.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: at_least_template
+    from: Kokia tikimybė, metant sąžiningą monetą {n, plural, one {# kartą} few {# kartus} other {# kartų}},
+      gauti bent {k, plural, one {# herbą} few {# herbus} other {# herbų}}?
+    to: Kokia tikimybė, metant sąžiningą monetą {n, plural, one {# kartą} few {# kartus} other {# kartų}},
+      iškristi bent {k, plural, one {# herbui} few {# herbams} other {# herbų}}?
+    reason: 'Same issue as in exact_template: ''metant sąžiningą monetą'' uses singular accusative ''monetą''
+      with a plural count {n}, which requires plural accusative ''monetas''. The structure ''metant sąžiningą
+      monetą # kartų'' implies one coin flipped multiple times, which is acceptable conceptually, but
+      in Lithuanian, when the count is plural, the noun should typically be plural too if the action is
+      repeated per flip. More critically, native phrasing would use ''monetos'' in genitive plural after
+      the number, e.g., ''metant sąžiningas monetas'' or rephrase to ''metant sąžiningą monetą {n} kartų''
+      — here ''kartų'' is correct genitive plural, but ''monetą'' remains singular, which is acceptable
+      only if the coin is singular and reused. However, in standard Lithuanian mathematical contexts,
+      ''metant sąžiningą monetą {n} kartų'' is actually acceptable with singular ''monetą'' because it''s
+      one coin flipped repeatedly. BUT: the pluralization of ''herbas'' is correct in form, but ''herbas''
+      is not the common term; ''herbas'' means ''coat of arms'' and is used in Baltic languages for the
+      ''heads'' side, but in practice, Lithuanian math problems usually say ''skaičius'' (number) vs ''herbas''
+      (head), but ''herbas'' is technically correct. However, the real error is in the examples: ''gauti
+      lygiai 0 herbų'' — ''0 herbų'' is correct (genitive plural), ''4 herbus'' (accusative plural) is
+      correct, ''1 herbą'' (accusative singular) is correct. But the main issue is that ''metant sąžiningą
+      monetą'' with singular is acceptable if we assume one coin. However, the structure ''metant sąžiningą
+      monetą {n} kartus'' — ''kartus'' is incorrect for n=3,7; it should be ''kartus'' for n=3,4, but
+      for n=5-20 it should be ''kartų''. The plural rules are correctly applied. However, the bigger issue
+      is word order and naturalness: native phrasing would be ''Kokia tikimybė, kad metant sąžiningą monetą
+      {n} kartų, iškris lygiai {k} herbai?'' — using ''iškris'' (will fall out) and nominative plural
+      ''herbai''. Using ''gauti'' (to get) with accusative ''herbus'' is less natural. The use of ''gauti''
+      with ''herbus'' in accusative is grammatically possible but not idiomatic. Native formulations use
+      ''iškris'' with nominative or ''pasirodys herbas''. Therefore, both templates use unnatural verb
+      and object construction. The correct and natural way would be: ''Kokia tikimybė, kad metant sąžiningą
+      monetą {n} kartų, iškris lygiai {k} herbai?'' — but here ''herbai'' must agree in number: {k} requires
+      different cases. For k=1: ''herbas'', k=2,3,4: ''herbai'', k=5+: ''herbų''. But in accusative after
+      ''gauti'', it''s different. However, in Lithuanian probability contexts, it''s more natural to use
+      impersonal constructions with ''iškris'' (will come up) rather than ''gauti'' (to get). Thus, the
+      use of ''gauti'' makes the sentence sound translated and unnatural. Therefore, both templates are
+      marked as not OK due to unnatural register and slightly incorrect grammar (use of singular ''monetą''
+      with plural action is debatable, but acceptable; the main issue is the verb ''gauti'' and case usage).'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+exact_template: Kokia tikimybė, metant sąžiningą monetą {n, plural, one {# kartą} few {# kartus} other
+  {# kartų}}, iškristi lygiai {k, plural, one {# herbui} few {# herbams} other {# herbų}}?
+at_least_template: Kokia tikimybė, metant sąžiningą monetą {n, plural, one {# kartą} few {# kartus} other
+  {# kartų}}, iškristi bent {k, plural, one {# herbui} few {# herbams} other {# herbų}}?

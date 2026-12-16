@@ -1,0 +1,115 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    story_children: 'The Irish draft ''Tá páistí acu: {first} agus {last}.'' uses a colon and changes
+      the structure from the original template, which expects a natural list with ''and'' before the last
+      name. The use of a colon is unnatural in this context and not typical in everyday Irish when listing
+      names in a sentence. A more natural phrasing would integrate the names directly into the sentence
+      without punctuation. Additionally, the example ''Noah, Patricia agus Charlotte'' shows a list with
+      commas, but the template expects {first} to already include comma-separated names, so the structure
+      should handle that gracefully. The current structure does not correctly parse when {first} contains
+      multiple names separated by commas, leading to ungrammatical output.'
+    relationships.niece: The word 'neacht' is not a standard Irish word for 'niece'. The correct Irish
+      word for 'niece' is 'níon ó phobal' or more commonly 'altrama'. However, the standard term used
+      in kinship contexts is 'níon ó phobal', but in modern Irish, 'neacht' does not exist or is not recognized.
+      The correct term should be 'níon ó phobal' or 'altrama', depending on dialect. 'Neacht' appears
+      to be an invented or incorrect form.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2], relationships.husband, relationships.wife,
+    story_children.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: Cén cineál gaolmhaireachta atá ag {person1} le {person2}? Freagair le focal singil.
+    to: Cén gaol atá ag {person1} le {person2}? Freagair le focal amháin.
+    reason: '''cineál gaolmhaireachta'' is unnecessarily wordy and less natural than simpler alternatives;
+      ''focal singil'' is understandable but ''focal amháin'' is more standard and commonly used in instructions.
+      The phrase sounds stilted compared to the more idiomatic versions in [0] and [1].'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_children
+    from: Tá {first} agus {last} mar pháistí acu.
+    to: Tá páistí acu darb ainm {first} agus {last}.
+    reason: The structure 'Tá {first} agus {last} mar pháistí acu' incorrectly implies that the names
+      listed are *called* the children, rather than *are* the children. A correct phrasing would be 'Tá
+      páistí acu darb ainm {first} agus {last}' or similar. Also, in the example with three children ('Noah,
+      Patricia agus Charlotte'), the current structure fails to reflect the natural listing — it should
+      use a relative clause like 'darb ainm' to properly introduce the names.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.wife
+    from: bean
+    to: bean chéile
+    reason: '''bean'' means ''woman'' or ''wife'' generally, but in this context without context it is
+      ambiguous and not the precise term for ''wife'' in a family relationship. The correct term should
+      be ''baintreach'' or more commonly in modern usage ''bean phósta'', but standard term in kinship
+      contexts is often ''cuidhe'' or context-specific phrasing. However, ''bean'' alone is not sufficient
+      to unambiguously mean ''wife'' in a relationship mapping. Compare with ''husband'' translated as
+      ''fear'', which has the same issue.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.husband
+    from: fear
+    to: fear céile
+    reason: '''fear'' means ''man'' or ''husband'' but like ''bean'', it is ambiguous out of context.
+      In kinship terms, ''cuidhe'' or ''fear céile'' is more accurate. Using ''fear'' alone does not clearly
+      mean ''husband'' and could mislead the solver.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_children
+    from: Tá páistí acu darb ainm {first} agus {last}.
+    to: 'Tá páistí acu: {first} agus {last}.'
+    reason: The example 'Tá páistí acu darb ainm Noah, Patricia agus Charlotte.' is ungrammatical because
+      'darb ainm' requires the copula construction for a natural list; the use of commas between names
+      followed by 'agus' creates a hybrid list structure that does not conform to Irish syntax. In Irish,
+      when listing more than two items in a copular phrase like this, the structure should either use
+      'agus' consistently or follow a different pattern. The current draft incorrectly mixes punctuation
+      and conjunction, leading to an unnatural and grammatically questionable sentence.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_templates:
+- Cad é an gaol atá idir {person1} agus {person2}? Freagair le focal amháin a chuireann síos ar an ngaol
+  sin.
+- Cén gaol atá ag {person1} le {person2}? Tabhair an gaol i bhfocal amháin.
+- Cén gaol atá ag {person1} le {person2}? Freagair le focal amháin.
+story_married: Tá {person1} pósta le {person2}.
+story_child: Tá leanbh acu darb ainm {child}.
+story_children: 'Tá páistí acu: {first} agus {last}.'
+relationships:
+  mother: máthair
+  father: athair
+  sister: deirfiúr
+  brother: deartháir
+  daughter: iníon
+  son: mac
+  wife: bean chéile
+  husband: fear céile
+  grandmother: seanmháthair
+  grandfather: seanathair
+  aunt: aintín
+  uncle: uncail
+  niece: neacht
+  nephew: nia
+  mother-in-law: máthair chéile
+  father-in-law: athair chéile
+  daughter-in-law: iníon chéile
+  son-in-law: mac céile

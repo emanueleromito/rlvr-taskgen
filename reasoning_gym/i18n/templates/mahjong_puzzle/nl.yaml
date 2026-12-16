@@ -1,0 +1,224 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Dutch draft uses ''je uitkomst moet één van de volgende zijn: Peng, Chi of
+      Pass'' which omits the quotes around the result words and does not explicitly state that the output
+      should be exactly one of the three words without quotes, as required. The instruction must specify
+      that the answer must be one of ''Peng'', ''Chi'', ''Pass'' (without quotes), but here it presents
+      them without quotes and in lowercase ''of'' instead of the required exact match. This deviates from
+      the required case-sensitive, exact-word output instruction. Additionally, ''en dan'' in point 2
+      is less precise than ''then one card is removed'' in the original; it should clearly separate the
+      result determination from removal. Point 4 uses ''waarmee'' which is acceptable, but ''opeenvolgende
+      letterreeks'' is slightly less natural than ''opeenvolgende reeks letters'' or ''opeenvolgende alfabetreeks'',
+      though understandable. However, the critical issue is the output instruction not matching the required
+      format.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: article_a, article_an, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_a
+    from: ''
+    to: '""'
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_an
+    from: ''
+    to: '"n"'
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Er zijn verschillende letterkaarten en de spelregels zijn als volgt:
+
+      1. Aanvankelijk zijn er 13 kaarten.
+
+      2. Elke keer wordt er {add_article} nieuwe kaart toegevoegd, waarna een resultaat wordt bepaald.
+      Vervolgens wordt er {remove_article} kaart verwijderd.
+
+      3. Als er twee dezelfde kaarten in de hand zijn en de nieuw toegevoegde kaart is gelijk aan deze
+      twee kaarten, dan is het resultaat "Peng".
+
+      4. Als er twee kaarten in de hand zijn waarmee de nieuwe kaart een opeenvolgende letterreeks kan
+      vormen, dan is het resultaat "Chi". Bijvoorbeeld: ABC, BCD, CDE, enzovoort.
+
+      5. Als de nieuwe kaart niet voldoet aan de voorwaarden van 3 en 4, dan is het resultaat "Pass".
+
+      6. "Peng" gaat voor "Chi".
+
+      7. De kaart die wordt verwijderd, heeft geen invloed op de bepaling van het resultaat van de huidige
+      ronde.
+
+
+      Je uitkomst moet één van de volgende zijn: Peng, Chi of Pass.
+
+
+      Gegeven de beginkaarten {cards}, wat is het resultaat na het uitvoeren van de volgende rondes:
+
+      {operations}
+
+      '
+    to: 'Er zijn verschillende letterkaarten en de spelregels zijn als volgt:
+
+      1. Aanvankelijk zijn er 13 kaarten.
+
+      2. Elke ronde wordt er {add_article} nieuwe kaart toegevoegd, een resultaat bepaald en vervolgens
+      {remove_article} kaart verwijderd.
+
+      3. Als er twee dezelfde kaarten in de hand zijn en de nieuw toegevoegde kaart is gelijk aan deze
+      twee kaarten, dan is het resultaat Peng.
+
+      4. Als er twee kaarten in de hand zijn waarmee de nieuwe kaart een opeenvolgende letterreeks kan
+      vormen, dan is het resultaat Chi. Voorbeelden: ABC, BCD, CDE, enzovoort.
+
+      5. Als de nieuwe kaart niet voldoet aan de voorwaarden van 3 en 4, dan is het resultaat Pass.
+
+      6. Peng gaat voor Chi.
+
+      7. De kaart die wordt verwijderd, heeft geen invloed op de bepaling van het resultaat van de huidige
+      ronde.
+
+
+      Je uitkomst moet één van de volgende zijn: Peng, Chi of Pass.
+
+
+      Gegeven de beginkaarten {cards}, wat is het resultaat na het uitvoeren van de volgende rondes:
+
+      {operations}
+
+      '
+    reason: placeholders ['add_article', 'cards', 'operations', 'remove_article'] != English ['cards',
+      'operations'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Er zijn verschillende letterkaarten en de spelregels zijn als volgt:
+
+      1. Aanvankelijk zijn er 13 kaarten.
+
+      2. Elke ronde wordt er {add_article} nieuwe kaart toegevoegd, een resultaat bepaald en vervolgens
+      {remove_article} kaart verwijderd.
+
+      3. Als er twee dezelfde kaarten in de hand zijn en de nieuw toegevoegde kaart is gelijk aan deze
+      twee kaarten, dan is het resultaat Peng.
+
+      4. Als er twee kaarten in de hand zijn waarmee de nieuwe kaart een opeenvolgende letterreeks kan
+      vormen, dan is het resultaat Chi. Voorbeelden: ABC, BCD, CDE, enzovoort.
+
+      5. Als de nieuwe kaart niet voldoet aan de voorwaarden van 3 en 4, dan is het resultaat Pass.
+
+      6. Peng gaat voor Chi.
+
+      7. De kaart die wordt verwijderd, heeft geen invloed op de bepaling van het resultaat van de huidige
+      ronde.
+
+
+      Je uitkomst moet één van de volgende zijn: Peng, Chi of Pass.
+
+
+      Gegeven de beginkaarten {cards}, wat is het resultaat na het uitvoeren van de volgende rondes:
+
+      {operations}
+
+      '
+    to: 'Er zijn verschillende letterkaarten en de spelregels zijn als volgt:
+
+      1. Aanvankelijk zijn er 13 kaarten.
+
+      2. Elke ronde wordt er een nieuwe kaart toegevoegd, een resultaat bepaald en vervolgens een kaart
+      verwijderd.
+
+      3. Als er twee dezelfde kaarten in de hand zijn en de nieuw toegevoegde kaart gelijk is aan deze
+      twee kaarten, dan is het resultaat "Peng".
+
+      4. Als er twee kaarten in de hand zijn waarmee de nieuwe kaart een opeenvolgende letterreeks kan
+      vormen, dan is het resultaat "Chi". Voorbeelden: ABC, BCD, CDE, enzovoort.
+
+      5. Als de nieuwe kaart niet voldoet aan de voorwaarden van 3 en 4, dan is het resultaat "Pass".
+
+      6. "Peng" gaat voor "Chi".
+
+      7. De kaart die wordt verwijderd, heeft geen invloed op de bepaling van het resultaat van de huidige
+      ronde.
+
+
+      Je uitkomst moet één van de volgende zijn: Peng, Chi of Pass.
+
+
+      Gegeven de beginkaarten {cards}, wat is het resultaat na het uitvoeren van de volgende rondes:
+
+      {operations}
+
+      '
+    reason: placeholders ['add_article', 'cards', 'operations', 'remove_article'] != English ['cards',
+      'operations'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: article_a
+    from: '""'
+    to: een
+    reason: The Dutch translation is an empty string, but it should be a placeholder for the indefinite
+      article in Dutch. In Dutch, the indefinite article is 'een', which is used regardless of the following
+      letter. Using an empty string will lead to ungrammatical sentences when inserted into templates.
+      It must be a harmless word or the correct article; an empty string is incorrect.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: article_an
+    from: '"n"'
+    to: een
+    reason: The Dutch translation is "n", which appears to be an attempt at abbreviating 'een' like English
+      'an', but Dutch does not change the article based on the following sound. The correct indefinite
+      article in Dutch is always 'een'. Using "n" is unnatural and grammatically incorrect in this context.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Er zijn verschillende letterkaarten en de spelregels zijn als volgt:
+
+  1. Aanvankelijk zijn er 13 kaarten.
+
+  2. Elke ronde wordt er een nieuwe kaart toegevoegd, een resultaat bepaald en vervolgens een kaart verwijderd.
+
+  3. Als er twee dezelfde kaarten in de hand zijn en de nieuw toegevoegde kaart gelijk is aan deze twee
+  kaarten, dan is het resultaat "Peng".
+
+  4. Als er twee kaarten in de hand zijn waarmee de nieuwe kaart een opeenvolgende letterreeks kan vormen,
+  dan is het resultaat "Chi". Voorbeelden: ABC, BCD, CDE, enzovoort.
+
+  5. Als de nieuwe kaart niet voldoet aan de voorwaarden van 3 en 4, dan is het resultaat "Pass".
+
+  6. "Peng" gaat voor "Chi".
+
+  7. De kaart die wordt verwijderd, heeft geen invloed op de bepaling van het resultaat van de huidige
+  ronde.
+
+
+  Je uitkomst moet één van de volgende zijn: Peng, Chi of Pass.
+
+
+  Gegeven de beginkaarten {cards}, wat is het resultaat na het uitvoeren van de volgende rondes:
+
+  {operations}
+
+  '
+round_template: 'Ronde {round}: Voeg {add_article} {add}-kaart toe en verwijder {remove_article} {remove}-kaart.'
+article_a: een
+article_an: een

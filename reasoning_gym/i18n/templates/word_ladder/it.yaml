@@ -1,0 +1,77 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'della lingua di destinazione' is used in the Italian draft, but the
+      English source specifies 'English word'. Since the task description explicitly states that 'Each
+      step must be a valid English word' must name the target language instead of English, and here the
+      Italian says 'target language' instead of 'English', this mismatches the requirement. The instruction
+      should name 'English' specifically, not a variable like 'target language'. Therefore, the meaning
+      is altered and does not match the source instruction.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Trasforma la scala di parole da ''{start}'' a ''{end}'' cambiando una lettera alla volta.
+
+      Fornisci la risposta come una sequenza di parole in maiuscolo separate da virgole, senza spazi.
+
+      Ogni passaggio deve essere una parola italiana valida.'
+    to: 'Trasforma la parola ''{start}'' in ''{end}'' cambiando una lettera alla volta.
+
+      Fornisci la risposta come una sequenza di parole in maiuscolo separate da virgole, senza spazi.
+
+      Ogni passaggio deve essere una parola italiana valida.'
+    reason: The phrase 'la scala di parole' is an incorrect translation of 'word ladder'; the correct
+      and natural term in Italian for 'word ladder' is 'scalare le parole' or more commonly 'trasformazione
+      di parole' or simply 'scala di parole' is not idiomatic. However, the main issue is that 'scala
+      di parole' is not a recognized or natural phrase in Italian for this context. Additionally, 'parola
+      italiana valida' incorrectly specifies 'Italian' word, but the instruction should refer to valid
+      words in the target language (which is Italian in this case), so that part is acceptable. However,
+      the phrase 'parole in maiuscolo' is less precise than 'lettere in maiuscolo', but since the context
+      is words, 'parole in maiuscolo' is acceptable. The main flaw is 'scala di parole' which is unnatural
+      and not standard. The correct and natural phrasing would be 'Trasforma la parola \'{start}\' in
+      \'{end}\' una lettera alla volta' or similar. Thus, the instruction is not fully accurate or natural.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Trasforma la parola ''{start}'' in ''{end}'' cambiando una lettera alla volta.
+
+      Fornisci la risposta come una sequenza di parole in maiuscolo separate da virgole, senza spazi.
+
+      Ogni passaggio deve essere una parola italiana valida.'
+    to: 'Trasforma la scala di parole da ''{start}'' a ''{end}'' cambiando una lettera alla volta.
+
+      Fornisci la risposta come una sequenza di parole in maiuscolo separate da virgole, senza spazi.
+
+      Ogni passaggio deve essere una parola valida della lingua di destinazione.'
+    reason: 'The phrase ''parola'' instead of ''scala di parole'' mismatches the task: the English source
+      refers to a ''word ladder'', but the Italian draft simplifies it to ''parola'' (word), losing the
+      concept of a sequence of transformations. Additionally, ''Ogni passaggio deve essere una parola
+      italiana valida'' incorrectly specifies ''italiana'' when the instruction should refer to valid
+      words in the target language, which is not necessarily Italian. The back-translation confirms this
+      error. The examples inherit this issue, making the instruction incorrect for non-Italian word ladders.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Trasforma la scala di parole da ''{start}'' a ''{end}'' cambiando una lettera alla
+  volta.
+
+  Fornisci la risposta come una sequenza di parole in maiuscolo separate da virgole, senza spazi.
+
+  Ogni passaggio deve essere una parola valida della lingua di destinazione.'

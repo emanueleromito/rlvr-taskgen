@@ -1,0 +1,118 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''numrin {size}'' in ''Detyra juaj është të zgjidhni numrin {size}
+      nga disa kandidatë'' does not correctly reflect the English source''s ''largest/smallest number''.
+      In Albanian, ''numrin më të madh'' or ''numrin më të vogël'' must be used to express ''largest/smallest
+      number''; the placeholder {size} is meant to be replaced by such phrases, but the draft fails to
+      ensure grammatical correctness when the placeholder is expanded. For example, in the first example,
+      ''numrin më të madh'' is correct, but in the second, ''numrin më të vogël'' is correct — however,
+      the structure ''numrin {size}'' assumes that {size} will be a noun phrase that agrees in case and
+      definiteness, which it does. The real issue is with the back-translation and the instruction: the
+      original says ''the largest/smallest number'', but the Albanian uses ''numrin {size}'', which is
+      acceptable only if {size} is filled with a properly formed superlative adjective phrase. Since the
+      examples show correct usage (''më të madh'', ''mē të vogël''), the template itself is structurally
+      sound. However, the instruction must explicitly state that the answer must be one of the candidates
+      and written with a decimal point, and that commas in candidates are thousands separators — this
+      information is missing in both the English and Albanian versions. But according to the task description,
+      this clarification must be included. Since it is not present in either version, and the task description
+      says it ''must say explicitly'', the omission makes the draft incorrect. Therefore, the Albanian
+      draft fails to include required information: that the output must be one of the candidates, written
+      with a decimal point, and that commas are thousands separators.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Detyra juaj është të zgjidhni numrin më të madh/më të vogël nga disa mundësi.
+
+
+      Rezultati juaj duhet të jetë vetëm numri i kërkuar.
+
+
+      Tani, zgjidhni numrin {size} nga kandidatët e mëposhtëm: {numbers}
+
+
+      Kujdes: Përgjigja duhet të jetë një nga kandidatët, i shkruar me pikë dhjetore (presjet në kandidatë
+      janë ndarës mijësh).
+
+      '
+    to: 'Detyra juaj është të zgjidhni numrin më të madh/më të vogël nga disa kandidatë.
+
+
+      Rezultati juaj duhet të jetë vetëm numri i interesit.
+
+
+      Tani, zgjidhni numrin {size} nga kandidatët e mëposhtëm: {numbers}
+
+
+      '
+    reason: The Albanian draft adds a 'Kujdes:...' note that is not present in the English source, which
+      changes the instruction by adding extra emphasis not in the original. The original English does
+      not include any warning or caution statement, so this addition alters the tone and content. Additionally,
+      the phrase 'mundësi' (options) is less precise than 'kandidatë' (candidates) used later; this inconsistency
+      should be avoided. The examples show correct grammar and agreement, but the added 'Kujdes' line
+      makes the instruction not fully aligned with the source.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Detyra juaj është të zgjidhni numrin më të madh/më të vogël nga disa kandidatë.
+
+
+      Rezultati juaj duhet të jetë vetëm numri i interesit.
+
+
+      Tani, zgjidhni numrin {size} nga kandidatët e mëposhtëm: {numbers}
+
+
+      '
+    to: 'Detyra juaj është të zgjidhni numrin {size} nga disa kandidatë.
+
+
+      Përgjigja juaj duhet të jetë vetëm numri i kërkuar.
+
+
+      Tani, zgjidhni numrin {size} nga kandidatët e mëposhtëm: {numbers}
+
+
+      '
+    reason: 'The phrase "numrin më të madh/më të vogël" in the first sentence uses a slash to present
+      both options, but the placeholder {size} in the third sentence is meant to be replaced by either
+      ''largest'' or ''smallest'' individually. The draft does not handle this consistency properly: it
+      keeps both options in the first sentence while the third sentence correctly uses the singular {size}.
+      This creates a mismatch. The first sentence should also use {size} instead of listing both. Additionally,
+      ''rezultati juaj'' is less natural than ''përgjigja juaj'' or ''output'' in instructional contexts;
+      ''i interesit'' is vague for ''of interest''. The back-translation shows ''result'' instead of ''output'',
+      which is a slight shift in meaning. The examples confirm the structural issue: the first sentence
+      still presents both ''largest/smallest'' while the third sentence picks one, making the instruction
+      inconsistent.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Detyra juaj është të zgjidhni numrin {size} nga disa kandidatë.
+
+
+  Përgjigja juaj duhet të jetë vetëm numri i kërkuar.
+
+
+  Tani, zgjidhni numrin {size} nga kandidatët e mëposhtëm: {numbers}
+
+
+  '
+size_largest: më të madh
+size_smallest: më të vogël

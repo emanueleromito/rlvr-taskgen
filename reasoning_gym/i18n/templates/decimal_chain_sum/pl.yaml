@@ -1,0 +1,47 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Podaj końcowy wynik następującego działania arytmetycznego: {expression} =}
+      few {Podajcie końcowy wynik następującego działania arytmetycznego: {expression} =} many {Podajcie
+      końcowy wynik następującego działania arytmetycznego: {expression} =} other {Podaj końcowy wynik
+      następującego działania arytmetycznego: {expression} =}}. Wynik zapisz z użyciem kropki dziesiętnej.'
+    to: 'Podaj końcowy wynik następującego działania arytmetycznego: {expression} =. Wynik zapisz z użyciem
+      kropki dziesiętnej.'
+    reason: placeholders ['expression', 'n'] != English ['expression'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Podaj końcowy wynik następującego działania arytmetycznego: {expression} =. Wynik zapisz z
+      użyciem kropki dziesiętnej.'
+    to: 'Podaj końcowy wynik następującego działania arytmetycznego, używając kropki dziesiętnej: {expression}
+      ='
+    reason: The Polish draft adds 'Wynik zapisz z użyciem kropki dziesiętnej.' which is not in the original
+      English instruction. While the task requires mentioning the decimal point, the original source does
+      not include this as a separate sentence, and including it as such may alter the structure and emphasis.
+      Moreover, the instruction should be concise and match the English version exactly in meaning and
+      form. The repetition of the decimal point instruction is redundant and not present in the source.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Podaj końcowy wynik następującego działania arytmetycznego, używając kropki dziesiętnej:
+  {expression} ='

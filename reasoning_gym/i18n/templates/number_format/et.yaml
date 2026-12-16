@@ -1,0 +1,104 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''kirjutatud komaga'' is incorrect because it means ''written with
+      a comma'', but in the context of numbers, the comma is a thousands separator, not a decimal point.
+      The instruction should specify that the number must be written with a decimal point (not comma)
+      as in the candidates. The back-translation confirms this error: ''written with a comma'' instead
+      of ''decimal point''. This could mislead the solver into thinking they should use a comma as decimal
+      separator, which is not correct in this context. Additionally, in the examples, the numbers use
+      a decimal point, so requiring ''komaga'' (comma) contradicts the actual format.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Sinu ülesanne on valida mitme variandi seast suurim/väikseim number.
+
+
+      Sinu vastus peab olema ainult huvipakkuv number.
+
+
+      Vali nüüd järgmiste kandidaatide seast {size} number: {numbers}
+
+      '
+    to: 'Sinu ülesanne on valida mitme kandidaatarvu seast suurim/väikseim arv.
+
+
+      Sinu vastus peab olema ainult see huvipakkuv arv, mis on üks antud kandidaatidest ja kirjutatud
+      komakohaga (kandidaatides on komad tuhandete eraldajad).
+
+
+      Vali nüüd järgmiste kandidaatide seast {size} arv: {numbers}
+
+      '
+    reason: The word 'number' in 'suurim/väikseim number' is incorrect in this context; in Estonian, 'arv'
+      should be used instead of 'number' when referring to a numerical value in a mathematical context.
+      'Number' is more appropriate for a sequence or identifier (like a phone number), not for magnitude
+      comparison. This makes the draft unnatural and slightly misleading. Additionally, 'mitme variandi
+      seast' ('from several options') is vague compared to the precise 'out of several candidate numbers'
+      in the original. The phrase 'huvipakkuv number' also uses 'number' instead of 'arv'. The instruction
+      must clarify that the answer is one of the candidates and must be written with a decimal point,
+      which is missing in the Estonian draft.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Sinu ülesanne on valida mitme kandidaatarvu seast suurim/väikseim arv.
+
+
+      Sinu vastus peab olema ainult see huvipakkuv arv, mis on üks antud kandidaatidest ja kirjutatud
+      komakohaga (kandidaatides on komad tuhandete eraldajad).
+
+
+      Vali nüüd järgmiste kandidaatide seast {size} arv: {numbers}
+
+      '
+    to: 'Sinu ülesanne on valida mitme kandidaatarvu seast suurim/väikseim number.
+
+
+      Sinu vastus peab olema ainult see huvipakkuv arv, mis on üks neist arvudest ja kirjutatud komaga.
+
+
+      Vali nüüd järgmiste arvude seast {size} number: {numbers}
+
+      '
+    reason: 'The phrase ''komakohaga'' is incorrect; it should be ''komaaga'' or ''komaga'' because ''komakohaga''
+      (meaning ''with a comma point'') is not standard Estonian for decimal notation. The correct term
+      for decimal point in Estonian is ''koma'', so ''kirjutatud komaga'' would be the natural phrasing.
+      Additionally, ''kandidaatidest'' is awkward and unnatural in this context; ''kandidaatarvudest''
+      or ''neist arvudest'' would be more appropriate. The back-translation reveals a mismatch: ''written
+      with a decimal point'' was rendered as ''kirjutatud komakohaga'', which is both technically and
+      idiomatically off. Also, the parentheses explanation incorrectly implies that commas in the candidates
+      are decimal points by saying ''kandidaatides on komad tuhandete eraldajad'' — this could confuse
+      the reader, as it doesn''t clearly distinguish between decimal points and thousand separators. The
+      structure should clarify that the answer must use a decimal point (not commas) and that in the input,
+      commas are thousand separators.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Sinu ülesanne on valida mitme kandidaatarvu seast suurim/väikseim number.
+
+
+  Sinu vastus peab olema ainult see huvipakkuv arv, mis on üks neist arvudest ja kirjutatud komaga.
+
+
+  Vali nüüd järgmiste arvude seast {size} number: {numbers}
+
+  '
+size_largest: suurim
+size_smallest: väikseim

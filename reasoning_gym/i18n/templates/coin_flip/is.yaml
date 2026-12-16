@@ -1,0 +1,94 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    exact_template: '"réttlættum peningi" translates to "with a fair coin" but the more natural and commonly
+      used term in Icelandic for a fair coin in probability contexts is "fagur peningur" or simply specifying
+      "jafnvelmikill peningur"; however, "réttlættur" is a direct calque of "fair" and sounds unnatural
+      in this context. Additionally, "köst" for "flips" is less precise; the more accurate term is "kast"
+      (singular) or "kast" in plural (neuter plural does not change), but "köst" is a dialectal or less
+      standard variant. The correct form should use "kast". Also, the plural forms in the placeholders
+      are correctly handling cases, but the preposition "í" requires the dative, which is correctly used
+      ("köstum"), so that part is fine. However, the overall phrasing "með réttlættum peningi" is awkward
+      and not idiomatic.'
+    at_least_template: 'Same issues as in exact_template: "réttlættum peningi" is an unnatural translation
+      of "fair coin" — "fair" in this context should be translated as "fagur" or "jafnvelmikill", not
+      "réttlættur", which means ''just'' or ''morally fair'' rather than ''unbiased''. Also, "köst" should
+      be "kast" for ''flips''. The structure and grammar are otherwise correct, including case agreement
+      in the examples, but the lexical choices reduce naturalness and accuracy in a mathematical context.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: at_least_template, exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: Hver er líkurnar á að fá nákvæmlega {k, plural, one {# kasta} other {# köst}} upp á haus í {n,
+      plural, one {# köstun} other {# köstunum}} með sanngjarnri mynt?
+    to: Hver er líkurnar á að fá nákvæmlega {k, plural, one {# haus} other {# hausa}} í {n, plural, one
+      {# köst} other {# köstum}} með sanngjarnri mynt?
+    reason: '"nákvæmlega {k, plural, one {# kasta} other {# köst}} upp á haus" incorrectly uses ''kasta/köst''
+      (throws) instead of ''heads''; the phrase should refer to ''heads'', not the act of throwing; back-translation
+      confirms confusion: ''getting exactly {k} throws heads'' is nonsensical; also, ''kasta'' in example
+      with {k}=1 is incorrectly singular and in wrong case (should be ''kast'')'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: at_least_template
+    from: Hver er líkurnar á að fá að minnsta kosti {k, plural, one {# kasta} other {# köst}} upp á haus
+      í {n, plural, one {# köstun} other {# köstunum}} með sanngjarnri mynt?
+    to: Hver er líkurnar á að fá að minnsta kosti {k, plural, one {# haus} other {# hausa}} í {n, plural,
+      one {# köst} other {# köstum}} með sanngjarnri mynt?
+    reason: 'same issue as exact_template: ''{k, plural, one {# kasta} other {# köst}} upp á haus'' misuses
+      ''kasta/köst'' (throws) instead of a word for ''heads''; result is ungrammatical and confusing—''að
+      fá 4 köst upp á haus'' means ''to get 4 throws face-up'', not ''4 heads''; also, ''kasta'' in example
+      with {k}=1 is incorrect in form and case'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: exact_template
+    from: Hver er líkurnar á að fá nákvæmlega {k, plural, one {# haus} other {# hausa}} í {n, plural,
+      one {# köst} other {# köstum}} með sanngjarnri mynt?
+    to: Hverjar eru líkurnar á að fá nákvæmlega {k, plural, one {# haus} other {# hausa}} í {n, plural,
+      one {# köst} other {# köstum}} með réttlættum peningi?
+    reason: 'The word ''líkurnar'' (chances) implies odds rather than probability; in mathematical contexts,
+      ''líkur'' (probability) should be used in singular to match the English ''probability''. The phrase
+      ''Hver er líkurnar'' is ungrammatical because ''Hver'' (what) is singular and requires a singular
+      noun: ''líkur''. Also, ''sanngjarnri mynt'' (a fair coin) uses the dative ''mynt'' correctly, but
+      ''sanngjarnri'' is incorrect; the correct form is ''sannfæri'' or more commonly ''réttlætri'' for
+      ''fair'' in this context. The standard term for a fair coin in Icelandic is ''réttlætt mynt'' or
+      ''réttlætt pening''. ''Sanngjarnri'' literally means ''truthful'' and is not used in probability
+      contexts.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: at_least_template
+    from: Hver er líkurnar á að fá að minnsta kosti {k, plural, one {# haus} other {# hausa}} í {n, plural,
+      one {# köst} other {# köstum}} með sanngjarnri mynt?
+    to: Hverjar eru líkurnar á að fá að minnsta kosti {k, plural, one {# haus} other {# hausa}} í {n,
+      plural, one {# köst} other {# köstum}} með réttlættum peningi?
+    reason: 'Same issues as in exact_template: ''Hver er líkurnar'' is grammatically incorrect due to
+      number mismatch and should be ''Hverjar eru líkurnar'' or better ''Hver er líkurn'' with singular
+      agreement. More importantly, ''sanngjarnri mynt'' should be ''réttlætt pening'' or ''réttlætt mynt''
+      for ''fair coin''. Also, ''að minnsta kosti # hausa'' is acceptable, but the plural form ''hausa''
+      after numbers should be ''haus'' when {k}=1, but the plural block handles that. However, the deeper
+      issue is the use of ''líkurnar'' (chances) instead of ''líkur'' (probability). The examples confirm
+      the grammatical error: ''Hver er líkurnar'' remains incorrect even with inserted values.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+exact_template: Hverjar eru líkurnar á að fá nákvæmlega {k, plural, one {# haus} other {# hausa}} í {n,
+  plural, one {# köst} other {# köstum}} með réttlættum peningi?
+at_least_template: Hverjar eru líkurnar á að fá að minnsta kosti {k, plural, one {# haus} other {# hausa}}
+  í {n, plural, one {# köst} other {# köstum}} með réttlættum peningi?

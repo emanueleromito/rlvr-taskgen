@@ -1,0 +1,56 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Issejħ l-integral indefinita: ∫ {integrand} dx'
+    to: 'Sib l-integral indefinita: ∫ {integrand} dx'
+    reason: '"Issejħ" means ''call'' or ''name'', which does not convey the instruction to compute or
+      find the integral; it misrepresents the task. The back-translation ''Call the indefinite integral''
+      confirms the wrong meaning. A natural and correct verb like ''Sib'' (find) or ''Oħloq'' (compute)
+      should be used.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Evalwa l-integral indefinita: ∫ {integrand} dx'
+    to: 'Ikkalkula l-integral indefinita: ∫ {integrand} dx'
+    reason: '"Evalwa" is not a standard Maltese word; it appears to be an incorrect borrowing from English
+      ''evaluate''. The correct Maltese verb for ''evaluate'' in this context would be ''evalwa'' is not
+      recognized in standard Maltese; likely should be ''ikkalkula'' or ''sib''. The back-translation
+      shows it preserves the intended meaning, but the word itself is unnatural and not valid Maltese.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Sib l-integral indefinita: ∫ {integrand} dx'
+- 'Kalkula l-antiderivata: ∫ {integrand} dx'
+- 'Ikkalkula l-integral indefinita: ∫ {integrand} dx'
+answer_instruction: '
+
+  Meta tagħmel il-ħisab, jekk jogħġbok itlaqa’ dawn il-linji gwida:
+
+  1. Uża ** flok ^ biex tirrappreżenta l-esponenti. Per eżempju, ikteb 7*X**2 minflok 7*X^2.
+
+  2. Daima inkludi s-simbolu * għall-operazzjonijiet ta’ multiplikazzjoni f’kull pass tiegħek. Per eżempju,
+  ikteb `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` minflok `-3x3sin(x) - 9x2cos(x)
+  + 18xsin(x) + 18cos(x) + C`.
+
+  '

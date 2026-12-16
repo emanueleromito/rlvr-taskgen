@@ -1,0 +1,84 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'округлюючи вгору від половини' incorrectly translates 'rounding half
+      up' as 'rounding up from half', which is ambiguous and not the standard mathematical phrasing. The
+      correct term should be 'округлюючи за правилом півокруглення' or 'округлюючи вгору від 0.5', but
+      'вгору від половини' suggests rounding up starting from half, which may be misinterpreted. Additionally,
+      'Дайте відповідь лише у вигляді десяткового числа' does not explicitly state that the decimal point
+      must be used (as required), though it's implied; the instruction should clearly say 'з використанням
+      десяткової крапки'. The examples are grammatically correct but inherit the imprecise rounding instruction.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{precision, plural, one {Розв’яжіть цю задачу з точністю до # значущої цифри, округлюючи вгору
+      від половини. Дайте відповідь лише остаточним числом із десятковою крапкою.
+
+      {problem}} few {Розв’яжіть цю задачу з точністю до # значущих цифр, округлюючи вгору від половини.
+      Дайте відповідь лише остаточним числом із десятковою крапкою.
+
+      {problem}} many {Розв’яжіть цю задачу з точністю до # значущих цифр, округлюючи вгору від половини.
+      Дайте відповідь лише остаточним числом із десятковою крапкою.
+
+      {problem}} other {Розв’яжіть цю задачу з точністю до # значущих цифр, округлюючи вгору від половини.
+      Дайте відповідь лише остаточним числом із десятковою крапкою.
+
+      {problem}}}'
+    to: 'Розв’яжіть цей приклад з точністю до {precision, plural, one {# значущої цифри} few {# значущих
+      цифр} many {# значущих цифр} other {# значущих цифр}}, округлюючи за правилом половини вгору. Відповідь
+      має містити лише кінцеве число з десятковою крапкою.
+
+      {problem}'
+    reason: The phrase "округлюючи вгору від половини" incorrectly translates to 'rounding up from half'
+      instead of 'rounding half up'. The correct rounding rule (round half up) means that 0.5 rounds up,
+      not that rounding starts 'from half' and goes upward. This misrepresents the rounding method. The
+      correct phrasing should be "округлюючи за правилом 'від половини — вгору'" or simply "округлюючи
+      за правилом половини вгору". Additionally, "Дайте відповідь лише остаточним числом" is slightly
+      unnatural; more natural would be "Відповідайте лише кінцевим числом" or "Наведіть лише кінцеве число".
+      The examples are grammatically correct but inherit the incorrect rounding description.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Розв’яжіть цей приклад з точністю до {precision, plural, one {# значущої цифри} few {# значущих
+      цифр} many {# значущих цифр} other {# значущих цифр}}, округлюючи за правилом половини вгору. Відповідь
+      має містити лише кінцеве число з десятковою крапкою.
+
+      {problem}'
+    to: 'Обчисліть вираз з точністю до {precision, plural, one {# значущої цифри} few {# значущих цифр}
+      many {# значущих цифр} other {# значущих цифр}}, округлюючи вгору від половини. Дайте відповідь
+      лише у вигляді десяткового числа.
+
+      {problem}'
+    reason: 'The phrase ''округлюючи за правилом половини вгору'' is inaccurate: it should be ''округлюючи
+      вгору від половини'' or ''округлюючи за правилом округлення від півки'' to correctly reflect ''rounding
+      half up''. The current wording suggests a made-up or unclear rule. Also, ''Відповідь має містити
+      лише кінцеве число з десятковою крапкою'' is redundant and unnatural — ''кінцеве число'' is not
+      idiomatic in this context; better would be ''лише числове значення з десятковою крапкою'' or simply
+      ''лише відповідь у вигляді десяткового числа''. The instruction should be concise and match the
+      expected solver behavior: output the number only, with a decimal point. The current phrasing may
+      confuse or over-specify.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Обчисліть вираз з точністю до {precision, plural, one {# значущої цифри} few {# значущих
+  цифр} many {# значущих цифр} other {# значущих цифр}}, округлюючи вгору від половини. Дайте відповідь
+  лише у вигляді десяткового числа.
+
+  {problem}'

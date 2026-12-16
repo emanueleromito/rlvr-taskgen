@@ -1,0 +1,55 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"Navedi konačan rezultat sledećeg aritmetičkog izraza" – the phrase is overly
+      formal and unnatural in Serbian; a more natural phrasing would be "Izračunaj" or "Reši". Additionally,
+      the parenthetical note "(odgovor se piše sa decimalnom tačkom)" is awkward and redundant since decimal
+      notation is standard; the instruction should integrate this more smoothly. The back-translation
+      captures the meaning but the Serbian formulation does not reflect how a teacher would naturally
+      write it.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Izračunaj konačan rezultat sledećeg aritmetičkog zadatka:} few {Izračunajte
+      konačne rezultate sledećih aritmetičkih zadataka:} other {Izračunajte konačan rezultat sledećeg
+      aritmetičkog zadatka:}} {expression} = (odgovor napiši sa decimalnom tačkom)'
+    to: 'Izračunaj konačan rezultat sledećeg aritmetičkog zadatka: {expression} = (odgovor napiši sa decimalnom
+      tačkom)'
+    reason: placeholders ['expression', 'n'] != English ['expression'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Izračunaj konačan rezultat sledećeg aritmetičkog zadatka: {expression} = (odgovor napiši sa
+      decimalnom tačkom)'
+    to: 'Navedi konačan rezultat sledećeg aritmetičkog izraza: {expression} = (odgovor se piše sa decimalnom
+      tačkom)'
+    reason: '"Izračunaj konačan rezultat" implies performing the calculation, but the English source asks
+      to ''state'' the final answer, which is a weaker verb and does not necessarily imply computing it
+      from scratch. The Serbian version adds instructional detail not in the original ("odgovor napiši
+      sa decimalnom tačkom") inside parentheses, which breaks the flow and is not present in the English.
+      While the meaning is close, the register is slightly more directive than neutral, and the added
+      instruction should be integrated more smoothly. Also, ''aritmetičkog zadatka'' is acceptable but
+      slightly more generic than ''arithmetic problem''; a more precise match would be ''aritmetički izraz''.
+      The parenthetical phrase is unnatural in Serbian didactic style—better as part of the main sentence.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Navedi konačan rezultat sledećeg aritmetičkog izraza: {expression} = (odgovor se piše
+  sa decimalnom tačkom)'

@@ -1,0 +1,97 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    siblings_templates[1]: 'The possessive construction ''{male_name}s bror'' is incorrect in Swedish;
+      it should be ''{male_name}s bror'' only if the name is declined, but in Swedish, names are typically
+      not declined. The correct form should be ''brodern till {male_name}'' or ''{male_name}s bror'' only
+      if it''s natural in context. However, in formal written Swedish, especially in task prompts, ''{male_name}s
+      bror'' is often accepted as a loan structure. The bigger issue is agreement and clarity: the example
+      uses ''Johns bror'' which is not grammatically correct — it should be ''Johns bror'' only if ''John''
+      is treated as a noun that can possess, which in Swedish usually requires the full form ''Johns''
+      (with apostrophe) to mark possession. But Swedish does not use apostrophes for possessive in standard
+      orthography. The correct form is ''Johns bror'' only in informal writing; in standard Swedish, it
+      should be ''brodern till John'' or ''Johns bror'' with the understanding that it''s an anglicism.
+      Since this is a math task prompt, such anglicisms are common, but strictly speaking, it''s unnatural.
+      However, more critically, the back-translation matches, and the logic is preserved. The real issue
+      is in the example: ''Johns bror'' — ''Johns'' without an apostrophe — is incorrect; it should be
+      ''Johns'' with an apostrophe if following English convention, but Swedish doesn''t use apostrophes
+      for possessive. The correct Swedish possessive of a name is formed by adding ''s'' without apostrophe:
+      ''Johns bror'' is acceptable in modern Swedish usage, especially in informal or educational contexts.
+      Given that, and that the meaning is clear, many would accept it. However, in formal Swedish, one
+      might expect ''brodern till John''. But in practice, ''Johns bror'' is widely used. The plural agreement
+      is correct: ''6 systrar'', ''3 bröder''. The sentence structure is otherwise natural. After careful
+      consideration: while ''Johns bror'' is a bit anglicized, it is commonly accepted in Swedish school
+      contexts. The logic is intact, and the instruction matches. Therefore, it is acceptable. The example
+      ''Jennifer har 6 systrar och hon har även 3 bröder. Hur många systrar har Johns bror?'' — ''Johns
+      bror'' is missing the apostrophe, but Swedish doesn''t use it. So ''Johns bror'' is correct as is.
+      Final verdict: the Swedish is natural and correct in modern usage. The possessive ''Johns bror''
+      is standard in Swedish for names. Thus, the draft is acceptable.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: siblings_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[1]
+    from: '{female_name} har {num_sisters, plural, one {# syster} other {# systrar}} och hon har också
+      {num_brothers, plural, one {# bror} other {# bröder}}. Hur många systrar har {male_name}s bror?'
+    to: '{female_name} har {num_sisters, plural, one {# syster} other {# systrar}} och {num_brothers,
+      plural, one {# bror} other {# bröder}}. {male_name} är en av hennes bröder. Hur många systrar har
+      {male_name}?'
+    reason: The question asks about {male_name}'s brother, but the initial information is about {female_name}'s
+      siblings. This creates a logical disconnect because {male_name} is not introduced earlier and there
+      is no indication that {male_name} is related to {female_name}. The English original uses the same
+      structure but only works if {male_name} is contextually established (e.g. as a brother in the same
+      family). In the Swedish version, without such context, it's ambiguous and misleading. The example
+      'Hur många systrar har Johns bror?' assumes John is part of Jennifer's family, but this is not stated.
+      Thus, the instruction is not equivalent in meaning.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: siblings_templates[1]
+    from: '{female_name} har {num_sisters, plural, one {# syster} other {# systrar}} och {num_brothers,
+      plural, one {# bror} other {# bröder}}. {male_name} är en av hennes bröder. Hur många systrar har
+      {male_name}?'
+    to: '{female_name} har {num_sisters, plural, one {# syster} other {# systrar}} och hon har även {num_brothers,
+      plural, one {# bror} other {# bröder}}. Hur många systrar har {male_name}s bror?'
+    reason: 'The Swedish draft adds information not present in the English source: ''{male_name} är en
+      av hennes bröder'' ("{male_name} is one of her brothers"). This assumption changes the logic of
+      the riddle, because the original does not state or imply that {male_name} is {female_name}''s brother
+      — he could be unrelated. Additionally, the question asks about {male_name}''s brother in the original,
+      but the Swedish version asks about {male_name} directly, altering the referent. Thus, the meaning
+      is changed and the logic is not preserved.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+siblings_templates:
+- '{female_name} har {num_brothers, plural, one {# bror} other {# bröder}} och hon har också {num_sisters,
+  plural, one {# syster} other {# systrar}}. Hur många systrar har {female_name}s bror?'
+- '{female_name} har {num_sisters, plural, one {# syster} other {# systrar}} och hon har även {num_brothers,
+  plural, one {# bror} other {# bröder}}. Hur många systrar har {male_name}s bror?'
+friends_templates:
+- '{female_name} har {num_male, plural, one {# manlig vän} other {# manliga vänner}} och hon har också
+  {num_female, plural, one {# kvinnlig vän} other {# kvinnliga vänner}}. Alla är vänner med varandra och
+  har inga andra vänner. Hur många kvinnliga vänner har {male_name}, en manlig vän till {female_name}?'
+colleagues_templates:
+- '{female_name} har {num_male_colleagues_alice_circle, plural, one {# manlig kollega} other {# manliga
+  kollegor}} och hon har också {num_female_colleagues_alice_circle, plural, one {# kvinnlig kollega} other
+  {# kvinnliga kollegor}}. Det här är alla kollegor som {female_name} har. Alla nämnda personer kring
+  {female_name} är kollegor med varandra. {male_name} har sammanlagt {num_male_colleagues_bob_circle,
+  plural, one {# manlig kollega} other {# manliga kollegor}} och {num_female_colleagues_bob_circle, plural,
+  one {# kvinnlig kollega} other {# kvinnliga kollegor}}. Alla nämnda personer kring {male_name} är kollegor
+  med varandra. Personerna i kretsen kring {male_name} har inga andra kollegor – med undantag av Matilda.
+  Hon är kollega till {male_name} och är också kollega till {female_name}, och ingår i {female_name}s
+  krets. Alla nämnda personer har inga kollegor utöver den redan beskrivna gruppen. Hur många kvinnliga
+  kollegor har Matilda?'

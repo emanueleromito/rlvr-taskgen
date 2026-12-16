@@ -1,0 +1,115 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'koristeći decimalnu tačku' (using a decimal point) is redundant and
+      potentially confusing because the example numbers in the instruction already use decimal points,
+      and the task does not involve converting commas to points as in some locales. The original English
+      does not emphasize 'using a decimal point' in the second instruction — it only says 'Convert all
+      numbers... as strings'. Including this phrase introduces a detail not present in the source and
+      may mislead the solver. Additionally, the Serbian instruction adds 'decimalnu tačku' where it's
+      not necessary, altering the focus. The rest of the translation is accurate and natural, but this
+      addition makes the instruction slightly different from the source.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Sortiraj ove brojeve po {direction} redu: {numbers}
+
+      Sledi uputstvo ispod:
+
+      ## 1. Sve odgovore navedi kao listu brojeva. Umesto da odgovor zapišeš kao -69, -13, 1, 7, 11, 43,
+      59, 61, koristi [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Sve brojeve u uglastim zagradama pretvori u stringove. Na primer, [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      Brojevi koriste decimalnu tačku.
+
+      '
+    to: 'Sortiraj ove brojeve u {direction} redosledu: {numbers}
+
+      Sledi uputstvo ispod:
+
+      ## 1. Sve odgovore navedi kao listu brojeva. Umesto da odgovor zapišeš kao -69, -13, 1, 7, 11, 43,
+      59, 61, koristi [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Sve brojeve u uglastim zagradama pretvori u stringove. Na primer, [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: The phrase 'po {direction} redu' is unnatural in Serbian; the correct and natural phrasing
+      would be 'u rastućem/opadajućem redosledu'. The word 'redu' here is incorrect—'redosledu' is the
+      proper term for 'order' in this context. Additionally, the instruction about decimal points is added
+      in the Serbian version ('Brojevi koriste decimalnu tačku.') but is not present in the English source,
+      which changes the instruction set. This addition, while factually correct, makes the Serbian version
+      different from the source, violating the requirement that the instruction must be the same. Also,
+      'Sledi uputstvo ispod' is slightly more imperative than 'Please follow the instruction below' and
+      shifts register slightly, but this is minor. The main issues are the incorrect phrase 'po ... redu'
+      and the extra sentence about decimal points.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Sortiraj ove brojeve u {direction} redosledu: {numbers}
+
+      Sledi uputstvo ispod:
+
+      ## 1. Sve odgovore navedi kao listu brojeva. Umesto da odgovor zapišeš kao -69, -13, 1, 7, 11, 43,
+      59, 61, koristi [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Sve brojeve u uglastim zagradama pretvori u stringove. Na primer, [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Sortiraj ove brojeve u {direction} redosledu: {numbers}
+
+      Sledi uputstvo ispod:
+
+      ## 1. Tvoj odgovor mora biti lista brojeva. Umesto da odgovor zapišeš kao -69, -13, 1, 7, 11, 43,
+      59, 61, napiši ga u obliku [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Sve brojeve u uglastim zagradama napiši kao stringove, koristeći decimalnu tačku. Na primer,
+      [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: The phrase 'Sve odgovore navedi kao listu brojeva' is incorrect because it means 'List all
+      answers as a list of numbers', implying multiple answers, while the task expects a single answer
+      in the form of a list. This could confuse the student. The correct instruction should emphasize
+      that the answer must be a single list. Additionally, 'pretvori u stringove' while understandable,
+      is less precise than 'predstavi kao stringove' or 'napiši kao stringove' in the context of formatting
+      output; 'pretvori' suggests a technical type conversion which may not align naturally with how a
+      teacher would phrase it for students. The back-translation shows a slight shift in meaning, especially
+      in point 1, where 'List all answers' diverges from the original 'Let all your answers be...'. Furthermore,
+      in the examples, the placeholder {numbers} is correctly replaced, but the instruction 'Sve odgovore
+      navedi kao listu brojeva' remains awkward and misleading in Serbian when only one answer is expected.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Sortiraj ove brojeve u {direction} redosledu: {numbers}
+
+  Sledi uputstvo ispod:
+
+  ## 1. Tvoj odgovor mora biti lista brojeva. Umesto da odgovor zapišeš kao -69, -13, 1, 7, 11, 43, 59,
+  61, napiši ga u obliku [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  ## 2. Sve brojeve u uglastim zagradama napiši kao stringove, koristeći decimalnu tačku. Na primer, [''-69'',
+  ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  '
+direction_ascending: rastućem
+direction_descending: opadajućem

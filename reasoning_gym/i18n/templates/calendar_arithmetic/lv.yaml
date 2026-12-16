@@ -1,0 +1,443 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    offset_backward_templates[0]: 'The Latvian plural form ''{offset, plural, zero {# dienas} one {# dienas}
+      other {# dienu}}'' is incorrect: ''dienas'' is used for both zero and one, but ''dienas'' is genitive
+      plural and cannot be used for one day. For ''one day ago'', it should be ''diena'' (nominative singular).
+      The correct form should be zero {# dienas} one {# dienu} other {# dienu} — but even that is problematic
+      because ''pirms # dienu'' requires genitive plural for all values except one, where it should be
+      ''pirms vienas dienas''. The current form is grammatically incorrect for ''one''.'
+    offset_backward_templates[1]: 'Same issue as offset_backward_templates[0]: ''pirms {offset, plural,
+      zero {# dienas} one {# dienas} other {# dienu}}'' incorrectly uses ''dienas'' for ''one'', where
+      it should be ''dienas'' only for zero and plural, but even then, the construction ''pirms # dienu''
+      requires genitive plural, and the singular ''viena diena'' should be ''pirms vienas dienas''. The
+      current form fails grammatical agreement.'
+    offset_backward_templates[2]: 'The phrase ''Saskaitiet {offset, plural, ...} atpakaļ'' is unnatural.
+      ''Saskaitiet dienas atpakaļ'' means ''count the days backward'', not ''count backward X days''.
+      The intended meaning is ''go back X days and name the weekday'', but ''Saskaitiet X dienas atpakaļ''
+      suggests performing a counting action, not a date calculation. Also, the plural form has the same
+      grammatical error: ''95 dienas'' should be ''95 dienas'' (correct plural), but ''one {# dienu}''
+      would give ''1 dienu'', which is accusative, not genitive — incorrect after ''pēc'' or ''pirms''.
+      The correct construction would require genitive plural ''dienu'' for all values >1, but the plural
+      rule is misapplied.'
+    offset_forward_templates[0]: 'Same grammatical error as in offset_backward_templates[0]: ''pēc {offset,
+      plural, zero {# dienas} one {# dienas} other {# dienu}}'' — ''dienas'' is used for one, but ''pēc
+      vienas dienas'' is correct, not ''pēc vienas dienas'' (which is ungrammatical). The form ''dienas''
+      is not valid for singular; it should be ''dienas'' only in genitive plural, but singular requires
+      ''dienas'' with ''vienas''. The plural rule incorrectly maps ''one'' to ''dienas'', which is wrong.'
+    offset_forward_templates[1]: 'The phrase ''pēc {offset} dienu lēciena'' is awkward and unnatural.
+      ''Lēciens'' (jump) is not idiomatic in this context. Also, the plural form has the same grammatical
+      issue: ''95 dienu'' is correct (genitive plural), but ''one {# dienas}'' would produce ''1 dienas'',
+      which is incorrect — should be ''vienas dienas'' or better, avoid the singular form entirely by
+      using plural for all. The construction is not natural Latvian.'
+    offset_forward_templates[2]: 'Same issues as offset_backward_templates[2]: ''Saskaitiet X dienas uz
+      priekšu'' is unnatural — it means ''count X days forward'', not ''go forward X days to find the
+      weekday''. Also, the plural form uses ''dienas'' for zero and one, which is grammatically incorrect.
+      For ''one'', it should be ''dienu'' in genitive plural after ''pēc'', but the rule gives ''dienas''
+      for one, which is wrong.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: day_question_templates[0], day_question_templates[2], day_question_templates[6],
+    day_question_templates[7], day_question_templates[8], leap_year_note, offset_backward_templates[0],
+    offset_backward_templates[1], offset_backward_templates[2], offset_forward_templates[0], offset_forward_templates[1],
+    offset_forward_templates[2], ordinal_names[0], ordinal_names[1], ordinal_names[2], ordinal_names[3],
+    ordinal_names[4], recurring_event_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: ordinal_names[0]
+    from: pirmo
+    to: pirmais
+    reason: '''pirmo'' is accusative case, but the form should be nominative to fit into templates like
+      ''the first Tuesday''. The correct nominative form is ''pirmais''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: ordinal_names[1]
+    from: otro
+    to: otrais
+    reason: '''otro'' is accusative case; should be nominative ''otrais'' to match the grammatical context
+      in phrases like ''the second Saturday''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: ordinal_names[2]
+    from: trešo
+    to: trešais
+    reason: '''trešo'' is accusative; should be nominative ''trešais''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: ordinal_names[3]
+    from: ceturto
+    to: ceturtais
+    reason: '''ceturto'' is accusative; should be nominative ''ceturtais''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: ordinal_names[4]
+    from: pēdējo
+    to: pēdējais
+    reason: '''pēdējo'' is accusative; should be nominative ''pēdējais'' for use in constructions like
+      ''the last Monday''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[0]
+    from: Atbildi ar nedēļas dienas nosaukumu (piemēram, Monday, Tuesday utt.).
+    to: Atbildiet ar angļu nedēļas dienas nosaukumu (piemēram, Monday, Tuesday utt.).
+    reason: The example uses English weekday names (e.g., Monday, Tuesday) in parentheses, but the instruction
+      should specify that the answer must be given in English, not just list them as examples. The current
+      phrasing may mislead the student into thinking they can answer in Latvian.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[2]
+    from: Nosauciet nedēļas dienu (Monday līdz Sunday).
+    to: Nosauciet nedēļas dienu (Pirmdiena līdz Svētdienai). Atbildiet angļu valodā (Monday, Tuesday,
+      utt.).
+    reason: Uses English weekday names 'Monday līdz Sunday' instead of Latvian ones. While understandable,
+      it's inconsistent with language policy and may confuse learners. Should use 'Pirmdiena līdz Svētdiena'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[6]
+    from: Atbildiet ar nedēļas dienu (Monday–Sunday).
+    to: Atbildiet ar nedēļas dienu. Atbildiet angļu valodā (Monday–Sunday).
+    reason: Uses English weekday names 'Monday–Sunday' in parentheses. Should use Latvian equivalents
+      for consistency and clarity in a Latvian-language task.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[7]
+    from: Atbildi, izmantojot nedēļas dienas pilno nosaukumu.
+    to: Atbildiet, izmantojot angļu nedēļas dienas pilno nosaukumu (piemēram, Monday, Tuesday utt.).
+    reason: Uses 'nedēļas dienas pilno nosaukumu' which implies the Latvian name; however, the scorer
+      expects English weekday names. This creates a mismatch between instruction and expected output.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[8]
+    from: Nosauciet nedēļas dienu pilnā formātā.
+    to: Nosauciet nedēļas dienu pilnā nosaukumā. Atbildiet angļu valodā (piemēram, Monday, Tuesday utt.).
+    reason: '''pilnā formātā'' is awkward and less natural than ''pilnā nosaukumā''. Also, like others,
+      it doesn''t specify that the answer must be in English, which is required by the scorer.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_forward_templates[0]
+    from: 'Ja šodien ir {weekday}, {month} {day}, {year}, kāda nedēļas diena būs pēc {offset, plural,
+      zero {# dienām} one {# dienas} other {# dienām}}? '
+    to: 'Ja šodien ir {weekday}, {month} {day}, {year}, kāda nedēļas diena būs pēc {offset, plural, one
+      {# dienas} other {# dienu}}? '
+    reason: 'The plural form ''{offset, plural, zero {# dienām} one {# dienas} other {# dienām}}'' is
+      incorrect. After ''pēc'' (after), the correct case is genitive plural for days, but ''dienām'' is
+      dative. Should be ''dienām'' only if dative is intended, but here it should be genitive: ''dienas''
+      for one day, ''dienām'' is incorrect. Correct form should be ''pēc # dienas'' (one) or ''pēc # dienu''
+      (multiple).'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_forward_templates[1]
+    from: 'Sākot no {weekday}, {month} {day}, {year}, kāda nedēļas diena būs pēc {offset, plural, zero
+      {# dienām} one {# dienas} other {# dienām}} lēciena? '
+    to: 'Sākot no {weekday}, {month} {day}, {year}, kāda nedēļas diena būs pēc {offset, plural, one {#
+      dienas} other {# dienu}}? '
+    reason: 'Same issue: ''pēc {offset} dienām lēciena'' — ''dienām'' is dative, but genitive ''dienu''
+      is needed after ''pēc''. Also, ''lēciena'' is awkward and unnatural in this context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_forward_templates[2]
+    from: 'Saskaitiet {offset, plural, zero {# dienas} one {# dienu} other {# dienas}} uz priekšu no {weekday},
+      {month} {day}, {year} — kāda būs nedēļas diena? '
+    to: 'Saskaitiet {offset, plural, one {# dienu} other {# dienas}} uz priekšu no {weekday}, {month}
+      {day}, {year} — kāda būs nedēļas diena? Atbildiet angļu valodā. '
+    reason: '''Saskaitiet {offset} dienas uz priekšu'' — ''dienas'' is accusative, correct for count,
+      but the plural form should reflect number agreement. For one day, ''dienu'' is correct, but ''other
+      {# dienas}'' should be ''dienu'' for genitive plural. Also, ''uz priekšu'' is acceptable, but the
+      structure is slightly awkward.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_backward_templates[0]
+    from: 'Ja šodien ir {weekday}, {month} {day}, {year}, kāda nedēļas diena bija pirms {offset, plural,
+      zero {# dienām} one {# dienas} other {# dienām}}? '
+    to: 'Ja šodien ir {weekday}, {month} {day}, {year}, kāda nedēļas diena bija pirms {offset, plural,
+      one {# dienas} other {# dienu}}? '
+    reason: 'Same grammatical error: ''pirms {offset} dienām'' — ''dienām'' is dative, but ''pirms'' requires
+      genitive plural: ''dienu''. Should be ''pirms # dienas'' (one) or ''pirms # dienu'' (other).'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_backward_templates[1]
+    from: 'Sākot no {weekday}, {month} {day}, {year}, kāda nedēļas diena bija pirms {offset, plural, zero
+      {# dienām} one {# dienas} other {# dienām}}? '
+    to: 'Sākot no {weekday}, {month} {day}, {year}, kāda nedēļas diena bija pirms {offset, plural, one
+      {# dienas} other {# dienu}}? '
+    reason: 'Same issue: ''pirms {offset} dienām'' — incorrect case. Should be genitive ''dienu''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_backward_templates[2]
+    from: 'Saskaitiet {offset, plural, zero {# dienas} one {# dienu} other {# dienas}} atpakaļ no {weekday},
+      {month} {day}, {year} — kāda bija nedēļas diena? '
+    to: 'Saskaitiet {offset, plural, one {# dienu} other {# dienas}} atpakaļ no {weekday}, {month} {day},
+      {year} — kāda bija nedēļas diena? Atbildiet angļu valodā. '
+    reason: '''Saskaitiet {offset} dienas atpakaļ'' — ''dienas'' is accusative singular, but for multiple
+      days should be ''dienu''. Also, ''atpakaļ'' is acceptable, but the genitive form after ''pirms''
+      is not properly reflected in the plural handling.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: recurring_event_templates[1]
+    from: '{month} {year} pasākums atkārtojas {ordinal} {weekday}. Kura datuma (mēneša diena) būs šis
+      pasākums? '
+    to: '{month} {year} pasākums atkārtojas {ordinal} {weekday}. Kāds būs šī pasākuma datums (mēneša diena)? '
+    reason: 'The sentence structure is awkward: ''{month} {year} pasākums atkārtojas {ordinal} {weekday}''
+      — the subject ''pasākums'' comes too late. Better: ''Pasākums {month} {year} atkārtojas...''. Also,
+      missing comma or punctuation before the question.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_days_templates[1]
+    from: 'Saskaitiet, cik reizes {weekday} ir no {start_weekday}, {start_month} {start_day} līdz {end_weekday},
+      {end_month} {end_day}, {year} (ieskaitot sākuma un beigu datumu). '
+    to: 'Saskaitiet, cik reizes {weekday_plural} ir no {start_weekday}, {start_month} {start_day} līdz
+      {end_weekday}, {end_month} {end_day}, {year} (ieskaitot sākuma un beigu datumu). '
+    reason: The phrase 'cik reizes {weekday}' — {weekday} is singular, but should be plural to match 'how
+      many Fridays'. Should use {weekday_plural} instead of {weekday}.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: leap_year_note
+    from: Atbildi ar angļu vārdiem Yes vai No.
+    to: 'Atbildiet ar angļu vārdiem: Yes vai No.'
+    reason: '''Atbildi ar angļu vārdiem Yes vai No'' — while clear, ''angļu vārdiem'' is informal and
+      slightly awkward. Preferred: ''Atbildiet ar angļu vārdiem Yes vai No''. Also, ''vārdiem'' might
+      be misinterpreted as ''words'' in a poetic sense. But main issue: instruction must clearly state
+      that the answer must be exactly ''Yes'' or ''No'', not just describe it.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: count_days_templates[1]
+    from: 'Saskaitiet, cik reizes {weekday_plural} ir no {start_weekday}, {start_month} {start_day} līdz
+      {end_weekday}, {end_month} {end_day}, {year} (ieskaitot sākuma un beigu datumu). '
+    to: 'Saskaitiet, cik reizes {weekday} ir no {start_weekday}, {start_month} {start_day} līdz {end_weekday},
+      {end_month} {end_day}, {year} (ieskaitot sākuma un beigu datumu). '
+    reason: placeholders ['end_day', 'end_month', 'end_weekday', 'start_day', 'start_month', 'start_weekday',
+      'weekday_plural', 'year'] != English ['end_day', 'end_month', 'end_weekday', 'start_day', 'start_month',
+      'start_weekday', 'weekday', 'year'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: offset_backward_templates[0]
+    from: 'Ja šodien ir {weekday}, {month} {day}, {year}, kāda nedēļas diena bija pirms {offset, plural,
+      one {# dienas} other {# dienu}}? '
+    to: 'Ja šodien ir {weekday}, {month} {day}, {year}, kāda nedēļas diena bija pirms {offset, plural,
+      zero {# dienas} one {# dienas} other {# dienu}}? '
+    reason: plural 'offset' misses lv categories ['zero']
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: offset_backward_templates[1]
+    from: 'Sākot no {weekday}, {month} {day}, {year}, kāda nedēļas diena bija pirms {offset, plural, one
+      {# dienas} other {# dienu}}? '
+    to: 'Sākot no {weekday}, {month} {day}, {year}, kāda nedēļas diena bija pirms {offset, plural, zero
+      {# dienas} one {# dienas} other {# dienu}}? '
+    reason: plural 'offset' misses lv categories ['zero']
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: offset_backward_templates[2]
+    from: 'Saskaitiet {offset, plural, one {# dienu} other {# dienas}} atpakaļ no {weekday}, {month} {day},
+      {year} — kāda bija nedēļas diena? Atbildiet angļu valodā. '
+    to: 'Saskaitiet {offset, plural, zero {# dienas} one {# dienu} other {# dienas}} atpakaļ no {weekday},
+      {month} {day}, {year} — kāda bija nedēļas diena? Atbildiet angļu valodā (Monday, Tuesday, ...). '
+    reason: plural 'offset' misses lv categories ['zero']
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: offset_forward_templates[0]
+    from: 'Ja šodien ir {weekday}, {month} {day}, {year}, kāda nedēļas diena būs pēc {offset, plural,
+      one {# dienas} other {# dienu}}? '
+    to: 'Ja šodien ir {weekday}, {month} {day}, {year}, kāda nedēļas diena būs pēc {offset, plural, zero
+      {# dienas} one {# dienas} other {# dienu}}? '
+    reason: plural 'offset' misses lv categories ['zero']
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: offset_forward_templates[1]
+    from: 'Sākot no {weekday}, {month} {day}, {year}, kāda nedēļas diena būs pēc {offset, plural, one
+      {# dienas} other {# dienu}}? '
+    to: 'Sākot no {weekday}, {month} {day}, {year}, kāda nedēļas diena būs pēc {offset, plural, zero {#
+      dienas} one {# dienas} other {# dienu}} lēciena? '
+    reason: plural 'offset' misses lv categories ['zero']
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: offset_forward_templates[2]
+    from: 'Saskaitiet {offset, plural, one {# dienu} other {# dienas}} uz priekšu no {weekday}, {month}
+      {day}, {year} — kāda būs nedēļas diena? Atbildiet angļu valodā. '
+    to: 'Saskaitiet {offset, plural, zero {# dienas} one {# dienu} other {# dienas}} uz priekšu no {weekday},
+      {month} {day}, {year} — kāda būs nedēļas diena? Atbildiet angļu valodā (Monday, Tuesday, ...). '
+    reason: plural 'offset' misses lv categories ['zero']
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[2]
+    from: Nosauciet nedēļas dienu (Pirmdiena līdz Svētdienai). Atbildiet angļu valodā (Monday, Tuesday,
+      utt.).
+    to: Norādiet nedēļas dienu. Atbildiet angļu valodā (Monday, Tuesday, ...).
+    reason: The Latvian version adds 'Pirmdiena līdz Svētdienai' which refers to Latvian weekday names,
+      but the instruction requires answering in English. This may confuse the student by mixing language
+      contexts. The original English only specifies the range Monday to Sunday without naming them in
+      the target language.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[6]
+    from: Atbildiet ar nedēļas dienu. Atbildiet angļu valodā (Monday–Sunday).
+    to: Atbildiet ar nedēļas dienu angļu valodā (Monday–Sunday).
+    reason: The phrase 'Atbildiet ar nedēļas dienu. Atbildiet angļu valodā (Monday–Sunday).' is redundant
+      and awkward. The repetition of 'Atbildiet' makes it unnatural. Also, listing 'Monday–Sunday' in
+      English within parentheses after specifying 'angļu valodā' is inconsistent with the task's requirement
+      to write the answer as an English weekday name—better to state it once clearly.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[8]
+    from: Nosauciet nedēļas dienu pilnā nosaukumā. Atbildiet angļu valodā (piemēram, Monday, Tuesday utt.).
+    to: Nosauciet nedēļas dienu. Atbildiet angļu valodā (piemēram, Monday, Tuesday).
+    reason: The phrase 'Nosauciet nedēļas dienu pilnā nosaukumā. Atbildiet angļu valodā (piemēram, Monday,
+      Tuesday utt.).' mixes Latvian and English in a way that could confuse. While it correctly specifies
+      answering in English, the structure is less natural. Also, 'pilnā nosaukumā' might be ambiguous
+      without specifying that it refers to the full English name, as required.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: recurring_event_templates[1]
+    from: '{month} {year} pasākums atkārtojas {ordinal} {weekday}. Kāds būs šī pasākuma datums (mēneša
+      diena)? '
+    to: '{month} {year}, ja pasākums atkārtojas {ordinal} {weekday}, kāds būs pasākuma datums (mēneša
+      diena)? '
+    reason: 'The Latvian sentence structure is incorrect: ''{month} {year} pasākums atkārtojas {ordinal}
+      {weekday}'' places the event (pasākums) in the middle, breaking the natural flow. It should be ''Pasākums
+      {month} {year} atkārtojas {ordinal} {weekday}'' or similar. Also, the placeholder order is changed,
+      which may affect parsing. The original English has ''In {month} {year}, if an event recurs...'',
+      so the temporal clause should come first for clarity and grammatical correctness.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 6
+weekday_names:
+- Pirmdiena
+- Otrdiena
+- Trešdiena
+- Ceturtdiena
+- Piektdiena
+- Sestdiena
+- Svētdiena
+weekday_names_plural:
+- Pirmdienas
+- Otrdienas
+- Trešdienas
+- Ceturtdienas
+- Piektdienas
+- Sestdienas
+- Svētdienas
+month_names:
+- Janvāris
+- Februāris
+- Marts
+- Aprīlis
+- Maijs
+- Jūnijs
+- Jūlijs
+- Augusts
+- Septembris
+- Oktobris
+- Novembris
+- Decembris
+ordinal_names:
+- pirmais
+- otrais
+- trešais
+- ceturtais
+- pēdējais
+day_question_templates:
+- Atbildiet ar angļu nedēļas dienas nosaukumu (piemēram, Monday, Tuesday utt.).
+- Norādiet nedēļas dienas pilno nosaukumu.
+- Norādiet nedēļas dienu. Atbildiet angļu valodā (Monday, Tuesday, ...).
+- Ierakstiet nedēļas dienas pilno nosaukumu.
+- Atbildiet tikai ar nedēļas dienas nosaukumu.
+- Uzrakstiet nedēļas dienas pilno nosaukumu.
+- Atbildiet ar nedēļas dienu angļu valodā (Monday–Sunday).
+- Atbildiet, izmantojot angļu nedēļas dienas pilno nosaukumu (piemēram, Monday, Tuesday utt.).
+- Nosauciet nedēļas dienu. Atbildiet angļu valodā (piemēram, Monday, Tuesday).
+count_question_templates:
+- Atbildi ar skaitli.
+- Norādiet skaitu ciparos.
+- Atbildiet tikai ar skaitli.
+- Uzrakstiet kopējo skaitu.
+- Ierakstiet skaitu ciparu veidā.
+- Norādiet daudzumu kā skaitli.
+- Atbildiet ar skaitlisko vērtību.
+- Atbildi izteikiet kā skaitli.
+offset_forward_templates:
+- 'Ja šodien ir {weekday}, {month} {day}, {year}, kāda nedēļas diena būs pēc {offset, plural, zero {#
+  dienas} one {# dienas} other {# dienu}}? '
+- 'Sākot no {weekday}, {month} {day}, {year}, kāda nedēļas diena būs pēc {offset, plural, zero {# dienas}
+  one {# dienas} other {# dienu}} lēciena? '
+- 'Saskaitiet {offset, plural, zero {# dienas} one {# dienu} other {# dienas}} uz priekšu no {weekday},
+  {month} {day}, {year} — kāda būs nedēļas diena? Atbildiet angļu valodā (Monday, Tuesday, ...). '
+offset_backward_templates:
+- 'Ja šodien ir {weekday}, {month} {day}, {year}, kāda nedēļas diena bija pirms {offset, plural, zero
+  {# dienas} one {# dienas} other {# dienu}}? '
+- 'Sākot no {weekday}, {month} {day}, {year}, kāda nedēļas diena bija pirms {offset, plural, zero {# dienas}
+  one {# dienas} other {# dienu}}? '
+- 'Saskaitiet {offset, plural, zero {# dienas} one {# dienu} other {# dienas}} atpakaļ no {weekday}, {month}
+  {day}, {year} — kāda bija nedēļas diena? Atbildiet angļu valodā (Monday, Tuesday, ...). '
+weekday_of_date_templates:
+- Kāda bija nedēļas diena {month} {day}, {year}?
+- Kādā nedēļas dienā bija {month} {day}, {year}?
+- Nosauciet nedēļas dienu datumam {date_numeric}.
+first_day_templates:
+- 'Ja gada pirmā diena bija {first_day}, kāda nedēļas diena būs {month} {day}? '
+- 'Zinot, ka 1. janvāris bija {first_day}, kāda nedēļas diena būs {month} {day}? '
+- 'Gadā, kurā 1. janvāris ir {first_day}, nosauciet nedēļas dienu {month} {day}. '
+recurring_event_templates:
+- 'Ja sanāksme norisinās {ordinal} {weekday} {month} {year}, kura mēneša diena tai būs? '
+- '{month} {year}, ja pasākums atkārtojas {ordinal} {weekday}, kāds būs pasākuma datums (mēneša diena)? '
+- 'Noteikiet mēneša dienu {ordinal} {weekday} {month} {year}. '
+recurring_event_note: Atbildi ar -1, ja šāds datums mēnesī neeksistē.
+count_days_templates:
+- 'Cik {weekday_plural} ir no {start_weekday}, {start_month} {start_day}, {year} līdz {end_weekday}, {end_month}
+  {end_day}, {year} (ieskaitot abas dienas)? '
+- 'Saskaitiet, cik reizes {weekday} ir no {start_weekday}, {start_month} {start_day} līdz {end_weekday},
+  {end_month} {end_day}, {year} (ieskaitot sākuma un beigu datumu). '
+- 'Starp {start_weekday}, {start_month} {start_day}, {year} un {end_weekday}, {end_month} {end_day}, {year}
+  (ieskaitot abas dienas), cik reizes ir {weekday}? '
+count_business_days_templates:
+- 'Cik darba dienas (no pirmdienas līdz piektdienai) ir no {start_weekday}, {start_month} {start_day},
+  {year} līdz {end_weekday}, {end_month} {end_day}, {year} (ieskaitot abas dienas)? '
+- 'Saskaitiet darba dienas (izslēdzot nedēļas nogales) no {start_weekday}, {start_month} {start_day} līdz
+  {end_weekday}, {end_month} {end_day}, {year} (ieskaitot sākuma un beigu datumu). '
+- 'Starp {start_weekday}, {start_month} {start_day}, {year} un {end_weekday}, {end_month} {end_day}, {year}
+  (ieskaitot abas dienas), cik kopā ir darba dienu (no pirmdienas līdz piektdienai)? '
+leap_year_templates:
+- 'Noteikiet, vai {year} gads ir garais gads. '
+- 'Vai {year} gads ir garais gads? '
+- 'Paziņojiet, vai {year} gads ir garais gads. '
+leap_year_note: 'Atbildiet ar angļu vārdiem: Yes vai No.'

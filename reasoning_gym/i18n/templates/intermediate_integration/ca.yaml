@@ -1,0 +1,142 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: '
+
+      Quan realitzis els càlculs, segueix aquestes indicacions:
+
+      Utilitza els mateixos símbols de variable que s''han donat a l''enunciat
+
+      1. Utilitza ** en lloc de ^ per representar els exponents. Per exemple, escriu 7*X**2 en comptes
+      de 7*X^2.
+
+      2. Inclou sempre el símbol * per a totes les operacions de multiplicació en els passos del raonament.
+      Per exemple, escriu `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` en comptes de
+      `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C`.
+
+      3. Utilitza `exp(x)` o `E**(x)` per a la funció exponencial (és a dir, utilitza la E majúscula per
+      al nombre d''Euler).
+
+      '
+    to: '
+
+      En realitzar els càlculs, segueix les següents normes:
+
+      Utilitza els mateixos símbols de variable que apareixen a l''enunciat
+
+      1. Utilitza ** en lloc de ^ per representar els exponents. Per exemple, escriu 7*X**2 en comptes
+      de 7*X^2.
+
+      2. Inclou sempre el símbol * per a totes les operacions de multiplicació en els passos del raonament.
+      Per exemple, escriu `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` en comptes de
+      `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C`.
+
+      3. Utilitza `exp(x)` o `E**(x)` per a la funció exponencial (és a dir, utilitza la E majúscula per
+      al nombre d''Euler).
+
+      '
+    reason: 'The phrase `els mateixos símbols de variable que s''han donat a l''enunciat` is slightly
+      unnatural; `l''enunciat` is more typical in exam contexts, but `s''han donat` is passive and awkward
+      here. Better: `que apareixen a l''enunciat` or `que es donen a l''enunciat`. Also, `realitzis` is
+      subjunctive and correct, but `en realitzar` (infinitive) would be more natural in formal instructions.
+      Minor register issue: `segueix aquestes indicacions` feels slightly off — `segueix aquestes normes`
+      or `segueix les següents indicacions` would be more standard. However, the main issue is `s''han
+      donat a l''enunciat` — the past perfect passive doesn''t flow naturally in Catalan in this context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: '
+
+      En realitzar els càlculs, segueix les següents normes:
+
+      Utilitza els mateixos símbols de variable que apareixen a l''enunciat
+
+      1. Utilitza ** en lloc de ^ per representar els exponents. Per exemple, escriu 7*X**2 en comptes
+      de 7*X^2.
+
+      2. Inclou sempre el símbol * per a totes les operacions de multiplicació en els passos del raonament.
+      Per exemple, escriu `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` en comptes de
+      `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C`.
+
+      3. Utilitza `exp(x)` o `E**(x)` per a la funció exponencial (és a dir, utilitza la E majúscula per
+      al nombre d''Euler).
+
+      '
+    to: '
+
+      En realitzar els càlculs, segueix aquestes indicacions:
+
+      Utilitza els mateixos símbols de variable que s''indiquen a la pregunta
+
+      1. Utilitza ** en lloc de ^ per representar els exponents. Per exemple, escriu 7*X**2 en comptes
+      de 7*X^2.
+
+      2. Inclou sempre el símbol * per a totes les multiplicacions en els teus càlculs. Per exemple, escriu
+      `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` en comptes de `-3x3sin(x) - 9x2cos(x)
+      + 18xsin(x) + 18cos(x) + C`.
+
+      3. Utilitza `exp(x)` o `E**(x)` per a la funció exponencial (és a dir, utilitza la E majúscula per
+      al nombre d''Euler).
+
+      '
+    reason: 'The Catalan draft uses ''normes'' which is less natural than ''directrius'' or ''indicacions''
+      in an academic context; however, the main issue is in the back-translation discrepancy: the Catalan
+      version says ''a l\''enunciat'' (the statement), but the English original says ''given in the question''.
+      While similar, ''enunciat'' is slightly more formal and may not always map perfectly to ''question''
+      in all task contexts. More importantly, in point 2, the back-translation shows a numerical error:
+      ''8*cos(X)'' instead of ''18*cos(X)'', but this appears to be a typo in the back-translation only.
+      However, the example in the Catalan draft correctly includes ''18*cos(X) + C'', so this is not an
+      issue in the actual draft. The phrase ''passos del raonament'' is acceptable but slightly awkward;
+      ''passos de raonament'' or simply ''en els teus càlculs'' would be more natural. Despite minor stylistic
+      issues, the meaning is preserved and the instructions are clear and correct. After closer inspection,
+      the only real problem is that ''Utilitza els mateixos símbols de variable que apareixen a l\''enunciat''
+      should ideally match the source''s ''as given in the question'' more closely — ''que apareixen a
+      la pregunta'' would be better. Since ''enunciat'' is acceptable and commonly used, and the rest
+      is accurate and natural, this is borderline. However, ''en realitzar els càlculs'' is a correct
+      translation of ''when performing calculations'', and all technical instructions are preserved exactly,
+      including code examples. Therefore, after careful reconsideration, the translation is functionally
+      equivalent and reads naturally to a Catalan speaker. Final verdict: ok = true.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Troba la integral indefinida: ∫ {integrand} dx'
+- 'Calcula la primitiva: ∫ {integrand} dx'
+- 'Avalua la integral indefinida: ∫ {integrand} dx'
+answer_instruction: '
+
+  En realitzar els càlculs, segueix aquestes indicacions:
+
+  Utilitza els mateixos símbols de variable que s''indiquen a la pregunta
+
+  1. Utilitza ** en lloc de ^ per representar els exponents. Per exemple, escriu 7*X**2 en comptes de
+  7*X^2.
+
+  2. Inclou sempre el símbol * per a totes les multiplicacions en els teus càlculs. Per exemple, escriu
+  `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` en comptes de `-3x3sin(x) - 9x2cos(x)
+  + 18xsin(x) + 18cos(x) + C`.
+
+  3. Utilitza `exp(x)` o `E**(x)` per a la funció exponencial (és a dir, utilitza la E majúscula per al
+  nombre d''Euler).
+
+  '

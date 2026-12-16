@@ -1,0 +1,110 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'a tizedesvessző helyett tizedespontot használva' is problematic because
+      it incorrectly assumes the input uses a decimal comma, but the task specifies that numbers in {numbers}
+      already use a decimal point (e.g., -95.0, 47.29). The instruction should not mention replacing a
+      decimal comma with a decimal point, as this introduces confusion and inaccurately describes the
+      input format. This creates a discrepancy with the English source, which does not mention decimal
+      commas at all. Additionally, in the examples, the placeholder {direction} is correctly replaced
+      with 'növekvő' and 'csökkenő', which are natural and grammatical, but the erroneous decimal comma
+      reference remains.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Rendezd a következő számokat {direction} sorrendbe: {numbers}
+
+      Kérjük, kövesd az alábbi utasításokat:
+
+      ## 1. A válaszod mindig számok listája legyen. Ahelyett, hogy így írnád: -69, -13, 1, 7, 11, 43,
+      59, 61, használd ezt a formátumot: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. A szögletes zárójelekben szereplő számokat szövegként add meg. Például: [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61''] (a tizedesjegyeket ponttal válaszd el)
+
+      '
+    to: 'Rendezd a következő számokat {direction} sorrendbe: {numbers}
+
+      Kérjük, kövesd az alábbi utasításokat:
+
+      ## 1. A válaszod mindig számok listája legyen. Ahelyett, hogy így írnád: -69, -13, 1, 7, 11, 43,
+      59, 61, használd ezt a formátumot: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. A szögletes zárójelekben szereplő összes számot szöveges formában add meg. Például: [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: 'The Hungarian draft adds information not present in the English source: ''(a tizedesjegyeket
+      ponttal válaszd el)'' meaning ''(separate decimal places with a period)''. This detail is not in
+      the original English instruction and introduces a potential confusion, as the format with decimal
+      points is already implied by the example and the placeholder {numbers}. Additionally, the phrase
+      ''szövegként add meg'' (''provide as text'') is less precise than ''convert ... as strings'', and
+      the added parenthetical may lead to over-specification not in the source. The examples show correct
+      grammar, but the extra instruction is not justified by the source.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Rendezd a következő számokat {direction} sorrendbe: {numbers}
+
+      Kérjük, kövesd az alábbi utasításokat:
+
+      ## 1. A válaszod mindig számok listája legyen. Ahelyett, hogy így írnád: -69, -13, 1, 7, 11, 43,
+      59, 61, használd ezt a formátumot: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. A szögletes zárójelekben szereplő összes számot szöveges formában add meg. Például: [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Rendezd a következő számokat {direction} sorrendbe: {numbers}
+
+      Kérjük, kövesd az alábbi utasításokat:
+
+      ## 1. A válaszod mindig számok listája legyen. Ahelyett, hogy így írnád: -69, -13, 1, 7, 11, 43,
+      59, 61, használd ezt a formátumot: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. A szögletes zárójelekben szereplő összes számot idézőjelek közé tett karakterláncként add
+      meg, a tizedesvessző helyett tizedespontot használva. Például: [''-69'', ''-13'', ''1'', ''7'',
+      ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: 'The phrase ''szöveges formában'' in point 2 is misleading. While it literally means ''in
+      text form'', in Hungarian this could be interpreted as writing numbers in words (e.g., ''hetven''
+      instead of ''71''), which contradicts the required format of quoted digits with decimal points.
+      The correct instruction should emphasize formatting as strings in code, not textual spelling. The
+      back-translation ''Provide all numbers listed in square brackets as text'' also fails to clarify
+      this technical meaning, increasing ambiguity. The examples confirm the issue: they show Python string
+      syntax, but the Hungarian wording does not clearly instruct that.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Rendezd a következő számokat {direction} sorrendbe: {numbers}
+
+  Kérjük, kövesd az alábbi utasításokat:
+
+  ## 1. A válaszod mindig számok listája legyen. Ahelyett, hogy így írnád: -69, -13, 1, 7, 11, 43, 59,
+  61, használd ezt a formátumot: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  ## 2. A szögletes zárójelekben szereplő összes számot idézőjelek közé tett karakterláncként add meg,
+  a tizedesvessző helyett tizedespontot használva. Például: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'',
+  ''59'', ''61'']
+
+  '
+direction_ascending: növekvő
+direction_descending: csökkenő

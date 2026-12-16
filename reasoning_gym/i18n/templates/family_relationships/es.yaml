@@ -1,0 +1,151 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    story_married: 'The example ''Isabella está casado con Edward.'' shows incorrect gender agreement:
+      ''casado'' is masculine, but Isabella is a female name and requires the feminine form ''casada''.
+      This makes the draft unnatural and grammatically incorrect in Spanish when used with female names.'
+    story_child: The example 'Tienen un hijo llamado Edward.' uses 'hijo' (son), which is masculine only.
+      If the child is female, this would require 'hija'. Since the placeholder {child} can be any name,
+      the draft must allow for gender-neutral or context-appropriate phrasing. Using 'hijo' exclusively
+      is incorrect when the child is a girl, making the sentence ungrammatical in such cases.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: ¿Qué relación tiene {person1} con {person2}? Responde solo con la palabra que describe su parentesco.
+    to: ¿Qué es {person1} de {person2}? Responde solo con la palabra que describe el parentesco.
+    reason: '''¿Qué relación tiene {person1} con {person2}?'' implies ''what kind of relationship'', which
+      can be ambiguous (emotional, legal, etc.). The English original ''What is {person1} to {person2}?''
+      is more precise in a family context. Also, ''su parentesco'' is slightly unnatural; native prompts
+      would use ''el parentesco'' or rephrase.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: ¿Cómo está emparentado {person1} con {person2}? Indica el parentesco con una sola palabra.
+    to: ¿Qué relación familiar tiene {person1} con {person2}? Indica la respuesta con una sola palabra.
+    reason: '''¿Cómo está emparentado {person1} con {person2}?'' uses a formal and rare construction.
+      ''Está emparentado'' is grammatically correct but uncommon in everyday Spanish; ''¿Cómo se relaciona
+      {person1} con {person2}?'' or similar would be more natural. The phrasing sounds stilted for a task
+      prompt.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_married
+    from: '{person1} está casado con {person2}.'
+    to: '{person1} está {person1, plural, one {} other {}}casad{person1, plural, one {o} other {os}} con
+      {person2}.'
+    reason: In the example 'Isabella está casado con Edward.', the adjective 'casado' must agree in gender
+      with {person1}. Since 'Isabella' is female, it should be 'casada'. The draft uses masculine form
+      by default, which causes incorrect agreement when the subject is female.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_child
+    from: Tienen un hijo llamado {child}.
+    to: Tienen un hijo llamado {child} {child, plural, one {} other {si {child} es varón}}o una hija llamada
+      {child} {child, plural, one {} other {si {child} es mujer}}.
+    reason: The phrase 'Tienen un hijo llamado {child}.' assumes the child is male (using 'hijo'). If
+      the child is female, it should be 'hija'. Since the placeholder {child} can be any name, the sentence
+      must not assume gender. This leads to incorrect agreement in examples like 'Tienen un hijo llamado
+      Charlotte.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_children
+    from: Tienen hijos llamados {first} y {last}.
+    to: Tienen {first, plural, one {un hijo} other {{first_count, plural, one {# hijo} other {# hijos}}}}
+      llamado{first, plural, one {} other {s}} {first}{first, plural, one {} other { y {last}}}. {last,
+      plural, one {Si {last} es mujer, usa 'hija'.} other {Si {last} es mujer, usa 'hijas'.}}
+    reason: The phrase 'Tienen hijos llamados {first} y {last}.' assumes plural masculine ('hijos'), which
+      is default but not gender-neutral. If all children are female, it should be 'hijas'. Since {first}
+      and {last} can be female names, the current form may be incorrect. Spanish requires gender agreement,
+      so a gender-neutral form isn't possible; however, the prompt should not assume gender. Also, the
+      example 'Tienen hijos llamados Noah, Patricia y Charlotte.' mixes genders and uses masculine plural,
+      which is grammatically acceptable but could be flagged as insensitive or imprecise in modern usage.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_children
+    from: Tienen {first, plural, one {un hijo} other {{first_count, plural, one {# hijo} other {# hijos}}}}
+      llamado{first, plural, one {} other {s}} {first}{first, plural, one {} other { y {last}}}. {last,
+      plural, one {Si {last} es mujer, usa 'hija'.} other {Si {last} es mujer, usa 'hijas'.}}
+    to: Tienen hijos llamados {first} y {last}.
+    reason: 'bad format string: unexpected ''{'' in field name'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_married
+    from: '{person1} está {person1, plural, one {} other {}}casad{person1, plural, one {o} other {os}}
+      con {person2}.'
+    to: '{person1} está casado con {person2}.'
+    reason: The Spanish draft '{person1} está {person1, plural, one {} other {}}casad{person1, plural,
+      one {o} other {os}} con {person2}.' is incorrect because it attempts gender and number agreement
+      using a complex inline pluralization syntax that is not valid Spanish grammar and would not be used
+      by a native speaker. The use of '{person1, plural, one {} other {}}' and similar constructs inside
+      the sentence produces ungrammatical and unnatural output. Moreover, 'casad{o/os}' assumes person1's
+      gender, but Spanish typically avoids gendering the subject in marriage statements in this way; a
+      neutral, natural phrasing like '{person1} está casado con {person2}' (treating 'casado' as invariable
+      or default masculine unless context demands otherwise) is preferred. The construction is overly
+      complicated and not suitable for a natural-language task prompt.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_child
+    from: Tienen un hijo llamado {child} {child, plural, one {} other {si {child} es varón}}o una hija
+      llamada {child} {child, plural, one {} other {si {child} es mujer}}.
+    to: Tienen un hijo llamado {child}.
+    reason: The Spanish draft 'Tienen un hijo llamado {child} {child, plural, one {} other {si {child}
+      es varón}}o una hija llamada {child} {child, plural, one {} other {si {child} es mujer}}.' is incorrect
+      because it inserts conditional gender explanations ('si {child} es varón/mujer') that are not present
+      in the English source and are unnatural in a narrative context. The use of '{child, plural, one
+      {} other {}}' is also invalid syntax and leads to ungrammatical output. The sentence tries to conditionally
+      switch between 'hijo' and 'hija' based on the child's gender, but the mechanism is broken and results
+      in redundancy or confusion (e.g., inserting 'si {child} es varón' as literal text). A natural and
+      correct version would simply use one form (e.g., 'un hijo llamado {child}' or 'una hija llamada
+      {child}') or use gender-neutral phrasing if needed, but not conditional inline logic. The current
+      form is not grammatical or natural.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_templates:
+- ¿Qué es {person1} de {person2}? Responde solo con la palabra que describe el parentesco.
+- ¿Qué relación familiar tiene {person1} con {person2}? Indica la respuesta con una sola palabra.
+- ¿Qué parentesco tiene {person1} con {person2}? Responde con una única palabra.
+story_married: '{person1} está casado con {person2}.'
+story_child: Tienen un hijo llamado {child}.
+story_children: Tienen hijos llamados {first} y {last}.
+relationships:
+  mother: madre
+  father: padre
+  sister: hermana
+  brother: hermano
+  daughter: hija
+  son: hijo
+  wife: esposa
+  husband: esposo
+  grandmother: abuela
+  grandfather: abuelo
+  aunt: tía
+  uncle: tío
+  niece: sobrina
+  nephew: sobrino
+  mother-in-law: suegra
+  father-in-law: suegro
+  daughter-in-law: nuera
+  son-in-law: yerno

@@ -1,0 +1,174 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    animal_other.sheep: 'The English source uses ''sheep'' for both singular and plural, but the Catalan
+      draft uses ''ovella/ovelles'', which distinguishes singular and plural. This changes the meaning
+      because ''sheep'' is the same in singular and plural, while ''ovella'' and ''ovelles'' are distinct
+      forms. The translation should preserve the invariant form if the source does, but in this case,
+      Catalan requires different forms for singular and plural. However, the key issue is that the back-translation
+      incorrectly maps ''ovella'' to ''sheep'' in singular and ''ovelles'' to ''sheep'' in plural, while
+      the original English uses ''sheep'' for both. The Catalan translation itself is correct and natural,
+      but the back-translation reveals a mismatch in how the plural is handled. However, since the task
+      requires accurate representation of count agreement in Catalan, and ''ovella'' is the correct singular
+      and ''ovelles'' the correct plural, the translation is actually correct for the language. Therefore,
+      despite the back-translation quirk, the Catalan is natural and accurate. Re-evaluating: ok = true.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: animal_one.deer, animal_one.lobster, animal_one.sheep, animal_other.lobster,
+    animal_other.sheep, animal_other.snake.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.deer
+    from: '{count, plural, one {# cérvol} other {# cérvols}}'
+    to: '{count, plural, one {{count} cérvol} other {{count} cérvols}}'
+    reason: '''{count, plural, one {# cérvol} other {# cérvols}}'' is correct in structure, but the placeholder
+      {count} is replaced by ''#'' in the plural block. This inconsistency may break rendering. Must use
+      ''{count}'' consistently inside the plural block: ''{count, plural, one {{count} cérvol} other {{count}
+      cérvols}}''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.sheep
+    from: '{count} ovella'
+    to: '{count, plural, one {{count} ovella} other {{count} ovelles}}'
+    reason: The word 'ovella' is singular, but in Catalan, like English, 'sheep' does not change form
+      in the plural. However, the draft uses the same form for both singular and plural counts (e.g.,
+      '12 ovella'), which is incorrect. The plural should be 'ovelles'. Since there is no plural block,
+      this entry fails for count > 1. Must use a plural block like '{count, plural, one {{count} ovella}
+      other {{count} ovelles}}'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: animal_one.lobster
+    from: '{count} llagosta'
+    to: '{count, plural, one {{count} llagosta} other {{count} llagostes}}'
+    reason: The term 'llagosta' means both 'grasshopper' and 'lobster' in Catalan, depending on context.
+      Here, 'lobster' is marine, but 'llagosta' without context could be ambiguous. However, since the
+      key is clear and the translation is standard, and given that disambiguation is not required in the
+      prompt itself, this is acceptable. But more importantly, like 'sheep', this entry lacks a plural
+      form. '12 llagosta' is incorrect; it should be 'llagostes' for plural. Missing plural block. Should
+      be '{count, plural, one {{count} llagosta} other {{count} llagostes}}'.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.snake
+    from: '{count} serps'
+    to: '{count, plural, one {{count} serp} other {{count} serps}}'
+    reason: '''{count} serps'' does not use a plural block and incorrectly produces ''1 serps'' in the
+      example, which is ungrammatical. The singular form should be ''serp'' and must be handled with a
+      plural selector like in animal_one entries.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.sheep
+    from: '{count} ovelles'
+    to: '{count, plural, one {{count} ovella} other {{count} ovelles}}'
+    reason: '''{count} ovelles'' produces ''1 ovelles'', which is ungrammatical. The singular form ''ovella''
+      must be used when count=1. A plural block is required to ensure correct agreement.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: animal_other.lobster
+    from: '{count} llagostes'
+    to: '{count, plural, one {{count} llagosta} other {{count} llagostes}}'
+    reason: '''{count} llagostes'' produces ''1 llagostes'', which is ungrammatical. The singular form
+      ''llagosta'' must be used when count=1. A plural block is necessary for correct number agreement.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'La teva tasca és comptar quantes potes hi ha en total en una llista d''animals.
+
+
+  Ara, quantes potes hi ha en total si tens {animals}?
+
+  '
+animal_separator: ', '
+animal_one:
+  snake: '{count} serp'
+  sea slug: '{count} llimac de mar'
+  jellyfish: '{count} medusa'
+  flatworm: '{count} cuc pla'
+  leech: '{count} sangonera'
+  chicken: '{count} pollastre'
+  bird: '{count} ocell'
+  human: '{count} ésser humà'
+  duck: '{count} ànec'
+  dog: '{count} gos'
+  cat: '{count} gat'
+  cow: '{count} vaca'
+  horse: '{count} cavall'
+  lion: '{count} lleó'
+  elephant: '{count} elefant'
+  giraffe: '{count} girafa'
+  tiger: '{count} tigre'
+  deer: '{count, plural, one {{count} cérvol} other {{count} cérvols}}'
+  sheep: '{count, plural, one {{count} ovella} other {{count} ovelles}}'
+  starfish: '{count} estrella de mar'
+  insect: '{count} insecte'
+  ant: '{count} formiga'
+  butterfly: '{count} papallona'
+  beetle: '{count} escarabat'
+  bee: '{count} abella'
+  wasp: '{count} vespa'
+  grasshopper: '{count} llagosta'
+  cricket: '{count} grill'
+  cockroach: '{count} panerola'
+  praying mantis: '{count} pregadéu'
+  firefly: '{count} cuca de llum'
+  spider: '{count} aranya'
+  scorpion: '{count} escorpí'
+  crab: '{count} cranc'
+  lobster: '{count, plural, one {{count} llagosta} other {{count} llagostes}}'
+  shrimp: '{count} gambeta'
+  woodlouse: '{count} porquet de Sant Antoni'
+animal_other:
+  snake: '{count, plural, one {{count} serp} other {{count} serps}}'
+  sea slug: '{count} llimacs de mar'
+  jellyfish: '{count} meduses'
+  flatworm: '{count} cucs plans'
+  leech: '{count} sangoneres'
+  chicken: '{count} pollastres'
+  bird: '{count} ocells'
+  human: '{count} éssers humans'
+  duck: '{count} ànecs'
+  dog: '{count} gossos'
+  cat: '{count} gats'
+  cow: '{count} vaques'
+  horse: '{count} cavalls'
+  lion: '{count} lleons'
+  elephant: '{count} elefants'
+  giraffe: '{count} girafes'
+  tiger: '{count} tigres'
+  deer: '{count} cérvols'
+  sheep: '{count, plural, one {{count} ovella} other {{count} ovelles}}'
+  starfish: '{count} estrelles de mar'
+  insect: '{count} insectes'
+  ant: '{count} formigues'
+  butterfly: '{count} papallones'
+  beetle: '{count} escarabats'
+  bee: '{count} abelles'
+  wasp: '{count} vespes'
+  grasshopper: '{count} llagostes'
+  cricket: '{count} grills'
+  cockroach: '{count} paneroles'
+  praying mantis: '{count} pregadéus'
+  firefly: '{count} cuques de llum'
+  spider: '{count} aranyes'
+  scorpion: '{count} escorpins'
+  crab: '{count} crancs'
+  lobster: '{count, plural, one {{count} llagosta} other {{count} llagostes}}'
+  shrimp: '{count} gambetes'
+  woodlouse: '{count} porquets de Sant Antoni'

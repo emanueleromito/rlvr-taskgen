@@ -1,0 +1,63 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Vegyünk egy konvex {n_sides}-szöget, amelynek első {n_minus_1, plural, one {# belső szöge}
+      other {# belső szöge}} a következő: {angle_list}. Számítsd ki a maradék szög nagyságát.Válaszodban
+      csak a szöget add meg.Ne tüntesd fel az egységet.'
+    to: 'Vegyünk egy konvex {n_sides}-szöget, amelynek első {n_minus_1, plural, one {# belső szöge} other
+      {# belső szöge}} a következő: {angle_list}. Számítsd ki a maradék belső szög nagyságát.Válaszodban
+      csak a szöget add meg.Ne tüntesd fel az egységet.'
+    reason: In 'maradék szög', the word 'szög' is used without the attribute 'belső' (internal) that appears
+      in the source and other templates. Since the task is about interior angles specifically, dropping
+      'belső' may lead to ambiguity, especially in a mathematical context where exterior angles could
+      also be considered. Although context might imply it, precision is expected in such prompts. The
+      source specifies 'remaining interior angle', but the Hungarian version says 'maradék szög' (remaining
+      angle), losing the specificity of 'interior'.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: 'Vegyünk egy konvex {n_sides}-szöget, amelynek első {n_minus_1, plural, one {# belső szöge}
+      other {# belső szöge}} a következő: {angle_list}. Számítsd ki a maradék belső szög nagyságát.Válaszodban
+      csak a szöget add meg.Ne tüntesd fel az egységet.'
+    to: 'Vegyünk egy konvex {n_sides}-szöget, amelynek első {n_minus_1} belső szöge a következő: {angle_list}.
+      Számítsd ki a maradék belső szög nagyságát. Válaszodban csak a szöget add meg. Ne tüntesd fel az
+      egységet.'
+    reason: The phrase '{n_minus_1, plural, one {# belső szöge} other {# belső szöge}}' is incorrect in
+      Hungarian because the noun 'szöge' (angle) is in the possessive form and already agrees in number,
+      making the plural block redundant and ungrammatical. The correct form should use a singular noun
+      in the base sentence and let Hungarian syntax handle number agreement naturally, or use a proper
+      construction like '{n_minus_1} darab belső szög'. As written, it produces ungrammatical examples
+      such as 'első 2 belső szöge a következő', which should be 'első két belső szöge a következő' or
+      'az első két belső szög a következő'. The current form is both unnatural and grammatically incorrect.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Adott egy konvex sokszög, amelynek {n_sides, plural, one {# oldala} other {# oldala}} van. Ennek az
+  első {n_minus_1, plural, one {# belső szöge} other {# belső szöge}} a következő: {angle_list}. Mekkora
+  a maradék belső szög nagysága (fokban)?Válaszodban csak a szöget add meg.Ne tüntesd fel az egységet.'
+- 'Egy konvex sokszögnek {n_sides, plural, one {# oldala} other {# oldala}} van. Az első {n_minus_1, plural,
+  one {# belső szögének} other {# belső szögének}} nagysága: {angle_list}. Határozd meg az utolsó belső
+  szög nagyságát.Válaszodban csak a szöget add meg.Ne tüntesd fel az egységet.'
+- 'Vegyünk egy konvex {n_sides}-szöget, amelynek első {n_minus_1} belső szöge a következő: {angle_list}.
+  Számítsd ki a maradék belső szög nagyságát. Válaszodban csak a szöget add meg. Ne tüntesd fel az egységet.'

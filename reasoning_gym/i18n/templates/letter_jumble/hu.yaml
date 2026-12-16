@@ -1,0 +1,129 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'betűsorrendjének helyreállítása' (restoration of letter order) and
+      repeated use of 'betűsorrend' (letter order) is misleading and unnatural. The task is to unscramble
+      words (i.e., reconstruct the correct word from shuffled letters), not to sort letters alphabetically.
+      The back-translation shows 'alphabetical order', which is incorrect. The correct concept is 'unscrambling'
+      or 'reordering letters to form valid words', not restoring an alphabetical sequence. The Hungarian
+      uses 'betűk összekeveredhettek' (letters got mixed) correctly, but 'betűsorrend' implies ordering
+      of letters rather than reconstructing words. A more accurate and natural phrasing would use 'összekevert
+      szavak helyreállítása' or 'kitalálni az eredeti szavakat'. Also, 'betűsorrendjét' in the final sentence
+      is misleading. The example with 'lapha teba' should result in 'alma körte' (if those were the intended
+      words), but the prompt does not clarify that the output should be valid Hungarian words, only that
+      letter order be restored, which misrepresents the task.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Feladatod a mondat szavainak helyes sorrendbe rakása.
+
+
+      A mondat minden szavában a betűk összekeveredhettek. A feladatod az, hogy a szavakat megfejtsd.
+
+
+      A szavak sorrendje a mondatban változatlan marad. Emellett a mondat stílusa is megőrződik (azaz
+      központozás, nagybetűk, sortörések stb.).
+
+
+      Az eredmény egy olyan mondat legyen, ahol a szavak már helyes sorrendben állnak.
+
+
+      Most fejtsd meg ezeket a szavakat: {words}
+
+      '
+    to: 'Feladatod a mondat szavainak betűinek helyes sorrendbe rendezése.
+
+
+      A mondat minden szavában a betűk összekeveredhettek. A feladatod az, hogy a szavakat kirakd.
+
+
+      A szavak sorrendje a mondatban változatlan marad. Emellett a mondat stílusa is megőrződik (azaz
+      központozás, nagybetűk, sortörések stb.).
+
+
+      Az eredmény egy olyan mondat legyen, ahol a szavak betűi már helyes sorrendben állnak.
+
+
+      Most rakd helyre ezeket a szavakat: {words}
+
+      '
+    reason: '"helyes sorrendbe rakása" incorrectly suggests putting words in correct order, but the task
+      is unscrambling letters within words while preserving word order. The Hungarian draft misrepresents
+      the task by implying word-order rearrangement instead of letter unscrambling.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Feladatod a mondat szavainak betűinek helyes sorrendbe rendezése.
+
+
+      A mondat minden szavában a betűk összekeveredhettek. A feladatod az, hogy a szavakat kirakd.
+
+
+      A szavak sorrendje a mondatban változatlan marad. Emellett a mondat stílusa is megőrződik (azaz
+      központozás, nagybetűk, sortörések stb.).
+
+
+      Az eredmény egy olyan mondat legyen, ahol a szavak betűi már helyes sorrendben állnak.
+
+
+      Most rakd helyre ezeket a szavakat: {words}
+
+      '
+    to: 'Feladatod a mondat szavainak betűsorrendjének helyreállítása.
+
+
+      A mondat minden szavában a betűk összekeveredhettek. Feladatod, hogy a szavak betűit helyes sorrendbe
+      rendezd.
+
+
+      A szavak sorrendje a mondatban változatlan marad. Emellett a mondat stílusa is megőrződik (azaz
+      központozás, nagybetűk, sortörések stb.).
+
+
+      Az eredmény egy olyan mondat legyen, ahol a szavak betűi már helyes sorrendben állnak.
+
+
+      Most rendezd helyre ezeknek a szavaknak a betűsorrendjét: {words}'
+    reason: '"kirakd" and "rakd helyre" are problematic. The verb ''kirakd'' typically means ''to lay
+      out'' or ''to assemble (pieces)'', which is unnatural for unscrambling letters in words. Similarly,
+      ''rakd helyre'' (reconstruct, literally ''put back in place'') does not match the intended meaning
+      of unscrambling letters. The correct and natural Hungarian equivalent for ''unscramble'' in this
+      context would be ''rendezd'' or ''állítsd helyre a betűk sorrendjét'', but the current phrasing
+      distorts the task. Also, ''a szavakat kirakd'' implies assembling words from tiles or blocks, not
+      reordering letters within words. This changes the task meaning and sounds unnatural for a language
+      puzzle.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Feladatod a mondat szavainak betűsorrendjének helyreállítása.
+
+
+  A mondat minden szavában a betűk összekeveredhettek. Feladatod, hogy a szavak betűit helyes sorrendbe
+  rendezd.
+
+
+  A szavak sorrendje a mondatban változatlan marad. Emellett a mondat stílusa is megőrződik (azaz központozás,
+  nagybetűk, sortörések stb.).
+
+
+  Az eredmény egy olyan mondat legyen, ahol a szavak betűi már helyes sorrendben állnak.
+
+
+  Most rendezd helyre ezeknek a szavaknak a betűsorrendjét: {words}'

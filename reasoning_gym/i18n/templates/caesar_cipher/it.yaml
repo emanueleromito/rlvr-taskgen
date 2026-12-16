@@ -1,0 +1,50 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Italian draft adds 'utilizzando esclusivamente lettere minuscole (a-z)' which
+      is not in the English source and contradicts the instruction to keep the answer in upper case as
+      given; the back-translation confirms this addition. The original task specifies that the answer
+      should be in upper case, so requiring lowercase here is incorrect.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Decifra questo testo cifrato con il cifrario di Cesare: {cipher_text}. Fornisci
+      solo il testo decifrato come risposta finale.} other {Decifrate questo testo cifrato con il cifrario
+      di Cesare: {cipher_text}. Fornite solo il testo decifrato come risposta finale.}}'
+    to: 'Decifra questo testo cifrato con il cifrario di Cesare: {cipher_text}. Fornisci solo il testo
+      decifrato come risposta finale, in maiuscolo come nel testo originale.'
+    reason: placeholders ['cipher_text', 'n'] != English ['cipher_text'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Decifra questo testo cifrato con il cifrario di Cesare: {cipher_text}. Fornisci solo il testo
+      decifrato come risposta finale, in maiuscolo come nel testo originale.'
+    to: 'Decifra questo testo cifrato con il cifrario di Cesare: {cipher_text}. Fornisci solo il testo
+      decifrato come risposta finale, utilizzando esclusivamente lettere minuscole (a-z).'
+    reason: 'The phrase ''in maiuscolo come nel testo originale'' is incorrect because the original cipher
+      text is in uppercase, but the plain text (the answer) should be in lowercase a-z only, according
+      to the task description. The instruction contradicts the task: it tells the student to output in
+      uppercase, but the correct plain text is in lowercase. This creates a misleading instruction that
+      would lead to a failed machine check.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Decifra questo testo cifrato con il cifrario di Cesare: {cipher_text}. Fornisci solo
+  il testo decifrato come risposta finale, utilizzando esclusivamente lettere minuscole (a-z).'

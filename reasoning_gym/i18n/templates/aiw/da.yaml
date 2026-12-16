@@ -1,0 +1,175 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    colleagues_templates[0]: The Danish draft incorrectly states that Matilda is part of {female_name}'s
+      circle without clarifying that she is an additional connection between the two groups. The English
+      source specifies that Matilda is the only exception who is a colleague of both {male_name} and {female_name},
+      and that she is included in {female_name}'s circle — but the Danish version omits the crucial detail
+      that Matilda is already counted among {female_name}'s colleagues, which affects the logic of the
+      riddle. This changes the interpretation and could mislead the solver about the group composition.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colleagues_templates[0], friends_templates[0], siblings_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[1]
+    from: '{female_name} har {num_sisters, plural, one {# søster} other {# søstre}} og hun har også {num_brothers,
+      plural, one {# bror} other {# brødre}}. Hvor mange søstre har {male_name}s bror?'
+    to: '{female_name} har {num_sisters, plural, one {# søster} other {# søstre}} og {num_brothers, plural,
+      one {# bror} other {# brødre}}. Hvor mange søstre har {female_name}s bror?'
+    reason: The question asks 'Hvor mange søstre har {male_name}s bror?' which refers to {male_name}'s
+      brother, but the preceding sentence only describes {female_name}'s siblings. There is no established
+      relationship between {male_name} and the family, making the referent of '{male_name}s bror' ambiguous.
+      This breaks the logic compared to the English source, which in this template incorrectly mixes names
+      (likely a source error), but the Danish should still preserve the intended logic. As written, it
+      introduces an unconnected person {male_name}, making the riddle unsolvable and altering the task.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: friends_templates[0]
+    from: '{female_name} har {num_male, plural, one {# mandlig ven} other {# mandlige venner}} og hun
+      har også {num_female, plural, one {# kvindelig ven} other {# kvindelige venner}}. De er allesammen
+      venner med hinanden og har ingen andre venner. Hvor mange kvindelige venner har {male_name}, en
+      mandlig ven af {female_name}?'
+    to: '{female_name} har {num_male, plural, one {# mandlig ven} other {# mandlige venner}} og {num_female,
+      plural, one {# kvindelig ven} other {# kvindelige venner}}. De – inklusive {female_name} – er allesammen
+      venner med hinanden og har ingen andre venner. Hvor mange kvindelige venner har {male_name}, som
+      er en af {female_name}s mandlige venner?'
+    reason: The phrase 'en mandlig ven af {female_name}' is grammatically correct but slightly unnatural
+      in Danish. More importantly, it implies that {male_name} is just one of the male friends of {female_name},
+      but the structure does not clearly establish that he is part of the described group. The English
+      specifies '{male_name}, a male friend of {female_name}', which is acceptable, but in Danish, 'af'
+      can sound possessive or distant. Better phrasing would be 'en mandlig ven af hende' or 'som er en
+      ven af {female_name}' for clarity. Additionally, the use of 'De er allesammen venner med hinanden'
+      could be misinterpreted as only the friends being mutual friends, excluding {female_name}. The English
+      includes {female_name} in 'they all', so the Danish should clearly include her. Thus, the scope
+      of 'De' is ambiguous, potentially changing the logic.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colleagues_templates[0]
+    from: '{female_name} har {num_male_colleagues_alice_circle, plural, one {# mandlig kollega} other
+      {# mandlige kolleger}} og hun har også {num_female_colleagues_alice_circle, plural, one {# kvindelig
+      kollega} other {# kvindelige kolleger}}. Det er alle de kolleger, {female_name} har. Alle de nævnte
+      personer omkring {female_name} er kolleger med hinanden. {male_name} har i alt {num_male_colleagues_bob_circle,
+      plural, one {# mandlig kollega} other {# mandlige kolleger}} og {num_female_colleagues_bob_circle,
+      plural, one {# kvindelig kollega} other {# kvindelige kolleger}}. Alle de nævnte personer omkring
+      {male_name} er kolleger med hinanden. Personerne i kredsen omkring {male_name} har ikke andre kolleger
+      – med undtagelse af Matilda. Hun er kollega med {male_name} og er også kollega med {female_name},
+      da hun er en del af {female_name}s kreds. Ingen af de nævnte personer har kolleger ud over den allerede
+      beskrevne gruppe. Hvor mange kvindelige kolleger har Matilda?'
+    to: '{female_name} har {num_male_colleagues_alice_circle, plural, one {# mandlig kollega} other {#
+      mandlige kolleger}} og {num_female_colleagues_alice_circle, plural, one {# kvindelig kollega} other
+      {# kvindelige kolleger}}. Det er alle de kolleger, {female_name} har, og de er allesammen kolleger
+      med hinanden. {male_name} har i alt {num_male_colleagues_bob_circle, plural, one {# mandlig kollega}
+      other {# mandlige kolleger}} og {num_female_colleagues_bob_circle, plural, one {# kvindelig kollega}
+      other {# kvindelige kolleger}}. Det er alle de kolleger, {male_name} har, og de er allesammen kolleger
+      med hinanden. Matilda er den eneste person, der er kollega med både {female_name} og {male_name}.
+      Ingen af de nævnte personer har andre kolleger end dem, der allerede er beskrevet. Hvor mange kvindelige
+      kolleger har Matilda?'
+    reason: The phrase 'Personerne i kredsen omkring {male_name} har ikke andre kolleger – med undtagelse
+      af Matilda' incorrectly implies that Matilda is an exception to the group around {male_name}, but
+      later says she is part of {female_name}'s circle. The logic is complex, but the Danish back-translation
+      shows 'except for Matilda' referring to the Bob-circle, while Matilda is not in that circle — she
+      connects both. The phrasing makes it sound like Matilda is an additional colleague of the Bob-circle,
+      but the intended meaning is that Matilda is the only one who bridges both circles. The sentence
+      'Hun er kollega med {male_name} og er også kollega med {female_name}, da hun er en del af {female_name}s
+      kreds' incorrectly suggests she is only part of {female_name}'s circle, not Bob's, yet she is listed
+      as his colleague. This creates a contradiction. The Danish fails to clearly express that Matilda
+      is in both circles, leading to logical confusion. Also, 'kreds' is acceptable but slightly informal;
+      'gruppe' or 'kollegakreds' would be more precise, though not strictly wrong. The main issue is logical
+      coherence.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: siblings_templates[1]
+    from: '{female_name} har {num_sisters, plural, one {# søster} other {# søstre}} og {num_brothers,
+      plural, one {# bror} other {# brødre}}. Hvor mange søstre har {female_name}s bror?'
+    to: '{female_name} har {num_sisters, plural, one {# søster} other {# søstre}} og {num_brothers, plural,
+      one {# bror} other {# brødre}}. Hvor mange søstre har {male_name}s bror?'
+    reason: placeholders ['female_name', 'num_brothers', 'num_sisters'] != English ['female_name', 'male_name',
+      'num_brothers', 'num_sisters'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: friends_templates[0]
+    from: '{female_name} har {num_male, plural, one {# mandlig ven} other {# mandlige venner}} og {num_female,
+      plural, one {# kvindelig ven} other {# kvindelige venner}}. De – inklusive {female_name} – er allesammen
+      venner med hinanden og har ingen andre venner. Hvor mange kvindelige venner har {male_name}, som
+      er en af {female_name}s mandlige venner?'
+    to: '{female_name} har {num_male, plural, one {# mandlig ven} other {# mandlige venner}} og {num_female,
+      plural, one {# kvindelig ven} other {# kvindelige venner}}. Alle hendes venner er venner med hinanden
+      og har ingen andre venner. Hvor mange kvindelige venner har {male_name}, som er en af {female_name}s
+      mandlige venner?'
+    reason: 'The phrase ''De – inklusive {female_name} – er allesammen venner med hinanden'' incorrectly
+      includes {female_name} in the group of friends, but in the English source, {female_name} is not
+      part of the friend group — she *has* the friends. This changes the logic: in Danish, it implies
+      {female_name} is friends with her friends (which is fine) but also that the friends are mutual among
+      themselves *including her as a member*, whereas the original states that the friends are all friends
+      with each other — a separate group. The Danish version thus misrepresents the group composition,
+      potentially affecting the count. Additionally, ''venner'' is used correctly for plural, but the
+      inclusion error alters the meaning.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colleagues_templates[0]
+    from: '{female_name} har {num_male_colleagues_alice_circle, plural, one {# mandlig kollega} other
+      {# mandlige kolleger}} og {num_female_colleagues_alice_circle, plural, one {# kvindelig kollega}
+      other {# kvindelige kolleger}}. Det er alle de kolleger, {female_name} har, og de er allesammen
+      kolleger med hinanden. {male_name} har i alt {num_male_colleagues_bob_circle, plural, one {# mandlig
+      kollega} other {# mandlige kolleger}} og {num_female_colleagues_bob_circle, plural, one {# kvindelig
+      kollega} other {# kvindelige kolleger}}. Det er alle de kolleger, {male_name} har, og de er allesammen
+      kolleger med hinanden. Matilda er den eneste person, der er kollega med både {female_name} og {male_name}.
+      Ingen af de nævnte personer har andre kolleger end dem, der allerede er beskrevet. Hvor mange kvindelige
+      kolleger har Matilda?'
+    to: '{female_name} har {num_male_colleagues_alice_circle, plural, one {# mandlig kollega} other {#
+      mandlige kolleger}} og {num_female_colleagues_alice_circle, plural, one {# kvindelig kollega} other
+      {# kvindelige kolleger}}. Det er alle de kolleger, {female_name} har, og de er allesammen kolleger
+      med hinanden. {male_name} har i alt {num_male_colleagues_bob_circle, plural, one {# mandlig kollega}
+      other {# mandlige kolleger}} og {num_female_colleagues_bob_circle, plural, one {# kvindelig kollega}
+      other {# kvindelige kolleger}}. Det er alle de kolleger, {male_name} har, og de er allesammen kolleger
+      med hinanden. Matilda er kollega med {male_name} og er også en del af {female_name}s kreds af kolleger.
+      Alle de nævnte personer har ingen andre kolleger end dem, der allerede er beskrevet. Hvor mange
+      kvindelige kolleger har Matilda?'
+    reason: 'The Danish sentence ''Matilda er den eneste person, der er kollega med både {female_name}
+      og {male_name}'' does not match the English meaning. The original says Matilda is part of {female_name}''s
+      circle and is a colleague of {male_name}, not that she is the only person connecting them. The phrase
+      ''den eneste person, der er kollega med både...'' wrongly implies Matilda is uniquely connected
+      to both, rather than being a shared colleague who belongs to both circles. This misrepresents the
+      structure: Matilda is part of {female_name}''s group and also connected to {male_name}, but not
+      necessarily the only link. The logic of overlapping circles is lost, leading to potential misinterpretation.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+siblings_templates:
+- '{female_name} har {num_brothers, plural, one {# bror} other {# brødre}} og hun har også {num_sisters,
+  plural, one {# søster} other {# søstre}}. Hvor mange søstre har {female_name}s bror?'
+- '{female_name} har {num_sisters, plural, one {# søster} other {# søstre}} og {num_brothers, plural,
+  one {# bror} other {# brødre}}. Hvor mange søstre har {male_name}s bror?'
+friends_templates:
+- '{female_name} har {num_male, plural, one {# mandlig ven} other {# mandlige venner}} og {num_female,
+  plural, one {# kvindelig ven} other {# kvindelige venner}}. Alle hendes venner er venner med hinanden
+  og har ingen andre venner. Hvor mange kvindelige venner har {male_name}, som er en af {female_name}s
+  mandlige venner?'
+colleagues_templates:
+- '{female_name} har {num_male_colleagues_alice_circle, plural, one {# mandlig kollega} other {# mandlige
+  kolleger}} og {num_female_colleagues_alice_circle, plural, one {# kvindelig kollega} other {# kvindelige
+  kolleger}}. Det er alle de kolleger, {female_name} har, og de er allesammen kolleger med hinanden. {male_name}
+  har i alt {num_male_colleagues_bob_circle, plural, one {# mandlig kollega} other {# mandlige kolleger}}
+  og {num_female_colleagues_bob_circle, plural, one {# kvindelig kollega} other {# kvindelige kolleger}}.
+  Det er alle de kolleger, {male_name} har, og de er allesammen kolleger med hinanden. Matilda er kollega
+  med {male_name} og er også en del af {female_name}s kreds af kolleger. Alle de nævnte personer har ingen
+  andre kolleger end dem, der allerede er beskrevet. Hvor mange kvindelige kolleger har Matilda?'

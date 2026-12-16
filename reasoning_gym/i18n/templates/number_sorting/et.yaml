@@ -1,0 +1,111 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '''järjekorda'' should be ''järjekorras'' because the phrase ''in {direction} order''
+      requires the inessive case, not the illative. The correct form is ''kasvavas järjekorras'' and ''kahanevas
+      järjekorras'', not ''kasvavas järjekorda'' or ''kahanevas järjekorda''.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Järjesta need arvud {direction} järjekorda: {numbers}
+
+      Järgneva juhendi järgi:
+
+      ## 1. Vasta alati numbrite loendina. Kui vastus on näiteks -69, -13, 1, 7, 11, 43, 59, 61, esita
+      see kujul [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Kõik numbrid nurksulgudes peavad olema sõnena. Näiteks: [''-69'', ''-13'', ''1'', ''7'', ''11'',
+      ''43'', ''59'', ''61'']
+
+      '
+    to: 'Järjesta need arvud {direction} järjekorras: {numbers}
+
+      Palun järgi järgmist juhendit:
+
+      ## 1. Vasta alati numbrite loendina. Kui vastus on näiteks -69, -13, 1, 7, 11, 43, 59, 61, esita
+      see kujul [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']. Numbrid peavad kasutama
+      koma asemel punkti komakohana.
+
+      ## 2. Kõik numbrid nurksulgudes peavad olema sõnena. Näiteks: [''-69'', ''-13'', ''1'', ''7'', ''11'',
+      ''43'', ''59'', ''61'']
+
+      '
+    reason: 'The phrase ''järjekorda'' should be ''järjekorras'' to correctly mean ''in order''; ''järjekorda''
+      means ''into order'' which is incorrect here. Also, ''Järgneva juhendi järgi'' is awkward and unnatural;
+      a more natural phrasing would be ''Palun järgi järgmist juhendit'' or similar. The instruction about
+      decimal points is missing: the requirement that numbers must use a decimal point (not comma) is
+      not mentioned, which is critical per task description.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Järjesta need arvud {direction} järjekorras: {numbers}
+
+      Palun järgi järgmist juhendit:
+
+      ## 1. Vasta alati numbrite loendina. Kui vastus on näiteks -69, -13, 1, 7, 11, 43, 59, 61, esita
+      see kujul [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']. Numbrid peavad kasutama
+      koma asemel punkti komakohana.
+
+      ## 2. Kõik numbrid nurksulgudes peavad olema sõnena. Näiteks: [''-69'', ''-13'', ''1'', ''7'', ''11'',
+      ''43'', ''59'', ''61'']
+
+      '
+    to: 'Järjesta need numbrid {direction} järjekorda: {numbers}
+
+      Palun järgi alljärgnevaid juhiseid:
+
+      ## 1. Esita vastus alati numbrite loendina Python-vormingus, näiteks [''-69'', ''-13'', ''1'', ''7'',
+      ''11'', ''43'', ''59'', ''61'']. Numbrid kasutavad komakohana punkti.
+
+      ## 2. Kõik loendis olevad numbrid peavad olema jutumärkides stringidena, näiteks [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: The phrase 'Numbrid peavad kasutama koma asemel punkti komakohana' incorrectly states that
+      numbers must use a point instead of a comma as decimal separator, but in the context of the answer
+      format (strings in a list like ['-69', '-13', '1', '7']), the numbers are integers or decimals already
+      correctly formatted with a decimal point (e.g. -95.0). However, the instruction is misleading because
+      it suggests an active replacement of comma with point, which is not needed since {numbers} already
+      uses decimal points. Moreover, in Estonian, decimal separators in numbers are typically commas,
+      so stating 'koma asemel punkti' may confuse students about number formatting. The instruction should
+      not imply that the solver must convert commas to points, especially since input and output examples
+      use points consistently and no conversion is needed. This could mislead the solver into unnecessary
+      string manipulation. Additionally, 'vasta alati numbrite loendina' is slightly unnatural; 'vasta
+      loendina' or 'esita vastus numbrite loendina' would be better. The phrase 'kõik numbrid nurksulgudes
+      peavad olema sõnena' is awkward; 'nurksulgudes' refers to brackets in the output format, but 'sõnena'
+      (as words) is imprecise — 'stringidena' or 'jutumärkides olevate numbrite stringidena' would be
+      clearer. The back-translation shows added detail not in the original (e.g. 'must use a period instead
+      of a comma'), which distorts the original intent.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Järjesta need numbrid {direction} järjekorda: {numbers}
+
+  Palun järgi alljärgnevaid juhiseid:
+
+  ## 1. Esita vastus alati numbrite loendina Python-vormingus, näiteks [''-69'', ''-13'', ''1'', ''7'',
+  ''11'', ''43'', ''59'', ''61'']. Numbrid kasutavad komakohana punkti.
+
+  ## 2. Kõik loendis olevad numbrid peavad olema jutumärkides stringidena, näiteks [''-69'', ''-13'',
+  ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  '
+direction_ascending: kasvavas
+direction_descending: kahanevas

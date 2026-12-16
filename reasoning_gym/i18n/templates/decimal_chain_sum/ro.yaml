@@ -1,0 +1,49 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Romanian draft uses 'Scrie' (Write), while the English source says 'State'.
+      Although similar, 'State' is more formal and precise in an instructional context, whereas 'Scrie'
+      is more general. Additionally, the instruction does not explicitly mention that the answer must
+      be written with a decimal point, which is required per the task description.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Scrie rezultatul final al următoarei probleme de aritmetică: {expression}
+      =} few {Scrieți rezultatul final al următoarei probleme de aritmetică: {expression} =} other {Scrieți
+      rezultatul final al următoarei probleme de aritmetică: {expression} =}} Răspunsul se va scrie folosind
+      punctul zecimal.'
+    to: 'Calculează și scrie rezultatul final al următoarei probleme de aritmetică, folosind punctul zecimal:
+      {expression} ='
+    reason: placeholders ['expression', 'n'] != English ['expression'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Calculează și scrie rezultatul final al următoarei probleme de aritmetică, folosind punctul
+      zecimal: {expression} ='
+    to: 'Scrie rezultatul final al următoarei probleme de aritmetică: {expression} ='
+    reason: The Romanian draft adds 'folosind punctul zecimal' (using decimal point), which is not in
+      the original English instruction. While the task requires stating that the answer must be written
+      with a decimal point, the original source does not include this detail in the prompt. Therefore,
+      the Romanian version introduces additional guidance not present in the English source, altering
+      the instruction's scope. This makes the instruction not fully equivalent.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Scrie rezultatul final al următoarei probleme de aritmetică: {expression} ='

@@ -1,0 +1,99 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[1]: The phrase 'Résolvez en {variable}' is unnatural in French. The correct and
+      natural phrasing would be 'Résolvez pour {variable}' or 'Résolvez l'équation en {variable}', but
+      'en' alone here is not idiomatic. A native French teacher would typically say 'Résolvez pour' or
+      'Trouvez les valeurs réelles de {variable} telles que...'.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: "\nPour résoudre les équations, veuillez suivre ces instructions :\n1. Donnez toutes les solutions\
+      \ sous forme de valeurs décimales séparées par des virgules. Par exemple : \"-0.3773, 0.4005\"\n\
+      2. Pour les solutions pouvant s'exprimer sous forme exacte (comme \"u = 2 + sqrt(4560)/172\" et\
+      \ \"u = 2 - sqrt(4560)/172\"), convertissez-les en forme décimale dans votre réponse finale.\n3.\
+      \ S'il n'existe aucune valeur réelle satisfaisant l'équation, donnez une réponse vide : \"\"\n4.\
+      \ Formatez votre réponse en fonction du {n, plural, one {nombre de solution} other {nombre de solutions}}\
+      \ :\n   - Pour 1 solution : un seul nombre décimal\n   - Pour 2 solutions : deux nombres décimaux\
+      \ séparés par une virgule\n   - Pour 3 solutions ou plus : toutes les valeurs sous forme de nombres\
+      \ décimaux séparés par des virgules\n5. Arrondissez toutes les valeurs décimales à 4 décimales (en\
+      \ arrondissant à l'inférieur lorsque le 5ᵉ chiffre après la virgule est 5 ou plus).\n"
+    to: "\nPour résoudre les équations, veuillez suivre ces instructions :\n1. Donnez toutes les solutions\
+      \ sous forme de valeurs décimales séparées par des virgules. Par exemple : \"-0.3773, 0.4005\"\n\
+      2. Pour les solutions pouvant s'exprimer sous forme exacte (comme \"u = 2 + sqrt(4560)/172\" et\
+      \ \"u = 2 - sqrt(4560)/172\"), convertissez-les en forme décimale dans votre réponse finale.\n3.\
+      \ S'il n'existe aucune valeur réelle satisfaisant l'équation, donnez une réponse vide : \"\"\n4.\
+      \ Formatez votre réponse en fonction du nombre de solutions :\n   - Pour 1 solution : un seul nombre\
+      \ décimal\n   - Pour 2 solutions : deux nombres décimaux séparés par une virgule\n   - Pour 3 solutions\
+      \ ou plus : toutes les valeurs sous forme de nombres décimaux séparés par des virgules\n5. Arrondissez\
+      \ toutes les valeurs décimales à 4 décimales (en arrondissant à l'inférieur lorsque le 5ᵉ chiffre\
+      \ après la virgule est 5 ou plus).\n"
+    reason: placeholders ['n'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Résolvez pour {variable} réel : {polynomial_expanded} = 0'
+    to: 'Résolvez pour les valeurs réelles de {variable} : {polynomial_expanded} = 0'
+    reason: '''{variable} réel'' has incorrect word order; in French, the adjective ''réel'' should follow
+      the noun when it''s a variable, but the construction ''pour {variable} réel'' is awkward and unnatural.
+      The correct and natural phrasing would be ''pour la variable {variable} réelle'' or better ''pour
+      {variable} réel(le)'' with agreement, but as written it''s both syntactically and stylistically
+      off. Moreover, in mathematical contexts, one would typically say ''les valeurs réelles de {variable}''
+      rather than ''{variable} réel.'''
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Trouvez la ou les valeur(s) réelle(s) de {variable} qui satisfait : {polynomial_expanded} =
+      0'
+    to: 'Déterminez la ou les valeurs réelles de {variable} qui satisfont : {polynomial_expanded} = 0'
+    reason: 'Subject-verb agreement error: ''qui satisfait'' should be ''qui satisfont'' because ''la
+      ou les valeur(s)'' is plural in form and treated as plural. ''Valeur(s)'' is a pluralia tantum in
+      this context, and the verb must agree with the plural subject. Thus, ''qui satisfont'' is required.
+      The current form ''qui satisfait'' is grammatically incorrect.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: 'Résolvez pour les valeurs réelles de {variable} : {polynomial_expanded} = 0'
+    to: 'Résolvez en {variable} : {polynomial_expanded} = 0'
+    reason: '"Résolvez pour les valeurs réelles de {variable}" is unnatural. The correct and more natural
+      phrasing in French would be "Résolvez en {variable}" or "Trouvez les valeurs réelles de {variable}
+      telles que...". The current phrasing is awkward and not idiomatic in French mathematical context.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Déterminez la ou les valeur(s) réelle(s) de {variable} dans l''équation : {polynomial_expanded} = 0'
+- 'Résolvez en {variable} : {polynomial_expanded} = 0'
+- 'Déterminez la ou les valeurs réelles de {variable} qui satisfont : {polynomial_expanded} = 0'
+- 'Résolvez l''équation polynomiale pour {variable} réel :
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nPour résoudre les équations, veuillez suivre ces instructions :\n1. Donnez toutes\
+  \ les solutions sous forme de valeurs décimales séparées par des virgules. Par exemple : \"-0.3773,\
+  \ 0.4005\"\n2. Pour les solutions pouvant s'exprimer sous forme exacte (comme \"u = 2 + sqrt(4560)/172\"\
+  \ et \"u = 2 - sqrt(4560)/172\"), convertissez-les en forme décimale dans votre réponse finale.\n3.\
+  \ S'il n'existe aucune valeur réelle satisfaisant l'équation, donnez une réponse vide : \"\"\n4. Formatez\
+  \ votre réponse en fonction du nombre de solutions :\n   - Pour 1 solution : un seul nombre décimal\n\
+  \   - Pour 2 solutions : deux nombres décimaux séparés par une virgule\n   - Pour 3 solutions ou plus\
+  \ : toutes les valeurs sous forme de nombres décimaux séparés par des virgules\n5. Arrondissez toutes\
+  \ les valeurs décimales à 4 décimales (en arrondissant à l'inférieur lorsque le 5ᵉ chiffre après la\
+  \ virgule est 5 ou plus).\n"

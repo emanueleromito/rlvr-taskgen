@@ -1,0 +1,137 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"eski haline getirmektir" implies restoring to an original state, which is slightly
+      more abstract than the direct ''unscramble'' meaning; however, the main issue is with ''doğru şekilde
+      düzenlemektir'' (to arrange correctly) — this phrasing is vague and less precise than ''unscramble''.
+      The back-translation shows ''rearrange'', but in Turkish, ''düzenlemek'' is too general (can mean
+      ''organize'') and does not clearly convey the specific task of unscrambling letters within words.
+      A better verb would be ''çözmek'' or ''ayrıştırmak''. Additionally, ''düzenleyin'' in the final
+      instruction mirrors this vagueness. While the overall intent is understandable, the wording is not
+      as precise or natural as a teacher would phrase it for clarity. The phrase ''karıştırılmış kelimeleri
+      eski haline getirmektir'' is acceptable, but ''düzenlemek'' is repeated unnecessarily and weakens
+      task specificity.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Görevin, bir cümledeki kelimelerin harflerini düzeltmektir.
+
+
+      Bir cümledeki her kelimenin harfleri rastgele karıştırılmış olabilir. Görevin, bu kelimeleri eski
+      hâline getirmektir.
+
+
+      Cümledeki kelimelerin sırası korunmuştur. Ayrıca cümlenin biçimi de (noktalama işaretleri, büyük
+      harf kullanımı, satır başları vb.) korunmuştur.
+
+
+      Çıktın, kelimeleri düzeltmiş bir cümle olmalıdır.
+
+
+      Şimdi şu kelimeleri düzelt: {words}
+
+      '
+    to: 'Görevin, bir cümledeki karıştırılmış kelimeleri çözmektir.
+
+
+      Bir cümledeki her kelimenin harfleri rastgele karıştırılmış olabilir. Görevin, bu kelimeleri doğru
+      şekilde yeniden düzenlemektir.
+
+
+      Cümledeki kelimelerin sırası korunmuştur. Ayrıca cümlenin biçimi de (noktalama işaretleri, büyük
+      harf kullanımı, satır başları vb.) aynen kalmıştır.
+
+
+      Çıktın, kelimeleri çözülmüş bir cümle olmalıdır.
+
+
+      Şimdi şu kelimeleri çöz: {words}
+
+      '
+    reason: The phrase 'harflerini düzeltmektir' (correct the letters) does not match the intended task
+      of unscrambling whole words; it suggests fixing individual letters rather than rearranging scrambled
+      letters within words. The correct concept should be 'anlamlı kelimeleri bulmak' or 'kelimeleri yeniden
+      oluşturmak'. Additionally, 'eski hâline getirmektir' is vague—there's no 'original form' given to
+      restore to. The back-translation shows a meaning shift. The example instruction 'şu kelimeleri düzelt'
+      ('correct these words') is unnatural for 'unscramble'; 'çöz' or 'yerli yerine getir' would be more
+      accurate. The overall instruction misrepresents the task.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Görevin, bir cümledeki karıştırılmış kelimeleri çözmektir.
+
+
+      Bir cümledeki her kelimenin harfleri rastgele karıştırılmış olabilir. Görevin, bu kelimeleri doğru
+      şekilde yeniden düzenlemektir.
+
+
+      Cümledeki kelimelerin sırası korunmuştur. Ayrıca cümlenin biçimi de (noktalama işaretleri, büyük
+      harf kullanımı, satır başları vb.) aynen kalmıştır.
+
+
+      Çıktın, kelimeleri çözülmüş bir cümle olmalıdır.
+
+
+      Şimdi şu kelimeleri çöz: {words}
+
+      '
+    to: 'Göreviniz, bir cümledeki karıştırılmış kelimeleri eski haline getirmektir.
+
+
+      Bir cümledeki her kelimenin harfleri rastgele karıştırılmış olabilir. Göreviniz, bu kelimeleri doğru
+      şekilde düzenlemektir.
+
+
+      Cümledeki kelimelerin sırası korunmuştur. Ayrıca cümlenin biçimi de (noktalama işaretleri, büyük
+      harf kullanımı, satır başları vb.) aynen kalmıştır.
+
+
+      Çıktı, kelimeleri düzenlenmiş bir cümle olmalıdır.
+
+
+      Şimdi şu kelimeleri düzenleyin: {words}
+
+      '
+    reason: The phrase 'kelimeleri çözülmüş bir cümle' is unnatural and incorrect; 'çözülmüş' is not the
+      right word for 'unscrambled' in this context. The correct term should be 'düzenlenmiş' or 'doğru
+      haliyle'. Additionally, 'çıktın' is too informal and sounds like 'your output' as a possessive pronoun,
+      which is awkward. A better phrasing would be 'Çıktınız' or 'Çıktı:' to match formal instruction
+      style. The back-translation shows 'words solved', which misrepresents 'unscramble' and suggests
+      a different task. The example also inherits this unnatural phrasing.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Göreviniz, bir cümledeki karıştırılmış kelimeleri eski haline getirmektir.
+
+
+  Bir cümledeki her kelimenin harfleri rastgele karıştırılmış olabilir. Göreviniz, bu kelimeleri doğru
+  şekilde düzenlemektir.
+
+
+  Cümledeki kelimelerin sırası korunmuştur. Ayrıca cümlenin biçimi de (noktalama işaretleri, büyük harf
+  kullanımı, satır başları vb.) aynen kalmıştır.
+
+
+  Çıktı, kelimeleri düzenlenmiş bir cümle olmalıdır.
+
+
+  Şimdi şu kelimeleri düzenleyin: {words}
+
+  '

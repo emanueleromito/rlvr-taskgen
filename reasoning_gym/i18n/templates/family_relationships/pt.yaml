@@ -1,0 +1,57 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: Como é que {person1} é parente de {person2}? Indique a relação numa única palavra.
+    to: Qual é a relação de {person1} com {person2}? Responda com uma única palavra.
+    reason: '''é parente de'' implies a general familial connection rather than a specific relationship;
+      the original asks for the relationship, not whether they are relatives. The phrase ''é parente de''
+      is less precise and could be misinterpreted as asking if they are related at all, rather than how.
+      Should be ''como é que {person1} está relacionado(a) com {person2}?'''
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- Qual é a relação de {person1} com {person2}? Responda apenas com a palavra que descreve o parentesco.
+- Qual é a relação de {person1} com {person2}? Responda com uma única palavra.
+- Que parentesco tem {person1} com {person2}? Responda com uma só palavra.
+story_married: '{person1} é casado(a) com {person2}.'
+story_child: Eles têm um filho chamado {child}.
+story_children: Eles têm filhos chamados {first} e {last}.
+relationships:
+  mother: mãe
+  father: pai
+  sister: irmã
+  brother: irmão
+  daughter: filha
+  son: filho
+  wife: esposa
+  husband: marido
+  grandmother: avó
+  grandfather: avô
+  aunt: tia
+  uncle: tio
+  niece: sobrinha
+  nephew: sobrinho
+  mother-in-law: sogra
+  father-in-law: sogro
+  daughter-in-law: nora
+  son-in-law: genro

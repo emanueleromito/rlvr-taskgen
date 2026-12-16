@@ -1,0 +1,55 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Løys for reelle {variable}: {polynomial_expanded} = 0'
+    to: 'Løys for reelle verdiar av {variable}: {polynomial_expanded} = 0'
+    reason: The phrase 'reelle {variable}' is unnatural. In Norwegian Nynorsk, it is more appropriate
+      to say 'reelle verdiar av {variable}' or use an adjective form that agrees grammatically. 'Reelle
+      {variable}' incorrectly treats the variable as if it were a noun that can be modified directly by
+      'reelle', which is not standard syntax.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Finn dei reelle verdiane av {variable} som passar i likninga: {polynomial_expanded} = 0'
+    to: 'Finn dei reelle verdiane av {variable} som tilfredsstiller: {polynomial_expanded} = 0'
+    reason: The word 'passar' is too vague in this context. The correct and more precise term in mathematical
+      contexts is 'tilfredsstiller' or 'løysar'. 'Som passar i likninga' sounds informal and imprecise,
+      unlike the original 'that satisfies'.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Finn dei reelle verdiane av {variable} i likninga: {polynomial_expanded} = 0'
+- 'Løys for reelle verdiar av {variable}: {polynomial_expanded} = 0'
+- 'Finn dei reelle verdiane av {variable} som tilfredsstiller: {polynomial_expanded} = 0'
+- 'Løys polynomlikninga for reelle {variable}:
+
+  {polynomial_expanded} = 0'
+answer_instruction: "\nNår du løyser likningar, følg desse instruksjonane:\n1. Gje alle svar som desimaltal\
+  \ skilde med komma. Til dømes: \"-0.3773, 0.4005\"\n2. For løysingar som kan uttrykkjast eksakt (til\
+  \ dømes \"u = 2 + sqrt(4560)/172\" og \"u = 2 - sqrt(4560)/172\"), rekn dei om til desimalform i det\
+  \ endelege svaret.\n3. Viss det ikkje finst reelle verdiar som passar i likninga, gjev svaret som ein\
+  \ tom streng: \"\"\n4. Formater svaret etter kor mange løysingar det er:\n   - For éin løysing: eitt\
+  \ desimaltal\n   - For to løysingar: to desimaltal skilde med komma\n   - For tre eller fleire løysingar:\
+  \ alle verdiane som desimaltal skilde med komma\n5. Rund alle desimaltal av til fire desimalar (rund\
+  \ ned når femte desimalen er 5 eller større).\n"

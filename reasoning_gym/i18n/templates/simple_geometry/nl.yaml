@@ -1,0 +1,92 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: 'The phrase ''zijn de eerste {n_minus_1, plural, one {# binnenhoek} other {#
+      binnenhoeken}} {angle_list}'' is grammatically incorrect and unnatural in Dutch. The correct word
+      order should place the verb earlier in the sentence. A natural phrasing would be ''de eerste {n_minus_1}
+      binnenhoeken zijn: {angle_list}''. In the examples, the current structure leads to ungrammatical
+      sentences like ''zijn de eerste 2 binnenhoeken 16.0°, 80.0°'', which lacks a proper subject-verb
+      agreement and sounds stilted. The subject ''de eerste binnenhoeken'' should precede the verb ''zijn''
+      for correct Dutch syntax.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: Gegeven een convexe veelhoek met {n_sides, plural, one {# zijde} other {# zijden}}, waarvan
+      de eerste {n_minus_1, plural, one {# binnenhoek} other {# binnenhoeken}} {angle_list} zijn. Wat
+      is de grootte van de overblijvende binnenhoek (in graden)?Return alleen de hoek als antwoord.Geef
+      de eenheid niet op in je antwoord.
+    to: 'Gegeven een convexe veelhoek met {n_sides, plural, one {# zijde} other {# zijden}}, zijn de eerste
+      {n_minus_1, plural, one {# binnenhoek} other {# binnenhoeken}}: {angle_list}. Wat is de grootte
+      van de overblijvende binnenhoek (in graden)? Return alleen de hoek als antwoord. Geef de eenheid
+      niet op in je antwoord.'
+    reason: The phrase 'waarvan de eerste {n_minus_1, plural, one {# binnenhoek} other {# binnenhoeken}}
+      {angle_list} zijn' is grammatically incorrect when combined with the example values. In Dutch, you
+      cannot say '*de eerste 2 binnenhoeken 16.0°, 80.0° zijn*' — this creates a noun phrase without a
+      proper verb or linking structure. It should be something like 'de eerste 2 binnenhoeken zijn 16.0°,
+      80.0°' to be grammatical. The current construction results in a fused, ungrammatical sentence. The
+      back-translation shows correct English grammar, but the Dutch fails in naturalness and correctness
+      in context.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: Beschouw een convexe {n_sides}-hoek waarvan de eerste {n_minus_1, plural, one {# binnenhoek}
+      other {# binnenhoeken}} {angle_list} zijn. Bepaal de grootte van de overblijvende hoek.Return alleen
+      de hoek als antwoord.Geef de eenheid niet op in je antwoord.
+    to: 'Beschouw een convexe {n_sides}-hoek waarvan de eerste {n_minus_1, plural, one {# binnenhoek}
+      other {# binnenhoeken}}: {angle_list} zijn. Bepaal de grootte van de overblijvende binnenhoek. Return
+      alleen de hoek als antwoord. Geef de eenheid niet op in je antwoord.'
+    reason: The phrase 'de overblijvende hoek' is less precise than 'de overblijvende binnenhoek'. While
+      'hoek' might be understood in context, the original English specifies 'interior angle', and the
+      other templates correctly use 'binnenhoek'. Using just 'hoek' introduces ambiguity (could be misinterpreted
+      as any angle, e.g. exterior), and deviates slightly from the precision of the source. Also, in the
+      examples, 'overblijvende hoek' appears after specifying 'binnenhoeken', but consistency in terminology
+      is expected in formal tasks. The instruction should maintain technical accuracy.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Gegeven een convexe veelhoek met {n_sides, plural, one {# zijde} other {# zijden}}, zijn de
+      eerste {n_minus_1, plural, one {# binnenhoek} other {# binnenhoeken}}: {angle_list}. Wat is de grootte
+      van de overblijvende binnenhoek (in graden)? Return alleen de hoek als antwoord. Geef de eenheid
+      niet op in je antwoord.'
+    to: Gegeven een convexe veelhoek met {n_sides, plural, one {# zijde} other {# zijden}}, zijn de eerste
+      {n_minus_1, plural, one {# binnenhoek} other {# binnenhoeken}} {angle_list}. Wat is de grootte van
+      de overige binnenhoek (in graden)? Return alleen de hoek als antwoord. Geef de eenheid niet op in
+      je antwoord.
+    reason: 'The phrase ''zijn de eerste {n_minus_1, plural, one {# binnenhoek} other {# binnenhoeken}}:
+      {angle_list}'' is grammatically incorrect. The verb ''zijn'' (are) is placed after the subject it
+      should agree with, creating a hypercorrect or unnatural construction. A natural Dutch sentence would
+      reorder this, e.g., ''de eerste ... zijn ...''. Also, starting with ''Gegeven ... , zijn ...'' creates
+      a comma splice. It should be one clause or properly connected. Example: ''Gegeven een convexe veelhoek
+      met 3 zijden, zijn de eerste 2 binnenhoeken: ...'' is ungrammatical because it joins two independent
+      clauses with a comma. This should be rephrased to avoid the fragment or run-on.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- Gegeven een convexe veelhoek met {n_sides, plural, one {# zijde} other {# zijden}}, zijn de eerste {n_minus_1,
+  plural, one {# binnenhoek} other {# binnenhoeken}} {angle_list}. Wat is de grootte van de overige binnenhoek
+  (in graden)? Return alleen de hoek als antwoord. Geef de eenheid niet op in je antwoord.
+- 'Een convexe veelhoek heeft {n_sides, plural, one {# zijde} other {# zijden}}. De groottes van de eerste
+  {n_minus_1, plural, one {# binnenhoek} other {# binnenhoeken}} zijn: {angle_list}. Bepaal de grootte
+  van de laatste binnenhoek.Return alleen de hoek als antwoord.Geef de eenheid niet op in je antwoord.'
+- 'Beschouw een convexe {n_sides}-hoek waarvan de eerste {n_minus_1, plural, one {# binnenhoek} other
+  {# binnenhoeken}}: {angle_list} zijn. Bepaal de grootte van de overblijvende binnenhoek. Return alleen
+  de hoek als antwoord. Geef de eenheid niet op in je antwoord.'

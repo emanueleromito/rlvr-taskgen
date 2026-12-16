@@ -1,0 +1,407 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'In rule 1, ''Dodijelite samo jednu akciju svakom agentu u jednom koraku'' incorrectly
+      adds ''u jednom koraku'' (in a single step), which is not in the original English and may conflict
+      with rule 4 about multiple steps. The original says ''at a time'', which is more general. Also,
+      ''konačan odgovor treba biti lista planova akcija za više koraka'' misrepresents the instruction:
+      the original requires a sequence of action plans (one per step), not a list of multiple-step plans.
+      This changes the meaning. Additionally, ''smještaj'' and ''smjesti'' are awkward and less accurate
+      translations of ''match'' in this context; ''postavi'' or ''poveži'' would be better. The phrase
+      ''na odgovarajuće mete označene istom bojom'' is redundant and slightly distorts ''corresponding
+      color-coded targets''.'
+    agent_state_template: 'The phrase ''mogu izvršiti sljedeće akcije: {actions}'' adds ''sljedeće'' (following),
+      which is not in the original English ''I can do {actions}''. This addition may imply a sequence
+      or selection not present in the source. The original is neutral and direct; the Bosnian version
+      subtly alters the tone by making it more formal and explanatory. Also, ''opaziti'' is less natural
+      than ''vidjeti'' in this context; ''opaziti'' implies noticing something subtle, while ''vidjeti''
+      is more appropriate for ''observe'' as in perceiving objects in a square. The example sentence is
+      grammatically correct but inherits these stylistic and semantic issues.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: agent_state_template, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Vi ste centralni planer zadužen za usmjeravanje agenata na mrežastom polju kako bi pomjerali obojene
+      kutije na odgovarajuće mete označene istom bojom.
+
+      Svaki agent zauzima kvadrat veličine 1x1 i može komunicirati samo s objektima unutar svog kvadrata.
+      Agenti mogu premjestiti kutiju na susjedni kvadrat ili
+
+      direktno na ciljni kvadrat iste boje. Jedan kvadrat može sadržavati više kutija i meta. Kvadrati
+      su identificirani po koordinatama svog centra
+
+      (npr. square[0.5, 0.5]). Akcije su formatirane kao: move(box_color, destination), gdje je box_color
+      boja kutije, a
+
+      destination je ili meta iste boje ili susjedni kvadrat. Vaš cilj je kreirati niz akcionih planova
+      koji će svakom agentu dati uputstva da sve kutije
+
+      dovede do odgovarajućih meta obojenih istom bojom na najefikasniji način.
+
+
+      Molimo se pridržavajte sljedećih pravila prilikom određivanja akcionog plana:
+
+      1. Jedna akcija po agentu: Dodijelite samo jednu akciju svakom agentu u jednom koraku. Međutim,
+      konačan odgovor treba biti lista akcionih planova za više koraka.
+
+      2. Jedinstveni ključevi agenata: Koristite jedinstvene ključeve za svakog agenta u JSON formatu
+      akcionog plana. Ključ treba biti koordinata agenta u formatu "Agent[x, y]".
+
+      3. Prioritet uparivanju kutija s metama: Uvijek dajte prednost akcijama koje će upariti kutiju s
+      njenom metom umjesto premještanja kutije na susjedni kvadrat.
+
+      4. Sekvencijalno planiranje akcija: Cijeli vraćeni odgovor treba biti lista akcionih planova za
+      više koraka, nemojte vratiti samo jedan korak.
+
+      5. Jasno formatiranje: Osigurajte da akcioni plan bude jasno formatiran u JSON-u, s tim da je akcija
+      svakog agenta specificirana kao par ključ-vrijednost.
+
+      6. Rješavanje konflikata: Osigurajte da nijedna dva agenta nemaju dodijeljene akcije koje bi međusobno
+      ometale.
+
+      7. Optimizacija efikasnosti: Pokušajte minimizirati broj poteza potrebnih za uparivanje svih kutija
+      s njihovim metama.
+
+
+      Evo formata za vaš akcioni plan:
+
+      Molimo vas da konačan odgovor predstavite kao listu rječnika akcija.
+
+      Na primjer:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      U akcioni plan uključite agenta samo ako ima zadatak za izvršiti u sljedećem koraku.
+
+
+
+      Trenutno preostale kutije i agenti su: {state_update_prompt}
+
+      '
+    to: '
+
+      Vi ste centralni planer zadužen za usmjeravanje agenata na mrežastom polju kako bi premještali obojene
+      kutije na odgovarajuće mete označene istom bojom.
+
+      Svaki agent zauzima kvadrat veličine 1x1 i može djelovati samo s objektima unutar svog kvadrata.
+      Agenti mogu premjestiti kutiju na susjedni kvadrat ili
+
+      direktno na ciljni kvadrat iste boje. Jedan kvadrat može sadržavati više kutija i meta. Kvadrati
+      su identificirani po koordinatama svog centra
+
+      (npr. square[0.5, 0.5]). Akcije su formatirane kao: move(box_color, destination), gdje je box_color
+      boja kutije, a
+
+      destination je ili meta iste boje ili susjedni kvadrat. Vaš cilj je kreirati niz akcionih planova
+      koji će svakom agentu dati uputstva da sve kutije
+
+      upari s odgovarajućim metama obojenim istom bojom na najučinkovitiji način.
+
+
+      Molimo se pridržavajte sljedećih pravila prilikom određivanja akcionog plana:
+
+      1. Jedna akcija po agentu: Dodijelite samo jednu akciju svakom agentu u jednom koraku. Međutim,
+      konačan odgovor treba biti lista akcionih planova za više koraka.
+
+      2. Jedinstveni ključevi agenata: Koristite jedinstvene ključeve za svakog agenta u JSON formatu
+      akcionog plana. Ključ treba biti koordinata agenta u formatu "Agent[x, y]".
+
+      3. Prioritet uparivanju kutija s metama: Uvijek dajte prednost akcijama koje će upariti kutiju s
+      njenom metom umjesto premještanja kutije na susjedni kvadrat.
+
+      4. Sekvencijalno planiranje akcija: Cijeli vraćeni odgovor treba biti lista akcionih planova za
+      više koraka, nemojte vratiti samo jedan korak.
+
+      5. Jasno formatiranje: Osigurajte da akcioni plan bude jasno formatiran u JSON-u, s tim da je akcija
+      svakog agenta specificirana kao par ključ-vrijednost.
+
+      6. Rješavanje konflikata: Osigurajte da nijedna dva agenta nemaju dodijeljene akcije koje bi međusobno
+      ometale.
+
+      7. Optimizacija efikasnosti: Pokušajte minimizirati broj poteza potrebnih za uparivanje svih kutija
+      s njihovim metama.
+
+
+      Evo formata za vaš akcioni plan:
+
+      Molimo vas da konačan odgovor predstavite kao listu rječnika akcija.
+
+      Na primjer:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      U akcioni plan uključite agenta samo ako ima zadatak za izvršiti u sljedećem koraku.
+
+
+
+      Trenutno preostale kutije i agenti su: {state_update_prompt}
+
+      '
+    reason: The phrase 'komunicirati samo s objektima' (communicate only with objects) is incorrect; the
+      original English says 'interact with objects', which refers to physical actions, not communication.
+      This changes the meaning and could mislead the solver. Additionally, 'najefikasniji način' (most
+      efficient way) is a slight mistranslation of 'most efficient manner' — while close, 'efikasan' typically
+      means 'effective' rather than 'efficient' in Bosnian; 'efikasno' may imply effectiveness more than
+      minimal steps, which conflicts with rule 7 about minimizing moves. The back-translation confirms
+      this nuance is lost. Also, in the example, the JSON closing braces are incorrectly single instead
+      of doubled in the rendered version (though this may be a formatting error in rendering), but since
+      the instruction requires literal {{ and }}, any failure to preserve them would be critical. However,
+      in the draft, they are written as {{ and }}, so that part is correct. Still, the key error is 'komunicirati'
+      vs 'interact'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: agent_state_template
+    from: 'Agent[{row}, {column}]: Nalazim se u square[{row}, {column}], mogu uočiti {items}, mogu izvršiti
+      {actions}
+
+      '
+    to: 'Agent[{row}, {column}]: Nalazim se u square[{row}, {column}], mogu opaziti {items}, mogu izvršiti
+      sljedeće akcije: {actions}
+
+      '
+    reason: 'The word ''uočiti'' (to notice/perceive) is less accurate than ''observe'' in this context;
+      while acceptable, the back-translation uses ''perceive'', which is slightly weaker than the intended
+      ''observe'' (which implies deliberate scanning). More importantly, ''mogu izvršiti'' (can perform)
+      is used for ''I can do'', but in the context of actions available, ''mogu izvršiti'' sounds slightly
+      unnatural in Bosnian when referring to a list of actions — ''mogu obaviti'' or simply ''mogu'' with
+      the list is more common. However, the main issue is grammatical correctness in context: in the example,
+      the list {actions} is inserted directly, and ''mogu izvršiti []'' with an empty list is awkward
+      and unidiomatic. A more natural phrasing would be ''imam mogućnost da izvršim'' or ''dostupne akcije
+      su'', but as written, it''s borderline. Still, the bigger issue is consistency with the English
+      meaning: ''I can do'' is best translated as ''mogu učiniti'' or ''mogu izvršiti akcije'', but here
+      it''s slightly off register. The phrase works but isn''t optimal.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Vi ste centralni planer zadužen za usmjeravanje agenata na mrežastom polju kako bi premještali obojene
+      kutije na odgovarajuće mete označene istom bojom.
+
+      Svaki agent zauzima kvadrat veličine 1x1 i može djelovati samo s objektima unutar svog kvadrata.
+      Agenti mogu premjestiti kutiju na susjedni kvadrat ili
+
+      direktno na ciljni kvadrat iste boje. Jedan kvadrat može sadržavati više kutija i meta. Kvadrati
+      su identificirani po koordinatama svog centra
+
+      (npr. square[0.5, 0.5]). Akcije su formatirane kao: move(box_color, destination), gdje je box_color
+      boja kutije, a
+
+      destination je ili meta iste boje ili susjedni kvadrat. Vaš cilj je kreirati niz akcionih planova
+      koji će svakom agentu dati uputstva da sve kutije
+
+      upari s odgovarajućim metama obojenim istom bojom na najučinkovitiji način.
+
+
+      Molimo se pridržavajte sljedećih pravila prilikom određivanja akcionog plana:
+
+      1. Jedna akcija po agentu: Dodijelite samo jednu akciju svakom agentu u jednom koraku. Međutim,
+      konačan odgovor treba biti lista akcionih planova za više koraka.
+
+      2. Jedinstveni ključevi agenata: Koristite jedinstvene ključeve za svakog agenta u JSON formatu
+      akcionog plana. Ključ treba biti koordinata agenta u formatu "Agent[x, y]".
+
+      3. Prioritet uparivanju kutija s metama: Uvijek dajte prednost akcijama koje će upariti kutiju s
+      njenom metom umjesto premještanja kutije na susjedni kvadrat.
+
+      4. Sekvencijalno planiranje akcija: Cijeli vraćeni odgovor treba biti lista akcionih planova za
+      više koraka, nemojte vratiti samo jedan korak.
+
+      5. Jasno formatiranje: Osigurajte da akcioni plan bude jasno formatiran u JSON-u, s tim da je akcija
+      svakog agenta specificirana kao par ključ-vrijednost.
+
+      6. Rješavanje konflikata: Osigurajte da nijedna dva agenta nemaju dodijeljene akcije koje bi međusobno
+      ometale.
+
+      7. Optimizacija efikasnosti: Pokušajte minimizirati broj poteza potrebnih za uparivanje svih kutija
+      s njihovim metama.
+
+
+      Evo formata za vaš akcioni plan:
+
+      Molimo vas da konačan odgovor predstavite kao listu rječnika akcija.
+
+      Na primjer:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      U akcioni plan uključite agenta samo ako ima zadatak za izvršiti u sljedećem koraku.
+
+
+
+      Trenutno preostale kutije i agenti su: {state_update_prompt}
+
+      '
+    to: '
+
+      Vi ste centralni planer zadužen za usmjeravanje agenata na mrežastom polju kako bi premještali obojene
+      kutije na odgovarajuće mete označene istom bojom.
+
+      Svaki agent zauzima kvadrat veličine 1x1 i može djelovati samo s objektima unutar svog kvadrata.
+      Agenti mogu premjestiti kutiju na susjedni kvadrat ili direktno na ciljni kvadrat iste boje. Jedan
+      kvadrat može sadržavati više kutija i meta. Kvadrati su identificirani po koordinatama svog centra
+      (npr. square[0.5, 0.5]). Akcije su formatirane kao: move(box_color, destination), gdje je box_color
+      boja kutije, a destination je ili meta iste boje ili susjedni kvadrat. Vaš cilj je kreirati niz
+      akcijskih planova koji će svakom agentu dati uputstva da sve kutije smjesti na odgovarajuće mete
+      na najučinkovitiji način.
+
+
+      Molimo se pridržavajte sljedećih pravila prilikom određivanja plana akcija:
+
+      1. Jedna akcija po agentu: Dodijelite samo jednu akciju svakom agentu u jednom koraku. Međutim,
+      konačan odgovor treba biti lista planova akcija za više koraka.
+
+      2. Jedinstveni ključevi agenata: Koristite jedinstvene ključeve za svakog agenta u JSON formatu
+      plana akcija. Ključ treba biti koordinata agenta u formatu "Agent[x, y]".
+
+      3. Prioritet smještaju kutija na mete: Uvijek dajte prednost akcijama koje će smjestiti kutiju na
+      njezinu metu umjesto premještanja kutije na susjedni kvadrat.
+
+      4. Sekvencijalno planiranje: Cijeli vraćeni odgovor treba biti lista planova akcija za više koraka,
+      ne vraćajte samo jedan korak.
+
+      5. Jasno formatiranje: Osigurajte da plan akcija bude jasno formatiran u JSON-u, pri čemu je akcija
+      svakog agenta specificirana kao par ključ-vrijednost.
+
+      6. Rješavanje konflikata: Osigurajte da nijedna dva agenta nemaju dodijeljene akcije koje bi se
+      međusobno ometale.
+
+      7. Optimizacija efikasnosti: Pokušajte minimizirati broj poteza potrebnih za smještaj svih kutija
+      na njihove mete.
+
+
+      Evo formata za vaš plan akcija:
+
+      Molimo vas da konačan odgovor predstavite kao listu rječnika akcija.
+
+      Na primjer:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      U plan akcija uključite agenta samo ako ima zadatak za izvršiti u sljedećem koraku.
+
+
+
+      Trenutno preostale kutije i agenti su: {state_update_prompt}
+
+      '
+    reason: The Bosnian draft contains a spelling error in the word 'akcionog' (appears as 'akcionog'
+      in multiple places, which is incorrect; the correct form is 'akcijskog' or contextually appropriate
+      'akcionih' depending on grammatical case). For example, 'akcionog plana' should be 'akcijskog plana'
+      or 'akcionih planova' depending on context. Additionally, 'nemojte vratiti samo jedan korak' is
+      less formal and slightly unnatural in this context; 'ne vraćajte samo jedan korak' would be more
+      natural. The phrase 'upari s odgovarajućim metama obojenim istom bojom' is awkward and redundant;
+      the back-translation shows 'pair all boxes with their corresponding targets of the same color',
+      but the Bosnian uses 'upari s odgovarajućim metama obojenim istom bojom', which is wordy and unnatural.
+      Also, in the example JSON output, the closing braces are incorrectly rendered as single braces due
+      to missing doubling — in the Bosnian draft it shows `{{...}}...` in the example, but after Python
+      .format() processes it, the `{state_update_prompt}` is replaced, but the `{{` must remain doubled
+      to result in `{` in the final JSON. However, the draft correctly uses doubled braces in the example,
+      so this part is acceptable. However, the phrase 'konačan odgovor treba biti lista akcionih planova
+      za više koraka' incorrectly translates 'multiple steps' as 'više koraka' which is acceptable, but
+      the structure 'lista akcionih planova' is not standard; 'planova akcija' or 'akcijskih planova'
+      would be better. Overall, the meaning is mostly preserved but the language is not natural or grammatically
+      correct in several places.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: '
+
+  Vi ste centralni planer zadužen za usmjeravanje agenata na mrežastom polju kako bi premještali obojene
+  kutije na odgovarajuće mete označene istom bojom.
+
+  Svaki agent zauzima kvadrat veličine 1x1 i može djelovati samo s objektima unutar svog kvadrata. Agenti
+  mogu premjestiti kutiju na susjedni kvadrat ili direktno na ciljni kvadrat iste boje. Jedan kvadrat
+  može sadržavati više kutija i meta. Kvadrati su identificirani po koordinatama svog centra (npr. square[0.5,
+  0.5]). Akcije su formatirane kao: move(box_color, destination), gdje je box_color boja kutije, a destination
+  je ili meta iste boje ili susjedni kvadrat. Vaš cilj je kreirati niz akcijskih planova koji će svakom
+  agentu dati uputstva da sve kutije smjesti na odgovarajuće mete na najučinkovitiji način.
+
+
+  Molimo se pridržavajte sljedećih pravila prilikom određivanja plana akcija:
+
+  1. Jedna akcija po agentu: Dodijelite samo jednu akciju svakom agentu u jednom koraku. Međutim, konačan
+  odgovor treba biti lista planova akcija za više koraka.
+
+  2. Jedinstveni ključevi agenata: Koristite jedinstvene ključeve za svakog agenta u JSON formatu plana
+  akcija. Ključ treba biti koordinata agenta u formatu "Agent[x, y]".
+
+  3. Prioritet smještaju kutija na mete: Uvijek dajte prednost akcijama koje će smjestiti kutiju na njezinu
+  metu umjesto premještanja kutije na susjedni kvadrat.
+
+  4. Sekvencijalno planiranje: Cijeli vraćeni odgovor treba biti lista planova akcija za više koraka,
+  ne vraćajte samo jedan korak.
+
+  5. Jasno formatiranje: Osigurajte da plan akcija bude jasno formatiran u JSON-u, pri čemu je akcija
+  svakog agenta specificirana kao par ključ-vrijednost.
+
+  6. Rješavanje konflikata: Osigurajte da nijedna dva agenta nemaju dodijeljene akcije koje bi se međusobno
+  ometale.
+
+  7. Optimizacija efikasnosti: Pokušajte minimizirati broj poteza potrebnih za smještaj svih kutija na
+  njihove mete.
+
+
+  Evo formata za vaš plan akcija:
+
+  Molimo vas da konačan odgovor predstavite kao listu rječnika akcija.
+
+  Na primjer:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+  ```
+
+  U plan akcija uključite agenta samo ako ima zadatak za izvršiti u sljedećem koraku.
+
+
+
+  Trenutno preostale kutije i agenti su: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Nalazim se u square[{row}, {column}], mogu opaziti {items},
+  mogu izvršiti sljedeće akcije: {actions}
+
+  '

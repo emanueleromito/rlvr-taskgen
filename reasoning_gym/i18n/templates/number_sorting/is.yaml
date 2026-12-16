@@ -1,0 +1,111 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'Tölurnar verða að nota punkt sem aukastaf.' is incorrect or unnatural
+      in Icelandic. The correct way to express that numbers must use a decimal point is 'Tölurnar verða
+      að nota punkt sem aukastaf' — however, this phrasing is awkward and misleading because it sounds
+      like the numbers themselves are performing the action. A more natural and accurate phrasing would
+      be 'Notið punkt sem aukastaf í tölunum' or 'Tölur verða að vera með punkt sem aukastaf.' The current
+      wording could confuse students by implying agency on the numbers. Additionally, this instruction
+      is redundant since the examples already show decimal points, and the format is machine-read. The
+      requirement to use a decimal point should be stated more clearly and naturally if needed.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Raðaðu þessum tölum í {direction} röð: {numbers}
+
+      Fylgdu leiðbeiningunum hér að neðan:
+
+      ## 1. Skilaðu öllum svörum sem lista af tölum. Í stað þess að skrifa svarið sem -69, -13, 1, 7,
+      11, 43, 59, 61, skaltu nota [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Settu allar tölur innan hornklofa sem strengi. Til dæmis: [''-69'', ''-13'', ''1'', ''7'',
+      ''11'', ''43'', ''59'', ''61'']
+
+      Athugið að tölur eru með punkti sem aukastaf (t.d. 47.29).
+
+      '
+    to: 'Raðaðu þessum tölum í {direction} röð: {numbers}
+
+      Fylgdu leiðbeiningunum hér að neðan:
+
+      ## 1. Skilaðu öllum svörum sem lista af tölum. Í stað þess að skrifa svarið sem -69, -13, 1, 7,
+      11, 43, 59, 61, skaltu nota [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Settu allar tölur innan hornklofa sem strengi. Til dæmis: [''-69'', ''-13'', ''1'', ''7'',
+      ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: The Icelandic draft adds 'Athugið að tölur eru með punkti sem aukastaf (t.d. 47.29).' which
+      is not in the English source, making the instruction more detailed than the original. This addition,
+      while correct in meaning, changes the content by including information not present in the source,
+      thus deviating from the task specification which requires no added or lost information.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Raðaðu þessum tölum í {direction} röð: {numbers}
+
+      Fylgdu leiðbeiningunum hér að neðan:
+
+      ## 1. Skilaðu öllum svörum sem lista af tölum. Í stað þess að skrifa svarið sem -69, -13, 1, 7,
+      11, 43, 59, 61, skaltu nota [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Settu allar tölur innan hornklofa sem strengi. Til dæmis: [''-69'', ''-13'', ''1'', ''7'',
+      ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Raðaðu þessum tölum í {direction} röð: {numbers}
+
+      Fylgdu leiðbeiningunum hér að neðan:
+
+      ## 1. Skilaðu svari sem lista af strengjum sem tákna tölurnar. Í stað þess að skrifa svarið sem
+      -69, -13, 1, 7, 11, 43, 59, 61, skaltu nota [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'',
+      ''61'']. Tölurnar verða að nota punkt sem aukastaf.
+
+      ## 2. Allar tölur í listanum verða að vera strengir. Til dæmis: [''-69'', ''-13'', ''1'', ''7'',
+      ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: The phrase 'skilaðu öllum svörum sem lista af tölum' (return all answers as a list of numbers)
+      is misleading because the expected output is a list of strings, not numbers. The instruction should
+      clarify that the numbers must be represented as strings in the list, which is critical for machine
+      reading. Although step 2 mentions converting to strings, step 1 contradicts it by saying 'lista
+      af tölum' (list of numbers), which creates confusion. The English original correctly emphasizes
+      that answers must be in the format of a Python-style list of strings. This discrepancy leads to
+      incorrect understanding of the task. Additionally, 'settu allar tölur innan hornklofa sem strengi'
+      is awkward and unnatural; 'innan hornklofa' (within square brackets) is not standard phrasing in
+      Icelandic for programming contexts and could confuse students.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Raðaðu þessum tölum í {direction} röð: {numbers}
+
+  Fylgdu leiðbeiningunum hér að neðan:
+
+  ## 1. Skilaðu svari sem lista af strengjum sem tákna tölurnar. Í stað þess að skrifa svarið sem -69,
+  -13, 1, 7, 11, 43, 59, 61, skaltu nota [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61''].
+  Tölurnar verða að nota punkt sem aukastaf.
+
+  ## 2. Allar tölur í listanum verða að vera strengir. Til dæmis: [''-69'', ''-13'', ''1'', ''7'', ''11'',
+  ''43'', ''59'', ''61'']
+
+  '
+direction_ascending: vaxandi
+direction_descending: minnkandi

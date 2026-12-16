@@ -1,0 +1,49 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[8].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[8]
+    from: Резервно копиране на системата е започнало в {start} и е приключило в {end}. Колко е продължило
+      общото време за резервно копиране? Отговорете в {format}.
+    to: Резервно копиране на системата е започнало в {start} и е завършило в {end}. Каква е била общата
+      продължителност на резервното копиране? Отговорете в {format}.
+    reason: '"общото време за резервно копиране" incorrectly adds "общото" (the total) and rephrases as
+      "време за резервно копиране" (backup time), while the English asks for "the total backup duration"
+      — the Bulgarian version is unnecessarily wordy and slightly changes focus; better would be "Колко
+      е била продължителността на резервното копиране?" to match the original''s precision.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- Колко време е изминало между {start} и {end}? Отговорете в {format}.
+- Изчислете разликата във времето между {start} и {end}. Представете резултата в {format}.
+- Колко време е изтекло от {start} до {end}? Дайте отговора си в {format}.
+- Среща е започнала в {start} и е завършила в {end}. Колко дълго е продължила срещата? Отговорете в {format}.
+- Системна операция е започнала в {start} и е приключила в {end}. Колко е продължила операцията? Отговорете
+  в {format}.
+- Заявка към база данни е започнала в {start} и е приключила в {end}. Колко време е отнела заявката? Отговорете
+  в {format}.
+- Полет е излетял в {start} и е кацнал в {end}. Колко е продължил полетът? Отговорете в {format}.
+- Видеоразговор е започнал в {start} и е завършил в {end}. Колко време е продължил разговорът? Отговорете
+  в {format}.
+- Резервно копиране на системата е започнало в {start} и е завършило в {end}. Каква е била общата продължителност
+  на резервното копиране? Отговорете в {format}.
+- Конферентен разговор е започнал в {start} и е завършил в {end}. Колко време е продължила конференцията?
+  Отговорете в {format}.

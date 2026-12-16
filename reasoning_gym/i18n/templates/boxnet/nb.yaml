@@ -1,0 +1,376 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: In the Norwegian draft, 'boksenes farge' (line with move(box_color, destination))
+      incorrectly uses the plural possessive 'boksenes' (the boxes' color) instead of the singular 'boksens'
+      (the box's color), which contradicts the English source 'box_color' and the actual usage where each
+      action refers to one box. This could confuse the solver into thinking multiple boxes are involved.
+      Additionally, 'De gjenværende boksene og agentene er' translates to 'The remaining boxes and agents
+      are', but the English original says 'The current left boxes and agents are', where 'left' likely
+      means 'current state' not 'remaining' (implying leftovers); 'gjenværende' introduces a potential
+      misinterpretation of the task as one of diminishing resources rather than state tracking. Furthermore,
+      in rule 4, 'trinnplan' is an unnatural compound; 'trinn' alone suffices. The phrase 'Ta bare med
+      en agent' is slightly informal; 'Inkluder kun en agent' would be more standard in instructional
+      text. Despite good overall structure, these issues affect precision and register.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Du er en sentral planlegger som skal instruere agenter på et rutenett for å flytte fargede bokser
+      til sine tilsvarende fargemerkede mål.
+
+      Hver agent opptar en 1x1-rute og kan kun samhandle med objekter innenfor sin egen rute. Agenter
+      kan flytte en boks til en naborute eller
+
+      direkte til en målrute med samme farge. En rute kan inneholde flere bokser og mål. Rutene identifiseres
+      ved sine sentrumskoordinater (f.eks. square[0.5, 0.5]). Handlinger formateres som: move(box_color,
+      destination), der box_color er boksenes farge og
+
+      destination er enten et mål med samme farge eller en naborute. Målet ditt er å lage en handlingsplan
+      som instruerer
+
+      hver agent til å matche alle bokser med sine fargemerkede mål på mest mulig effektiv måte.
+
+
+      Vennligst følg disse reglene når du utarbeider handlingsplanen:
+
+      1. Én handling per agent: Tilordne kun én handling til hver agent om gangen. Det endelige svaret
+      skal imidlertid være en liste med handlingsplaner for flere trinn.
+
+      2. Unike agentnøkler: Bruk unike nøkler for hver agent i JSON-formatet for handlingsplanen. Nøkkelen
+      skal være agentens koordinater i formatet "Agent[x, y]".
+
+      3. Prioriter å matche bokser med mål: Prioriter alltid handlinger som matcher en boks med sitt mål
+      fremfor å flytte en boks til en naborute.
+
+      4. Sekvensiell handlingsplanlegging: Hele det returnerte svaret skal være en liste med handlingsplaner
+      for flere trinn, ikke bare én trinnplan.
+
+      5. Tydelig formatering: Sørg for at handlingsplanen er tydelig formatert i JSON, med hver agents
+      handling spesifisert som et nøkkel-verdi-par.
+
+      6. Konfliktløsning: Sørg for at ingen to agenter får tildelt handlinger som vil komme i konflikt
+      med hverandre.
+
+      7. Optimaliser effektivitet: Tilstram deg å minimere antall flyttinger som kreves for å matche alle
+      bokser med sine mål.
+
+
+      Her er formatet for handlingsplanen din:
+
+      Vennligst oppgi det endelige svaret som en liste med handlingsordbøker.
+
+      For eksempel:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Ta bare med en agent i handlingsplanen hvis den har en oppgave å utføre neste trinn.
+
+
+
+      De gjenværende boksene og agentene er: {state_update_prompt}
+
+      '
+    to: '
+
+      Du er en sentral planlegger som skal instruere agenter på et rutenett for å flytte fargede bokser
+      til sine tilsvarende fargemerkede mål.
+
+      Hver agent opptar en 1x1-rute og kan kun samhandle med objekter innenfor sin egen rute. Agenter
+      kan flytte en boks til en tilstøtende rute eller
+
+      direkte til en målrute med samme farge. En rute kan inneholde flere bokser og mål. Rutene identifiseres
+      ved sine sentrumskoordinater (f.eks. square[0.5, 0.5]). Handlinger formateres som: move(box_color,
+      destination), der box_color er boksenes farge og
+
+      destination er enten et mål med samme farge eller en tilstøtende rute. Målet ditt er å lage en handlingsplan
+      som instruerer
+
+      hver agent til å matche alle bokser med sine fargemerkede mål på mest mulig effektiv måte.
+
+
+      Vennligst følg disse reglene når du utarbeider handlingsplanen:
+
+      1. Én handling per agent: Tilordne kun én handling til hver agent om gangen. Det endelige svaret
+      skal imidlertid være en liste med handlingsplaner for flere trinn.
+
+      2. Unike agentnøkler: Bruk unike nøkler for hver agent i JSON-formatet for handlingsplanen. Nøkkelen
+      skal være agentens koordinater i formatet "Agent[x, y]".
+
+      3. Prioriter å matche bokser med mål: Prioriter alltid handlinger som matcher en boks med sitt mål
+      fremfor å flytte en boks til en tilstøtende rute.
+
+      4. Sekvensiell handlingsplanlegging: Hele det returnerte svaret skal være en liste med handlingsplaner
+      for flere trinn, ikke bare én trinnplan.
+
+      5. Tydelig formatering: Sørg for at handlingsplanen er tydelig formatert i JSON, med hver agents
+      handling spesifisert som et nøkkel-verdi-par.
+
+      6. Konfliktløsning: Sørg for at ingen to agenter får tildelt handlinger som vil komme i konflikt
+      med hverandre.
+
+      7. Optimaliser effektivitet: Tilstram deg å minimere antall flyttinger som kreves for å matche alle
+      bokser med sine mål.
+
+
+      Her er formatet for handlingsplanen din:
+
+      Vennligst oppgi det endelige svaret som en liste med handlingsordbøker.
+
+      For eksempel:
+
+      ```json
+
+      [{{\"Agent[0.5, 0.5]\":\"move(box_blue, square[0.5, 1.5])\", \"Agent[1.5, 0.5]\":\"move(box_red,
+      target_red)\"}}, {{\"Agent[0.5, 1.5]\":\"move(box_blue, target_blue)\", \"Agent[2.5, 0.5]\":\"move...\"}},
+      {{...}}...]
+
+      ```
+
+      Ta bare med en agent i handlingsplanen hvis den har en oppgave å utføre neste trinn.
+
+
+
+      De gjenværende boksene og agentene er: {state_update_prompt}
+
+      '
+    reason: 'The Norwegian draft contains a grammatical error in the example JSON structure: it uses single
+      curly braces after the initial ```json, but the instruction says they must be doubled ({{ and }})
+      because of Python str.format. In the example, it shows ```json\n[{{"Agent... but then later in the
+      same example it incorrectly uses {"Agent[0.5, 1.5]... (single braces) in the second dictionary,
+      which will break Python formatting. This inconsistency violates the requirement that all literal
+      braces in JSON must be doubled. Additionally, in the back-translation, the JSON example is rendered
+      with single braces, indicating the draft does not preserve the required doubling. This would cause
+      a Python formatting error when the template is used.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Du er en sentral planlegger som skal instruere agenter på et rutenett for å flytte fargede bokser
+      til sine tilsvarende fargemerkede mål.
+
+      Hver agent opptar en 1x1-rute og kan kun samhandle med objekter innenfor sin egen rute. Agenter
+      kan flytte en boks til en tilstøtende rute eller
+
+      direkte til en målrute med samme farge. En rute kan inneholde flere bokser og mål. Rutene identifiseres
+      ved sine sentrumskoordinater (f.eks. square[0.5, 0.5]). Handlinger formateres som: move(box_color,
+      destination), der box_color er boksenes farge og
+
+      destination er enten et mål med samme farge eller en tilstøtende rute. Målet ditt er å lage en handlingsplan
+      som instruerer
+
+      hver agent til å matche alle bokser med sine fargemerkede mål på mest mulig effektiv måte.
+
+
+      Vennligst følg disse reglene når du utarbeider handlingsplanen:
+
+      1. Én handling per agent: Tilordne kun én handling til hver agent om gangen. Det endelige svaret
+      skal imidlertid være en liste med handlingsplaner for flere trinn.
+
+      2. Unike agentnøkler: Bruk unike nøkler for hver agent i JSON-formatet for handlingsplanen. Nøkkelen
+      skal være agentens koordinater i formatet "Agent[x, y]".
+
+      3. Prioriter å matche bokser med mål: Prioriter alltid handlinger som matcher en boks med sitt mål
+      fremfor å flytte en boks til en tilstøtende rute.
+
+      4. Sekvensiell handlingsplanlegging: Hele det returnerte svaret skal være en liste med handlingsplaner
+      for flere trinn, ikke bare én trinnplan.
+
+      5. Tydelig formatering: Sørg for at handlingsplanen er tydelig formatert i JSON, med hver agents
+      handling spesifisert som et nøkkel-verdi-par.
+
+      6. Konfliktløsning: Sørg for at ingen to agenter får tildelt handlinger som vil komme i konflikt
+      med hverandre.
+
+      7. Optimaliser effektivitet: Tilstram deg å minimere antall flyttinger som kreves for å matche alle
+      bokser med sine mål.
+
+
+      Her er formatet for handlingsplanen din:
+
+      Vennligst oppgi det endelige svaret som en liste med handlingsordbøker.
+
+      For eksempel:
+
+      ```json
+
+      [{{\"Agent[0.5, 0.5]\":\"move(box_blue, square[0.5, 1.5])\", \"Agent[1.5, 0.5]\":\"move(box_red,
+      target_red)\"}}, {{\"Agent[0.5, 1.5]\":\"move(box_blue, target_blue)\", \"Agent[2.5, 0.5]\":\"move...\"}},
+      {{...}}...]
+
+      ```
+
+      Ta bare med en agent i handlingsplanen hvis den har en oppgave å utføre neste trinn.
+
+
+
+      De gjenværende boksene og agentene er: {state_update_prompt}
+
+      '
+    to: '
+
+      Du er en sentral planlegger som skal instruere agenter på et rutenett for å flytte fargede bokser
+      til sine tilsvarende fargemerkede mål.
+
+      Hver agent opptar en 1x1-rute og kan kun samhandle med objekter innenfor sin egen rute. Agenter
+      kan flytte en boks til en tilstøtende rute eller
+
+      direkte til en målrute med samme farge. En rute kan inneholde flere bokser og mål. Rutene identifiseres
+      ved sine sentrumskoordinater (f.eks. square[0.5, 0.5]). Handlinger formateres som: move(box_color,
+      destination), der box_color er boksenes farge og
+
+      destination er enten et mål med samme farge eller en tilstøtende rute. Målet ditt er å lage en handlingsplan
+      som instruerer
+
+      hver agent til å matche alle bokser med sine fargemerkede mål på mest mulig effektiv måte.
+
+
+      Følg disse reglene når du utarbeider handlingsplanen:
+
+      1. Én handling per agent: Tilordne kun én handling til hver agent om gangen. Det endelige svaret
+      skal imidlertid være en liste med handlingsplaner for flere trinn.
+
+      2. Unike agentnøkler: Bruk unike nøkler for hver agent i JSON-formatet for handlingsplanen. Nøkkelen
+      skal være agentens koordinater i formatet "Agent[x, y]".
+
+      3. Prioriter å matche bokser med mål: Prioriter alltid handlinger som matcher en boks med sitt mål
+      fremfor å flytte en boks til en tilstøtende rute.
+
+      4. Sekvensiell handlingsplanlegging: Hele det returnerte svaret skal være en liste med handlingsplaner
+      for flere trinn, ikke bare én trinnplan.
+
+      5. Tydelig formatering: Sørg for at handlingsplanen er tydelig formatert i JSON, med hver agents
+      handling spesifisert som et nøkkel-verdi-par.
+
+      6. Konfliktløsning: Sørg for at ingen to agenter får tildelt handlinger som vil komme i konflikt
+      med hverandre.
+
+      7. Optimaliser effektivitet: Tilstram deg å minimere antall flyttinger som kreves for å matche alle
+      bokser med sine mål.
+
+
+      Her er formatet for handlingsplanen din:
+
+      Oppgi det endelige svaret som en liste med handlingsplaner i JSON-format.
+
+      For eksempel:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}, {{...}}...]
+
+      ```
+
+      Ta bare med en agent i handlingsplanen hvis den har en oppgave å utføre i neste trinn.
+
+
+
+      De gjenværende boksene og agentene er: {state_update_prompt}
+
+      '
+    reason: 'The Norwegian Bokmål draft contains several errors in the JSON example due to incorrect escaping
+      of quotes: it uses `\"` instead of `"` inside the JSON string, which would break parsing. This deviates
+      from the required format where literal curly braces are doubled ({{, }}) but quotes must remain
+      as plain `"`. Additionally, in the example output, the code fence contains `[{\"Agent...` which
+      is not valid JSON syntax. The instruction says the answer must be in exactly the English format
+      (including correct JSON syntax), but the draft introduces syntax errors that would prevent correct
+      interpretation by a machine reader. Furthermore, the phrase "handlingsordbøker" (back-translated
+      as ''action dictionaries'') is a non-standard calque; while understandable, ''handlingsordbøker''
+      is not a natural term in Norwegian Bokmål for ''action dictionaries''—a more appropriate phrasing
+      would be ''dictionaries for actions'' or simply retain the English term in context. However, the
+      main issue is the malformed JSON escaping, which violates the requirement that the format must be
+      exactly as specified.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Du er en sentral planlegger som skal instruere agenter på et rutenett for å flytte fargede bokser til
+  sine tilsvarende fargemerkede mål.
+
+  Hver agent opptar en 1x1-rute og kan kun samhandle med objekter innenfor sin egen rute. Agenter kan
+  flytte en boks til en tilstøtende rute eller
+
+  direkte til en målrute med samme farge. En rute kan inneholde flere bokser og mål. Rutene identifiseres
+  ved sine sentrumskoordinater (f.eks. square[0.5, 0.5]). Handlinger formateres som: move(box_color, destination),
+  der box_color er boksenes farge og
+
+  destination er enten et mål med samme farge eller en tilstøtende rute. Målet ditt er å lage en handlingsplan
+  som instruerer
+
+  hver agent til å matche alle bokser med sine fargemerkede mål på mest mulig effektiv måte.
+
+
+  Følg disse reglene når du utarbeider handlingsplanen:
+
+  1. Én handling per agent: Tilordne kun én handling til hver agent om gangen. Det endelige svaret skal
+  imidlertid være en liste med handlingsplaner for flere trinn.
+
+  2. Unike agentnøkler: Bruk unike nøkler for hver agent i JSON-formatet for handlingsplanen. Nøkkelen
+  skal være agentens koordinater i formatet "Agent[x, y]".
+
+  3. Prioriter å matche bokser med mål: Prioriter alltid handlinger som matcher en boks med sitt mål fremfor
+  å flytte en boks til en tilstøtende rute.
+
+  4. Sekvensiell handlingsplanlegging: Hele det returnerte svaret skal være en liste med handlingsplaner
+  for flere trinn, ikke bare én trinnplan.
+
+  5. Tydelig formatering: Sørg for at handlingsplanen er tydelig formatert i JSON, med hver agents handling
+  spesifisert som et nøkkel-verdi-par.
+
+  6. Konfliktløsning: Sørg for at ingen to agenter får tildelt handlinger som vil komme i konflikt med
+  hverandre.
+
+  7. Optimaliser effektivitet: Tilstram deg å minimere antall flyttinger som kreves for å matche alle
+  bokser med sine mål.
+
+
+  Her er formatet for handlingsplanen din:
+
+  Oppgi det endelige svaret som en liste med handlingsplaner i JSON-format.
+
+  For eksempel:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}, {{...}}...]
+
+  ```
+
+  Ta bare med en agent i handlingsplanen hvis den har en oppgave å utføre i neste trinn.
+
+
+
+  De gjenværende boksene og agentene er: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Jeg står i square[{row}, {column}], jeg kan observere {items},
+  jeg kan utføre {actions}
+
+  '

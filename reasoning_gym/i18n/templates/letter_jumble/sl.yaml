@@ -1,0 +1,136 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Slovenian draft uses 'razurediti', which is not a standard Slovenian word.
+      The correct and natural term would be 'razmešati' or more accurately 'razšifrirati' or 'pravilno
+      sestaviti' in this context. 'Razurediti' appears to be a malformed or invented word, making the
+      instruction unnatural and potentially confusing. Additionally, 'oblika besed' (form of words) is
+      misleading — it should refer to preservation of sentence-level features like punctuation and capitalization,
+      not word forms. A better phrasing would be 'ohranjena je tudi oblika stavka (npr. ločila, velike
+      začetnice)'. Finally, 'pravilno sestavljene besede' is acceptable but could be clearer as 'pravilne
+      (izvirne) besede'. The back-translation shows minor differences in meaning, indicating a divergence
+      from the source.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Tvoja naloga je razvrstiti besede v povedi.
+
+
+      Črke v posamezni besedi so bile naključno premešane. Tvoja naloga je razvrstiti besede.
+
+
+      Vrstni red besed v povedi je ohranjen. Ohranjena je tudi oblika povedi (tj. ločila, velike začetnice,
+      novi odstavki itn.).
+
+
+      Tvoj odgovor naj bo poved z razvrščenimi besedami.
+
+
+      Razvrsti torej te besede: {words}
+
+      '
+    to: 'Tvoja naloga je razšifrirati premešane besede v povedi.
+
+
+      Črke v posamezni besedi so bile naključno premešane. Tvoja naloga je razšifrirati besede tako, da
+      jih sestaviš nazaj v prvotno obliko.
+
+
+      Vrstni red besed v povedi je ohranjen. Ohranjena je tudi oblika povedi (npr. ločila, velike začetnice,
+      novi odstavki itd.).
+
+
+      Tvoj odgovor naj bo poved s pravilno sestavljenimi besedami.
+
+
+      Razšifriraj torej te besede: {words}
+
+      '
+    reason: 'The Slovenian draft uses ''razvrstiti'' (to sort) instead of ''razmešati'' or ''razšifrirati''
+      (to unscramble), which changes the meaning. The back-translation confirms this mismatch: ''sort
+      the words'' does not convey ''unscramble''. The correct term should reflect restoring original words
+      from shuffled letters, not sorting. Additionally, ''razvrščenimi besedami'' (sorted words) is inaccurate;
+      it should be something like ''pravilno sestavljene besede'' (correctly formed words). The phrase
+      ''razvrsti torej te besede'' also incorrectly uses ''razvrsti'' instead of ''razmešaj'' or ''odšifriraj''.
+      This leads to a wrong understanding of the task.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Tvoja naloga je razšifrirati premešane besede v povedi.
+
+
+      Črke v posamezni besedi so bile naključno premešane. Tvoja naloga je razšifrirati besede tako, da
+      jih sestaviš nazaj v prvotno obliko.
+
+
+      Vrstni red besed v povedi je ohranjen. Ohranjena je tudi oblika povedi (npr. ločila, velike začetnice,
+      novi odstavki itd.).
+
+
+      Tvoj odgovor naj bo poved s pravilno sestavljenimi besedami.
+
+
+      Razšifriraj torej te besede: {words}
+
+      '
+    to: 'Tvoja naloga je razurediti premešane besede.
+
+
+      Črke v vsaki besedi so bile naključno premešane. Tvoja naloga je razurediti besede.
+
+
+      Vrstni red besed je ohranjen. Ohranjena je tudi oblika besed (npr. ločila, velike začetnice).
+
+
+      Tvoj odgovor naj bodo pravilno sestavljene besede v enakem vrstnem redu.
+
+
+      Razuredi torej te besede: {words}
+
+      '
+    reason: The English source contains a typo 'unsramble', which should be 'unscramble'. The Slovenian
+      draft uses 'razšifrirati', which means 'decipher' or 'decode', not 'unscramble'. While contextually
+      understandable, 'razšifrirati' is not the most accurate translation for 'unscramble' in this context—'razmešati'
+      or 'razurediti' would be more precise, though no perfect single word exists. However, the bigger
+      issue is that the Slovenian draft introduces 'sestaviš nazaj v prvotno obliko' (reconstruct into
+      original form), which adds detail not in the original, and uses 'poved' (sentence) throughout, while
+      the actual task only provides scrambled words separated by spaces, not necessarily forming a full
+      sentence. This could mislead the solver into expecting grammatical structure. Also, 'oblika povedi'
+      (sentence format) includes 'new paragraphs', but the task does not involve paragraph breaks. The
+      example 'lapha teba' is not a sentence, contradicting the use of 'poved'. Thus, the Slovenian over-specifies
+      context (sentence, punctuation, capitalization) not always present in the input, making it misleading.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Tvoja naloga je razurediti premešane besede.
+
+
+  Črke v vsaki besedi so bile naključno premešane. Tvoja naloga je razurediti besede.
+
+
+  Vrstni red besed je ohranjen. Ohranjena je tudi oblika besed (npr. ločila, velike začetnice).
+
+
+  Tvoj odgovor naj bodo pravilno sestavljene besede v enakem vrstnem redu.
+
+
+  Razuredi torej te besede: {words}
+
+  '

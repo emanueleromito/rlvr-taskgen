@@ -1,0 +1,133 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Dutch draft uses 'herordenen' and 'weer in de juiste volgorde te zetten' which
+      implies reordering words, but the English source is about unscrambling letters *within* words, not
+      reordering words. This creates a mismatch in task description. Additionally, 'de woorden in een
+      zin te herordenen' incorrectly suggests rearranging the order of words, while the original specifies
+      that *word order is preserved*. The Dutch should clarify that only the *letters within each word*
+      are scrambled, not the word order.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Jouw taak is om de woorden in een zin te ontrafelen.
+
+
+      De letters van elk woord in de zin kunnen willekeurig door elkaar gehusseld zijn. Jouw taak is om
+      de woorden te ontrafelen.
+
+
+      De volgorde van de woorden in de zin blijft behouden. Ook de stijl van de zin blijft behouden (d.w.z.
+      leestekens, hoofdletters, nieuwe regels, enz.).
+
+
+      Je uitkomst moet een zin zijn met de ontrafelde woorden.
+
+
+      Ontrafel nu deze woorden: {words}
+
+      '
+    to: 'Jouw taak is om de woorden in een zin te ontcijferen.
+
+
+      De letters van elk woord in de zin kunnen willekeurig door elkaar gehusseld zijn. Jouw taak is om
+      de woorden te ontcijferen.
+
+
+      De volgorde van de woorden in de zin blijft behouden. Ook de stijl van de zin blijft behouden (d.w.z.
+      leestekens, hoofdletters, nieuwe regels, enz.).
+
+
+      Je antwoord moet een zin zijn met de ontcijferde woorden.
+
+
+      Ontcijfer nu deze woorden: {words}
+
+      '
+    reason: '"ontrafelen" is not a standard Dutch word and sounds unnatural; the correct and more natural
+      term would be "ontcijferen" or "herstellen" in this context. While the back-translation conveys
+      a similar meaning, ''ontrafelen'' is not commonly used for unscrambling letters in words, making
+      it confusing and unidiomatic. Additionally, ''je uitkomst'' is slightly unnatural; ''je antwoord''
+      or ''de uitvoer'' would be more appropriate in an instructional context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Jouw taak is om de woorden in een zin te ontcijferen.
+
+
+      De letters van elk woord in de zin kunnen willekeurig door elkaar gehusseld zijn. Jouw taak is om
+      de woorden te ontcijferen.
+
+
+      De volgorde van de woorden in de zin blijft behouden. Ook de stijl van de zin blijft behouden (d.w.z.
+      leestekens, hoofdletters, nieuwe regels, enz.).
+
+
+      Je antwoord moet een zin zijn met de ontcijferde woorden.
+
+
+      Ontcijfer nu deze woorden: {words}
+
+      '
+    to: 'Jouw taak is om de woorden in een zin te herordenen.
+
+
+      De letters van elk woord in de zin kunnen willekeurig door elkaar zijn geschud. Jouw taak is om
+      de letters van elk woord weer in de juiste volgorde te zetten.
+
+
+      De volgorde van de woorden in de zin blijft behouden. Ook de stijl van de zin blijft behouden (d.w.z.
+      leestekens, hoofdletters, nieuwe regels, enz.).
+
+
+      Je antwoord moet een zin zijn met de woorden in de juiste lettervolgorde.
+
+
+      Zet nu deze woorden weer in de juiste volgorde: {words}
+
+      '
+    reason: 'The Dutch word ''ontcijferen'' means ''to decipher'' or ''to decode'', which implies breaking
+      a code or cipher, not unscrambling letters within words. The correct term should be ''ontwarren''
+      or ''herordenen'' or ''losmaken'' in the context of unscrambling shuffled letters. The instruction
+      is therefore misleading: it changes the task from unscrambling letters in words to ''deciphering'',
+      which is a different cognitive task. Additionally, ''gehusseld'' is colloquial and less standard;
+      ''door elkaar gehusseld'' is acceptable but ''willekeurig herschikt'' would be more precise and
+      natural in instructional language. The back-translation confirms the meaning drift: ''decipher''
+      does not match ''unscramble''.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Jouw taak is om de woorden in een zin te herordenen.
+
+
+  De letters van elk woord in de zin kunnen willekeurig door elkaar zijn geschud. Jouw taak is om de letters
+  van elk woord weer in de juiste volgorde te zetten.
+
+
+  De volgorde van de woorden in de zin blijft behouden. Ook de stijl van de zin blijft behouden (d.w.z.
+  leestekens, hoofdletters, nieuwe regels, enz.).
+
+
+  Je antwoord moet een zin zijn met de woorden in de juiste lettervolgorde.
+
+
+  Zet nu deze woorden weer in de juiste volgorde: {words}
+
+  '

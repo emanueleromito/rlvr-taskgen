@@ -1,0 +1,91 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'Erantzuna 3 zifra esanguratsura biribildu' incorrectly translates 'correct
+      to 3 significant figures' as rounding to 3 significant digits, but the original does not instruct
+      the solver to round, only to provide the answer correct to 3 significant figures. 'biribildu' (round)
+      adds an instruction not present in the source. Also, 'Erantzunean hamartar puntu bat erabili behar
+      da' is redundant and awkward, since scientific 'e' notation already implies a decimal point; the
+      source only requires that the answer uses a decimal point, which is already covered by the example
+      and the 'e' notation. The added sentence sounds unnatural and overly prescriptive. Furthermore,
+      the back-translation shows an addition ('must use exactly one decimal point') not in the original.
+      The examples are grammatically correct but inherit the same issues.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Zure zeregina zenbaki baten berreketa kalkulatzea da.
+
+
+      Kalkulatu {base}^{exponent}. Erantzuna 3 zifra esanguratsutara zehaztu.
+
+      Erantzuna notazio zientifikoan eman, ''e'' notazioa erabiliz (adibidez, 1.23e+4).
+
+      Erantzunean koma hamartarra erabili behar dela gogoratu.
+
+      '
+    to: 'Zure zeregina zenbaki baten berreketa kalkulatzea da.
+
+
+      Kalkulatu {base}^{exponent}. Erantzuna 3 zifra esanguratsutara zehaztu eta notazio zientifikoan
+      eman, ''e'' notazioa erabiliz (adibidez, 1.23e+4).
+
+      '
+    reason: The Basque draft adds an extra sentence 'Erantzunean koma hamartarra erabili behar dela gogoratu.'
+      (Remember that you must use a decimal point in the answer) which is not present in the English source
+      and unnecessarily repeats information already implied by the example and the scientific notation
+      instruction. This addition could mislead or over-clarify beyond the source, altering the task's
+      fidelity. Additionally, the back-translation shows a shift in tense ('was to calculate') not present
+      in the original, suggesting a slight mismatch in tone. While the Basque is grammatical and mostly
+      natural, the added sentence makes it not fully equivalent to the source.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Zure zeregina zenbaki baten berreketa kalkulatzea da.
+
+
+      Kalkulatu {base}^{exponent}. Erantzuna 3 zifra esanguratsutara zehaztu eta notazio zientifikoan
+      eman, ''e'' notazioa erabiliz (adibidez, 1.23e+4).
+
+      '
+    to: 'Zure zeregina zenbaki baten berreketa kalkulatzea da.
+
+
+      Kalkulatu {base}^{exponent}. Erantzuna 3 zifra esanguratsura biribildu eta notazio zientifikoan
+      eman, ''e'' notazioa erabiliz (adibidez, 1.23e+4). Erantzunean hamartar puntu bat erabili behar
+      da.
+
+      '
+    reason: The Basque draft says '0. Erantzuna 3 zifra esanguratsutara zehaztu' which back-translates
+      to specifying the answer to 3 significant digits, but the original English requires the answer in
+      scientific notation with 3 significant figures. The phrase 'zehaztu' (specify) does not clearly
+      convey the requirement to round or format the result to exactly 3 significant figures. Additionally,
+      '3 zifra esanguratsutara zehaztu' is not standard phrasing; '3 zifra esanguratsu' would be better.
+      The instruction should explicitly state that the answer must use a decimal point, which it currently
+      does not, as required in the task description.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Zure zeregina zenbaki baten berreketa kalkulatzea da.
+
+
+  Kalkulatu {base}^{exponent}. Erantzuna 3 zifra esanguratsura biribildu eta notazio zientifikoan eman,
+  ''e'' notazioa erabiliz (adibidez, 1.23e+4). Erantzunean hamartar puntu bat erabili behar da.
+
+  '

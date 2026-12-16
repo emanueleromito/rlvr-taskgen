@@ -1,0 +1,158 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    colleagues_templates[0]: 'The Bulgarian draft says ''Хората в кръга около {male_name} нямат други
+      колеги освен Матилда'', which back-translates to ''The people in the circle around {male_name} have
+      no other colleagues except Matilda''. This incorrectly implies that Matilda is the only colleague
+      they have besides themselves, but the English original states that Matilda is an *additional* colleague:
+      ''with the only exception of Matilda'' means she is *extra*, not the *only one*. The correct meaning
+      should be that these people have no colleagues outside the group *except for* Matilda, i.e., Matilda
+      is an exception to the closed group. The Bulgarian formulation reverses the logic: it makes Matilda
+      the sole colleague, rather than an additional one. This changes the logical structure of the riddle
+      and would lead to an incorrect answer.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colleagues_templates[0], friends_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[1]
+    from: '{female_name} има {num_sisters, plural, one {# сестра} other {# сестри}} и освен това има {num_brothers,
+      plural, one {# брат} other {# братя}}. Колко сестри има братът на {male_name}?'
+    to: '{female_name} има {num_sisters, plural, one {# сестра} other {# сестри}} и {num_brothers, plural,
+      one {# брат} other {# братя}}. {male_name} е един от братята на {female_name}. Колко сестри има
+      братът на {male_name}?'
+    reason: The Bulgarian draft says '{female_name} has ...', but the English source starts with '{female_name}
+      has {num_sisters} sisters...', while the question is about '{male_name}’s brother'. The Bulgarian
+      version does not introduce {male_name} earlier, making the sudden appearance of '{male_name}' in
+      the question confusing. The logic is preserved only if {male_name} is assumed to be one of the brothers
+      mentioned earlier — but in this template, {male_name} is unrelated to {female_name}'s family. This
+      creates ambiguity and potential misinterpretation. The name {male_name} appears without prior context,
+      which breaks coherence.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: friends_templates[0]
+    from: '{female_name} има {num_male, plural, one {# приятел} other {# приятели мъже}} и освен това
+      има {num_female, plural, one {# приятелка} other {# приятелки}}. Всички те са приятели помежду си
+      и нямат други приятели освен споменатите. Колко приятелки има {male_name}, който е приятел на {female_name}?'
+    to: '{female_name} има {num_male, plural, one {# мъжки приятел} other {# мъжки приятели}} и освен
+      това има {num_female, plural, one {# приятелка} other {# приятелки}}. Всички те са приятели помежду
+      си и нямат други приятели освен споменатите. Ако {male_name} е един от мъжките приятели на {female_name},
+      колко приятелки има той?'
+    reason: The phrase '{num_male, plural, one {# приятел} other {# приятели мъже}}' is unnatural. In
+      Bulgarian, 'мъже' should not be appended after 'приятели' in plural; instead, 'мъжки приятели' or
+      'мъже приятели' (less common) would be more natural. However, 'приятели мъже' is ungrammatical word
+      order. Correct would be 'мъжки приятели'. Also, 'който е приятел на {female_name}' refers to {male_name},
+      but the English specifies that {male_name} is one of the male friends — the Bulgarian lacks this
+      specificity and could refer to any male friend. The example sentence uses 'William, който е приятел
+      на Mary' — this is grammatically correct but does not guarantee he is one of the previously mentioned
+      male friends, which is required for logical consistency.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colleagues_templates[0]
+    from: '{female_name} има {num_male_colleagues_alice_circle, plural, one {# колега} other {# колеги
+      мъже}} и освен това има {num_female_colleagues_alice_circle, plural, one {# колежка} other {# колежки}}.
+      Това са всички колеги на {female_name}. Всички споменати лица около {female_name} са колеги помежду
+      си. {male_name} има общо {num_male_colleagues_bob_circle, plural, one {# колега} other {# колеги
+      мъже}} и {num_female_colleagues_bob_circle, plural, one {# колежка} other {# колежки}}. Всички споменати
+      лица около {male_name} са колеги помежду си. Хората от кръга около {male_name} нямат други колеги
+      освен споменатите – с единственото изключение на Матилда. Тя е колежка на {male_name} и също така
+      е колежка на {female_name}, като е част от нейния кръг. Всички споменати лица нямат колеги извън
+      вече описаната група. Колко колежки има Матилда?'
+    to: '{female_name} има {num_male_colleagues_alice_circle, plural, one {# мъжки колега} other {# мъжки
+      колеги}} и освен това има {num_female_colleagues_alice_circle, plural, one {# колежка} other {#
+      колежки}}. Това са всички колеги на {female_name}. Всички споменати лица около {female_name} са
+      колеги помежду си. {male_name} има общо {num_male_colleagues_bob_circle, plural, one {# мъжки колега}
+      other {# мъжки колеги}} и {num_female_colleagues_bob_circle, plural, one {# колежка} other {# колежки}}.
+      Всички споменати лица около {male_name} са колеги помежду си. Единствената колежка, която не е част
+      от кръга на {male_name}, но е колежка и на него, и на {female_name}, е Матилда. Всички споменати
+      лица нямат други колеги освен описаните. Колко колежки има Матилда?'
+    reason: 'The phrase ''{num_male_colleagues_alice_circle, plural, one {# колега} other {# колеги мъже}}''
+      has the same issue: ''колеги мъже'' is incorrect word order. It should be ''мъже колеги'' or preferably
+      ''мъжки колеги''. Additionally, the phrase ''Хората от кръга около {male_name} нямат други колеги
+      освен споменатите – с единственото изключение на Матилда'' implies that Matilda is an exception
+      to the ''no other colleagues'' rule, but the structure is ambiguous. The back-translation shows
+      clarity, but in Bulgarian, the referent of ''споменатите'' is unclear — does it include Matilda
+      or not? Also, ''част от нейния кръг'' refers to {female_name}''s circle, but earlier it was stated
+      that Matilda is part of {female_name}''s circle — this is logically correct, but the phrasing ''като
+      е част от нейния кръг'' may be interpreted as new information rather than a restatement, potentially
+      confusing. The overall logic is complex, and the Bulgarian phrasing risks misinterpretation due
+      to unnatural collocations and ambiguous pronouns.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: siblings_templates[1]
+    from: '{female_name} има {num_sisters, plural, one {# сестра} other {# сестри}} и {num_brothers, plural,
+      one {# брат} other {# братя}}. {male_name} е един от братята на {female_name}. Колко сестри има
+      братът на {male_name}?'
+    to: '{female_name} има {num_sisters, plural, one {# сестра} other {# сестри}} и освен това има {num_brothers,
+      plural, one {# брат} other {# братя}}. Колко сестри има братът на {male_name}?'
+    reason: 'The Bulgarian draft adds information not present in the English source: ''{male_name} е един
+      от братята на {female_name}'' explicitly states that {male_name} is one of {female_name}''s brothers,
+      but the original English does not state this. This changes the logic of the riddle — in the original,
+      {male_name}''s brother is being asked about, and {male_name} could be unrelated to {female_name},
+      but in the Bulgarian version, {male_name} is now a brother of {female_name}, which alters the family
+      structure and potentially the answer. Therefore, the meaning is not preserved.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colleagues_templates[0]
+    from: '{female_name} има {num_male_colleagues_alice_circle, plural, one {# мъжки колега} other {#
+      мъжки колеги}} и освен това има {num_female_colleagues_alice_circle, plural, one {# колежка} other
+      {# колежки}}. Това са всички колеги на {female_name}. Всички споменати лица около {female_name}
+      са колеги помежду си. {male_name} има общо {num_male_colleagues_bob_circle, plural, one {# мъжки
+      колега} other {# мъжки колеги}} и {num_female_colleagues_bob_circle, plural, one {# колежка} other
+      {# колежки}}. Всички споменати лица около {male_name} са колеги помежду си. Единствената колежка,
+      която не е част от кръга на {male_name}, но е колежка и на него, и на {female_name}, е Матилда.
+      Всички споменати лица нямат други колеги освен описаните. Колко колежки има Матилда?'
+    to: '{female_name} има {num_male_colleagues_alice_circle, plural, one {# мъжки колега} other {# мъжки
+      колеги}} и освен това има {num_female_colleagues_alice_circle, plural, one {# колежка} other {#
+      колежки}}. Това са всички колеги на {female_name}. Всички споменати лица около {female_name} са
+      колеги помежду си. {male_name} има общо {num_male_colleagues_bob_circle, plural, one {# мъжки колега}
+      other {# мъжки колеги}} и {num_female_colleagues_bob_circle, plural, one {# колежка} other {# колежки}}.
+      Всички споменати лица около {male_name} са колеги помежду си. Хората в кръга около {male_name} нямат
+      други колеги освен Матилда. Тя е колежка на {male_name} и също така е колежка на {female_name},
+      като част от кръга на {female_name}. Всички споменати лица нямат други колеги освен описаните. Колко
+      колежки има Матилда?'
+    reason: The phrase 'Единствената колежка, която не е част от кръга на {male_name}, но е колежка и
+      на него, и на {female_name}, е Матилда' incorrectly implies that Matilda is the only female colleague
+      outside {male_name}'s circle who is connected to both, but the original English does not state she
+      is the *only* such colleague — it just introduces her as one. The use of 'единствената' (the only)
+      adds a uniqueness constraint not present in the source, changing the logical interpretation. This
+      makes the instruction different from the original.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+siblings_templates:
+- '{female_name} има {num_brothers, plural, one {# брат} other {# братя}} и освен това има {num_sisters,
+  plural, one {# сестра} other {# сестри}}. Колко сестри има братът на {female_name}?'
+- '{female_name} има {num_sisters, plural, one {# сестра} other {# сестри}} и освен това има {num_brothers,
+  plural, one {# брат} other {# братя}}. Колко сестри има братът на {male_name}?'
+friends_templates:
+- '{female_name} има {num_male, plural, one {# мъжки приятел} other {# мъжки приятели}} и освен това има
+  {num_female, plural, one {# приятелка} other {# приятелки}}. Всички те са приятели помежду си и нямат
+  други приятели освен споменатите. Ако {male_name} е един от мъжките приятели на {female_name}, колко
+  приятелки има той?'
+colleagues_templates:
+- '{female_name} има {num_male_colleagues_alice_circle, plural, one {# мъжки колега} other {# мъжки колеги}}
+  и освен това има {num_female_colleagues_alice_circle, plural, one {# колежка} other {# колежки}}. Това
+  са всички колеги на {female_name}. Всички споменати лица около {female_name} са колеги помежду си. {male_name}
+  има общо {num_male_colleagues_bob_circle, plural, one {# мъжки колега} other {# мъжки колеги}} и {num_female_colleagues_bob_circle,
+  plural, one {# колежка} other {# колежки}}. Всички споменати лица около {male_name} са колеги помежду
+  си. Хората в кръга около {male_name} нямат други колеги освен Матилда. Тя е колежка на {male_name} и
+  също така е колежка на {female_name}, като част от кръга на {female_name}. Всички споменати лица нямат
+  други колеги освен описаните. Колко колежки има Матилда?'

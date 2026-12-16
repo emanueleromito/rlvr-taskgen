@@ -1,0 +1,137 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: button_template, question_templates[0], state_any, state_green.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Tá cnaipí, solas agus uimhir os do chomhair. Athraíonn an solas idir dearg agus glas gach uair
+      a bhrúann tú cnaipe. Déanann gach cnaipe oibríocht mhatamaiticiúil ar an uimhir, ach féadfaidh an
+      oibríocht sin a bheith ag brath ar staid an tsolais.
+
+      Caithfidh tú an t-ordú gearr ceart de chnaipí a bhrú chun an luach sprioc a bhaint amach. Ba chóir
+      duit do fhreagra a thabhairt mar shraith cnaipí atá scartha le ''→'', mar shampla: A → B → C
+
+
+      Tús: {initial_value} ({initial_state})
+
+      Spríoc: {target_value}
+
+      Cnaipí:
+
+      {buttons}'
+    to: 'Tá cnaipí, solas agus uimhir os do chomhair. Athraíonn an solas idir dearg agus uaine gach uair
+      a bhrúann tú cnaipe. Déanann gach cnaipe oibríocht mhatamaiticiúil ar an uimhir, ach féadfaidh an
+      oibríocht sin a bheith ag brath ar staid an tsolais.
+
+      Caithfidh tú an t-ordú gearr ceart de chnaipí a bhrú chun an luach sprioc a bhaint amach. Ba chóir
+      duit do fhreagra a thabhairt mar shraith cnaipí atá scartha le ''→'', mar shampla: A → B → C
+
+
+      Tús: {initial_value} ({initial_state})
+
+      Spríoc: {target_value}
+
+      Cnaipí:
+
+      {buttons}'
+    reason: '"glas" is used for green, but in Irish "glas" typically means blue or grey, not the colour
+      green. The correct word for green in Irish is "uaine", so using "glas" here creates a wrong meaning
+      and could mislead the solver about the actual colour. The back-translation confirms the intended
+      meaning is ''green'', so the Irish should use "uaine" to match accurately.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: button_template
+    from: '{name}: {operation} {value} (nuair a bhíonn an solas {state})'
+    to: '{name}: {operation} {value} (ní oibríonn ach nuair a bhíonn an solas {state})'
+    reason: The phrase "nuair a bhíonn an solas {state}" is grammatically correct, but "nuair a bhíonn"
+      implies a general or habitual condition ("whenever the light is") rather than a conditional requirement
+      ("only when"). A more accurate phrasing for a condition of operation would be "nach oibríonn ach
+      nuair a bhíonn" or similar. As it stands, it's weak on precision for the logic of the puzzle. Also,
+      if {state} is "ar bith", then "nuair a bhíonn an solas ar bith" is ungrammatical and nonsensical—"ar
+      bith" means "any", but literally "when the light is any" doesn't work. This fails in the example
+      context.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_green
+    from: glas
+    to: uaine
+    reason: The Irish word "glas" is used, but it does not correctly translate "green" in this context.
+      As explained, "glas" means blue/grey in Irish; the correct translation for "green" is "uaine". This
+      creates a semantic error that affects the puzzle logic.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_any
+    from: ar bith
+    to: i staid ar bith
+    reason: '"ar bith" means "any" in the sense of "at all", but in the context "when the light is any"
+      (nuair a bhíonn an solas ar bith), it produces nonsense. A better translation would be "i staid
+      ar bith" (in any state) or "gan ábhair" is not used, but "ar bith" alone after "an solas" is incorrect.
+      The phrase fails grammatically and logically in context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: button_template
+    from: '{name}: {operation} {value} (ní oibríonn ach nuair a bhíonn an solas {state})'
+    to: '{name}: {operation} {value} (oibríonn nuair a bhíonn an solas {state})'
+    reason: '"ní oibríonn ach nuair a bhíonn an solas {state}" implies the button does NOT work when the
+      light is in that state, which reverses the intended meaning. It should express that the button works
+      WHEN the light is in that state, not that it fails to work. The correct phrasing should be something
+      like "oibríonn nuair a bhíonn an solas {state}" or "aonmhachaireacht: nuair a bhíonn an solas {state}".'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: state_any
+    from: i staid ar bith
+    to: i ngach staid
+    reason: '"i staid ar bith" is grammatically correct but too vague and potentially misleading in context.
+      The phrase should clearly convey that the button works in any light state, not just "in any state"
+      abstractly. A better, more precise match for "any" in this technical context would be "i gcónaí"
+      or "i ngach staid", but given the need for consistency and clarity, "i staid ar bith" may be acceptable
+      if paired with correct verb phrasing. However, combined with the error in button_template, it fails
+      to clearly express the conditional. The main issue is in button_template, but "i staid ar bith"
+      is suboptimal.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Tá cnaipí, solas agus uimhir os do chomhair. Athraíonn an solas idir dearg agus uaine gach uair a bhrúann
+  tú cnaipe. Déanann gach cnaipe oibríocht mhatamaiticiúil ar an uimhir, ach féadfaidh an oibríocht sin
+  a bheith ag brath ar staid an tsolais.
+
+  Caithfidh tú an t-ordú gearr ceart de chnaipí a bhrú chun an luach sprioc a bhaint amach. Ba chóir duit
+  do fhreagra a thabhairt mar shraith cnaipí atá scartha le ''→'', mar shampla: A → B → C
+
+
+  Tús: {initial_value} ({initial_state})
+
+  Spríoc: {target_value}
+
+  Cnaipí:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (oibríonn nuair a bhíonn an solas {state})'
+operation_add: Cuir
+operation_subtract: Tóg
+operation_multiply: Iolraigh
+state_red: dearg
+state_green: uaine
+state_any: i ngach staid

@@ -1,0 +1,103 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[3], question_templates[4], question_templates[5],
+    question_templates[6], question_templates[7], question_templates[8], question_templates[9].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[3]
+    from: Et møde begyndte kl. {start} og sluttede kl. {end}. Hvor længe varede mødet? Svar i {format}.
+    to: Et møde startede {start} og sluttede {end}. Hvor længe varede mødet? Svar i {format}.
+    reason: '''kl.'' is incorrect when {start} and {end} may be full dates or date-times; ''kl.'' implies
+      time-of-day only, but {start} could be ''2282-01-29 (Sunday)'' or ''Sat Dec 22 2677'', making ''begyndte
+      kl. {start}'' ungrammatical and misleading'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[4]
+    from: En systemhandling startede kl. {start} og blev afsluttet kl. {end}. Hvad var varigheden af handlingen?
+      Svar i {format}.
+    to: En systemhandling startede {start} og blev afsluttet {end}. Hvad var varigheden af handlingen?
+      Svar i {format}.
+    reason: '''kl.'' is incorrect for the same reason as in [3]; {start} and {end} may be dates or date-times,
+      not just times, so ''kl.'' forces an interpretation that does not fit all cases'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[5]
+    from: En databaseforespørgsel startede kl. {start} og sluttede kl. {end}. Hvor lang tid tog forespørgslen?
+      Svar i {format}.
+    to: En databaseforespørgsel startede {start} og sluttede {end}. Hvor lang tid tog forespørgslen? Svar
+      i {format}.
+    reason: '''kl.'' is incorrect for the same reason as in [3] and [4]; it assumes {start} and {end}
+      are times of day, but they may be full dates or date-times'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[6]
+    from: Et fly afgik kl. {start} og ankom kl. {end}. Hvor lang var flyveturen? Svar i {format}.
+    to: Et fly afgik {start} og ankom {end}. Hvor lang var flyveturen? Svar i {format}.
+    reason: '''kl.'' is incorrect for the same reason; ''afgik kl. {start}'' is ungrammatical when {start}
+      is a full date like ''2282-01-29 (Sunday)'''
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[7]
+    from: En videohenvendelse startede kl. {start} og sluttede kl. {end}. Hvor længe varede opkaldet?
+      Svar i {format}.
+    to: Et videoopkald startede {start} og sluttede {end}. Hvor længe varede opkaldet? Svar i {format}.
+    reason: '''videohenvendelse'' is not a standard term for ''video call''; the correct and common term
+      is ''videoopkald''; also ''kl.'' is incorrect when {start} is not a time-of-day'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[8]
+    from: En systemsikkerhedskopi startede kl. {start} og blev afsluttet kl. {end}. Hvad var den samlede
+      varighed af sikkerhedskopien? Svar i {format}.
+    to: En systembackup startede {start} og blev afsluttet {end}. Hvad var den samlede varighed af backupen?
+      Svar i {format}.
+    reason: '''systemsikkerhedskopi'' is awkward and not standard; the correct term is ''systembackup''
+      or ''sikkerhedskopi af systemet''; also ''kl.'' is incorrect when {start} is a full date or date-time'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[9]
+    from: En konferenceopkald begyndte kl. {start} og sluttede kl. {end}. Hvor længe varede konferencen?
+      Svar i {format}.
+    to: Et konferenceopkald begyndte {start} og sluttede {end}. Hvor længe varede konferencen? Svar i
+      {format}.
+    reason: '''konferenceopkald'' is acceptable but ''kl.'' is incorrect when {start} is a full date or
+      date-time; also ''konferenceopkald'' as a compound may be less clear than ''et konferenceopkald''
+      or ''en konferenceopkaldssession'', but the main issue is ''kl.'' misuse'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- Hvad er varigheden mellem {start} og {end}? Angiv svaret i {format}.
+- Beregn tidsforskellen mellem {start} og {end}. Udtryk resultatet i {format}.
+- Hvor lang tid gik der fra {start} til {end}? Giv dit svar i {format}.
+- Et møde startede {start} og sluttede {end}. Hvor længe varede mødet? Svar i {format}.
+- En systemhandling startede {start} og blev afsluttet {end}. Hvad var varigheden af handlingen? Svar
+  i {format}.
+- En databaseforespørgsel startede {start} og sluttede {end}. Hvor lang tid tog forespørgslen? Svar i
+  {format}.
+- Et fly afgik {start} og ankom {end}. Hvor lang var flyveturen? Svar i {format}.
+- Et videoopkald startede {start} og sluttede {end}. Hvor længe varede opkaldet? Svar i {format}.
+- En systembackup startede {start} og blev afsluttet {end}. Hvad var den samlede varighed af backupen?
+  Svar i {format}.
+- Et konferenceopkald begyndte {start} og sluttede {end}. Hvor længe varede konferencen? Svar i {format}.

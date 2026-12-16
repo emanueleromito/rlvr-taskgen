@@ -1,0 +1,144 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    colleagues_templates[0]: The phrase 'fazendo parte do grupo de colegas de {female_name}' implies Matilda
+      is part of {female_name}'s circle, but the original English specifies that Matilda is a colleague
+      of {female_name} and part of her circle, which is correctly captured; however, the Portuguese sentence
+      structure creates ambiguity about whether Matilda is included in the initial count of {female_name}'s
+      colleagues. The original logic requires that Matilda is an additional colleague not counted in the
+      initial numbers, but the current phrasing does not clearly exclude her from the initial count. This
+      could mislead the solver about the group composition, altering the intended logic of the riddle.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: colleagues_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: siblings_templates[1]
+    from: '{female_name} tem {num_sisters, plural, one {# irmã} other {# irmãs}} e também tem {num_brothers,
+      plural, one {# irmão} other {# irmãos}}. Quantas irmãs tem o irmão de {male_name}?'
+    to: '{female_name} tem {num_sisters, plural, one {# irmã} other {# irmãs}} e também tem {num_brothers,
+      plural, one {# irmão} other {# irmãos}}. {male_name} não é irmão nem irmã de {female_name}. Quantas
+      irmãs tem o irmão de {male_name}?'
+    reason: 'The question asks about {male_name}''s brother, but the initial statement is about {female_name}''s
+      siblings. The Portuguese draft does not clarify that {male_name} is unrelated to {female_name},
+      which could mislead the solver into thinking they are siblings. This changes the logic: the brother
+      of {male_name} is not necessarily in the same family as {female_name}, but the phrasing may cause
+      confusion because the setup introduces {female_name}''s family only. The English original keeps
+      the two characters distinct without implying connection, but the Portuguese version lacks disambiguation,
+      potentially altering the intended reasoning path.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colleagues_templates[0]
+    from: '{female_name} tem {num_male_colleagues_alice_circle, plural, one {# colega homem} other {#
+      colegas homens}} e também tem {num_female_colleagues_alice_circle, plural, one {# colega mulher}
+      other {# colegas mulheres}}. Estes são todos os colegas que {female_name} tem. Todas as pessoas
+      mencionadas ao redor de {female_name} são colegas umas das outras. {male_name} tem {num_male_colleagues_bob_circle,
+      plural, one {# colega homem} other {# colegas homens}} e {num_female_colleagues_bob_circle, plural,
+      one {# colega mulher} other {# colegas mulheres}} no total. Todas as pessoas mencionadas ao redor
+      de {male_name} são colegas umas das outras. As pessoas no círculo ao redor de {male_name} não têm
+      outros colegas além destes — com exceção de Matilda. Ela é colega de {male_name} e também é colega
+      de {female_name}, fazendo parte do círculo de {female_name}. Todas as pessoas mencionadas não têm
+      colegas além do grupo já descrito. Quantas colegas mulheres tem Matilda?'
+    to: '{female_name} tem {num_male_colleagues_alice_circle, plural, one {# colega masculino} other {#
+      colegas masculinos}} e também tem {num_female_colleagues_alice_circle, plural, one {# colega feminina}
+      other {# colegas femininas}}. Estes são todos os colegas que {female_name} tem. Todas as pessoas
+      mencionadas no círculo de {female_name} são colegas umas das outras. {male_name} tem {num_male_colleagues_bob_circle,
+      plural, one {# colega masculino} other {# colegas masculinos}} e {num_female_colleagues_bob_circle,
+      plural, one {# colega feminina} other {# colegas femininas}} no total. Todas as pessoas mencionadas
+      no círculo de {male_name} são colegas umas das outras. As pessoas no círculo de {male_name} não
+      têm outros colegas além destes — com exceção de Matilda. Ela é colega de {male_name} e também é
+      colega de {female_name}, fazendo parte do círculo de {female_name}. Todas as pessoas mencionadas
+      não têm colegas além do grupo já descrito. Quantas colegas femininas tem Matilda?'
+    reason: The phrase 'colegas homens' and 'colegas mulheres' is awkward and unnatural in Portuguese.
+      The more natural and common phrasing would be 'colegas masculinos' and 'colegas femininos'. Additionally,
+      'colegas homens' sounds like it's emphasizing the man/woman aspect rather than gender in a professional
+      context, which is less idiomatic. This affects register and naturalness, making it sound non-native.
+      Also, 'ao redor de' is used twice; while not incorrect, 'no círculo ao redor de' is redundant if
+      'círculo' already implies a group around someone. However, the main issue is the unnatural noun
+      phrases for gendered colleagues.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: siblings_templates[1]
+    from: '{female_name} tem {num_sisters, plural, one {# irmã} other {# irmãs}} e também tem {num_brothers,
+      plural, one {# irmão} other {# irmãos}}. {male_name} não é irmão nem irmã de {female_name}. Quantas
+      irmãs tem o irmão de {male_name}?'
+    to: '{female_name} tem {num_sisters, plural, one {# irmã} other {# irmãs}} e também tem {num_brothers,
+      plural, one {# irmão} other {# irmãos}}. Quantas irmãs tem o irmão de {male_name}?'
+    reason: 'The Portuguese draft adds information not present in the English source: the sentence ''{male_name}
+      não é irmão nem irmã de {female_name}'' explicitly states that the two people are unrelated, but
+      this fact is not mentioned in the English version. This changes the logic of the riddle, as the
+      relationship (or lack thereof) between {male_name} and {female_name} is part of the puzzle''s reasoning
+      and should not be revealed upfront. Therefore, the meaning is altered, making the prompt misleading
+      compared to the original.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: colleagues_templates[0]
+    from: '{female_name} tem {num_male_colleagues_alice_circle, plural, one {# colega masculino} other
+      {# colegas masculinos}} e também tem {num_female_colleagues_alice_circle, plural, one {# colega
+      feminina} other {# colegas femininas}}. Estes são todos os colegas que {female_name} tem. Todas
+      as pessoas mencionadas no círculo de {female_name} são colegas umas das outras. {male_name} tem
+      {num_male_colleagues_bob_circle, plural, one {# colega masculino} other {# colegas masculinos}}
+      e {num_female_colleagues_bob_circle, plural, one {# colega feminina} other {# colegas femininas}}
+      no total. Todas as pessoas mencionadas no círculo de {male_name} são colegas umas das outras. As
+      pessoas no círculo de {male_name} não têm outros colegas além destes — com exceção de Matilda. Ela
+      é colega de {male_name} e também é colega de {female_name}, fazendo parte do círculo de {female_name}.
+      Todas as pessoas mencionadas não têm colegas além do grupo já descrito. Quantas colegas femininas
+      tem Matilda?'
+    to: '{female_name} tem {num_male_colleagues_alice_circle, plural, one {# colega masculino} other {#
+      colegas masculinos}} e também tem {num_female_colleagues_alice_circle, plural, one {# colega feminina}
+      other {# colegas femininas}}. Estes são todos os colegas que {female_name} tem. Todas as pessoas
+      mencionadas em torno de {female_name} são colegas umas das outras. {male_name} tem {num_male_colleagues_bob_circle,
+      plural, one {# colega masculino} other {# colegas masculinos}} e {num_female_colleagues_bob_circle,
+      plural, one {# colega feminina} other {# colegas femininas}} no total. Todas as pessoas mencionadas
+      em torno de {male_name} são colegas umas das outras. As pessoas em torno de {male_name} não têm
+      outros colegas além destes — com exceção de Matilda. Ela é colega de {male_name} e também é colega
+      de {female_name}, fazendo parte do grupo de colegas de {female_name}. Todas as pessoas mencionadas
+      não têm colegas além do grupo já descrito. Quantas colegas femininas tem Matilda?'
+    reason: The phrase 'As pessoas mencionadas no círculo de {female_name}' uses 'círculo', which does
+      not appear in the English source and introduces an ambiguous metaphor ('circle') not present originally.
+      The English text refers to 'these are all colleagues that {female_name} has' and 'all these mentioned
+      persons around {female_name}', where 'around' is used loosely, not as a defined group called 'circle'.
+      Using 'círculo' in Portuguese creates a potentially misleading technical or social term not in the
+      original. Additionally, 'fazendo parte do círculo de {female_name}' again relies on this invented
+      term. This rephrasing risks distorting the intended logical setup by introducing an undefined grouping
+      concept. The expression should reflect 'the people mentioned' without adding structural terms like
+      'círculo'.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+siblings_templates:
+- '{female_name} tem {num_brothers, plural, one {# irmão} other {# irmãos}} e também tem {num_sisters,
+  plural, one {# irmã} other {# irmãs}}. Quantas irmãs tem o irmão de {female_name}?'
+- '{female_name} tem {num_sisters, plural, one {# irmã} other {# irmãs}} e também tem {num_brothers, plural,
+  one {# irmão} other {# irmãos}}. Quantas irmãs tem o irmão de {male_name}?'
+friends_templates:
+- '{female_name} tem {num_male, plural, one {# amigo} other {# amigos}} e também tem {num_female, plural,
+  one {# amiga} other {# amigas}}. Todos são amigos uns dos outros e não têm outros amigos além destes.
+  Quantas amigas tem {male_name}, um amigo de {female_name}?'
+colleagues_templates:
+- '{female_name} tem {num_male_colleagues_alice_circle, plural, one {# colega masculino} other {# colegas
+  masculinos}} e também tem {num_female_colleagues_alice_circle, plural, one {# colega feminina} other
+  {# colegas femininas}}. Estes são todos os colegas que {female_name} tem. Todas as pessoas mencionadas
+  em torno de {female_name} são colegas umas das outras. {male_name} tem {num_male_colleagues_bob_circle,
+  plural, one {# colega masculino} other {# colegas masculinos}} e {num_female_colleagues_bob_circle,
+  plural, one {# colega feminina} other {# colegas femininas}} no total. Todas as pessoas mencionadas
+  em torno de {male_name} são colegas umas das outras. As pessoas em torno de {male_name} não têm outros
+  colegas além destes — com exceção de Matilda. Ela é colega de {male_name} e também é colega de {female_name},
+  fazendo parte do grupo de colegas de {female_name}. Todas as pessoas mencionadas não têm colegas além
+  do grupo já descrito. Quantas colegas femininas tem Matilda?'

@@ -1,0 +1,107 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase "attiecīgais skaitlis" (the respective number) is unnatural and overly
+      vague in this context; a more natural Latvian expression would be needed to clearly convey that
+      the output should be one of the candidate numbers as written. Additionally, the phrase "šiem dotajiem
+      skaitļiem" (these given numbers) introduces a demonstrative plural form that was not in the original
+      and slightly alters the tone, making it less general. The instruction must explicitly state that
+      the answer is one of the candidates and must be written with a decimal point, which is missing in
+      both the draft and back-translation. This critical detail is omitted, leading to potential misunderstanding.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Jūsu uzdevums ir izvēlēties lielāko/mazāko skaitli no vairākiem piedāvātajiem variantiem.
+
+
+      Jāizvada tikai skaitlis, kas jums ir interesants.
+
+
+      Tagad izvēlieties {size} skaitli no šiem kandidātiem: {numbers}
+
+
+      Atbildei jābūt vienam no dotajiem skaitļiem, pierakstot to ar decimālpunktu (komati skaitļos ir
+      tūkstošu atdalītāji).
+
+      '
+    to: 'Jūsu uzdevums ir izvēlēties lielāko/mazāko skaitli no vairākiem piedāvātajiem variantiem.
+
+
+      Jāizvada tikai attiecīgais skaitlis.
+
+
+      Tagad izvēlieties {size} skaitli no šiem kandidātiem: {numbers}
+
+
+      Atbildei jābūt vienam no dotajiem skaitļiem, pierakstot to ar decimālpunktu (komati skaitļos ir
+      tūkstošu atdalītāji).
+
+      '
+    reason: The phrase 'skaitlis, kas jums ir interesants' in the second paragraph translates to 'the
+      number that interests you' which changes the meaning — it should be 'the number in question' or
+      'the relevant number', not implying personal interest. This is a wrong meaning and could confuse
+      the solver.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Jūsu uzdevums ir izvēlēties lielāko/mazāko skaitli no vairākiem piedāvātajiem variantiem.
+
+
+      Jāizvada tikai attiecīgais skaitlis.
+
+
+      Tagad izvēlieties {size} skaitli no šiem kandidātiem: {numbers}
+
+
+      Atbildei jābūt vienam no dotajiem skaitļiem, pierakstot to ar decimālpunktu (komati skaitļos ir
+      tūkstošu atdalītāji).
+
+      '
+    to: 'Jūsu uzdevums ir izvēlēties lielāko/mazāko skaitli no vairākiem dotajiem skaitļiem.
+
+
+      Jāizvada tikai attiecīgais skaitlis.
+
+
+      Tagad izvēlieties {size} skaitli no šiem dotajiem skaitļiem: {numbers}
+
+      '
+    reason: 'The phrase ''kandidātiem'' is unnatural in this context; the more natural Latvian word would
+      be ''dotajiem skaitļiem'' or ''iespējamiem variantiem'', but ''kandidātiem'' sounds like a calque
+      from English and is not typical in Latvian mathematical or instructional language. Additionally,
+      the instruction in Latvian adds a sentence not present in the English source: ''Atbildei jābūt vienam
+      no dotajiem skaitļiem...'', which, while correct and useful, was not part of the original English
+      prompt — this addition changes the instruction by emphasizing formatting, which affects task fidelity.
+      Since the task requires exact alignment in content and the Latvian version adds explicit formatting
+      instructions not in the source, it fails the ''same task, nothing added or lost'' criterion.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Jūsu uzdevums ir izvēlēties lielāko/mazāko skaitli no vairākiem dotajiem skaitļiem.
+
+
+  Jāizvada tikai attiecīgais skaitlis.
+
+
+  Tagad izvēlieties {size} skaitli no šiem dotajiem skaitļiem: {numbers}
+
+  '
+size_largest: lielāko
+size_smallest: mazāko

@@ -1,0 +1,367 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Dutch word ''actiewoordenboeken'' in ''Geef je uiteindelijke antwoord als
+      een lijst van actiewoordenboeken.'' is incorrect and unnatural. The term is a malformed compound:
+      ''actie'' (action) + ''woordenboek'' (dictionary) does not convey ''dictionaries'' in the JSON sense.
+      The correct and natural term would be ''actiedictionaries'' or simply ''woordenboeken'', but the
+      intended meaning (JSON dictionaries) is lost here. The back-translation uses ''action dictionaries'',
+      which is accurate, but the Dutch version fails to communicate this technical term clearly. This
+      could confuse the solver about the expected output format.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: agent_state_template, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Je bent een centrale planner die agenten op een roosterachtig veld aanstuurt om gekleurde dozen
+      naar hun bijbehorende, kleurgecodeerde doelen te verplaatsen.
+
+      Elke agent bezet een vak van 1x1 en kan alleen objecten binnen dat vak beïnvloeden. Agenten kunnen
+      een doos naar een aangrenzend vak verplaatsen of
+
+      direct naar een doelvak van dezelfde kleur. Een vak kan meerdere dozen en doelen bevatten. De vakken
+      worden aangeduid met hun middelpuntcoördinaten (bijv. square[0.5, 0.5]). Acties worden genoteerd
+      als: move(box_color, destination), waarbij box_color de kleur van de doos is en
+
+      destination een doel van dezelfde kleur of een aangrenzend vak. Jouw doel is om een reeks actieplannen
+      op te stellen die elke agent instrueert
+
+      om alle dozen zo efficiënt mogelijk naar hun kleurgecodeerde doelen te verplaatsen.
+
+
+      Houd je bij het opstellen van je actieplan aan de volgende regels:
+
+      1. Één actie per agent: Wijs elke agent per keer slechts één actie toe. Het uiteindelijke antwoord
+      moet echter een lijst van actieplannen voor meerdere stappen zijn.
+
+      2. Unieke agent-sleutels: Gebruik unieke sleutels voor elke agent in het JSON-formaat van het actieplan.
+      De sleutel moet de coördinaten van de agent bevatten in het formaat "Agent[x, y]".
+
+      3. Prioriteit voor het matchen van dozen aan doelen: Geef altijd voorrang aan acties die een doos
+      naar zijn doel verplaatsen boven het verplaatsen van een doos naar een aangrenzend vak.
+
+      4. Opeenvolgende actieplanning: Het volledige antwoord moet een lijst van actieplannen voor meerdere
+      stappen zijn, geef niet slechts één stap op.
+
+      5. Duidelijke opmaak: Zorg ervoor dat het actieplan duidelijk is opgemaakt in JSON, waarbij de actie
+      van elke agent als een sleutel-waardepaar wordt gespecificeerd.
+
+      6. Conflictoplossing: Zorg ervoor dat geen twee agenten acties toegewezen krijgen die elkaar in
+      de weg zitten.
+
+      7. Efficiëntie optimaliseren: Streef ernaar het aantal benodigde verplaatsingen te minimaliseren
+      om alle dozen bij hun doelen te krijgen.
+
+
+      Dit is het formaat voor je actieplan:
+
+      Geef je uiteindelijke antwoord als een lijst van actiewoordenboeken.
+
+      Bijvoorbeeld:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Neem een agent alleen op in het actieplan als deze een taak heeft uit te voeren.
+
+
+
+      De huidige overgebleven dozen en agenten zijn: {state_update_prompt}
+
+      '
+    to: '
+
+      Je bent een centrale planner die agenten op een roosterachtig veld aanstuurt om gekleurde dozen
+      naar hun bijbehorende, kleurgecodeerde doelen te verplaatsen.
+
+      Elke agent bezet een vak van 1x1 en kan alleen objecten binnen dat vak beïnvloeden. Agenten kunnen
+      een doos naar een aangrenzend vak verplaatsen of direct naar een doelvak van dezelfde kleur. Een
+      vak kan meerdere dozen en doelen bevatten. De vakken worden aangeduid met hun middelpuntcoördinaten
+      (bijv. square[0.5, 0.5]). Acties worden genoteerd als: move(box_color, destination), waarbij box_color
+      de kleur van de doos is en destination een doel van dezelfde kleur of een aangrenzend vak. Jouw
+      doel is om een reeks actieplannen op te stellen die elke agent instrueert om alle dozen zo efficiënt
+      mogelijk naar hun kleurgecodeerde doelen te verplaatsen.
+
+
+      Houd je bij het opstellen van je actieplan aan de volgende regels:
+
+      1. Één actie per agent: Wijs elke agent per keer slechts één actie toe. Het uiteindelijke antwoord
+      moet echter een lijst van actieplannen voor meerdere stappen zijn.
+
+      2. Unieke agent-sleutels: Gebruik unieke sleutels voor elke agent in het JSON-formaat van het actieplan.
+      De sleutel moet de coördinaten van de agent bevatten in het formaat "Agent[x, y]".
+
+      3. Prioriteit voor het matchen van dozen aan doelen: Geef altijd voorrang aan acties die een doos
+      naar zijn doel verplaatsen boven het verplaatsen van een doos naar een aangrenzend vak.
+
+      4. Opeenvolgende actieplanning: Het volledige antwoord moet een lijst van actieplannen voor meerdere
+      stappen zijn, geef niet slechts één stap op.
+
+      5. Duidelijke opmaak: Zorg ervoor dat het actieplan duidelijk is opgemaakt in JSON, waarbij de actie
+      van elke agent als een sleutel-waardepaar wordt gespecificeerd.
+
+      6. Conflictoplossing: Zorg ervoor dat geen twee agenten acties toegewezen krijgen die elkaar in
+      de weg zitten.
+
+      7. Efficiëntie optimaliseren: Streef ernaar het aantal benodigde verplaatsingen te minimaliseren
+      om alle dozen bij hun doelen te krijgen.
+
+
+      Dit is het formaat voor je actieplan:
+
+      Geef je uiteindelijke antwoord als een lijst van action dictionaries.
+
+      Bijvoorbeeld:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Neem een agent alleen op in het actieplan als deze een taak heeft uit te voeren.
+
+
+
+      De huidige overgebleven dozen en agenten zijn: {state_update_prompt}
+
+      '
+    reason: The Dutch draft uses 'actiewoordenboeken' in 'Geef je uiteindelijke antwoord als een lijst
+      van actiewoordenboeken.' This term is incorrect and unnatural; 'actiewoordenboeken' literally means
+      'action dictionaries' but 'woordenboek' is not used in this technical context in Dutch. The correct
+      and natural term would be 'dictionaries' or 'actiedictionaries', but since the instruction must
+      match the English format exactly and 'action dictionaries' is part of a required format description,
+      translating it deviates from the required English terminology. The JSON example and format must
+      remain in English, and the instruction should not translate 'action dictionaries' into Dutch. This
+      causes a deviation from the required format and could confuse the solver.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: agent_state_template
+    from: 'Agent[{row}, {column}]: Ik sta in square[{row}, {column}], ik zie {items}, ik kan {actions}
+      doen
+
+      '
+    to: 'Agent[{row}, {column}]: Ik bevind me in square[{row}, {column}], ik zie {items} en kan de volgende
+      acties uitvoeren: {actions}
+
+      '
+    reason: 'The Dutch draft uses ''Ik sta in'' which is acceptable, but ''ik zie {items}'' and ''ik kan
+      {actions} doen'' are slightly informal and the placement of ''doen'' at the end is awkward when
+      {actions} is a list of code strings. In the example, ''ik kan [] doen'' results in ungrammatical
+      Dutch: ''ik kan [] doen'' is redundant and unnatural when the list is empty. A more natural phrasing
+      would be ''kan de volgende acties uitvoeren:'' but the current version fails to produce a grammatical
+      sentence with real values, especially when {actions} is empty. The back-translation is accurate,
+      but the Dutch does not read naturally in context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Je bent een centrale planner die agenten op een roosterachtig veld aanstuurt om gekleurde dozen
+      naar hun bijbehorende, kleurgecodeerde doelen te verplaatsen.
+
+      Elke agent bezet een vak van 1x1 en kan alleen objecten binnen dat vak beïnvloeden. Agenten kunnen
+      een doos naar een aangrenzend vak verplaatsen of direct naar een doelvak van dezelfde kleur. Een
+      vak kan meerdere dozen en doelen bevatten. De vakken worden aangeduid met hun middelpuntcoördinaten
+      (bijv. square[0.5, 0.5]). Acties worden genoteerd als: move(box_color, destination), waarbij box_color
+      de kleur van de doos is en destination een doel van dezelfde kleur of een aangrenzend vak. Jouw
+      doel is om een reeks actieplannen op te stellen die elke agent instrueert om alle dozen zo efficiënt
+      mogelijk naar hun kleurgecodeerde doelen te verplaatsen.
+
+
+      Houd je bij het opstellen van je actieplan aan de volgende regels:
+
+      1. Één actie per agent: Wijs elke agent per keer slechts één actie toe. Het uiteindelijke antwoord
+      moet echter een lijst van actieplannen voor meerdere stappen zijn.
+
+      2. Unieke agent-sleutels: Gebruik unieke sleutels voor elke agent in het JSON-formaat van het actieplan.
+      De sleutel moet de coördinaten van de agent bevatten in het formaat "Agent[x, y]".
+
+      3. Prioriteit voor het matchen van dozen aan doelen: Geef altijd voorrang aan acties die een doos
+      naar zijn doel verplaatsen boven het verplaatsen van een doos naar een aangrenzend vak.
+
+      4. Opeenvolgende actieplanning: Het volledige antwoord moet een lijst van actieplannen voor meerdere
+      stappen zijn, geef niet slechts één stap op.
+
+      5. Duidelijke opmaak: Zorg ervoor dat het actieplan duidelijk is opgemaakt in JSON, waarbij de actie
+      van elke agent als een sleutel-waardepaar wordt gespecificeerd.
+
+      6. Conflictoplossing: Zorg ervoor dat geen twee agenten acties toegewezen krijgen die elkaar in
+      de weg zitten.
+
+      7. Efficiëntie optimaliseren: Streef ernaar het aantal benodigde verplaatsingen te minimaliseren
+      om alle dozen bij hun doelen te krijgen.
+
+
+      Dit is het formaat voor je actieplan:
+
+      Geef je uiteindelijke antwoord als een lijst van action dictionaries.
+
+      Bijvoorbeeld:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Neem een agent alleen op in het actieplan als deze een taak heeft uit te voeren.
+
+
+
+      De huidige overgebleven dozen en agenten zijn: {state_update_prompt}
+
+      '
+    to: '
+
+      Je bent een centrale planner die agenten op een roosterachtig veld aanstuurt om gekleurde dozen
+      naar hun bijbehorende, kleurgecodeerde doelen te verplaatsen.
+
+      Elke agent bezet een vak van 1x1 en kan alleen objecten binnen dat vak beïnvloeden. Agenten kunnen
+      een doos naar een aangrenzend vak verplaatsen of direct naar een doelvak van dezelfde kleur. Een
+      vak kan meerdere dozen en doelen bevatten. De vakken worden aangeduid met hun middelpuntcoördinaten
+      (bijv. square[0.5, 0.5]). Acties worden genoteerd als: move(box_color, destination), waarbij box_color
+      de kleur van de doos is en destination een doel van dezelfde kleur of een aangrenzend vak. Jouw
+      doel is om een reeks actieplannen op te stellen die elke agent instrueert om alle dozen zo efficiënt
+      mogelijk naar hun kleurgecodeerde doelen te verplaatsen.
+
+
+      Houd je bij het opstellen van je actieplan aan de volgende regels:
+
+      1. Één actie per agent: Wijs elke agent per keer slechts één actie toe. Het uiteindelijke antwoord
+      moet echter een lijst van actieplannen voor meerdere stappen zijn.
+
+      2. Unieke agent-sleutels: Gebruik unieke sleutels voor elke agent in het JSON-formaat van het actieplan.
+      De sleutel moet de coördinaten van de agent bevatten in het formaat "Agent[x, y]".
+
+      3. Prioriteit voor het matchen van dozen aan doelen: Geef altijd voorrang aan acties die een doos
+      naar zijn doel verplaatsen boven het verplaatsen van een doos naar een aangrenzend vak.
+
+      4. Opeenvolgende actieplanning: Het volledige antwoord moet een lijst van actieplannen voor meerdere
+      stappen zijn; geef niet slechts één stap op.
+
+      5. Duidelijke opmaak: Zorg ervoor dat het actieplan duidelijk is opgemaakt in JSON, waarbij de actie
+      van elke agent als een sleutel-waardepaar wordt gespecificeerd.
+
+      6. Conflictoplossing: Zorg ervoor dat geen twee agenten acties toegewezen krijgen die elkaar in
+      de weg zitten.
+
+      7. Efficiëntie optimaliseren: Streef ernaar het aantal benodigde verplaatsingen te minimaliseren
+      om alle dozen bij hun doelen te krijgen.
+
+
+      Dit is het formaat voor je actieplan:
+
+      Geef je uiteindelijke antwoord als een lijst van actiewoordenboeken.
+
+      Bijvoorbeeld:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Neem een agent alleen op in het actieplan als deze een taak heeft uit te voeren.
+
+
+
+      De huidige overgebleven dozen en agenten zijn: {state_update_prompt}
+
+      '
+    reason: In the Dutch draft, 'action dictionaries' in the sentence "Geef je uiteindelijke antwoord
+      als een lijst van action dictionaries." is not translated and remains in English, while it should
+      be translated to maintain consistency. Additionally, the phrase 'actieplannen voor meerdere stappen'
+      might be slightly ambiguous; the back-translation shows 'action plans for multiple steps', which
+      is correct, but the Dutch version could be clearer by using 'meerdere stappen' consistently. However,
+      the critical error is the untranslated term 'action dictionaries', which may confuse the solver.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Je bent een centrale planner die agenten op een roosterachtig veld aanstuurt om gekleurde dozen naar
+  hun bijbehorende, kleurgecodeerde doelen te verplaatsen.
+
+  Elke agent bezet een vak van 1x1 en kan alleen objecten binnen dat vak beïnvloeden. Agenten kunnen een
+  doos naar een aangrenzend vak verplaatsen of direct naar een doelvak van dezelfde kleur. Een vak kan
+  meerdere dozen en doelen bevatten. De vakken worden aangeduid met hun middelpuntcoördinaten (bijv. square[0.5,
+  0.5]). Acties worden genoteerd als: move(box_color, destination), waarbij box_color de kleur van de
+  doos is en destination een doel van dezelfde kleur of een aangrenzend vak. Jouw doel is om een reeks
+  actieplannen op te stellen die elke agent instrueert om alle dozen zo efficiënt mogelijk naar hun kleurgecodeerde
+  doelen te verplaatsen.
+
+
+  Houd je bij het opstellen van je actieplan aan de volgende regels:
+
+  1. Één actie per agent: Wijs elke agent per keer slechts één actie toe. Het uiteindelijke antwoord moet
+  echter een lijst van actieplannen voor meerdere stappen zijn.
+
+  2. Unieke agent-sleutels: Gebruik unieke sleutels voor elke agent in het JSON-formaat van het actieplan.
+  De sleutel moet de coördinaten van de agent bevatten in het formaat "Agent[x, y]".
+
+  3. Prioriteit voor het matchen van dozen aan doelen: Geef altijd voorrang aan acties die een doos naar
+  zijn doel verplaatsen boven het verplaatsen van een doos naar een aangrenzend vak.
+
+  4. Opeenvolgende actieplanning: Het volledige antwoord moet een lijst van actieplannen voor meerdere
+  stappen zijn; geef niet slechts één stap op.
+
+  5. Duidelijke opmaak: Zorg ervoor dat het actieplan duidelijk is opgemaakt in JSON, waarbij de actie
+  van elke agent als een sleutel-waardepaar wordt gespecificeerd.
+
+  6. Conflictoplossing: Zorg ervoor dat geen twee agenten acties toegewezen krijgen die elkaar in de weg
+  zitten.
+
+  7. Efficiëntie optimaliseren: Streef ernaar het aantal benodigde verplaatsingen te minimaliseren om
+  alle dozen bij hun doelen te krijgen.
+
+
+  Dit is het formaat voor je actieplan:
+
+  Geef je uiteindelijke antwoord als een lijst van actiewoordenboeken.
+
+  Bijvoorbeeld:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+  ```
+
+  Neem een agent alleen op in het actieplan als deze een taak heeft uit te voeren.
+
+
+
+  De huidige overgebleven dozen en agenten zijn: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Ik bevind me in square[{row}, {column}], ik zie {items}
+  en kan de volgende acties uitvoeren: {actions}
+
+  '

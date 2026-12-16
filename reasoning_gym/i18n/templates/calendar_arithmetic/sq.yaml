@@ -1,0 +1,176 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    day_question_templates[3]: same as item [1] apart from case/punctuation/spacing (alternatives must
+      differ in wording)
+    weekday_names_plural[1]: '"ditë të martë" is grammatically incorrect for the plural form of the weekday;
+      it literally means "days of Tuesday" rather than "Tuesdays". The correct Albanian term for "Tuesdays"
+      in the plural should be "e martë" (used as a plural noun in context) or more naturally "ditë e martë",
+      but even then, "ditë e martë" would be ambiguous as it can mean "Tuesday days". A natural and correct
+      form would be "të martat", which is the standard plural form used for weekdays in Albanian. Thus,
+      "ditë të martë" is unnatural and misleading.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: count_question_templates[1], weekday_names_plural[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[3]
+    from: Jep emrin e plotë të ditës së javës.
+    to: Shkruaj emrin e plotë të ditës së javës në anglisht (Monday, Tuesday, ...).
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: weekday_names_plural[1]
+    from: E martë
+    to: të martë
+    reason: '"E martë" is singular; should be plural like other entries. Correct plural is "E marteve"
+      or standard form "të E mërtë"; but "E martë" here mismatches expected plural form used in context.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: count_question_templates[1]
+    from: Jep numrin e përgjithshëm.
+    to: Jep numrin.
+    reason: '"numrin e përgjithshëm" means "total number", but the original "Provide the count as a number"
+      is more general. The draft adds specificity (total) not in the source, changing meaning.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[3]
+    from: Shkruaj emrin e plotë të ditës së javës në anglisht (Monday, Tuesday, ...).
+    to: Jep emrin e plotë të ditës së javës.
+    reason: The Albanian draft says 'në anglisht (Monday, Tuesday, ...)' which instructs the student to
+      write the answer in English, but the original English instruction does not specify language and
+      the task context expects the answer to be interpreted by the scorer as English regardless of the
+      prompt language. The instruction should not require the student to write in English, because the
+      solver is expected to produce an English weekday name as output regardless of the prompt's language.
+      Adding 'në anglisht' introduces a misleading requirement not in the original.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: weekday_names_plural[1]
+    from: të martë
+    to: ditë të martë
+    reason: The Albanian word 'të martë' is the singular form meaning 'Tuesday', but the list is for plural
+      names (Tuesdays). The plural form in Albanian should be 'të mërkurë' or more clearly 'ditë të martë'
+      to express 'Tuesdays'. Using the singular form 'të martë' is grammatically incorrect for a plural
+      context.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+weekday_names:
+- E hënë
+- E martë
+- E mërkurë
+- E enjte
+- E premte
+- E shtunë
+- E diel
+weekday_names_plural:
+- E hëna
+- ditë të martë
+- E mërkura
+- E enjtet
+- E premtet
+- E shtunat
+- E dielat
+month_names:
+- janar
+- shkurt
+- mars
+- prill
+- maj
+- qershor
+- korrik
+- gusht
+- shtator
+- tetor
+- nëntor
+- dhjetor
+ordinal_names:
+- i parë
+- i dytë
+- i tretë
+- i katërt
+- i fundit
+day_question_templates:
+- Përgjigju me emrin e ditës së javës (p.sh., Monday, Tuesday, etj.).
+- Jep emrin e plotë të ditës së javës.
+- Shëno ditën e javës (Monday deri Sunday).
+- Jep emrin e plotë të ditës së javës.
+- Përgjigju vetëm me emrin e ditës së javës.
+- Shkruaj emrin e plotë të ditës së javës.
+- Përgjigju me ditën e javës (Monday-Sunday).
+- Përgjigju duke përdorur emrin e plotë të ditës së javës.
+- Emërto ditën e javës në mënyrë të plotë.
+count_question_templates:
+- Përgjigju me një numër.
+- Jep numrin.
+- Përgjigju vetëm me numrin.
+- Shkruaj numrin total.
+- Jep numrin në mënyrë numerike.
+- Shëno sasinë si numër.
+- Përgjigju me vlerën numerike.
+- Shpreh përgjigjen tënde si numër.
+offset_forward_templates:
+- 'Nëse sot është {weekday}, {month} {day}, {year}, çfarë ditë të javës do të jetë pas {offset, plural,
+  one {# dite} other {# ditëve}}? '
+- 'Duke nisur nga {weekday}, {month} {day}, {year}, cila ditë e javës bie pas një kërcimi prej {offset,
+  plural, one {# dite} other {# ditëve}}? '
+- 'Numëro përpara {offset, plural, one {# dite} other {# ditëve}} nga {weekday}, {month} {day}, {year}
+  - çfarë ditë e javës është? '
+offset_backward_templates:
+- 'Nëse sot është {weekday}, {month} {day}, {year}, çfarë ditë të javës ishte {offset, plural, one {#
+  dite} other {# ditëve}} më parë? '
+- 'Duke nisur nga {weekday}, {month} {day}, {year}, cila ditë e javës ishte {offset, plural, one {# dite}
+  other {# ditëve}} para? '
+- 'Numëro mbrapa {offset, plural, one {# dite} other {# ditëve}} nga {weekday}, {month} {day}, {year}
+  - çfarë ditë e javës ishte? '
+weekday_of_date_templates:
+- Çfarë ditë e javës ishte {month} {day}, {year}?
+- Në cilën ditë të javës ra {month} {day}, {year}?
+- Emërto ditën e javës për {date_numeric}.
+first_day_templates:
+- 'Nëse dita e parë e vitit ishte {first_day}, çfarë ditë e javës do të jetë {month} {day}? '
+- 'Duke pasur parasysh se 1 janari ra në {first_day}, cila ditë e javës bie në {month} {day}? '
+- 'Në një vit ku {first_day} është 1 janari, emërto ditën e javës të {month} {day}. '
+recurring_event_templates:
+- 'Nëse një takim është planifikuar për {ordinal} {weekday} të {month} {year}, në cilën ditë të muajit
+  bie? '
+- 'Në {month} {year}, nëse një ngjarje përsëritet në {ordinal} {weekday}, cila është data (dita e muajit)
+  e ngjarjes? '
+- 'Përcakto ditën e muajit për {ordinal} {weekday} në {month} {year}. '
+recurring_event_note: Përgjigju me -1 nëse ordinali nuk ekziston në atë muaj.
+count_days_templates:
+- 'Sa {weekday_plural} ka nga {start_weekday}, {start_month} {start_day}, {year} deri në {end_weekday},
+  {end_month} {end_day}, {year} (duke përfshirë të dy datat)? '
+- 'Numëro sa herë shfaqet {weekday} nga {start_weekday}, {start_month} {start_day} deri në {end_weekday},
+  {end_month} {end_day}, {year} (duke përfshirë datat e fillimit dhe mbarimit). '
+- 'Midis {start_weekday}, {start_month} {start_day}, {year} dhe {end_weekday}, {end_month} {end_day},
+  {year} (duke numëruar të dy datat), sa herë shfaqet {weekday}? '
+count_business_days_templates:
+- 'Sa ditë pune (e hënë-e premte) ka nga {start_weekday}, {start_month} {start_day}, {year} deri në {end_weekday},
+  {end_month} {end_day}, {year} (duke përfshirë të dy datat)? '
+- 'Numëro ditët e javës (përjashtuar fundjavën) nga {start_weekday}, {start_month} {start_day} deri në
+  {end_weekday}, {end_month} {end_day}, {year} (duke përfshirë datat e fillimit dhe mbarimit). '
+- 'Midis {start_weekday}, {start_month} {start_day}, {year} dhe {end_weekday}, {end_month} {end_day},
+  {year} (duke numëruar të dy datat), sa është numri i përgjithshëm i ditëve të punës (e hënë deri e premte)? '
+leap_year_templates:
+- 'Përcakto nëse viti {year} është vit i brishtë. '
+- 'A është {year} vit i brishtë? '
+- 'Më thuaj nëse {year} është vit i brishtë. '
+leap_year_note: Përgjigju me Yes ose No.

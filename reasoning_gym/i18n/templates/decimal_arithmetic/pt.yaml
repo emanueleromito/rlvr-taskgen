@@ -1,0 +1,80 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''com arredondamento para o valor mais próximo e para cima a partir
+      da metade'' incorrectly combines two different rounding methods: ''ao valor mais próximo'' (round
+      to nearest) and ''para cima a partir da metade'' (round half up). This creates a contradiction.
+      The original English specifies ''rounding half up'', which should be translated precisely as ''arredondamento
+      para cima a partir da metade'' or ''arredondamento com metade para cima'', without mentioning ''nearest''.
+      The current wording confuses the rule and could lead to incorrect interpretation. Additionally,
+      ''utilizando ponto decimal'' is correct and necessary, but the conflicting rounding instruction
+      invalidates the otherwise natural phrasing.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Resolva o seguinte problema com um máximo de {precision, plural, one {# algarismo significativo}
+      other {# algarismos significativos}}, arredondando para cima a partir da metade. Responda apenas
+      com o valor final, utilizando ponto decimal.
+
+      {problem}'
+    to: 'Resolva o seguinte problema com um máximo de {precision, plural, one {# algarismo significativo}
+      other {# algarismos significativos}}, arredondando para o valor mais próximo e para cima quando
+      o dígito for 5 ou superior. Responda apenas com o valor final, utilizando ponto decimal.
+
+      {problem}'
+    reason: 'The phrase ''arredondando para cima a partir da metade'' incorrectly translates the rounding
+      rule: it suggests always rounding up from halfway, but the original ''rounding half up'' means that
+      0.5 rounds up, not that all values from 0.5 onward are rounded up. This changes the meaning of the
+      rounding instruction. The correct phrasing should be ''arredondando para cima quando o dígito for
+      5 ou superior'' or similar. Additionally, ''utilizando ponto decimal'' is added in the Portuguese
+      version but not in the English source, which may be acceptable for clarity, but since the instruction
+      must explicitly mention the decimal point per task requirements, this addition is actually appropriate.
+      However, the rounding error is critical.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Resolva o seguinte problema com um máximo de {precision, plural, one {# algarismo significativo}
+      other {# algarismos significativos}}, arredondando para o valor mais próximo e para cima quando
+      o dígito for 5 ou superior. Responda apenas com o valor final, utilizando ponto decimal.
+
+      {problem}'
+    to: 'Resolva o seguinte problema com um máximo de {precision, plural, one {# algarismo significativo}
+      other {# algarismos significativos}}, com arredondamento para o valor mais próximo e para cima a
+      partir da metade. Responda apenas com o valor final, utilizando ponto decimal.
+
+      {problem}'
+    reason: 'The phrase ''arredondando para o valor mais próximo e para cima quando o dígito for 5 ou
+      superior'' incorrectly combines two different rounding rules: ''to the nearest'' and ''up when the
+      digit is 5 or higher''. This contradicts the original instruction ''rounding half up'', which means
+      round to nearest, with halves rounded up. The draft suggests always rounding up when the digit is
+      5 or higher, which is incorrect. Also, ''arredondando para o valor mais próximo e para cima'' is
+      ambiguous and unnatural in Portuguese. A correct and natural phrasing would be ''arredondando para
+      cima a partir da metade'' or ''com arredondamento para cima quando o dígito for 5 ou superior''.
+      Furthermore, the instruction adds ''utilizando ponto decimal'', which is acceptable but not present
+      in the original English, though it is allowed since the task requires explicitly stating decimal
+      point usage. However, the critical error is the misrepresentation of the rounding rule.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Resolva o seguinte problema com um máximo de {precision, plural, one {# algarismo
+  significativo} other {# algarismos significativos}}, com arredondamento para o valor mais próximo e
+  para cima a partir da metade. Responda apenas com o valor final, utilizando ponto decimal.
+
+  {problem}'

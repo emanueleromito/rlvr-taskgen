@@ -1,0 +1,101 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Ríomh an fréamhshamhail: ∫ {integrand} dx'
+    to: '
+
+      Ríomh an t-integral neamhchinnte: ∫ {integrand} dx
+
+      '
+    reason: '''fréamhshamhail'' is not a standard or widely recognized term for ''antiderivative'' in
+      Irish mathematical context; it appears to be a neologism or literal translation that would not be
+      used by a teacher in practice. The correct and more natural term would be ''integral neamhchinnte''
+      or another established phrasing. This makes the instruction less clear and potentially confusing
+      for students.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Múch an t-integral neamhchinnte: ∫ {integrand} dx'
+    to: '
+
+      Déan meas ar an integral neamhchinnte: ∫ {integrand} dx
+
+      '
+    reason: '''Múch'' is an incorrect translation of ''Evaluate''. The verb ''múch'' means ''extinguish''
+      or ''put out'' (e.g., a fire), which is nonsensical in this context. A correct verb like ''mheas''
+      or ''déan'' should be used instead. This results in a serious semantic error.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: '
+
+      Ag déanamh na ríomhanna, lean na treoirlínte seo a leanas:
+
+      1. Bain úsáid as ** in ionad ^ chun slánaíocht a léiriú. Mar shampla, scríobh 7*X**2 in ionad 7*X^2.
+
+      2. Cuir an tsiombail * i gcónaí le haghaidh gach oibríocht iolrú i do chéimeanna réasúna. Mar shampla,
+      scríobh `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` in ionad `-3x3sin(x) - 9x2cos(x)
+      + 18xsin(x) + 18cos(x) + C`.
+
+      '
+    to: '
+
+      Ag déanamh na ríomhanna, lean na treoirlínte seo a leanas:
+
+      1. Bain úsáid as ** in ionad ^ chun éagair a léiriú. Mar shampla, scríobh 7*X**2 in ionad 7*X^2.
+
+      2. Cuir an tsiombail * i gcónaí le haghaidh gach oibríocht iolrú i do chéimeanna réasúna. Mar shampla,
+      scríobh `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` in ionad `-3x3sin(x) - 9x2cos(x)
+      + 18xsin(x) + 18cos(x) + C`.
+
+      '
+    reason: '''slánaíocht'' is a wrong translation of ''exponentiation'' — it means ''integrity'' or ''wholeness''
+      in Irish, not a mathematical exponent. The correct term should be ''éagaimh'' or ''luathanna'',
+      but ''slánaíocht'' is completely incorrect and misleading. This compromises the clarity of the instruction.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Aimsigh an t-integral neamhchinnte: ∫ {integrand} dx'
+- '
+
+  Ríomh an t-integral neamhchinnte: ∫ {integrand} dx
+
+  '
+- '
+
+  Déan meas ar an integral neamhchinnte: ∫ {integrand} dx
+
+  '
+answer_instruction: '
+
+  Ag déanamh na ríomhanna, lean na treoirlínte seo a leanas:
+
+  1. Bain úsáid as ** in ionad ^ chun éagair a léiriú. Mar shampla, scríobh 7*X**2 in ionad 7*X^2.
+
+  2. Cuir an tsiombail * i gcónaí le haghaidh gach oibríocht iolrú i do chéimeanna réasúna. Mar shampla,
+  scríobh `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` in ionad `-3x3sin(x) - 9x2cos(x)
+  + 18xsin(x) + 18cos(x) + C`.
+
+  '

@@ -1,0 +1,118 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'in {direction} Reihenfolge' is incorrect because {direction} is either
+      'direction_ascending' or 'direction_descending', which back-translate to 'ascending' or 'descending',
+      but in German, the correct forms are 'aufsteigender' and 'absteigender' (with appropriate case inflection).
+      The placeholder {direction} must expand to a grammatically correct adjective form that agrees with
+      'Reihenfolge' (feminine singular). As written, 'in direction_ascending Reihenfolge' or 'in direction_descending
+      Reihenfolge' would result in ungrammatical German. Additionally, the instruction says 'Verwende
+      dabei den Dezimalpunkt' (use the decimal point), but this is redundant since the numbers already
+      use decimal points and the example includes them. However, the critical error is the incorrect handling
+      of the {direction} placeholder, which leads to ungrammatical constructions in the examples.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Sortiere diese Zahlen in {direction} Reihenfolge: {numbers}
+
+      Befolge bitte die folgende Anleitung:
+
+      ## 1. Gib deine Antwort stets als Liste von Zahlen an. Statt die Lösung als -69, -13, 1, 7, 11,
+      43, 59, 61 anzugeben, verwende [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Wandle alle Zahlen in den eckigen Klammern in Zeichenketten um. Die Zahlen werden mit einem
+      Dezimalpunkt geschrieben, z. B. [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Sortiere diese Zahlen in {direction} Reihenfolge: {numbers}
+
+      Befolge bitte die folgende Anleitung:
+
+      ## 1. Gib deine Antwort stets als Liste von Zahlen in Python-Notation an, wobei die Zahlen als Zeichenketten
+      mit Dezimalpunkt dargestellt werden. Statt die Lösung als -69, -13, 1, 7, 11, 43, 59, 61 anzugeben,
+      verwende z. B. [''-69.0'', ''-13.0'', ''1.0'', ''7.0'', ''11.0'', ''43.0'', ''59.0'', ''61.0'']
+
+      ## 2. Achte darauf, dass alle Zahlen in den eckigen Klammern als Zeichenketten mit Dezimalpunkt
+      formatiert sind, z. B. [''-95.0'', ''47.29'']
+
+      '
+    reason: 'The phrase ''Die Zahlen werden mit einem Dezimalpunkt geschrieben'' in step 2 is incorrect
+      and misleading. The example shows integers in quotes (e.g. ''-69'', ''-13''), but the instruction
+      claims numbers are written with a decimal point, which contradicts the required output format. Since
+      the task requires numbers as strings with a decimal point (like ''-95.0''), the example should reflect
+      that, or the explanation must not imply that all numbers have decimal points. As written, it confuses
+      the format expectation. Additionally, the placeholder {direction} is used with ''Reihenfolge'' (feminine),
+      so the adjective must be in the correct grammatical form: ''aufsteigender'' and ''absteigender''
+      are correctly declined (matching ''Reihenfolge''), so that part is ok. However, the misleading decimal
+      point explanation makes the instruction inaccurate.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Sortiere diese Zahlen in {direction} Reihenfolge: {numbers}
+
+      Befolge bitte die folgende Anleitung:
+
+      ## 1. Gib deine Antwort stets als Liste von Zahlen in Python-Notation an, wobei die Zahlen als Zeichenketten
+      mit Dezimalpunkt dargestellt werden. Statt die Lösung als -69, -13, 1, 7, 11, 43, 59, 61 anzugeben,
+      verwende z. B. [''-69.0'', ''-13.0'', ''1.0'', ''7.0'', ''11.0'', ''43.0'', ''59.0'', ''61.0'']
+
+      ## 2. Achte darauf, dass alle Zahlen in den eckigen Klammern als Zeichenketten mit Dezimalpunkt
+      formatiert sind, z. B. [''-95.0'', ''47.29'']
+
+      '
+    to: 'Sortiere diese Zahlen in {direction} Reihenfolge: {numbers}
+
+      Befolge bitte die folgende Anleitung:
+
+      ## 1. Gib deine Antwort stets als Liste von Zahlen in Python-Notation an, wobei die Zahlen als Zeichenketten
+      dargestellt werden. Verwende dabei den Dezimalpunkt. Statt die Lösung als -69, -13, 1, 7, 11, 43,
+      59, 61 anzugeben, verwende z. B. [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Achte darauf, dass alle Zahlen in den eckigen Klammern als Zeichenketten formatiert sind,
+      z. B. [''-69'', ''-13'', ''1'', ''7'', ''-95.0'', ''47.29'']
+
+      '
+    reason: 'The German draft incorrectly adds ''Dezimalpunkt'' (decimal point) to all numbers in the
+      example format, e.g. ''-69.0'' instead of ''-69'', which contradicts the instruction that numbers
+      should be strings but must retain their original format (e.g. ''-69'' not ''-69.0''). The English
+      source and required format use integers without decimal places in the output example: [''-69'',
+      ''-13'', ''1'', ''7''], not [''-69.0'', ...]. This changes the required output format and would
+      lead the solver to produce incorrectly formatted answers. Additionally, the back-translation confirms
+      this erroneous addition. The examples also show ''z. B. [''-95.0'', ''47.29'']'', which mixes formats:
+      -95.0 implies a decimal, but the original {numbers} may include integers. The instruction must not
+      force all numbers to have a decimal point in the output. Thus, the German version adds incorrect
+      formatting requirements.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Sortiere diese Zahlen in {direction} Reihenfolge: {numbers}
+
+  Befolge bitte die folgende Anleitung:
+
+  ## 1. Gib deine Antwort stets als Liste von Zahlen in Python-Notation an, wobei die Zahlen als Zeichenketten
+  dargestellt werden. Verwende dabei den Dezimalpunkt. Statt die Lösung als -69, -13, 1, 7, 11, 43, 59,
+  61 anzugeben, verwende z. B. [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  ## 2. Achte darauf, dass alle Zahlen in den eckigen Klammern als Zeichenketten formatiert sind, z. B.
+  [''-69'', ''-13'', ''1'', ''7'', ''-95.0'', ''47.29'']
+
+  '
+direction_ascending: aufsteigender
+direction_descending: absteigender

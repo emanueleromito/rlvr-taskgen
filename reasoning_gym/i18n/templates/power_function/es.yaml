@@ -1,0 +1,55 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Tu tarea consiste en calcular una potenciación.
+
+
+      Calcula {base}^{exponent}. Da tu respuesta con 3 cifras significativas.
+
+      Exprésala en notación científica usando la letra ''e'' (por ejemplo, 1.23e+4), con un punto decimal.
+
+      '
+    to: 'Tu tarea es calcular una potencia.
+
+
+      Calcula {base}^{exponent}. Proporciona tu respuesta con 3 cifras significativas en notación científica
+      usando ''e'' (por ejemplo, 1.23e+4).
+
+      '
+    reason: The Spanish draft adds 'con un punto decimal' which is not in the original English instruction
+      and, while seemingly helpful, introduces redundancy and potential confusion since the example already
+      shows the decimal point. Moreover, the phrase 'potenciación' is less common and slightly unnatural
+      in this context; 'una potencia' or 'una elevación a una potencia' would be more typical in educational
+      settings. The back-translation shows this addition, confirming it was not in the source. Also, the
+      instruction to use a decimal point should be integrated naturally if necessary, but the original
+      does not explicitly state it, relying on the example. The examples are grammatically correct, but
+      the added phrase makes the instruction slightly more verbose and less aligned with the source.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Tu tarea es calcular una potencia.
+
+
+  Calcula {base}^{exponent}. Proporciona tu respuesta con 3 cifras significativas en notación científica
+  usando ''e'' (por ejemplo, 1.23e+4).
+
+  '

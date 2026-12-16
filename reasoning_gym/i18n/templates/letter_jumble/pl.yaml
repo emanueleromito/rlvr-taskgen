@@ -1,0 +1,127 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''uporządkowanie liter w wyrazach zdania'' (sorting letters in words
+      of the sentence) does not match the intended task: unscrambling whole words, not sorting individual
+      letters. The correct task is to reconstruct original words from shuffled letters, not to sort letters
+      alphabetically. This misrepresents the task. Additionally, ''przywrócenie ich do pierwotnej kolejności''
+      (''restore them to original order'') is ambiguous — ''them'' could refer to letters or words — and
+      compounds the confusion. The English original clearly refers to unscrambling words, not sorting
+      letters. The examples confirm the issue: ''lapha teba'' should become ''alpha beta'', but ''uporządkuj
+      litery'' suggests sorting letters alphabetically (e.g. ''aahlp aabt''), which is incorrect.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{n, plural, one {Twoim zadaniem jest odgadnięcie i poprawne ułożenie jednego wyrazu w zdaniu.}
+      few {Twoim zadaniem jest odgadnięcie i poprawne ułożenie kilku wyrazów w zdaniu.} many {Twoim zadaniem
+      jest odgadnięcie i poprawne ułożenie wielu wyrazów w zdaniu.} other {Twoim zadaniem jest odgadnięcie
+      i poprawne ułożenie wyrazów w zdaniu.}}
+
+
+      W każdym wyrazie zdania litery mogły zostać losowo pomieszane. {n, plural, one {Musisz odtworzyć
+      oryginalny wyraz.} few {Musisz odtworzyć oryginalne wyrazy.} many {Musisz odtworzyć oryginalne wyrazy.}
+      other {Musisz odtworzyć oryginalne wyrazy.}}
+
+
+      Kolejność wyrazów w zdaniu została zachowana. Zachowano również styl zdania (tj. interpunkcję, wielkie
+      litery, podziały wierszy itp.).
+
+
+      Twoim zadaniem jest podanie zdania z poprawnie ułożonymi wyrazami.
+
+
+      A teraz odtwórz poprawną kolejność liter w tych wyrazach: {words}
+
+      '
+    to: 'Twoim zadaniem jest odszyfrowanie wyrazów w zdaniu, których litery zostały pomieszane.
+
+
+      W każdym wyrazie zdania litery mogły zostać losowo przestawione. Musisz odszyfrować te wyrazy.
+
+
+      Kolejność wyrazów w zdaniu została zachowana. Zachowano również styl zdania (tj. interpunkcję, wielkie
+      litery, podziały wierszy itp.).
+
+
+      Podaj zdanie z odszyfrowanymi wyrazami.
+
+
+      Teraz odszyfruj te wyrazy: {words}'
+    reason: placeholders ['n', 'words'] != English ['words'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Twoim zadaniem jest odszyfrowanie wyrazów w zdaniu, których litery zostały pomieszane.
+
+
+      W każdym wyrazie zdania litery mogły zostać losowo przestawione. Musisz odszyfrować te wyrazy.
+
+
+      Kolejność wyrazów w zdaniu została zachowana. Zachowano również styl zdania (tj. interpunkcję, wielkie
+      litery, podziały wierszy itp.).
+
+
+      Podaj zdanie z odszyfrowanymi wyrazami.
+
+
+      Teraz odszyfruj te wyrazy: {words}'
+    to: 'Twoim zadaniem jest uporządkowanie liter w wyrazach zdania, które zostały pomieszane.
+
+
+      W każdym wyrazie zdania litery mogły zostać losowo przestawione. Twoim zadaniem jest przywrócenie
+      ich do pierwotnej kolejności.
+
+
+      Kolejność wyrazów w zdaniu została zachowana. Zachowano również styl zdania (tj. interpunkcję, wielkie
+      litery, podziały wierszy itp.).
+
+
+      Podaj zdanie z wyrazami w poprawnej kolejności liter.
+
+
+      Teraz uporządkuj litery w tych wyrazach: {words}'
+    reason: '"odszyfrowanie" and "odszyfrować" are problematic. The word ''odszyfrowanie'' means ''deciphering''
+      or ''decoding'', which implies breaking a code or cipher, not unscrambling letters. The correct
+      and more natural term in this context would be ''odzyskać'' (recover) or ''uporządkować'' (reorder),
+      but most commonly ''odmieszać'' or simply ''poprawić'' might be used colloquially. However, the
+      standard natural phrasing for ''unscramble'' in this context is ''odmieszać litery'' or ''uporządkować
+      litery w wyrazie'', but even better is ''odrodzić słowo'' or ''przywrócić słowo do poprawnej formy''.
+      The verb ''odszyfrować'' introduces a cryptographic connotation that does not match the task. A
+      more accurate and natural choice would be ''uporządkuj litery w słowach'' or ''odmieszaj słowa''.
+      Therefore, the translation distorts the meaning by using a term associated with code-breaking rather
+      than letter rearrangement.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Twoim zadaniem jest uporządkowanie liter w wyrazach zdania, które zostały pomieszane.
+
+
+  W każdym wyrazie zdania litery mogły zostać losowo przestawione. Twoim zadaniem jest przywrócenie ich
+  do pierwotnej kolejności.
+
+
+  Kolejność wyrazów w zdaniu została zachowana. Zachowano również styl zdania (tj. interpunkcję, wielkie
+  litery, podziały wierszy itp.).
+
+
+  Podaj zdanie z wyrazami w poprawnej kolejności liter.
+
+
+  Teraz uporządkuj litery w tych wyrazach: {words}'

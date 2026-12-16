@@ -1,0 +1,45 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Considere um {n_sides, plural, one {#-gono convexo} other {#-gono convexo}} cujos primeiros
+      {n_minus_1, plural, one {# ângulo interno} other {# ângulos internos}} são: {angle_list}. Calcule
+      a medida do ângulo restante.Retorne apenas o ângulo como resposta.Não indique as unidades na resposta.'
+    to: 'Considere um {n_sides}-gono convexo cujos primeiros {n_minus_1, plural, one {# ângulo interno}
+      other {# ângulos internos}} são: {angle_list}. Calcule a medida do ângulo restante. Retorne apenas
+      o ângulo como resposta. Não indique as unidades na resposta.'
+    reason: '"{n_sides, plural, one {#-gono convexo} other {#-gono convexo}}" is incorrect because the
+      plural form is not needed for numerical prefixes in Portuguese; it should be "{n_sides}-gono convexo"
+      without plural handling, as "-gono" is a suffix and not a noun that agrees in number. The current
+      form incorrectly applies pluralization to the numeral prefix, which is ungrammatical in Portuguese.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Dado um polígono convexo com {n_sides, plural, one {# lado} other {# lados}}, os seus primeiros {n_minus_1,
+  plural, one {# ângulo interno} other {# ângulos internos}} são: {angle_list}. Qual é a medida do ângulo
+  interno restante (em graus)?Retorne apenas o ângulo como resposta.Não indique as unidades na resposta.'
+- 'Um polígono convexo tem {n_sides, plural, one {# lado} other {# lados}}. As medidas dos primeiros {n_minus_1,
+  plural, one {# ângulo interno} other {# ângulos internos}} são: {angle_list}. Determine a medida do
+  último ângulo interno.Retorne apenas o ângulo como resposta.Não indique as unidades na resposta.'
+- 'Considere um {n_sides}-gono convexo cujos primeiros {n_minus_1, plural, one {# ângulo interno} other
+  {# ângulos internos}} são: {angle_list}. Calcule a medida do ângulo restante. Retorne apenas o ângulo
+  como resposta. Não indique as unidades na resposta.'

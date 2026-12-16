@@ -1,0 +1,96 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: at_least_template, exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: exact_template
+    from: '{n, plural, one {Kakšna je verjetnost, da dobimo natanko {k} glavo pri {n} metu poštene kovance?}
+      two {Kakšna je verjetnost, da dobimo natanko {k} glavi pri {n} metih poštene kovance?} few {Kakšna
+      je verjetnost, da dobimo natanko {k} glave pri {n} metih poštene kovance?} other {Kakšna je verjetnost,
+      da dobimo natanko {k} glav pri {n} metih poštene kovance?}}'
+    to: '{n, plural, one {Kakšna je verjetnost, da dobimo natanko {k} {k, plural, one {glavo} two {glavi}
+      few {glave} other {glav}} pri {n} metu poštenega kovanca?} two {Kakšna je verjetnost, da dobimo
+      natanko {k} {k, plural, one {glavo} two {glavi} few {glave} other {glav}} pri {n} metih poštenega
+      kovanca?} few {Kakšna je verjetnost, da dobimo natanko {k} {k, plural, one {glavo} two {glavi} few
+      {glave} other {glav}} pri {n} metih poštenih kovancev?} other {Kakšna je verjetnost, da dobimo natanko
+      {k} {k, plural, one {glavo} two {glavi} few {glave} other {glav}} pri {n} metih poštenih kovancev?}}'
+    reason: 'The phrase ''metu poštene kovance'' has incorrect case and agreement: ''metu'' is in the
+      locative singular but should be ''metu'' (dative singular) only if the number is 1; however, the
+      noun ''kovance'' (accusative of ''kovance'') is incorrectly used instead of the genitive ''kovance''
+      which should agree with ''poštene kovance'' -> ''poštenega kovanca'' (genitive singular) or ''poštenih
+      kovancev'' (genitive plural). The correct form should be ''pri {n} metih poštenega kovanca'' for
+      singular and ''pri {n} metih poštenih kovancev'' for plural. Also, in the examples, ''pri 12 metih
+      poštene kovance'' is incorrect; it should be ''poštenih kovancev''. The back-translation reveals
+      that ''toss of a fair coin'' is not accurately reflected in Slovenian due to the wrong noun form.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: at_least_template
+    from: '{n, plural, one {Kakšna je verjetnost, da dobimo vsaj {k} glavo pri {n} metu poštene kovance?}
+      two {Kakšna je verjetnost, da dobimo vsaj {k} glavi pri {n} metih poštene kovance?} few {Kakšna
+      je verjetnost, da dobimo vsaj {k} glave pri {n} metih poštene kovance?} other {Kakšna je verjetnost,
+      da dobimo vsaj {k} glav pri {n} metih poštene kovance?}}'
+    to: '{n, plural, one {Kakšna je verjetnost, da dobimo vsaj {k} {k, plural, one {glavo} two {glavi}
+      few {glave} other {glav}} pri {n} metu poštenega kovanca?} two {Kakšna je verjetnost, da dobimo
+      vsaj {k} {k, plural, one {glavo} two {glavi} few {glave} other {glav}} pri {n} metih poštenega kovanca?}
+      few {Kakšna je verjetnost, da dobimo vsaj {k} {k, plural, one {glavo} two {glavi} few {glave} other
+      {glav}} pri {n} metih poštenih kovancev?} other {Kakšna je verjetnost, da dobimo vsaj {k} {k, plural,
+      one {glavo} two {glavi} few {glave} other {glav}} pri {n} metih poštenih kovancev?}}'
+    reason: 'Same issue as in exact_template: ''pri {n} metih poštene kovance'' uses incorrect case and
+      agreement. The noun ''kovance'' is in the accusative case, but the correct form should be genitive:
+      ''poštenega kovanca'' (singular) or ''poštenih kovancev'' (plural). The phrase ''poštene kovance''
+      does not agree in case or number with the context. This error appears in all examples, e.g., ''pri
+      12 metih poštene kovance'' should be ''pri 12 metih poštenih kovancev''. The structure ''metih poštene
+      kovance'' is ungrammatical in Slovenian.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: at_least_template
+    from: '{n, plural, one {Kakšna je verjetnost, da dobimo vsaj {k} {k, plural, one {glavo} two {glavi}
+      few {glave} other {glav}} pri {n} metu poštenega kovanca?} two {Kakšna je verjetnost, da dobimo
+      vsaj {k} {k, plural, one {glavo} two {glavi} few {glave} other {glav}} pri {n} metih poštenega kovanca?}
+      few {Kakšna je verjetnost, da dobimo vsaj {k} {k, plural, one {glavo} two {glavi} few {glave} other
+      {glav}} pri {n} metih poštenih kovancev?} other {Kakšna je verjetnost, da dobimo vsaj {k} {k, plural,
+      one {glavo} two {glavi} few {glave} other {glav}} pri {n} metih poštenih kovancev?}}'
+    to: Kakšna je verjetnost, da dobimo vsaj {k, plural, one {# glavo} two {# glavi} few {# glave} other
+      {# glav}} pri {n, plural, one {# metu} two {# metih} few {# metih} other {# metih}} poštenega kovanca?
+    reason: 'bad format string: unexpected ''{'' in field name'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: exact_template
+    from: '{n, plural, one {Kakšna je verjetnost, da dobimo natanko {k} {k, plural, one {glavo} two {glavi}
+      few {glave} other {glav}} pri {n} metu poštenega kovanca?} two {Kakšna je verjetnost, da dobimo
+      natanko {k} {k, plural, one {glavo} two {glavi} few {glave} other {glav}} pri {n} metih poštenega
+      kovanca?} few {Kakšna je verjetnost, da dobimo natanko {k} {k, plural, one {glavo} two {glavi} few
+      {glave} other {glav}} pri {n} metih poštenih kovancev?} other {Kakšna je verjetnost, da dobimo natanko
+      {k} {k, plural, one {glavo} two {glavi} few {glave} other {glav}} pri {n} metih poštenih kovancev?}}'
+    to: Kakšna je verjetnost, da dobimo natanko {k, plural, one {# glavo} two {# glavi} few {# glave}
+      other {# glav}} pri {n, plural, one {# metu} two {# metih} few {# metih} other {# metih}} poštenega
+      kovanca?
+    reason: 'bad format string: unexpected ''{'' in field name'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+exact_template: Kakšna je verjetnost, da dobimo natanko {k, plural, one {# glavo} two {# glavi} few {#
+  glave} other {# glav}} pri {n, plural, one {# metu} two {# metih} few {# metih} other {# metih}} poštenega
+  kovanca?
+at_least_template: Kakšna je verjetnost, da dobimo vsaj {k, plural, one {# glavo} two {# glavi} few {#
+  glave} other {# glav}} pri {n, plural, one {# metu} two {# metih} few {# metih} other {# metih}} poštenega
+  kovanca?

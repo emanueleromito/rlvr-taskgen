@@ -1,0 +1,56 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Hungarian draft adds 'tizedes tört formájában' (in decimal fraction form),
+      which is not present in the English source and goes beyond the original instruction. The English
+      source only asks for 'the final answer' without specifying the format, while the Hungarian explicitly
+      requires decimal form. This adds an instruction not in the original, making it different in task
+      specificity.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{expression} = végeredményét tizedes ponttal írd fel!'
+    to: 'Számítsd ki és írd fel a következő számtani feladat végeredményét tizedes ponttal: {expression}
+      ='
+    reason: 'The Hungarian draft ''végeredményét tizedes ponttal írd fel!'' uses a possessive suffix (''végeredményét'')
+      that incorrectly implies ''its final result'', but the instruction should be imperative and address
+      the student directly. The word order and phrasing are unnatural in Hungarian. A natural and correct
+      version would use an imperative like ''Írd fel a végeredményt tizedes ponttal!'' or similar. Additionally,
+      the back-translation shows a mismatch in focus: the original asks to ''state the final answer'',
+      while the draft emphasizes ''write with decimal point'' without clearly stating what is to be written.
+      The examples also show ungrammatical structure due to the misplaced possessive.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Számítsd ki és írd fel a következő számtani feladat végeredményét tizedes ponttal: {expression}
+      ='
+    to: 'Add meg a következő számtani feladat végeredményét tizedes tört formájában: {expression} ='
+    reason: The phrase 'tizedes ponttal' is unnatural and incorrect in this context. The correct way to
+      express that the answer should be written with a decimal point is 'tizedes törtként' or 'tizedesponttal
+      jelölve', but 'tizedes ponttal' literally means 'with decimal point' in a way that suggests physical
+      presence rather than notation. Native Hungarian would use a more natural phrasing such as 'tizedes
+      tört formájában' or 'tizedesjeggyel'. The instruction also adds 'Számítsd ki és írd fel' (Calculate
+      and write down), while the original only asks to 'State', making it more directive than the source.
+      This changes the tone and adds an action not emphasized in the original.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Add meg a következő számtani feladat végeredményét tizedes tört formájában: {expression}
+  ='

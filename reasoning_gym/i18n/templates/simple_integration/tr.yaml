@@ -1,0 +1,108 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, question_templates[1].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'İlkel fonksiyonu hesaplayınız: ∫ {integrand} dx'
+    to: 'Belirsiz integrali hesaplayınız: ∫ {integrand} dx'
+    reason: The term 'ilkel fonksiyonu' (primitive function) is mathematically correct but less common
+      and slightly more technical than 'belirsiz integral' in standard Turkish calculus education. While
+      not incorrect, it deviates from the standard phrasing expected in most Turkish university-level
+      materials, where 'belirsiz integral' is the standard term. The English source uses 'antiderivative',
+      which is synonymous, but the Turkish version should match the register and common usage. A more
+      natural and commonly used equivalent would be 'ters türev' or keeping 'belirsiz integral'. Thus,
+      'ilkel fonksiyonu' is unnatural in this context.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: '
+
+      Hesaplamalarınızı yaparken aşağıdaki kurallara uyunuz:
+
+      1. Üsleri belirtmek için ^ yerine ** kullanınız. Örneğin, 7*X^2 yerine 7*X**2 yazınız.
+
+      2. Çarpma işlemlerinin tümünde * sembolünü kullanınız. Örneğin, `-3*X**3*sin(X) - 9*X**2*cos(X)
+      + 18*X*sin(X) + 18*cos(X) + C` yerine `-3x3sin(x) - 9x2cos(x) + 18xsin(x) + 18cos(x) + C` yazmayınız.
+
+      '
+    to: '
+
+      Hesaplamalarınızı yaparken aşağıdaki kurallara uyunuz:
+
+      1. Üsleri belirtmek için ^ yerine ** kullanınız. Örneğin, 7*X**2 yerine 7*X^2 yazmayınız.
+
+      2. Çarpma işlemlerinin tümünde * sembolünü kullanınız. Örneğin, `-3x3sin(x) - 9x2cos(x) + 18xsin(x)
+      + 18cos(x) + C` yerine `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` yazınız.
+
+      '
+    reason: 'In the second rule, the Turkish says: `yerine ... yazmayınız` meaning ''instead of ... do
+      not write'', which reverses the intended meaning. It should be advising the student to write the
+      version *with* `*` symbols, but the structure incorrectly suggests avoiding the correct form. The
+      correct phrasing should be: `... yerine ... yazınız` (write ... instead of ...) or restructured
+      to clearly indicate that the first (long) expression is the correct one to use. As written, it confuses
+      the student by telling them *not* to write the properly formatted version.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: answer_instruction
+    from: '
+
+      Hesaplamalarınızı yaparken aşağıdaki kurallara uyunuz:
+
+      1. Üsleri belirtmek için ^ yerine ** kullanınız. Örneğin, 7*X**2 yerine 7*X^2 yazmayınız.
+
+      2. Çarpma işlemlerinin tümünde * sembolünü kullanınız. Örneğin, `-3x3sin(x) - 9x2cos(x) + 18xsin(x)
+      + 18cos(x) + C` yerine `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` yazınız.
+
+      '
+    to: '
+
+      Hesaplamalarınızı yaparken aşağıdaki kurallara uyunuz:
+
+      1. Üsleri belirtmek için ^ yerine ** kullanınız. Örneğin, 7*X^2 yerine 7*X**2 yazınız.
+
+      2. Çarpma işlemlerinin tümünde * sembolünü kullanınız. Örneğin, `-3x3sin(x) - 9x2cos(x) + 18xsin(x)
+      + 18cos(x) + C` yerine `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` yazınız.
+
+      '
+    reason: In the Turkish 'answer_instruction', the phrase '7*X**2 yerine 7*X^2 yazmayınız' incorrectly
+      implies 'do not write 7*X^2, write 7*X**2' by using 'yerine' (instead of) in reverse. The correct
+      instruction should be to use **, so it should say '7*X^2 yerine 7*X**2 yazınız' (write 7*X**2 instead
+      of 7*X^2). As written, it says 'use **, for example, do not write 7*X^2, write 7*X^2' — which is
+      contradictory. The back-translation exposes this confusion. The second example has the same issue
+      with 'yerine' being used in the wrong direction.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Belirsiz integrali bulunuz: ∫ {integrand} dx'
+- 'Belirsiz integrali hesaplayınız: ∫ {integrand} dx'
+- 'Belirsiz integrali değerlendiriniz: ∫ {integrand} dx'
+answer_instruction: '
+
+  Hesaplamalarınızı yaparken aşağıdaki kurallara uyunuz:
+
+  1. Üsleri belirtmek için ^ yerine ** kullanınız. Örneğin, 7*X^2 yerine 7*X**2 yazınız.
+
+  2. Çarpma işlemlerinin tümünde * sembolünü kullanınız. Örneğin, `-3x3sin(x) - 9x2cos(x) + 18xsin(x)
+  + 18cos(x) + C` yerine `-3*X**3*sin(X) - 9*X**2*cos(X) + 18*X*sin(X) + 18*cos(X) + C` yazınız.
+
+  '

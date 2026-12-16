@@ -1,0 +1,96 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"Jepni përgjigjen tuaj" translates to ''Give your answer'', but the English source
+      has a typo: ''Provide you answer'' (should be ''your''). The Albanian draft correctly uses ''tuaj''
+      (your), so the meaning is clear and natural. However, the phrase "listë fjalësh të ndara me presje"
+      is slightly unnatural; a more natural phrasing would be "listë fjalësh të ndara me presje, me një
+      hapësirë pas çdo presjeje" to match the precision of the original. More importantly, the instruction
+      says ''Reverse this list of words: {words}'' but the Albanian uses ''listën e mëposhtme të fjalëve''
+      (''the following list of words''), which introduces ''e mëposhtme'' (following) not present in the
+      original. This adds information not in the source, potentially affecting task interpretation. Also,
+      ''renditini në mënyrë të kundërt'' (''arrange in reverse order'') is acceptable but slightly more
+      complex than needed; ''ktheni renditjen'' or ''ktheni listën'' would be more direct. While understandable,
+      it''s not perfectly aligned in wording or naturalness.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Zgjidhni ushtrimin vijues.
+
+
+      Jepni përgjigjen si listë fjalësh të ndara me presje, me një hapësirë pas presjes.
+
+
+      Shkruani listën e mëposhtme fjalësh në rend të kundërt: {words}
+
+      '
+    to: 'Zgjidhni problemin vijues.
+
+
+      Furnizoni përgjigjen tuaj si listë fjalësh të ndara me presje, me një hapësirë pas çdo presjeje.
+
+
+      Shkruani listën e mëposhtme fjalësh në rend të kundërt: {words}'
+    reason: The phrase 'Jepni përgjigjen' incorrectly translates 'Provide you answer' (which is a typo
+      in English for 'Provide your answer'). While the meaning is recoverable, the instruction in Albanian
+      uses 'Jepni përgjigjen' (Give the answer) instead of a more accurate rendering of the intended 'Provide
+      your answer', which would better match the expected register. Additionally, the back-translation
+      shows 'Provide your answer', but the Albanian draft uses an imperative form that is slightly more
+      direct ('Jepni') and less natural in instructional contexts where politeness is expected. A more
+      natural and accurate phrasing would be 'Jepni përgjigjen tuaj' or 'Furnizoni përgjigjen tuaj'. Furthermore,
+      the phrase 'listë fjalësh të ndara me presje' is acceptable, but 'me një hapësirë pas presjes' should
+      ideally specify 'pas çdo presjeje' (after each comma) to avoid ambiguity. The example is grammatically
+      correct, but the instruction lacks precision in phrasing.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Zgjidhni problemin vijues.
+
+
+      Furnizoni përgjigjen tuaj si listë fjalësh të ndara me presje, me një hapësirë pas çdo presjeje.
+
+
+      Shkruani listën e mëposhtme fjalësh në rend të kundërt: {words}'
+    to: 'Zgjidhni problemin vijues.
+
+
+      Jepni përgjigjen tuaj si listë fjalësh të ndara me presje, me një hapësirë pas presjes.
+
+
+      Renditini në mënyrë të kundërt listën e mëposhtme të fjalëve: {words}'
+    reason: 'The phrase ''Furnizoni përgjigjen tuaj'' is unnatural and overly literal; the correct and
+      natural phrasing in Albanian would be ''Jepni përgjigjen tuaj''. Additionally, ''me një hapësirë
+      pas çdo presjeje'' is accurate but less natural; ''një hapësirë pas presjes'' or simply ''me një
+      hapësirë pas presjes'' would be more typical. Furthermore, ''listë e mëposhtme fjalësh'' in the
+      example creates a grammatical agreement issue: ''e mëposhtme'' is feminine singular, but ''fjalësh''
+      is plural, so it should be ''të mëposhtëm'' to match the plural genitive. Also, ''Shkruani'' implies
+      ''write down'', which may be acceptable, but ''Anulojeni rendin'' or ''Renditini në mënyrë të kundërt''
+      would more precisely convey ''reverse the order''. The back-translation shows improved clarity,
+      indicating the original Albanian is less accurate.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Zgjidhni problemin vijues.
+
+
+  Jepni përgjigjen tuaj si listë fjalësh të ndara me presje, me një hapësirë pas presjes.
+
+
+  Renditini në mënyrë të kundërt listën e mëposhtme të fjalëve: {words}'

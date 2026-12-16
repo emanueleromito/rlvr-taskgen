@@ -1,0 +1,77 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Je moet in totaal {num_courses, plural, one {# cursus} other {# cursussen}} volgen, genummerd
+      van 0 tot {last_index}.
+
+
+      Je krijgt de volgende lijst met vereisten, waarbij prerequisites[i] = (a_i, b_i) betekent dat je
+      eerst cursus b_i moet volgen als je cursus a_i wilt doen:
+
+      {prerequisites}
+
+
+      Geef True terug als je alle cursussen kunt afronden met inachtneming van de vereisten, anders False.
+      Het antwoord moet één van deze twee woorden zijn.
+
+      '
+    to: 'Je moet in totaal {num_courses, plural, one {# cursus} other {# cursussen}} doen, genummerd van
+      0 tot {last_index}.
+
+
+      Je krijgt de volgende lijst met vereisten, waarbij prerequisites[i] = (a_i, b_i) betekent dat je
+      eerst cursus b_i moet doen als je cursus a_i wilt doen:
+
+      {prerequisites}
+
+
+      Geef True terug als je alle cursussen kunt afronden gezien de vereisten, anders False.
+
+      '
+    reason: 'The Dutch draft uses ''volgen'' which back-translates to ''follow'', but the intended meaning
+      in context is ''take'' (courses), which is more naturally expressed in Dutch as ''volgen'' can be
+      ambiguous. However, the main issue is in the phrase "met inachtneming van de vereisten": this is
+      an unnatural and overly literal translation of ''considering the prerequisites''. A more natural
+      Dutch equivalent would be "rekening houdend met de vereisten" or simply "gezien de vereisten". Additionally,
+      the instruction says "Geef True terug... anders False", but then adds "Het antwoord moet één van
+      deze twee woorden zijn", which is redundant and slightly awkward in Dutch. While not incorrect,
+      it disrupts fluency. Moreover, the English source does not explicitly state that the answer must
+      be one of the two words — it is implied — but the Dutch version adds this, potentially altering
+      emphasis. However, since the task requires the answer to be machine-compared and the instruction
+      includes ''True'' and ''False'' in English, this addition is acceptable. The main problem is unnatural
+      phrasing: "met inachtneming van de vereisten" — this phrase is legal but not idiomatic in this context.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Je moet in totaal {num_courses, plural, one {# cursus} other {# cursussen}} doen,
+  genummerd van 0 tot {last_index}.
+
+
+  Je krijgt de volgende lijst met vereisten, waarbij prerequisites[i] = (a_i, b_i) betekent dat je eerst
+  cursus b_i moet doen als je cursus a_i wilt doen:
+
+  {prerequisites}
+
+
+  Geef True terug als je alle cursussen kunt afronden gezien de vereisten, anders False.
+
+  '

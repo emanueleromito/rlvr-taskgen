@@ -1,0 +1,133 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: hint_function, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Aşağıdaki emoji bir cümle ile kodlanmıştır.
+
+
+      Bu emojiden şu cümleyi çözün: {sentence}
+
+
+      {hint_function}
+
+
+      Gizli cümleyi son yanıtınız olarak döndürün.
+
+      '
+    to: 'Aşağıdaki emoji, içinde gizli bir cümle barındırıyor.
+
+
+      Bu emojiden gizli cümleyi çözün: {sentence}
+
+
+      {hint_function}
+
+
+      Gizli cümleyi son yanıtınız olarak döndürün.
+
+      '
+    reason: The phrase 'bir cümle ile kodlanmıştır' incorrectly uses 'ile' (with) which implies the emoji
+      was encoded using a sentence as a tool, but the intended meaning is that the emoji contains or encodes
+      a hidden sentence. The correct phrasing should reflect that the sentence is hidden inside the emoji
+      via Unicode variation selectors, not that it was encoded 'with' a sentence. This misrepresents the
+      technical task. Also, 'şu cümleyi çözün' ('decode this sentence') is inaccurate — the solver decodes
+      the emoji to recover the sentence, not decode the sentence itself.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: hint_function
+    from: "İpucu burada:\n```python\ndef variance_selector_to_byte(variation_selector):\n    variation_selector_codepoint\
+      \ = ord(variation_selector)\n    if 0xFE00 <= variation_selector_codepoint <= 0xFE0F:\n        return\
+      \ variation_selector_codepoint - 0xFE00\n    elif 0xE0100 <= variation_selector_codepoint <= 0xE01EF:\n\
+      \        return variation_selector_codepoint - 0xE0100 + 16\n    else:\n        return None\n\n\
+      def decode(encoded_sentence):\n    decoded_bytes = []\n    variation_selectors_part = encoded_sentence[1:]\n\
+      \    for char in variation_selectors_part:\n        byte_val = variance_selector_to_byte(char)\n\
+      \        if byte_val is not None:\n            decoded_bytes.append(byte_val)\n    return bytes(decoded_bytes).decode('utf-8')\n\
+      ```\n"
+    to: "İpucu:\n```python\ndef variance_selector_to_byte(variation_selector):\n    variation_selector_codepoint\
+      \ = ord(variation_selector)\n    if 0xFE00 <= variation_selector_codepoint <= 0xFE0F:\n        return\
+      \ variation_selector_codepoint - 0xFE00\n    elif 0xE0100 <= variation_selector_codepoint <= 0xE01EF:\n\
+      \        return variation_selector_codepoint - 0xE0100 + 16\n    else:\n        return None\n\n\
+      def decode(encoded_sentence):\n    decoded_bytes = []\n    variation_selectors_part = encoded_sentence[1:]\n\
+      \    for char in variation_selectors_part:\n        byte_val = variance_selector_to_byte(char)\n\
+      \        if byte_val is not None:\n            decoded_bytes.append(byte_val)\n    return bytes(decoded_bytes).decode('utf-8')\n\
+      ```\n"
+    reason: The translation 'İpucu burada:' for 'Here is a hint:' is not natural Turkish in this context.
+      A more natural phrasing would be 'İşte bir ipucu:' or simply 'İpucu:'. 'İpucu burada:' literally
+      means 'Hint is here', which is awkward and less idiomatic for instructional contexts.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Aşağıdaki emoji, içinde gizli bir cümle barındırıyor.
+
+
+      Bu emojiden gizli cümleyi çözün: {sentence}
+
+
+      {hint_function}
+
+
+      Gizli cümleyi son yanıtınız olarak döndürün.
+
+      '
+    to: 'Aşağıdaki emoji, bir cümle ile kodlanmıştır.
+
+
+      Emojiden şu cümleyi çözün: {sentence}
+
+
+      {hint_function}
+
+
+      Gizli cümleyi son yanıtınız olarak döndürün.
+
+      '
+    reason: The phrase 'içinde gizli bir cümle barındırıyor' implies the emoji inherently contains a hidden
+      sentence, which slightly alters the meaning from the English 'is encoded with a sentence'—focusing
+      more on concealment than encoding. The intended technical sense of encoding via Unicode variation
+      selectors is lost. A more accurate phrasing would preserve the idea of encoding rather than hiding.
+      Also, 'Bu emojiden gizli cümleyi çözün' uses 'çözün' (imperative plural or formal), which is acceptable,
+      but 'gizli cümleyi' adds 'gizli' (hidden) not present in the original instruction, potentially overemphasizing
+      secrecy rather than encoding. The original English does not use 'hidden' in the decode instruction,
+      only in the general description. This introduces inconsistency and slight meaning shift.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Aşağıdaki emoji, bir cümle ile kodlanmıştır.
+
+
+  Emojiden şu cümleyi çözün: {sentence}
+
+
+  {hint_function}
+
+
+  Gizli cümleyi son yanıtınız olarak döndürün.
+
+  '
+hint_function: "İpucu:\n```python\ndef variance_selector_to_byte(variation_selector):\n    variation_selector_codepoint\
+  \ = ord(variation_selector)\n    if 0xFE00 <= variation_selector_codepoint <= 0xFE0F:\n        return\
+  \ variation_selector_codepoint - 0xFE00\n    elif 0xE0100 <= variation_selector_codepoint <= 0xE01EF:\n\
+  \        return variation_selector_codepoint - 0xE0100 + 16\n    else:\n        return None\n\ndef decode(encoded_sentence):\n\
+  \    decoded_bytes = []\n    variation_selectors_part = encoded_sentence[1:]\n    for char in variation_selectors_part:\n\
+  \        byte_val = variance_selector_to_byte(char)\n        if byte_val is not None:\n            decoded_bytes.append(byte_val)\n\
+  \    return bytes(decoded_bytes).decode('utf-8')\n```\n"

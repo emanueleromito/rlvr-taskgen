@@ -1,0 +1,379 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Turkish draft contains a critical formatting error: in the JSON example inside
+      the ```json code fence, the double curly braces {{ and }} are incorrectly rendered as single braces
+      { and } in the back-translation. The instruction states that ''question_template goes through Python
+      str.format, so every literal curly brace in the JSON example must stay DOUBLED ({{ and }}); only
+      {state_update_prompt} is a single-brace placeholder''. However, in the Turkish draft, the example
+      shows `[{"Agent[0.5, 0.5]":...`, which uses single braces, meaning it would break during string
+      formatting. This violates the required syntax and would cause a Python error. Therefore, despite
+      otherwise accurate and natural translation, the draft fails on a technically crucial point.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: agent_state_template, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Merkezî bir planlayıcı olarak, renkli kutuları ızgara benzeri bir alanda ilgili renk kodlu hedeflerine
+      taşımakla görevli ajanları yönlendiriyorsunuz.
+
+      Her ajan 1x1 bir kareyi kaplar ve yalnızca kendi karesindeki nesnelerle etkileşime girebilir. Ajanlar,
+      bir kutuyu bitişik bir kareye veya
+
+      doğrudan aynı renkteki hedef kareye taşıyabilir. Bir karede birden fazla kutu ve hedef bulunabilir.
+      Kareler, merkez koordinatlarıyla tanımlanır (örneğin, square[0.5, 0.5]). Eylemler şu formatta yazılır:
+      move(box_color, destination); burada box_color kutunun rengi,
+
+      destination ise aynı renkteki bir hedef veya bitişik bir karedir. Amacınız, tüm kutuları en verimli
+      şekilde ilgili renk kodlu hedeflerine ulaştırmak için
+
+      eylem planları dizisi oluşturarak her ajana talimat vermektir.
+
+
+      Eylem planınızı belirlerken aşağıdaki kurallara uyunuz:
+
+      1. Ajan Başına Tek Eylem: Her ajana bir seferde yalnızca bir eylem atayın. Ancak nihai cevap, birden
+      fazla adım için eylem planlarının listesi olmalıdır.
+
+      2. Benzersiz Ajan Anahtarları: Eylem planında JSON formatında her ajana benzersiz bir anahtar kullanın.
+      Anahtar, ajanın koordinatları "Agent[x, y]" formatında olmalıdır.
+
+      3. Kutuları Hedeflere Eşlemeyi Önceliklendirin: Bir kutuyu hedefine eşleyecek eylemleri, kutuyu
+      bitişik bir kareye taşımaya her zaman tercih edin.
+
+      4. Ardışık Eylem Planlaması: Döndürülen cevap, birden fazla adım için eylem planlarının listesi
+      olmalıdır; yalnızca tek adımlık bir plan döndürmeyin.
+
+      5. Açık Biçimlendirme: Eylem planının JSON formatında açıkça biçimlendirildiğinden emin olun; her
+      ajanın eylemi anahtar-değer çifti olarak belirtilmelidir.
+
+      6. Çakışma Çözümü: Hiçbir iki ajana birbirinin eylemine müdahale edecek eylemler atanmadığından
+      emin olun.
+
+      7. Verimliliği Optimize Edin: Tüm kutuları hedefleriyle eşlemek için gereken hamle sayısını en aza
+      indirmeye çalışın.
+
+
+      Eylem planınız için format şu şekildedir:
+
+      Lütfen nihai cevabınızı eylem sözlüklerinin bir listesi olarak verin.
+
+      Örnek:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Eylem planında yalnızca bir sonraki görevi olan ajanları dahil edin.
+
+
+
+      Şu anda taşınmamış kutular ve ajanlar: {state_update_prompt}
+
+      '
+    to: '
+
+      Merkezi bir planlayıcı olarak, renkli kutuları ızgara benzeri bir alanda ilgili renk kodlu hedeflerine
+      taşımakla görevli ajanları yönlendiriyorsunuz.
+
+      Her ajan 1x1 bir kareyi kaplar ve yalnızca kendi karesindeki nesnelerle etkileşime girebilir. Ajanlar,
+      bir kutuyu bitişik bir kareye veya
+
+      doğrudan aynı renkteki hedef kareye taşıyabilir. Bir karede birden fazla kutu ve hedef bulunabilir.
+      Kareler, merkez koordinatlarıyla tanımlanır (örneğin, square[0.5, 0.5]). Eylemler şu formatta yazılır:
+      move(box_color, destination); burada box_color kutunun rengi,
+
+      destination ise aynı renkteki bir hedef veya bitişik bir karedir. Amacınız, tüm kutuları en verimli
+      şekilde ilgili renk kodlu hedeflerine ulaştırmak için
+
+      eylem planları dizisi oluşturarak her ajana talimat vermektir.
+
+
+      Eylem planınızı belirlerken aşağıdaki kurallara uyunuz:
+
+      1. Ajan Başına Tek Eylem: Her ajana bir seferde yalnızca bir eylem atayın. Ancak nihai cevap, birden
+      fazla adım için eylem planlarının listesi olmalıdır.
+
+      2. Benzersiz Ajan Anahtarları: Eylem planında JSON formatında her ajana benzersiz bir anahtar kullanın.
+      Anahtar, ajanın koordinatları "Agent[x, y]" formatında olmalıdır.
+
+      3. Kutuları Hedeflere Eşlemeyi Önceliklendirin: Bir kutuyu hedefine eşleyecek eylemleri, kutuyu
+      bitişik bir kareye taşımaya her zaman tercih edin.
+
+      4. Ardışık Eylem Planlaması: Döndürülen cevap, birden fazla adım için eylem planlarının listesi
+      olmalıdır; yalnızca tek adımlık bir plan döndürmeyin.
+
+      5. Açık Biçimlendirme: Eylem planının JSON formatında açıkça biçimlendirildiğinden emin olun; her
+      ajanın eylemi anahtar-değer çifti olarak belirtilmelidir.
+
+      6. Çakışma Çözümü: Hiçbir iki ajana birbirinin eylemine müdahale edecek eylemler atanmadığından
+      emin olun.
+
+      7. Verimliliği Optimize Edin: Tüm kutuları hedefleriyle eşlemek için gereken hamle sayısını en aza
+      indirmeye çalışın.
+
+
+      Eylem planınız için format şu şekildedir:
+
+      Lütfen nihai cevabınızı eylem sözlüklerinin bir listesi olarak verin.
+
+      Örnek:
+
+      ```json
+
+      [{{{{Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}}}},
+      {{{{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}}}, {{{{...}}}}...]
+
+      ```
+
+      Eylem planında yalnızca bir sonraki görevi olan ajanları dahil edin.
+
+
+
+      Şu anda kalan kutular ve ajanlar: {state_update_prompt}
+
+      '
+    reason: 'The Turkish draft mistranslates ''the current left boxes and agents are'' as ''Şu anda taşınmamış
+      kutular ve ajanlar'', which means ''currently untransported boxes and agents''. This changes the
+      meaning: ''left'' here refers to the remaining/unchanged state of boxes and agents in the system,
+      not specifically ''untransported'' ones. The word ''taşınmamış'' introduces a semantic bias toward
+      movement that is not in the original. Also, ''Merkezî'' is an unnatural spelling; it should be ''merkezi''
+      (without circumflex) for natural Turkish. Furthermore, in the example, the closing braces in the
+      JSON are incorrectly rendered as single instead of doubled, which violates the instruction that
+      all literal braces must be doubled ({{ and }}) to survive Python str.format. This could break the
+      code parsing.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: agent_state_template
+    from: 'Agent[{row}, {column}]: square[{row}, {column}] karesindeyim, {items} gözlemliyorum, yapabileceklerim
+      {actions}
+
+      '
+    to: 'Agent[{row}, {column}]: square[{row}, {column}] karesinde bulunuyorum, {items} öğelerini görebiliyorum,
+      yapabileceğim eylemler: {actions}
+
+      '
+    reason: 'The Turkish draft uses ''karesindeyim, {items} gözlemliyorum, yapabileceklerim {actions}''
+      which is grammatically correct but slightly unnatural in register; a more natural phrasing would
+      be ''bulunuyorum ve {items} öğelerini görebiliyorum, yapabileceğim eylemler: {actions}''. More importantly,
+      the translation drops the first-person ''I am'' structure of the original (''I am in...'', ''I can
+      observe...'', ''I can do...''), weakening the agent''s perspective. Also, in the example, the placeholder
+      {actions} is rendered as empty list [] without proper spacing or context, but the main issue is
+      that the sentence ending lacks a line break as required; the newline character is missing in the
+      template implementation.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Merkezi bir planlayıcı olarak, renkli kutuları ızgara benzeri bir alanda ilgili renk kodlu hedeflerine
+      taşımakla görevli ajanları yönlendiriyorsunuz.
+
+      Her ajan 1x1 bir kareyi kaplar ve yalnızca kendi karesindeki nesnelerle etkileşime girebilir. Ajanlar,
+      bir kutuyu bitişik bir kareye veya
+
+      doğrudan aynı renkteki hedef kareye taşıyabilir. Bir karede birden fazla kutu ve hedef bulunabilir.
+      Kareler, merkez koordinatlarıyla tanımlanır (örneğin, square[0.5, 0.5]). Eylemler şu formatta yazılır:
+      move(box_color, destination); burada box_color kutunun rengi,
+
+      destination ise aynı renkteki bir hedef veya bitişik bir karedir. Amacınız, tüm kutuları en verimli
+      şekilde ilgili renk kodlu hedeflerine ulaştırmak için
+
+      eylem planları dizisi oluşturarak her ajana talimat vermektir.
+
+
+      Eylem planınızı belirlerken aşağıdaki kurallara uyunuz:
+
+      1. Ajan Başına Tek Eylem: Her ajana bir seferde yalnızca bir eylem atayın. Ancak nihai cevap, birden
+      fazla adım için eylem planlarının listesi olmalıdır.
+
+      2. Benzersiz Ajan Anahtarları: Eylem planında JSON formatında her ajana benzersiz bir anahtar kullanın.
+      Anahtar, ajanın koordinatları "Agent[x, y]" formatında olmalıdır.
+
+      3. Kutuları Hedeflere Eşlemeyi Önceliklendirin: Bir kutuyu hedefine eşleyecek eylemleri, kutuyu
+      bitişik bir kareye taşımaya her zaman tercih edin.
+
+      4. Ardışık Eylem Planlaması: Döndürülen cevap, birden fazla adım için eylem planlarının listesi
+      olmalıdır; yalnızca tek adımlık bir plan döndürmeyin.
+
+      5. Açık Biçimlendirme: Eylem planının JSON formatında açıkça biçimlendirildiğinden emin olun; her
+      ajanın eylemi anahtar-değer çifti olarak belirtilmelidir.
+
+      6. Çakışma Çözümü: Hiçbir iki ajana birbirinin eylemine müdahale edecek eylemler atanmadığından
+      emin olun.
+
+      7. Verimliliği Optimize Edin: Tüm kutuları hedefleriyle eşlemek için gereken hamle sayısını en aza
+      indirmeye çalışın.
+
+
+      Eylem planınız için format şu şekildedir:
+
+      Lütfen nihai cevabınızı eylem sözlüklerinin bir listesi olarak verin.
+
+      Örnek:
+
+      ```json
+
+      [{{{{Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}}}},
+      {{{{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}}}, {{{{...}}}}...]
+
+      ```
+
+      Eylem planında yalnızca bir sonraki görevi olan ajanları dahil edin.
+
+
+
+      Şu anda kalan kutular ve ajanlar: {state_update_prompt}
+
+      '
+    to: '
+
+      Merkezi bir planlayıcı olarak, renkli kutuları ızgara benzeri bir alanda ilgili renk kodlu hedeflerine
+      taşımak için ajanları yönlendiriyorsunuz.
+
+      Her ajan 1x1 bir kareyi kaplar ve yalnızca kendi karesindeki nesnelerle etkileşime girebilir. Ajanlar,
+      bir kutuyu bitişik bir kareye veya doğrudan aynı renkteki hedef kareye taşıyabilir. Bir karede birden
+      fazla kutu ve hedef bulunabilir. Kareler, merkez koordinatlarıyla tanımlanır (örneğin, square[0.5,
+      0.5]). Eylemler şu formatta yazılır: move(box_color, destination); burada box_color kutunun rengi,
+      destination ise aynı renkteki bir hedef veya bitişik bir karedir. Amacınız, tüm kutuları en verimli
+      şekilde ilgili renk kodlu hedeflerine ulaştırmak için eylem planları dizisi oluşturarak her ajana
+      talimat vermektir.
+
+
+      Eylem planınızı belirlerken aşağıdaki kurallara uyunuz:
+
+      1. Ajan Başına Tek Eylem: Her ajana bir seferde yalnızca bir eylem atayın. Ancak nihai yanıt, birden
+      fazla adım için eylem planlarının listesi olmalıdır.
+
+      2. Benzersiz Ajan Anahtarları: Eylem planında JSON formatında her ajana benzersiz bir anahtar kullanın.
+      Anahtar, ajanın koordinatları "Agent[x, y]" formatında olmalıdır.
+
+      3. Kutuları Hedeflere Eşlemeyi Önceliklendirin: Bir kutuyu hedefine eşleyecek eylemleri, kutuyu
+      bitişik bir kareye taşımaya her zaman tercih edin.
+
+      4. Ardışık Eylem Planlaması: Yanıt, birden fazla adım için eylem planlarının listesi olmalıdır;
+      yalnızca tek adımlık bir plan döndürmeyin.
+
+      5. Açık Biçimlendirme: Eylem planının JSON formatında açıkça biçimlendirildiğinden emin olun; her
+      ajanın eylemi anahtar-değer çifti olarak belirtilmelidir.
+
+      6. Çakışma Çözümü: Hiçbir iki ajana birbirinin eylemine müdahale edecek eylemler atanmadığından
+      emin olun.
+
+      7. Verimliliği Optimize Edin: Tüm kutuları hedefleriyle eşlemek için gereken hamle sayısını en aza
+      indirmeye çalışın.
+
+
+      Eylem planınız için format şu şekildedir:
+
+      Lütfen yanıtınızı eylem sözlüklerinin bir listesi olarak verin.
+
+      Örnek:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}, {{...}}...]
+
+      ```
+
+      Eylem planında yalnızca bir sonraki görevi olan ajanları dahil edin.
+
+
+
+      Şu anda kalan kutular ve ajanlar: {state_update_prompt}
+
+      '
+    reason: 'The Turkish draft has a critical error in the JSON example: it uses quadruple curly braces
+      {{ {{ and }} }} instead of double {{ and }}. The instruction says that literal curly braces must
+      be doubled, but the draft incorrectly quadruples them, which would break the Python str.format call.
+      This violates the requirement that the JSON fence must have exactly doubled curly braces to survive
+      formatting. Additionally, ''nihai cevap'' (final answer) is repeated unnecessarily in rules 1 and
+      4, and ''döndürülen cevap'' (returned response) slightly varies the meaning. Rule 5 says ''açıkça
+      biçimlendirildiğinden emin olun'' (clearly formatted), while the English says ''clear formatting''
+      — acceptable, but the main issue is the JSON syntax error.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Merkezi bir planlayıcı olarak, renkli kutuları ızgara benzeri bir alanda ilgili renk kodlu hedeflerine
+  taşımak için ajanları yönlendiriyorsunuz.
+
+  Her ajan 1x1 bir kareyi kaplar ve yalnızca kendi karesindeki nesnelerle etkileşime girebilir. Ajanlar,
+  bir kutuyu bitişik bir kareye veya doğrudan aynı renkteki hedef kareye taşıyabilir. Bir karede birden
+  fazla kutu ve hedef bulunabilir. Kareler, merkez koordinatlarıyla tanımlanır (örneğin, square[0.5, 0.5]).
+  Eylemler şu formatta yazılır: move(box_color, destination); burada box_color kutunun rengi, destination
+  ise aynı renkteki bir hedef veya bitişik bir karedir. Amacınız, tüm kutuları en verimli şekilde ilgili
+  renk kodlu hedeflerine ulaştırmak için eylem planları dizisi oluşturarak her ajana talimat vermektir.
+
+
+  Eylem planınızı belirlerken aşağıdaki kurallara uyunuz:
+
+  1. Ajan Başına Tek Eylem: Her ajana bir seferde yalnızca bir eylem atayın. Ancak nihai yanıt, birden
+  fazla adım için eylem planlarının listesi olmalıdır.
+
+  2. Benzersiz Ajan Anahtarları: Eylem planında JSON formatında her ajana benzersiz bir anahtar kullanın.
+  Anahtar, ajanın koordinatları "Agent[x, y]" formatında olmalıdır.
+
+  3. Kutuları Hedeflere Eşlemeyi Önceliklendirin: Bir kutuyu hedefine eşleyecek eylemleri, kutuyu bitişik
+  bir kareye taşımaya her zaman tercih edin.
+
+  4. Ardışık Eylem Planlaması: Yanıt, birden fazla adım için eylem planlarının listesi olmalıdır; yalnızca
+  tek adımlık bir plan döndürmeyin.
+
+  5. Açık Biçimlendirme: Eylem planının JSON formatında açıkça biçimlendirildiğinden emin olun; her ajanın
+  eylemi anahtar-değer çifti olarak belirtilmelidir.
+
+  6. Çakışma Çözümü: Hiçbir iki ajana birbirinin eylemine müdahale edecek eylemler atanmadığından emin
+  olun.
+
+  7. Verimliliği Optimize Edin: Tüm kutuları hedefleriyle eşlemek için gereken hamle sayısını en aza indirmeye
+  çalışın.
+
+
+  Eylem planınız için format şu şekildedir:
+
+  Lütfen yanıtınızı eylem sözlüklerinin bir listesi olarak verin.
+
+  Örnek:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}, {{...}}...]
+
+  ```
+
+  Eylem planında yalnızca bir sonraki görevi olan ajanları dahil edin.
+
+
+
+  Şu anda kalan kutular ve ajanlar: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: square[{row}, {column}] karesinde bulunuyorum, {items}
+  öğelerini görebiliyorum, yapabileceğim eylemler: {actions}
+
+  '

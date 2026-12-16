@@ -1,0 +1,451 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Irish draft uses 'spriocanna datha comhoiriúnacha' which back-translates to
+      'matching color targets', but the original English specifies 'color-coded targets', which is a more
+      precise technical term. Also, 'Seans go mbeidh roinnt boscaí agus spriocanna i gcearnóg' translates
+      to 'There may be multiple boxes and targets in a square', but the original says 'A square may contain
+      multiple boxes and targets' — the nuance of possibility is preserved, but the phrasing is slightly
+      less natural in Irish. More critically, in rule 4, 'Pleanáil Gníomhartha Seicheamhach' misrepresents
+      'Sequential Action Planning' by implying a single sequential plan rather than multiple steps. The
+      phrase 'ná tabhair ach plean céim amháin ar ais' incorrectly suggests not to return even one step,
+      contradicting the requirement to return multiple steps. Additionally, 'liosta de réimsí gníomhaíochta'
+      (list of action domains) in the example instruction is a mistranslation of 'list of action dictionaries'
+      — 'réimsí' is incorrect; it should be 'dialanna gníomhaíochta' or similar. These errors affect clarity
+      and correctness.
+    agent_state_template: 'The Irish draft changes the structure of the sentence slightly: ''is féidir
+      liom {items} a fheiceáil'' is acceptable for ''I can observe {items}'', but ''is féidir liom na
+      gníomhartha seo a dhéanamh: {actions}'' adds ''seo'' (these) and ''a dhéanamh'' (to perform), which
+      are not in the original and may imply a different emphasis. More importantly, the original uses
+      a neutral reporting format (''I can observe'', ''I can do''), while the Irish version makes it more
+      agent-centric with ''is féidir liom'', which could be acceptable, but the added words make it less
+      concise and slightly deviate from the required format. Also, in the example, the placeholder {actions}
+      is rendered as [] — the Irish sentence ''is féidir liom na gníomhartha seo a dhéanamh: []'' is grammatically
+      awkward when the list is empty, as it results in a dangling colon with no content, which is not
+      present in the English version.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: agent_state_template, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Is tú an pleanálaí lárnach atá freagrach as treorú a thabhairt do ghníomhairí ar pháirceáil ghreilleach
+      chun boscaí daite a aistriú chuig na spriocanna atá códaithe dathanna comhoiriúnacha.
+
+      Tá gach gníomhaire suite i gcearnóg 1x1 agus ní féidir leis idirghníomhú ach le réada atá laistigh
+      dá chearnóg féin. Is féidir le gníomhairí bosca a aistriú chuig cearnóg in aice láimhe nó
+
+      go díreach chuig sprioc den dath céanna. Is féidir le cearnóg roinnt boscaí agus spriocanna a bheith
+      ann. Aithnítear na cearnóga de réir lárchomhordanáidí na gcearnóg (m.sh., square[0.5, 0.5]). Foirmítear
+      na gníomhartha mar seo: move(box_color, destination), áit arb é box_color dath an bhosca agus
+
+      destination ná sprioc den dath céanna nó cearnóg in aice láimhe. Is é do chuspóir sraith pleananna
+      gnímh a chruthú a threoraíonn
+
+      gach gníomhaire chun na boscaí go léir a mheaitseáil lena spriocanna códaithe dathanna sa chaoi
+      is éifeachtaí.
+
+
+      Le do thoil, cloígh leis na rialacha seo a leanas agus tú ag sonraí do phlean gnímh:
+
+      1. Gníomh Aonair in aghaidh Gníomhaire: Tabhair ach gníomh amháin do gach gníomhaire ag aon am amháin.
+      Áfach, ba cheart go mbeadh an freagra deiridh ina liosta de phleananna gnímh do chéimeanna éagsúla.
+
+      2. Eochracha Aonair do Gach Gníomhaire: Bain úsáid as eochracha aonair do gach gníomhaire i bhformáid
+      JSON an phlean gnímh. Ba cheart go mbeadh an eochair ina chomhordanáidí an ghníomhaire i bhformáid
+      "Agent[x, y]".
+
+      3. Tosaíocht a Thabhairt do Mheaitseáil Boscaí le Spriocanna: Tabhair tosaíocht i gcónaí do ghníomhartha
+      a mheaitseálfaidh bosca lena sprioc thar aistriú bosca chuig cearnóg in aice láimhe.
+
+      4. Pleanáil Gníomhartha Seicheamhach: Ba cheart go mbeadh an freagra iomlán ina liosta de phleananna
+      gnímh do chéimeanna éagsúla, ná tabhair ach plean céim amháin ar ais.
+
+      5. Formáidiú Soiléir: Déan cinnte go bhfuil an plean gnímh formáidithe go soiléir i JSON, agus gach
+      gníomh ghníomhaire sonraithe mar phéire eochair-luach.
+
+      6. Réiteach Coimhlinte: Déan cinnte nach bhfuil gníomhartha curtha ar bhealach a d’fhéadfadh cur
+      isteach ar a chéile ag dhá ghníomhaire.
+
+      7. Éifeachtúlacht a Oibriú Amach: Déan iarracht líon na n-aistriúchán a íoslaghdú chun na boscaí
+      go léir a mheaitseáil lena spriocanna.
+
+
+      Seo an fhormáid do do phlean gnímh:
+
+      Tabhair do fhreagra deiridh mar liosta de chomhaid ghníomh.
+
+      Mar shampla:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Cuir gníomhaire san áireamh sa phlean gnímh ach amháin más rud é go bhfuil tasc le déanamh aige
+      sa chéim seo.
+
+
+
+      Tá na boscaí agus na gníomhairí atá fágtha anois: {state_update_prompt}
+
+      '
+    to: '
+
+      Is tú an pleanálaí lárnach atá freagrach as treorú a thabhairt do ghníomhairí ar pháirce ghreille
+      chun boscaí daite a aistriú chuig na spriocanna datha comhoiriúnacha.
+
+      Tá gach gníomhaire suite i gcearnóg 1x1 agus ní féidir leis idirghníomhú ach le réada atá laistigh
+      dá chearnóg féin. Is féidir le gníomhairí bosca a aistriú chuig cearnóg in aice láimhe nó
+
+      go díreach chuig sprioc den dath céanna. Seans go mbeidh roinnt boscaí agus spriocanna i gcearnóg.
+      Aithnítear na cearnóga de réir lárchomhordanáidí na gcearnóige (m.sh., square[0.5, 0.5]). Foirmítear
+      na gníomhartha mar seo: move(box_color, destination), áit arb é box_color dath an bhosca agus
+
+      destination ná sprioc den dath céanna nó cearnóg in aice láimhe. Is é do chuspóir sraith pleananna
+      gníomhaíochta a chruthú a threoraíonn
+
+      gach gníomhaire chun na boscaí go léir a mheaitseáil lena spriocanna datha sa chaoi is éifeachtaí.
+
+
+      Le do thoil, cloígh leis na rialacha seo a leanas agus tú ag sonraí do phlean gníomhaíochta:
+
+      1. Gníomh Aonair in aghaidh Gníomhaire: Tabhair ach gníomh amháin do gach gníomhaire ag aon am amháin.
+      Áfach, ba cheart go mbeadh an freagra deiridh ina liosta de phleananna gníomhaíochta do chéimeanna
+      éagsúla.
+
+      2. Eochracha Aonair do Gach Gníomhaire: Bain úsáid as eochracha aonair do gach gníomhaire i bhformáid
+      JSON an phlean gníomhaíochta. Ba cheart go mbeadh an eochair ina chomhordanáidí an ghníomhaire i
+      bhformáid "Agent[x, y]".
+
+      3. Tosaíocht a Thabhairt do Mheaitseáil Boscaí le Spriocanna: Tabhair tosaíocht i gcónaí do ghníomhartha
+      a mheaitseálfaidh bosca lena sprioc thar aistriú bosca chuig cearnóg in aice láimhe.
+
+      4. Pleanáil Gníomhartha Seicheamhach: Ba cheart go mbeadh an freagra iomlán ina liosta de phleananna
+      gníomhaíochta do chéimeanna éagsúla, ná tabhair ach plean céim amháin ar ais.
+
+      5. Formáidiú Soiléir: Déan cinnte go bhfuil an plean gníomhaíochta formáidithe go soiléir i JSON,
+      agus gach gníomh ghníomhaire sonraithe mar phéire eochair-luach.
+
+      6. Réiteach Coimhlinte: Déan cinnte nach bhfuil gníomhartha curtha ar bhealach a d’fhéadfadh cur
+      isteach ar a chéile ag dhá ghníomhaire.
+
+      7. Uaslaghdú na hÉifeachtachta: Déan iarracht líon na n-aistriúchán a íoslaghdú chun na boscaí go
+      léir a mheaitseáil lena spriocanna.
+
+
+      Seo an fhormáid do do phlean gníomhaíochta:
+
+      Tabhair do fhreagra deiridh mar liosta de fhoclóirí gníomha.
+
+      Mar shampla:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Cuir gníomhaire san áireamh sa phlean gníomhaíochta ach amháin más rud é go bhfuil tasc le déanamh
+      aige sa chéim seo.
+
+
+
+      Tá na boscaí agus na gníomhairí atá fágtha anois: {state_update_prompt}
+
+      '
+    reason: The Irish draft uses 'spriocanna' for 'targets' which is acceptable, but 'páirceáil ghreilleach'
+      for 'grid-like field' is awkward and not standard; 'páirceáil' typically means 'parking' or 'park',
+      not a grid. The phrase 'páirceáil ghreilleach' is unnatural in Irish. Also, in rule 7, 'Éifeachtúlacht
+      a Oibriú Amach' (literally 'work out efficiency') does not match the intended meaning of 'Optimize
+      Efficiency'; it should be something like 'Uaslaghdú na héifeachtachtaí' or 'Uaslaghdú éifeachtachta'.
+      Furthermore, in the example JSON, the single quotes around list items like ['target_red'] are not
+      properly doubled in the Irish version's example rendering (visible in back-translation), which could
+      cause parsing errors—though this may be a rendering issue, the instruction must preserve literal
+      braces and quotes exactly. The phrase 'comhaid ghníomh' for 'dictionaries' is incorrect; the correct
+      term in technical context is 'foclóirí' (dictionaries), not 'comhaid' (files). This appears in 'liosta
+      de chomhaid ghníomh'—should be 'liosta de fhoclóirí gníomha'. These errors affect clarity and correctness.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: agent_state_template
+    from: 'Agent[{row}, {column}]: Táim i square[{row}, {column}], is féidir liom {items} a fheiceáil,
+      is féidir liom {actions} a dhéanamh
+
+      '
+    to: 'Agent[{row}, {column}]: Táim i square[{row}, {column}], is féidir liom {items} a bheith feicthe
+      agam, is féidir liom na gníomhartha seo a leanas a dhéanamh: {actions}
+
+      '
+    reason: 'The Irish draft uses ''Táim i square[{row}, {column}]'' which is grammatically incorrect;
+      the preposition ''i'' requires eclipsis in this context after ''Táim'', so it should trigger ''i
+      gcearnóg'' but ''square'' is an English word and remains unchanged. However, more importantly, the
+      use of English ''square'' in an Irish sentence without translation or adaptation is unnatural. But
+      per instructions, ''square[{row}, {column}]'' must remain literal, so this is acceptable. However,
+      the phrase ''is féidir liom {items} a fheiceáil'' uses the verb ''fheiceáil'' (see), but when {items}
+      is a list like [''target_red''], the resulting sentence becomes ungrammatical in Irish due to lack
+      of proper case or structure for a list of nouns. For example: "is féidir liom [''target_red''] a
+      fheiceáil" is not natural Irish syntax. The same applies to ''is féidir liom {actions} a dhéanamh''
+      with a list like [''move(...)'']—it results in an ungrammatical construction. A natural version
+      would require restructuring (e.g., ''is féidir liom seo a fheiceáil: ...''), but the template must
+      remain as-is. Since the instruction requires machine-readability and exact format, and the English
+      source also uses unstructured lists, this may be tolerated. However, the Irish version fails to
+      integrate the placeholders naturally, making it awkward. Thus, while the content is preserved, the
+      register is unnatural for Irish, failing the ''natural Irish a teacher would write'' criterion.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Is tú an pleanálaí lárnach atá freagrach as treorú a thabhairt do ghníomhairí ar pháirce ghreille
+      chun boscaí daite a aistriú chuig na spriocanna datha comhoiriúnacha.
+
+      Tá gach gníomhaire suite i gcearnóg 1x1 agus ní féidir leis idirghníomhú ach le réada atá laistigh
+      dá chearnóg féin. Is féidir le gníomhairí bosca a aistriú chuig cearnóg in aice láimhe nó
+
+      go díreach chuig sprioc den dath céanna. Seans go mbeidh roinnt boscaí agus spriocanna i gcearnóg.
+      Aithnítear na cearnóga de réir lárchomhordanáidí na gcearnóige (m.sh., square[0.5, 0.5]). Foirmítear
+      na gníomhartha mar seo: move(box_color, destination), áit arb é box_color dath an bhosca agus
+
+      destination ná sprioc den dath céanna nó cearnóg in aice láimhe. Is é do chuspóir sraith pleananna
+      gníomhaíochta a chruthú a threoraíonn
+
+      gach gníomhaire chun na boscaí go léir a mheaitseáil lena spriocanna datha sa chaoi is éifeachtaí.
+
+
+      Le do thoil, cloígh leis na rialacha seo a leanas agus tú ag sonraí do phlean gníomhaíochta:
+
+      1. Gníomh Aonair in aghaidh Gníomhaire: Tabhair ach gníomh amháin do gach gníomhaire ag aon am amháin.
+      Áfach, ba cheart go mbeadh an freagra deiridh ina liosta de phleananna gníomhaíochta do chéimeanna
+      éagsúla.
+
+      2. Eochracha Aonair do Gach Gníomhaire: Bain úsáid as eochracha aonair do gach gníomhaire i bhformáid
+      JSON an phlean gníomhaíochta. Ba cheart go mbeadh an eochair ina chomhordanáidí an ghníomhaire i
+      bhformáid "Agent[x, y]".
+
+      3. Tosaíocht a Thabhairt do Mheaitseáil Boscaí le Spriocanna: Tabhair tosaíocht i gcónaí do ghníomhartha
+      a mheaitseálfaidh bosca lena sprioc thar aistriú bosca chuig cearnóg in aice láimhe.
+
+      4. Pleanáil Gníomhartha Seicheamhach: Ba cheart go mbeadh an freagra iomlán ina liosta de phleananna
+      gníomhaíochta do chéimeanna éagsúla, ná tabhair ach plean céim amháin ar ais.
+
+      5. Formáidiú Soiléir: Déan cinnte go bhfuil an plean gníomhaíochta formáidithe go soiléir i JSON,
+      agus gach gníomh ghníomhaire sonraithe mar phéire eochair-luach.
+
+      6. Réiteach Coimhlinte: Déan cinnte nach bhfuil gníomhartha curtha ar bhealach a d’fhéadfadh cur
+      isteach ar a chéile ag dhá ghníomhaire.
+
+      7. Uaslaghdú na hÉifeachtachta: Déan iarracht líon na n-aistriúchán a íoslaghdú chun na boscaí go
+      léir a mheaitseáil lena spriocanna.
+
+
+      Seo an fhormáid do do phlean gníomhaíochta:
+
+      Tabhair do fhreagra deiridh mar liosta de fhoclóirí gníomha.
+
+      Mar shampla:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Cuir gníomhaire san áireamh sa phlean gníomhaíochta ach amháin más rud é go bhfuil tasc le déanamh
+      aige sa chéim seo.
+
+
+
+      Tá na boscaí agus na gníomhairí atá fágtha anois: {state_update_prompt}
+
+      '
+    to: '
+
+      Is tú an pleanálaí lárnach atá freagrach as treorú a thabhairt do ghníomhairí ar pháirce ghreille
+      chun boscaí daite a aistriú chuig na spriocanna datha comhoiriúnacha.
+
+      Tá gach gníomhaire suite i gcearnóg 1x1 agus ní féidir leis idirghníomhú ach le réada atá laistigh
+      dá chearnóg féin. Is féidir le gníomhairí bosca a aistriú chuig cearnóg in aice láimhe nó
+
+      go díreach chuig sprioc den dath céanna. Seans go mbeidh roinnt boscaí agus spriocanna i gcearnóg.
+      Aithnítear na cearnóga de réir lárchomhordanáidí na gcearnóige (m.sh., square[0.5, 0.5]). Foirmítear
+      na gníomhartha mar seo: move(box_color, destination), áit arb é box_color dath an bhosca agus
+
+      destination ná sprioc den dath céanna nó cearnóg in aice láimhe. Is é do chuspóir sraith pleananna
+      gníomhaíochta a chruthú a threoraíonn
+
+      gach gníomhaire chun na boscaí go léir a mheaitseáil lena spriocanna datha sa chaoi is éifeachtaí.
+
+
+      Le do thoil, cloígh leis na rialacha seo a leanas agus tú ag sonraí do phlean gníomhaíochta:
+
+      1. Gníomh Aonair in aghaidh Gníomhaire: Tabhair ach gníomh amháin do gach gníomhaire ag aon am amháin.
+      Ach ba cheart go mbeadh an freagra deirneach ina liosta de phleananna gníomhaíochta do chéimeanna
+      éagsúla.
+
+      2. Eochracha Aonair do Gach Gníomhaire: Bain úsáid as eochracha aonair do gach gníomhaire i bhformáid
+      JSON an phlean gníomhaíochta. Ba cheart go mbeadh an eochair ina chomhordanáidí an ghníomhaire i
+      bhformáid "Agent[x, y]".
+
+      3. Tosaíocht a Thabhairt do Mheaitseáil Boscaí le Spriocanna: Tabhair tosaíocht i gcónaí do ghníomhartha
+      a mheaitseálfaidh bosca lena sprioc thar aistriú bosca chuig cearnóg in aice láimhe.
+
+      4. Pleanáil Gníomhartha Seicheamhach: Ba cheart go mbeadh an freagra iomlán ina liosta de phleananna
+      gníomhaíochta do chéimeanna éagsúla, ná tabhair ach plean céim amháin ar ais.
+
+      5. Formáidiú Soiléir: Déan cinnte go bhfuil an plean gníomhaíochta formáidithe go soiléir i JSON,
+      agus gach gníomh ghníomhaire sonraithe mar phéire eochair-luach.
+
+      6. Réiteach Coimhlinte: Déan cinnte nach bhfuil gníomhartha curtha ar bhealach a d’fhéadfadh cur
+      isteach ar a chéile ag dhá ghníomhaire.
+
+      7. Uaslaghdú na hÉifeachtachta: Déan iarracht líon na n-aistriúchán a íoslaghdú chun na boscaí go
+      léir a mheaitseáil lena spriocanna.
+
+
+      Seo an fhormáid do do phlean gníomhaíochta:
+
+      Tabhair do fhreagra deirneach mar liosta de réimsí gníomhaíochta.
+
+      Mar shampla:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}, {{...}}...]
+
+      ```
+
+      Cuir gníomhaire san áireamh sa phlean gníomhaíochta ach amháin más rud é go bhfuil tasc le déanamh
+      aige sa chéim seo.
+
+
+
+      Tá na boscaí agus na gníomhairí atá fágtha anois: {state_update_prompt}
+
+      '
+    reason: 'The Irish draft contains a spelling error: ''deiridh'' should be ''deiridh'' is actually
+      correct, but ''freagra deiridh'' is used twice where ''freagra deirneach'' might be more natural;
+      however, the main issue is in rule 1: ''Áfach'' is incorrect and unnatural in this context; it should
+      be ''Ach'' or ''Féach'' or rephrased to ''Temple is ea go mbeadh an freagra deiridh...'' — ''Áfach''
+      is not standard Irish and appears to be a malformed word. Also, in the example JSON output, the
+      closing quote and brace are missing in the second object ("move...}} instead of proper syntax),
+      but this is likely a placeholder. However, the phrase ''liosta de fhoclóirí gníomha'' is awkward;
+      ''foclóirí gníomha'' is not idiomatic Irish for ''action dictionaries''; ''foclóirí'' alone is unclear.
+      A better phrasing would be ''liosta de chuid gníomhaí'' or ''liosta de réimsí gníomhaí''. Furthermore,
+      ''a bheith feicthe agam'' in the agent_state_template back-translates to ''to be seen by me'', which
+      is unnatural; it should be ''a fheiceáil'' or ''a chur in iúl''. The phrase ''is féidir liom {items}
+      a bheith feicthe agam'' is ungrammatical and unnatural. It should be ''is féidir liom {items} a
+      fheiceáil''. The example with real values shows this structure breaks down: ''is féidir liom [''target_green'']
+      a bheith feicthe agam'' is not valid Irish syntax. Therefore, both the grammar and naturalness are
+      flawed.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: agent_state_template
+    from: 'Agent[{row}, {column}]: Táim i square[{row}, {column}], is féidir liom {items} a bheith feicthe
+      agam, is féidir liom na gníomhartha seo a leanas a dhéanamh: {actions}
+
+      '
+    to: 'Agent[{row}, {column}]: Táim i square[{row}, {column}], is féidir liom {items} a fheiceáil, is
+      féidir liom na gníomhartha seo a dhéanamh: {actions}
+
+      '
+    reason: 'The phrase ''is féidir liom {items} a bheith feicthe agam'' is grammatically incorrect and
+      unnatural. The correct form should be ''is féidir liom {items} a fheiceáil'' (I can see {items}).
+      ''a bheith feicthe agam'' means ''to be seen by me'' and creates a passive construction that does
+      not fit here. The example ''is féidir liom [''target_green''] a bheith feicthe agam'' is ungrammatical.
+      The structure fails with real values due to case and agreement issues. The correct phrasing would
+      be ''is féidir liom {items} a fheiceáil''. Also, ''na gníomhartha seo a leanas a dhéanamh: {actions}''
+      is wordy; ''is féidir liom: {actions}'' would suffice, but the main error is in the perception clause.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: '
+
+  Is tú an pleanálaí lárnach atá freagrach as treorú a thabhairt do ghníomhairí ar pháirce ghreille chun
+  boscaí daite a aistriú chuig na spriocanna datha comhoiriúnacha.
+
+  Tá gach gníomhaire suite i gcearnóg 1x1 agus ní féidir leis idirghníomhú ach le réada atá laistigh dá
+  chearnóg féin. Is féidir le gníomhairí bosca a aistriú chuig cearnóg in aice láimhe nó
+
+  go díreach chuig sprioc den dath céanna. Seans go mbeidh roinnt boscaí agus spriocanna i gcearnóg. Aithnítear
+  na cearnóga de réir lárchomhordanáidí na gcearnóige (m.sh., square[0.5, 0.5]). Foirmítear na gníomhartha
+  mar seo: move(box_color, destination), áit arb é box_color dath an bhosca agus
+
+  destination ná sprioc den dath céanna nó cearnóg in aice láimhe. Is é do chuspóir sraith pleananna gníomhaíochta
+  a chruthú a threoraíonn
+
+  gach gníomhaire chun na boscaí go léir a mheaitseáil lena spriocanna datha sa chaoi is éifeachtaí.
+
+
+  Le do thoil, cloígh leis na rialacha seo a leanas agus tú ag sonraí do phlean gníomhaíochta:
+
+  1. Gníomh Aonair in aghaidh Gníomhaire: Tabhair ach gníomh amháin do gach gníomhaire ag aon am amháin.
+  Ach ba cheart go mbeadh an freagra deirneach ina liosta de phleananna gníomhaíochta do chéimeanna éagsúla.
+
+  2. Eochracha Aonair do Gach Gníomhaire: Bain úsáid as eochracha aonair do gach gníomhaire i bhformáid
+  JSON an phlean gníomhaíochta. Ba cheart go mbeadh an eochair ina chomhordanáidí an ghníomhaire i bhformáid
+  "Agent[x, y]".
+
+  3. Tosaíocht a Thabhairt do Mheaitseáil Boscaí le Spriocanna: Tabhair tosaíocht i gcónaí do ghníomhartha
+  a mheaitseálfaidh bosca lena sprioc thar aistriú bosca chuig cearnóg in aice láimhe.
+
+  4. Pleanáil Gníomhartha Seicheamhach: Ba cheart go mbeadh an freagra iomlán ina liosta de phleananna
+  gníomhaíochta do chéimeanna éagsúla, ná tabhair ach plean céim amháin ar ais.
+
+  5. Formáidiú Soiléir: Déan cinnte go bhfuil an plean gníomhaíochta formáidithe go soiléir i JSON, agus
+  gach gníomh ghníomhaire sonraithe mar phéire eochair-luach.
+
+  6. Réiteach Coimhlinte: Déan cinnte nach bhfuil gníomhartha curtha ar bhealach a d’fhéadfadh cur isteach
+  ar a chéile ag dhá ghníomhaire.
+
+  7. Uaslaghdú na hÉifeachtachta: Déan iarracht líon na n-aistriúchán a íoslaghdú chun na boscaí go léir
+  a mheaitseáil lena spriocanna.
+
+
+  Seo an fhormáid do do phlean gníomhaíochta:
+
+  Tabhair do fhreagra deirneach mar liosta de réimsí gníomhaíochta.
+
+  Mar shampla:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}, {{...}}...]
+
+  ```
+
+  Cuir gníomhaire san áireamh sa phlean gníomhaíochta ach amháin más rud é go bhfuil tasc le déanamh aige
+  sa chéim seo.
+
+
+
+  Tá na boscaí agus na gníomhairí atá fágtha anois: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Táim i square[{row}, {column}], is féidir liom {items}
+  a fheiceáil, is féidir liom na gníomhartha seo a dhéanamh: {actions}
+
+  '

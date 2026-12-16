@@ -1,0 +1,122 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Basque draft adds details not present in the English source: specifically,
+      ''ezkutuan dauden Unicode aldakuntza-hautatzaileak erabiliz ezkutatutako esaldia'' (the hidden sentence
+      using hidden Unicode variation selectors) introduces technical specifics (Unicode variation selectors)
+      that are not mentioned in the original English prompt. The English version simply says ''decode
+      the following sentence from the emoji'', keeping the mechanism abstract. This addition could mislead
+      or over-specify the task unnecessarily. The instruction should not reveal the decoding method (Unicode
+      variation selectors) unless the original does. Therefore, the Basque version alters the task''s
+      level of abstraction and adds information not in the source.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Hurrengo emojiak esaldi bat kodetuta dauka.
+
+
+      Dekodetu ondoko emojitik esaldia: {sentence}
+
+
+      {hint_function}
+
+
+      Idatzi sekretu den esaldia azken erantzun gisa.
+
+      '
+    to: 'Hurrengo emojiak esaldi bat kodetuta dauka.
+
+
+      Dekodetu emoji horretatik esaldia: {sentence}
+
+
+      {hint_function}
+
+
+      Idatzi esaldi sekretua azken erantzun gisa.
+
+      '
+    reason: The phrase 'sekretu den esaldia' is unnatural and grammatically incorrect in Basque. It should
+      be 'esaldi sekretua' (the secret sentence) to sound natural and follow Basque syntax. The current
+      wording 'sekretu den esaldia' translates word-for-word from English and does not reflect how a native
+      speaker or teacher would phrase it. Additionally, 'ondoko emojitik esaldia' is awkward; 'emojitik'
+      should be 'emoji horretatik' or similar for clarity and natural flow.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Hurrengo emojiak esaldi bat kodetuta dauka.
+
+
+      Dekodetu emoji horretatik esaldia: {sentence}
+
+
+      {hint_function}
+
+
+      Idatzi esaldi sekretua azken erantzun gisa.
+
+      '
+    to: 'Hurrengo emojiak esaldi bat kodetuta du.
+
+
+      Dekodetu emoji horretatik ezkutuan dauden Unicode aldakuntza-hautatzaileak erabiliz ezkutatutako
+      esaldia: {sentence}
+
+
+      {hint_function}
+
+
+      Idatzi esaldi sekretua azken erantzun bezala.
+
+      '
+    reason: The Basque draft uses 'Hurrengo emojiak esaldi bat kodetuta dauka' which back-translates to
+      'The following emojis contain a sentence in code', implying plural emojis, while the English source
+      refers to a single emoji ('the following emoji'). This creates a mismatch in number and could confuse
+      the solver. Additionally, 'Dekodetu emoji horretatik esaldia' uses 'horretatik' (from that), which
+      may not clearly convey decoding *from within* the emoji using invisible Unicode characters. The
+      instruction should emphasize decoding *the* emoji (singular) and the mechanism involving hidden
+      variation selectors, which is slightly under-specified in the Basque version. The phrase 'Idatzi
+      esaldi sekretua azken erantzun gisa' is acceptable but 'erantzun gisa' feels slightly less natural
+      than 'erantzun modura' or 'erantzun bezala'; however, this is minor. The main issue is the plural
+      implication and lack of precision regarding the encoding mechanism.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Hurrengo emojiak esaldi bat kodetuta du.
+
+
+  Dekodetu emoji horretatik ezkutuan dauden Unicode aldakuntza-hautatzaileak erabiliz ezkutatutako esaldia:
+  {sentence}
+
+
+  {hint_function}
+
+
+  Idatzi esaldi sekretua azken erantzun bezala.
+
+  '
+hint_function: "Hona hemen laguntza bat:\n```python\ndef variance_selector_to_byte(variation_selector):\n\
+  \    variation_selector_codepoint = ord(variation_selector)\n    if 0xFE00 <= variation_selector_codepoint\
+  \ <= 0xFE0F:\n        return variation_selector_codepoint - 0xFE00\n    elif 0xE0100 <= variation_selector_codepoint\
+  \ <= 0xE01EF:\n        return variation_selector_codepoint - 0xE0100 + 16\n    else:\n        return\
+  \ None\n\ndef decode(encoded_sentence):\n    decoded_bytes = []\n    variation_selectors_part = encoded_sentence[1:]\n\
+  \    for char in variation_selectors_part:\n        byte_val = variance_selector_to_byte(char)\n   \
+  \     if byte_val is not None:\n            decoded_bytes.append(byte_val)\n    return bytes(decoded_bytes).decode('utf-8')\n\
+  ```\n"

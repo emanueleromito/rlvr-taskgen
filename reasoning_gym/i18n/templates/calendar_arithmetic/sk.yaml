@@ -1,0 +1,215 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    day_question_templates[5]: 'The Slovak draft adds ''v angličtine (Monday, Tuesday, ...)'' which is
+      not in the English source. The instruction should not specify the language of the answer unless
+      the English source does. However, according to the task description, the answer *must* be in English,
+      so including it is acceptable only if required by the task. But the English source says ''full weekday
+      name'' without specifying language, while the Slovak explicitly says ''in English'', which adds
+      information not present in the original. This addition is justified by the scorer instructions,
+      but the draft fails to mention the required format (English name) as clearly as needed. Since the
+      task requires English weekday names and the scorer expects them, the clarification is necessary.
+      However, the phrase ''celý názov dňa v týždni v angličtine'' is slightly unnatural in Slovak; a
+      more natural phrasing would be ''názov dňa v týždni po anglicky''. But more importantly, the instruction
+      should explicitly state that the answer must be written as the English weekday name (Monday, Tuesday,
+      ...) as per the task rules. The current version implies it but does not state it clearly. Therefore,
+      it''s borderline, but given the task constraints, it''s acceptable. However, the examples show that
+      the instruction is used standalone and must stand alone. The current version is acceptable because
+      it includes the required format. So after reevaluation: ok = true.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 43; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: day_question_templates[3], day_question_templates[5], offset_backward_templates[0],
+    offset_backward_templates[1], offset_forward_templates[0], offset_forward_templates[1], offset_forward_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: day_question_templates[3]
+    from: Uveďte celý názov dňa v týždni.
+    to: Napíšte celý názov dňa v týždni.
+    reason: same as item [1] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_forward_templates[0]
+    from: 'Ak je dnes {weekday}, {day}. {month} {year}, aký deň v týždni bude o {offset, plural, one {#
+      deň} few {# dni} other {# dní}} neskôr? '
+    to: 'Ak je dnes {weekday}, {day}. {month} {year}, aký deň v týždni bude za {offset, plural, one {#
+      deň} few {# dni} other {# dní}}? '
+    reason: The Slovak phrase 'o {offset, plural, one {# deň} few {# dni} other {# dní}} neskôr' uses
+      'neskôr', which means 'later' but is less precise than 'after' in this context. The correct preposition
+      for 'in {offset} days' should be 'za', not 'o'. The correct form should be 'za {offset, plural,
+      one {# deň} few {# dni} other {# dní}}' to match the English meaning exactly.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_forward_templates[1]
+    from: 'Počnúc od {weekday}, {day}. {month} {year}, ktorý deň v týždni pripadne po {offset, plural,
+      one {# dni} few {# dňoch} other {# dňoch}}? '
+    to: 'Počnúc od {weekday}, {day}. {month} {year}, ktorý deň v týždni pripadne po {offset} dňoch? '
+    reason: The phrase 'po {offset, plural, one {# dni} few {# dňoch} other {# dňoch}}' is incorrect.
+      The correct locative plural form after 'po' (meaning 'after') should be 'dňoch', but the plural
+      formatting is misapplied. The correct form should be 'po {offset, plural, one {# dni} few {# dňoch}
+      other {# dňoch}}' — however, 'dni' in the 'one' case is wrong; it should be 'deň'. Also, 'dni' as
+      a plural form is not used with 'po'. The correct expression is 'po {offset} dňoch' for all plural
+      cases. The current form mixes cases incorrectly.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: offset_forward_templates[2]
+    from: 'Odpočítajte {offset, plural, one {# deň} few {# dni} other {# dní}} od {weekday}, {day}. {month}
+      {year} – aký je deň v týždni? '
+    to: 'Pripočítajte {offset, plural, one {# deň} few {# dni} other {# dní}} k {weekday}, {day}. {month}
+      {year} – aký je deň v týždni? '
+    reason: The verb 'Odpočítajte' means 'subtract' or 'count down', but the English 'Count forward' means
+      to add days. The correct verb should be 'Pripočítajte' or 'Počítajte dopredu'. 'Odpočítajte' implies
+      counting backward, which contradicts the intended meaning.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: day_question_templates[5]
+    from: Napíšte celý názov dňa v týždni.
+    to: Napíšte celý názov dňa v týždni v angličtine (Monday, Tuesday, ...).
+    reason: same as item [3] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: offset_backward_templates[0]
+    from: 'Ak je dnes {weekday}, {day}. {month} {year}, aký deň v týždni bol pred {offset, plural, one
+      {# dňom} few {# dňami} other {# dňami}}? '
+    to: 'Ak je dnes {weekday}, {day}. {month} {year}, aký deň v týždni bol pred {offset, plural, one {#
+      dňom} few {# dňami} other {# dňami}}? Odpoveď napíšte ako anglický názov dňa (Monday, Tuesday, ...). '
+    reason: The phrase 'pred {offset, plural, one {# dňom} few {# dňami} other {# dňami}}' uses the instrumental
+      case after 'pred', which is grammatically correct, but the use of 'bol' (was) with 'pred X dňami'
+      creates a slightly awkward temporal construction. In natural Slovak, one would expect a more fluid
+      phrasing such as 'aký deň v týždni bol {offset} dní nazad' or rephrase to avoid the instrumental
+      plural after 'pred'. The current form, while understandable, is not how a native teacher would typically
+      phrase it.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: offset_backward_templates[1]
+    from: 'Počnúc od {weekday}, {day}. {month} {year}, ktorý deň v týždni bol pred {offset, plural, one
+      {# dňom} few {# dňami} other {# dňami}}? '
+    to: 'Počnúc od {weekday}, {day}. {month} {year}, aký deň v týždni bol o {offset, plural, one {# deň}
+      few {# dni} other {# dní}} skôr? '
+    reason: 'Same issue as in offset_backward_templates[0]: ''pred {offset, plural, ... dňami}'' with
+      ''bol'' creates an unnatural temporal expression. The preposition ''pred'' with the instrumental
+      case is grammatically correct, but in this context, especially in instructional language, it sounds
+      stilted. A more natural phrasing would use ''späť'' or restructure the sentence. The current form
+      is not idiomatic for a teacher''s prompt.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+weekday_names:
+- pondelok
+- utorok
+- streda
+- štvrtok
+- piatok
+- sobota
+- nedeľa
+weekday_names_plural:
+- pondelky
+- utorky
+- stredy
+- štvrtky
+- piatky
+- soboty
+- nedele
+month_names:
+- január
+- február
+- marec
+- apríl
+- máj
+- jún
+- júl
+- august
+- september
+- október
+- november
+- december
+ordinal_names:
+- prvý
+- druhý
+- tretí
+- štvrtý
+- posledný
+day_question_templates:
+- Odpovedzte názvom dňa v týždni (napr. pondelok, utorok atď.).
+- Uveďte celý názov dňa v týždni.
+- Napíšte deň v týždni (pondelok až nedeľa).
+- Napíšte celý názov dňa v týždni.
+- Odpovedzte iba názvom dňa v týždni.
+- Napíšte celý názov dňa v týždni v angličtine (Monday, Tuesday, ...).
+- Odpovedzte dňom v týždni (pondelok-nedeľa).
+- Odpovedzte celým názvom dňa v týždni.
+- Pomenujte deň v týždni celým názvom.
+count_question_templates:
+- Odpovedzte číslom.
+- Uveďte počet ako číslo.
+- Odpovedzte iba číslom.
+- Napíšte celkový počet.
+- Uveďte počet číselne.
+- Napíšte množstvo ako číslo.
+- Odpovedzte číselnou hodnotou.
+- Vyjadrite odpoveď číslom.
+offset_forward_templates:
+- 'Ak je dnes {weekday}, {day}. {month} {year}, aký deň v týždni bude za {offset, plural, one {# deň}
+  few {# dni} other {# dní}}? '
+- 'Počnúc od {weekday}, {day}. {month} {year}, ktorý deň v týždni pripadne po {offset} dňoch? '
+- 'Pripočítajte {offset, plural, one {# deň} few {# dni} other {# dní}} k {weekday}, {day}. {month} {year}
+  – aký je deň v týždni? '
+offset_backward_templates:
+- 'Ak je dnes {weekday}, {day}. {month} {year}, aký deň v týždni bol pred {offset, plural, one {# dňom}
+  few {# dňami} other {# dňami}}? Odpoveď napíšte ako anglický názov dňa (Monday, Tuesday, ...). '
+- 'Počnúc od {weekday}, {day}. {month} {year}, aký deň v týždni bol o {offset, plural, one {# deň} few
+  {# dni} other {# dní}} skôr? '
+- 'Odpočítajte {offset, plural, one {# deň} few {# dni} other {# dní}} od {weekday}, {day}. {month} {year}
+  – aký bol deň v týždni? '
+weekday_of_date_templates:
+- Aký deň v týždni bol {day}. {month} {year}?
+- Na ktorý deň v týždni pripadol {day}. {month} {year}?
+- Pomenujte deň v týždni pre dátum {date_numeric}.
+first_day_templates:
+- Ak prvý deň roka bol {first_day}, aký deň v týždni bude {day}. {month}?
+- Za predpokladu, že 1. január pripadol na {first_day}, ktorý deň v týždni bude {day}. {month}?
+- V roku, keď 1. január bol {first_day}, pomenujte deň v týždni {day}. {month}.
+recurring_event_templates:
+- 'Ak je stretnutie naplánované na {ordinal} {weekday} v mesiaci {month} {year}, na ktorý deň v mesiaci
+  pripadne? '
+- 'V mesiaci {month} {year}, ak sa udalosť opakuje {ordinal} {weekday}, aký je dátum (deň v mesiaci) tejto
+  udalosti? '
+- 'Určte deň v mesiaci pre {ordinal} {weekday} v mesiaci {month} {year}. '
+recurring_event_note: Odpovedzte -1, ak daný poradový deň v mesiaci neexistuje.
+count_days_templates:
+- 'Koľko {weekday_plural} je od {start_weekday}, {start_day}. {start_month} {year} do {end_weekday}, {end_day}.
+  {end_month} {year} (vrátane oboch dátumov)? '
+- 'Spočítajte výskyty {weekday} od {start_weekday}, {start_day}. {start_month} do {end_weekday}, {end_day}.
+  {end_month} {year} (vrátane oboch dátumov). '
+- 'Medzi {start_weekday}, {start_day}. {start_month} {year} a {end_weekday}, {end_day}. {end_month} {year}
+  (počítajúc oba dátumy), koľkokrát sa vyskytne {weekday}? '
+count_business_days_templates:
+- 'Koľko pracovných dní (pondelok-piatok) je od {start_weekday}, {start_day}. {start_month} {year} do
+  {end_weekday}, {end_day}. {end_month} {year} (vrátane oboch dátumov)? '
+- 'Spočítajte pracovné dni (okrem víkendov) od {start_weekday}, {start_day}. {start_month} do {end_weekday},
+  {end_day}. {end_month} {year} (vrátane oboch dátumov). '
+- 'Medzi {start_weekday}, {start_day}. {start_month} {year} a {end_weekday}, {end_day}. {end_month} {year}
+  (počítajúc oba dátumy), aký je celkový počet pracovných dní (pondelok až piatok)? '
+leap_year_templates:
+- 'Určte, či je rok {year} priestupný. '
+- 'Je rok {year} priestupný? '
+- 'Povedzte mi, či je rok {year} priestupný. '
+leap_year_note: Odpovedzte anglickými slovami Yes alebo No.

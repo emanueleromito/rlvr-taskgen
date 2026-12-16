@@ -1,0 +1,168 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    rotations[4]: The word 'врти' (rotates) implies the side itself is rotating, not the whole cube being
+      rotated so that the specified side becomes the top face. This changes the meaning of the instruction.
+      The correct phrasing should indicate that the cube is rotated to position the mentioned side on
+      top, not that the side rotates on its own. The back-translation 'the side {side} rotates' incorrectly
+      suggests local rotation of the face, not reorientation of the cube. This misleads the solver about
+      the actual task.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: answer_instruction, colors.violet, question, rotations[2], rotations[4],
+    side_line, sides.back, sides.bottom, sides.front, sides.left.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: side_line
+    from: '- {side} страна: {color}'
+    to: '- {side} страна во {color} боја'
+    reason: 'The format ''- {side} страна: {color}'' changes the structure compared to the English ''-
+      a {color} {side} side''. In Macedonian, this creates a mismatch in word order and grammatical case
+      usage. The phrase ''{side} страна'' requires the adjective form of {side} (e.g. ''предна'' for ''пред''),
+      but the given ''sides'' values like ''пред'', ''лево'' are invariable adverbs, not adjectives. Thus,
+      constructions like ''- пред страна: црвена'' are ungrammatical because ''пред'' cannot modify ''страна''
+      directly without proper case or adjectival agreement.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[2]
+    from: Потоа коцката се свртува за да ја сврти страната {side} нагоре.
+    to: Потоа коцката се врти така што страната {side} станува горна.
+    reason: The verb 'свртува' is less standard and less commonly used than 'врти' for rotating objects
+      like cubes; 'свртува' can imply turning around oneself or reorientation in a broader sense, but
+      'врти' is more precise for rotation. Also, 'за да ја сврти страната {side} нагоре' is awkward and
+      unnatural — the reflexive construction doesn't fit well here. The example 'Потоа коцката се свртува
+      за да ја сврти страната пред нагоре' is redundant and unidiomatic.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: rotations[4]
+    from: Потоа страната {side} се врти за да стане горна страна.
+    to: Потоа коцката се врти така што страната {side} станува горна.
+    reason: The subject of the sentence is 'страната {side}', but the verb 'се врти' implies the side
+      itself rotates independently, which is physically incorrect — the cube rotates, not the side. The
+      correct construction should have the cube as the subject, as in previous entries. 'Потоа страната
+      {side} се врти...' misattributes agency and is therefore misleading and unnatural.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question
+    from: Која боја сега ја има страната {side} на коцката?
+    to: Која боја е сега страната {side} на коцката?
+    reason: The phrase 'Која боја сега ја има страната {side}' uses a personal pronoun object ('ја') that
+      refers to 'боја', but the structure is awkward and slightly unnatural in Macedonian. A more natural
+      phrasing would be 'Која е сега бојата на страната {side}?'. Additionally, as with 'side_line', '{side}'
+      is an adverb (e.g. 'пред') used where an adjectival form (e.g. 'предна') would be expected, leading
+      to ungrammatical constructions like 'страната пред'.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: answer_instruction
+    from: Како конечен одговор наведете само бојата во основната форма.
+    to: Како одговор наведете само името на бојата.
+    reason: The phrase 'само бојата во основната форма' incorrectly implies that the answer must be in
+      dictionary form, but all color words in Macedonian ('црвена', 'зелена', etc.) are adjectives and
+      inherently inflected. The 'base form' is not clearly defined for adjectives — they don't have a
+      single base form like nouns. Moreover, the instruction may confuse solvers because the expected
+      answer is the full adjective (inflected), not a stem. The term 'основната форма' is misleading in
+      this context.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: colors.violet
+    from: виолетова
+    to: виолет
+    reason: Duplicate of 'виолетова' already used for 'purple'. 'colors.purple' and 'colors.violet' both
+      map to 'виолетова', violating the requirement that all 16 color names must be different.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.front
+    from: пред
+    to: предна
+    reason: The value 'пред' is an adverb, not an adjective, and cannot grammatically modify 'страна'
+      in constructions like 'страната пред'. The correct adjectival form would be 'предна'. Using 'пред'
+      leads to ungrammatical noun phrases in multiple entries (side_line, question, rotations).
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.left
+    from: лево
+    to: лева
+    reason: 'Same issue as ''sides.front'': ''лево'' is an adverb, not an adjective. It cannot modify
+      ''страна'' directly. Should be ''левa'' or ''левата'' depending on context, but the current form
+      leads to ungrammatical phrases like ''страната лево''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.back
+    from: зад
+    to: задна
+    reason: '''зад'' is an adverb and cannot directly modify ''страна''. The correct form should be an
+      adjective like ''задна''. Using ''зад'' results in ungrammatical constructions such as ''страната
+      зад''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: sides.bottom
+    from: доле
+    to: долна
+    reason: '''доле'' is an adverb meaning ''down'' or ''below'', not an adjective. It cannot modify ''страна''
+      directly. The correct form should be ''долна''. Thus, ''страната доле'' is ungrammatical.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: rotations[4]
+    from: Потоа коцката се врти така што страната {side} станува горна.
+    to: Потоа, страната {side} се врти за да стане горна.
+    reason: same as item [2] apart from case/punctuation/spacing (alternatives must differ in wording)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+intro: 'Коцката има:'
+side_line: '- {side} страна во {color} боја'
+rotations:
+- Коцката се врти така што страната што претходно била на {side} сега е на врвот.
+- Потоа коцката се врти за да се постави страната {side} на врвот.
+- Потоа коцката се врти така што страната {side} станува горна.
+- Сега коцката се врти за да се постави страната {side} на врвот.
+- Потоа, страната {side} се врти за да стане горна.
+question: Која боја е сега страната {side} на коцката?
+answer_instruction: Како одговор наведете само името на бојата.
+colors:
+  red: црвена
+  green: зелена
+  blue: сина
+  yellow: жолта
+  white: бела
+  orange: портокалова
+  purple: виолетова
+  pink: розова
+  brown: кафеава
+  gray: сива
+  cyan: тиркизна
+  magenta: магента
+  gold: златна
+  silver: сребрена
+  indigo: индиго
+  violet: виолет
+sides:
+  top: врв
+  right: десно
+  front: предна
+  left: лева
+  back: задна
+  bottom: долна

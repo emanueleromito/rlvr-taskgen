@@ -1,0 +1,82 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'l'escala de paraules de' is unnatural and incorrect; the standard term
+      for 'word ladder' in Catalan is 'esglaó de paraules' or simply 'esglaons de paraules'. The current
+      phrasing 'l'escala de paraules' incorrectly uses 'escala' (which means 'scale' or 'ladder' in a
+      general sense) without the established collocation. Additionally, 'canviant una lletra cada vegada'
+      is less precise than 'canviant una sola lletra cada cop', which better matches the intended constraint
+      of changing exactly one letter per step. The back-translation shows 'from...to', but the original
+      instruction says 'Transform...into', which is slightly different in directionality and clarity.
+      Finally, while the language substitution (Catalan instead of English) is correctly handled, the
+      overall phrasing lacks naturalness and precision expected in instructional language.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Transforma l''escala de paraules de ''{start}'' a ''{end}'' canviant una lletra cada vegada.
+
+      Escriu la resposta com una seqüència de paraules en majúscules separades per comes, sense espais.
+
+      Cada pas ha de ser una paraula vàlida en català.'
+    to: 'Transforma la paraula ''{start}'' en ''{end}'' canviant una lletra a cada pas.
+
+      Proporciona la resposta com una seqüència de paraules en majúscules separades per comes, sense espais.
+
+      Cada pas ha de ser una paraula vàlida en català.'
+    reason: The phrase 'l'escala de paraules' is an incorrect translation of 'word ladder'; the correct
+      and natural term in Catalan for 'word ladder' in this context is 'escala de paraules' (which is
+      actually used correctly later), but 'l'escala de paraules' with the article 'l'' is redundant and
+      awkward. More importantly, the English source says 'Transform the word ladder \'{start}\' to \'{end}\'',
+      which means the instruction treats 'word ladder' as the puzzle type, not as a possessed or specific
+      object. The Catalan draft incorrectly uses 'l'escala de paraules de \'{start}\' a \'{end}\'', implying
+      'the word ladder from start to end', which distorts the meaning. A natural and accurate version
+      would be 'Transforma la paraula \'{start}\' en \'{end}\' canviant una lletra cada vegada', which
+      is the standard way these puzzles are phrased. Additionally, 'cada vegada' is less precise than
+      'a cada pas' or 'un pas a la vegada'; the back-translation 'word scale' confirms the awkwardness.
+      The instruction about language correctly uses 'català' instead of 'English', which is good, but
+      the overall phrasing is not natural or accurate to the original intent.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Transforma la paraula ''{start}'' en ''{end}'' canviant una lletra a cada pas.
+
+      Proporciona la resposta com una seqüència de paraules en majúscules separades per comes, sense espais.
+
+      Cada pas ha de ser una paraula vàlida en català.'
+    to: 'Transforma l''escala de paraules de ''{start}'' a ''{end}'' canviant una lletra cada vegada.
+
+      Proporciona la resposta com una seqüència de paraules en majúscules separades per comes, sense espais.
+
+      Cada pas ha de ser una paraula vàlida en català.'
+    reason: The English source says 'Transform the word ladder', but the Catalan draft starts with 'Transforma
+      la paraula', which omits 'ladder' and thus loses the task context of a word ladder. The instruction
+      should refer to transforming the word ladder, not just the word. Additionally, 'una lletra a cada
+      pas' is acceptable, but the overall phrasing slightly deviates from the original metaphor of a 'ladder',
+      which is part of the task's standard name. The rest (format instruction and language specification)
+      is correctly adapted to Catalan. However, the omission of 'ladder' changes the task framing.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Transforma l''escala de paraules de ''{start}'' a ''{end}'' canviant una lletra cada
+  vegada.
+
+  Proporciona la resposta com una seqüència de paraules en majúscules separades per comes, sense espais.
+
+  Cada pas ha de ser una paraula vàlida en català.'

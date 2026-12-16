@@ -1,0 +1,106 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[3], question_templates[4], question_templates[5],
+    question_templates[6], question_templates[7], question_templates[8], question_templates[9].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[3]
+    from: Eit møte starta klokka {start} og slutta klokka {end}. Kor lenge varte møtet? Svar i {format}.
+    to: Eit møte starta {start} og slutta {end}. Kor lenge varte møtet? Svar i {format}.
+    reason: '''klokka'' is incorrect when {start} and {end} are dates or date-times, not just times. For
+      example, in ''Eit møte starta klokka 2282-01-29 (Sunday)'' the word ''klokka'' (meaning ''at'')
+      is unnatural and misleading because the value is a full date, not a time of day. This creates a
+      mismatch in register and clarity.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[4]
+    from: Ein systemoperasjon starta klokka {start} og vart ferdig klokka {end}. Kor lenge varte operasjonen?
+      Svar i {format}.
+    to: Ein systemoperasjon starta {start} og vart ferdig {end}. Kor lenge varte operasjonen? Svar i {format}.
+    reason: '''klokka'' is used with {start} and {end}, but these can be full dates or date-times, not
+      just clock times. Using ''klokka'' implies a time-of-day only, which is incorrect and confusing
+      when the value is ''2282-01-29 (Sunday)'' or a full timestamp. This makes the sentence unnatural
+      and semantically inaccurate.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[5]
+    from: Ein databaseforespurnad starta klokka {start} og vart ferdig klokka {end}. Kor lang tid tok
+      forespurnaden? Svar i {format}.
+    to: Ein databaseforespurnad starta {start} og vart ferdig {end}. Kor lang tid tok forespurnaden? Svar
+      i {format}.
+    reason: '''klokka'' is used with {start} and {end}, which may be full dates or timestamps, not just
+      times. This leads to unnatural phrasing, e.g., ''Ein databaseforespurnad starta klokka 2282-01-29
+      (Sunday)'' — ''klokka'' does not fit a date. The preposition must be neutral to accommodate any
+      time format.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[6]
+    from: Eit fly tok av klokka {start} og landa klokka {end}. Kor lenge varte flyturen? Svar i {format}.
+    to: Eit fly tok av {start} og landa {end}. Kor lenge varte flyturen? Svar i {format}.
+    reason: '''klokka'' is used with {start} and {end}, but these placeholders can be full dates or timestamps.
+      For example, ''Eit fly tok av klokka 2282-01-29 (Sunday)'' is incorrect because ''klokka'' implies
+      a time of day, not a date. This creates a grammatical and semantic mismatch.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[7]
+    from: Eit videosamtale starta klokka {start} og slutta klokka {end}. Kor lenge varte samtalen? Svar
+      i {format}.
+    to: Eit videosamtale starta {start} og slutta {end}. Kor lenge varte samtalen? Svar i {format}.
+    reason: '''klokka'' is used with {start} and {end}, which may be full dates or timestamps. This results
+      in unnatural phrasing, e.g., ''Eit videosamtale starta klokka 2282-01-29 (Sunday)''. ''Klokka''
+      should only be used for clock times, not dates, so it distorts meaning.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[8]
+    from: Ein systemsikring starta klokka {start} og vart ferdig klokka {end}. Kor lang tid tok sikringa?
+      Svar i {format}.
+    to: Ein systemsikring starta {start} og vart ferdig {end}. Kor lang tid tok sikringa? Svar i {format}.
+    reason: '''klokka'' is used with {start} and {end}, but these can be full dates or timestamps. For
+      example, ''Ein systemsikring starta klokka 2282-01-29 (Sunday)'' is incorrect because ''klokka''
+      implies a time of day. This leads to confusion and unnatural language.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[9]
+    from: Eit konferansesamtale starta klokka {start} og slutta klokka {end}. Kor lenge varte konferansen?
+      Svar i {format}.
+    to: Eit konferansesamtale starta {start} og slutta {end}. Kor lenge varte konferansen? Svar i {format}.
+    reason: '''klokka'' is used with {start} and {end}, which may be full dates or timestamps. This results
+      in incorrect usage, e.g., ''Eit konferansesamtale starta klokka 2282-01-29 (Sunday)'', where ''klokka''
+      does not fit a date. The phrasing must be neutral to accommodate all possible formats.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- Kor lang tid er det mellom {start} og {end}? Svar i {format}.
+- Rekn ut tidsforskjellen mellom {start} og {end}. Gi svaret i {format}.
+- Kor mykje tid gjekk det frå {start} til {end}? Svar i {format}.
+- Eit møte starta {start} og slutta {end}. Kor lenge varte møtet? Svar i {format}.
+- Ein systemoperasjon starta {start} og vart ferdig {end}. Kor lenge varte operasjonen? Svar i {format}.
+- Ein databaseforespurnad starta {start} og vart ferdig {end}. Kor lang tid tok forespurnaden? Svar i
+  {format}.
+- Eit fly tok av {start} og landa {end}. Kor lenge varte flyturen? Svar i {format}.
+- Eit videosamtale starta {start} og slutta {end}. Kor lenge varte samtalen? Svar i {format}.
+- Ein systemsikring starta {start} og vart ferdig {end}. Kor lang tid tok sikringa? Svar i {format}.
+- Eit konferansesamtale starta {start} og slutta {end}. Kor lenge varte konferansen? Svar i {format}.

@@ -1,0 +1,103 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '"zenbaki {size}" is incorrect because {size} is replaced by "handiena" or "txikiena",
+      yielding "zenbaki handiena" / "zenbaki txikiena", but in Basque this should be "zenbaki handiena"
+      with a definite article to match the grammatical form required ("the largest/smallest number").
+      The correct form should be "zenbaki handiena" with the article, i.e., "zenbaki handiena" is acceptable,
+      but the structure "zenbaki {size}" does not properly integrate the article that Basque grammar requires.
+      Furthermore, the phrase "hautatu ondorengo hautagaien artean zenbaki {size}" is awkward and unidiomatic;
+      it should be something like "hautatu ondorengo hautagaien artean handiena/txikiena dena" to sound
+      natural. The current version back-translates to ''select number {size} among the following candidates'',
+      which is not natural or precise. Also, the parenthetical instruction in the second sentence is clear
+      but could be more naturally phrased; however, the key issue is the ungrammatical and unnatural construction
+      in the third sentence when placeholders are replaced.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Zure lana hainbat aukeraren artean zenbaki handiena/txikiena hautatzea da.
+
+
+      Eman soilik interesatzen zaizun zenbakia.
+
+
+      Orain, hautatu ondorengo hautagaien artean {size} zenbakia: {numbers}
+
+      '
+    to: 'Zure lana hainbat hautagaien artean zenbaki handiena/txikiena hautatzea da.
+
+
+      Eman soilik hautatutako zenbakia.
+
+
+      Orain, hautatu ondorengo hautagaien artean {size} zenbakia: {numbers}
+
+      '
+    reason: The phrase 'interesatzen zaizun zenbakia' ("the number you are interested in") incorrectly
+      implies a subjective choice based on interest, whereas the task requires an objective selection
+      of the largest or smallest number. This misrepresents the task. Additionally, in the example sentences,
+      the word order 'hautatu ondorengo hautagaien artean handiena zenbakia' is ungrammatical and unnatural;
+      it should be 'handienaren zenbakia' or better restructured to 'zenbaki handiena'. The correct form
+      would require agreement and proper case marking.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Zure lana hainbat hautagaien artean zenbaki handiena/txikiena hautatzea da.
+
+
+      Eman soilik hautatutako zenbakia.
+
+
+      Orain, hautatu ondorengo hautagaien artean {size} zenbakia: {numbers}
+
+      '
+    to: 'Zure lana hainbat hautagaien artean zenbakirik handiena/txikiena hautatzea da.
+
+
+      Eman soilik hautatutako zenbakia (hautagaien artean, komak milakoak dira, eta erantzuna hamartarrekin
+      idatzi behar da).
+
+
+      Orain, hautatu ondorengo hautagaien artean zenbaki {size}: {numbers}
+
+      '
+    reason: 'The phrase ''{size} zenbakia'' in the Basque draft is ungrammatical and unnatural when substituted:
+      in the examples it results in ''handiena zenbakia'' and ''txikiena zenbakia'', which are incorrect
+      word order in Basque. The correct form should be ''zenbaki handiena'' or ''zenbaki txikiena'' (noun
+      + adjective), not the reverse. The structure ''{size} zenbakia'' implies that the placeholder {size}
+      is an article or determiner, but it stands for ''largest'' or ''smallest'', so it functions as an
+      adjective. Therefore, the correct syntactic order in Basque requires the noun first, then the adjective.
+      Additionally, the placeholder {size} is inserted in a position that breaks agreement and case marking
+      expectations in Basque noun phrases.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Zure lana hainbat hautagaien artean zenbakirik handiena/txikiena hautatzea da.
+
+
+  Eman soilik hautatutako zenbakia (hautagaien artean, komak milakoak dira, eta erantzuna hamartarrekin
+  idatzi behar da).
+
+
+  Orain, hautatu ondorengo hautagaien artean zenbaki {size}: {numbers}
+
+  '
+size_largest: handiena
+size_smallest: txikiena

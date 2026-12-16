@@ -1,0 +1,129 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''тайното изречение'' (the secret sentence) in ''Декодирайте тайното
+      изречение от емоджито'' incorrectly adds specificity not present in the original. The English source
+      says ''decode the following sentence'', referring back to ''a sentence'' mentioned earlier, not
+      ''the secret sentence'' as a defined entity. This creates a slight mismatch in definiteness and
+      presupposition. Additionally, ''Въведете'' (Enter) in the final instruction is more imperative and
+      technical than ''Return'', which is neutral in tone. ''Върнете'' would be a more accurate equivalent
+      for ''Return'' in this context. The back-translation confirms the deviation: ''Enter'' vs ''Return''.
+      These differences affect precision and register, making the Bulgarian version less faithful to the
+      original instruction.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Следния емоджи съдържа скрито изречение.
+
+
+      Декодирайте скритото изречение от емоджито: {sentence}
+
+
+      {hint_function}
+
+
+      Въведете разкодираното изречение като окончателен отговор.
+
+      '
+    to: 'Следният емоджи съдържа скрито изречение.
+
+
+      Декодирайте тайното изречение от емоджито: {sentence}
+
+
+      {hint_function}
+
+
+      Въведете секретното изречение като окончателен отговор.
+
+      '
+    reason: The Bulgarian draft uses 'емоджи' and 'емоджито', which are non-standard transliterations
+      of 'emoji'. The standard and more natural form in Bulgarian is 'емоджи' (borrowed) but typically
+      written as 'емоджи' or preferably 'емоджи' with correct plural form; however, the bigger issue is
+      'Следния емоджи' — 'Следния' is masculine singular, but 'емоджи' is treated as a neuter or feminine
+      noun in Bulgarian by analogy with 'изображение'. This causes gender disagreement. It should be 'Следният
+      емоджи' (masculine) to agree with 'емоджи' if treated as masculine, which is more common. Also,
+      'скрито изречение' is acceptable, but 'разкодираното изречение' in the final sentence is redundant
+      — the original English says 'secret sentence', not 'decoded sentence'. This changes the meaning
+      slightly. The instruction should preserve 'secret sentence' as 'секретното изречение' for fidelity.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Следният емоджи съдържа скрито изречение.
+
+
+      Декодирайте тайното изречение от емоджито: {sentence}
+
+
+      {hint_function}
+
+
+      Въведете секретното изречение като окончателен отговор.
+
+      '
+    to: 'Следното емоджито съдържа скрито изречение.
+
+
+      Декодирайте тайното изречение от емоджито: {sentence}
+
+
+      {hint_function}
+
+
+      Въведете секретното изречение като окончателен отговор.
+
+      '
+    reason: 'The Bulgarian word "емоджи" is used as a singular noun, but it should be "емоджито" (the
+      emoji) to match the singular form in the English source. However, in the second sentence, "емоджито"
+      is correctly used. The inconsistency in using "емоджи" vs. "емоджито" in the first sentence makes
+      it unnatural and potentially confusing. The first sentence should use the definite form "емоджито"
+      for consistency and natural Bulgarian. Thus, "Следният емоджи" should be "Следният емоджи" → "Следният
+      емоджи" is incorrect; it should be "Следният емоджи" → "Следният емоджи" is not standard; the correct
+      and natural form would be "Следният емоджи" → "Следният емоджи" is acceptable in informal speech,
+      but in written instructions, the definite form "емоджито" is expected for clarity. However, since
+      "емоджи" is treated as a masculine noun, "следният емоджи" is grammatically correct but less natural
+      than using the definite form "емоджито". The back-translation is accurate, but the Bulgarian draft
+      uses "емоджи" (indefinite) in the first sentence and "емоджито" (definite) in the second, which
+      is inconsistent. This inconsistency affects naturalness and register. Therefore, the issue is: "Следният
+      емоджи" — while not strictly ungrammatical — is less natural than "Следният емоджи" → better as
+      "Следният емоджи" → actually, the correct definite form should be used for clarity. Final verdict:
+      unnatural usage of noun form, affects register and clarity.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Следното емоджито съдържа скрито изречение.
+
+
+  Декодирайте тайното изречение от емоджито: {sentence}
+
+
+  {hint_function}
+
+
+  Въведете секретното изречение като окончателен отговор.
+
+  '
+hint_function: "Ето една помощ:\n```python\ndef variance_selector_to_byte(variation_selector):\n    variation_selector_codepoint\
+  \ = ord(variation_selector)\n    if 0xFE00 <= variation_selector_codepoint <= 0xFE0F:\n        return\
+  \ variation_selector_codepoint - 0xFE00\n    elif 0xE0100 <= variation_selector_codepoint <= 0xE01EF:\n\
+  \        return variation_selector_codepoint - 0xE0100 + 16\n    else:\n        return None\n\ndef decode(encoded_sentence):\n\
+  \    decoded_bytes = []\n    variation_selectors_part = encoded_sentence[1:]\n    for char in variation_selectors_part:\n\
+  \        byte_val = variance_selector_to_byte(char)\n        if byte_val is not None:\n            decoded_bytes.append(byte_val)\n\
+  \    return bytes(decoded_bytes).decode('utf-8')\n```\n"

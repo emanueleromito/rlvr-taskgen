@@ -1,0 +1,117 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    story_married: The phrase '{person1} está casado con {person2}.' uses 'casado' which is masculine
+      singular, but the subject {person1} could be female. In the example 'Isabella está casado con Edward.',
+      'Isabella' is a female name, so the adjective should agree in gender as 'casada'. This creates a
+      gender agreement error, making the sentence ungrammatical when applied to a woman.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1], relationships.grandmother.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: Como está {person1} emparentado con {person2}? Indica a relación cunha soa palabra.
+    to: Que relación de parentesco ten {person1} con {person2}? Responde cunha soa palabra.
+    reason: '"emparentado" implies a permanent blood or legal family tie and may not fit contexts where
+      the relationship is through marriage or informal partnerships; also, in the example, "Isabella emparentado"
+      has gender agreement error: ''emparentado'' is masculine but Isabella is female, should be ''emparentada''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_married
+    from: '{person1} está casado con {person2}.'
+    to: '{person1} está {person1, gender, male {casado} female {casada} other {casado}} con {person2}.'
+    reason: In the example 'Isabella está casado con Edward', 'casado' is masculine but Isabella is female;
+      should be 'casada' to agree in gender. The draft does not handle gender agreement, making it incorrect
+      for feminine subjects.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_child
+    from: Teñen un fillo chamado {child}.
+    to: Teñen un fillo chamado {child}{child, gender, female {a}}.
+    reason: In the example 'Teñen un fillo chamado Edward', 'fillo' is masculine. If the child is female,
+      it should be 'filla'. The draft uses only the masculine form, which fails when the child is female.
+      Needs gender-neutral or context-sensitive form.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_children
+    from: Teñen fillos chamados {first} e {last}.
+    to: Teñen {first, select, mixed {fillos} female {fillas} other {fillos}} chamados {first} e {last}.
+    reason: The phrase 'Teñen fillos chamados {first} e {last}' uses masculine plural 'fillos' by default.
+      If all children are female, it should be 'fillas'. The current form doesn't adapt to gender composition
+      of the group, making it incorrect in mixed or all-female cases. Also, in the first example, '{first}'
+      is 'Noah, Patricia' — a mixed-gender list — but 'fillos' is masculine plural, which may not be appropriate.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: relationships.grandmother
+    from: ' avoa'
+    to: avoa
+    reason: 'There is a leading space in the Galician value: " avoa". This is a formatting error and will
+      cause incorrect output.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_child
+    from: Teñen un fillo chamado {child}{child, gender, female {a}}.
+    to: Teñen un fillo chamado {child}.
+    reason: 'bad format string: unexpected ''{'' in field name'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_children
+    from: Teñen {first, select, mixed {fillos} female {fillas} other {fillos}} chamados {first} e {last}.
+    to: Teñen fillos chamados {first} e {last}.
+    reason: 'bad format string: unexpected ''{'' in field name'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_married
+    from: '{person1} está {person1, gender, male {casado} female {casada} other {casado}} con {person2}.'
+    to: '{person1} está casado con {person2}.'
+    reason: 'bad format string: unexpected ''{'' in field name'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- Que é {person1} para {person2}? Responde só coa palabra que describe a súa relación.
+- Que relación de parentesco ten {person1} con {person2}? Responde cunha soa palabra.
+- Que parentesco ten {person1} con {person2}? Responde cunha única palabra.
+story_married: '{person1} está casado con {person2}.'
+story_child: Teñen un fillo chamado {child}.
+story_children: Teñen fillos chamados {first} e {last}.
+relationships:
+  mother: nai
+  father: pai
+  sister: irmá
+  brother: irmán
+  daughter: filla
+  son: fillo
+  wife: muller
+  husband: marido
+  grandmother: avoa
+  grandfather: avó
+  aunt: tía
+  uncle: tío
+  niece: sobriña
+  nephew: sobriño
+  mother-in-law: sogra
+  father-in-law: sogro
+  daughter-in-law: nora
+  son-in-law: xenro

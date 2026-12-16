@@ -1,0 +1,60 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[1]: 'The Maltese phrasing ''{variable}: sib il-valur ta’ {equation}'' is unnatural
+      and misplaces the variable. It reads as if the value of the entire equation is to be found, rather
+      than solving for the variable. The correct instruction should indicate solving *for* the variable
+      *in* the equation. Furthermore, in the examples, the structure ''u: sib il-valur ta’ 32*u + 4 =
+      3044'' is ungrammatical because ''il-valur ta’'' incorrectly governs the whole equation instead
+      of the variable. The phrase should be restructured to clearly mean ''Solve for {variable} in {equation}''.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1], question_templates[2].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: 'Ħares u sib il-valur ta’ {variable}: {equation}'
+    to: 'Isolvi għal {variable}: {equation}'
+    reason: '''Ħares u sib'' translates to ''Look and find'', which adds an unnecessary imperative ''look''
+      not present in the English source. The original ''Solve for'' is more direct and technical; ''Ħares
+      u sib'' sounds informal and slightly childish, not standard in mathematical contexts.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: 'Iddetermina liema valur ta’ {variable} jissodisfa: {equation}'
+    to: 'Sib il-valur ta’ {variable} li jissodisfa: {equation}'
+    reason: '''liema valur'' means ''which value'', implying a choice among options, which alters the
+      meaning. The original ''Determine the value'' assumes a unique solution; ''liema'' introduces ambiguity.
+      Also, ''iddetermina'' is a loanword and less common in Maltese mathematical register; ''sib'' or
+      ''ikkalkula'' would be more natural.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: 'Isolvi għal {variable}: {equation}'
+    to: '{variable}: sib il-valur ta’ {equation}'
+    reason: The verb 'Isolvi' is a direct transliteration of 'Solve' and is not natural Maltese in this
+      context. The more appropriate and commonly used term in Maltese mathematical context would be 'Sib'
+      (find) or 'Ikkalkula'. 'Isolvi għal' is not idiomatic Maltese; teachers would typically say 'Sib
+      il-valur ta’' or similar. The phrase sounds unnatural and may confuse students.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_templates:
+- 'Isib il-valur ta’ {variable} fl-ekwazzjoni: {equation}'
+- '{variable}: sib il-valur ta’ {equation}'
+- 'Sib il-valur ta’ {variable} li jissodisfa: {equation}'

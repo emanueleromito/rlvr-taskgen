@@ -1,0 +1,392 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The Portuguese draft contains a typo in rule 1: ''shoule'' was translated as ''deve''
+      (correct) but the word ''resposta final'' incorrectly translates ''final answer'' as ''resposta
+      final'' (which is acceptable) but the structure ''a resposta final deve ser'' implies a present/future
+      obligation, whereas the original English uses ''should be'', which is more advisory. However, this
+      is minor. More importantly, in the example JSON output, the Portuguese draft fails to double the
+      curly braces: it uses `{"Agent[0.5, 0.5]": ...}` instead of `{{"Agent[0.5, 0.5]": ...}}`. This is
+      critical because the template is processed with Python str.format, and single braces will cause
+      a KeyError. The instruction says: ''IMPORTANT: question_template goes through Python str.format,
+      so every literal curly brace in the JSON example must stay DOUBLED ({{ and }}); only {state_update_prompt}
+      is a single-brace placeholder.'' The draft violates this rule, making it non-functional. This error
+      appears in both the template and the example. Therefore, despite otherwise accurate and natural
+      translation, the failure to double the braces makes the template invalid.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: agent_state_template, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '
+
+      Você é um planeador central encarregado de dirigir agentes em um campo semelhante a uma grade para
+      mover caixas coloridas até seus alvos correspondentes codificados por cor.
+
+      Cada agente ocupa um quadrado de 1x1 e só pode interagir com objetos dentro do seu quadrado. Os
+      agentes podem mover uma caixa para um quadrado adjacente ou
+
+      diretamente para um quadrado-alvo da mesma cor. Um quadrado pode conter várias caixas e alvos. Os
+      quadrados são identificados pelas coordenadas do seu centro
+
+      (ex.: square[0.5, 0.5]). As ações são formatadas como: move(box_color, destination), em que box_color
+      é a cor da caixa e
+
+      destination é um alvo da mesma cor ou um quadrado adjacente. O seu objetivo é criar uma sequência
+      de planos de ação que instrua
+
+      cada agente a emparelhar todas as caixas com os seus alvos codificados por cor da forma mais eficiente
+      possível.
+
+
+      Por favor, siga as seguintes regras ao especificar o seu plano de ação:
+
+      1. Uma Ação por Agente: Atribua apenas uma ação a cada agente de cada vez. No entanto, a resposta
+      final deve ser uma lista de planos de ação para vários passos.
+
+      2. Chaves Únicas para Agentes: Utilize chaves únicas para cada agente no formato JSON do plano de
+      ação. A chave deve ser as coordenadas do agente no formato "Agent[x, y]".
+
+      3. Priorize o Emparelhamento de Caixas com Alvos: Dê sempre prioridade a ações que emparelhem uma
+      caixa com o seu alvo em vez de mover uma caixa para um quadrado adjacente.
+
+      4. Planeamento Sequencial de Ações: A resposta completa deve ser uma lista de planos de ação para
+      vários passos, não devolva apenas um plano de um passo.
+
+      5. Formatação Clara: Certifique-se de que o plano de ação está claramente formatado em JSON, com
+      a ação de cada agente especificada como um par chave-valor.
+
+      6. Resolução de Conflitos: Garanta que não são atribuídas ações a dois agentes que interfiram uma
+      com a outra.
+
+      7. Otimização da Eficiência: Procure minimizar o número de movimentos necessários para emparelhar
+      todas as caixas com os seus alvos.
+
+
+      Aqui está o formato para o seu plano de ação:
+
+      Forneça a sua resposta final como uma lista de dicionários de ações.
+
+      Por exemplo:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move...}}, {{...}}...]
+
+      ```
+
+      Inclua um agente no plano de ação apenas se este tiver uma tarefa a realizar a seguir.
+
+
+
+      As caixas restantes e os agentes atuais são: {state_update_prompt}
+
+      '
+    to: '
+
+      Você é um planejador central encarregado de dirigir agentes em um campo semelhante a uma grade para
+      mover caixas coloridas até seus alvos correspondentes codificados por cor.
+
+      Cada agente ocupa um quadrado de 1x1 e só pode interagir com objetos dentro do seu quadrado. Os
+      agentes podem mover uma caixa para um quadrado adjacente ou
+
+      diretamente para um quadrado-alvo da mesma cor. Um quadrado pode conter várias caixas e alvos. Os
+      quadrados são identificados pelas coordenadas do seu centro
+
+      (ex.: square[0.5, 0.5]). As ações são formatadas como: move(box_color, destination), em que box_color
+      é a cor da caixa e
+
+      destination é um alvo da mesma cor ou um quadrado adjacente. O seu objetivo é criar uma sequência
+      de planos de ação que instrua
+
+      cada agente a emparelhar todas as caixas com os seus alvos codificados por cor da forma mais eficiente
+      possível.
+
+
+      Por favor, siga as seguintes regras ao especificar o seu plano de ação:
+
+      1. Uma Ação por Agente: Atribua apenas uma ação a cada agente de cada vez. No entanto, a resposta
+      final deve ser uma lista de planos de ação para vários passos.
+
+      2. Chaves Únicas para Agentes: Utilize chaves únicas para cada agente no formato JSON do plano de
+      ação. A chave deve ser as coordenadas do agente no formato "Agent[x, y]".
+
+      3. Priorize o Emparelhamento de Caixas com Alvos: Dê sempre prioridade a ações que emparelhem uma
+      caixa com o seu alvo em vez de mover uma caixa para um quadrado adjacente.
+
+      4. Planeamento Sequencial de Ações: A resposta completa deve ser uma lista de planos de ação para
+      vários passos, não retorne apenas um plano de um passo.
+
+      5. Formatação Clara: Certifique-se de que o plano de ação está claramente formatado em JSON, com
+      a ação de cada agente especificada como um par chave-valor.
+
+      6. Resolução de Conflitos: Garanta que não são atribuídas ações a dois agentes que interfiram uma
+      com a outra.
+
+      7. Otimização da Eficiência: Procure minimizar o número de movimentos necessários para emparelhar
+      todas as caixas com os seus alvos.
+
+
+      Aqui está o formato para o seu plano de ação:
+
+      Forneça a sua resposta final como uma lista de dicionários de ações.
+
+      Por exemplo:
+
+      ```json
+
+      [{{{{Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}}}},
+      {{{{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}}}, {{{{...}}}}...]
+
+      ```
+
+      Inclua um agente no plano de ação apenas se este tiver uma tarefa a realizar a seguir.
+
+
+
+      As caixas restantes e os agentes atuais são: {state_update_prompt}
+
+      '
+    reason: 'The Portuguese draft has a typo: ''planeador'' should be ''planejador'' (correct Portuguese
+      spelling). Also, ''devolva'' in rule 4 is less appropriate than ''retorne'' or ''forneça'' in this
+      context (imperative technical instruction); ''devolva'' implies returning something previously given.
+      Furthermore, in the example JSON output, the Portuguese draft incorrectly unescaped the braces:
+      it shows `{...}` instead of `{{...}}`, which would break Python str.format. The instruction requires
+      literal doubled braces for JSON example, but the draft uses single braces in the example, violating
+      the requirement.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: agent_state_template
+    from: 'Agent[{row}, {column}]: Estou no square[{row}, {column}], observo {items}, posso executar {actions}
+
+      '
+    to: 'Agent[{row}, {column}]: Estou em square[{row}, {column}], consigo observar {items}, posso executar
+      {actions}
+
+      '
+    reason: The phrase 'Estou no square[{row}, {column}]' is unnatural; 'no' should be 'em' because 'square'
+      is an English term used in a technical context and does not agree with Portuguese gender/number
+      rules. It should be 'Estou em square[{row}, {column}]'. Also, 'observo' is acceptable but 'consigo
+      observar' would be more natural; however, the bigger issue is the lack of line break at the end
+      as specified. The template must end with a line break, but the example does not preserve it visibly,
+      though it may be present. More critically, the original specifies that the sentence ends with a
+      line break, and the draft must reflect that; if the example output does not end with a newline,
+      it fails.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Você é um planejador central encarregado de dirigir agentes em um campo semelhante a uma grade para
+      mover caixas coloridas até seus alvos correspondentes codificados por cor.
+
+      Cada agente ocupa um quadrado de 1x1 e só pode interagir com objetos dentro do seu quadrado. Os
+      agentes podem mover uma caixa para um quadrado adjacente ou
+
+      diretamente para um quadrado-alvo da mesma cor. Um quadrado pode conter várias caixas e alvos. Os
+      quadrados são identificados pelas coordenadas do seu centro
+
+      (ex.: square[0.5, 0.5]). As ações são formatadas como: move(box_color, destination), em que box_color
+      é a cor da caixa e
+
+      destination é um alvo da mesma cor ou um quadrado adjacente. O seu objetivo é criar uma sequência
+      de planos de ação que instrua
+
+      cada agente a emparelhar todas as caixas com os seus alvos codificados por cor da forma mais eficiente
+      possível.
+
+
+      Por favor, siga as seguintes regras ao especificar o seu plano de ação:
+
+      1. Uma Ação por Agente: Atribua apenas uma ação a cada agente de cada vez. No entanto, a resposta
+      final deve ser uma lista de planos de ação para vários passos.
+
+      2. Chaves Únicas para Agentes: Utilize chaves únicas para cada agente no formato JSON do plano de
+      ação. A chave deve ser as coordenadas do agente no formato "Agent[x, y]".
+
+      3. Priorize o Emparelhamento de Caixas com Alvos: Dê sempre prioridade a ações que emparelhem uma
+      caixa com o seu alvo em vez de mover uma caixa para um quadrado adjacente.
+
+      4. Planeamento Sequencial de Ações: A resposta completa deve ser uma lista de planos de ação para
+      vários passos, não retorne apenas um plano de um passo.
+
+      5. Formatação Clara: Certifique-se de que o plano de ação está claramente formatado em JSON, com
+      a ação de cada agente especificada como um par chave-valor.
+
+      6. Resolução de Conflitos: Garanta que não são atribuídas ações a dois agentes que interfiram uma
+      com a outra.
+
+      7. Otimização da Eficiência: Procure minimizar o número de movimentos necessários para emparelhar
+      todas as caixas com os seus alvos.
+
+
+      Aqui está o formato para o seu plano de ação:
+
+      Forneça a sua resposta final como uma lista de dicionários de ações.
+
+      Por exemplo:
+
+      ```json
+
+      [{{{{Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}}}},
+      {{{{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}}}, {{{{...}}}}...]
+
+      ```
+
+      Inclua um agente no plano de ação apenas se este tiver uma tarefa a realizar a seguir.
+
+
+
+      As caixas restantes e os agentes atuais são: {state_update_prompt}
+
+      '
+    to: '
+
+      Você é um planejador central responsável por direcionar agentes em um campo semelhante a uma grade
+      para mover caixas coloridas até seus respectivos alvos codificados por cor.
+
+      Cada agente ocupa um quadrado de 1x1 e só pode interagir com objetos dentro do seu quadrado. Os
+      agentes podem mover uma caixa para um quadrado adjacente ou diretamente para um quadrado-alvo da
+      mesma cor. Um quadrado pode conter várias caixas e alvos. Os quadrados são identificados pelas coordenadas
+      do seu centro (ex.: square[0.5, 0.5]). As ações são formatadas como: move(box_color, destination),
+      em que box_color é a cor da caixa e destination é um alvo da mesma cor ou um quadrado adjacente.
+      Seu objetivo é criar uma sequência de planos de ação que instrua cada agente a emparelhar todas
+      as caixas com seus alvos codificados por cor da maneira mais eficiente possível.
+
+
+      Siga as seguintes regras ao especificar seu plano de ação:
+
+      1. Uma Ação por Agente: Atribua apenas uma ação a cada agente por vez. No entanto, a resposta final
+      deve ser uma lista de planos de ação para vários passos.
+
+      2. Chaves Únicas para Agentes: Use chaves únicas para cada agente no formato JSON do plano de ação.
+      A chave deve ser as coordenadas do agente no formato "Agent[x, y]".
+
+      3. Priorize o Emparelhamento de Caixas com Alvos: Sempre priorize ações que emparelhem uma caixa
+      com seu alvo em vez de mover uma caixa para um quadrado adjacente.
+
+      4. Planejamento Sequencial de Ações: A resposta completa deve ser uma lista de planos de ação para
+      vários passos, não retorne apenas um plano de um passo.
+
+      5. Formatação Clara: Certifique-se de que o plano de ação esteja claramente formatado em JSON, com
+      a ação de cada agente especificada como um par chave-valor.
+
+      6. Resolução de Conflitos: Garanta que não sejam atribuídas ações a dois agentes que interfiram
+      uma com a outra.
+
+      7. Otimize a Eficiência: Procure minimizar o número de movimentos necessários para emparelhar todas
+      as caixas com seus alvos.
+
+
+      Aqui está o formato para o seu plano de ação:
+
+      Forneça sua resposta final como uma lista de dicionários de ações.
+
+      Por exemplo:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]": "move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]": "move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]": "move(box_blue, target_blue)", "Agent[2.5, 0.5]": "move..."}}, {{...}}...]
+
+      ```
+
+      Inclua um agente no plano de ação apenas se ele tiver uma tarefa a realizar em seguida.
+
+
+
+      As caixas restantes e os agentes atuais são: {state_update_prompt}
+
+      '
+    reason: 'The Portuguese draft has a critical error in the JSON example: it contains quadrupled curly
+      braces ({{{{ and }}}}) instead of the required doubled ones ({{ and }}). This would break the Python
+      str.format call since the placeholder {state_update_prompt} would not be correctly substituted.
+      The example should be exactly ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", ...}}]``` with double braces, but the draft
+      uses {{"{{"Agent... which is incorrect syntax. This makes the template unusable in code. Additionally,
+      ''Planeamento'' uses a variant spelling (with ''ç'') more typical of European Portuguese; while
+      not strictly wrong, the mix of registers and the syntax error outweigh naturalness. The back-translation
+      shows good semantic fidelity, but the syntax error in the code block invalidates the template.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: '
+
+  Você é um planejador central responsável por direcionar agentes em um campo semelhante a uma grade para
+  mover caixas coloridas até seus respectivos alvos codificados por cor.
+
+  Cada agente ocupa um quadrado de 1x1 e só pode interagir com objetos dentro do seu quadrado. Os agentes
+  podem mover uma caixa para um quadrado adjacente ou diretamente para um quadrado-alvo da mesma cor.
+  Um quadrado pode conter várias caixas e alvos. Os quadrados são identificados pelas coordenadas do seu
+  centro (ex.: square[0.5, 0.5]). As ações são formatadas como: move(box_color, destination), em que box_color
+  é a cor da caixa e destination é um alvo da mesma cor ou um quadrado adjacente. Seu objetivo é criar
+  uma sequência de planos de ação que instrua cada agente a emparelhar todas as caixas com seus alvos
+  codificados por cor da maneira mais eficiente possível.
+
+
+  Siga as seguintes regras ao especificar seu plano de ação:
+
+  1. Uma Ação por Agente: Atribua apenas uma ação a cada agente por vez. No entanto, a resposta final
+  deve ser uma lista de planos de ação para vários passos.
+
+  2. Chaves Únicas para Agentes: Use chaves únicas para cada agente no formato JSON do plano de ação.
+  A chave deve ser as coordenadas do agente no formato "Agent[x, y]".
+
+  3. Priorize o Emparelhamento de Caixas com Alvos: Sempre priorize ações que emparelhem uma caixa com
+  seu alvo em vez de mover uma caixa para um quadrado adjacente.
+
+  4. Planejamento Sequencial de Ações: A resposta completa deve ser uma lista de planos de ação para vários
+  passos, não retorne apenas um plano de um passo.
+
+  5. Formatação Clara: Certifique-se de que o plano de ação esteja claramente formatado em JSON, com a
+  ação de cada agente especificada como um par chave-valor.
+
+  6. Resolução de Conflitos: Garanta que não sejam atribuídas ações a dois agentes que interfiram uma
+  com a outra.
+
+  7. Otimize a Eficiência: Procure minimizar o número de movimentos necessários para emparelhar todas
+  as caixas com seus alvos.
+
+
+  Aqui está o formato para o seu plano de ação:
+
+  Forneça sua resposta final como uma lista de dicionários de ações.
+
+  Por exemplo:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]": "move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]": "move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]": "move(box_blue, target_blue)", "Agent[2.5, 0.5]": "move..."}}, {{...}}...]
+
+  ```
+
+  Inclua um agente no plano de ação apenas se ele tiver uma tarefa a realizar em seguida.
+
+
+
+  As caixas restantes e os agentes atuais são: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Estou em square[{row}, {column}], consigo observar {items},
+  posso executar {actions}
+
+  '

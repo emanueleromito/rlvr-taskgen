@@ -1,0 +1,81 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_intro, statement_1, statement_2, statement_3, statement_4,
+    statement_5.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_1
+    from: 'Afirmación 1: ''Polo menos {a} destas 7 afirmacións {a, plural, one {é} other {son}} verdadeira{s}.'''
+    to: 'Afirmación 1: ''Polo menos {a} destas 7 afirmacións son verdadeiras.'''
+    reason: placeholders ['a', 's'] != English ['a'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_2
+    from: 'Afirmación 2: ''Como moito {b} destas 7 afirmacións {b, plural, one {é} other {son}} falsa{s}.'''
+    to: 'Afirmación 2: ''Como moito {b} destas 7 afirmacións son falsas.'''
+    reason: placeholders ['b', 's'] != English ['b'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_3
+    from: 'Afirmación 3: ''Exactamente {c} destas 7 afirmacións {c, plural, one {é} other {son}} verdadeira{s}.'''
+    to: 'Afirmación 3: ''Exactamente {c} destas 7 afirmacións son verdadeiras.'''
+    reason: placeholders ['c', 's'] != English ['c'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_4
+    from: 'Afirmación 4: ''Exactamente {d} destas 7 afirmacións {d, plural, one {é} other {son}} falsa{s}.'''
+    to: 'Afirmación 4: ''Exactamente {d} destas 7 afirmacións son falsas.'''
+    reason: placeholders ['d', 's'] != English ['d'] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: statement_5
+    from: 'Afirmación 5: ''Ou a Afirmación 3 ou a Afirmación 4 {a, plural, one {é} other {son}} verdadeira{s},
+      pero non ambas.'''
+    to: 'Afirmación 5: ''Ou a Afirmación 3 ou a Afirmación 4 é verdadeira, pero non ambas.'''
+    reason: placeholders ['a', 's'] != English [] (T2)
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_intro
+    from: "Dadas as afirmacións seguintes e a súa veracidade, indica cantas solucións posibles existen:\
+      \ \n"
+    to: "Considerando as posibles asignacións de verdade destas afirmacións, indica cantas solucións posibles\
+      \ existen: \n"
+    reason: The phrase 'a súa veracidade' (their truthfulness) in the Galician draft incorrectly assumes
+      that the truthfulness of the statements is given or known, while the English source says 'Given
+      the truthfulness of these statements' in a conditional or hypothetical sense, meaning 'considering
+      possible truth values'. The draft thus misrepresents the task by implying the truth values are already
+      provided, which changes the meaning. The correct interpretation should allow for variable truth
+      assignments, not assume they are given. This leads to a misunderstanding of the puzzle's nature.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_intro: "Considerando as posibles asignacións de verdade destas afirmacións, indica cantas solucións\
+  \ posibles existen: \n"
+statement_1: 'Afirmación 1: ''Polo menos {a} destas 7 afirmacións son verdadeiras.'''
+statement_2: 'Afirmación 2: ''Como moito {b} destas 7 afirmacións son falsas.'''
+statement_3: 'Afirmación 3: ''Exactamente {c} destas 7 afirmacións son verdadeiras.'''
+statement_4: 'Afirmación 4: ''Exactamente {d} destas 7 afirmacións son falsas.'''
+statement_5: 'Afirmación 5: ''Ou a Afirmación 3 ou a Afirmación 4 é verdadeira, pero non ambas.'''
+statement_6: 'Afirmación 6: ''O número de afirmacións verdadeiras é un número primo.'''
+statement_7: 'Afirmación 7: ''O número de afirmacións falsas é un número composto.'''

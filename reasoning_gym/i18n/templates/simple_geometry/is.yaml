@@ -1,0 +1,67 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0].'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Í kúptum marghyrningi með {n_sides, plural, one {# hlið} other {# hliðar}} eru fyrstu {n_minus_1,
+      plural, one {# innri horn} other {# innri hornin}}: {angle_list}. Hver er mælieining þess sem eftir
+      er af innra horni (í gráðum)?Skilaðu aðeins stærð hornsins sem svarinu.Ekki skila einingunni í svari
+      þínu.'
+    to: 'Í kúptum marghyrningi með {n_sides, plural, one {# hlið} other {# hliðar}} eru fyrstu {n_minus_1,
+      plural, one {# innra hornið} other {# innri hornin}}: {angle_list}. Hvert er mælistærð þess innra
+      horns sem eftir er (í gráðum)?Skilaðu aðeins stærð hornsins sem svarinu.Ekki skila einingunni í
+      svari þínu.'
+    reason: The phrase 'Hver er mælieining þess sem eftir er af innra horni (í gráðum)?' is unnatural
+      and awkward. 'þess sem eftir er af innra horni' translates literally to 'that which remains of the
+      interior angle', which is incorrect — it should refer to the remaining interior angle, not part
+      of an angle. This misrepresents the task. Also, 'mælieining' (unit of measurement) is wrongly used
+      here; the question asks for the measure (value), not the unit. The examples confirm the grammatical
+      issues when instantiated.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: 'Í kúptum marghyrningi með {n_sides, plural, one {# hlið} other {# hliðar}} eru fyrstu {n_minus_1,
+      plural, one {# innra hornið} other {# innri hornin}}: {angle_list}. Hvert er mælistærð þess innra
+      horns sem eftir er (í gráðum)?Skilaðu aðeins stærð hornsins sem svarinu.Ekki skila einingunni í
+      svari þínu.'
+    to: 'Í konvexum marghyrningi með {n_sides, plural, one {# hlið} other {# hliðar}} eru fyrstu {n_minus_1,
+      plural, one {# innra hornið} other {# innri hornin}}: {angle_list}. Hver er stærð þess innra horns
+      sem eftir er (í gráðum)?Skilaðu aðeins stærð hornsins sem svarinu.Ekki skila einingunni í svari
+      þínu.'
+    reason: '"kúptum marghyrningi" is incorrect; the intended meaning is "convex polygon", but "kúptur"
+      means "concave", which is the opposite of convex. The correct term should be "konvexum marghyrningi"
+      or "beinum marghyrningi" for "convex polygon". This error changes the meaning of the task fundamentally,
+      as it refers to a different type of polygon. Additionally, "mælistærð þess innra horns sem eftir
+      er" is slightly awkward and less natural; a smoother phrasing would be "hver er stærð næsta innra
+      horns" or similar. However, the main issue is the wrong geometric term.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Í konvexum marghyrningi með {n_sides, plural, one {# hlið} other {# hliðar}} eru fyrstu {n_minus_1,
+  plural, one {# innra hornið} other {# innri hornin}}: {angle_list}. Hver er stærð þess innra horns sem
+  eftir er (í gráðum)?Skilaðu aðeins stærð hornsins sem svarinu.Ekki skila einingunni í svari þínu.'
+- 'Kúptur marghyrningur hefur {n_sides, plural, one {# hlið} other {# hliðar}}. Mælieiningar fyrstu {n_minus_1,
+  plural, one {# innra horns} other {# innri horna}} eru: {angle_list}. Finndu mælieiningu þess innra
+  horns sem eftir er.Skilaðu aðeins stærð hornsins sem svarinu.Ekki skila einingunni í svari þínu.'
+- 'Íhugaðu kúptan {n_sides}-hyrning þar sem fyrstu {n_minus_1, plural, one {# innra horn} other {# innri
+  hornin}} eru: {angle_list}. Ákvarðaðu mælieiningu þess horns sem eftir er.Skilaðu aðeins stærð hornsins
+  sem svarinu.Ekki skila einingunni í svari þínu.'

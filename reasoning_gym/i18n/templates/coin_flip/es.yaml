@@ -1,0 +1,46 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    exact_template: The phrase 'salga exactamente {k} {k, plural, one {cara} other {caras}}' uses the
+      singular verb 'salga' (subjunctive singular) which does not agree with the plural subject when {k}
+      > 1. For example, in 'salga exactamente 4 caras', 'salga' is singular but '4 caras' is plural, creating
+      a subject-verb disagreement. The correct form should use a plural verb or rephrase to avoid agreement
+      issues, such as 'salgan' for plural. This makes the sentence ungrammatical in the plural cases.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: exact_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: exact_template
+    from: ¿Cuál es la probabilidad de obtener exactamente {k, plural, one {# cara} other {# caras}} en
+      {n, plural, one {# lanzamiento} other {# lanzamientos}} de una moneda justa?
+    to: ¿Cuál es la probabilidad de que en {n} lanzamientos de una moneda justa salga exactamente {k}
+      {k, plural, one {cara} other {caras}}?
+    reason: 'The word ''cara'' for ''head'' in the context of a coin flip is misleading; ''cara'' typically
+      means ''heads'' as opposed to ''tails'', but in Spanish, when counting outcomes, ''cara'' is not
+      used as a countable noun like ''head'' in English. It''s more natural and accurate to use ''cara''
+      only in contrast with ''cruz'', but for plural counts, native phrasing would expect ''caras'' to
+      be avoided in favor of a clearer construction such as ''veces que salió cara'' or ''resultados de
+      cara''. The current phrasing ''obtener exactamente # caras'' is unnatural and potentially confusing.
+      Additionally, ''moneda justa'' is correct but less common than ''moneda equilibrada'' or ''moneda
+      justa'', though not incorrect; the main issue is the use of ''caras'' as a countable outcome.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+exact_template: ¿Cuál es la probabilidad de que en {n} lanzamientos de una moneda justa salga exactamente
+  {k} {k, plural, one {cara} other {caras}}?
+at_least_template: ¿Cuál es la probabilidad de obtener al menos {k, plural, one {# cara} other {# caras}}
+  en {n, plural, one {# lanzamiento} other {# lanzamientos}} de una moneda justa?

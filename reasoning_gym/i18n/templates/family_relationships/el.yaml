@@ -1,0 +1,187 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_templates[0]: The Greek draft uses 'ο/η' and 'τον/την' which force gender choice, but the
+      task specifies that placeholders hold English-style names without inflection. The use of gendered
+      articles and adjectives in Greek may require agreement with the name's perceived gender, but since
+      the names are invariant and not inflected, this creates ambiguity and potential grammatical error
+      when used with real names. For example, 'Isabella είναι παντρεμένος' (feminine name with masculine
+      participle) in the example is incorrect agreement.
+    question_templates[1]: 'Same issue as [0]: ''ο/η {person1} με τον/την {person2}'' introduces gendered
+      forms that must agree with the name''s grammatical gender, but the task uses invariant English names.
+      This leads to ungrammatical sentences like ''Isabella είναι παντρεμένος'' where a feminine name
+      is paired with a masculine participle.'
+    question_templates[2]: 'Same problem: gendered articles ''ο/η'' and ''τον/την'' create agreement issues
+      with English names that do not inflect. The structure assumes the solver can or should choose gender,
+      but the task requires neutral handling of names.'
+    story_married: The verb form 'παντρεμένος' is masculine singular and will not agree with a female
+      name like 'Isabella'. It should be gender-neutral or agreeable based on context. Example 'Isabella
+      είναι παντρεμένος με Edward' is ungrammatical because 'Isabella' is feminine but 'παντρεμένος' is
+      masculine. Should use a gender-neutral construction or passive/participle form that can be used
+      impersonally.
+    relationships.husband: '''άντρας'' means ''man'' or ''husband'' but is not the standard term for ''husband''
+      in a familial relationship context; the correct and common term is ''σύζυγος'' (same for both genders)
+      or specifically ''σύζυγος άνδρας'' if needed, but ''άντρας'' alone is too generic and informal —
+      it means ''man'' more than ''husband''. The proper word for ''husband'' in this context should be
+      ''σύζυγος'' or ''σύζυγος (άνδρας)'', but as a single word, ''σύζυγος'' is preferred. ''Άντρας''
+      is incorrect for this context.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], question_templates[2], relationships.husband,
+    relationships.wife, story_married.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: Τι σχέση έχει ο/η {person1} με τον/την {person2}; Απαντήστε μόνο με μία λέξη που περιγράφει
+      τη σχέση τους.
+    to: Τι σχέση έχει το άτομο {person1} με το άτομο {person2}; Απαντήστε μόνο με μία λέξη που περιγράφει
+      τη σχέση τους.
+    reason: The Greek uses 'ο/η' and 'τον/την' which force gender specification, but the instruction should
+      work uniformly for any name. In natural Greek prompts, especially in puzzles, gender-neutral phrasing
+      like 'το άτομο' or simply using the name without article/gender marker is preferred to avoid assumptions.
+      Also, the semicolon is awkward; a period or question mark would be more natural.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: Πώς σχετίζεται ο/η {person1} με τον/την {person2}; Δώστε τη σχέση σε μία λέξη.
+    to: Πώς σχετίζεται {person1} με {person2}; Δώστε τη σχέση σε μία λέξη.
+    reason: 'Same issue: ''ο/η'' and ''τον/την'' introduce unnecessary gender marking. The phrase ''Πώς
+      σχετίζεται'' is acceptable, but the use of gendered articles with names is unnatural in this context.
+      Names in Greek don''t require articles, so including them makes the sentence feel forced and less
+      fluent.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: Τι συγγένεια έχει ο/η {person1} με τον/την {person2}; Απαντήστε με μία λέξη.
+    to: Τι συγγένεια έχει {person1} με {person2}; Απαντήστε με μία λέξη.
+    reason: Again, 'ο/η' and 'τον/την' are problematic. While 'συγγένεια' is accurate, the phrasing with
+      gendered articles attached to English names feels artificial. In natural Greek educational contexts,
+      such prompts avoid articles entirely when referring to names.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_married
+    from: Ο/Η {person1} είναι παντρεμένος/η με τον/την {person2}.
+    to: '{person1} είναι παντρεμένος/-η με {person2}.'
+    reason: '''Ο/Η'' and ''τον/την'' are used with English names, which is unnatural in Greek. English
+      names are not declined and do not take articles in Greek sentences. The correct form would be ''{person1}
+      είναι παντρεμένος/η με τον/την {person2}'' — but even then, ''τον/την'' should be avoided. Better:
+      ''{person1} είναι παντρεμένος/η με τον/την {person2}'' → still awkward. Best: remove articles entirely:
+      ''{person1} είναι παντρεμένος/η με {person2}''.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[0]
+    from: Τι σχέση έχει το άτομο {person1} με το άτομο {person2}; Απαντήστε μόνο με μία λέξη που περιγράφει
+      τη σχέση τους.
+    to: Τι σχέση έχει ο/η {person1} με τον/την {person2}; Απαντήστε μόνο με μία λέξη.
+    reason: '''το άτομο {person1}'' is unnatural and overly formal; ''άτομο'' (person) is redundant and
+      not used in this context in Greek. Native phrasing would simply use the name. Also, the semicolon
+      should be a question mark. This creates an awkward, non-idiomatic register.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[1]
+    from: Πώς σχετίζεται {person1} με {person2}; Δώστε τη σχέση σε μία λέξη.
+    to: Πώς σχετίζεται ο/η {person1} με τον/την {person2}; Δώστε τη σχέση σε μία λέξη.
+    reason: The semicolon should be a question mark. The structure feels slightly off due to punctuation.
+      While 'Πώς σχετίζεται' is acceptable, the punctuation error disrupts natural flow.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_templates[2]
+    from: Τι συγγένεια έχει {person1} με {person2}; Απαντήστε με μία λέξη.
+    to: Τι σχέση έχει ο/η {person1} με τον/την {person2}; Απαντήστε με μία λέξη.
+    reason: '''Τι συγγένεια'' is overly formal and rare in everyday Greek; ''σχέση'' is more natural for
+      ''relationship''. Also, the semicolon should be a question mark. The word ''συγγένεια'' sounds bureaucratic
+      or legal, not conversational.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_married
+    from: '{person1} είναι παντρεμένος/-η με {person2}.'
+    to: '{person1} είναι παντρεμένος με {person2}.'
+    reason: '''παντρεμένος/-η'' with the slash is not standard in running text; it''s a drafting convention.
+      In real usage, the gender must agree with {person1}. Since names are given in English form and gender
+      is not marked, this creates a grammatical agreement problem in examples. For example, ''Isabella
+      είναι παντρεμένος/-η'' mixes feminine name with masculine form. The sentence must adapt grammatically
+      to the gender of {person1}, which this form fails to do naturally.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: relationships.wife
+    from: σύζυγος
+    to: γυναίκα
+    reason: '''σύζυγος'' is gender-neutral and means ''spouse''. While it can mean ''wife'', it does not
+      distinguish gender. The required answer should be ''σύζυγος'' for both ''wife'' and ''husband''
+      only if the language uses a single word for both — which Greek does in formal/neutral contexts.
+      However, in common usage, ''γυναίκα'' is used for ''wife'' and ''σύζυγος'' is more formal/spouse.
+      But since the instruction says to use one word if the language merges the terms, and Greek often
+      uses ''σύζυγος'' for both in neutral contexts, this may be acceptable. However, ''σύζυγος'' is not
+      specifically ''wife'' — it''s ''spouse''. The mapping loses the gender distinction required by the
+      English terms. So using the same word for both ''wife'' and ''husband'' is acceptable only if the
+      task accepts gender-neutral terms. But since the English keys are distinct and expect distinct answers
+      unless the language merges them, and Greek does have distinct words (γυναίκα, άντρας/σύζυγος), using
+      ''σύζυγος'' for both is inaccurate. Better: use ''γυναίκα'' for ''wife'' and ''σύζυγος'' or ''άντρας''
+      for ''husband''. But since both are mapped to ''σύζυγος'', this is incorrect. Therefore, the mapping
+      is wrong.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: relationships.husband
+    from: σύζυγος
+    to: άντρας
+    reason: 'Same as ''relationships.wife'': ''σύζυγος'' is too neutral. For ''husband'', the expected
+      word should be ''σύζυγος'' only if gender-neutral, but Greek typically distinguishes. Using ''σύζυγος''
+      for both ''wife'' and ''husband'' is acceptable only if the language lacks gendered terms — but
+      Greek does not. The correct word for ''husband'' as a role is often ''σύζυγος'' (masculine), but
+      without gender marking in the output, it''s ambiguous. However, the bigger issue is consistency:
+      if ''wife'' and ''husband'' both map to the same word, it must be because the language uses one
+      word for both. But in practice, Greek uses ''γυναίκα'' for ''wife'' and ''άντρας'' for ''husband''
+      in informal contexts, and ''σύζυγος'' as a formal gender-neutral term. Since the task requires one
+      word per relationship and Greek can distinguish, mapping both to ''σύζυγος'' is misleading. Thus,
+      the mapping is incorrect.'
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 5
+question_templates:
+- Τι σχέση έχει ο/η {person1} με τον/την {person2}; Απαντήστε μόνο με μία λέξη.
+- Πώς σχετίζεται ο/η {person1} με τον/την {person2}; Δώστε τη σχέση σε μία λέξη.
+- Τι σχέση έχει ο/η {person1} με τον/την {person2}; Απαντήστε με μία λέξη.
+story_married: '{person1} είναι παντρεμένος με {person2}.'
+story_child: Έχουν ένα παιδί που λέγεται {child}.
+story_children: Έχουν παιδιά που λέγονται {first} και {last}.
+relationships:
+  mother: μητέρα
+  father: πατέρας
+  sister: αδερφή
+  brother: αδερφός
+  daughter: κόρη
+  son: γιος
+  wife: γυναίκα
+  husband: άντρας
+  grandmother: γιαγιά
+  grandfather: παππούς
+  aunt: θεία
+  uncle: θείος
+  niece: ανιψιά
+  nephew: ανιψιός
+  mother-in-law: πεθερά
+  father-in-law: πεθερός
+  daughter-in-law: νύφη
+  son-in-law: γαμπρός

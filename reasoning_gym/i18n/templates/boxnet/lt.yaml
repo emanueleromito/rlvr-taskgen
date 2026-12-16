@@ -1,0 +1,365 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The Lithuanian draft incorrectly translates 'grid-like field' as 'tinklelio lauke'
+      (network field), which is misleading; it should convey a grid layout, not a network. The correct
+      term should be 'tinkle esančiame lauke' or 'tinkle'. Additionally, 'spalvomis pažymėtos dėžės' (color-marked
+      boxes) slightly misrepresents 'colored boxes', which are simply boxes of a color, not marked with
+      color. The phrase 'spalvomis koduotus taikinius' (color-coded targets) is acceptable. Rule 4 translation
+      'Galutinis atsakymas turi būti veiksmų planų sąrašas, aprėpiantis kelis žingsnius, o ne vieno žingsnio
+      planas' inaccurately adds 'o ne vieno žingsnio planas' (rather than a single-step plan), which is
+      not in the original English and introduces a negative contrast not present. The original says 'the
+      whole returned answer should be a list of action plans for multiple steps', which is more neutral.
+      Also, in the example JSON, the Lithuanian version uses single curly braces in the back-translation,
+      but the instruction requires doubled braces {{ and }} because of Python str.format; the draft must
+      preserve {{ and }} around JSON objects, but the example shows only single braces, indicating a potential
+      formatting error in the template handling.
+    agent_state_template: The Lithuanian draft changes the sentence structure from the English original.
+      The original uses first-person 'I am' and 'I can observe', 'I can do', which personalizes the agent's
+      report. The Lithuanian uses impersonal 'stebarimi objektai' (observed objects) and 'galimi veiksmai'
+      (possible actions), losing the agent's self-reporting voice. This changes the intended perspective
+      and may confuse the solver about agency. Also, the phrase 'Esu kvadrate square[{row}, {column}]'
+      is redundant because 'kvadrate' and 'square' are both used; since 'square' is a literal key and
+      must remain in English, saying 'kvadrate square[...]' is awkward and repetitive. It should be 'Esu
+      kvadrate [x, y]' or keep 'square' as-is without translation. Furthermore, the colon after the agent
+      key is missing in the Lithuanian draft, reducing clarity.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: agent_state_template, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: "\nJūs esate centrinis planuotojas, kurio užduotis – valdyti agentus tinklelio lauke, kad spalvoti\
+      \ dėžės būtų perneštos į atitinkamus spalvotus taikinius.\nKiekvienas agentas užima 1x1 kvadratą\
+      \ ir gali sąveikauti tik su objektais, esančiais jo kvadrate. Agentai gali perkelti dėžę į gretimą\
+      \ kvadratą arba\n tiesiogiai į to paties spalvos taikinio kvadratą. Viename kvadrate gali būti kelios\
+      \ dėžės ir taikiniai. Kvadratų vieta nurodoma jų centro koordinatėmis (pvz., square[0.5, 0.5]).\
+      \ Veiksmai formuojami taip: move(box_color, destination), kur box_color – dėžės spalva, o\ndestination\
+      \ – arba to paties spalvos taikinys, arba gretimas kvadratas. Jūsų tikslas – sudaryti veiksmų seką,\
+      \ kuri nurodytų kiekvienam agentui,\nkaip efektyviausiai suderinti visas dėžes su jų spalvotais\
+      \ taikiniais.\n\nPrašome laikytis šių taisyklių sudarant veiksmų planą:\n1. Vienas veiksmas vienam\
+      \ agentui: Kiekvienam agentui vienu metu priskirkite tik vieną veiksmą. Tačiau galutinis atsakymas\
+      \ turi būti kelių žingsnių veiksmų planų sąrašas.\n2. Unikalūs agentų raktiniai žodžiai: Veiksmų\
+      \ plane JSON formatu kiekvienam agentui naudokite unikalų raktą. Raktas turi būti agento koordinatės\
+      \ formatu \"Agent[x, y]\".\n3. Prioritetas – dėžių suderinimas su taikiniais: Visada pirmenybę teikite\
+      \ veiksmams, kurie suderins dėžę su jos taikiniu, o ne perkels dėžę į gretimą kvadratą.\n4. Nuoseklus\
+      \ veiksmų planavimas: Galutinis atsakymas turi būti kelių žingsnių veiksmų planų sąrašas, o ne vieno\
+      \ žingsnio planas.\n5. Aiškus formatavimas: Įsitikinkite, kad veiksmų planas aiškiai suformuotas\
+      \ JSON formatu, kiekvieno agento veiksmas nurodytas kaip rakto ir reikšmės pora.\n6. Konflikto sprendimas:\
+      \ Nepaskirkite dviejų agentų veiksmų, kurie trukdytų vienas kitam.\n7. Efektyvumo optimizavimas:\
+      \ Siekite, kad visos dėžės būtų suderintos su taikiniais naudojant kuo mažiau veiksmų.\n\nVeiksmų\
+      \ plano formatas:\nPateikite galutinį atsakymą kaip veiksmų žodynų sąrašą.\nPavyzdys:\n```json\n\
+      [{{\"Agent[0.5, 0.5]\":\"move(box_blue, square[0.5, 1.5])\", \"Agent[1.5, 0.5]\":\"move(box_red,\
+      \ target_red)\"}}, {{\"Agent[0.5, 1.5]\":\"move(box_blue, target_blue)\", \"Agent[2.5, 0.5]\":\"\
+      move...}}, {{...}}...]\n```\nVeiksmų plane įtraukite agentą tik tada, jei jis turi atlikti užduotį.\n\
+      \n\nDabartinė likusių dėžių ir agentų būsena: {state_update_prompt}\n"
+    to: '
+
+      Jūs esate centrinis planuotojas, kurio užduotis – koordinuoti agentus tinklelio lauke, kad spalvomis
+      pažymėtos dėžės būtų perneštos į atitinkamus spalvomis koduotus taikinius.
+
+      Kiekvienas agentas užima 1x1 kvadratą ir gali sąveikauti tik su objektais, esančiais jo kvadrate.
+      Agentai gali perkelti dėžę į gretimą kvadratą arba tiesiogiai į to paties spalvos taikinio kvadratą.
+      Viename kvadrate gali būti kelios dėžės ir taikiniai. Kvadratų vieta nurodoma jų centro koordinatėmis
+      (pvz., square[0.5, 0.5]). Veiksmai formuojami taip: move(box_color, destination), kur box_color
+      – dėžės spalva, o destination – arba to paties spalvos taikinys, arba gretimas kvadratas. Jūsų tikslas
+      – sudaryti veiksmų seką, kuri nurodytų kiekvienam agentui, kaip efektyviausiai suderinti visas dėžes
+      su jų spalvomis koduotais taikiniais.
+
+
+      Prašome laikytis šių taisyklių sudarant veiksmų planą:
+
+      1. Vienas veiksmas vienam agentui: Kiekvienam agentui vienu metu priskirkite tik vieną veiksmą.
+      Tačiau galutinis atsakymas turi būti veiksmų planų sąrašas, aprėpiantis kelis žingsnius.
+
+      2. Unikalūs agentų raktiniai žodžiai: Veiksmų plane JSON formatu kiekvienam agentui naudokite unikalų
+      raktą. Raktas turi būti agento koordinatės formatu "Agent[x, y]".
+
+      3. Prioritetas – dėžių suderinimas su taikiniais: Visada pirmenybę teikite veiksmams, kurie suderins
+      dėžę su jos taikiniu, o ne perkels dėžę į gretimą kvadratą.
+
+      4. Nuoseklus veiksmų planavimas: Galutinis atsakymas turi būti veiksmų planų sąrašas, aprėpiantis
+      kelis žingsnius, o ne vieno žingsnio planas.
+
+      5. Aiškus formatavimas: Įsitikinkite, kad veiksmų planas aiškiai suformuotas JSON formatu, kiekvieno
+      agento veiksmas nurodytas kaip rakto ir reikšmės pora.
+
+      6. Konflikto sprendimas: Nepaskirkite dviejų agentų veiksmų, kurie trukdytų vienas kitam.
+
+      7. Efektyvumo optimizavimas: Siekite, kad visos dėžės būtų suderintos su taikiniais naudojant kuo
+      mažiau veiksmų.
+
+
+      Veiksmų plano formatas:
+
+      Pateikite galutinį atsakymą kaip veiksmų žodynų sąrašą.
+
+      Pavyzdys:
+
+      ```json
+
+      [{{{{Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}}}},
+      {{{{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}}}, {{{{...}}}}...]
+
+      ```
+
+      Veiksmų plane įtraukite agentą tik tada, jei jis turi atlikti užduotį.
+
+
+      Dabartinė likusių dėžių ir agentų būsena: {state_update_prompt}
+
+      '
+    reason: 'The Lithuanian draft uses ''spalvoti dėžės'' (colored boxes) and ''spalvotus taikinius''
+      (colored targets), which back-translates correctly, but the phrase ''spalvotus taikinius'' is ambiguous
+      in Lithuanian and could imply ''colorful'' rather than ''color-coded''. The correct meaning should
+      emphasize that targets are coded by specific colors matching the boxes. Additionally, in rule 4,
+      ''kelių žingsnių veiksmų planų sąrašas'' is acceptable, but the original English specifies ''a list
+      of action plans for multiple steps'', and the Lithuanian version slightly over-translates with ''planų'',
+      potentially implying multiple full plans rather than steps in one plan. Also, in the example JSON,
+      the Lithuanian draft incorrectly unescaped the braces: it uses `{` and `}` instead of `{{` and `}}`,
+      which violates the instruction that literal braces must be doubled. This would break the Python
+      str.format call. The presence of `{...}...` in the example also fails to maintain doubled braces.
+      This is a critical formatting error.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: agent_state_template
+    from: 'Agent[{row}, {column}]: Aš esu kvadrate square[{row}, {column}], matau {items, plural, one
+      {# objektą} few {# objektus} other {# objektų}}, galiu atlikti {actions, plural, one {# veiksmą}
+      few {# veiksmus} other {# veiksmų}}
+
+      '
+    to: 'Agent[{row}, {column}]: Esu kvadrate square[{row}, {column}], matau {items} objektų, galiu atlikti
+      {actions} veiksmus
+
+      '
+    reason: The Lithuanian draft introduces MessageFormat-style pluralization syntax `{items, plural,
+      ...}` which is not valid in plain Python .format() and will raise a KeyError when rendered. The
+      template is intended for simple placeholder substitution via Python str.format, not advanced i18n
+      libraries. The use of `{items, plural, one {# objektą} few {# objektus} other {# objektų}}` will
+      not work and must be replaced with a static string using a placeholder like `{items}` as in the
+      English. The same applies to `{actions}`. This makes the template non-functional.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: '
+
+      Jūs esate centrinis planuotojas, kurio užduotis – koordinuoti agentus tinklelio lauke, kad spalvomis
+      pažymėtos dėžės būtų perneštos į atitinkamus spalvomis koduotus taikinius.
+
+      Kiekvienas agentas užima 1x1 kvadratą ir gali sąveikauti tik su objektais, esančiais jo kvadrate.
+      Agentai gali perkelti dėžę į gretimą kvadratą arba tiesiogiai į to paties spalvos taikinio kvadratą.
+      Viename kvadrate gali būti kelios dėžės ir taikiniai. Kvadratų vieta nurodoma jų centro koordinatėmis
+      (pvz., square[0.5, 0.5]). Veiksmai formuojami taip: move(box_color, destination), kur box_color
+      – dėžės spalva, o destination – arba to paties spalvos taikinys, arba gretimas kvadratas. Jūsų tikslas
+      – sudaryti veiksmų seką, kuri nurodytų kiekvienam agentui, kaip efektyviausiai suderinti visas dėžes
+      su jų spalvomis koduotais taikiniais.
+
+
+      Prašome laikytis šių taisyklių sudarant veiksmų planą:
+
+      1. Vienas veiksmas vienam agentui: Kiekvienam agentui vienu metu priskirkite tik vieną veiksmą.
+      Tačiau galutinis atsakymas turi būti veiksmų planų sąrašas, aprėpiantis kelis žingsnius.
+
+      2. Unikalūs agentų raktiniai žodžiai: Veiksmų plane JSON formatu kiekvienam agentui naudokite unikalų
+      raktą. Raktas turi būti agento koordinatės formatu "Agent[x, y]".
+
+      3. Prioritetas – dėžių suderinimas su taikiniais: Visada pirmenybę teikite veiksmams, kurie suderins
+      dėžę su jos taikiniu, o ne perkels dėžę į gretimą kvadratą.
+
+      4. Nuoseklus veiksmų planavimas: Galutinis atsakymas turi būti veiksmų planų sąrašas, aprėpiantis
+      kelis žingsnius, o ne vieno žingsnio planas.
+
+      5. Aiškus formatavimas: Įsitikinkite, kad veiksmų planas aiškiai suformuotas JSON formatu, kiekvieno
+      agento veiksmas nurodytas kaip rakto ir reikšmės pora.
+
+      6. Konflikto sprendimas: Nepaskirkite dviejų agentų veiksmų, kurie trukdytų vienas kitam.
+
+      7. Efektyvumo optimizavimas: Siekite, kad visos dėžės būtų suderintos su taikiniais naudojant kuo
+      mažiau veiksmų.
+
+
+      Veiksmų plano formatas:
+
+      Pateikite galutinį atsakymą kaip veiksmų žodynų sąrašą.
+
+      Pavyzdys:
+
+      ```json
+
+      [{{{{Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}}}},
+      {{{{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}}}, {{{{...}}}}...]
+
+      ```
+
+      Veiksmų plane įtraukite agentą tik tada, jei jis turi atlikti užduotį.
+
+
+      Dabartinė likusių dėžių ir agentų būsena: {state_update_prompt}
+
+      '
+    to: '
+
+      Jūs esate centrinis planuotojas, kurio užduotis – koordinuoti agentus tinklelio lauke, kad spalvomis
+      pažymėtos dėžės būtų perneštos į atitinkamus spalvomis koduotus taikinius.
+
+      Kiekvienas agentas užima 1x1 kvadratą ir gali sąveikauti tik su objektais, esančiais jo kvadrate.
+      Agentai gali perkelti dėžę į gretimą kvadratą arba tiesiogiai į to paties spalvos taikinio kvadratą.
+      Viename kvadrate gali būti kelios dėžės ir taikiniai. Kvadratų vieta nurodoma jų centro koordinatėmis
+      (pvz., square[0.5, 0.5]). Veiksmai formuojami taip: move(box_color, destination), kur box_color
+      – dėžės spalva, o destination – arba to paties spalvos taikinys, arba gretimas kvadratas. Jūsų tikslas
+      – sudaryti veiksmų seką, kuri nurodytų kiekvienam agentui, kaip efektyviausiai suderinti visas dėžes
+      su jų spalvomis koduotais taikiniais.
+
+
+      Prašome laikytis šių taisyklių sudarant veiksmų planą:
+
+      1. Vienas veiksmas vienam agentui: Kiekvienam agentui vienu metu priskirkite tik vieną veiksmą.
+      Tačiau galutinis atsakymas turi būti veiksmų planų sąrašas, aprėpiantis kelis žingsnius.
+
+      2. Unikalūs agentų raktiniai žodžiai: Veiksmų plane JSON formatu kiekvienam agentui naudokite unikalų
+      raktą. Raktas turi būti agento koordinatės formatu "Agent[x, y]".
+
+      3. Prioritetas – dėžių suderinimas su taikiniais: Visada pirmenybę teikite veiksmams, kurie suderins
+      dėžę su jos taikiniu, o ne perkels dėžę į gretimą kvadratą.
+
+      4. Nuoseklus veiksmų planavimas: Galutinis atsakymas turi būti veiksmų planų sąrašas, aprėpiantis
+      kelis žingsnius, o ne vieno žingsnio planas.
+
+      5. Aiškus formatavimas: Įsitikinkite, kad veiksmų planas aiškiai suformuotas JSON formatu, kiekvieno
+      agento veiksmas nurodytas kaip rakto ir reikšmės pora.
+
+      6. Konflikto sprendimas: Nepaskirkite dviejų agentų veiksmų, kurie trukdytų vienas kitam.
+
+      7. Efektyvumo optimizavimas: Siekite, kad visos dėžės būtų suderintos su taikiniais naudojant kuo
+      mažiau veiksmų.
+
+
+      Veiksmų plano formatas:
+
+      Pateikite galutinį atsakymą kaip veiksmų planų sąrašą.
+
+      Pavyzdys:
+
+      ```json
+
+      [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+      {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}, {{...}}...]
+
+      ```
+
+      Veiksmų plane įtraukite agentą tik tada, jei jis turi atlikti užduotį.
+
+
+      Dabartinė likusių dėžių ir agentų būsena: {state_update_prompt}
+
+      '
+    reason: 'The Lithuanian draft has a critical formatting error: in the JSON example, the double curly
+      braces {{ and }} are incorrectly quadrupled to {{{{ and }}}}, e.g., ````json
+
+      [{{{{Agent[0.5, 0.5]...}}}}...]
+
+      ````. This violates the instruction that literal curly braces in the JSON example must stay doubled
+      ({{ and }}) because the template undergoes Python str.format. Quadrupling them will break the formatting
+      when rendered. This is a technical error that changes how the code is interpreted, making the example
+      invalid. Additionally, ''veiksmų žodynų sąrašą'' (list of action dictionaries) is slightly less
+      precise than ''veiksmų planų sąrašas'' used earlier, but the main issue is the malformed JSON syntax.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: agent_state_template
+    from: 'Agent[{row}, {column}]: Esu kvadrate square[{row}, {column}], matau {items} objektų, galiu
+      atlikti {actions} veiksmus
+
+      '
+    to: 'Agent[{row}, {column}]: Esu kvadrate square[{row}, {column}], stebimi objektai: {items}, galimi
+      veiksmai: {actions}
+
+      '
+    reason: The Lithuanian draft uses 'matau {items} objektų' and 'galiu atlikti {actions} veiksmus',
+      which require grammatical agreement in number (plural), but the placeholders {items} and {actions}
+      are Python lists that will be substituted literally (e.g., ['box_red'], []). The phrase 'matau ['box_red']
+      objektų' is ungrammatical in Lithuanian because 'objektų' is plural genitive and does not agree
+      with a singular list content. Similarly, 'veiksmus' is accusative plural, but when {actions} is
+      empty ([]), it results in 'galiu atlikti [] veiksmus', which is awkward and ungrammatical. The original
+      English uses invariant 'I can observe...' and 'I can do...', which avoids agreement issues. The
+      Lithuanian version should rephrase to avoid case/number agreement with the placeholder, e.g., using
+      'stebiu' or 'regiu' and 'galimi veiksmai:'. Also, 'Esu kvadrate' is acceptable, but 'matau {items}
+      objektų' is not natural with literal list insertion.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 2
+question_template: '
+
+  Jūs esate centrinis planuotojas, kurio užduotis – koordinuoti agentus tinklelio lauke, kad spalvomis
+  pažymėtos dėžės būtų perneštos į atitinkamus spalvomis koduotus taikinius.
+
+  Kiekvienas agentas užima 1x1 kvadratą ir gali sąveikauti tik su objektais, esančiais jo kvadrate. Agentai
+  gali perkelti dėžę į gretimą kvadratą arba tiesiogiai į to paties spalvos taikinio kvadratą. Viename
+  kvadrate gali būti kelios dėžės ir taikiniai. Kvadratų vieta nurodoma jų centro koordinatėmis (pvz.,
+  square[0.5, 0.5]). Veiksmai formuojami taip: move(box_color, destination), kur box_color – dėžės spalva,
+  o destination – arba to paties spalvos taikinys, arba gretimas kvadratas. Jūsų tikslas – sudaryti veiksmų
+  seką, kuri nurodytų kiekvienam agentui, kaip efektyviausiai suderinti visas dėžes su jų spalvomis koduotais
+  taikiniais.
+
+
+  Prašome laikytis šių taisyklių sudarant veiksmų planą:
+
+  1. Vienas veiksmas vienam agentui: Kiekvienam agentui vienu metu priskirkite tik vieną veiksmą. Tačiau
+  galutinis atsakymas turi būti veiksmų planų sąrašas, aprėpiantis kelis žingsnius.
+
+  2. Unikalūs agentų raktiniai žodžiai: Veiksmų plane JSON formatu kiekvienam agentui naudokite unikalų
+  raktą. Raktas turi būti agento koordinatės formatu "Agent[x, y]".
+
+  3. Prioritetas – dėžių suderinimas su taikiniais: Visada pirmenybę teikite veiksmams, kurie suderins
+  dėžę su jos taikiniu, o ne perkels dėžę į gretimą kvadratą.
+
+  4. Nuoseklus veiksmų planavimas: Galutinis atsakymas turi būti veiksmų planų sąrašas, aprėpiantis kelis
+  žingsnius, o ne vieno žingsnio planas.
+
+  5. Aiškus formatavimas: Įsitikinkite, kad veiksmų planas aiškiai suformuotas JSON formatu, kiekvieno
+  agento veiksmas nurodytas kaip rakto ir reikšmės pora.
+
+  6. Konflikto sprendimas: Nepaskirkite dviejų agentų veiksmų, kurie trukdytų vienas kitam.
+
+  7. Efektyvumo optimizavimas: Siekite, kad visos dėžės būtų suderintos su taikiniais naudojant kuo mažiau
+  veiksmų.
+
+
+  Veiksmų plano formatas:
+
+  Pateikite galutinį atsakymą kaip veiksmų planų sąrašą.
+
+  Pavyzdys:
+
+  ```json
+
+  [{{"Agent[0.5, 0.5]":"move(box_blue, square[0.5, 1.5])", "Agent[1.5, 0.5]":"move(box_red, target_red)"}},
+  {{"Agent[0.5, 1.5]":"move(box_blue, target_blue)", "Agent[2.5, 0.5]":"move..."}}, {{...}}...]
+
+  ```
+
+  Veiksmų plane įtraukite agentą tik tada, jei jis turi atlikti užduotį.
+
+
+  Dabartinė likusių dėžių ir agentų būsena: {state_update_prompt}
+
+  '
+agent_state_template: 'Agent[{row}, {column}]: Esu kvadrate square[{row}, {column}], stebimi objektai:
+  {items}, galimi veiksmai: {actions}
+
+  '

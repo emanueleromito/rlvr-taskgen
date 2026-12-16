@@ -1,0 +1,72 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: '{precision, plural, one {Riješi ovaj zadatak na najviše # značajnu znamenku, zaokružujući na
+      gornju vrijednost od pola. Odgovori samo konačnom vrijednošću koja koristi decimalnu točku.
+
+      }{few {Riješi ovaj zadatak na najviše # značajne znamenke, zaokružujući na gornju vrijednost od
+      pola. Odgovori samo konačnom vrijednošću koja koristi decimalnu točku.
+
+      }{other {Riješi ovaj zadatak na najviše # značajnih znamenki, zaokružujući na gornju vrijednost
+      od pola. Odgovori samo konačnom vrijednošću koja koristi decimalnu točku.
+
+      }}}{problem}'
+    to: 'Riješi ovaj zadatak na najviše {precision, plural, one {# značajnu znamenku} few {# značajne
+      znamenke} other {# značajnih znamenki}}, zaokružujući na gornju vrijednost od pola. Odgovori samo
+      konačnom vrijednošću koja koristi decimalnu točku.
+
+      {problem}'
+    reason: 'bad format string: unbalanced braces in template: ''{precision, plural, one {Riješi ovaj
+      zadatak na najviše # značajnu znamenku, zaokružujući na gornju vrijednost od pola. Odgovori samo
+      konačnom vrijednošću koja koristi decimalnu točku.\n}{few {Riješi ovaj zadatak na najviše # značajne
+      znamenke, zaokružujući na gornju vrijednost od pola. Odgovori samo konačnom vrijednošću koja koristi
+      decimalnu točku.\n}{other {Riješi ovaj zadatak na najviše # značajnih znamenki, zaokružujući na
+      gornju vrijednost od pola. Odgovori samo konačnom vrijednošću koja koristi decimalnu točku.\n}}}{problem}'''
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Riješi ovaj zadatak na najviše {precision, plural, one {# značajnu znamenku} few {# značajne
+      znamenke} other {# značajnih znamenki}}, zaokružujući na gornju vrijednost od pola. Odgovori samo
+      konačnom vrijednošću koja koristi decimalnu točku.
+
+      {problem}'
+    to: 'Riješi ovaj zadatak na najviše {precision, plural, one {# značajnu znamenku} few {# značajne
+      znamenke} other {# značajnih znamenki}}, zaokružujući pola prema gore. Odgovori samo konačnom vrijednošću
+      s decimalnom točkom.
+
+      {problem}'
+    reason: The phrase 'zaokružujući na gornju vrijednost od pola' is an incorrect interpretation of 'rounding
+      half up'. It translates back as 'rounding to the upper value from half', which implies rounding
+      any value above half *up*, but does not correctly express the standard 'round half up' rule (where
+      0.5 rounds up). The correct Croatian term should be 'zaokružujući pola prema gore' or 'zaokružujući
+      na veće'. Additionally, 'koja koristi decimalnu točku' is unnecessarily wordy and unnatural in Croatian;
+      a more natural phrasing would be 'koristeći decimalnu točku' or simply stating 'odgovor izrazi s
+      decimalnom točkom'. The examples are grammatically correct but inherit this inaccuracy.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Riješi ovaj zadatak na najviše {precision, plural, one {# značajnu znamenku} few {#
+  značajne znamenke} other {# značajnih znamenki}}, zaokružujući pola prema gore. Odgovori samo konačnom
+  vrijednošću s decimalnom točkom.
+
+  {problem}'

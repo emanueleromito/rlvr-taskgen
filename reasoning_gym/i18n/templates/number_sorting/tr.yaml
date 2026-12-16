@@ -1,0 +1,128 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: '''artan düzende'' and ''azalan düzende'' are correct, but the phrase ''{direction}''
+      in the template is replaced with ''artan düzende'' or ''azalan düzende'', which includes redundant
+      ''düzende'' (order) — since the Turkish word ''sıralayın'' already implies ordering. The correct
+      and natural phrasing would be simply ''artan'' or ''azalan'' to match the English ''in ascending/descending
+      order''. Using ''artan düzende sıralayın'' is not wrong per se, but it becomes repetitive when combined
+      with ''sıralayın'' (to sort). The more natural and concise form would be ''Bu sayıları {direction}
+      sıralayın'' where {direction} is ''artan'' or ''azalan'', not ''artan düzende'' or ''azalan düzende''.
+      Thus, the current draft misuses the placeholder by including ''düzende'' inside {direction}, leading
+      to redundancy and unnatural phrasing.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: direction_ascending, direction_descending, question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Bu sayıları {direction} sıralayınız: {numbers}
+
+      Aşağıdaki yönergeyi uygulayınız:
+
+      ## 1. Tüm yanıtlarınızı sayı listesi olarak veriniz. Yanıtınızı -69, -13, 1, 7, 11, 43, 59, 61 şeklinde
+      değil, [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61''] biçiminde yazınız
+
+      ## 2. Köşeli parantez içindeki tüm sayıları metin olarak dönüştürünüz. Örneğin, [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Bu sayıları {direction} sıralayın: {numbers}
+
+      Aşağıdaki yönergeyi uygulayın:
+
+      ## 1. Tüm yanıtlarınızı sayı listesi olarak verin. Yanıtınızı -69, -13, 1, 7, 11, 43, 59, 61 şeklinde
+      değil, ondalık nokta kullanılan [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+      biçiminde yazın
+
+      ## 2. Köşeli parantez içindeki tüm sayıları metin olarak dönüştürün. Örneğin, [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: The phrase 'Bu sayıları {direction} sıralayınız' is missing the word 'order' equivalent; 'artan
+      sıralayınız' and 'azalan sıralayınız' are ungrammatical because 'artan' and 'azalan' are adjectives
+      and cannot directly modify the verb 'sıralayınız' without a noun like 'düzende'. The correct form
+      should be 'artan düzende' or 'azalan düzende'. The current version produces ungrammatical Turkish
+      in the examples.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: direction_ascending
+    from: artan
+    to: artan düzende
+    reason: '''artan'' alone does not mean ''in ascending order''; it means ''increasing'' as an adjective.
+      To express ''in ascending order'', the grammatical form should be ''artan düzende''. The current
+      form leads to incorrect syntax when inserted into the sentence.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: direction_descending
+    from: azalan
+    to: azalan düzende
+    reason: '''azalan'' alone does not mean ''in descending order''; it means ''decreasing'' as an adjective.
+      The correct phrase should be ''azalan düzende''. Using ''azalan'' alone in ''azalan sıralayınız''
+      is ungrammatical and unnatural Turkish.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Bu sayıları {direction} sıralayın: {numbers}
+
+      Aşağıdaki yönergeyi uygulayın:
+
+      ## 1. Tüm yanıtlarınızı sayı listesi olarak verin. Yanıtınızı -69, -13, 1, 7, 11, 43, 59, 61 şeklinde
+      değil, ondalık nokta kullanılan [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+      biçiminde yazın
+
+      ## 2. Köşeli parantez içindeki tüm sayıları metin olarak dönüştürün. Örneğin, [''-69'', ''-13'',
+      ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Bu sayıları {direction} sıralayın: {numbers}
+
+      Aşağıdaki yönergeyi uygulayın:
+
+      ## 1. Tüm yanıtlarınızı sayı listesi olarak verin. Yanıtınızı -69, -13, 1, 7, 11, 43, 59, 61 şeklinde
+      değil, [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61''] biçiminde yazın
+
+      ## 2. Köşeli parantez içindeki tüm sayıları tırnak içine alınmış metin olarak girin. Örneğin, [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: The phrase 'ondalık nokta kullanılan' in the first instruction is incorrect and misleading.
+      The original English does not mention decimal points in the format instruction; it only specifies
+      the list format and string conversion. The Turkish draft incorrectly introduces 'ondalık nokta kullanılan'
+      (using decimal point), which is not part of the required output format description and may confuse
+      the solver. The correct instruction should focus on the list of strings, not decimal notation. Additionally,
+      'metin olarak dönüştürün' is acceptable but 'dönüştürün' sounds slightly more imperative than necessary;
+      however, that is minor. The core issue is the inaccurate addition of 'ondalık nokta kullanılan',
+      which distorts the original meaning.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Bu sayıları {direction} sıralayın: {numbers}
+
+  Aşağıdaki yönergeyi uygulayın:
+
+  ## 1. Tüm yanıtlarınızı sayı listesi olarak verin. Yanıtınızı -69, -13, 1, 7, 11, 43, 59, 61 şeklinde
+  değil, [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61''] biçiminde yazın
+
+  ## 2. Köşeli parantez içindeki tüm sayıları tırnak içine alınmış metin olarak girin. Örneğin, [''-69'',
+  ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  '
+direction_ascending: artan düzende
+direction_descending: azalan düzende

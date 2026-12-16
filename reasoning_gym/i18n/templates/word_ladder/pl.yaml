@@ -1,0 +1,75 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: The phrase 'drabinę słów' is not standard; the correct term for 'word ladder' in
+      Polish is 'drabinka słów'. The phrase 'z {start} na {end}' is incorrect preposition usage; it should
+      be 'z {start} do {end}' to properly express transformation from one word to another. Additionally,
+      'ciąg słów wielkimi literami' is awkward and unclear; better phrasing would be 'ciąg słów pisanych
+      wielkimi literami' or 'słowa pisane wielkimi literami połączone przecinkami'. The back-translation
+      shows 'Transform the word ladder from {start} to {end}' which mismatches the original English 'Transform
+      the word ladder \'{start}\' to \'{end}\'', indicating a deviation in instruction framing.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Przekształć drabinę wyrazową „{start}” w „{end}”, zmieniając jedną literę naraz.
+
+      Podaj odpowiedź jako ciąg wyrazów zapisanych wielkimi literami, oddzielonych przecinkami, bez spacji.
+
+      Każdy krok musi być poprawnym wyrazem w języku polskim.'
+    to: 'Zamień słowo {start} w {end}, zmieniając jedną literę naraz.
+
+      Podaj odpowiedź jako ciąg słów wielkimi literami, oddzielonych przecinkami bez spacji.
+
+      Każdy krok musi być poprawnym wyrazem w języku angielskim.'
+    reason: The phrase 'drabinę wyrazową' is unnatural and not a standard term in Polish; the more natural
+      and commonly used term would be 'zamień słowo' or 'przekształć słowo w... krok po kroku'. Additionally,
+      'ciąg wyrazów zapisanych wielkimi literami, oddzielonych przecinkami, bez spacji' is overly literal
+      and awkward; a smoother, more natural phrasing would be 'ciąg słów wielkimi literami, oddzielonych
+      przecinkami bez spacji'. The instruction also incorrectly specifies 'języku polskim' while the original
+      English refers to 'English word' — since the task is language-specific, this must reflect the target
+      language, but in this case the Polish version incorrectly assumes the words are in Polish, which
+      contradicts the task if the actual words are English. Thus, the language reference must be dynamic
+      or correct to 'angielskim' if the task is in English. The example inherits these issues.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Zamień słowo {start} w {end}, zmieniając jedną literę naraz.
+
+      Podaj odpowiedź jako ciąg słów wielkimi literami, oddzielonych przecinkami bez spacji.
+
+      Każdy krok musi być poprawnym wyrazem w języku angielskim.'
+    to: 'Przekształć drabinę słów z {start} na {end}, zmieniając jedną literę naraz.
+
+      Podaj odpowiedź jako ciąg słów wielkimi literami, oddzielonych przecinkami, bez spacji.
+
+      Każdy krok musi być poprawnym wyrazem w języku docelowym.'
+    reason: The phrase 'poprawnym wyrazem w języku angielskim' incorrectly specifies English as the target
+      language, while the task description states that {start} and {end} are upper-case words of the target
+      language — which is not necessarily English. The instruction should refer to the 'target language'
+      instead of 'angielskim' (English) to remain consistent with the task. This creates a mismatch between
+      the general instruction and the actual task setup.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Przekształć drabinę słów z {start} na {end}, zmieniając jedną literę naraz.
+
+  Podaj odpowiedź jako ciąg słów wielkimi literami, oddzielonych przecinkami, bez spacji.
+
+  Każdy krok musi być poprawnym wyrazem w języku docelowym.'

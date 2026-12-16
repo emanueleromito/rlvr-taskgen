@@ -1,0 +1,157 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: article_a, article_an, question_template, round_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_a
+    from: ''
+    to: bir
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: article_an
+    from: ''
+    to: bir
+    reason: empty string
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Birkaç harf kartı var ve oyun kuralları aşağıdaki gibidir:
+
+      1. Başlangıçta 13 kart vardır.
+
+      2. Her seferinde yeni bir kart eklenir, bir sonuç belirlenir ve ardından bir kart çıkarılır.
+
+      3. Eldeki kartlardan ikisi aynıysa ve yeni eklenen kart da bu iki kartla aynıysa, sonuç "Peng" olarak
+      belirlenir.
+
+      4. Eldeki iki kartla yeni eklenen kartın ardışık bir harf dizisi oluşturabiliyorsa, sonuç "Chi"
+      olarak belirlenir. Örnek: ABC, BCD, CDE vb.
+
+      5. Yeni eklenen kart, 3. ve 4. maddelerdeki koşulları sağlamıyorsa, sonuç "Pass" olarak belirlenir.
+
+      6. "Peng", "Chi"’den önceliklidir.
+
+      7. Çıkarılan kart, o turun sonucunu etkilemez.
+
+
+      Çıktınız aşağıdakilerden biri olmalıdır: Peng, Chi veya Pass.
+
+
+      Şimdi, başlangıç kartları {cards} olduğuna göre, aşağıdaki turları uyguladıktan sonra sonucun ne
+      olacağını bulun:
+
+      {operations}
+
+      '
+    to: 'Birkaç harf kartı var ve oyun kuralları aşağıdaki gibidir:
+
+      1. Başlangıçta 13 kart vardır.
+
+      2. Her seferinde yeni bir kart eklenir, bir sonuç belirlenir ve ardından bir kart çıkarılır.
+
+      3. Eldeki kartlardan ikisi aynıysa ve yeni eklenen kart da bu iki kartla aynıysa, sonuç "Peng" olarak
+      belirlenir.
+
+      4. Eldeki iki kartla yeni eklenen kartın ardışık bir harf dizisi oluşturabiliyorsa, sonuç "Chi"
+      olarak belirlenir. Örnek: ABC, BCD, CDE vb.
+
+      5. Yeni eklenen kart, 3. ve 4. maddelerdeki koşulları sağlamıyorsa, sonuç "Pass" olarak belirlenir.
+
+      6. "Peng", "Chi"’den önceliklidir.
+
+      7. Çıkarılan kart, o turun sonucunu etkilemez.
+
+
+      Çıktınız aşağıdakilerden biri olmalıdır: "Peng", "Chi" veya "Pass".
+
+
+      Şimdi, başlangıç kartları {cards} olduğuna göre, aşağıdaki turları uyguladıktan sonra sonucun ne
+      olacağını bulun:
+
+      {operations}
+
+      '
+    reason: 'In the sentence ''Çıktınız aşağıdakilerden biri olmalıdır: Peng, Chi veya Pass.'', the words
+      ''Peng'', ''Chi'', and ''Pass'' must appear in quotes as in the English original and as required
+      by the task specification (machine-compared, exact, case-sensitive). The Turkish version omits the
+      quotes, which violates the instruction that these words must stay exactly "Peng", "Chi", "Pass"
+      in every language, including in the output instruction. This could lead to incorrect parsing by
+      the system expecting quoted exact terms. Additionally, the example uses ''Peng, Chi veya Pass''
+      without quotes, which is incorrect per task requirements.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: round_template
+    from: '{round}. Tur: {add_article} {add} kartı eklenir ve {remove_article} {remove} kartı çıkarılır.'
+    to: '{round}. Tur: {add} kartı eklenir ve {remove} kartı çıkarılır.'
+    reason: The Turkish draft uses '{add_article} {add} kartı eklenir' and '{remove_article} {remove}
+      kartı çıkarılır', but the placeholders {add_article} and {remove_article} are meant to be replaced
+      with 'a' or 'an' in English. Turkish does not have articles, so including {add_article} and {remove_article}
+      in the sentence structure leads to ungrammatical or awkward phrasing when real values are inserted
+      (e.g., 'a H kartı eklenir' would become 'bir H kartı eklenir' if translated literally, but the template
+      expects article_a/article_an to be present as slots — however, the instruction says languages without
+      articles may leave the slots out. Since they are included in the Turkish version and would produce
+      incorrect output if filled (e.g., inserting 'a' or 'an' into Turkish text), this is a structural
+      error. The correct approach would be to omit {add_article} and {remove_article} entirely from the
+      Turkish version, as per the guidelines for article-less languages.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: round_template
+    from: '{round}. Tur: {add} kartı eklenir ve {remove} kartı çıkarılır.'
+    to: '{round}. Tur: {add_article} {add} kartı ekle ve {remove_article} {remove} kartı çıkar.'
+    reason: placeholders ['add', 'remove', 'round'] != English ['add', 'add_article', 'remove', 'remove_article',
+      'round'] (T2)
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_template: 'Birkaç harf kartı var ve oyun kuralları aşağıdaki gibidir:
+
+  1. Başlangıçta 13 kart vardır.
+
+  2. Her seferinde yeni bir kart eklenir, bir sonuç belirlenir ve ardından bir kart çıkarılır.
+
+  3. Eldeki kartlardan ikisi aynıysa ve yeni eklenen kart da bu iki kartla aynıysa, sonuç "Peng" olarak
+  belirlenir.
+
+  4. Eldeki iki kartla yeni eklenen kartın ardışık bir harf dizisi oluşturabiliyorsa, sonuç "Chi" olarak
+  belirlenir. Örnek: ABC, BCD, CDE vb.
+
+  5. Yeni eklenen kart, 3. ve 4. maddelerdeki koşulları sağlamıyorsa, sonuç "Pass" olarak belirlenir.
+
+  6. "Peng", "Chi"’den önceliklidir.
+
+  7. Çıkarılan kart, o turun sonucunu etkilemez.
+
+
+  Çıktınız aşağıdakilerden biri olmalıdır: "Peng", "Chi" veya "Pass".
+
+
+  Şimdi, başlangıç kartları {cards} olduğuna göre, aşağıdaki turları uyguladıktan sonra sonucun ne olacağını
+  bulun:
+
+  {operations}
+
+  '
+round_template: '{round}. Tur: {add_article} {add} kartı ekle ve {remove_article} {remove} kartı çıkar.'
+article_a: bir
+article_an: bir

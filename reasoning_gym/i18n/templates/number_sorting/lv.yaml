@@ -1,0 +1,114 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    question_template: 'The phrase ''izmantojot decimālo punktu'' (using a decimal point) is redundant
+      and potentially confusing because the example numbers already use a decimal point, and the instruction
+      does not clarify that the decimal point must be preserved in the string representation. The English
+      original does not explicitly mention ''decimal point'' in the first instruction line, only implying
+      it through the example. Including ''izmantojot decimālo punktu'' adds information not in the source
+      and may mislead. Also, ''teksta virkne'' is correct for ''string'', but the repetition of both ''kā
+      teksta virkne'' and ''iekļauti kvadrātiekavās kā teksta virknes'' makes the instruction overly wordy
+      and slightly inconsistent in register. The two bullet points are redundant — both say essentially
+      the same thing. The original English separates concerns: 1) answer format as list of strings, 2)
+      conversion example. The Latvian merges them, losing clarity. Furthermore, ''nevis ... bet gan''
+      structure in the example implies contrast, but in a machine-read context, this contrastive emphasis
+      is unnecessary and slightly unnatural in instructional text. The examples are grammatically correct
+      but inherit the redundancy.'
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_template.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_template
+    from: 'Sakārto šos skaitļus {direction} secībā: {numbers}
+
+      Lūdzu, ievēro norādījumus:
+
+      ## 1. Visas atbildes jānorāda kā skaitļu saraksts. Atbildi, piemēram, -69, -13, 1, 7, 11, 43, 59,
+      61, raksti šādi: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Visi skaitļi kvadrātiekavās jāpārveido par virkņiem. Piemēram, [''-69'', ''-13'', ''1'', ''7'',
+      ''11'', ''43'', ''59'', ''61'']
+
+      Skaitļi tiek pierakstīti ar decimālo punktu.
+
+      '
+    to: 'Sakārto šos skaitļus {direction} secībā: {numbers}
+
+      Lūdzu, ievēro norādījumus:
+
+      ## 1. Visas atbildes jānorāda kā skaitļu saraksts. Atbildi, piemēram, -69, -13, 1, 7, 11, 43, 59,
+      61, raksti šādi: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Visi skaitļi kvadrātiekavās jāpārveido par virkņiem. Piemēram, [''-69'', ''-13'', ''1'', ''7'',
+      ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: The Latvian draft adds an extra sentence 'Skaitļi tiek pierakstīti ar decimālo punktu.' which
+      is not present in the English source and therefore introduces additional instruction not in the
+      original. While this fact is true and relevant, the English source does not state it explicitly,
+      so adding it changes the instruction set. The rest of the translation is accurate and natural, but
+      this addition makes the instruction not fully aligned.
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: question_template
+    from: 'Sakārto šos skaitļus {direction} secībā: {numbers}
+
+      Lūdzu, ievēro norādījumus:
+
+      ## 1. Visas atbildes jānorāda kā skaitļu saraksts. Atbildi, piemēram, -69, -13, 1, 7, 11, 43, 59,
+      61, raksti šādi: [''-69'', ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Visi skaitļi kvadrātiekavās jāpārveido par virkņiem. Piemēram, [''-69'', ''-13'', ''1'', ''7'',
+      ''11'', ''43'', ''59'', ''61'']
+
+      '
+    to: 'Sakārto šos skaitļus {direction} secībā: {numbers}
+
+      Lūdzu, ievēro šādus norādījumus:
+
+      ## 1. Atbildi jānorāda kā skaitļu sarakstu, kur katrs skaitlis ir norādīts kā teksta virkne, izmantojot
+      decimālo punktu. Piemēram, nevis -69, -13, 1, 7, 11, 43, 59, 61, bet gan [''-69'', ''-13'', ''1'',
+      ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      ## 2. Atbildē visi skaitļi jābūt iekļauti kvadrātiekavās kā teksta virknes. Piemēram, [''-69'',
+      ''-13'', ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+      '
+    reason: The phrase 'Visi skaitļi kvadrātiekavās jāpārveido par virkņiem' incorrectly suggests that
+      the numbers inside square brackets should be converted to strings, which is misleading because the
+      square brackets are part of the output format, not input. The instruction should clarify that the
+      entire answer must be a list of strings, not imply conversion within existing brackets. This misrepresents
+      the task compared to the English source, which clearly states the answer format without implying
+      manipulation of already-bracketed content.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+question_template: 'Sakārto šos skaitļus {direction} secībā: {numbers}
+
+  Lūdzu, ievēro šādus norādījumus:
+
+  ## 1. Atbildi jānorāda kā skaitļu sarakstu, kur katrs skaitlis ir norādīts kā teksta virkne, izmantojot
+  decimālo punktu. Piemēram, nevis -69, -13, 1, 7, 11, 43, 59, 61, bet gan [''-69'', ''-13'', ''1'', ''7'',
+  ''11'', ''43'', ''59'', ''61'']
+
+  ## 2. Atbildē visi skaitļi jābūt iekļauti kvadrātiekavās kā teksta virknes. Piemēram, [''-69'', ''-13'',
+  ''1'', ''7'', ''11'', ''43'', ''59'', ''61'']
+
+  '
+direction_ascending: augošā
+direction_descending: dilstošā

@@ -1,0 +1,89 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1], question_templates[2], story_married.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: Jak {person1} jest spokrewniony/a z {person2}? Podaj relację jednym słowem.
+    to: Kim jest {person1} dla {person2}? Podaj relację jednym słowem.
+    reason: '''spokrewniony/a'' is gendered and creates an unnatural, technical tone; the slash notation
+      ''/a'' is not appropriate in formal writing and makes it awkward. The phrase ''Jak ... jest spokrewniony/a
+      z'' sounds unnatural in Polish; ''kim jest dla'' is more idiomatic for relationship questions.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[2]
+    from: Jaki jest stosunek pokrewieństwa między {person1} a {person2}? Odpowiedz jednym słowem.
+    to: Jakie pokrewieństwo łączy {person1} z {person2}? Odpowiedz jednym słowem.
+    reason: '''stosunek pokrewieństwa'' is overly formal and abstract; it literally means ''kinship relationship''
+      which is not how family relations are typically phrased in everyday questions. The natural way to
+      ask this in Polish would not use ''stosunek''. The phrase ''między {person1} a {person2}'' also
+      implies mutual relationship and is less direct than asking for one person''s relation to another.'
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_married
+    from: '{person1} jest żonaty/zamężna z {person2}.'
+    to: '{person1} jest w związku małżeńskim z {person2}.'
+    reason: '''żonaty/zamężna'' forces gender agreement but the placeholder {person1} could be any gender;
+      using both forms with a slash is unnatural in Polish. The correct approach would be to use a gender-neutral
+      construction like ''jest mężem/żoną'' or rephrase entirely. Also, ''z'' is incorrect preposition
+      here — should be ''z'' only colloquially, but standard Polish uses ''z'' for ''married to'' only
+      informally; better is ''z'' or ''z'' but with proper agreement. However, the bigger issue is lack
+      of gender-neutral form.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_married
+    from: '{person1} jest w związku małżeńskim z {person2}.'
+    to: '{person1} i {person2} są małżeństwem.'
+    reason: The phrase 'w związku małżeńskim' is overly formal and bureaucratic; in natural Polish, especially
+      in family context, one would say 'jest żonaty z' (for men) or 'jest zamężna z' (for women). The
+      current phrasing lacks gender agreement and uses an unnatural register for a family-tree puzzle.
+      Also, the preposition 'z' should be 'z' but the construction 'jest w związku małżeńskim z' is not
+      idiomatic in this context — it sounds like legal or sociological language, not a simple family fact.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- Kim jest {person1} dla {person2}? Odpowiedz jednym słowem określającym ich pokrewieństwo.
+- Kim jest {person1} dla {person2}? Podaj relację jednym słowem.
+- Jakie pokrewieństwo łączy {person1} z {person2}? Odpowiedz jednym słowem.
+story_married: '{person1} i {person2} są małżeństwem.'
+story_child: Mają dziecko o imieniu {child}.
+story_children: Mają dzieci o imionach {first} i {last}.
+relationships:
+  mother: matka
+  father: ojciec
+  sister: siostra
+  brother: brat
+  daughter: córka
+  son: syn
+  wife: żona
+  husband: mąż
+  grandmother: babcia
+  grandfather: dziadek
+  aunt: ciocia
+  uncle: wujek
+  niece: siostrzenica
+  nephew: siostrzeniec
+  mother-in-law: teściowa
+  father-in-law: teść
+  daughter-in-law: synowa
+  son-in-law: zięć

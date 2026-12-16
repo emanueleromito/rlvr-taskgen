@@ -1,0 +1,79 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[1], story_children, story_married.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[1]
+    from: Каква е роднинската връзка между {person1} и {person2}? Отговорете с една дума.
+    to: Какво е роднинското отношение на {person1} към {person2}? Отговорете с една дума.
+    reason: The Bulgarian phrase 'Каква е роднинската връзка между {person1} и {person2}?' changes the
+      focus from '{person1} to {person2}' (directional relationship) to 'between {person1} and {person2}'
+      (symmetrical), which may mislead the solver about the required answer direction. The original English
+      asks for the relationship *from* {person1} *to* {person2}, not mutual connection.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: story_married
+    from: '{person1} е женен/омъжена за {person2}.'
+    to: '{person1} е в брак с {person2}.'
+    reason: 'The phrase ''женен/омъжена'' uses a slash to combine masculine and feminine forms, which
+      is unnatural in Bulgarian prose. In natural writing, context determines gender, or both forms are
+      written in full. Since the placeholder {person1} is a name without grammatical gender cues, this
+      creates ambiguity and awkwardness. Better: use a gender-neutral construction or rephrase to avoid
+      inflection.'
+  - event: repair
+    date: '2026-12-16'
+    round: 2
+    path: story_children
+    from: Те имат деца на име {first} и {last}.
+    to: Те имат деца с имена {first} и {last}.
+    reason: The phrase 'на име {first} и {last}' does not naturally accommodate a list in {first}; when
+      {first} contains multiple names (e.g. 'Noah, Patricia'), the resulting sentence 'деца на име Noah,
+      Patricia и Charlotte' is awkward and ungrammatical in Bulgarian. The construction expects a single
+      name after 'на име'. A natural version should use a structure like 'с имена {first} и {last}' to
+      properly list multiple children.
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- Какво е {person1} на {person2}? Отговорете само с думата, която описва роднинската им връзка.
+- Какво е роднинското отношение на {person1} към {person2}? Отговорете с една дума.
+- Какъв роднина е {person1} на {person2}? Отговорете с една дума.
+story_married: '{person1} е в брак с {person2}.'
+story_child: Те имат дете на име {child}.
+story_children: Те имат деца с имена {first} и {last}.
+relationships:
+  mother: майка
+  father: баща
+  sister: сестра
+  brother: брат
+  daughter: дъщеря
+  son: син
+  wife: съпруга
+  husband: съпруг
+  grandmother: баба
+  grandfather: дядо
+  aunt: леля
+  uncle: чичо
+  niece: племенница
+  nephew: племенник
+  mother-in-law: свекърва
+  father-in-law: свекър
+  daughter-in-law: снаха
+  son-in-law: зет

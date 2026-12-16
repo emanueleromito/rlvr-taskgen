@@ -1,0 +1,92 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-16
+  reviewed_by: null
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 2 repair
+    rounds; temperature 0, seed 42; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: question_templates[0], state_green.'
+  history:
+  - event: draft
+    date: '2026-12-16'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-16
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: question_templates[0]
+    from: 'Para jush keni disa butona, një dritë dhe një numër. Drita do të ndryshojë midis kuqe dhe jeshile
+      sa herë që shtypni një buton. Çdo buton kryen një veprim matematik mbi numrin, por veprimi mund
+      të varet nga gjendja e dritës.
+
+      Duhet të shtypni sekuencën më të shkurtër të butonave të saktë për të arritur vlerën e synuar. Përgjigja
+      juaj duhet të jetë një sekuencë butonash të ndarë me ''→'', për shembull: A → B → C
+
+
+      Fillim: {initial_value} ({initial_state})
+
+      Synim: {target_value}
+
+      Butonat:
+
+      {buttons}'
+    to: 'Para jush keni disa butona, një dritë dhe një numër. Drita do të ndryshojë midis kuqe dhe gjelbër
+      sa herë që shtypni një buton. Çdo buton kryen një veprim matematik mbi numrin, por veprimi mund
+      të varet nga gjendja e dritës.
+
+      Duhet të shtypni sekuencën më të shkurtër të butonave të saktë për të arritur vlerën e synuar. Përgjigja
+      juaj duhet të jetë një sekuencë butonash të ndarë me ''→'', për shembull: A → B → C
+
+
+      Fillim: {initial_value} ({initial_state})
+
+      Synim: {target_value}
+
+      Butonat:
+
+      {buttons}'
+    reason: The word 'jeshile' for 'green' in the Albanian draft is incorrect; the correct term for green
+      in standard Albanian is 'gjelbër'. The back-translation uses 'green', and the instruction must use
+      consistent and correct color terms. Using 'jeshile' (which is not standard) may confuse solvers
+      and does not match the expected color vocabulary. Additionally, in the examples, 'kuqe' and 'jeshile'
+      are used, reinforcing the incorrect term.
+  - event: repair
+    date: '2026-12-16'
+    round: 1
+    path: state_green
+    from: jeshile
+    to: gjelbër
+    reason: The term 'jeshile' is not the standard Albanian word for 'green'; the correct term is 'gjelbër'.
+      This affects consistency and clarity, especially since the color must match across the entire task
+      (e.g., in the main text and button states).
+  - event: model_check
+    date: '2026-12-16'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+question_templates:
+- 'Para jush keni disa butona, një dritë dhe një numër. Drita do të ndryshojë midis kuqe dhe gjelbër sa
+  herë që shtypni një buton. Çdo buton kryen një veprim matematik mbi numrin, por veprimi mund të varet
+  nga gjendja e dritës.
+
+  Duhet të shtypni sekuencën më të shkurtër të butonave të saktë për të arritur vlerën e synuar. Përgjigja
+  juaj duhet të jetë një sekuencë butonash të ndarë me ''→'', për shembull: A → B → C
+
+
+  Fillim: {initial_value} ({initial_state})
+
+  Synim: {target_value}
+
+  Butonat:
+
+  {buttons}'
+button_template: '{name}: {operation} {value} (kur {state})'
+operation_add: Shto
+operation_subtract: Zbrit
+operation_multiply: Shumëzo
+state_red: kuqe
+state_green: gjelbër
+state_any: çdo gjendje
