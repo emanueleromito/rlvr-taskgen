@@ -1,3 +1,51 @@
+# rlvr-taskgen
+
+**Multilingual, verifiable RL tasks for European languages.** A fork of
+[Reasoning Gym](https://github.com/open-thought/reasoning-gym) (Apache-2.0) that adds a
+`language` option to its procedural tasks, so the same generator can produce prompts in
+English and 35 other European languages, each scored by the same code checker.
+
+Why: RL with verifiable rewards needs prompts plus a checker. Most such data is English-only,
+and gains in reasoning can be paid for by smaller languages. Procedural tasks that pose the
+same problem in every language are a cheap way to bring those languages into RL.
+
+### What this fork adds
+
+- **Two tested invariants.** English output is identical to upstream for the same seed;
+  the same seed gives the same problem in every language (only the wording changes).
+- **Wording in template files**, one per task and language, under
+  `reasoning_gym/i18n/templates/<task>/<lang>.yaml`, with ICU-style plural blocks
+  (CLDR plural rules). Contract and known traps: [I18N.md](I18N.md).
+- **Provenance per template.** Each non-English file records which model drafted it, which
+  model checked it, and who reviewed it. Drafts come only from open-licence models; a
+  language no native speaker has read stays marked *unreviewed*. Process: [WORDING.md](WORDING.md).
+- **Status per task and language:** [WORDING_STATUS.md](WORDING_STATUS.md).
+  Policies still being settled: numbers ([NUMBERS.md](NUMBERS.md)), word lists ([WORDLISTS.md](WORDLISTS.md)).
+- **Automatic checks** in `rlvr_tools/` (lint, template structure, English identity,
+  cross-language scoring). All changes to upstream files are listed in [FORK_NOTES.md](FORK_NOTES.md).
+
+### Usage
+
+```python
+import reasoning_gym
+data = reasoning_gym.create_dataset("basic_arithmetic", size=5, seed=42, language="it")
+for item in data:
+    print(item["question"])
+    assert data.score_answer(item["answer"], item) == 1.0
+```
+
+Tasks not yet converted raise an error for a non-English `language`.
+
+### Status and limits
+
+Work in progress. Most non-English wording is model-drafted and **unreviewed**. Native
+speakers who want to review a language are very welcome. Nothing here shows yet that these
+tasks improve a model: that needs an RL run.
+
+The original Reasoning Gym README follows.
+
+---
+
 <p align="center">
      <!-- title -->
         <h1 align="center"><img src="https://github.com/open-thought/reasoning-gym/raw/main/assets/icon.png" alt="Reasoning Gym Logo" style="vertical-align: bottom;" width="54px" height="40px"> Reasoning Gym</h1>
