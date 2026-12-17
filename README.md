@@ -29,6 +29,31 @@ for item in data:
 
 Tasks not yet converted raise an error for a non-English `language`.
 
+### Training with prime-rl
+
+`envs/rlvr_taskgen_env/` is a [verifiers](https://github.com/PrimeIntellect-ai/verifiers)
+environment. Install this fork, then `pip install -e envs/rlvr_taskgen_env`. One environment
+per language (or language group) lets the trainer config set the mix; keep English in it:
+
+```toml
+[[orchestrator.train.env]]
+id = "rlvr-taskgen-env"
+name = "rlvr_en"
+ratio = 1.0
+args = { languages = ["en"], n = 200, seed = 42 }
+
+[[orchestrator.train.env]]
+id = "rlvr-taskgen-env"
+name = "rlvr_it"
+ratio = 1.0
+args = { languages = ["it"], n = 200, seed = 42, min_level = 2 }
+```
+
+The reward is the task's own `score_answer` on the last `<answer>...</answer>` after the
+reasoning. `min_level = 2` (default) leaves out flagged wording. To freeze the rows for audit,
+`rlvr_tools/export_jsonl.py` writes them to jsonl with a manifest (template hashes, git
+commit, SHA-256); pass the file as `dataset_path`.
+
 ### Changes from upstream
 
 Notice of changes under Apache-2.0 section 4(b). Forked from upstream commit
@@ -38,7 +63,8 @@ Notice of changes under Apache-2.0 section 4(b). Forked from upstream commit
   a `language` config field added (default `"en"`), and non-English code paths added (word lists,
   NFC answer normalisation). Small refactors in `arc/board_format.py`, sokoban, number_sorting,
   advanced_geometry, power_function and aiw; none changes the English output.
-- **New**: `reasoning_gym/i18n/`, `rlvr_tools/`, `tests/test_i18n*.py`, and data in
+- **New**: `reasoning_gym/i18n/`, `rlvr_tools/`, `envs/rlvr_taskgen_env/` (prime-rl environment),
+  `tests/test_i18n*.py`, `tests/test_rlvr_env_rows.py`, and data in
   `reasoning_gym/data/words/` (CC BY-SA 4.0) and `reasoning_gym/data/sentences/` (CC BY 2.0 FR;
   licences differ from the repo's, see each folder's `SOURCES.md`).
 - **Also edited**: `pyproject.toml` (packages templates and data) and this README section.

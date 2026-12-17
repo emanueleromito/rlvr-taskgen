@@ -20,6 +20,10 @@ Updated 2026-12-17. Counts come from `rlvr_tools/wording_status.py`.
   - word lists for 32 languages (wordfreq, FrequencyWords; CC BY-SA 4.0);
   - sentences from Tatoeba (CC BY 2.0 FR).
   - Credits are in `reasoning_gym/data/words/SOURCES.md` and `reasoning_gym/data/sentences/SOURCES.md`.
+- **prime-rl environment** (`envs/rlvr_taskgen_env/`): rows are generated in-process, the
+  reward is the task's own checker, flagged wording is left out by default. Export to jsonl
+  with a manifest: `rlvr_tools/export_jsonl.py`. Tested with the verifiers version LumiOpen's
+  prime-rl pins; not yet run in a real training job.
 - **Checks** (`rlvr_tools/run_checks.py`): lint, template structure, English identity,
   cross-language scoring. They all pass. The test suite passes except 3 zebra_puzzles tests, which need `pycosat`; it does not build on Windows.
 
@@ -50,7 +54,11 @@ Updated 2026-12-17. Counts come from `rlvr_tools/wording_status.py`.
 5. **Not converted.**
    - gsm_symbolic: 100 hand-written generators, and the source licence is unknown.
    - zebra_puzzles: `pycosat` does not build on Windows.
-6. **Export to prime-rl** (jsonl plus a manifest): not started.
+6. **prime-rl environment.**
+   - The system prompt is Reasoning Gym's English one (asks for `<answer>` tags) in every
+     language. Per-language wording would need a draft (paid).
+   - Not run in a real prime-rl job (no GPU here).
+   - LumiOpen's `language_reward` can be switched on (`language_reward_weight`), but it is untested here.
 7. **Upstream English data with no recorded licence**: `words3to10.txt`, `words.csv`,
    `anagrams.jsonl`.
 8. **Number answers.** Not decided: should the scorer accept the Unicode minus sign and no-break spaces?

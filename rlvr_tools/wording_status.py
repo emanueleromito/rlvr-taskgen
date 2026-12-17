@@ -24,29 +24,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from reasoning_gym.factory import DATASETS  # noqa: E402
 from reasoning_gym.i18n.languages import RELEASE_LANGUAGES  # noqa: E402
+from reasoning_gym.i18n.levels import level  # noqa: E402
 
 TEMPLATES = ROOT / "reasoning_gym" / "i18n" / "templates"
 LANGS = sorted(RELEASE_LANGUAGES - {"en"})
 SYMBOL = {0: "·", 1: "1", 2: "2", 3: "3", 4: "4"}
-
-
-def model_of(by: str | None) -> str:
-    """'model:<repo>@<sha> via ...' -> '<repo>'"""
-    if not by or not by.startswith("model:"):
-        return ""
-    return by[len("model:"):].split("@")[0].split(" ")[0]
-
-
-def level(meta: dict) -> int:
-    reviewed = meta.get("reviewed_by") or ""
-    if reviewed.startswith("human:"):
-        return 4
-    if meta.get("model_checked") != "pass":
-        return 1
-    checks = [e for e in meta.get("history") or [] if e.get("event") == "model_check"]
-    judge = model_of(checks[-1].get("by")) if checks else ""
-    drafter = model_of(meta.get("drafted_by"))
-    return 3 if judge and drafter and judge != drafter else 2
 
 
 def task_status(task: str) -> dict[str, int]:
