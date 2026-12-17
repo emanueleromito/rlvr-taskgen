@@ -1,4 +1,4 @@
-"""Per-language sentences for sentence_reordering (W6, trap T6).
+"""Per-language sentences for sentence_reordering (trap T6).
 
 Files `reasoning_gym/data/sentences/<lang>.tsv` (Tatoeba, CC BY 2.0 FR, see SOURCES.md there):
 one sentence per line as `id<TAB>username<TAB>text`, NFC, in id order. English never uses them:

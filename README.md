@@ -5,24 +5,17 @@
 `language` option to its procedural tasks, so the same generator can produce prompts in
 English and 35 other European languages, each scored by the same code checker.
 
-Why: RL with verifiable rewards needs prompts plus a checker. Most such data is English-only,
-and gains in reasoning can be paid for by smaller languages. Procedural tasks that pose the
-same problem in every language are a cheap way to bring those languages into RL.
+### What this fork is about
 
-### What this fork adds
+Each converted task takes a `language` option and reads its wording from
+`reasoning_gym/i18n/templates/<task>/<lang>.yaml`. The English output stays identical to
+upstream for the same seed, and the same seed gives the same problem in every language; both are
+tested. Every template file records which model drafted it, which model checked it and who
+reviewed it, so unreviewed wording is easy to spot.
 
-- **Two tested invariants.** English output is identical to upstream for the same seed;
-  the same seed gives the same problem in every language (only the wording changes).
-- **Wording in template files**, one per task and language, under
-  `reasoning_gym/i18n/templates/<task>/<lang>.yaml`, with ICU-style plural blocks
-  (CLDR plural rules). Contract and known traps: [I18N.md](I18N.md).
-- **Provenance per template.** Each non-English file records which model drafted it, which
-  model checked it, and who reviewed it. Drafts come only from open-licence models; a
-  language no native speaker has read stays marked *unreviewed*. Process: [WORDING.md](WORDING.md).
-- **Status per task and language:** [WORDING_STATUS.md](WORDING_STATUS.md).
-  Policies still being settled: numbers ([NUMBERS.md](NUMBERS.md)), word lists ([WORDLISTS.md](WORDLISTS.md)).
-- **Automatic checks** in `rlvr_tools/` (lint, template structure, English identity,
-  cross-language scoring). All changes to upstream files are listed in [FORK_NOTES.md](FORK_NOTES.md).
+For more, see [STATUS.md](STATUS.md) for what is done and what is open,
+[I18N.md](I18N.md) for how to convert a task, and [WORDING.md](WORDING.md) for how the
+wording is drafted and checked.
 
 ### Usage
 
@@ -36,11 +29,22 @@ for item in data:
 
 Tasks not yet converted raise an error for a non-English `language`.
 
-### Status and limits
+### Changes from upstream
 
-Work in progress. Most non-English wording is model-drafted and **unreviewed**. Native
-speakers who want to review a language are very welcome. Nothing here shows yet that these
-tasks improve a model: that needs an RL run.
+Notice of changes under Apache-2.0 section 4(b). Forked from upstream commit
+`1ac2f636792062624fcaa3a65dcf03772f79ca33` (0.1.26.dev0); `LICENSE` and `NOTICE.txt` are unchanged.
+
+- **Task modules** (100 tasks): English strings moved unchanged into `templates/<task>/en.yaml`,
+  a `language` config field added (default `"en"`), and non-English code paths added (word lists,
+  NFC answer normalisation). Small refactors in `arc/board_format.py`, sokoban, number_sorting,
+  advanced_geometry, power_function and aiw; none changes the English output.
+- **New**: `reasoning_gym/i18n/`, `rlvr_tools/`, `tests/test_i18n*.py`, and data in
+  `reasoning_gym/data/words/` (CC BY-SA 4.0) and `reasoning_gym/data/sentences/` (CC BY 2.0 FR;
+  licences differ from the repo's, see each folder's `SOURCES.md`).
+- **Also edited**: `pyproject.toml` (packages templates and data) and this README section.
+
+Most non-English wording is model-drafted and **unreviewed**. Native speakers who want to review
+a language are very welcome.
 
 The original Reasoning Gym README follows.
 

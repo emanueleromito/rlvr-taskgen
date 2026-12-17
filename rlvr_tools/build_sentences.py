@@ -1,4 +1,4 @@
-"""Build per-language sentence files for sentence_reordering (WORDLISTS.md, decided 2026-12-16).
+"""Build per-language sentence files for sentence_reordering (sources: reasoning_gym/data/sentences/SOURCES.md).
 
 Source: Tatoeba per-language exports, `https://downloads.tatoeba.org/exports/per_language/
 <iso3>/<iso3>_sentences_detailed.tsv.bz2` (columns: id, lang, text, username, added, modified).

@@ -1,4 +1,4 @@
-"""Build per-language word lists for the W6 word tasks (WORDLISTS.md).
+"""Build per-language word lists for the word tasks (sources: reasoning_gym/data/words/SOURCES.md).
 
 Sources (both CC BY-SA 4.0 data; see reasoning_gym/data/words/SOURCES.md):
 - wordfreq 3.1.1 wheel (sha256 4b1c6ecf...7473), files wordfreq/data/{large,small}_<lang>.msgpack.gz
@@ -11,7 +11,7 @@ Filters, per language, in frequency order:
    (a heuristic against English loanwords, names and subtitle noise).
 3. Keep the first max_words words.
 Greek: wordfreq stores final sigma as medial sigma; a word-final σ is turned back into ς.
-No offensive-word filter and no name filter yet (open, WORDLISTS.md). ga, mt, nn: no source.
+No offensive-word filter and no name filter yet (decided: kept, STATUS.md). ga, mt, nn: no source.
 
 Usage: python rlvr_tools/build_wordlists.py [--wordfreq DIR] [--fw DIR] [--cldr DIR] [--out DIR]
        [--max-words N] [--min-len N] [--max-len N] [--seed 42]

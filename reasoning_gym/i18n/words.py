@@ -1,4 +1,4 @@
-"""Per-language word lists for the word tasks (W6, trap T6).
+"""Per-language word lists for the word tasks (trap T6).
 
 Lists live in `reasoning_gym/data/words/<lang>.txt` (CC BY-SA 4.0, see SOURCES.md there):
 lower case, NFC, letters of the language only, most frequent first. English never uses
