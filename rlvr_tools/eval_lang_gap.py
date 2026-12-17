@@ -17,10 +17,11 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "envs" / "rlvr_taskgen_env"))
@@ -54,14 +55,45 @@ def same_language(predicted: str, lang: str) -> bool:
     return any(predicted in g and lang in g for g in LID_GROUPS)
 
 
-def generate_vllm(prompts: list[list[dict]], a) -> list[str]:
-    from vllm import LLM, SamplingParams
+GEN_KEYS = ("model", "seed", "thinking", "temperature", "top_p", "top_k", "max_tokens", "max_model_len")
 
-    name, _, rev = a.model.partition("@")
-    llm = LLM(model=name, revision=rev, seed=a.seed, max_model_len=a.max_model_len)
-    sp = SamplingParams(temperature=a.temperature, max_tokens=a.max_tokens, seed=a.seed)
-    outs = llm.chat(prompts, sp, chat_template_kwargs={"enable_thinking": a.thinking})
-    return [o.outputs[0].text for o in outs]
+
+def generate_vllm(rows: list[dict], a, out: Path) -> tuple[list[str], list[int]]:
+    """Generate one task at a time and save each to `out/generations/<task>.json`.
+
+    A rerun with the same settings reuses saved tasks, so a stopped job resumes instead of starting over.
+    """
+    gen_dir = out / "generations"
+    gen_dir.mkdir(parents=True, exist_ok=True)
+    groups = defaultdict(list)
+    for i, r in enumerate(rows):
+        groups[r["info"]["task"]].append(i)
+    texts, ntoks = [None] * len(rows), [None] * len(rows)
+    llm = sp = None
+    for task, idxs in groups.items():
+        prompts = [rows[i]["prompt"] for i in idxs]
+        key = hashlib.sha256(json.dumps([{k: getattr(a, k) for k in GEN_KEYS}, prompts],
+                                        ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+        f = gen_dir / f"{task}.json"
+        saved = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        if saved.get("key") != key:
+            if llm is None:
+                from vllm import LLM, SamplingParams
+
+                name, _, rev = a.model.partition("@")
+                llm = LLM(model=name, revision=rev, seed=a.seed, max_model_len=a.max_model_len)
+                sp = SamplingParams(temperature=a.temperature, top_p=a.top_p, top_k=a.top_k,
+                                    max_tokens=a.max_tokens, seed=a.seed)
+            outs = llm.chat(prompts, sp, chat_template_kwargs={"enable_thinking": a.thinking})
+            saved = {"key": key, "texts": [o.outputs[0].text for o in outs],
+                     "tokens": [len(o.outputs[0].token_ids) for o in outs]}
+            f.write_text(json.dumps(saved, ensure_ascii=False), encoding="utf-8")
+            print(f"generated {task}: {len(idxs)} items", flush=True)
+        else:
+            print(f"reused {task}: {len(idxs)} items", flush=True)
+        for j, i in enumerate(idxs):
+            texts[i], ntoks[i] = saved["texts"][j], saved["tokens"][j]
+    return texts, ntoks
 
 
 def generate_gold(rows: list[dict]) -> list[str]:
@@ -116,7 +148,22 @@ def _per_lang_and_gap(cell: dict, tasks: list[str], langs: list[str]) -> tuple[d
     return per_lang, gap
 
 
+BARE_CHARS = 20  # fewer non-space characters than this outside the answer = no visible reasoning
+
+
+def reasoning_chars(final: str | None, extracted: str | None) -> int:
+    """Non-space characters outside the <answer> block (or outside the bare answer)."""
+    text = final or ""
+    if extracted is not None:
+        text = re.sub(r"<answer>.*?</answer>", " ", text, flags=re.S)
+    return len("".join(text.split()))
+
+
 def summarize(records: list[dict]) -> dict:
+    reason = defaultdict(list)
+    ntok = defaultdict(list)
+    trunc = defaultdict(list)
+    think_ok = defaultdict(list)
     cell = defaultdict(list)
     cell_len = defaultdict(list)
     lid_ok = defaultdict(list)
@@ -127,6 +174,14 @@ def summarize(records: list[dict]) -> dict:
         key = (r["task"], r["lang"])
         cell[key].append(r["score"])
         cell_len[key].append(r.get("score_lenient", r["score"]))
+        if "reasoning_chars" in r:
+            reason[r["lang"]].append(r["reasoning_chars"])
+        if r.get("output_tokens") is not None:
+            ntok[r["lang"]].append(r["output_tokens"])
+        if r.get("think_lid") is not None:
+            think_ok[r["lang"]].append(same_language(r["think_lid"], r["lang"]))
+        if "truncated" in r:
+            trunc[r["lang"]].append(r["truncated"])
         fmt[r["lang"]].append(r["extracted"] is not None)
         level[key] = r["level"]
         sys_lang[r["lang"]] = r["system_prompt_lang"]
@@ -146,7 +201,15 @@ def summarize(records: list[dict]) -> dict:
         "accuracy_per_language_lenient": per_lang_l,
         "gap_to_english_lenient": gap_l,
         "answer_tag_rate": {lang: round(mean(v), 4) for lang, v in sorted(fmt.items())},
+        # share of answers with (almost) no visible reasoning, and the median reasoning length
+        "bare_answer_rate": {lang: round(mean(c < BARE_CHARS for c in v), 4) for lang, v in sorted(reason.items())},
+        "median_reasoning_chars": {lang: median(v) for lang, v in sorted(reason.items())},
+        "truncated_rate": {lang: round(mean(v), 4) for lang, v in sorted(trunc.items())},
+        "median_output_tokens": {lang: median(v) for lang, v in sorted(ntok.items())},
+        "total_output_tokens": sum(sum(v) for v in ntok.values()),
         "answer_language_match": {lang: round(mean(v), 4) for lang, v in sorted(lid_ok.items())},
+        "think_language_match": {lang: round(mean(v), 4) for lang, v in sorted(think_ok.items())},
+        "think_language_match": {lang: round(mean(v), 4) for lang, v in sorted(think_ok.items())},
         "system_prompt_lang": dict(sorted(sys_lang.items())),
         "accuracy_per_cell": by_cell,
         "accuracy_per_cell_lenient": {f"{t}/{lang}": round(mean(cell_len[(t, lang)]), 4) for t, lang in sorted(cell_len)},
@@ -165,7 +228,10 @@ def main(argv=None) -> int:
     ap.add_argument("--min-level", type=int, default=2)
     ap.add_argument("--system-prompt", default="auto", help="auto, en or none")
     ap.add_argument("--thinking", action="store_true", help="Qwen3 thinking mode (much longer outputs)")
-    ap.add_argument("--temperature", type=float, default=0.0)
+    ap.add_argument("--temperature", type=float, default=0.0,
+                    help="0 = greedy; for --thinking Qwen recommends 0.6 with --top-p 0.95 --top-k 20")
+    ap.add_argument("--top-p", type=float, default=1.0)
+    ap.add_argument("--top-k", type=int, default=-1)
     ap.add_argument("--max-tokens", type=int, default=2048)
     ap.add_argument("--max-model-len", type=int, default=8192)
     ap.add_argument("--lid", help="path to fastText lid.176.bin (CC BY-SA 3.0); off when not given")
@@ -180,12 +246,13 @@ def main(argv=None) -> int:
     lm = lid_model(a.lid)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    texts = generate_gold(rows) if a.backend == "gold" else generate_vllm([r["prompt"] for r in rows], a)
-    # raw generations first, so a crash below does not lose GPU work
-    (out / "generations.json").write_text(json.dumps(texts, ensure_ascii=False), encoding="utf-8")
+    if a.backend == "gold":
+        texts, ntoks = generate_gold(rows), [None] * len(rows)
+    else:
+        texts, ntoks = generate_vllm(rows, a, out)  # saved per task, so a crash loses no GPU work
 
     records = []
-    for r, text in zip(rows, texts):
+    for r, text, ntok in zip(rows, texts, ntoks):
         info = r["info"]
         final = final_answer(text, reasoning_model=a.thinking)
         extracted = extract_answer(final) if final is not None else None
@@ -197,9 +264,13 @@ def main(argv=None) -> int:
             "system_prompt_lang": info["system_prompt_lang"],
             "completion": text, "extracted": extracted,
             "score": strict, "extracted_lenient": lenient,
+            # counted on the whole completion, so <think> content counts as reasoning
+            "reasoning_chars": reasoning_chars(text, extracted),
+            "output_tokens": ntok, "truncated": final is None,
             "score_lenient": strict if extracted is not None else (score(lenient, info) if lenient else 0.0),
             # language of the visible text around the answer (task answers are often just numbers)
             "lid": lid(lm, outside.replace("<answer>", " ").replace("</answer>", " ")),
+            "think_lid": lid(lm, " ".join(re.findall(r"<think>(.*?)(?:</think>|$)", text, flags=re.S))),
         })
 
     comp = out / "completions.jsonl"

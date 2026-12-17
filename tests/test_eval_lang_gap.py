@@ -45,3 +45,53 @@ def test_lenient_falls_back_to_last_boxed():
     s = ev.summarize([r])
     assert s["accuracy_per_language"] == {"en": 0.0}
     assert s["accuracy_per_language_lenient"] == {"en": 1.0}
+
+
+def test_bare_answer_rate():
+    assert ev.reasoning_chars("<answer>12</answer>", "12") == 0
+    assert ev.reasoning_chars("8 + 4 = 12, so <answer>12</answer>", "12") == 9
+    a, b = rec("a", "it", 1.0), rec("a", "it", 1.0)
+    a["reasoning_chars"], b["reasoning_chars"] = 0, 100
+    s = ev.summarize([a, b])
+    assert s["bare_answer_rate"] == {"it": 0.5} and s["median_reasoning_chars"] == {"it": 50}
+
+
+def test_thinking_fields(tmp_path):
+    rc = ev.main(["--backend", "gold", "--tasks", "chain_sum", "--languages", "en", "--n", "2",
+                  "--out", str(tmp_path)])
+    assert rc == 0
+    recs = [json.loads(x) for x in (tmp_path / "completions.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert all(r["truncated"] is False and r["think_lid"] is None for r in recs)
+    s = json.loads((tmp_path / "summary.json").read_text(encoding="utf-8"))
+    assert s["truncated_rate"] == {"en": 0} and s["bare_answer_rate"] == {"en": 1}
+
+
+def test_generation_resumes_per_task(tmp_path, monkeypatch):
+    import types
+
+    calls = []
+
+    class FakeLLM:
+        def __init__(self, **kw):
+            pass
+
+        def chat(self, prompts, sp, chat_template_kwargs=None):
+            calls.append(len(prompts))
+            out = types.SimpleNamespace(text="<answer>1</answer>", token_ids=[1, 2])
+            return [types.SimpleNamespace(outputs=[out]) for _ in prompts]
+
+    fake = types.ModuleType("vllm")
+    fake.LLM, fake.SamplingParams = FakeLLM, lambda **kw: kw
+    monkeypatch.setitem(sys.modules, "vllm", fake)
+    a = types.SimpleNamespace(model="m@r", seed=42, thinking=True, temperature=0.6, top_p=0.95,
+                              top_k=20, max_tokens=64, max_model_len=128)
+    rows = [{"prompt": [{"role": "user", "content": str(i)}], "info": {"task": t}}
+            for i, t in enumerate(["a", "a", "b"])]
+    texts, toks = ev.generate_vllm(rows, a, tmp_path)
+    assert calls == [2, 1] and toks == [2, 2, 2] and texts[2] == "<answer>1</answer>"
+    (tmp_path / "generations" / "b.json").unlink()  # as if stopped before task b was saved
+    ev.generate_vllm(rows, a, tmp_path)
+    assert calls == [2, 1, 1]
+    a.max_tokens = 32  # changed settings must not reuse old generations
+    ev.generate_vllm(rows, a, tmp_path)
+    assert calls == [2, 1, 1, 2, 1]

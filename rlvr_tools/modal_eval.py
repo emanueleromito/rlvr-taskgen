@@ -7,6 +7,10 @@ This costs money. Nothing here runs unless you call `modal run`.
     modal run rlvr_tools/modal_eval.py --models qwen3-0.6b --n 10   # small pilot
     modal volume get rlvr-taskgen-eval / _local/out/modal_eval     # fetch results
 
+Use `modal run --detach` for long runs: without it, the job stops when the local command
+stops. Generations are saved per task and the volume is committed every 2 minutes, so the
+same command run again after a stop resumes from the last saved task.
+
 Each model writes completions.jsonl and summary.json (with SHA-256s printed in the log)
 to the volume under <model-key>/. Same seed and arguments as a local run of
 eval_lang_gap.py, so the numbers can be re-run.
@@ -59,8 +63,15 @@ def _run(out_dir: str, extra: list[str], use_lid: bool) -> str:
             urllib.request.urlretrieve(LID_URL, lid)
         cmd += ["--lid", str(lid)]
     env = {**os.environ, "PYTHONPATH": f"{REMOTE}:{REMOTE}/envs/rlvr_taskgen_env"}
-    # output streams to the Modal log, so a failure shows its traceback
-    rc = subprocess.run(cmd, env=env).returncode
+    # output streams to the Modal log, so a failure shows its traceback; commit the volume every
+    # 2 minutes so per-task generations survive a stop or timeout (a rerun then resumes)
+    proc = subprocess.Popen(cmd, env=env)
+    while True:
+        try:
+            rc = proc.wait(timeout=120)
+            break
+        except subprocess.TimeoutExpired:
+            volume.commit()
     volume.commit()
     if rc:
         raise RuntimeError(f"eval_lang_gap.py exited with {rc}")
@@ -68,8 +79,8 @@ def _run(out_dir: str, extra: list[str], use_lid: bool) -> str:
 
 
 @app.function(gpu=GPU, volumes={"/vol": volume}, timeout=3 * 3600)
-def evaluate(key: str, extra: list[str], use_lid: bool) -> str:
-    return _run(f"/vol/{key}", ["--model", MODELS[key], *extra], use_lid)
+def evaluate(key: str, extra: list[str], use_lid: bool, tag: str = "") -> str:
+    return _run(f"/vol/{key}{tag}", ["--model", MODELS[key], *extra], use_lid)
 
 
 @app.function(volumes={"/vol": volume}, timeout=1800)
@@ -80,18 +91,21 @@ def selftest(use_lid: bool) -> str:
 
 @app.local_entrypoint()
 def main(models: str = ",".join(MODELS), n: int = 50, seed: int = 42, tasks: str = "",
-         languages: str = "all", lid: bool = True, thinking: bool = False, check: bool = False):
+         languages: str = "all", lid: bool = True, thinking: bool = False, check: bool = False,
+         max_tokens: int = 0, tag: str = ""):
     if check:
         print(selftest.remote(lid)[:2000])
         return
     extra = ["--n", str(n), "--seed", str(seed), "--languages", languages]
     if tasks:
         extra += ["--tasks", tasks]
-    if thinking:
-        extra.append("--thinking")
+    if thinking:  # Qwen3 model card: no greedy decoding in thinking mode
+        extra += ["--thinking", "--temperature", "0.6", "--top-p", "0.95", "--top-k", "20"]
+    if max_tokens:
+        extra += ["--max-tokens", str(max_tokens)]
     keys = [k.strip() for k in models.split(",") if k.strip()]
     unknown = [k for k in keys if k not in MODELS]
     if unknown:
         raise SystemExit(f"unknown model keys {unknown}; choose from {list(MODELS)}")
-    for key, out in zip(keys, evaluate.starmap([(k, extra, lid) for k in keys])):
+    for key, out in zip(keys, evaluate.starmap([(k, extra, lid, tag) for k in keys])):
         print(f"== {key}\n{out[:2000]}")
