@@ -60,8 +60,9 @@ Updated 2026-12-17. Counts come from `rlvr_tools/wording_status.py`.
      is used there: eu, ga, is, lv, mt, sk. lt passed but kept "answer here" in English.
    - Not run in a real prime-rl job (no GPU here).
    - LumiOpen's `language_reward` can be switched on (`language_reward_weight`), but it is untested here.
-   - The language-gap eval (`rlvr_tools/eval_lang_gap.py`, Modal wrapper `modal_eval.py`) is
-     written and passes its CPU self-check, but has not been run on a model: that needs paid GPU time.
+   - The language-gap eval has run on Qwen3 0.6B/1.7B/4B in thinking mode (results in README).
+     The gap is large at 0.6B, small at 1.7B and almost gone at 4B; not yet run on Prelude.
+     Only 5 items per task and language, so gaps under about 0.1 are noise.
 7. **Upstream English data with no recorded licence**: `words3to10.txt`, `words.csv`,
    `anagrams.jsonl`.
 8. **Number answers.** Not decided: should the scorer accept the Unicode minus sign and no-break spaces?

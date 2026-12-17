@@ -63,6 +63,25 @@ used for training) in every language and reports accuracy per language, the gap 
 how often the `<answer>` tags are used, and (with fastText lid.176, CC BY-SA 3.0) whether the
 model answers in the prompt's language. `--backend gold` is a CPU self-check.
 `rlvr_tools/modal_eval.py` runs it on Modal GPUs for three pinned Qwen3 models.
+`placeholder_copy.py` counts answers that copy the prompt's "answer here" text, and
+`compare_lang_gap.py` puts several runs in one table.
+
+First run: Qwen3 0.6B, 1.7B and 4B in thinking mode (temperature 0.6, top-p 0.95, top-k 20,
+4,096 output tokens), 10 tasks, 5 items per task and language (1,735 items per model), lenient scoring:
+
+| | 0.6B | 1.7B | 4B |
+|---|---|---|---|
+| English accuracy | 0.64 | 0.72 | 0.82 |
+| mean gap to English (34 languages) | -0.143 | -0.023 | +0.006 |
+| languages more than 0.10 below English | 15 | 8 | 1 (ga) |
+
+- The gap shrinks with model size. At 1.7B it is in smaller languages (mt, ga, fi, sq, et, eu, is);
+  at 4B only ga is clearly behind.
+- At 0.6B much of the gap is format, not reasoning: in fi and et about 70% of answers copy the
+  translated "answer here" placeholder instead of the answer. This is gone at 1.7B.
+- All three models think in English whatever the prompt language.
+- About 50 items per language: differences under about 0.1 are noise. These are small Qwen3
+  models, not Prelude; the result says nothing yet about Prelude.
 
 ### Changes from upstream
 

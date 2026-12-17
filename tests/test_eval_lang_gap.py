@@ -95,3 +95,18 @@ def test_generation_resumes_per_task(tmp_path, monkeypatch):
     a.max_tokens = 32  # changed settings must not reuse old generations
     ev.generate_vllm(rows, a, tmp_path)
     assert calls == [2, 1, 1, 2, 1]
+
+
+def test_placeholder_copy_and_compare(tmp_path, capsys):
+    import compare_lang_gap
+    import placeholder_copy as pc
+
+    ph = pc.placeholders()
+    assert ph["en"] == "answer here" and ph["fi"]
+    assert pc.is_copy({"extracted": ph["fi"]}, ph["fi"])
+    assert pc.is_copy({"extracted": None, "completion": "<think>x</think>\n" + ph["fi"] + " 5"}, ph["fi"])
+    assert not pc.is_copy({"extracted": "-5"}, ph["fi"])
+    assert ev.main(["--backend", "gold", "--tasks", "chain_sum", "--languages", "en,it", "--n", "2",
+                    "--out", str(tmp_path)]) == 0
+    assert compare_lang_gap.main([f"m={tmp_path}"]) == 0
+    assert "| it | 1.00 | +0.00 |" in capsys.readouterr().out
