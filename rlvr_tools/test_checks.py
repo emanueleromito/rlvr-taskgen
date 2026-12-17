@@ -100,3 +100,15 @@ def test_sample_refs_render_from_the_draft():
     assert render_examples(strings["q"], samples, strings) == [
         "convert the binäre number", "convert the Basis-7 number", "convert the plain number"]
     assert render_examples(strings["q"], [{"src": {"ref": "missing"}}], strings) == []
+
+
+def test_answer_tags_must_survive_translation():
+    sys.path.insert(0, str(HERE))
+    from check_templates import compare
+
+    en = {"default": "Think, then reply:\n<answer>answer here</answer>\n"}
+    errs: list[str] = []
+    compare(en, {"default": "Pensa, poi rispondi:\n<answer>risposta qui</answer>\n"}, "", errs, [], "it")
+    assert errs == []
+    compare(en, {"default": "Pensa, poi rispondi:\n<risposta>risposta qui</risposta>\n"}, "", errs, [], "it")
+    assert len(errs) == 1 and "tags" in errs[0]

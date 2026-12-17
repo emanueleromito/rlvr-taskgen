@@ -45,11 +45,16 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--min-level", type=int, default=2, help="1 flagged, 2/3 model-checked, 4 human/upstream")
     ap.add_argument("--task-configs", default=None, help="JSON file: {task: {config overrides}}")
+    ap.add_argument("--system-prompt", default="auto",
+                    help="'auto' (row language when translated, else English), 'en', or 'none'")
     ap.add_argument("--out", default=str(ROOT / "_local" / "out" / "export"))
     a = ap.parse_args()
 
     task_configs = json.loads(Path(a.task_configs).read_text(encoding="utf-8")) if a.task_configs else None
-    rows = build_rows(a.tasks, a.languages, a.n, a.seed, a.min_level, task_configs)
+    sp = None if a.system_prompt == "none" else a.system_prompt
+    if sp not in (None, "auto", "en"):
+        sys.exit("--system-prompt must be auto, en or none")
+    rows = build_rows(a.tasks, a.languages, a.n, a.seed, a.min_level, task_configs, system_prompt=sp)
 
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -68,6 +73,11 @@ def main() -> int:
         "task_configs": task_configs or {},
         "tasks": len({t for t, _, _ in pairs}),
         "rows_per_language": dict(sorted(Counter(r["info"]["lang"] for r in rows).items())),
+        "system_prompt_lang": dict(sorted(Counter(str(r["info"]["system_prompt_lang"]) for r in rows).items())),
+        "system_prompt_templates": {
+            l: sha256(TEMPLATES_DIR / "system_prompt" / f"{l}.yaml")
+            for l in sorted({r["info"]["system_prompt_lang"] for r in rows} - {None, "custom"})
+        },
         "pairs_per_level": dict(sorted(Counter(str(lv) for _, _, lv in pairs).items())),
         "templates": {f"{t}/{l}": {"level": lv, "sha256": sha256(TEMPLATES_DIR / t / f"{l}.yaml")} for t, l, lv in pairs},
     }

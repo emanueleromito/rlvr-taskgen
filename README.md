@@ -50,9 +50,19 @@ args = { languages = ["it"], n = 200, seed = 42, min_level = 2 }
 ```
 
 The reward is the task's own `score_answer` on the last `<answer>...</answer>` after the
-reasoning. `min_level = 2` (default) leaves out flagged wording. To freeze the rows for audit,
+reasoning. `min_level = 2` (default) leaves out flagged wording. The system message asking for
+the `<answer>` tags is in the row's language when that translation exists
+(`templates/system_prompt/`), English otherwise; `system_prompt = "en"` forces English. To freeze the rows for audit,
 `rlvr_tools/export_jsonl.py` writes them to jsonl with a manifest (template hashes, git
 commit, SHA-256); pass the file as `dataset_path`.
+
+### Measuring the language gap
+
+`rlvr_tools/eval_lang_gap.py` asks a model the same held-out problems (seed + 10,000,000, never
+used for training) in every language and reports accuracy per language, the gap to English,
+how often the `<answer>` tags are used, and (with fastText lid.176, CC BY-SA 3.0) whether the
+model answers in the prompt's language. `--backend gold` is a CPU self-check.
+`rlvr_tools/modal_eval.py` runs it on Modal GPUs for three pinned Qwen3 models.
 
 ### Changes from upstream
 
@@ -63,8 +73,10 @@ Notice of changes under Apache-2.0 section 4(b). Forked from upstream commit
   a `language` config field added (default `"en"`), and non-English code paths added (word lists,
   NFC answer normalisation). Small refactors in `arc/board_format.py`, sokoban, number_sorting,
   advanced_geometry, power_function and aiw; none changes the English output.
+- **System prompt**: `SYSTEM_PROMPTS["default"]` from `reasoning_gym/utils.py` copied unchanged into
+  `templates/system_prompt/en.yaml` so it can be translated; `utils.py` is unchanged.
 - **New**: `reasoning_gym/i18n/`, `rlvr_tools/`, `envs/rlvr_taskgen_env/` (prime-rl environment),
-  `tests/test_i18n*.py`, `tests/test_rlvr_env_rows.py`, and data in
+  `tests/test_i18n*.py`, `tests/test_rlvr_env_rows.py`, `tests/test_eval_lang_gap.py`, and data in
   `reasoning_gym/data/words/` (CC BY-SA 4.0) and `reasoning_gym/data/sentences/` (CC BY 2.0 FR;
   licences differ from the repo's, see each folder's `SOURCES.md`).
 - **Also edited**: `pyproject.toml` (packages templates and data) and this README section.

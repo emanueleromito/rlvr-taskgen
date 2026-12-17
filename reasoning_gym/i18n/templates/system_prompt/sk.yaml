@@ -1,0 +1,205 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-17
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    default: The phrase 'odpoveď sem' inside the answer tags should not be translated; the original instruction
+      specifies to keep the tags and the text 'answer here' unchanged in English. Translating 'answer
+      here' to 'odpoveď sem' alters the required placeholder and violates the instruction to keep it unchanged.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 3 repair
+    rounds; temperature 0, seed 44; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: default.'
+  history:
+  - event: draft
+    date: '2026-12-17'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-17
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-17'
+    round: 1
+    path: default
+    from: 'Pri riešení úlohy postupuj krok za krokom jasne a konkrétne.
+
+      Keď si premyslíš celý postup, uvádz odpoveď v nasledujúcom tvare:
+
+      <answer>odpoveď sem</answer>
+
+      V časti medzi odpoveďovými značkami nevysvetľuj svoj postup, uveď iba konečný výsledok. Ak je uvedený
+      vzorový príklad, presne dodrž formát výstupu alebo odpovede z tohto príkladu.
+
+      '
+    to: 'Tvoje úloha je zodpovedať otázku k zadanému problému tak, že budeš uvažovať postupne, jasne a
+      konkrétne.
+
+      Keď si premyslíš celý postup, uviedi odpoveď v tomto tvare:
+
+      <answer>answer here</answer>
+
+      V časti medzi odpoveďovými značkami nevysvetľuj svoj postup, uveď iba konečný výsledok. Ak je uvedený
+      vzorový príklad, presne dodrž formát výstupu alebo odpovede z tohto príkladu.'
+    reason: 'The Slovak draft starts with ''Pri riešení úlohy postupuj...'' which translates to ''When
+      solving the task, proceed...'', but the English source begins with ''Given a problem, your task
+      is to answer the question...'', which assigns a clear purpose (answering the question) to the solver.
+      The Slovak version omits the instruction to ''answer the question'' and instead focuses only on
+      the process, losing part of the original meaning. Additionally, ''uvádz odpoveď'' is imperative
+      plural or formal, but the context suggests a direct singular instruction; ''uvádzaj'' or ''uved''
+      would be more appropriate depending on register. Furthermore, ''odpoveď sem'' inside the tags should
+      not be translated literally as it is a placeholder—only the surrounding instruction should be localized;
+      the placeholder text inside <answer>...</answer> should remain ''answer here'' per instructions.
+      The instruction explicitly says: ''translate only the text around them, including "answer here"
+      inside the tags''—but actually, ''answer here'' is meant to be a placeholder and should not be translated;
+      this is a contradiction in the instruction. However, since the user directive says to translate
+      ''answer here'' inside the tags, and the Slovak draft did so (''odpoveď sem''), this violates the
+      higher-level instruction to keep the tags and their internal placeholder unchanged. Thus, the draft
+      incorrectly translates the placeholder, which should remain ''answer here'' in English. This is
+      a critical error.'
+  - event: repair
+    date: '2026-12-17'
+    round: 2
+    path: default
+    from: 'Tvoje úloha je zodpovedať otázku k zadanému problému tak, že budeš uvažovať postupne, jasne
+      a konkrétne.
+
+      Keď si premyslíš celý postup, uviedi odpoveď v tomto tvare:
+
+      <answer>answer here</answer>
+
+      V časti medzi odpoveďovými značkami nevysvetľuj svoj postup, uveď iba konečný výsledok. Ak je uvedený
+      vzorový príklad, presne dodrž formát výstupu alebo odpovede z tohto príkladu.'
+    to: 'Tvojou úlohou je zodpovedať otázku k zadanému problému tak, že budeš uvažovať krok za krokom
+      jasne a konkrétne.
+
+      Keď si premyslíš celý postup, uvedi odpoveď v tomto tvare:
+
+      <answer>odpoveď tu</answer>
+
+      Medzi týmito značkami nevysvetľuj svoj postup, uveď iba konečný výsledok. Ak je uvedený príklad,
+      presne dodrž formát výstupu alebo odpovede z uvedeného príkladu.'
+    reason: The phrase 'uviedi odpoveď' is in the conditional mood but should be in imperative form to
+      match the instructional register; it should be 'uvedi' instead. Additionally, 'odpoveďovými značkami'
+      is an unnatural compound; 'značkami odpovede' or better 'týmito značkami' would be more natural
+      in Slovak. The phrase 'v časti medzi odpoveďovými značkami' is awkward and unclear; a more natural
+      phrasing would be 'medzi značkami <answer> a </answer>' or similar. Also, 'vzorový príklad' slightly
+      misrepresents 'example' in this context—'príklad' alone is sufficient, as 'vzorový' implies it is
+      a model or ideal example, which may not always be the case. The instruction should remain neutral.
+      Furthermore, 'formát výstupu alebo odpovede z tohto príkladu' is ambiguous—'z tohto príkladu' could
+      be misinterpreted; better would be 'uvedeného príkladu' for clarity. Finally, the translation of
+      'answer here' as 'answer here' inside the tags is incorrect; it should be translated to Slovak,
+      e.g., 'odpoveď tu', to maintain consistency and instruction clarity.
+  - event: model_check
+    date: '2026-12-17'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+  - event: draft
+    date: '2026-12-17'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-17
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-17'
+    round: 1
+    path: default
+    from: 'Pri riešení úlohy postupuj krok za krokom jasne a konkrétne.
+
+      Keď si premyslíš celý postup, uvádz odpoveď v nasledujúcom tvare:
+
+      <answer>odpoveď tu</answer>
+
+      Vo vnútri odpoveďových značiek nevysvetľuj svoj postup, uveď iba konečný výsledok. Ak je uvedený
+      vzorový príklad, dodržiavaj presne formát výstupu/odpovede z tohto príkladu.
+
+      '
+    to: 'Tvojou úlohou je vyriešiť zadaný problém tak, že postupne a jasne premyslíš každý krok.
+
+      Keď dokončíš úvahy, uvádzaš odpoveď v tomto tvare:
+
+      <answer>answer here</answer>
+
+      V odpoveďových značkách nevysvetľuj svoj postup, uveď iba konečný výsledok. Ak je k dispozícii vzorový
+      príklad, presne dodržiavaj formát výstupu alebo odpovede z neho.'
+    reason: The phrase 'odpoveď tu' inside the answer tags should be translated as 'odpoveď tu' but must
+      remain within the tags exactly as in the original structure; however, the instruction says to translate
+      only the text around the tags and keep the tags and 'answer here' unchanged. Here, 'odpoveď tu'
+      is a translation of 'answer here', which violates the instruction to leave the content inside the
+      tags unchanged in English. The content between <answer> and </answer> must remain 'answer here'
+      in English, not translated. This is a critical error because it changes the required format the
+      solver must follow.
+  - event: repair
+    date: '2026-12-17'
+    round: 2
+    path: default
+    from: 'Tvojou úlohou je vyriešiť zadaný problém tak, že postupne a jasne premyslíš každý krok.
+
+      Keď dokončíš úvahy, uvádzaš odpoveď v tomto tvare:
+
+      <answer>answer here</answer>
+
+      V odpoveďových značkách nevysvetľuj svoj postup, uveď iba konečný výsledok. Ak je k dispozícii vzorový
+      príklad, presne dodržiavaj formát výstupu alebo odpovede z neho.'
+    to: 'Tvojou úlohou je zodpovedať otázku riešením problému postupne, jasne a konkrétne.
+
+      Po premyslení postupu uvediete odpoveď v nasledujúcom formáte:
+
+      <answer>answer here</answer>
+
+      V odpoveďových značkách nevysvetľujte svoj postup, uveďte iba konečný výsledok. Ak je k dispozícii
+      vzorový príklad, presne dodržujte formát výstupu alebo odpovede z neho.'
+    reason: The phrase 'uvádzaš odpoveď' uses present tense, which is less appropriate for an imperative
+      instruction; it should be imperative mood like 'uvedi odpoveď' or 'uvedte odpoveď' to match the
+      directive nature of the English original. Additionally, 'v tomto tvare' ('in this form') is less
+      precise than 'v nasledujúcom formáte' ('in the following format') which better matches the English
+      'in the following format' and is used correctly in the back-translation. The current wording is
+      slightly unnatural in register for a technical instruction, which typically uses clearer imperatives
+      and standard phrasing.
+  - event: repair
+    date: '2026-12-17'
+    round: 3
+    path: default
+    from: 'Tvojou úlohou je zodpovedať otázku riešením problému postupne, jasne a konkrétne.
+
+      Po premyslení postupu uvediete odpoveď v nasledujúcom formáte:
+
+      <answer>answer here</answer>
+
+      V odpoveďových značkách nevysvetľujte svoj postup, uveďte iba konečný výsledok. Ak je k dispozícii
+      vzorový príklad, presne dodržujte formát výstupu alebo odpovede z neho.'
+    to: 'Tvojou úlohou je zodpovedať otázku tak, že najprv premyslíš krok za krokom jasne a konkrétne.
+
+      Po premyslení postupu uveď odpoveď v tomto formáte:
+
+      <answer>odpoveď sem</answer>
+
+      V časti medzi značkami pre odpoveď nevysvetľuj svoj postup, uveď iba konečný výsledok. Ak je uvedený
+      príklad, presne dodrž formát výstupu alebo odpovede z neho.'
+    reason: The Slovak draft uses 'riešením problému postupne' which translates to 'by solving the problem
+      step by step', whereas the English original says 'to answer the question by thinking step-by-step'.
+      The Slovak version shifts the focus from 'thinking step by step' to 'solving the problem step by
+      step', which changes the instruction slightly in emphasis. Additionally, 'Po premyslení postupu
+      uvediete odpoveď' ('after thinking through the procedure, you will provide the answer') is less
+      natural and slightly more formal than the original; a more natural phrasing would be 'Po premyslení
+      si postupu uveďte odpoveď' or 'Uveďte odpoveď po premyslení postupu'. The phrase 'V odpoveďových
+      značkách' is an incorrect backformation; the original English does not have a term equivalent to
+      'answer tags', it just shows the tags. The Slovak should not translate 'answer tags' literally but
+      refer to the format line as instructed. Furthermore, 'Ak je k dispozícii vzorový príklad' ('if a
+      sample example is available') is unnecessarily wordy and less precise than 'When an example is provided'.
+      The examples (not provided here) would need to be checked for grammatical integration, but based
+      on the draft, the phrasing around placeholders may not integrate smoothly due to case or agreement
+      issues.
+  - event: model_check
+    date: '2026-12-17'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+default: 'Tvojou úlohou je zodpovedať otázku tak, že najprv premyslíš krok za krokom jasne a konkrétne.
+
+  Po premyslení postupu uveď odpoveď v tomto formáte:
+
+  <answer>odpoveď sem</answer>
+
+  V časti medzi značkami pre odpoveď nevysvetľuj svoj postup, uveď iba konečný výsledok. Ak je uvedený
+  príklad, presne dodrž formát výstupu alebo odpovede z neho.'

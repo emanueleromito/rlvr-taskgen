@@ -55,10 +55,13 @@ Updated 2026-12-17. Counts come from `rlvr_tools/wording_status.py`.
    - gsm_symbolic: 100 hand-written generators, and the source licence is unknown.
    - zebra_puzzles: `pycosat` does not build on Windows.
 6. **prime-rl environment.**
-   - The system prompt is Reasoning Gym's English one (asks for `<answer>` tags) in every
-     language. Per-language wording would need a draft (paid).
+   - The system prompt is translated (`templates/system_prompt/`) and chosen per row language;
+     a language without a file at `min_level` gets English. Flagged after three drafts, so English
+     is used there: eu, ga, is, lv, mt, sk. lt passed but kept "answer here" in English.
    - Not run in a real prime-rl job (no GPU here).
    - LumiOpen's `language_reward` can be switched on (`language_reward_weight`), but it is untested here.
+   - The language-gap eval (`rlvr_tools/eval_lang_gap.py`, Modal wrapper `modal_eval.py`) is
+     written and passes its CPU self-check, but has not been run on a model: that needs paid GPU time.
 7. **Upstream English data with no recorded licence**: `words3to10.txt`, `words.csv`,
    `anagrams.jsonl`.
 8. **Number answers.** Not decided: should the scorer accept the Unicode minus sign and no-break spaces?

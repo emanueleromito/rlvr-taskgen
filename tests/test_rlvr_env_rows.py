@@ -66,3 +66,38 @@ def test_final_answer_strips_reasoning():
     msg = [{"role": "assistant", "content": "<think>3+4</think><answer>7</answer>"}]
     assert final_answer(msg) == "<answer>7</answer>"
     assert final_answer([{"role": "assistant", "content": "<think>never closed"}]) is None
+
+
+def test_system_prompt_english_template_is_upstream():
+    from reasoning_gym.i18n import load_templates
+    from reasoning_gym.utils import SYSTEM_PROMPTS
+
+    assert load_templates("system_prompt", "en")["default"] == SYSTEM_PROMPTS["default"]
+
+
+def test_system_prompt_auto_english_and_fallback(tmp_path, monkeypatch):
+    from reasoning_gym.utils import SYSTEM_PROMPTS
+
+    from rlvr_taskgen_env import rows as R
+
+    assert R.system_prompt_for("en") == (SYSTEM_PROMPTS["default"], "en")
+    assert R.system_prompt_for("it", "en") == (SYSTEM_PROMPTS["default"], "en")
+    assert R.system_prompt_for("it", None) == (None, None)
+    assert R.system_prompt_for("it", "Be brief.") == ("Be brief.", "custom")
+    # a language with no system_prompt file falls back to English
+    monkeypatch.setattr(R, "file_level", lambda task, lang: 0)
+    assert R.system_prompt_for("it") == (SYSTEM_PROMPTS["default"], "en")
+
+
+def test_rows_have_prompt_column():
+    from reasoning_gym.utils import SYSTEM_PROMPTS
+
+    rows = build_rows(["basic_arithmetic"], ["en"], n=3, seed=42, min_level=1)
+    for r in rows:
+        assert r["prompt"] == [
+            {"role": "system", "content": SYSTEM_PROMPTS["default"]},
+            {"role": "user", "content": r["question"]},
+        ]
+        assert r["info"]["system_prompt_lang"] == "en"
+    rows = build_rows(["basic_arithmetic"], ["en"], n=3, seed=42, min_level=1, system_prompt=None)
+    assert all(r["prompt"] == [{"role": "user", "content": r["question"]}] for r in rows)

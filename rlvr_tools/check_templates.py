@@ -9,6 +9,7 @@ Errors (exit 1):
   - a string has a different set of {placeholders} than in English        T2
     (with a plural block {n, plural, one {..} other {..}}: checked per branch,
     keys must be the language's CLDR categories and include the required ones)
+  - markup tags (<answer>, </answer>, ...) differ from English: the scorer needs them
   - a plural block in an English file (English must stay identical upstream)
   - empty string (except MAY_BE_EMPTY keys, e.g. mahjong_puzzle articles)
   - _meta missing, or drafted_by missing, or drafted_by names a banned
@@ -39,6 +40,9 @@ BANNED_DRAFTERS = ("llama", "claude", "anthropic")  # T11
 sys.path.insert(0, str(ROOT))
 from reasoning_gym.i18n.languages import BANNED, RELEASE_LANGUAGES as ALLOWED  # noqa: E402  single source
 from reasoning_gym.i18n.plural import CATEGORIES, REQUIRED, find_blocks  # noqa: E402
+
+
+TAG = re.compile(r"</?[A-Za-z_]+>")
 
 
 def placeholders(s: str) -> set[str]:
@@ -158,6 +162,9 @@ def compare(en, other, path: str, errs: list[str], warns: list[str], lang: str |
         except ValueError as e:
             errs.append(f"{path}: bad format string: {e}")
             return
+        if sorted(TAG.findall(en)) != sorted(TAG.findall(other)):
+            errs.append(f"{path}: tags {sorted(TAG.findall(other))} != English {sorted(TAG.findall(en))} "
+                        "(keep them unchanged)")
         for po in {frozenset(p) for p in pos}:
             if pe != po:
                 errs.append(f"{path}: placeholders {sorted(po)} != English {sorted(pe)} (T2)")

@@ -2,7 +2,8 @@
 
 A row is one item of one task in one language:
 
-    {"question": str, "answer": str, "info": {task, lang, level, seed, size, idx, config}}
+    {"prompt": [system?, user], "question": str, "answer": str,
+     "info": {task, lang, level, seed, size, idx, config, system_prompt_lang}}
 
 `info` is enough to rebuild the item, so scoring regenerates it instead of storing metadata.
 Item `idx` uses the same seed in every language: same problem, only the wording changes.
@@ -15,10 +16,13 @@ from functools import lru_cache
 from typing import Any, Iterable, Optional
 
 from reasoning_gym.factory import DATASETS, create_dataset
-from reasoning_gym.i18n import BANNED, RELEASE_LANGUAGES, TEMPLATES_DIR
+from reasoning_gym.i18n import BANNED, RELEASE_LANGUAGES, TEMPLATES_DIR, load_templates
 from reasoning_gym.i18n.levels import file_level
+from reasoning_gym.utils import SYSTEM_PROMPTS
 
-__all__ = ["build_rows", "default_tasks", "entry_for", "score", "select"]
+__all__ = ["build_rows", "default_tasks", "entry_for", "prompt_for", "score", "select", "system_prompt_for"]
+
+SYSTEM_TASK = "system_prompt"  # templates/system_prompt/<lang>.yaml, key "default"
 
 def default_tasks() -> list[str]:
     """Converted tasks: registered and with an `en.yaml` template."""
@@ -59,6 +63,28 @@ def select(
     return out
 
 
+def system_prompt_for(lang: str, system_prompt: Optional[str] = "auto", min_level: int = 2) -> tuple[Optional[str], Optional[str]]:
+    """(text, language of the text) of the system message for a row in `lang`.
+
+    "auto": the `lang` translation if its file is at `min_level` or above, else upstream English.
+    "en": upstream English. None: no system message. Any other string: used as is ("custom").
+    """
+    if system_prompt is None:
+        return None, None
+    if system_prompt == "en" or (system_prompt == "auto" and lang == "en"):
+        return SYSTEM_PROMPTS["default"], "en"
+    if system_prompt == "auto":
+        if file_level(SYSTEM_TASK, lang) >= max(min_level, 1):
+            return load_templates(SYSTEM_TASK, lang)["default"], lang
+        return SYSTEM_PROMPTS["default"], "en"
+    return system_prompt, "custom"
+
+
+def prompt_for(question: str, system: Optional[str]) -> list[dict[str, str]]:
+    msgs = [{"role": "system", "content": system}] if system is not None else []
+    return msgs + [{"role": "user", "content": question}]
+
+
 @lru_cache(maxsize=512)
 def _dataset(task: str, lang: str, seed: int, size: int, config: str):
     return create_dataset(task, language=lang, seed=seed, size=size, **json.loads(config))
@@ -86,11 +112,16 @@ def build_rows(
     min_level: int = 2,
     task_configs: Optional[dict[str, dict]] = None,
     shuffle: bool = True,
+    system_prompt: Optional[str] = "auto",
 ) -> list[dict[str, Any]]:
-    """`n` items per (task, language). Item `idx` is the same problem in every language."""
+    """`n` items per (task, language). Item `idx` is the same problem in every language.
+
+    `system_prompt`: see `system_prompt_for`; the system message goes in each row's `prompt`.
+    """
     task_configs = task_configs or {}
     rows = []
     for task, lang, lvl in select(tasks, languages, min_level):
+        system, system_lang = system_prompt_for(lang, system_prompt, min_level)
         config = json.dumps(task_configs.get(task, {}), sort_keys=True)
         ds = _dataset(task, lang, seed, n, config)
         for idx in range(n):
@@ -98,6 +129,7 @@ def build_rows(
             gold = entry.get("answer")
             rows.append(
                 {
+                    "prompt": prompt_for(entry["question"], system),
                     "question": entry["question"],
                     "answer": "" if gold is None else str(gold),
                     "info": {
@@ -108,6 +140,7 @@ def build_rows(
                         "size": n,
                         "idx": idx,
                         "config": config,
+                        "system_prompt_lang": system_lang,
                     },
                 }
             )

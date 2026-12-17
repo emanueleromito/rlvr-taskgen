@@ -1,0 +1,266 @@
+_meta:
+  drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
+    via openrouter/Mistral 2026-12-17
+  reviewed_by: null
+  model_checked: flagged
+  model_flags:
+    default: The phrase 'erantzunaren etiketak erabiliz' in the Basque draft translates to 'using the
+      answer tags', which is not present in the original English and introduces confusion. The original
+      does not instruct to use the tags in the explanation, only to provide the answer between them. Furthermore,
+      the instruction to 'eman, erantzunaren etiketak erabiliz' implies active use of the tags in a way
+      that may mislead the solver into thinking they need to write the tags as part of their reasoning,
+      rather than just placing the final answer between them. Also, 'erantzuna hemen' inside the tags
+      should not be translated — the original specifies to keep '<answer>answer here</answer>' exactly
+      as written, with only 'answer here' translated. However, the tags themselves must remain in English
+      and unchanged, which the draft fails to respect by suggesting a translation of the content inside
+      while keeping the tags — but the instruction around them incorrectly refers to 'erantzunaren etiketak',
+      which could prompt the user to write something other than the exact <answer> and </answer> tags.
+      This violates the requirement to keep the tags unchanged.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 3 repair
+    rounds; temperature 0, seed 44; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    via openrouter/DeepInfra; repaired: default.'
+  history:
+  - event: draft
+    date: '2026-12-17'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-17
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-17'
+    round: 1
+    path: default
+    from: 'Arazo bat emanda, zure lana galderari erantzutea da, pausoz pauso eta modu argi eta zehatz
+      batean pentsatuz.
+
+      Behin arrazoibide-prozesua burutu duzunean, erantzuna hurrengo formatuan eman:
+
+      <answer>erantzuna hemen</answer>
+
+      Ez azaldu zure arrazoibidea erantzun-etiketen barruan, eman soilik azken erantzuna. Adibide bat
+      ematen bada, irteeraren/erantzunaren formatua zehazki jarraitu behar duzu adibide horretan ematen
+      den bezala.
+
+      '
+    to: 'Arazo bat emanda, galderari erantzun behar diozu pausoz pauso eta modu argi eta zehatz batean
+      pentsatuz.
+
+      Behin arrazoibidea pentsatu duzunean, erantzuna hurrengo formatuan eman:
+
+      <answer>erantzuna hemen</answer>
+
+      Ez azaldu zure arrazoibidea erantzun-etiketen barruan, eman soilik azken erantzuna. Adibide bat
+      ematen bada, adibidean ageri den formatua jarraitu behar duzu.'
+    reason: 'The phrase ''erantzuna hemen'' inside the tags should not be translated, as per instruction
+      to ''keep the line breaks'' and ''keep the tags <answer> and </answer> exactly as written, in English,
+      unchanged; translate only the text around them, including "answer here" inside the tags''. The instruction
+      explicitly says to translate "answer here" inside the tags, but in the draft, it is rendered as
+      ''erantzuna hemen'', which is a translation, but the tags themselves contain ''answer'' in English.
+      However, the key issue is that the placeholder text ''answer here'' must be translated into Basque
+      *inside* the otherwise unchanged English tags. The correct form should be: <answer>erantzuna hemen</answer>.
+      The current draft incorrectly places ''erantzuna hemen'' inside the tags but keeps the tags in English
+      — which is actually correct per instruction. Wait — re-evaluating: the instruction says ''translate
+      only the text around them, including "answer here" inside the tags''. So ''answer here'' must be
+      translated, but the tags remain in English. The draft does translate ''answer here'' to ''erantzuna
+      hemen'' and keeps the tags as <answer> and </answer>. So this part is correct. However, the phrase
+      ''arrazoibide-prozesua burutu duzunean'' (once you have carried out the reasoning process) slightly
+      changes the meaning of ''once you have thought about the reasoning process'' — ''thought about''
+      is not the same as ''carried out''. ''Burutu'' implies completion or execution, while ''thought
+      about'' is more tentative. This is a subtle but important difference in register and meaning. Also,
+      ''irteeraren/erantzunaren formatua zehazki jarraitu behar duzu adibide horretan ematen den bezala''
+      is awkward and redundant (''the output/answer format exactly as provided in that example''). The
+      phrasing ''zehazki jarraitu behar duzu adibide horretan ematen den bezala'' is repetitive and unnatural
+      Basque. A better phrasing would be ''adibidean ageri den formatua zehatza jarraitu behar duzu''.
+      Thus, the Basque is not fully natural and slightly distorts the meaning.'
+  - event: repair
+    date: '2026-12-17'
+    round: 2
+    path: default
+    from: 'Arazo bat emanda, galderari erantzun behar diozu pausoz pauso eta modu argi eta zehatz batean
+      pentsatuz.
+
+      Behin arrazoibidea pentsatu duzunean, erantzuna hurrengo formatuan eman:
+
+      <answer>erantzuna hemen</answer>
+
+      Ez azaldu zure arrazoibidea erantzun-etiketen barruan, eman soilik azken erantzuna. Adibide bat
+      ematen bada, adibidean ageri den formatua jarraitu behar duzu.'
+    to: 'Arazo bat emanda, erantzun behar duzu galderari pausoz pauso eta modu argi eta zehatz batean
+      arrazoituz.
+
+      Behin arrazoibidea zehaztu duzunean, erantzuna hurrengo formatuan aurkeztu:
+
+      <answer>idatzi erantzuna hemen</answer>
+
+      Ez eman arrazoibidea erantzun-etiketen barruan, soilik azken erantzuna ezarri. Adibide bat ematen
+      bada, adibidean ageri den irteera/erantzun formatua zehazki jarraitu.'
+    reason: 'The phrase ''erantzuna hemen'' inside the answer tags is incorrect because it should be translated
+      as ''erantzuna hemen'' → ''answer here'', but in Basque ''hemen'' means ''here'' and ''erantzuna''
+      means ''the answer'', so the word order ''erantzuna hemen'' literally means ''the answer here''
+      instead of the imperative or placeholder ''answer here''. The correct placeholder should be ''erantzuna
+      hemen'' replaced with a natural equivalent like ''kontestu hemen'' or better yet, keep ''answer
+      here'' in English as a placeholder since it''s inside code-like tags, but if translation is required,
+      it should be ''erantzuna hemen'' → ''erantzuna hemen'' is acceptable only if ''erantzuna'' is meant
+      as ''the answer'', but in context, the placeholder should be neutral and imperative like ''idatzi
+      erantzuna hemen'' or simply ''erantzuna'' is not appropriate. However, the main issue is that ''erantzuna
+      hemen'' is not a natural placeholder; it should be ''erantzuna hemen'' → ''answer here'' translated
+      as ''erantzuna hemen'' is awkward. A better version would be ''idatzi erantzuna hemen'' or leave
+      ''answer here'' in English. Additionally, ''arrazoibidea pentsatu duzunean'' is slightly unnatural;
+      ''pentsatu duzunean'' applies to ''arrazoibidea'' (reasoning), which is acceptable, but ''behin
+      ... duzunean'' is redundant with ''behin ... duzunean''. Minor register issue: ''eman'' is acceptable
+      but ''aurkeztu'' or ''ezarri'' might be more technical. However, the main problem is the placeholder
+      inside the tags: ''erantzuna hemen'' should be ''erantzuna hemen'' → this is not how a placeholder
+      is typically written in Basque; it should be ''erantzuna hemen'' or preferably left in English as
+      ''answer here'' for clarity. Since the instruction says to translate only the text around the tags,
+      and the content inside should be translated too including ''answer here'', but ''erantzuna hemen''
+      is a literal and awkward translation. The correct translation of ''answer here'' should be ''erantzuna
+      hemen'' → but this is not natural. A natural Basque would use ''idatzi hemen erantzuna'' or simply
+      use ''erantzuna'' as a label, but in context, the expected format is to have a placeholder. Given
+      that, the best practice is to keep ''answer here'' in English inside the tags, but the instruction
+      says to translate it. Therefore, translating ''answer here'' to ''erantzuna hemen'' is incorrect
+      because it means ''the answer here'', not ''answer here'' as an instruction. It should be ''idatzi
+      erantzuna hemen'' or ''erantzuna hemen'' is not imperative. Thus, the translation inside the tags
+      fails to convey the imperative placeholder. Hence, ok = false due to incorrect translation of ''answer
+      here'' into an ungrammatical and non-imperative form in Basque.'
+  - event: model_check
+    date: '2026-12-17'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+  - event: draft
+    date: '2026-12-17'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-17
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-17'
+    round: 1
+    path: default
+    from: 'Arazo bat emanda, zure lana galderari erantzutea da, pausoz pauso eta modu argi eta zehatz
+      batean pentsatuz.
+
+      Behin arrazoiketa prozesua burutu duzunean, erantzuna hurrengo formatuan eman:
+
+      <answer>erantzuna hemen</answer>
+
+      Ez azaldu zure arrazoiketa erantzunaren etiketen barruan, azken erantzuna soilik eman. Adibide bat
+      ematen bada, irteeraren/erantzunaren formatua zehazki jarraitu behar duzu adibide horretan agertzen
+      den bezala.
+
+      '
+    to: 'Arazo bat emanda, zure lana galderari pausoz pauso eta modu argi eta zehatz batean arrazoituz
+      erantzutea da.
+
+      Behin arrazoiketa prozesua burutu duzunean, erantzuna hurrengo formatuan eman, erantzunaren etiketen
+      artean:
+
+      <answer>answer here</answer>
+
+      Ez azaldu zure arrazoiketa erantzunaren etiketen barruan, azken erantzuna soilik eman. Adibide bat
+      ematen bada, irteeraren/erantzunaren formatua zehazki jarraitu behar duzu adibide horretan agertzen
+      den bezala.
+
+      '
+    reason: 'The phrase ''erantzuna hemen'' inside the answer tags should not be translated, as per instruction:
+      ''Keep the tags <answer> and </answer> exactly as written, in English, unchanged; translate only
+      the text around them, including "answer here" inside the tags.'' The instruction explicitly says
+      to translate ''answer here'', but in the draft, ''erantzuna hemen'' is used, which is a translation.
+      However, the instruction requires keeping ''answer here'' as is — meaning the content inside the
+      tags should remain ''answer here'', not translated. Therefore, having ''erantzuna hemen'' violates
+      the requirement.'
+  - event: repair
+    date: '2026-12-17'
+    round: 2
+    path: default
+    from: 'Arazo bat emanda, zure lana galderari pausoz pauso eta modu argi eta zehatz batean arrazoituz
+      erantzutea da.
+
+      Behin arrazoiketa prozesua burutu duzunean, erantzuna hurrengo formatuan eman, erantzunaren etiketen
+      artean:
+
+      <answer>answer here</answer>
+
+      Ez azaldu zure arrazoiketa erantzunaren etiketen barruan, azken erantzuna soilik eman. Adibide bat
+      ematen bada, irteeraren/erantzunaren formatua zehazki jarraitu behar duzu adibide horretan agertzen
+      den bezala.
+
+      '
+    to: 'Arazo bat emanda, galderari pausoz pauso eta modu argi eta zehatz batean arrazoituz erantzun
+      behar diozu.
+
+      Behin arrazoiketa prozesua burutu duzunean, erantzuna hurrengo formatuan eman:
+
+      <answer>erantzuna hemen</answer>
+
+      Ez azaldu zure arrazoiketa erantzunaren formatu lerroan, azken erantzuna soilik eman. Adibide bat
+      ematen bada, irteeraren/erantzunaren formatua zehazki jarraitu behar duzu adibide horretan agertzen
+      den bezala.
+
+      '
+    reason: The phrase 'erantzunaren etiketen artean' in the Basque draft translates to 'between the answer
+      tags', but the original English does not include this phrase — it simply shows the format line with
+      the tags. Including 'erantzunaren etiketen artean' adds unnecessary words and may confuse the solver
+      about where to place the answer. Additionally, the instruction says 'erantzunaren etiketen barruan'
+      later ('inside the answer tags'), which is inaccurate because the answer should be *between* the
+      tags, not *inside* them in a nested sense. The use of 'barruan' (inside) is misleading and could
+      be interpreted as within the content of the tags themselves, rather than between opening and closing
+      tags. The correct conceptual and technical phrasing should refer to placing the answer *between*
+      the opening <answer> and closing </answer> tags, without mentioning 'etiketen artean' or 'barruan'.
+      Furthermore, 'erantzunaren etiketak' ('the answer tags') is redundant and unnatural in this context;
+      the standard instruction would simply present the format line as-is. The phrase 'erantzunaren etiketen
+      artean' and 'erantzunaren etiketen barruan' should be avoided for clarity and fidelity to the original.
+  - event: repair
+    date: '2026-12-17'
+    round: 3
+    path: default
+    from: 'Arazo bat emanda, galderari pausoz pauso eta modu argi eta zehatz batean arrazoituz erantzun
+      behar diozu.
+
+      Behin arrazoiketa prozesua burutu duzunean, erantzuna hurrengo formatuan eman:
+
+      <answer>erantzuna hemen</answer>
+
+      Ez azaldu zure arrazoiketa erantzunaren formatu lerroan, azken erantzuna soilik eman. Adibide bat
+      ematen bada, irteeraren/erantzunaren formatua zehazki jarraitu behar duzu adibide horretan agertzen
+      den bezala.
+
+      '
+    to: 'Arazo bat emanda, galderari pausoz pauso eta modu argi eta zehatz batean arrazoituz erantzun
+      behar diozu.
+
+      Behin arrazoiketa prozesua burutu duzunean, erantzuna hurrengo formatuan eman, erantzunaren etiketak
+      erabiliz:
+
+      <answer>erantzuna hemen</answer>
+
+      Ez azaldu zure arrazoiketa erantzunaren etiketen artean, azken erantzuna soilik eman. Adibide bat
+      ematen bada, irteeraren/erantzunaren formatua zehazki jarraitu behar duzu adibide horretan agertzen
+      den bezala.
+
+      '
+    reason: 'The phrase ''erantzunaren formatu lerroan'' is unnatural and incorrect; it translates back
+      as ''in the answer format line'', which does not match the intended meaning of ''inside the answer
+      tags''. The correct reference to the tags should reflect their delimiting role (i.e., between <answer>
+      and </answer>), not a ''line''. Additionally, ''erantzuna hemen'' inside the tags should not be
+      translated, as per instruction: ''keep the tags <answer> and </answer> exactly as written, in English,
+      unchanged; translate only the text around them, including "answer here" inside the tags''. The instruction
+      explicitly says to translate ''answer here'', so this part is correct, but the surrounding error
+      in ''erantzunaren formatu lerroan'' affects clarity and accuracy.'
+  - event: model_check
+    date: '2026-12-17'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+default: 'Arazo bat emanda, galderari pausoz pauso eta modu argi eta zehatz batean arrazoituz erantzun
+  behar diozu.
+
+  Behin arrazoiketa prozesua burutu duzunean, erantzuna hurrengo formatuan eman, erantzunaren etiketak
+  erabiliz:
+
+  <answer>erantzuna hemen</answer>
+
+  Ez azaldu zure arrazoiketa erantzunaren etiketen artean, azken erantzuna soilik eman. Adibide bat ematen
+  bada, irteeraren/erantzunaren formatua zehazki jarraitu behar duzu adibide horretan agertzen den bezala.
+
+  '

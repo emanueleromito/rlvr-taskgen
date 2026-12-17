@@ -389,9 +389,16 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict, judge: 
 def smoke_test(task: str, lang: str, n: int = 20) -> str | None:
     """Generate n items with the new file and score each gold answer; the error text, or None."""
     import reasoning_gym
-    from reasoning_gym.i18n import _read
+    from reasoning_gym.factory import DATASETS
+    from reasoning_gym.i18n import _read, load_templates
 
     _read.cache_clear()  # the file was just (re)written
+    if task not in DATASETS:  # system_prompt: no generator; the file must load
+        try:
+            load_templates(task, lang)
+        except Exception as e:
+            return f"{type(e).__name__}: {e}"
+        return None
     try:
         ds = reasoning_gym.create_dataset(task, language=lang, size=n, seed=42)
         for i in range(n):

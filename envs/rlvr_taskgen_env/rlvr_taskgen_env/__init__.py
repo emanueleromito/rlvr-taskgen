@@ -16,9 +16,9 @@ import json
 import re
 from typing import Any, Optional
 
-from reasoning_gym.utils import SYSTEM_PROMPTS, extract_answer
+from reasoning_gym.utils import extract_answer
 
-from .rows import build_rows, score
+from .rows import build_rows, prompt_for, score, system_prompt_for
 
 __all__ = ["load_environment"]
 
@@ -68,7 +68,7 @@ def load_environment(
     num_eval_examples: int = 0,
     eval_seed: Optional[int] = None,
     dataset_path: Optional[str] = None,
-    system_prompt: Optional[str] = SYSTEM_PROMPTS["default"],
+    system_prompt: Optional[str] = "auto",
     reasoning_model: bool = True,
     language_reward_weight: float = 0.0,
     language_reward_scope: str = "answer",
@@ -86,7 +86,9 @@ def load_environment(
         num_eval_examples: items per (task, language) for eval; 0 = no eval set.
         eval_seed: seed for eval items; default `seed + 10_000_000`, so it does not overlap training.
         dataset_path: jsonl from `export_jsonl.py`; when set, the generation arguments are ignored.
-        system_prompt: Reasoning Gym's English default asks for `<answer>` tags. Pass None to drop it.
+        system_prompt: "auto" (default) = the row language's translation of Reasoning Gym's system
+            prompt when its file is at `min_level` or above, else the English one; "en" = always English;
+            None = no system message; any other string = that text for every row. All ask for `<answer>` tags.
         reasoning_model: when True, an unclosed `<think>` block scores 0.
         language_reward_weight: > 0 scales the reward by LumiOpen's `language_reward` check
             (needs that package). 0 = off.
@@ -96,10 +98,15 @@ def load_environment(
     import verifiers as vf  # imported here so `rows` and the export script work without verifiers
     from datasets import Dataset
 
-    gen = dict(tasks=tasks, languages=languages, seed=seed, min_level=min_level, task_configs=task_configs)
+    gen = dict(tasks=tasks, languages=languages, seed=seed, min_level=min_level, task_configs=task_configs,
+               system_prompt=system_prompt)
 
     def build_dataset() -> Dataset:
         rows = _read_jsonl(dataset_path) if dataset_path else build_rows(n=n, **gen)
+        for r in rows:  # jsonl from an older export has no prompt column
+            if "prompt" not in r:
+                info = json.loads(r["info"]) if isinstance(r["info"], str) else r["info"]
+                r["prompt"] = prompt_for(r["question"], system_prompt_for(info["lang"], system_prompt, min_level)[0])
         return Dataset.from_list(rows)
 
     def build_eval_dataset() -> Dataset:
@@ -133,7 +140,7 @@ def load_environment(
     return vf.SingleTurnEnv(
         dataset=build_dataset,
         eval_dataset=build_eval_dataset if num_eval_examples > 0 else None,
-        system_prompt=system_prompt,
+        system_prompt=None,  # each row's `prompt` already holds its own system message
         rubric=rubric,
         **kwargs,
     )
