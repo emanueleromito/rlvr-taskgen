@@ -35,3 +35,13 @@ def test_gold_backend_scores_one(tmp_path):
     s = json.loads((tmp_path / "summary.json").read_text(encoding="utf-8"))
     assert s["items"] == 8
     assert set(s["accuracy_per_language"].values()) == {1.0}
+
+
+def test_lenient_falls_back_to_last_boxed():
+    assert ev.last_boxed(r"a \boxed{1} b \boxed{\frac{1}{2}}") == r"\frac{1}{2}"
+    assert ev.last_boxed("no box") is None and ev.last_boxed(r"\boxed{open") is None
+    r = rec("a", "en", 0.0, extracted=None)
+    r["score_lenient"] = 1.0
+    s = ev.summarize([r])
+    assert s["accuracy_per_language"] == {"en": 0.0}
+    assert s["accuracy_per_language_lenient"] == {"en": 1.0}

@@ -2,6 +2,7 @@
 
 This costs money. Nothing here runs unless you call `modal run`.
 
+    modal run rlvr_tools/modal_eval.py --check                # CPU self-check of the image, no GPU
     modal run rlvr_tools/modal_eval.py                        # all three pinned models
     modal run rlvr_tools/modal_eval.py --models qwen3-0.6b --n 10   # small pilot
     modal volume get rlvr-taskgen-eval / _local/out/modal_eval     # fetch results
@@ -46,28 +47,43 @@ volume = modal.Volume.from_name("rlvr-taskgen-eval", create_if_missing=True)
 app = modal.App("rlvr-taskgen-eval", image=image)
 
 
-@app.function(gpu=GPU, volumes={"/vol": volume}, timeout=3 * 3600)
-def evaluate(key: str, extra: list[str], use_lid: bool) -> str:
+def _run(out_dir: str, extra: list[str], use_lid: bool) -> str:
     import os
     import urllib.request
 
     os.environ["HF_HOME"] = "/vol/hf"
-    cmd = ["python", f"{REMOTE}/rlvr_tools/eval_lang_gap.py", "--model", MODELS[key],
-           "--out", f"/vol/{key}", *extra]
+    cmd = ["python", f"{REMOTE}/rlvr_tools/eval_lang_gap.py", "--out", out_dir, *extra]
     if use_lid:
         lid = Path("/vol/lid.176.bin")
         if not lid.exists():
             urllib.request.urlretrieve(LID_URL, lid)
         cmd += ["--lid", str(lid)]
     env = {**os.environ, "PYTHONPATH": f"{REMOTE}:{REMOTE}/envs/rlvr_taskgen_env"}
-    out = subprocess.run(cmd, env=env, check=True, capture_output=True, text=True).stdout
+    # output streams to the Modal log, so a failure shows its traceback
+    rc = subprocess.run(cmd, env=env).returncode
     volume.commit()
-    return out
+    if rc:
+        raise RuntimeError(f"eval_lang_gap.py exited with {rc}")
+    return (Path(out_dir) / "summary.json").read_text(encoding="utf-8")
+
+
+@app.function(gpu=GPU, volumes={"/vol": volume}, timeout=3 * 3600)
+def evaluate(key: str, extra: list[str], use_lid: bool) -> str:
+    return _run(f"/vol/{key}", ["--model", MODELS[key], *extra], use_lid)
+
+
+@app.function(volumes={"/vol": volume}, timeout=1800)
+def selftest(use_lid: bool) -> str:
+    """CPU only: gold answers, a few items, checks the image before paying for a GPU."""
+    return _run("/vol/selftest", ["--backend", "gold", "--n", "2"], use_lid)
 
 
 @app.local_entrypoint()
 def main(models: str = ",".join(MODELS), n: int = 50, seed: int = 42, tasks: str = "",
-         languages: str = "all", lid: bool = True, thinking: bool = False):
+         languages: str = "all", lid: bool = True, thinking: bool = False, check: bool = False):
+    if check:
+        print(selftest.remote(lid)[:2000])
+        return
     extra = ["--n", str(n), "--seed", str(seed), "--languages", languages]
     if tasks:
         extra += ["--tasks", tasks]
@@ -78,4 +94,4 @@ def main(models: str = ",".join(MODELS), n: int = 50, seed: int = 42, tasks: str
     if unknown:
         raise SystemExit(f"unknown model keys {unknown}; choose from {list(MODELS)}")
     for key, out in zip(keys, evaluate.starmap([(k, extra, lid) for k in keys])):
-        print(f"== {key}\n{out}")
+        print(f"== {key}\n{out[:2000]}")

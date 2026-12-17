@@ -9,7 +9,8 @@ Items come from `seed + 10_000_000` (the env's eval seed), so they never overlap
     python rlvr_tools/eval_lang_gap.py --backend gold --n 3 --languages en,it
 
 Writes `completions.jsonl` (one line per item) and `summary.json` (accuracy per task x language,
-per language, and the gap to English) under `--out`, and prints the SHA-256 of both.
+per language, and the gap to English) under `--out`, and prints the SHA-256 of both. Strict scores need the
+`<answer>` tag (what the RL reward sees); lenient scores fall back to the last `\\boxed{}`.
 """
 from __future__ import annotations
 
@@ -72,34 +73,36 @@ def lid_model(path: str | None):
         return None
     import fasttext
 
-    return fasttext.load_model(path)
+    model = fasttext.load_model(path)
+    assert lid(model, "Questa è una frase in italiano.") == "it"  # fail before any GPU work
+    return model
 
 
 def lid(model, text: str) -> str | None:
     text = " ".join(text.split())
     if model is None or not text:
         return None
-    labels, _ = model.predict(text, k=1)
-    return labels[0].replace("__label__", "")
+    # model.f.predict: FastText.predict breaks under NumPy 2 (np.array(..., copy=False))
+    (_, label), = model.f.predict(text, 1, 0.0, "strict")
+    return label.replace("__label__", "")
 
 
-def summarize(records: list[dict]) -> dict:
-    cell = defaultdict(list)
-    lid_ok = defaultdict(list)
-    fmt = defaultdict(list)
-    level = {}
-    sys_lang = {}
-    for r in records:
-        key = (r["task"], r["lang"])
-        cell[key].append(r["score"])
-        fmt[r["lang"]].append(r["extracted"] is not None)
-        level[key] = r["level"]
-        sys_lang[r["lang"]] = r["system_prompt_lang"]
-        if r["lid"] is not None:
-            lid_ok[r["lang"]].append(same_language(r["lid"], r["lang"]))
-    tasks = sorted({t for t, _ in cell})
-    langs = sorted({lang for _, lang in cell})
-    by_cell = {f"{t}/{lang}": round(mean(cell[(t, lang)]), 4) for t, lang in sorted(cell)}
+def last_boxed(text: str | None) -> str | None:
+    """Content of the last \\boxed{...} (nested braces allowed), or None."""
+    if not text:
+        return None
+    start = text.rfind("\\boxed{")
+    if start < 0:
+        return None
+    i, depth = start + len("\\boxed{"), 1
+    for j in range(i, len(text)):
+        depth += {"{": 1, "}": -1}.get(text[j], 0)
+        if depth == 0:
+            return text[i:j].strip()
+    return None
+
+
+def _per_lang_and_gap(cell: dict, tasks: list[str], langs: list[str]) -> tuple[dict, dict]:
     # per-language mean over the tasks that language has, and the English mean over the same tasks
     per_lang, gap = {}, {}
     for lang in langs:
@@ -110,15 +113,43 @@ def summarize(records: list[dict]) -> dict:
             gap[lang] = round(
                 mean(mean(cell[(t, lang)]) for t in en_ts) - mean(mean(cell[(t, "en")]) for t in en_ts), 4
             )
+    return per_lang, gap
+
+
+def summarize(records: list[dict]) -> dict:
+    cell = defaultdict(list)
+    cell_len = defaultdict(list)
+    lid_ok = defaultdict(list)
+    fmt = defaultdict(list)
+    level = {}
+    sys_lang = {}
+    for r in records:
+        key = (r["task"], r["lang"])
+        cell[key].append(r["score"])
+        cell_len[key].append(r.get("score_lenient", r["score"]))
+        fmt[r["lang"]].append(r["extracted"] is not None)
+        level[key] = r["level"]
+        sys_lang[r["lang"]] = r["system_prompt_lang"]
+        if r["lid"] is not None:
+            lid_ok[r["lang"]].append(same_language(r["lid"], r["lang"]))
+    tasks = sorted({t for t, _ in cell})
+    langs = sorted({lang for _, lang in cell})
+    by_cell = {f"{t}/{lang}": round(mean(cell[(t, lang)]), 4) for t, lang in sorted(cell)}
+    per_lang, gap = _per_lang_and_gap(cell, tasks, langs)
+    per_lang_l, gap_l = _per_lang_and_gap(cell_len, tasks, langs)
     return {
         "items": len(records),
         "tasks": tasks,
         "accuracy_per_language": per_lang,
         "gap_to_english": gap,
+        # lenient: falls back to the last \boxed{} when there is no <answer> tag
+        "accuracy_per_language_lenient": per_lang_l,
+        "gap_to_english_lenient": gap_l,
         "answer_tag_rate": {lang: round(mean(v), 4) for lang, v in sorted(fmt.items())},
         "answer_language_match": {lang: round(mean(v), 4) for lang, v in sorted(lid_ok.items())},
         "system_prompt_lang": dict(sorted(sys_lang.items())),
         "accuracy_per_cell": by_cell,
+        "accuracy_per_cell_lenient": {f"{t}/{lang}": round(mean(cell_len[(t, lang)]), 4) for t, lang in sorted(cell_len)},
         "level_per_cell": {f"{t}/{lang}": lv for (t, lang), lv in sorted(level.items())},
     }
 
@@ -146,8 +177,12 @@ def main(argv=None) -> int:
     sp = None if a.system_prompt == "none" else a.system_prompt
     rows = build_rows(a.tasks, a.languages, n=a.n, seed=a.seed + EVAL_OFFSET, min_level=a.min_level,
                       shuffle=False, system_prompt=sp)
-    texts = generate_gold(rows) if a.backend == "gold" else generate_vllm([r["prompt"] for r in rows], a)
     lm = lid_model(a.lid)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    texts = generate_gold(rows) if a.backend == "gold" else generate_vllm([r["prompt"] for r in rows], a)
+    # raw generations first, so a crash below does not lose GPU work
+    (out / "generations.json").write_text(json.dumps(texts, ensure_ascii=False), encoding="utf-8")
 
     records = []
     for r, text in zip(rows, texts):
@@ -155,17 +190,18 @@ def main(argv=None) -> int:
         final = final_answer(text, reasoning_model=a.thinking)
         extracted = extract_answer(final) if final is not None else None
         outside = final.replace(extracted, " ") if final and extracted else (final or "")
+        lenient = extracted if extracted is not None else last_boxed(final)
+        strict = score(extracted, info) if extracted is not None else 0.0
         records.append({
             "task": info["task"], "lang": info["lang"], "idx": info["idx"], "level": info["level"],
             "system_prompt_lang": info["system_prompt_lang"],
             "completion": text, "extracted": extracted,
-            "score": score(extracted, info) if extracted is not None else 0.0,
+            "score": strict, "extracted_lenient": lenient,
+            "score_lenient": strict if extracted is not None else (score(lenient, info) if lenient else 0.0),
             # language of the visible text around the answer (task answers are often just numbers)
             "lid": lid(lm, outside.replace("<answer>", " ").replace("</answer>", " ")),
         })
 
-    out = Path(a.out)
-    out.mkdir(parents=True, exist_ok=True)
     comp = out / "completions.jsonl"
     with open(comp, "w", encoding="utf-8", newline="\n") as f:
         for rec in records:
@@ -173,7 +209,8 @@ def main(argv=None) -> int:
     summary = {"args": {k: v for k, v in vars(a).items() if k != "out"}, **summarize(records)}
     summ = out / "summary.json"
     summ.write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"items={len(records)} mean_accuracy={mean(x['score'] for x in records):.4f}")
+    print(f"items={len(records)} mean_accuracy={mean(x['score'] for x in records):.4f} "
+          f"lenient={mean(x['score_lenient'] for x in records):.4f}")
     print(f"completions_sha256={sha256(comp)}")
     print(f"summary_sha256={sha256(summ)}")
     return 0
