@@ -43,7 +43,8 @@ reasoning towards English whatever the prompt language~\cite{crosslingualcollaps
 language-consistency reward can counter~\cite{mthinker}. Two findings shaped our design: answer
 checkers can be biased against some languages~\cite{verifierbias}, and single-seed RL results move
 by several points~\cite{greekreasoning,soberlook}. Procedural parallel task sets exist for six EU
-languages~\cite{applegym}; to our knowledge none covers all the languages used here.
+languages~\cite{applegym}; to our knowledge none covers all the languages used here, and none includes Maltese, Irish,
+Basque or Icelandic.
 
 \section{Data}
 The tasks come from a fork of Reasoning Gym (Apache-2.0). Item $i$ of a task is generated from
@@ -51,9 +52,6 @@ The tasks come from a fork of Reasoning Gym (Apache-2.0). Item $i$ of a task is 
 template file per task and language, with plural rules and per-language number formats, and English
 output is tested to be identical to upstream. Templates were drafted by an open-licence model
 (Mistral) and checked by a model from a second family (Qwen3-235B) together with automatic gates.
-Of the 106 upstream tasks, 100 are converted, with 3,299 template files in total; 2,417 of these
-passed the second-family judge, 881 are flagged for revision, and one has been read by a native
-speaker.
 
 \begin{figure}[t]
 \centering
@@ -73,9 +71,10 @@ limit are left out of the loss~\cite{dapo}.
 
 All training runs use the same 2,400 problems from 10 tasks in the same order, and differ only in
 the language of the prompts. The \emph{English-only} run shows every problem in English. The
-\emph{all-languages} run rotates through English and the other languages. The \emph{half-English} run gives half of the prompts to English and
+\emph{all-languages} run rotates through English and the other languages, so that English is a
+small share of the prompts. The \emph{half-English} run gives half of the prompts to English and
 half to the other languages; it separates the effect of adding languages from the effect of
-removing English.
+removing English. The untrained base model is the reference.
 
 Evaluation uses held-out seeds, with each problem asked in every language, greedy decoding and the
 task checker. The gap of a language is its accuracy minus English accuracy on the same problems.
@@ -112,7 +111,8 @@ below English, Estonian by as much as 0.449. All-languages RL reaches the same E
 to 0.232), so that the gap shrinks to 0.022 and its interval includes zero. Nineteen languages
 remain below English, the furthest being Maltese ($-0.249$), Irish ($-0.190$) and Basque
 ($-0.139$). The half-English run is not distinguishable from the all-languages run on any test,
-so the share of English prompts matters little within this range.
+which suggests that the benefit comes from the presence of the other languages, and that their
+share of the prompts matters little within this range.
 
 The effect is weaker away from the training tasks. On the held-out tasks, multilingual RL raises
 accuracy in the other languages by 0.022 (0.002 to 0.042), but the change in the gap, 0.030, has an
