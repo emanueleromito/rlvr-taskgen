@@ -2,8 +2,8 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "rlvr_tools"))
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "code"))
 sys.path.insert(0, str(ROOT / "envs" / "rlvr_taskgen_env"))
 
 import eval_lang_gap as ev  # noqa: E402

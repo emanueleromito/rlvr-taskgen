@@ -2,9 +2,9 @@
 
 This costs money. Nothing here runs unless you call `modal run`.
 
-    modal run rlvr_tools/modal_eval.py --check                # CPU self-check of the image, no GPU
-    modal run rlvr_tools/modal_eval.py                        # all three pinned models
-    modal run rlvr_tools/modal_eval.py --models qwen3-0.6b --n 10   # small pilot
+    modal run experiments/multilingual-rl/code/modal_eval.py --check                # CPU self-check of the image, no GPU
+    modal run experiments/multilingual-rl/code/modal_eval.py                        # all three pinned models
+    modal run experiments/multilingual-rl/code/modal_eval.py --models qwen3-0.6b --n 10   # small pilot
     modal volume get rlvr-taskgen-eval / _local/out/modal_eval     # fetch results
 
 Use `modal run --detach` for long runs: without it, the job stops when the local command
@@ -26,7 +26,7 @@ from pathlib import Path
 
 import modal
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 REMOTE = "/root/rlvr-taskgen"
 
 # Verify before a run: latest on PyPI when written (2026-12-17). Not tested on Modal yet.
@@ -56,7 +56,7 @@ def _run(out_dir: str, extra: list[str], use_lid: bool) -> str:
     import urllib.request
 
     os.environ["HF_HOME"] = "/vol/hf"
-    cmd = ["python", f"{REMOTE}/rlvr_tools/eval_lang_gap.py", "--out", out_dir, *extra]
+    cmd = ["python", f"{REMOTE}/experiments/multilingual-rl/code/eval_lang_gap.py", "--out", out_dir, *extra]
     if use_lid:
         lid = Path("/vol/lid.176.bin")
         if not lid.exists():

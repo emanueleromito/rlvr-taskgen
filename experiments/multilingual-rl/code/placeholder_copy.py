@@ -4,7 +4,7 @@ Reads completions.jsonl from eval_lang_gap.py. The placeholder per language is t
 <answer> and </answer> in that language's system prompt template. A completion counts as a copy
 when its answer tag (or, if there is none, its text after </think>) contains the placeholder.
 
-    python rlvr_tools/placeholder_copy.py _local/out/modal_eval/think_0.6b/completions.jsonl
+    python experiments/multilingual-rl/code/placeholder_copy.py _local/out/modal_eval/think_0.6b/completions.jsonl
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 TEMPLATES = ROOT / "reasoning_gym" / "i18n" / "templates" / "system_prompt"
 ENGLISH = "answer here"
 

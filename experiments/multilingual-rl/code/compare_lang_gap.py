@@ -1,6 +1,6 @@
 """Compare eval_lang_gap.py summaries of several models in one table (markdown).
 
-    python rlvr_tools/compare_lang_gap.py qwen3-0.6b=_local/out/modal_eval/think_0.6b \
+    python experiments/multilingual-rl/code/compare_lang_gap.py qwen3-0.6b=_local/out/modal_eval/think_0.6b \
         qwen3-1.7b=_local/out/modal_eval/think_1.7b qwen3-4b=_local/out/modal_eval/think_4b
 
 Each directory needs summary.json; placeholder_copy.txt (from placeholder_copy.py) is used when present.

@@ -4,9 +4,9 @@ Item `idx` is the same problem in every language, so a drop from English is the 
 Items come from `seed + 10_000_000` (the env's eval seed), so they never overlap training rows.
 
     # GPU (vLLM); the model must be pinned
-    python rlvr_tools/eval_lang_gap.py --model Qwen/Qwen3-1.7B@70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+    python experiments/multilingual-rl/code/eval_lang_gap.py --model Qwen/Qwen3-1.7B@70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
     # CPU self-check: answers with the gold answer, every score must be 1
-    python rlvr_tools/eval_lang_gap.py --backend gold --n 3 --languages en,it
+    python experiments/multilingual-rl/code/eval_lang_gap.py --backend gold --n 3 --languages en,it
 
 Writes `completions.jsonl` (one line per item) and `summary.json` (accuracy per task x language,
 per language, and the gap to English) under `--out`, and prints the SHA-256 of both. Strict scores need the
@@ -23,7 +23,7 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import mean, median
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "envs" / "rlvr_taskgen_env"))
 
 from reasoning_gym.utils import extract_answer  # noqa: E402
@@ -81,7 +81,7 @@ def generate_vllm(rows: list[dict], a, out: Path) -> tuple[list[str], list[int]]
                 from vllm import LLM, SamplingParams
 
                 name, _, rev = a.model.partition("@")
-                llm = LLM(model=name, revision=rev, seed=a.seed, max_model_len=a.max_model_len)
+                llm = LLM(model=name, revision=rev or None, seed=a.seed, max_model_len=a.max_model_len)
                 sp = SamplingParams(temperature=a.temperature, top_p=a.top_p, top_k=a.top_k,
                                     max_tokens=a.max_tokens, seed=a.seed)
             outs = llm.chat(prompts, sp, chat_template_kwargs={"enable_thinking": a.thinking})
@@ -209,7 +209,6 @@ def summarize(records: list[dict]) -> dict:
         "total_output_tokens": sum(sum(v) for v in ntok.values()),
         "answer_language_match": {lang: round(mean(v), 4) for lang, v in sorted(lid_ok.items())},
         "think_language_match": {lang: round(mean(v), 4) for lang, v in sorted(think_ok.items())},
-        "think_language_match": {lang: round(mean(v), 4) for lang, v in sorted(think_ok.items())},
         "system_prompt_lang": dict(sorted(sys_lang.items())),
         "accuracy_per_cell": by_cell,
         "accuracy_per_cell_lenient": {f"{t}/{lang}": round(mean(cell_len[(t, lang)]), 4) for t, lang in sorted(cell_len)},
@@ -219,7 +218,7 @@ def summarize(records: list[dict]) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--model", help="<hf-repo>@<commit sha> (pinned); needed for --backend vllm")
+    ap.add_argument("--model", help="<hf-repo>@<commit sha> (pinned) or a local model dir; needed for --backend vllm")
     ap.add_argument("--backend", choices=["vllm", "gold"], default="vllm")
     ap.add_argument("--tasks", default=",".join(DEFAULT_TASKS))
     ap.add_argument("--languages", default="all")
@@ -237,8 +236,8 @@ def main(argv=None) -> int:
     ap.add_argument("--lid", help="path to fastText lid.176.bin (CC BY-SA 3.0); off when not given")
     ap.add_argument("--out", default=str(ROOT / "_local" / "out" / "eval"))
     a = ap.parse_args(argv)
-    if a.backend == "vllm" and (not a.model or "@" not in a.model):
-        ap.error("--model must be <hf-repo>@<commit sha>")
+    if a.backend == "vllm" and (not a.model or ("@" not in a.model and not Path(a.model).is_dir())):
+        ap.error("--model must be <hf-repo>@<commit sha> or a local model dir (e.g. a trained checkpoint)")
 
     sp = None if a.system_prompt == "none" else a.system_prompt
     rows = build_rows(a.tasks, a.languages, n=a.n, seed=a.seed + EVAL_OFFSET, min_level=a.min_level,

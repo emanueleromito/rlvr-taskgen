@@ -1,0 +1,89 @@
+% Draft. Anything marked \todo{} is not measured yet. Every other number comes from the
+% scripts in ../code (seed 42; each prints a SHA-256 of its output).
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort]{natbib}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\setlength{\parskip}{2pt}
+
+\title{\vspace{-1.2cm}Parallel Multilingual RL Tasks for the 35 EU Release Languages:\\
+Does RL on All Languages Close the Language Gap?}
+\author{\todo{authors}}
+\date{\vspace{-0.8cm}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend Reasoning Gym~\citep{reasoninggym} to the 35 EU release languages of OpenEuroLLM. Each
+task renders the same problem from the same seed in every language and keeps its code checker, so
+training runs can differ in language and in nothing else. We use this to compare RL on English
+prompts only with RL on the same problems spread over all languages, and measure how far each
+language ends up from English. \todo{results.}
+\end{abstract}
+
+\section{Introduction}
+RL with verifiable rewards needs tasks whose answers a program can check, and almost all such tasks
+are in English. For a model meant to serve 35 European languages this carries a risk: the RL stage
+may improve reasoning in English while smaller languages fall behind. Existing multilingual RL data
+is mostly machine-translated maths~\citep{mathtransfer,crosslingualcollapse,macereason} or covers
+a few large languages~\citep{applegym}. We build procedural tasks in which the same seed gives the
+same problem in every language, and use them to ask whether putting all 35 languages into RL closes
+the gap to English, and what it costs English.
+
+\section{Related work}
+English-only RL transfers to other languages, though unevenly~\citep{grpobeyondenglish,mathtransfer},
+and mixing parallel languages helps at a fixed training budget~\citep{mathtransfer}. RL also pulls
+reasoning towards English whatever the prompt language~\citep{crosslingualcollapse}, which a
+language-consistency reward can counter~\citep{mthinker}. Two findings shaped our design: answer
+checkers can be biased against some languages~\citep{verifierbias}, and single-seed RL results move
+by several points~\citep{greekreasoning,soberlook}. Procedural parallel task sets exist for six EU
+languages~\citep{applegym}; to our knowledge none covers all 35, and none includes Maltese, Irish,
+Basque or Icelandic.
+
+\section{Data}
+The tasks come from a fork of Reasoning Gym (Apache-2.0). Item $i$ of a task is generated from
+\texttt{Random(seed+$i$)} in every language, and only the wording changes. The wording lives in one
+template file per task and language, with plural rules and per-language number formats, and English
+output is tested to be identical to upstream. Templates were drafted by an open-licence model
+(Mistral) and checked by a model from a second family (Qwen3-235B) together with automatic gates.
+Most languages have not yet been read by a native speaker.
+\todo{task and language counts from the export script.}
+
+\section{Setup}
+The model is Qwen3-0.6B-Base~\citep{qwen3} at a pinned revision, trained with GRPO in TRL for 200
+steps with 8 prompts and 8 generations per step, a learning rate of $2\cdot10^{-6}$, no KL term, a
+token-level loss~\citep{dapo} and at most 512 new tokens. The reward is the task's checker applied
+to the \texttt{<answer>} tag, plus 0.1 for a well-formed reply.
+
+All training runs use the same 2,400 problems from 10 tasks in the same order, and differ only in
+the language of the prompts. The \emph{English-only} run shows every problem in English. The
+\emph{all-languages} run rotates through English and the other languages, so that English is a
+small share of the prompts. The \emph{half-English} run gives half of the prompts to English and
+half to the other languages; it separates the effect of adding languages from the effect of
+removing English. The untrained base model is the reference. Five languages are left out of all
+training to test transfer to languages never seen in RL. \todo{choose the five.}
+
+Evaluation uses held-out seeds, with each problem asked in every language, greedy decoding and the
+task checker. The gap of a language is its accuracy minus English accuracy on the same problems.
+We evaluate on 30 problems per trained task, on 10 tasks not used in training, and on
+GSM8K-X~\citep{gsm8kx}. Each run is repeated with three seeds, and confidence intervals come from a
+paired bootstrap over problems~\citep{errorbars}. Since answer checkers can be biased by
+language~\citep{verifierbias}, and RL under a format reward can collapse to answers without
+reasoning~\citep{answeronly}, we also report the checker's false-negative rate and the reply
+length per language.
+
+\section{Results}
+\todo{table: English accuracy, mean gap to English and number of languages behind, per run, with
+confidence intervals; figure: gap per language.}
+
+\section{Limitations}
+The study uses one small model family rather than the target model, and procedural tasks only. The
+wording of most languages has not been reviewed by native speakers.
+
+{\small\bibliographystyle{plainnat}\bibliography{refs}}
+\end{document}
