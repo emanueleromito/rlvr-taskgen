@@ -8,6 +8,8 @@ This costs money. Nothing here runs unless you call `modal run`.
     modal run --detach experiments/multilingual-rl/code/modal_train.py --arm half --train-seed 1 --tag -s1   # half English
     modal volume get rlvr-taskgen-eval /train-<arm><tag> _local/out/modal_train
 
+Add `--spawn` to start a run and return at once (to start several runs side by side).
+
 `--seed` fixes the training problems (shared by every arm and training seed) and the eval items
 (seed + 10_000_000). Each run writes to the volume under train-<arm><tag>/: train_rows.jsonl,
 rewards.jsonl, log_history.json, times.json and one directory per eval (completions.jsonl, summary.json):
@@ -100,7 +102,7 @@ def run(arm: str, train_args: list[str], evals: dict[str, list[str]], tag: str) 
 @app.local_entrypoint()
 def main(arm: str, steps: int = 200, n_items: int = 240, seed: int = 42, train_seed: int = 42,
          min_reasoning_chars: int = 0, mask_truncated: bool = False, eval_n: int = 30, heldout_n: int = 30, gsm_n: int = 250,
-         max_tokens: int = 1024, tag: str = ""):
+         max_tokens: int = 1024, tag: str = "", spawn: bool = False):
     if arm not in ("none", "en", "multi", "half"):
         raise SystemExit("--arm must be none, en, multi or half")
     train_args = ["--max-steps", str(steps), "--n-items", str(n_items), "--seed", str(seed),
@@ -115,4 +117,7 @@ def main(arm: str, steps: int = 200, n_items: int = 240, seed: int = 42, train_s
         evals["eval_heldout"] = ["--n", str(heldout_n), "--languages", "all", "--tasks", "heldout", *common]
     if gsm_n:
         evals["eval_gsm8kx"] = ["--n", str(gsm_n), *common]
-    print(run.remote(arm, train_args, evals, tag))
+    if spawn:  # return at once; with --detach the run goes on without this process
+        print("spawned", run.spawn(arm, train_args, evals, tag).object_id)
+    else:
+        print(run.remote(arm, train_args, evals, tag))
