@@ -63,10 +63,14 @@ Updated 2026-12-17. Counts come from `rlvr_tools/wording_status.py`.
    - The language-gap eval has run on Qwen3 0.6B/1.7B/4B in thinking mode.
      The gap is large at 0.6B, small at 1.7B and almost gone at 4B; not yet run on Prelude.
      Only 5 items per task and language, so gaps under about 0.1 are noise.
-   - A one-seed GRPO pilot on Qwen3-0.6B-Base (same problems; English only vs all languages) is in
-     `experiments/multilingual-rl/`. In it the all-languages run stopped reasoning and saw far less English.
-     The code for the full comparison is ready and not yet run: a half-English run, 3 training seeds,
-     10 tasks not used in training, GSM8K-X, and a paired bootstrap over problems and seeds.
+   - A GRPO comparison on Qwen3-0.6B-Base (same problems; English only, all languages, half English;
+     two runs each) is in `experiments/multilingual-rl/`, with a report draft in `report/`.
+     On the trained tasks English-only RL leaves the other languages 0.20 behind English and
+     all-languages RL 0.02 behind, with the same English accuracy. On held-out tasks the gap does
+     not change measurably. On GSM8K-X the other languages gain 0.14 and English does not drop.
+   - Open in that experiment: the two runs per kind share the sampler seed (TRL starts vLLM with a
+     fixed seed), so they are not independent; after multilingual RL the model reasons in English
+     on almost every non-English prompt; the report has never been compiled (no LaTeX here).
 7. **Upstream English data with no recorded licence**: `words3to10.txt`, `words.csv`,
    `anagrams.jsonl`.
 8. **Number answers.** Not decided: should the scorer accept the Unicode minus sign and no-break spaces?
