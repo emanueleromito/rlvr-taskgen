@@ -63,3 +63,22 @@ def test_held_out_tasks_are_not_trained_on():
     from eval_lang_gap import DEFAULT_TASKS, HELD_OUT_TASKS
 
     assert not set(DEFAULT_TASKS) & set(HELD_OUT_TASKS) and len(set(HELD_OUT_TASKS)) == 10
+
+
+def test_bare_answer_earns_nothing_when_reasoning_is_required(tmp_path):
+    import json
+
+    from train_grpo import make_reward_func, reasoning_stats
+
+    r = arm_rows("en", TASKS, 2, 42)[0]
+    info = json.dumps(r["info"])
+    bare = f"<answer>{r['answer']}</answer>"
+    worked = f"Step by step, adding the numbers one at a time gives the total. <answer>{r['answer']}</answer>"
+    plain = make_reward_func(tmp_path / "a.jsonl", format_reward=0.1)
+    gated = make_reward_func(tmp_path / "b.jsonl", format_reward=0.1, min_reasoning_chars=50)
+    assert plain([""] * 2, [bare, worked], [info] * 2) == [1.1, 1.1]
+    assert gated([""] * 2, [bare, worked], [info] * 2) == [0.0, 1.1]
+    log = [json.loads(x) for x in (tmp_path / "b.jsonl").read_text(encoding="utf-8").splitlines()]
+    # the ungated score stays in the log, next to what was paid
+    assert [(x["reward"], x["paid"]) for x in log] == [(1.0, 0.0), (1.0, 1.1)]
+    assert reasoning_stats("la la la la <answer>1</answer>") == (8, 0.25)

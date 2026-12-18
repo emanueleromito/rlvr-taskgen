@@ -58,7 +58,10 @@ Most languages have not yet been read by a native speaker.
 The model is Qwen3-0.6B-Base~\citep{qwen3} at a pinned revision, trained with GRPO in TRL for 200
 steps with 8 prompts and 8 generations per step, a learning rate of $2\cdot10^{-6}$, no KL term, a
 token-level loss~\citep{dapo} and at most 512 new tokens. The reward is the task's checker applied
-to the \texttt{<answer>} tag, plus 0.1 for a well-formed reply.
+to the \texttt{<answer>} tag, plus 0.1 for a well-formed reply. A reply earns this reward only if
+at least 50 non-space characters of working come before the tag, because in a pilot without this
+condition the model stopped reasoning and wrote the bare answer. Replies cut off at the token
+limit are left out of the loss~\citep{dapo}.
 
 All training runs use the same 2,400 problems from 10 tasks in the same order, and differ only in
 the language of the prompts. The \emph{English-only} run shows every problem in English. The

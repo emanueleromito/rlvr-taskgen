@@ -20,9 +20,11 @@ Training items come from `--seed` (42); the eval uses `seed + 10_000_000`, so th
 The reward is the task's own `score_answer` on the `<answer>` tag (0 without the tag), as in the env,
 plus `--format-reward` (0.1) when the reply has exactly one `<answer>...</answer>` and was not cut off:
 a pre-trained-only model rarely uses the tag or stops (measured: 13% tag rate), so without it almost every
-group scores 0 and GRPO gets no signal. With `--min-reasoning-chars N` the bonus also needs N non-space
-characters before the tag, so a bare answer earns no bonus. Every arm gets the same reward; the eval
-scores the task only.
+group scores 0 and GRPO gets no signal. With `--min-reasoning-chars N` a reply with fewer than N
+non-space characters before the tag earns nothing, neither score nor bonus: otherwise a bare answer is
+paid in full and the policy can drop its reasoning. `--mask-truncated` keeps replies cut off at the
+length limit out of the loss (DAPO, arXiv 2503.14476), so long reasoning is not pushed down for being
+cut. Every arm gets the same reward; the eval scores the task only.
 Writes `train_rows.jsonl` (prompt order), `rewards.jsonl` (every reward with task and language),
 `log_history.json` and the trained model under `--out`, and prints SHA-256s.
 """
@@ -87,7 +89,15 @@ def format_ok(text: str, ids, max_len: int, min_reasoning_chars: int = 0) -> boo
         and len("".join(text[:text.index("<answer>")].split())) >= min_reasoning_chars
 
 
+def reasoning_stats(text: str) -> tuple[int, float]:
+    """Non-space characters before <answer>, and the share of distinct words there (low = repeated filler)."""
+    words = text.split("<answer>")[0].split()
+    return sum(len(w) for w in words), (len(set(words)) / len(words) if words else 0.0)
+
+
 def make_reward_func(log_path: Path, format_reward: float = 0.0, max_len: int = 512, min_reasoning_chars: int = 0):
+    """Task score plus a format bonus. With `min_reasoning_chars` > 0 neither is paid to a reply with less
+    text than that before <answer>. The log keeps the ungated score next to what was paid."""
     log = open(log_path, "a", encoding="utf-8", newline="\n")
     calls = {"n": 0}
 
@@ -100,10 +110,13 @@ def make_reward_func(log_path: Path, format_reward: float = 0.0, max_len: int = 
             text = completion_text(c)
             r = reward_for(text, info)
             fmt = format_ok(text, ids, max_len, min_reasoning_chars)
-            out.append(r + (format_reward if fmt else 0.0))
+            chars, distinct = reasoning_stats(text)
+            paid = (r if chars >= min_reasoning_chars else 0.0) + (format_reward if fmt else 0.0)
+            out.append(paid)
             log.write(json.dumps({"call": calls["n"], "task": info["task"], "lang": info["lang"],
-                                  "idx": info["idx"], "reward": r, "format": fmt,
-                                  "tokens": None if ids is None else len(ids)}) + "\n")
+                                  "idx": info["idx"], "reward": r, "paid": paid, "format": fmt,
+                                  "tokens": None if ids is None else len(ids),
+                                  "reasoning_chars": chars, "reasoning_distinct": round(distinct, 3)}) + "\n")
         log.flush()
         return out
 
@@ -145,7 +158,9 @@ def main(argv=None) -> int:
     ap.add_argument("--prompts-per-step", type=int, default=8)
     ap.add_argument("--format-reward", type=float, default=0.1)
     ap.add_argument("--min-reasoning-chars", type=int, default=0,
-                    help="the format bonus also needs this many non-space characters before <answer>")
+                    help="pay score and bonus only with this many non-space characters before <answer>")
+    ap.add_argument("--mask-truncated", action="store_true",
+                    help="leave replies cut off at the length limit out of the loss")
     ap.add_argument("--micro-batch", type=int, default=8, help="completions per forward pass")
     ap.add_argument("--max-completion-length", type=int, default=512)
     ap.add_argument("--vllm-gpu-memory", type=float, default=0.3)
@@ -185,6 +200,7 @@ def main(argv=None) -> int:
         num_generations=a.num_generations,
         max_completion_length=a.max_completion_length,
         temperature=1.0,
+        mask_truncated_completions=a.mask_truncated,
         shuffle_dataset=False,  # keep the shared problem order
         chat_template_kwargs={"enable_thinking": False},  # same prompt format as the eval
         use_vllm=True,
