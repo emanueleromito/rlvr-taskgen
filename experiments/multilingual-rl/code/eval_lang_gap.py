@@ -37,6 +37,11 @@ DEFAULT_TASKS = [
     "chain_sum", "products", "gcd", "prime_factorization", "fraction_simplification",
     "simple_equations", "time_intervals", "maze", "spiral_matrix", "isomorphic_strings",
 ]
+# Not used in training, same coverage rule, also chosen before any model was run on them.
+HELD_OUT_TASKS = [
+    "lcm", "count_primes", "number_filtering", "polynomial_multiplication", "advanced_geometry",
+    "binary_matrix", "rotate_matrix", "largest_island", "palindrome_generation", "string_insertion",
+]
 # fastText labels that count as the same language (it cannot tell these apart reliably)
 LID_GROUPS = [{"nb", "nn", "no"}, {"bs", "hr", "sr", "sh"}]
 
@@ -220,7 +225,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", help="<hf-repo>@<commit sha> (pinned) or a local model dir; needed for --backend vllm")
     ap.add_argument("--backend", choices=["vllm", "gold"], default="vllm")
-    ap.add_argument("--tasks", default=",".join(DEFAULT_TASKS))
+    ap.add_argument("--tasks", default=",".join(DEFAULT_TASKS), help="comma list, or `heldout` for HELD_OUT_TASKS")
     ap.add_argument("--languages", default="all")
     ap.add_argument("--n", type=int, default=50, help="items per (task, language)")
     ap.add_argument("--seed", type=int, default=42, help="items use seed + 10_000_000")
@@ -239,6 +244,8 @@ def main(argv=None) -> int:
     if a.backend == "vllm" and (not a.model or ("@" not in a.model and not Path(a.model).is_dir())):
         ap.error("--model must be <hf-repo>@<commit sha> or a local model dir (e.g. a trained checkpoint)")
 
+    if a.tasks == "heldout":
+        a.tasks = ",".join(HELD_OUT_TASKS)
     sp = None if a.system_prompt == "none" else a.system_prompt
     rows = build_rows(a.tasks, a.languages, n=a.n, seed=a.seed + EVAL_OFFSET, min_level=a.min_level,
                       shuffle=False, system_prompt=sp)

@@ -1,28 +1,33 @@
-"""Report part 2 on Modal: GRPO English-only vs English + all languages, then the language-gap eval.
+"""GRPO on Modal with the same problems in different languages, then the evals.
 
 This costs money. Nothing here runs unless you call `modal run`.
 
-    modal run --detach experiments/multilingual-rl/code/modal_train.py --arm multi --steps 20 --eval-n 1 --tag -timing  # timed test
-    modal run --detach experiments/multilingual-rl/code/modal_train.py --arm none     # arm A: the base model, no RL
-    modal run --detach experiments/multilingual-rl/code/modal_train.py --arm en       # arm B
-    modal run --detach experiments/multilingual-rl/code/modal_train.py --arm multi    # arm C
+    modal run --detach experiments/multilingual-rl/code/modal_train.py --arm none                          # base model, no RL
+    modal run --detach experiments/multilingual-rl/code/modal_train.py --arm en --train-seed 1 --tag -s1   # English only
+    modal run --detach experiments/multilingual-rl/code/modal_train.py --arm multi --train-seed 1 --tag -s1  # all languages
+    modal run --detach experiments/multilingual-rl/code/modal_train.py --arm half --train-seed 1 --tag -s1   # half English
     modal volume get rlvr-taskgen-eval /train-<arm><tag> _local/out/modal_train
 
-Each arm writes to the volume under train-<arm><tag>/: train_rows.jsonl, rewards.jsonl,
-log_history.json, model/ (not fetched by default) and eval/ (completions.jsonl, summary.json).
-The eval is non-thinking, greedy, on held-out items (seed + 10_000_000), same as part 1 otherwise.
+`--seed` fixes the training problems (shared by every arm and training seed) and the eval items
+(seed + 10_000_000). Each run writes to the volume under train-<arm><tag>/: train_rows.jsonl,
+rewards.jsonl, log_history.json, times.json and one directory per eval (completions.jsonl, summary.json):
+eval/ (the trained tasks), eval_heldout/ (ten tasks not trained on) and eval_gsm8kx/ (eval_gsm8kx.py).
+Evals are non-thinking and greedy. Set an eval's size to 0 to skip it. Weights are deleted after the evals.
 """
 
 from __future__ import annotations
 
+import json
+import shutil
 import subprocess
 import time
 from pathlib import Path
 
 import modal
 
-ROOT = Path(__file__).resolve().parents[3]
 REMOTE = "/root/rlvr-taskgen"
+_parents = Path(__file__).resolve().parents
+ROOT = _parents[3] if len(_parents) > 3 else Path(REMOTE)  # in the container this file sits in /root
 
 VLLM_VERSION = "0.35.0"  # trl 1.20.0 needs vllm>=0.23,<0.36
 TRL_VERSION = "1.20.0"
@@ -55,7 +60,7 @@ def _sh(cmd: list[str], env: dict) -> None:
 
 
 @app.function(gpu=GPU, volumes={"/vol": volume}, timeout=6 * 3600)
-def run(arm: str, train_args: list[str], eval_args: list[str], tag: str) -> str:
+def run(arm: str, train_args: list[str], evals: dict[str, list[str]], tag: str) -> str:
     import os
     import urllib.request
 
@@ -63,6 +68,7 @@ def run(arm: str, train_args: list[str], eval_args: list[str], tag: str) -> str:
 
     os.environ["HF_HOME"] = "/vol/hf"
     env = {**os.environ, "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True", "PYTHONPATH": f"{REMOTE}:{REMOTE}/envs/rlvr_taskgen_env"}
+    code = f"{REMOTE}/experiments/multilingual-rl/code"
     base = snapshot_download(BASE[0], revision=BASE[1])
     out = Path(f"/vol/train-{arm}{tag}")
     out.mkdir(parents=True, exist_ok=True)
@@ -70,29 +76,41 @@ def run(arm: str, train_args: list[str], eval_args: list[str], tag: str) -> str:
     model = base
     if arm != "none":
         t0 = time.time()
-        _sh(["python", f"{REMOTE}/experiments/multilingual-rl/code/train_grpo.py", "--model", base, "--arm", arm,
-             "--out", str(out), *train_args], env)
+        _sh(["python", f"{code}/train_grpo.py", "--model", base, "--arm", arm, "--out", str(out), *train_args], env)
         times["train_s"] = round(time.time() - t0)
         model = str(out / "model")
-    if eval_args:
-        lid = Path("/vol/lid.176.bin")
-        if not lid.exists():
-            urllib.request.urlretrieve(LID_URL, lid)
+    lid = Path("/vol/lid.176.bin")
+    if evals and not lid.exists():
+        urllib.request.urlretrieve(LID_URL, lid)
+    for name, args in evals.items():
         t0 = time.time()
-        _sh(["python", f"{REMOTE}/experiments/multilingual-rl/code/eval_lang_gap.py", "--model", model, "--out", str(out / "eval"),
-             "--lid", str(lid), *eval_args], env)
-        times["eval_s"] = round(time.time() - t0)
-    (out / "times.json").write_text(str(times) + "\n")
+        if name == "eval_gsm8kx":
+            cmd = ["python", f"{code}/eval_gsm8kx.py", "--data", "/vol/gsm8kx"]
+        else:
+            cmd = ["python", f"{code}/eval_lang_gap.py", "--lid", str(lid)]
+        _sh([*cmd, "--model", model, "--out", str(out / name), *args], env)
+        times[f"{name}_s"] = round(time.time() - t0)
+    (out / "times.json").write_text(json.dumps(times) + "\n")
+    if arm != "none":
+        shutil.rmtree(out / "model")  # the evals are done; weights are not kept
     volume.commit()
     return f"{arm}{tag}: {times}"
 
 
 @app.local_entrypoint()
-def main(arm: str, steps: int = 300, n_items: int = 240, eval_n: int = 10, seed: int = 42,
+def main(arm: str, steps: int = 200, n_items: int = 240, seed: int = 42, train_seed: int = 42,
+         min_reasoning_chars: int = 0, eval_n: int = 30, heldout_n: int = 30, gsm_n: int = 250,
          max_tokens: int = 1024, tag: str = ""):
-    if arm not in ("none", "en", "multi"):
-        raise SystemExit("--arm must be none, en or multi")
-    train_args = ["--max-steps", str(steps), "--n-items", str(n_items), "--seed", str(seed)]
-    eval_args = (["--n", str(eval_n), "--seed", str(seed), "--languages", "all", "--max-tokens", str(max_tokens)]
-                 if eval_n else [])
-    print(run.remote(arm, train_args, eval_args, tag))
+    if arm not in ("none", "en", "multi", "half"):
+        raise SystemExit("--arm must be none, en, multi or half")
+    train_args = ["--max-steps", str(steps), "--n-items", str(n_items), "--seed", str(seed),
+                  "--train-seed", str(train_seed), "--min-reasoning-chars", str(min_reasoning_chars)]
+    common = ["--seed", str(seed), "--max-tokens", str(max_tokens)]
+    evals = {}
+    if eval_n:
+        evals["eval"] = ["--n", str(eval_n), "--languages", "all", *common]
+    if heldout_n:
+        evals["eval_heldout"] = ["--n", str(heldout_n), "--languages", "all", "--tasks", "heldout", *common]
+    if gsm_n:
+        evals["eval_gsm8kx"] = ["--n", str(gsm_n), *common]
+    print(run.remote(arm, train_args, evals, tag))

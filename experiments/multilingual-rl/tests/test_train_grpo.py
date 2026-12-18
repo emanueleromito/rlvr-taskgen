@@ -39,3 +39,27 @@ def test_format_reward_and_log(tmp_path):
     assert got == [1.1, 0.1, 0.0, 1.0]  # last one hit the length limit: no format bonus
     lines = (tmp_path / "rw.jsonl").read_text().splitlines()
     assert [json.loads(x)["reward"] for x in lines] == [1.0, 0.0, 0.0, 1.0]
+
+
+def test_half_arm_is_half_english_on_the_same_problems():
+    en = arm_rows("en", TASKS, 8, 42)
+    half = arm_rows("half", TASKS, 8, 42)
+    assert [r["answer"] for r in en] == [r["answer"] for r in half]
+    langs = [r["info"]["lang"] for r in half]
+    assert langs[0::2] == ["en"] * 8 and "en" not in langs[1::2]
+    assert len(set(langs[1::2])) > 3
+
+
+def test_format_bonus_can_require_reasoning():
+    from train_grpo import format_ok
+
+    assert format_ok("<answer>4</answer>", None, 10)
+    assert not format_ok("<answer>4</answer>", None, 10, min_reasoning_chars=20)
+    assert not format_ok("   \n  <answer>4</answer>", None, 10, min_reasoning_chars=1)
+    assert format_ok("2 plus 2 makes 4, so the sum is 4. <answer>4</answer>", None, 10, min_reasoning_chars=20)
+
+
+def test_held_out_tasks_are_not_trained_on():
+    from eval_lang_gap import DEFAULT_TASKS, HELD_OUT_TASKS
+
+    assert not set(DEFAULT_TASKS) & set(HELD_OUT_TASKS) and len(set(HELD_OUT_TASKS)) == 10

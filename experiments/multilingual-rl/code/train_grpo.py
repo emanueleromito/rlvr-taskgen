@@ -1,9 +1,15 @@
-"""GRPO on rlvr-taskgen tasks: English-only vs English + all languages (report part 2).
+"""GRPO on rlvr-taskgen tasks, with the same problems shown in different languages.
 
-Both arms see the same problems in the same order: item (task, idx) uses the same seed in every
-language, and the multilingual arm only changes the language each item is shown in (round-robin
-over the languages that task has, after a seeded shuffle). So any difference between the arms comes
-from the language of the prompts, not from different or more problems.
+Every arm sees the same problems in the same order: item (task, idx) uses the same seed in every
+language, and an arm only decides the language each item is shown in:
+
+    en     English only
+    multi  round-robin over the languages the task has (English is one of them, about 1 in 36)
+    half   every other item in English, the rest round-robin over the task's other languages
+
+So any difference between the arms comes from the language of the prompts, not from different or
+more problems. `--seed` fixes the problems; `--train-seed` (default: `--seed`) is the sampling and
+training seed, so several training seeds can share one problem set.
 
     # CPU check, no torch/trl needed: builds both arms, scores gold answers (all must be 1)
     python experiments/multilingual-rl/code/train_grpo.py --dry-run --n-items 4
@@ -14,7 +20,9 @@ Training items come from `--seed` (42); the eval uses `seed + 10_000_000`, so th
 The reward is the task's own `score_answer` on the `<answer>` tag (0 without the tag), as in the env,
 plus `--format-reward` (0.1) when the reply has exactly one `<answer>...</answer>` and was not cut off:
 a pre-trained-only model rarely uses the tag or stops (measured: 13% tag rate), so without it almost every
-group scores 0 and GRPO gets no signal. Both arms get the same reward; the eval scores the task only.
+group scores 0 and GRPO gets no signal. With `--min-reasoning-chars N` the bonus also needs N non-space
+characters before the tag, so a bare answer earns no bonus. Every arm gets the same reward; the eval
+scores the task only.
 Writes `train_rows.jsonl` (prompt order), `rewards.jsonl` (every reward with task and language),
 `log_history.json` and the trained model under `--out`, and prints SHA-256s.
 """
@@ -37,11 +45,11 @@ from reasoning_gym.utils import extract_answer  # noqa: E402
 from rlvr_taskgen_env import final_answer  # noqa: E402
 from rlvr_taskgen_env.rows import build_rows, score  # noqa: E402
 
-ARMS = ("en", "multi")
+ARMS = ("en", "multi", "half")
 
 
 def arm_rows(arm: str, tasks: list[str], n: int, seed: int, min_level: int = 2) -> list[dict]:
-    """Rows for one arm, in training order. Same (task, idx) list and order in both arms."""
+    """Rows for one arm, in training order. Same (task, idx) list and order in every arm."""
     langs = "en" if arm == "en" else "all"
     rows = build_rows(tasks, langs, n=n, seed=seed, min_level=min_level, shuffle=False, system_prompt="auto")
     by_key = {(r["info"]["task"], r["info"]["idx"], r["info"]["lang"]): r for r in rows}
@@ -49,8 +57,10 @@ def arm_rows(arm: str, tasks: list[str], n: int, seed: int, min_level: int = 2) 
     keys = [(t, i) for t in tasks for i in range(n)]
     random.Random(seed).shuffle(keys)
     out = []
-    for t, i in keys:
+    for pos, (t, i) in enumerate(keys):
         ls = task_langs[t]
+        if arm == "half":
+            ls = ["en"] if pos % 2 == 0 else [x for x in ls if x != "en"]
         # round-robin per task over its languages, offset per task so languages spread over tasks
         lang = ls[(i + tasks.index(t)) % len(ls)]
         out.append(by_key[(t, i, lang)])
@@ -69,13 +79,15 @@ def reward_for(text: str, info: dict) -> float:
     return score(extracted, info) if extracted is not None else 0.0
 
 
-def format_ok(text: str, ids, max_len: int) -> bool:
-    """Exactly one <answer>...</answer>, and generation stopped before the length limit."""
+def format_ok(text: str, ids, max_len: int, min_reasoning_chars: int = 0) -> bool:
+    """Exactly one <answer>...</answer>, generation stopped before the length limit, and at least
+    `min_reasoning_chars` non-space characters before the tag."""
     return text.count("<answer>") == 1 and text.count("</answer>") == 1 \
-        and text.index("<answer>") < text.index("</answer>") and (ids is None or len(ids) < max_len)
+        and text.index("<answer>") < text.index("</answer>") and (ids is None or len(ids) < max_len) \
+        and len("".join(text[:text.index("<answer>")].split())) >= min_reasoning_chars
 
 
-def make_reward_func(log_path: Path, format_reward: float = 0.0, max_len: int = 512):
+def make_reward_func(log_path: Path, format_reward: float = 0.0, max_len: int = 512, min_reasoning_chars: int = 0):
     log = open(log_path, "a", encoding="utf-8", newline="\n")
     calls = {"n": 0}
 
@@ -87,10 +99,11 @@ def make_reward_func(log_path: Path, format_reward: float = 0.0, max_len: int = 
             info = json.loads(ij)
             text = completion_text(c)
             r = reward_for(text, info)
-            fmt = format_ok(text, ids, max_len)
+            fmt = format_ok(text, ids, max_len, min_reasoning_chars)
             out.append(r + (format_reward if fmt else 0.0))
             log.write(json.dumps({"call": calls["n"], "task": info["task"], "lang": info["lang"],
-                                  "idx": info["idx"], "reward": r, "format": fmt}) + "\n")
+                                  "idx": info["idx"], "reward": r, "format": fmt,
+                                  "tokens": None if ids is None else len(ids)}) + "\n")
         log.flush()
         return out
 
@@ -111,7 +124,7 @@ def dry_run(a, tasks: list[str]) -> int:
         bad = [r["info"] for r in rows if reward_for(f"<answer>{r['answer']}</answer>", r["info"]) != 1.0]
         langs = Counter(r["info"]["lang"] for r in rows)
         keys = hashlib.sha256(json.dumps([(r["info"]["task"], r["info"]["idx"]) for r in rows]).encode()).hexdigest()
-        print(f"{arm}: rows={len(rows)} langs={len(langs)} gold_not_1={len(bad)} problem_order_sha256={keys}")
+        print(f"{arm}: rows={len(rows)} langs={len(langs)} en={langs['en']} gold_not_1={len(bad)} problem_order_sha256={keys}")
         if bad:
             print("  e.g.", bad[:3])
             return 1
@@ -124,12 +137,15 @@ def main(argv=None) -> int:
     ap.add_argument("--arm", choices=ARMS)
     ap.add_argument("--tasks", default=",".join(DEFAULT_TASKS))
     ap.add_argument("--n-items", type=int, default=240, help="training items per task")
-    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--seed", type=int, default=42, help="fixes the problems and their order")
+    ap.add_argument("--train-seed", type=int, help="sampling and training seed (default: --seed)")
     ap.add_argument("--max-steps", type=int, default=300)
     ap.add_argument("--lr", type=float, default=2e-6)
     ap.add_argument("--num-generations", type=int, default=8)
     ap.add_argument("--prompts-per-step", type=int, default=8)
     ap.add_argument("--format-reward", type=float, default=0.1)
+    ap.add_argument("--min-reasoning-chars", type=int, default=0,
+                    help="the format bonus also needs this many non-space characters before <answer>")
     ap.add_argument("--micro-batch", type=int, default=8, help="completions per forward pass")
     ap.add_argument("--max-completion-length", type=int, default=512)
     ap.add_argument("--vllm-gpu-memory", type=float, default=0.3)
@@ -159,7 +175,7 @@ def main(argv=None) -> int:
     (out / "rewards.jsonl").unlink(missing_ok=True)
     cfg = GRPOConfig(
         output_dir=str(out / "ckpt"),
-        seed=a.seed,
+        seed=a.seed if a.train_seed is None else a.train_seed,
         max_steps=a.max_steps,
         learning_rate=a.lr,
         lr_scheduler_type="constant_with_warmup",
@@ -181,8 +197,9 @@ def main(argv=None) -> int:
         save_strategy="no",
         report_to="none",
     )
-    trainer = GRPOTrainer(model=a.model, reward_funcs=make_reward_func(out / "rewards.jsonl", a.format_reward, a.max_completion_length),
-                          args=cfg, train_dataset=ds)
+    trainer = GRPOTrainer(model=a.model, args=cfg, train_dataset=ds,
+                          reward_funcs=make_reward_func(out / "rewards.jsonl", a.format_reward, a.max_completion_length,
+                                                        a.min_reasoning_chars))
     trainer.train()
     model_dir = out / "model"
     trainer.save_model(str(model_dir))
