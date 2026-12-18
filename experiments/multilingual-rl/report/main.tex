@@ -1,51 +1,49 @@
 % Every number comes from the scripts in ../code (seed 42; each prints a SHA-256 of its output).
-\documentclass[10pt,twocolumn]{article}
-\usepackage[margin=1.6cm]{geometry}
+% languages.pdf is written by ../code/plot_languages.py.
+% Layout: IEEEtran conference class (from the TeX distribution).
+\documentclass[conference]{IEEEtran}
 \usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
 \usepackage{booktabs}
-\usepackage{xcolor}
+\usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
-\usepackage[numbers,sort]{natbib}
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
-\setlength{\parskip}{2pt}
 
-\title{\vspace{-1.2cm}Parallel Multilingual RL Tasks for the 35 EU Release Languages:\\
-Does RL on All Languages Close the Language Gap?}
-\author{Emanuele Romito}
-\date{\vspace{-0.8cm}}
+\title{Parallel Multilingual RL Tasks for European Languages:
+Do They Close the Gap to English?}
+\author{\IEEEauthorblockN{Emanuele Romito}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We extend Reasoning Gym~\citep{reasoninggym} to the 35 EU release languages of OpenEuroLLM. Each
+We extend Reasoning Gym~\cite{reasoninggym} to 35 European languages besides English. Each
 task renders the same problem from the same seed in every language and keeps its code checker, so
 training runs can differ in language and in nothing else. We use this to compare RL on English
 prompts only with RL on the same problems spread over all languages, and measure how far each
 language ends up from English. On the trained tasks, English-only RL leaves the other languages
 0.20 behind English, and all-languages RL leaves them 0.02 behind, with the same English accuracy.
 On a translated maths benchmark, all-languages RL raises accuracy in the other languages by 0.14
-without lowering English. In every run the model reasons mostly in English.
+without lowering English. After multilingual RL, however, the model writes its working almost only in English.
 \end{abstract}
 
 \section{Introduction}
 RL with verifiable rewards needs tasks whose answers a program can check, and almost all such tasks
-are in English. For a model meant to serve 35 European languages this carries a risk: the RL stage
+are in English. For a model meant to serve some 35 European languages this carries a risk: the RL stage
 may improve reasoning in English while smaller languages fall behind. Existing multilingual RL data
-is mostly machine-translated maths~\citep{mathtransfer,crosslingualcollapse,macereason} or covers
-a few large languages~\citep{applegym}. We build procedural tasks in which the same seed gives the
-same problem in every language, and use them to ask whether putting all 35 languages into RL closes
+is mostly machine-translated maths~\cite{mathtransfer,crosslingualcollapse,macereason} or covers
+a few large languages~\cite{applegym}. We build procedural tasks in which the same seed gives the
+same problem in every language, and use them to ask whether putting all of these languages into RL closes
 the gap to English, and what it costs English.
 
 \section{Related work}
-English-only RL transfers to other languages, though unevenly~\citep{grpobeyondenglish,mathtransfer},
-and mixing parallel languages helps at a fixed training budget~\citep{mathtransfer}. RL also pulls
-reasoning towards English whatever the prompt language~\citep{crosslingualcollapse}, which a
-language-consistency reward can counter~\citep{mthinker}. Two findings shaped our design: answer
-checkers can be biased against some languages~\citep{verifierbias}, and single-seed RL results move
-by several points~\citep{greekreasoning,soberlook}. Procedural parallel task sets exist for six EU
-languages~\citep{applegym}; to our knowledge none covers all 35, and none includes Maltese, Irish,
-Basque or Icelandic.
+English-only RL transfers to other languages, though unevenly~\cite{grpobeyondenglish,mathtransfer},
+and mixing parallel languages helps at a fixed training budget~\cite{mathtransfer}. RL also pulls
+reasoning towards English whatever the prompt language~\cite{crosslingualcollapse}, which a
+language-consistency reward can counter~\cite{mthinker}. Two findings shaped our design: answer
+checkers can be biased against some languages~\cite{verifierbias}, and single-seed RL results move
+by several points~\cite{greekreasoning,soberlook}. Procedural parallel task sets exist for six EU
+languages~\cite{applegym}; to our knowledge none covers all the languages used here.
 
 \section{Data}
 The tasks come from a fork of Reasoning Gym (Apache-2.0). Item $i$ of a task is generated from
@@ -57,38 +55,45 @@ Of the 106 upstream tasks, 100 are converted, with 3,299 template files in total
 passed the second-family judge, 881 are flagged for revision, and one has been read by a native
 speaker.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{languages.pdf}
+\caption{Gap to English of each language on the trained tasks after English-only and after all-languages RL.}
+\label{fig:languages}
+\end{figure}
+
 \section{Setup}
-The model is Qwen3-0.6B-Base~\citep{qwen3} at a pinned revision, trained with GRPO in TRL for 200
+The model is Qwen3-0.6B-Base~\cite{qwen3}, trained with GRPO in TRL for 200
 steps with 8 prompts and 8 generations per step, a learning rate of $2\cdot10^{-6}$, no KL term, a
-token-level loss~\citep{dapo} and at most 512 new tokens. The reward is the task's checker applied
+token-level loss~\cite{dapo} and at most 512 new tokens. The reward is the task's checker applied
 to the \texttt{<answer>} tag, plus 0.1 for a well-formed reply. A reply earns this reward only if
 at least 50 non-space characters of working come before the tag, because in a pilot without this
 condition the model stopped reasoning and wrote the bare answer. Replies cut off at the token
-limit are left out of the loss~\citep{dapo}.
+limit are left out of the loss~\cite{dapo}.
 
 All training runs use the same 2,400 problems from 10 tasks in the same order, and differ only in
 the language of the prompts. The \emph{English-only} run shows every problem in English. The
-\emph{all-languages} run rotates through English and the other languages, so that English is a
-small share of the prompts. The \emph{half-English} run gives half of the prompts to English and
+\emph{all-languages} run rotates through English and the other languages. The \emph{half-English} run gives half of the prompts to English and
 half to the other languages; it separates the effect of adding languages from the effect of
-removing English. The untrained base model is the reference.
+removing English.
 
 Evaluation uses held-out seeds, with each problem asked in every language, greedy decoding and the
 task checker. The gap of a language is its accuracy minus English accuracy on the same problems.
 We evaluate on 15 problems for each of the 10 trained tasks and for each of 10 tasks not used in
-training, in English and 35 other languages, and on 150 problems of GSM8K-X~\citep{gsm8kx} in its
+training, in English and 35 other languages, and on 150 problems of GSM8K-X~\cite{gsm8kx} in its
 21 languages. Each kind of run is trained twice, and 95\% confidence intervals come from a paired
-bootstrap over problems and runs~\citep{errorbars}. Since RL under a format reward can collapse to
-answers without reasoning~\citep{answeronly}, and can pull reasoning towards
-English~\citep{crosslingualcollapse}, we also measure the length of the working before the answer
-and, with fastText language identification, the language of the reply.
+bootstrap over problems and runs~\cite{errorbars}. Since RL can collapse to bare answers~\cite{answeronly} and to English
+reasoning~\cite{crosslingualcollapse}, we also measure the length of the working before the answer
+and, with fastText, the language of the reply.
 
-\section{Results}
-\begin{table}[h]
-\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{table}[t]
+\caption{Accuracy in English (En) and mean accuracy over the other languages (Other), averaged over the two runs}
+\label{tab:main}
+\centering\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccccc}
 \toprule
- & \multicolumn{2}{c}{Trained tasks} & \multicolumn{2}{c}{Held-out tasks} & \multicolumn{2}{c}{GSM8K-X} \\
+ & \multicolumn{2}{c}{Trained} & \multicolumn{2}{c}{Held-out} & \multicolumn{2}{c}{GSM8K-X} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
 Run & En & Other & En & Other & En & Other \\
 \midrule
 Untrained base & 0.021 & 0.026 & 0.000 & 0.015 & 0.000 & 0.005 \\
@@ -97,20 +102,17 @@ All-languages  & 0.535 & 0.517 & 0.175 & 0.117 & 0.627 & 0.350 \\
 Half-English   & 0.546 & 0.506 & 0.190 & 0.130 & 0.620 & 0.334 \\
 \bottomrule
 \end{tabular}
-\caption{Accuracy in English (En) and mean accuracy over the other languages (Other), averaged
-over the two runs of each kind.}
-\label{tab:main}
 \end{table}
 
-Table~\ref{tab:main} gives the accuracy of each run. On the trained tasks, English-only RL leaves
+\section{Results}
+On the trained tasks (Table~\ref{tab:main}, Fig.~\ref{fig:languages}), English-only RL leaves
 the other languages 0.196 behind English (95\% interval 0.139 to 0.256), and all 35 of them score
 below English, Estonian by as much as 0.449. All-languages RL reaches the same English accuracy
 (difference $-0.005$, interval $-0.061$ to $+0.054$) and raises the other languages by 0.169 (0.109
 to 0.232), so that the gap shrinks to 0.022 and its interval includes zero. Nineteen languages
 remain below English, the furthest being Maltese ($-0.249$), Irish ($-0.190$) and Basque
 ($-0.139$). The half-English run is not distinguishable from the all-languages run on any test,
-which suggests that the benefit comes from the presence of the other languages, and that their
-share of the prompts matters little within this range.
+so the share of English prompts matters little within this range.
 
 The effect is weaker away from the training tasks. On the held-out tasks, multilingual RL raises
 accuracy in the other languages by 0.022 (0.002 to 0.042), but the change in the gap, 0.030, has an
@@ -118,22 +120,24 @@ interval that includes zero ($-0.028$ to $+0.090$). On GSM8K-X, accuracy in the 
 rises by 0.140 (0.113 to 0.165) and English does not fall ($+0.103$, $-0.013$ to $+0.230$); because
 English rises as well, the gap stays close to 0.28 in all trained runs.
 
-The reasoning condition in the reward held: in the trained runs, 91\% to 100\% of replies carry an
-answer tag, and the median reply has between 171 and 506 characters of working before it. The
+The reasoning condition in the reward held: 92\% to 94\% of the replies of the trained runs carry an
+answer tag, with a median of 223 to 388 characters of working before it. The
 language of that working did not hold. On non-English prompts of the trained tasks, the
 English-only model replies in the language of the prompt in 67\% of cases, whereas the
 all-languages model replies in English in 99\% of cases and the half-English model in 88\%.
-Multilingual RL therefore taught the model to read the problem in any language and to solve it in
-English, the collapse described by~\citet{crosslingualcollapse}.
+Multilingual RL therefore taught the model to solve in English whatever the language of the
+prompt, the collapse described by Park et al.~\cite{crosslingualcollapse}.
 
 \section{Limitations}
 The study uses one small model rather than the target model, 200 training steps, and procedural
 tasks only. The two runs of each kind share the sampling seed of the generation engine and differ
 only through hardware nondeterminism, so the intervals mainly reflect the choice of problems and
-understate the variance of training; single-seed RL results are known to move by several
-points~\citep{greekreasoning,soberlook}. English accuracy rests on 150 problems per test. The
+understate the variance of training. English accuracy rests on 150 problems per test. The
 reward does not ask for reasoning in the language of the prompt, and the wording of most languages
 has not been reviewed by native speakers.
 
-{\small\bibliographystyle{plainnat}\bibliography{refs}}
+\newpage
+\bibliographystyle{IEEEtran}
+{\let\footnotesize\small\renewcommand{\IEEEbibitemsep}{11.6pt}\bibliography{refs}
+}
 \end{document}

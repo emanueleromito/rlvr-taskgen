@@ -70,7 +70,8 @@ Updated 2026-12-17. Counts come from `rlvr_tools/wording_status.py`.
      not change measurably. On GSM8K-X the other languages gain 0.14 and English does not drop.
    - Open in that experiment: the two runs per kind share the sampler seed (TRL starts vLLM with a
      fixed seed), so they are not independent; after multilingual RL the model reasons in English
-     on almost every non-English prompt; the report has never been compiled (no LaTeX here).
+     on almost every non-English prompt; the report builds with the IEEEtran class, which is not
+     kept in the repo.
 7. **Upstream English data with no recorded licence**: `words3to10.txt`, `words.csv`,
    `anagrams.jsonl`.
 8. **Number answers.** Not decided: should the scorer accept the Unicode minus sign and no-break spaces?
