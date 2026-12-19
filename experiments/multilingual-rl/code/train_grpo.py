@@ -200,6 +200,8 @@ def main(argv=None) -> int:
         num_generations=a.num_generations,
         max_completion_length=a.max_completion_length,
         temperature=1.0,
+        # TRL starts vLLM with a fixed seed, so the config seed alone does not change the samples
+        generation_kwargs=None if a.train_seed is None else {"seed": a.train_seed},
         mask_truncated_completions=a.mask_truncated,
         shuffle_dataset=False,  # keep the shared problem order
         chat_template_kwargs={"enable_thinking": False},  # same prompt format as the eval
