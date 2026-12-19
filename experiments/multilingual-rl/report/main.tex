@@ -74,7 +74,7 @@ the language of the prompts. The \emph{English-only} run shows every problem in 
 \emph{all-languages} run rotates through English and the other languages, so that English is a
 small share of the prompts. The \emph{half-English} run gives half of the prompts to English and
 half to the other languages; it separates the effect of adding languages from the effect of
-removing English. The untrained base model is the reference.
+removing English.
 
 Evaluation uses held-out seeds, with each problem asked in every language, greedy decoding and the
 task checker. The gap of a language is its accuracy minus English accuracy on the same problems.
@@ -104,37 +104,35 @@ Half-English   & 0.546 & 0.506 & 0.190 & 0.130 & 0.620 & 0.334 \\
 \end{table}
 
 \section{Results}
-On the trained tasks (Table~\ref{tab:main}, Fig.~\ref{fig:languages}), English-only RL leaves
-the other languages 0.196 behind English (95\% interval 0.139 to 0.256), and all 35 of them score
-below English, Estonian by as much as 0.449. All-languages RL reaches the same English accuracy
-(difference $-0.005$, interval $-0.061$ to $+0.054$) and raises the other languages by 0.169 (0.109
-to 0.232), so that the gap shrinks to 0.022 and its interval includes zero. Nineteen languages
-remain below English, the furthest being Maltese ($-0.249$), Irish ($-0.190$) and Basque
-($-0.139$). The half-English run is not distinguishable from the all-languages run on any test,
-which suggests that the benefit comes from the presence of the other languages, and that their
-share of the prompts matters little within this range.
+After English-only RL the model solves the trained tasks far better in English than elsewhere
+(Table~\ref{tab:main}, Fig.~\ref{fig:languages}): the other languages sit about 0.20 below English
+on average, every one of the 35 is behind, and Estonian is the furthest. Showing the same problems in all languages removes almost all of this gap. English
+accuracy does not change, the other languages gain about 0.17, and the gap that remains, 0.02,
+cannot be told apart from zero. Maltese, Irish and Basque still stay clearly behind. The half-English run behaves like the all-languages run on every test. What
+matters, then, is that the other languages are present in training, not how large their share is.
 
-The effect is weaker away from the training tasks. On the held-out tasks, multilingual RL raises
-accuracy in the other languages by 0.022 (0.002 to 0.042), but the change in the gap, 0.030, has an
-interval that includes zero ($-0.028$ to $+0.090$). On GSM8K-X, accuracy in the other languages
-rises by 0.140 (0.113 to 0.165) and English does not fall ($+0.103$, $-0.013$ to $+0.230$); because
-English rises as well, the gap stays close to 0.28 in all trained runs.
+The benefit carries over only in part to problems the model was not trained on. On the ten held-out
+tasks the other languages improve slightly under multilingual RL, by about 0.02, which is too
+little for the gap to English to change reliably. On GSM8K-X the improvement is clear: accuracy in the other languages rises from 0.21 to 0.35. English
+improves as well, so the distance between English and the other languages stays about the
+same in every trained run. Multilingual RL thus makes the model better in the other languages on
+unseen material, without bringing them closer to English there.
 
-The reasoning condition in the reward held: 92\% to 94\% of the replies of the trained runs carry an
-answer tag, with a median of 223 to 388 characters of working before it. The
-language of that working did not hold. On non-English prompts of the trained tasks, the
-English-only model replies in the language of the prompt in 67\% of cases, whereas the
-all-languages model replies in English in 99\% of cases and the half-English model in 88\%.
-Multilingual RL therefore taught the model to solve in English whatever the language of the
-prompt, the collapse described by Park et al.~\cite{crosslingualcollapse}.
+The condition on reasoning in the reward worked as intended: in every trained run more than nine
+replies in ten end with an answer tag, preceded by a few hundred characters of working. The
+language of that working is another matter. After English-only RL the model still answers
+non-English prompts in the language of the prompt about two times in three. After all-languages RL
+it writes in English almost always, and after half-English RL close to nine times in ten.
+Multilingual RL therefore closed the gap by teaching the model to read every language and to
+reason in English, the collapse described by Park et al.~\cite{crosslingualcollapse}.
 
 \section{Limitations}
-The study uses one small model rather than the target model, 200 training steps, and procedural
-tasks only. The two runs of each kind share the sampling seed of the generation engine and differ
-only through hardware nondeterminism, so the intervals mainly reflect the choice of problems and
-understate the variance of training. English accuracy rests on 150 problems per test. The
-reward does not ask for reasoning in the language of the prompt, and the wording of most languages
-has not been reviewed by native speakers.
+The study uses a single small model, 200 training steps, and procedural tasks only. The two runs of
+each kind share the sampling seed of the generation engine and differ only through hardware
+nondeterminism, so the intervals mainly reflect the choice of problems and understate the variance
+of training. English accuracy rests on 150 problems per test. The reward does not ask for reasoning
+in the language of the prompt, and the wording of most languages has not been reviewed by native
+speakers.
 
 \newpage
 \bibliographystyle{IEEEtran}
