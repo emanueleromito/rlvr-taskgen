@@ -17,69 +17,27 @@ For more, see [STATUS.md](STATUS.md) for what is done and what is open,
 [I18N.md](I18N.md) for how to convert a task, and [WORDING.md](WORDING.md) for how the
 wording is drafted and checked.
 
-### Usage
-
-```python
-import reasoning_gym
-data = reasoning_gym.create_dataset("basic_arithmetic", size=5, seed=42, language="it")
-for item in data:
-    print(item["question"])
-    assert data.score_answer(item["answer"], item) == 1.0
-```
-
-Tasks not yet converted raise an error for a non-English `language`.
-
-### Training with prime-rl
-
-`envs/rlvr_taskgen_env/` is a [verifiers](https://github.com/PrimeIntellect-ai/verifiers)
-environment. Install this fork, then `pip install -e envs/rlvr_taskgen_env`. One environment
-per language (or language group) lets the trainer config set the mix; keep English in it:
-
-```toml
-[[orchestrator.train.env]]
-id = "rlvr-taskgen-env"
-name = "rlvr_en"
-ratio = 1.0
-args = { languages = ["en"], n = 200, seed = 42 }
-
-[[orchestrator.train.env]]
-id = "rlvr-taskgen-env"
-name = "rlvr_it"
-ratio = 1.0
-args = { languages = ["it"], n = 200, seed = 42, min_level = 2 }
-```
-
-The reward is the task's own `score_answer` on the last `<answer>...</answer>` after the
-reasoning. `min_level = 2` (default) leaves out flagged wording. The system message asking for
-the `<answer>` tags is in the row's language when that translation exists
-(`templates/system_prompt/`), English otherwise; `system_prompt = "en"` forces English. To freeze the rows for audit,
-`rlvr_tools/export_jsonl.py` writes them to jsonl with a manifest (template hashes, git
-commit, SHA-256); pass the file as `dataset_path`.
-
-### Experiments
-
-`experiments/multilingual-rl/` measures how far small models fall behind English on these tasks
-and whether RL on all languages closes the gap (code and a draft report).
-
-### Changes from upstream
-
-Notice of changes under Apache-2.0 section 4(b). Forked from upstream commit
-`1ac2f636792062624fcaa3a65dcf03772f79ca33` (0.1.26.dev0); `LICENSE` and `NOTICE.txt` are unchanged.
-
-- **Task modules** (100 tasks): English strings moved unchanged into `templates/<task>/en.yaml`,
-  a `language` config field added (default `"en"`), and non-English code paths added (word lists,
-  NFC answer normalisation). Small refactors in `arc/board_format.py`, sokoban, number_sorting,
-  advanced_geometry, power_function and aiw; none changes the English output.
-- **System prompt**: `SYSTEM_PROMPTS["default"]` from `reasoning_gym/utils.py` copied unchanged into
-  `templates/system_prompt/en.yaml` so it can be translated; `utils.py` is unchanged.
-- **New**: `reasoning_gym/i18n/`, `rlvr_tools/`, `envs/rlvr_taskgen_env/` (prime-rl environment),
-  `tests/test_i18n*.py`, `tests/test_rlvr_env_rows.py`, `experiments/`, and data in
-  `reasoning_gym/data/words/` (CC BY-SA 4.0) and `reasoning_gym/data/sentences/` (CC BY 2.0 FR;
-  licences differ from the repo's, see each folder's `SOURCES.md`).
-- **Also edited**: `pyproject.toml` (packages templates and data) and this README section.
-
 Most non-English wording is model-drafted and **unreviewed**. Native speakers who want to review
 a language are very welcome.
+
+### Training
+
+The tasks are meant for RL with verifiable rewards. The model receives a problem, writes its
+reasoning and puts the final answer in `<answer>...</answer>`; the reward is the task's own
+`score_answer` applied to that answer, so no judge model is involved. Problems are generated on
+the fly from a seed, and the same seed gives the same problem in every language, so the language
+mix of a run can change while the problems stay fixed.
+
+`envs/rlvr_taskgen_env/` packages this as a [verifiers](https://github.com/PrimeIntellect-ai/verifiers)
+environment for prime-rl. An environment takes a list of languages, a number of problems and a
+seed; declaring one environment per language or language group lets the trainer config set the
+share of each, and English should stay in the mix. Flagged wording is left out by default, and
+the system message asking for the answer tags is given in the language of the prompt when a
+translation exists. `rlvr_tools/export_jsonl.py` freezes the same rows to jsonl with a manifest
+for runs that need a fixed dataset, and `experiments/multilingual-rl/code/train_grpo.py` is a
+small GRPO script on TRL built on the same checker reward.
+
+Changes from upstream are listed in [CHANGES.md](CHANGES.md).
 
 The original Reasoning Gym README follows.
 
