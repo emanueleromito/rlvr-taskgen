@@ -15,18 +15,20 @@ from typing import Any, Optional
 
 import yaml
 
-from .languages import BANNED, DEFAULT_LANGUAGE, RELEASE_LANGUAGES
+from .languages import ALIASES, BANNED, DEFAULT_LANGUAGE, RELEASE_LANGUAGES, resolve_language
 from .plural import wrap as _wrap_plurals
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 
 __all__ = [
+    "ALIASES",
     "BANNED",
     "DEFAULT_LANGUAGE",
     "RELEASE_LANGUAGES",
     "TEMPLATES_DIR",
     "available_languages",
     "load_templates",
+    "resolve_language",
     "validate_language",
 ]
 

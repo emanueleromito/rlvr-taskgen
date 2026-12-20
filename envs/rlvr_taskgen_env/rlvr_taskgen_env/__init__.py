@@ -142,7 +142,9 @@ def load_environment(
     Args:
         tasks: task names, comma string, or None/"all" for the default set (converted,
             deterministic, licence-allowlisted; see `rows.default_tasks`).
-        languages: language codes, comma string, or None/"all" for all release languages.
+        languages: language codes, comma string, or None/"all" for all release languages. `no` is an
+            alias of `nb` (same items; rows carry `info.lang="no"`, `info.wording_lang="nb"`); asking
+            for both raises. "all" does not include `no`.
         n: items per (task, language). Item `idx` is the same problem in every language.
         seed: item `idx` is generated from `Random(seed + idx)`, as upstream.
         min_level: wording level to include (1 flagged, 2/3 passed a model check, 4 human/upstream).

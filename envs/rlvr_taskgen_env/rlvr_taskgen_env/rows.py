@@ -4,10 +4,14 @@ A row is one item of one task in one language:
 
     {"prompt": [system?, user], "question": str, "answer": str,
      "info": {task, lang, level, seed, size, idx, config, licence,
-              answer_instruction, instruction_lang, system_prompt_lang}}
+              answer_instruction, instruction_lang, system_prompt_lang[, wording_lang]}}
 
 `info` is enough to rebuild the item, so scoring regenerates it instead of storing metadata.
 Item `idx` uses the same seed in every language: same problem, only the wording changes.
+
+A language alias (`reasoning_gym.i18n.ALIASES`, e.g. `no` -> `nb`) gives the rows of its target
+code. Such rows keep the requested code in `info.lang` and add `info.wording_lang` (the code whose
+templates were used); rows of other codes have no `wording_lang`, so their content is unchanged.
 
 The answer-format instruction (`<answer>...</answer>`) is Reasoning Gym's "default" system prompt,
 in the row's language from `templates/system_prompt/<lang>.yaml` (English when that file is below
@@ -20,11 +24,12 @@ import copy
 import json
 import os
 import random
+import re
 from functools import lru_cache
 from typing import Any, Iterable, Optional
 
 from reasoning_gym.factory import DATASETS, create_dataset
-from reasoning_gym.i18n import BANNED, RELEASE_LANGUAGES, TEMPLATES_DIR, load_templates
+from reasoning_gym.i18n import ALIASES, BANNED, RELEASE_LANGUAGES, TEMPLATES_DIR, load_templates, resolve_language
 from reasoning_gym.i18n.levels import file_level
 from reasoning_gym.licences import ALLOWED_LICENCES, is_allowlisted, licence_of, sources_of
 from reasoning_gym.utils import SYSTEM_PROMPTS
@@ -37,6 +42,7 @@ __all__ = [
     "answer_instruction_for",
     "build_rows",
     "check_tasks",
+    "normalise_number",
     "default_tasks",
     "entry_for",
     "prompt_for",
@@ -46,6 +52,7 @@ __all__ = [
     "score_entry",
     "select",
     "system_prompt_for",
+    "wording_lang",
 ]
 
 SYSTEM_TASK = "system_prompt"  # templates/system_prompt/<lang>.yaml, key "default"
@@ -116,16 +123,33 @@ def check_tasks(tasks: Iterable[str], licence_scope: str = "allowlisted") -> Non
             )
 
 
+def wording_lang(info: dict) -> str:
+    """The code whose templates a row uses: `info["wording_lang"]` if set, else `info["lang"]`
+    resolved through `ALIASES`."""
+    return info.get("wording_lang") or resolve_language(info["lang"])
+
+
 def _languages(languages: Optional[Iterable[str]]) -> list[str]:
+    """Requested codes, in order. "all" = the release languages (never an alias).
+
+    An alias (`ALIASES`) is accepted; asking for an alias and its target together raises,
+    because both would give the same items."""
     if languages is None or languages == "all":
         return sorted(RELEASE_LANGUAGES - BANNED)
     if isinstance(languages, str):
         languages = [x.strip() for x in languages.split(",") if x.strip()]
     out = []
     for lang in languages:
-        if lang in BANNED or lang not in RELEASE_LANGUAGES:
+        target = resolve_language(lang)
+        if target in BANNED or target not in RELEASE_LANGUAGES:
             raise ValueError(f"language '{lang}' is not a release language")
         out.append(lang)
+    for alias, target in ALIASES.items():
+        if alias in out and target in out:
+            raise ValueError(
+                f"languages '{alias}' and '{target}' give the same items ('{alias}' is an alias of '{target}'); "
+                "ask for one of them"
+            )
     return out
 
 
@@ -150,7 +174,7 @@ def select(
     langs = _languages(languages)
     for task in _tasks(tasks, licence_scope):
         for lang in langs:
-            lvl = file_level(task, lang)
+            lvl = file_level(task, resolve_language(lang))
             if lvl >= max(min_level, 1):
                 out.append((task, lang, lvl))
     return out
@@ -160,8 +184,10 @@ def answer_instruction_for(lang: str, min_level: int = 2, english: bool = False)
     """(text, language of the text) of the answer-format instruction for a row in `lang`.
 
     The `lang` translation of Reasoning Gym's "default" system prompt if its file is at `min_level`
-    or above, else upstream English. `english=True` always gives English.
+    or above, else upstream English. `english=True` always gives English. An alias (`no`) uses its
+    target's file, and the returned language is the target (`nb`).
     """
+    lang = resolve_language(lang)
     if english or lang == "en":
         return SYSTEM_PROMPTS["default"], "en"
     if file_level(SYSTEM_TASK, lang) >= max(min_level, 1):
@@ -260,7 +286,7 @@ def _dataset(task: str, lang: str, seed: int, size: int, config: str):
 
 
 def _key(info: dict) -> tuple[str, str, int, int, str]:
-    return info["task"], info["lang"], int(info["seed"]), int(info["size"]), info.get("config") or "{}"
+    return info["task"], wording_lang(info), int(info["seed"]), int(info["size"]), info.get("config") or "{}"
 
 
 # Regenerated items, so that the many rollouts of one example regenerate it once (some tasks,
@@ -279,10 +305,59 @@ def entry_for(info: dict) -> dict[str, Any]:
     return copy.deepcopy(_entry(*_key(info), int(info["idx"])))
 
 
+# Number answers. Gold numbers are ASCII (`-`, digits, `.`; no digit grouping) in every language:
+# checked over all tasks and all languages with a template, 5 items each, --seed 42. A model writing in a language may still use a typographic minus or group digits with
+# a no-break or thin space. Only those characters are normalised; comma vs point is left alone.
+_PLAIN_NUMBER = re.compile(r"-?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?")
+_MINUS = "−‒–﹣－"  # minus sign, figure dash, en dash, small and fullwidth hyphen-minus
+_GROUP = "   "  # no-break space, narrow no-break space, thin space
+_SPACED_NUMBER = re.compile(
+    rf"[-{_MINUS}]?\d{{1,3}}([{_GROUP}]\d{{3}})+([.,]\d+)?|[{_MINUS}](\d+([.,]\d*)?|[.,]\d+)([eE][-+{_MINUS}]?\d+)?"
+)
+
+
+def normalise_number(answer: Optional[str], gold: Any) -> Optional[str]:
+    """The answer with a typographic minus made ASCII `-` and no-break/thin-space digit grouping
+    (groups of three) removed, or None when that does not apply: the gold answer is not a plain
+    ASCII number, the whole answer (stripped) is not one number in that form, or nothing changes."""
+    if not isinstance(answer, str) or not isinstance(gold, str) or not _PLAIN_NUMBER.fullmatch(gold.strip()):
+        return None
+    text = answer.strip()
+    if not _SPACED_NUMBER.fullmatch(text):
+        return None
+    out = text.translate({ord(c): "-" for c in _MINUS}).translate({ord(c): None for c in _GROUP})
+    return out if out != answer else None
+
+
 def score_entry(answer: Optional[str], info: dict, entry: dict[str, Any]) -> float:
     """Score an extracted answer against an item from `entry_for(info)` with the task's own
-    `score_answer`. Exceptions from the scorer propagate."""
-    return float(_dataset(*_key(info)).score_answer(answer, entry))
+    `score_answer`.
+
+    When that score is below 1, the gold answer is a plain number and the answer is a number with
+    a typographic minus or no-break/thin-space digit grouping (`normalise_number`), the scorer runs
+    once more on the normalised answer and the higher score is returned. So the value (reported as
+    `raw_score`) is the task scorer's own value, on the answer as written or on its normalised form.
+    A wrong number stays wrong: only the sign and grouping characters change. Exceptions from the
+    first call propagate unless the normalised answer scores without raising.
+    """
+    ds = _dataset(*_key(info))
+    alt = normalise_number(answer, entry.get("answer"))
+    try:
+        raw = float(ds.score_answer(answer, entry))
+    except Exception:
+        if alt is None:
+            raise
+        try:
+            return float(ds.score_answer(alt, entry))
+        except Exception:
+            pass
+        raise
+    if raw < 1.0 and alt is not None:
+        try:
+            raw = max(raw, float(ds.score_answer(alt, entry)))
+        except Exception:
+            pass
+    return raw
 
 
 def score(answer: Optional[str], info: dict) -> float:
@@ -315,7 +390,9 @@ def build_rows(
     rows = []
     for task, lang, lvl in select(tasks, languages, min_level, licence_scope):
         config = json.dumps(task_configs.get(task, {}), sort_keys=True)
-        ds = _dataset(task, lang, seed, n, config)
+        source = resolve_language(lang)
+        alias = {"wording_lang": source} if source != lang else {}
+        ds = _dataset(task, source, seed, n, config)
         licence = licence_of(task)
         text, text_lang = (None, None) if mode == "none" else answer_instruction_for(lang, min_level, english)
         for idx in range(n):
@@ -337,6 +414,7 @@ def build_rows(
                         "config": config,
                         "licence": licence,
                         **fields,
+                        **alias,
                     },
                 }
             )

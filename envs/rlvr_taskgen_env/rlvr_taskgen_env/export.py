@@ -22,7 +22,7 @@ from typing import Any, Optional
 import yaml
 
 import reasoning_gym
-from reasoning_gym.i18n import TEMPLATES_DIR
+from reasoning_gym.i18n import TEMPLATES_DIR, resolve_language
 from reasoning_gym.licences import licence_of, sources_of
 
 from .rows import HASH_SEED_TASKS, SYSTEM_TASK, check_tasks, entry_for, python_hash_seed
@@ -60,10 +60,13 @@ def git_commit() -> Optional[str]:
 
 
 def _provenance(task: str, lang: str) -> dict[str, Any]:
-    f = TEMPLATES_DIR / task / f"{lang}.yaml"
+    source = resolve_language(lang)  # an alias ("no") reads its target's file ("nb")
+    f = TEMPLATES_DIR / task / f"{source}.yaml"
     meta = yaml.safe_load(f.read_text(encoding="utf-8")).get("_meta") or {}
     checks = [e for e in meta.get("history") or [] if e.get("event") == "model_check"]
+    alias = {"wording_lang": source} if source != lang else {}
     return {
+        **alias,
         "sha256": sha256(f),
         "drafted_by": meta.get("drafted_by"),
         "judge": checks[-1].get("by") if checks else None,
@@ -173,7 +176,7 @@ def read_export(path: str | Path, verify: bool = True, licence_scope: str = "all
         seen = set()
         for r in rows:
             i = _info(r)
-            key = (i["task"], i["lang"], i["seed"], i["size"], i.get("config"))
+            key = (i["task"], i["lang"], i.get("wording_lang"), i["seed"], i["size"], i.get("config"))
             if key in seen:
                 continue
             seen.add(key)

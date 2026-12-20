@@ -111,3 +111,101 @@ def test_rows_have_prompt_column():
         assert r["info"]["system_prompt_lang"] == "en"
     rows = build_rows(["basic_arithmetic"], ["en"], n=3, seed=42, min_level=1, answer_instruction="none")
     assert all(r["prompt"] == [{"role": "user", "content": r["question"]}] for r in rows)
+
+
+# ---- language alias: `no` is `nb` ----
+
+
+def test_alias_create_dataset_gives_target_items():
+    no = create_dataset("basic_arithmetic", language="no", seed=42, size=4)
+    nb = create_dataset("basic_arithmetic", language="nb", seed=42, size=4)
+    assert no.config.language == "nb"
+    assert [no[i] for i in range(4)] == [nb[i] for i in range(4)]
+
+
+def test_alias_rows_equal_target_rows():
+    no = build_rows(TASKS, ["no"], n=4, seed=42, min_level=1, shuffle=False, **ALL)
+    nb = build_rows(TASKS, ["nb"], n=4, seed=42, min_level=1, shuffle=False, **ALL)
+    assert len(no) == len(nb) > 0
+    for a, b in zip(no, nb):
+        assert (a["prompt"], a["question"], a["answer"]) == (b["prompt"], b["question"], b["answer"])
+        assert a["info"]["lang"] == "no" and a["info"]["wording_lang"] == "nb"
+        assert b["info"]["lang"] == "nb" and "wording_lang" not in b["info"]
+        assert a["info"]["instruction_lang"] == b["info"]["instruction_lang"]
+        assert {k: v for k, v in a["info"].items() if k not in ("lang", "wording_lang")} == {
+            k: v for k, v in b["info"].items() if k != "lang"
+        }
+
+
+def test_alias_rows_score_and_regenerate():
+    for r in build_rows(TASKS, ["no"], n=3, seed=42, min_level=1, **ALL):
+        assert entry_for(r["info"])["question"] == r["question"]
+        assert score(r["answer"], r["info"]) == 1.0
+        assert score("definitely wrong", r["info"]) < 1.0
+
+
+@pytest.mark.parametrize("langs", [["no", "nb"], "nb,no"])
+def test_alias_with_target_raises(langs):
+    with pytest.raises(ValueError, match="alias"):
+        build_rows(TASKS, langs, n=1, seed=42, min_level=1, **ALL)
+
+
+def test_all_languages_exclude_alias():
+    assert "no" not in {lang for _, lang, _ in select(TASKS, "all", min_level=1, **ALL)}
+    assert select(TASKS, ["no"], min_level=1, **ALL) == [
+        (t, "no", lvl) for t, _, lvl in select(TASKS, ["nb"], min_level=1, **ALL)
+    ]
+
+
+# ---- number answers: typographic minus and no-break/thin-space grouping ----
+
+
+def _arith_rows(lang="fr", n=20):
+    return build_rows(["basic_arithmetic"], [lang], n=n, seed=42, min_level=1, shuffle=False)
+
+
+def _group(gold, sep):
+    sign, digits = ("-", gold[1:]) if gold.startswith("-") else ("", gold)
+    head = len(digits) % 3 or 3
+    return sign + digits[:head] + "".join(sep + digits[i : i + 3] for i in range(head, len(digits), 3))
+
+
+def test_unicode_minus_accepted():
+    neg = [r for r in _arith_rows() if r["answer"].startswith("-")]
+    assert neg
+    for r in neg:
+        assert score(r["answer"], r["info"]) == 1.0
+        for minus in ("−", "–"):
+            assert score(minus + r["answer"][1:], r["info"]) == 1.0
+            wrong = str(int(r["answer"]) - 1)
+            assert score(minus + wrong[1:], r["info"]) == 0.0
+
+
+@pytest.mark.parametrize("sep", [" ", " ", " "])
+def test_grouped_digits_accepted(sep):
+    big = [r for r in _arith_rows() if len(r["answer"].lstrip("-")) >= 4]
+    assert big
+    for r in big:
+        assert score(_group(r["answer"], sep), r["info"]) == 1.0
+        assert score(_group(str(int(r["answer"]) + 1), sep), r["info"]) == 0.0
+        if r["answer"].startswith("-"):
+            assert score("−" + _group(r["answer"], sep)[1:], r["info"]) == 1.0
+
+
+def test_normalisation_leaves_other_answers_alone():
+    from rlvr_taskgen_env.rows import normalise_number
+
+    assert normalise_number("−5", "-5") == "-5"
+    assert normalise_number("1 234", "1234") == "1234"
+    assert normalise_number("-5", "-5") is None  # nothing to change
+    assert normalise_number("1 23", "123") is None  # not a group of three
+    assert normalise_number("x = −5", "-5") is None  # not only a number
+    assert normalise_number("−abc", "-5") is None
+    assert normalise_number("−5", "abc") is None  # gold is not a number
+    assert normalise_number("1 234,5", "1234.5") == "1234,5"  # decimal mark is not touched
+
+
+def test_text_answer_task_unaffected():
+    for r in build_rows(["spell_backward"], ["fr"], n=3, seed=42, min_level=1, **ALL):
+        assert score(r["answer"], r["info"]) == 1.0
+        assert score("−" + r["answer"], r["info"]) < 1.0

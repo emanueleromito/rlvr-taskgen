@@ -66,6 +66,10 @@ def create_dataset(name: str, **kwargs) -> ProceduralDataset:
 
     dataset_cls, config_cls = DATASETS[name]
 
+    if "language" in kwargs:  # rlvr-taskgen: a language alias ("no") gets its target's wording ("nb")
+        from .i18n.languages import resolve_language
+
+        kwargs["language"] = resolve_language(kwargs["language"])
     config = config_cls(**kwargs)
     if hasattr(config, "validate"):
         config.validate()

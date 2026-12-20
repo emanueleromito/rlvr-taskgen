@@ -68,6 +68,12 @@ the scorer's raw value. If the scorer raises on a malformed answer, the reward i
 package version, missing data file), the reward is 0 and the `item_error` metric is 1; it should
 always be 0.
 
+Number answers: when the score is below 1, the gold answer is a plain number and the answer is a
+number written with a typographic minus (e.g. U+2212) or with no-break/thin-space digit grouping
+(U+00A0, U+202F, U+2009), the scorer runs once more on the normalised number and the higher score
+counts (also as `raw_score`). Decimal comma vs point is not changed. Details:
+[docs/LIMITS.md](../../docs/LIMITS.md).
+
 ## Notes
 
 - Five tasks have an empty gold answer in the rows (`boxnet`, `graph_color`, `propositional_logic`,
@@ -78,6 +84,8 @@ always be 0.
   They are outside the default set; when they are requested, set the same `PYTHONHASHSEED` in the process
   that exports and in the trainer.
 - `codeio` is not deterministic and cannot be used.
+- `languages` accepts `no` as an alias of `nb`: the same items, with `info.lang="no"` and
+  `info.wording_lang="nb"`. `"all"` does not include it; asking for `no` and `nb` together raises.
 - `language_reward_weight > 0` needs the `language_reward` package from LumiOpen's prime-rl
   (`envs/language_reward`) and its fastText model. It is untested here.
 - Task and licence tables: [docs/REFERENCE.md](../../docs/REFERENCE.md). Overview: [root README](../../README.md).

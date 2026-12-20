@@ -25,7 +25,9 @@ Full tables: [docs/REFERENCE.md](docs/REFERENCE.md).
 
 `languages="all"` gives 36 codes: bg bs ca cs da de el en es et eu fi fr ga gl hr hu is it lt lv mk
 mt nb nl nn pl pt ro sk sl sq sr sv tr uk. OpenEuroLLM's list has 35 and uses `no` (Norwegian) where this repo
-has `nb` (Bokmål) and `nn` (Nynorsk), the two written forms of Norwegian; which to follow is open.
+has `nb` (Bokmål) and `nn` (Nynorsk), the two written forms of Norwegian. `no` is accepted as an
+alias of `nb`: same items, rows carry `info.lang="no"` and `info.wording_lang="nb"`. It is not part
+of `"all"`, and asking for `no` and `nb` together raises.
 
 Non-English wording is model-drafted and **unreviewed** by native speakers.
 Native speakers who want to review a language are welcome. The default `min_level=2` leaves out

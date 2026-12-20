@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "envs" / "rlvr_taskgen_env"))
 
 from reasoning_gym.factory import DATASETS  # noqa: E402
-from reasoning_gym.i18n import BANNED, RELEASE_LANGUAGES, TEMPLATES_DIR  # noqa: E402
+from reasoning_gym.i18n import ALIASES, BANNED, RELEASE_LANGUAGES, TEMPLATES_DIR  # noqa: E402
 from reasoning_gym.i18n.levels import file_level, level  # noqa: E402
 from reasoning_gym.licences import ALLOWED_LICENCES, _load, is_allowlisted, licence_of, sources_of  # noqa: E402
 from rlvr_taskgen_env import load_environment  # noqa: E402
@@ -121,6 +121,13 @@ def languages_section() -> list[str]:
     out.append(
         f"OpenEuroLLM list: {len(PROJECT_LANGUAGES)} codes. In this repo only: {names(only_repo)}. "
         f"In the OpenEuroLLM list only: {names(only_proj)}."
+    )
+    out.append("")
+    out.append(
+        "Aliases (`ALIASES`; accepted when asked for by name, not part of `\"all\"`; rows keep the asked code in "
+        "`info.lang` and the code whose wording they use in `info.wording_lang`): "
+        + ", ".join(f"`{a}` -> `{t}`" for a, t in sorted(ALIASES.items()))
+        + "."
     )
     out.append("")
     en_only = [l for l in langs if l != "en" and file_level(SYSTEM_TASK, l) < 2]

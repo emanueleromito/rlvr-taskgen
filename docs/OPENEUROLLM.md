@@ -67,7 +67,9 @@ All arguments: [REFERENCE.md](REFERENCE.md) and the [environment README](../envs
 ### Language codes
 
 - OpenEuroLLM's target-language list has `no` (Norwegian). This repo has `nb` (Norwegian Bokmål) and
-  `nn` (Norwegian Nynorsk), the two written forms of Norwegian, each with its own wording.
+  `nn` (Norwegian Nynorsk), the two written forms of Norwegian, each with its own wording. `no` is
+  accepted as an alias of `nb`: same items, rows carry `info.lang="no"` and `info.wording_lang="nb"`.
+  `languages="all"` has `nb` and `nn`, not `no`.
 
 ## Limits
 

@@ -1,20 +1,17 @@
 _meta:
   drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
-    via openrouter/Mistral 2026-12-17
+    via openrouter/Mistral 2026-12-20
   reviewed_by: null
   model_checked: flagged
   model_flags:
-    default: The phrase "tabhair an freagra sa bhformáid seo a leanas" uses an incorrect form of the word
-      "formáid"; the correct spelling is "formáid", not "bhformáid" (a misspelling caused by erroneous
-      lenition). This error makes the text unnatural and ungrammatical. Additionally, "críochnaithe agat"
-      (completed at you) is an awkward construction; a more natural phrasing in Irish would be "nuair
-      a bheidh tú críochnaithe leis an bpróiseas smaointeoireachta". The phrase "laistigh de na taganna
-      freagra" is an unnatural translation of 'inside the answer tags'; the term "taganna" is an anglicism
-      and not standard Irish; a better term would be "clibíní" or rephrasing to avoid the loanword. The
-      instruction should read naturally to a native Irish speaker, but these issues affect both grammar
-      and register.
-  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 3 repair
-    rounds; temperature 0, seed 44; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    default: The phrase "is é do churacal" is incorrect and unnatural; the correct expression should be
+      "is é do chúis" or more naturally "ba cheimíl duit" or simply "ba é do réimse"; however, the most
+      natural and standard phrasing would be "is é do réimse" or rephrased entirely to "Ba é do réimse
+      an cheist a fhreagairt...". The word "curacal" is not a standard Irish word and appears to be a
+      neologism or error for "cúram" or "réimse". This makes the sentence incorrect and confusing for
+      a native speaker.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 4 repair
+    rounds; temperature 0, seed 4302; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
     via openrouter/DeepInfra; repaired: default.'
   history:
   - event: draft
@@ -277,13 +274,279 @@ _meta:
     by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
     result: flagged
     open_flags: 1
-default: 'Má thugtar fadhb duit, is é do dhualgas an cheist a fhreagairt trí réasúnaíocht soiléir agus
-  sonrach a leanúint céim ar chéim.
+  - event: draft
+    date: '2026-12-20'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-20
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-20'
+    round: 1
+    path: default
+    from: 'Aon fhadhb á thabhairt duit, is é do chuspóir an cheist a fhreagairt trí smaoineamh céim ar
+      chéim ar bhealach soiléir agus cruinn.
 
-  Nuair a bheidh an próiseas smaointeoireachta críochnaithe agat, tabhair an freagra sa bhformáid seo
-  a leanas:
+      Nuair a bheidh an próiseas réasúnaíochta déanta agat, tabhair an freagra sa bhfoirm seo a leanas:
 
-  <answer>answer here</answer>
+      <answer>freagra anseo</answer>
 
-  Ná cuir aon mhíniú ar do chuid smaointe laistigh de na taganna freagra – tabhair an freagra deiridh
-  amháin. Má thugtar sampla, lean go cruinn an fhoirm atá in úsáid san aschur/fhreagra sa sampla sin.'
+      Ná mínigh do chuid smaointe taobh istigh de na clibeanna freagra, tabhair an freagra deiridh amháin.
+      Má thugtar sampla, ba chóir duit cloí go docht leis an bhfoirm aschur/freagra sa sampla sin.
+
+      '
+    to: 'Aon fhadhb á tabhairt duit, ba chóir duit an cheist a fhreagairt trí réasúnaíocht céim ar chéim
+      a leanúint ar bhealach soiléir agus sonrach.
+
+      Tar éis dóibh sin a mheabhrú, tabhair an freagra sa bhformáid seo a leanas:
+
+      <answer>answer here</answer>
+
+      Ná tabhair míniú ar do chuid smaointe taobh istigh de na clibeanna freagra, tabhair an freagra deiridh
+      amháin. Má thugtar sampla, lean den fhormáid a úsáideadh sa sampla sin don fhreagra.'
+    reason: 'The phrase ''is é do chuspóir'' (''your purpose is'') inaccurately renders ''your task is''
+      — ''cuspóir'' implies a broader life or abstract purpose rather than a specific assigned task. The
+      correct term should be ''ba chóir duit'' or ''is é do dhualgas''. Additionally, ''freagra anseo''
+      inside the tags should not be translated, as per instruction: the content between <answer> and </answer>
+      must remain ''answer here'' in English. The draft incorrectly translates it, which violates the
+      requirement to keep the tags and their immediate content unchanged. Furthermore, ''cloí go docht
+      leis an bhfoirm aschur/freagra sa sampla sin'' is awkward and unnatural; ''foirm aschur'' is not
+      standard Irish for ''output format''. A more natural phrasing would use ''formáid an fhreagair''
+      or similar. The register is slightly off due to these unnatural calques.'
+  - event: repair
+    date: '2026-12-20'
+    round: 2
+    path: default
+    from: 'Aon fhadhb á tabhairt duit, ba chóir duit an cheist a fhreagairt trí réasúnaíocht céim ar chéim
+      a leanúint ar bhealach soiléir agus sonrach.
+
+      Tar éis dóibh sin a mheabhrú, tabhair an freagra sa bhformáid seo a leanas:
+
+      <answer>answer here</answer>
+
+      Ná tabhair míniú ar do chuid smaointe taobh istigh de na clibeanna freagra, tabhair an freagra deiridh
+      amháin. Má thugtar sampla, lean den fhormáid a úsáideadh sa sampla sin don fhreagra.'
+    to: 'Nuair a thugtar fadhb ort, is é do chuid oibre an cheist a fhreagairt trí réasúnaíocht céim ar
+      chéim a dhéanamh ar bhealach soiléir agus sonrach.
+
+      Tar éis dóibh sin a mheabhrú, tabhair an freagra sa bhformáid seo a leanas:
+
+      <answer>freagra anseo</answer>
+
+      Ná cuir míniú ar do chuid smaointe taobh istigh de na clibeanna freagra, tabhair an freagra deiridh
+      amháin. Má thugtar sampla, lean den fhormáid a úsáideadh sa sampla sin don fhreagra.'
+    reason: The phrase 'Whatever problem is giving you' in the back-translation misrepresents the original
+      'Given a problem'; the Irish draft uses 'Aon fhadhb á tabhairt duit' which is an incorrect or awkward
+      rendering of 'Given a problem' — the structure 'Aon X á Y' implies an ongoing action ("any problem
+      being given to you") and is unnecessarily vague and unidiomatic in this context. A more natural
+      and accurate phrasing would be 'Nuair a thugtar fhadhb ort' or 'Má tá fhadhb ann'. Additionally,
+      'ba chóir duit' ('you should') is weaker and more advisory than the imperative tone of 'your task
+      is', which expects a direct instruction. The register is slightly off — too soft for a technical
+      instruction. The rest of the translation is largely accurate but this initial mismatch affects clarity
+      and tone.
+  - event: repair
+    date: '2026-12-20'
+    round: 3
+    path: default
+    from: 'Nuair a thugtar fadhb ort, is é do chuid oibre an cheist a fhreagairt trí réasúnaíocht céim
+      ar chéim a dhéanamh ar bhealach soiléir agus sonrach.
+
+      Tar éis dóibh sin a mheabhrú, tabhair an freagra sa bhformáid seo a leanas:
+
+      <answer>freagra anseo</answer>
+
+      Ná cuir míniú ar do chuid smaointe taobh istigh de na clibeanna freagra, tabhair an freagra deiridh
+      amháin. Má thugtar sampla, lean den fhormáid a úsáideadh sa sampla sin don fhreagra.'
+    to: 'Nuair a thugtar fadhb ort, is é do chuid oibre an cheist a fhreagairt trí réasúnaíocht céim ar
+      chéim a dhéanamh ar bhealach soiléir agus sonrach.
+
+      Tar éis dóibh sin a mheabhrú, tabhair an freagra sa bhformáid seo a leanas:
+
+      <answer>answer here</answer>
+
+      Ná cuir míniú ar do chuid smaointe taobh istigh de na clibeanna freagra, tabhair an freagra deiridh
+      amháin. Má thugtar sampla, lean den fhormáid a úsáideadh sa sampla sin don fhreagra.'
+    reason: The phrase 'freagra anseo' inside the answer tags should not be translated; the instruction
+      says to keep the tags and the text 'answer here' exactly as written in English. Translating 'answer
+      here' to 'freagra anseo' changes the required content of the placeholder, which must remain in English
+      as per the instructions.
+  - event: repair
+    date: '2026-12-20'
+    round: 4
+    path: default
+    from: 'Nuair a thugtar fadhb ort, is é do chuid oibre an cheist a fhreagairt trí réasúnaíocht céim
+      ar chéim a dhéanamh ar bhealach soiléir agus sonrach.
+
+      Tar éis dóibh sin a mheabhrú, tabhair an freagra sa bhformáid seo a leanas:
+
+      <answer>answer here</answer>
+
+      Ná cuir míniú ar do chuid smaointe taobh istigh de na clibeanna freagra, tabhair an freagra deiridh
+      amháin. Má thugtar sampla, lean den fhormáid a úsáideadh sa sampla sin don fhreagra.'
+    to: 'Nuair a gheobhaidh tú fadhb, is é do chuid tasc an cheist a fhreagairt trí réasúnaíocht céim
+      ar chéim a dhéanamh ar bhealach soiléir agus cruinn.
+
+      Tar éis do réasúnaíocht a dhéanamh, tabhair an freagra sa bhformáid seo a leanas:
+
+      <answer>freagra anseo</answer>
+
+      Ná cuir aon mhíniú ar do chuid smaointe taobh istigh de na ticéid freagra seo – tabhair an freagra
+      deiridh amháin. Má thugtar sampla, lean go cruinn le formáid an fhreagra sa sampla sin.'
+    reason: The phrase 'tar éis dóibh sin a mheabhrú' (after doing so) is unnatural and unclear in Irish;
+      it does not clearly refer back to the reasoning process. The correct and natural phrasing would
+      be 'tar éis do réasúnaíocht a dhéanamh' or similar. Additionally, 'clibeanna freagra' (answer tags)
+      is a mistranslation and unnatural; the term 'clibeanna' is not used in Irish for XML/HTML-style
+      tags. A better phrasing would be 'na ticéid seo' or 'na háiteanna seo' with an explicit explanation
+      if needed. The instruction to not explain inside the tags fails to convey the original meaning accurately.
+      The phrase 'lean den fhormáid a úsáideadh sa sampla sin don fhreagra' is awkward and could be misinterpreted;
+      a more natural construction is required. Overall, the draft is not natural Irish as a teacher would
+      write it and distorts key parts of the meaning.
+  - event: model_check
+    date: '2026-12-20'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+  - event: draft
+    date: '2026-12-20'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-20
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-20'
+    round: 1
+    path: default
+    from: 'Agus fadhb á tabhairt duit, is é do chuspóir an cheist a fhreagairt trí smaoineamh go céimniúil,
+      soiléir agus cruinn.
+
+      Nuair a bheidh an próiseas réasúnaíochta déanta agat, tabhair an freagra sa bhfoirm seo a leanas:
+
+      <answer>freagra anseo</answer>
+
+      Ná mínigh do réasúnaíocht taobh istigh de na clibeanna freagra, tabhair an freagra deiridh amháin.
+      Má thugtar sampla, ba chóir duit cloí go docht leis an bhfoirm aschur/fhreagra sa sampla sin.
+
+      '
+    to: 'Nuair a thugtar fadhb duit, is é do thasc an cheist a fhreagairt trí smaoineamh go céimniúil,
+      soiléir agus cruinn.
+
+      Tar éis dóibh siúd a bheith machnaithe agat, tabhair an freagra sa bhfoirm seo a leanas:
+
+      <answer>answer here</answer>
+
+      Ná cuir aon mhíniú ar do réasúnaíocht idir na ticéid freagra, tabhair an freagra deiridh amháin.
+      Má thugtar sampla, lean leagan an fhreagra mar atá sa shampla go cruinn.'
+    reason: The phrase 'Agus fadhb á tabhairt duit' is unnatural and does not match the English 'Given
+      a problem'. The correct and more natural phrasing would be 'Nuair a thugtar fadhb duit' or 'Dá gcuirtear
+      fadhb romhat'. Additionally, 'do chuspóir' is incorrect — 'cuspóir' means 'purpose' or 'aim', but
+      the English uses 'your task', which should be 'do thasc' or 'is é do thasc'. The phrase 'próiseas
+      réasúnaíochta déanta agat' (the reasoning process completed) inaccurately renders 'once you have
+      thought about the reasoning process', which implies active reflection, not completion. The Irish
+      draft makes it sound like the process is already finished, altering the instruction's meaning. Also,
+      'clibeanna freagra' is a mistranslation of 'answer tags'; 'clibeanna' means 'brackets', but the
+      context requires recognition of the specific XML-style tags, and the instruction should refer to
+      them clearly, perhaps as 'na ticéid <answer> agus </answer>' or similar. The phrase 'cloí go docht
+      leis an bhfoirm aschur/fhreagra sa sampla sin' is awkward and unclear; 'foirm aschur' is not standard
+      Irish for 'output format'. A better phrasing would be 'leagan an fhreagra mar atá sa shampla'. Furthermore,
+      in the placeholder, 'freagra anseo' inside the tags should not be translated, as per instruction
+      — only the surrounding text should be. The presence of translated text within the tags violates
+      the requirement to keep <answer> and </answer> unchanged with only 'answer here' inside. This is
+      a critical error.
+  - event: repair
+    date: '2026-12-20'
+    round: 2
+    path: default
+    from: 'Nuair a thugtar fadhb duit, is é do thasc an cheist a fhreagairt trí smaoineamh go céimniúil,
+      soiléir agus cruinn.
+
+      Tar éis dóibh siúd a bheith machnaithe agat, tabhair an freagra sa bhfoirm seo a leanas:
+
+      <answer>answer here</answer>
+
+      Ná cuir aon mhíniú ar do réasúnaíocht idir na ticéid freagra, tabhair an freagra deiridh amháin.
+      Má thugtar sampla, lean leagan an fhreagra mar atá sa shampla go cruinn.'
+    to: 'Nuair a thugtar fadhb duit, is é do thasc an cheist a fhreagairt trí réasúnú céim ar chéim a
+      dhéanamh go soiléir agus cruinn.
+
+      Tar éis an phróisis réasúnaíochta a bheith machnaithe agat, tabhair an freagra sa bhfoirm seo a
+      leanas:
+
+      <answer>freagra anseo</answer>
+
+      Ná cuir aon mhíniú ar do réasúnacht idir na clibeanna freagra, tabhair an freagra deiridh amháin.
+      Má thugtar sampla, lean foirm an fhreagra mar atá sa shampla go cruinn.'
+    reason: 'The phrase ''tá tuilleadh machnaithe ort'' (back-translation: ''after you have thought about
+      those things'') inaccurately renders ''once you have thought about the reasoning process''. The
+      Irish draft uses ''dóibh siúd'' which refers incorrectly to ''those things'' rather than ''the reasoning
+      process'', making the reference vague and incorrect. The correct phrasing should reflect thinking
+      through the reasoning process, not ''those things''. This misrepresents the original instruction
+      and is unnatural in this context.'
+  - event: repair
+    date: '2026-12-20'
+    round: 3
+    path: default
+    from: 'Nuair a thugtar fadhb duit, is é do thasc an cheist a fhreagairt trí réasúnú céim ar chéim
+      a dhéanamh go soiléir agus cruinn.
+
+      Tar éis an phróisis réasúnaíochta a bheith machnaithe agat, tabhair an freagra sa bhfoirm seo a
+      leanas:
+
+      <answer>freagra anseo</answer>
+
+      Ná cuir aon mhíniú ar do réasúnacht idir na clibeanna freagra, tabhair an freagra deiridh amháin.
+      Má thugtar sampla, lean foirm an fhreagra mar atá sa shampla go cruinn.'
+    to: 'Nuair a thugtar fadhb duit, is é do thasc an cheist a fhreagairt trí réasúnú céim ar chéim a
+      dhéanamh go soiléir agus cruinn.
+
+      Tar éis an phróisis réasúnaíochta a bheith déanta agat, tabhair an freagra sa bhfoirm seo a leanas:
+
+      <answer>answer here</answer>
+
+      Ná cuir aon mhíniú ar do réasúnacht laistigh de na clibeanna freagra, tabhair an freagra deiridh
+      amháin. Má thugtar sampla, lean foirm an fhreagra mar atá sa shampla go cruinn.'
+    reason: The phrase 'machnaithe agat' is incorrect and unnatural; the correct phrasing should be 'a
+      bheith curtha in iúl agat' or 'a bheith déanta agat' to mean 'once you have thought'. 'Machnaithe'
+      is not a valid past participle of 'machnamh' and appears to be a neologism or error. Additionally,
+      'idir na clibeanna freagra' ('between the answer tags') is an incorrect translation of 'inside the
+      answer tags'; the correct term should be 'laistigh de na clibeanna' or 'laistigh de na ticéid'.
+      The phrase 'freagra anseo' inside the tags should not be translated literally as it is a placeholder;
+      it should remain as 'answer here' per instruction.
+  - event: repair
+    date: '2026-12-20'
+    round: 4
+    path: default
+    from: 'Nuair a thugtar fadhb duit, is é do thasc an cheist a fhreagairt trí réasúnú céim ar chéim
+      a dhéanamh go soiléir agus cruinn.
+
+      Tar éis an phróisis réasúnaíochta a bheith déanta agat, tabhair an freagra sa bhfoirm seo a leanas:
+
+      <answer>answer here</answer>
+
+      Ná cuir aon mhíniú ar do réasúnacht laistigh de na clibeanna freagra, tabhair an freagra deiridh
+      amháin. Má thugtar sampla, lean foirm an fhreagra mar atá sa shampla go cruinn.'
+    to: 'Nuair a thugtar fadhb duit, is é do churacal an cheist a fhreagairt trí réasúnú céim ar chéim
+      a dhéanamh go soiléir agus cruinn.
+
+      Tar éis dóigh réasúnaíochta a bheith déanta agat, tabhair an freagra sa bhfoirm seo a leanas:
+
+      <answer>freagra anseo</answer>
+
+      Ná cuir aon mhíniú ar do réasúnú laistigh de na ticéid freagra, tabhair an freagra deiridh amháin.
+      Má thugtar sampla, lean foirm an fhreagra mar atá sa shampla go cruinn.'
+    reason: The phrase 'na clibeanna freagra' is an incorrect translation of 'the answer tags'. The correct
+      term should be 'na ticéid freagra' or 'na cluiseanna freagra'; 'clibeanna' is not a standard word
+      in Irish for 'tags'. This is a wrong meaning and unnatural usage in Irish.
+  - event: model_check
+    date: '2026-12-20'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+default: 'Nuair a thugtar fadhb duit, is é do churacal an cheist a fhreagairt trí réasúnú céim ar chéim
+  a dhéanamh go soiléir agus cruinn.
+
+  Tar éis dóigh réasúnaíochta a bheith déanta agat, tabhair an freagra sa bhfoirm seo a leanas:
+
+  <answer>freagra anseo</answer>
+
+  Ná cuir aon mhíniú ar do réasúnú laistigh de na ticéid freagra, tabhair an freagra deiridh amháin. Má
+  thugtar sampla, lean foirm an fhreagra mar atá sa shampla go cruinn.'

@@ -1,19 +1,20 @@
 _meta:
   drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
-    via openrouter/Mistral 2026-12-17
+    via openrouter/Mistral 2026-12-20
   reviewed_by: null
   model_checked: flagged
   model_flags:
-    default: 'The phrase ''skref fyrir skref'' (step by step) is acceptable, but ''fylgja rökleiðslu skref
-      fyrir skref'' is awkward and unnatural; the correct phrasing would be ''rökframburð skref fyrir
-      skref'' or ''að rökframbæra skref fyrir skref''. The current wording ''fylgja rökleiðslu'' (follow
-      the reasoning) changes the meaning — it implies the solver should follow someone else''s reasoning
-      rather than produce their own. Also, ''lokasvarið'' (the final answer) is slightly off; ''svarið''
-      or ''aðeins svarið'' would be sufficient and more natural. The back-translation shows a meaning
-      shift: ''follow a reasoning process'' vs. the original ''think step-by-step''. The instruction should
-      emphasize generating reasoning, not following it.'
-  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 3 repair
-    rounds; temperature 0, seed 44; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    default: The phrase 'skila svari' (return the answer) is less natural in Icelandic in this context;
+      'gefðu svar' (give the answer) would be more typical in instructional language. Additionally, 'skila'
+      implies handing in, which is slightly off register. The phrase 'lokasvarinu' (the final answer)
+      is understandable but 'endanlegt svar' would be more natural. Furthermore, 'svarsmerkjanna' (the
+      answer tags) is a made-up term; the draft incorrectly attempts to translate 'answer tags' literally,
+      while the instruction says to describe the tags in words without repeating <answer> or </answer>.
+      The Icelandic should describe what to do without using a coined compound like 'svarsmerkjanna'.
+      The back-translation shows minor divergence in tone and precision, and the use of 'skila' and 'svarsmerkjanna'
+      makes the Icelandic less natural and slightly inaccurate.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 4 repair
+    rounds; temperature 0, seed 4302; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
     via openrouter/DeepInfra; repaired: default.'
   history:
   - event: draft
@@ -201,12 +202,274 @@ _meta:
     by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
     result: flagged
     open_flags: 1
-default: 'Þegar verkefni er gefið, áttu að svara spurningunni með því að fylgja rökleiðslu skref fyrir
-  skref á skýran og nákvæman hátt.
+  - event: draft
+    date: '2026-12-20'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-20
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-20'
+    round: 1
+    path: default
+    from: 'Þegar þér er gefið verkefni, áttu að svara spurningunni með því að hugsa í skrefum á skýran
+      og nákvæman hátt.
 
-  Þegar þú hefur hugsað í gegnum rökleiðsluna, skaltu gefa svarið í eftirfarandi sniði:
+      Eftir að þú hefur ígrundað rökstuðninginn, skaltu skila svari í eftirfarandi sniði:
 
-  <answer>svar hér</answer>
+      <answer>svar hér</answer>
 
-  Útskýrðu ekki rökleiðsluna innan merkjanna, gefðu aðeins lokasvarið. Ef gefið er dæmi, áttu að fylgja
-  sniði svarsins í dæminu nákvæmlega.'
+      Ekki útskýra rökleiðsluna innan svarsviðanna, skilaðu aðeins lokasvari. Ef dæmi er gefið, skaltu
+      fylgja nákvæmlega sniði svarsins í því dæmi.
+
+      '
+    to: 'Þegar verkefni er gefið, áttu að svara spurningunni með því að fara í gegnum rökleiðsluna skref
+      fyrir skref á skýran og nákvæman hátt.
+
+      Eftir að þú hefur ígrundað rökstuðninginn, skaltu skila svari í eftirfarandi sniði:
+
+      <answer>answer here</answer>
+
+      Ekki útskýra rökleiðsluna innan svarsviðanna, skilaðu aðeins lokasvari. Ef gefið er dæmi, skaltu
+      fylgja nákvæmlega sniði svarsins í því dæmi.'
+    reason: 'The phrase ''svar hér'' inside the answer tags should remain as ''answer here'' in English
+      according to the instructions, but it was translated to Icelandic. The instruction explicitly states:
+      ''translate only the text around them, including "answer here" inside the tags'' — meaning "answer
+      here" should not be translated. This violates the requirement to keep the content inside <answer>
+      tags as ''answer here'' in English.'
+  - event: repair
+    date: '2026-12-20'
+    round: 2
+    path: default
+    from: 'Þegar verkefni er gefið, áttu að svara spurningunni með því að fara í gegnum rökleiðsluna skref
+      fyrir skref á skýran og nákvæman hátt.
+
+      Eftir að þú hefur ígrundað rökstuðninginn, skaltu skila svari í eftirfarandi sniði:
+
+      <answer>answer here</answer>
+
+      Ekki útskýra rökleiðsluna innan svarsviðanna, skilaðu aðeins lokasvari. Ef gefið er dæmi, skaltu
+      fylgja nákvæmlega sniði svarsins í því dæmi.'
+    to: 'Þegar verkefni er gefið, áttu að svara spurningunni með því að fylgja rökleiðslu skref fyrir
+      skref á skýran og nákvæman hátt.
+
+      Eftir að þú hefur ígrundað rökstuðninginn, skaltu setja svarið í eftirfarandi sniði:
+
+      <answer>svar hér</answer>
+
+      Ekki útskýra rökleiðsluna innan svarmerkjanna, settu aðeins fram lokasvarið. Ef gefið er dæmi, skaltu
+      fylgja nákvæmlega sniði svarsins í því dæmi.'
+    reason: The phrase 'innan svarsviðanna' is incorrect and unnatural; it translates to 'within the answer
+      fields', but the original English refers to the content inside the <answer> and </answer> tags,
+      not 'fields'. The correct and natural phrasing in Icelandic would be 'innan við svarmerkin' or 'innan
+      deilutagganna', but 'svarsviðanna' is not standard or clear. Additionally, 'skila svari' is less
+      precise than 'gefðu svarið' or 'settu svarið', which better matches the instructional tone. The
+      back-translation shows minor differences in nuance (e.g., 'carefully considered' vs. 'have thought
+      about'), but the main issue is the unnatural and misleading term 'svarsviðanna'.
+  - event: repair
+    date: '2026-12-20'
+    round: 3
+    path: default
+    from: 'Þegar verkefni er gefið, áttu að svara spurningunni með því að fylgja rökleiðslu skref fyrir
+      skref á skýran og nákvæman hátt.
+
+      Eftir að þú hefur ígrundað rökstuðninginn, skaltu setja svarið í eftirfarandi sniði:
+
+      <answer>svar hér</answer>
+
+      Ekki útskýra rökleiðsluna innan svarmerkjanna, settu aðeins fram lokasvarið. Ef gefið er dæmi, skaltu
+      fylgja nákvæmlega sniði svarsins í því dæmi.'
+    to: 'Þegar verkefni er gefið, áttu að svara spurningunni með því að hugsa skref fyrir skref á skýran
+      og nákvæman hátt.
+
+      Eftir að þú hefur ígrundað rökferlið, skaltu setja svarið í eftirfarandi sniði:
+
+      <answer>svar hér</answer>
+
+      Ekki útskýra rökleiðsluna innan svarmerkjanna, settu bara inn lokasvarið. Ef gefið er dæmi, skaltu
+      fylgja sniðinu í því nákvæmlega.'
+    reason: 'The phrase ''ígrundað rökstuðninginn'' (back-translation: ''carefully examined the reasoning'')
+      misrepresents the original ''once you have thought about the reasoning process''. The Icelandic
+      implies a level of scrutiny or analysis beyond ''thinking about'', altering the intended meaning.
+      Additionally, ''sett aðeins fram lokasvarið'' (''only state the final answer'') is slightly more
+      formal and less natural than the original tone; ''aðeins settu inn'' or ''settu bara inn'' would
+      be more natural. The instruction about examples is acceptable but ''nákvæmlega sniði'' feels overly
+      literal; ''fylgja nákvæmlega sniðinu'' is correct but slightly stilted. Overall, the meaning is
+      close but not fully aligned, and the register is slightly off.'
+  - event: repair
+    date: '2026-12-20'
+    round: 4
+    path: default
+    from: 'Þegar verkefni er gefið, áttu að svara spurningunni með því að hugsa skref fyrir skref á skýran
+      og nákvæman hátt.
+
+      Eftir að þú hefur ígrundað rökferlið, skaltu setja svarið í eftirfarandi sniði:
+
+      <answer>svar hér</answer>
+
+      Ekki útskýra rökleiðsluna innan svarmerkjanna, settu bara inn lokasvarið. Ef gefið er dæmi, skaltu
+      fylgja sniðinu í því nákvæmlega.'
+    to: 'Þegar verkefni er gefið, áttu að svara spurningunni með því að hugsa skref fyrir skref á skýran
+      og nákvæman hátt.
+
+      Þegar þú hefur hugsað um rökferlið, skaltu gefa svarið í eftirfarandi sniði:
+
+      <answer>svar hér</answer>
+
+      Ekki útskýra rökleiðsluna innan svartaganna, gefðu eingöngu lokasvarið. Ef gefið er dæmi, skaltu
+      fylgja sniði svarsins í því nákvæmlega.'
+    reason: 'The phrase ''settu svarið í eftirfarandi sniði'' translates to ''put the answer in the following
+      format'', but the original English says ''provide the answer in the following format''. While close,
+      ''settu... í sniði'' is slightly unnatural in this context; a more natural phrasing would be ''gefðu
+      svarið í eftirfarandi sniði''. Additionally, ''ígrundað rökferlið'' (''carefully considered the
+      reasoning process'') is not as close to ''once you have thought about the reasoning process'' as
+      it could be — ''ígrundað'' implies deeper analysis than ''thought about''. The phrase ''sett bara
+      inn lokasvarið'' is awkward; ''sett inn'' is not idiomatic here. Better: ''gefðu eingöngu lokasvarið''.
+      Also, ''svarmerkjanna'' (answer tags) is a made-up compound not in natural Icelandic; the instruction
+      should describe the tags in words without coining terms. The back-translation confirms minor meaning
+      shifts. Examples not provided, but structural issues affect grammar and register.'
+  - event: model_check
+    date: '2026-12-20'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+  - event: draft
+    date: '2026-12-20'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-20
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-20'
+    round: 1
+    path: default
+    from: 'Þegar þér er gefið dæmi, áttu að svara spurningunni með því að hugsa í skrefum á skýran og
+      nákvæman hátt.
+
+      Eftir að þú hefur ígrundað rökfærsluna, skaltu skila svari í eftirfarandi sniði:
+
+      <answer>svar hér</answer>
+
+      Útskýrðu ekki rökstuðninginn innan svarsviðanna, skilaðu aðeins lokasvari. Ef dæmi er gefið, áttu
+      að fylgja nákvæmlega sniði svars eða úttaksins í því dæmi.'
+    to: 'Þegar þér er gefið verkefni, áttu að svara spurningunni með því að fara í gegnum rökfærsluna
+      skref fyrir skref á skýran og nákvæman hátt.
+
+      Eftir að þú hefur ígrundað rökleiðina, skaltu gefa svarið í eftirfarandi formi:
+
+      <answer>svar hér</answer>
+
+      Útskýrðu ekki rökstuðninginn innan svarmerkanna, skilaðu aðeins lokasvarinu. Ef dæmi er gefið, áttu
+      að fylgja nákvæmlega sniði svarsins í því dæmi.'
+    reason: The phrase 'svarsviðanna' is incorrect; it is not a standard Icelandic word and appears to
+      be a malformed compound. The correct term should be 'svarmerkanna' or 'svarmerkin' to refer to the
+      tags. Additionally, 'skila svari' is less natural in this context; 'gefðu svarið' or 'skildu svarið'
+      would be more appropriate. The phrase 'í eftirfarandi sniði' should match the original instruction's
+      emphasis on format, but 'sniði' is acceptable; however, the incorrect 'svarsviðanna' makes the instruction
+      confusing and unidiomatic.
+  - event: repair
+    date: '2026-12-20'
+    round: 2
+    path: default
+    from: 'Þegar þér er gefið verkefni, áttu að svara spurningunni með því að fara í gegnum rökfærsluna
+      skref fyrir skref á skýran og nákvæman hátt.
+
+      Eftir að þú hefur ígrundað rökleiðina, skaltu gefa svarið í eftirfarandi formi:
+
+      <answer>svar hér</answer>
+
+      Útskýrðu ekki rökstuðninginn innan svarmerkanna, skilaðu aðeins lokasvarinu. Ef dæmi er gefið, áttu
+      að fylgja nákvæmlega sniði svarsins í því dæmi.'
+    to: 'Þegar verkefni er gefið, áttu að svara spurningunni með því að fylgja rökfærslunni skref fyrir
+      skref á skýran og nákvæman hátt.
+
+      Eftir að þú hefur unnið þig í gegnum rökleiðsluna, skaltu skila svari í eftirfarandi formi:
+
+      <answer>svar hér</answer>
+
+      Útskýrðu ekki rökstuðninginn innan svarmerkjanna, settu aðeins inn lokasvarið. Ef gefið er dæmi,
+      áttu að fylgja nákvæmlega sniði svarsins í því dæmi.'
+    reason: 'The phrase ''ígrundað rökleiðina'' (back-translation: ''carefully examined the reasoning'')
+      is not equivalent to ''thought about the reasoning process'' in the original; it implies a different
+      action (examining vs. thinking through). The original instructs the solver to reason step by step,
+      while the Icelandic draft shifts focus to having already examined the reasoning. This changes the
+      task: the solver is no longer instructed to perform the step-by-step reasoning themselves but appears
+      to report after the fact. Additionally, ''skilaðu aðeins lokasvarinu'' (''only provide the final
+      answer'') is acceptable but slightly more formal than ideal; however, the main issue is the mismatch
+      in meaning. The instruction should emphasize performing step-by-step reasoning, not reviewing it.'
+  - event: repair
+    date: '2026-12-20'
+    round: 3
+    path: default
+    from: 'Þegar verkefni er gefið, áttu að svara spurningunni með því að fylgja rökfærslunni skref fyrir
+      skref á skýran og nákvæman hátt.
+
+      Eftir að þú hefur unnið þig í gegnum rökleiðsluna, skaltu skila svari í eftirfarandi formi:
+
+      <answer>svar hér</answer>
+
+      Útskýrðu ekki rökstuðninginn innan svarmerkjanna, settu aðeins inn lokasvarið. Ef gefið er dæmi,
+      áttu að fylgja nákvæmlega sniði svarsins í því dæmi.'
+    to: 'Þegar verkefni er gefið, áttu að svara spurningunni með því að rökstyðja skref fyrir skref á
+      skýran og nákvæman hátt.
+
+      Eftir að þú hefur hugsað þig í gegnum rökleiðsluna, skaltu gefa svarið í eftirfarandi formi:
+
+      <answer>svarið hér</answer>
+
+      Útskýrðu ekki rökstuðninginn innan merkjunartaganna, gefðu aðeins lokasvarið. Ef dæmi er gefið,
+      skaltu fylgja nákvæmlega sniði svarsins í því dæmi.'
+    reason: 'The phrase ''fylgja rökfærslunni skref fyrir skref'' (follow the reasoning step by step)
+      inaccurately renders the source meaning: the original instructs the solver to *perform* step-by-step
+      reasoning, not to follow an existing one. This changes the task. Additionally, ''skila svari'' (return
+      the answer) is less natural in Icelandic academic instructions; ''gefðu svarið'' or ''skrifðu svarið''
+      would be more typical. The phrase ''settu aðeins inn lokasvarið'' (put only the final answer inside)
+      is awkward and unnatural; ''settu aðeins lokasvarið inn'' or better ''gefðu aðeins lokasvarið''
+      would be more fluent. The back-translation confirms a shift in meaning: ''follow the reasoning''
+      instead of ''think step by step''. Furthermore, ''svarmerkjanna'' (answer tags) is a non-standard
+      term; the standard way to refer to <answer> and </answer> would be ''merkjunartögin <answer> og
+      </answer>'' or simply ''tögin'', but the instruction correctly keeps the tags themselves in English.
+      The phrase ''Ef gefið er dæmi'' (If an example is given) uses ''gefðu'' later which mismatches the
+      formal register; consistency in imperative vs. subjunctive mood is needed. The example usage would
+      result in ''<answer>svar hér</answer>'' — here ''svar hér'' is not properly inflected as a placeholder;
+      it should be ''svarið hér'' or ''svarið'' to sound natural in Icelandic within that construction.'
+  - event: repair
+    date: '2026-12-20'
+    round: 4
+    path: default
+    from: 'Þegar verkefni er gefið, áttu að svara spurningunni með því að rökstyðja skref fyrir skref
+      á skýran og nákvæman hátt.
+
+      Eftir að þú hefur hugsað þig í gegnum rökleiðsluna, skaltu gefa svarið í eftirfarandi formi:
+
+      <answer>svarið hér</answer>
+
+      Útskýrðu ekki rökstuðninginn innan merkjunartaganna, gefðu aðeins lokasvarið. Ef dæmi er gefið,
+      skaltu fylgja nákvæmlega sniði svarsins í því dæmi.'
+    to: 'Þegar verkefni er gefið, áttu að svara spurningunni með því að fara í gegnum rökleiðsluna skref
+      fyrir skref á skýran og nákvæman hátt.
+
+      Eftir að þú hefur hugsað þig í gegn, skaltu skila svari í eftirfarandi formi:
+
+      <answer>answer here</answer>
+
+      Ekki útskýra rökstuðninginn innan svarsmerkjanna, skilaðu aðeins lokasvarinu. Ef dæmi er gefið,
+      skaltu fylgja nákvæmlega sniði svarsins í því dæmi.'
+    reason: The phrase 'svarið hér' inside the answer tags should not be translated; the instruction says
+      to keep the tags and the content 'answer here' exactly as is in English. The draft incorrectly translates
+      'answer here' to 'svarið hér', which violates the requirement to keep the placeholder unchanged.
+      The correct placeholder inside <answer> should remain 'answer here' in English.
+  - event: model_check
+    date: '2026-12-20'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+default: 'Þegar verkefni er gefið, áttu að svara spurningunni með því að fara í gegnum rökleiðsluna skref
+  fyrir skref á skýran og nákvæman hátt.
+
+  Eftir að þú hefur hugsað þig í gegn, skaltu skila svari í eftirfarandi formi:
+
+  <answer>answer here</answer>
+
+  Ekki útskýra rökstuðninginn innan svarsmerkjanna, skilaðu aðeins lokasvarinu. Ef dæmi er gefið, skaltu
+  fylgja nákvæmlega sniði svarsins í því dæmi.'

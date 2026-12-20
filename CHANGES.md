@@ -17,7 +17,10 @@ The distribution is renamed `rlvr-taskgen` (0.2.0); the import package is still 
   licences differ from the repo's, see each folder's `SOURCES.md`).
 - **Also edited**: `pyproject.toml` (distribution name and version, `pycosat` moved to the optional
   extra `zebra`, packages templates and data), `reasoning_gym/__init__.py` (`__version__`), the
-  vendored `sat_utils.py` (lazy import of `pycosat`), `.github/workflows/tests.yml`.
+  vendored `sat_utils.py` (lazy import of `pycosat`), `.github/workflows/tests.yml`, and
+  `reasoning_gym/factory.py` (`create_dataset` maps a language alias such as `no` to its target code).
 - **Removed**: the upstream `training/`, `eval/`, `examples/`, `notebooks/` and `assets/` folders, which
-  nothing here uses. `README.md` is rewritten: the upstream README body is dropped, upstream is credited
-  and linked.
+  nothing here uses, and `GALLERY.md` with its generator `scripts/generate_gallery.py`. `README.md` is
+  rewritten: the upstream README body is dropped, upstream is credited and linked. `CONTRIBUTING.md` is
+  rewritten for this fork. `.pre-commit-config.yaml` loses the excludes for removed paths, and
+  `requirements-dev.txt` loses `openai` (used only by the removed `eval/`).

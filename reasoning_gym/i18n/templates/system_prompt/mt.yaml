@@ -1,21 +1,22 @@
 _meta:
   drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
-    via openrouter/Mistral 2026-12-17
+    via openrouter/Mistral 2026-12-20
   reviewed_by: null
   model_checked: flagged
   model_flags:
-    default: The phrase 'bl-użu tat-tagħżijiet tat-tweġiba' is an incorrect addition not present in the
-      English source, which only mentions providing the answer in the following format with the tags.
-      The original does not instruct to 'use the answer tags' explicitly, so this addition changes the
-      instruction slightly. Additionally, 'ipprovdi t-tweġiba fil-forma li ġejja, bl-użu tat-tagħżijiet
-      tat-tweġiba' is awkward and less natural Maltese; a more standard phrasing would be expected in
-      a technical instruction. The back-translation confirms this extra detail ('using the answer tags')
-      is not in the source. Furthermore, 'ħlas finali' is a mistranslation of 'final answer' — 'ħlas'
-      means 'payment' or 'outcome' in some contexts but is not the correct term for 'answer' in this context;
-      the correct term is 'tweġiba' or 'risposta'. Thus, 'il-ħlas finali' is both wrong in meaning and
-      unnatural.
-  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 3 repair
-    rounds; temperature 0, seed 44; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    default: The Maltese draft starts with 'Tikteb soluzzjoni' (Write a solution), while the English source
+      says 'your task is to answer the question'. The instruction in Maltese shifts focus from answering
+      to writing a full solution, which changes the task. Additionally, 'ipprovdi r-risposta biss fil-forma
+      li ġejja, uża biss il-karattri tar-risposta' is awkward and unnatural; 'karattri tar-risposta' (answer
+      characters) is a mistranslation of unclear meaning—likely intended to mean 'within the answer tags',
+      but expressed incorrectly. The phrase 'L-ebda spjegazzjoni ma tridx tinżamm bejn il-karattri tar-risposta'
+      incorrectly uses 'karattri' again instead of referring clearly to the tags. The instruction should
+      refer to the answer tags by name or description without literal translation of 'characters'. Furthermore,
+      'analizzajt ir-raġunament' (analyzed the reasoning) does not match 'once you have thought about
+      the reasoning process'—it's more technical and less natural in register. The Maltese is not a faithful
+      or natural rendering of the English.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 4 repair
+    rounds; temperature 0, seed 4302; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
     via openrouter/DeepInfra; repaired: default.'
   history:
   - event: draft
@@ -280,13 +281,302 @@ _meta:
     by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
     result: flagged
     open_flags: 1
-default: 'Jekk tiġi mogħtija problema, il-kompitu tiegħek huwa li twieġbu l-mistoqsija billi taħsbu pass
-  pass b’mod ċar u speċifiku.
+  - event: draft
+    date: '2026-12-20'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-20
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-20'
+    round: 1
+    path: default
+    from: 'Meta qed tikkonfronta problema, it-task tiegħek hija li twieġeb il-mistoqsija billi taħseb
+      pass pass f’mod ċar u speċifiku.
 
-  Wara li tkun ħsibt dwar il-proċess tar-raġunament, ipprovdi t-tweġiba fil-forma li ġejja, bl-użu tat-tagħżijiet
-  tat-tweġiba:
+      Wara li tkun ġejt għall-konklużjoni permezz tar-raġunament, ipprovdi t-tweġiba fil-format li ġej:
 
-  <answer>answer here</answer>
+      <answer>it-tweġiba hawn</answer>
 
-  Tinkludix spjegazzjonijiet tar-raġunament bejn it-tagħżijiet tat-tweġiba; ipprovdi biss il-ħlas finali.
-  Meta jkun hemm eżempju, għandek issegwu strettament il-format tal-ħruġ jew tat-tweġiba f’dak l-eżempju.'
+      Tajjeb li ma tispjega xejn tar-raġunament tagħkom bejn l-ittriġ tal-answer tags, u ipprovdi biss
+      il-ħarsa finali. Jekk ikun hemm eżempju, għandek tiġi sseħħ il-format tal-output/tweġiba kif huwa
+      mniżżel fl-eżempju stess.
+
+      '
+    to: 'Meta tgħaddi problema, it-task tiegħek hija li twieġeb il-mistoqsija billi taħseb pass pass f’mod
+      ċar u dettaljat.
+
+      Wara li tkun analizzajt ir-raġunament, ipprovdi t-tweġiba fil-format li ġej:
+
+      <answer>it-tweġiba hawn</answer>
+
+      Tweġiba finali biss għandek tinkludi ġewwa it-traġġiet <answer> u </answer>, mingħajr spjegazzjoni
+      tar-raġunament. Jekk ikun hemm eżempju, għandek tiġi sseħħ b’mod strett il-format tal-output/tweġiba
+      kif huwa mniżżel fl-eżempju stess.'
+    reason: The phrase 'Tajjeb li ma tispjega xejn tar-raġunament tagħkom bejn l-ittriġ tal-answer tags'
+      is unnatural and incorrect. 'bejn l-ittriġ tal-answer tags' (between the letters of the answer tags)
+      misrepresents the intended meaning, which is 'inside the answer tags'. The correct and natural Maltese
+      should be 'inside it-traġġiet <answer> u </answer>' or similar. Additionally, 'il-ħarsa finali'
+      is incorrect for 'final answer'—'ħarsa' means 'look' or 'glance', not 'answer'; the correct term
+      is 'tweġiba finali'. This leads to a wrong meaning and unnatural register.
+  - event: repair
+    date: '2026-12-20'
+    round: 2
+    path: default
+    from: 'Meta tgħaddi problema, it-task tiegħek hija li twieġeb il-mistoqsija billi taħseb pass pass
+      f’mod ċar u dettaljat.
+
+      Wara li tkun analizzajt ir-raġunament, ipprovdi t-tweġiba fil-format li ġej:
+
+      <answer>it-tweġiba hawn</answer>
+
+      Tweġiba finali biss għandek tinkludi ġewwa it-traġġiet <answer> u </answer>, mingħajr spjegazzjoni
+      tar-raġunament. Jekk ikun hemm eżempju, għandek tiġi sseħħ b’mod strett il-format tal-output/tweġiba
+      kif huwa mniżżel fl-eżempju stess.'
+    to: 'Meta tgħaddi problema, it-task tiegħek hija li twieġeb il-mistoqsija billi taħseb pass pass f’mod
+      ċar u speċifiku.
+
+      Wara li tkun iddiskutejt ir-raġunament, ipprovdi t-tweġiba biss fil-forma li ġejja, bl-użu tat-traġġiet
+      tal-answer:
+
+      <answer>it-tweġiba hawn</answer>
+
+      Tinkludi biss it-tweġiba finali bejn it-traġġiet tal-answer, mingħajr spjegazzjonijiet. Jekk ikun
+      hemm eżempju, għandek ssegwi b’mod strett il-format tal-output/tweġiba kif huwa mniżżel fl-eżempju
+      stess.'
+    reason: tags ['</answer>', '</answer>', '<answer>', '<answer>'] != English ['</answer>', '<answer>']
+      (keep them unchanged)
+  - event: repair
+    date: '2026-12-20'
+    round: 3
+    path: default
+    from: 'Meta tgħaddi problema, it-task tiegħek hija li twieġeb il-mistoqsija billi taħseb pass pass
+      f’mod ċar u speċifiku.
+
+      Wara li tkun iddiskutejt ir-raġunament, ipprovdi t-tweġiba biss fil-forma li ġejja, bl-użu tat-traġġiet
+      tal-answer:
+
+      <answer>it-tweġiba hawn</answer>
+
+      Tinkludi biss it-tweġiba finali bejn it-traġġiet tal-answer, mingħajr spjegazzjonijiet. Jekk ikun
+      hemm eżempju, għandek ssegwi b’mod strett il-format tal-output/tweġiba kif huwa mniżżel fl-eżempju
+      stess.'
+    to: 'Tingħata problema, it-task tiegħek hija li twieġeb il-mistoqsija billi taħseb pass pass f’mod
+      ċar u speċifiku.
+
+      Wara li tkun ifker fil-proċess tar-raġunament, ipprovdi t-tweġiba biss fil-forma li ġejja, bejn
+      it-tags tal-answer:
+
+      <answer>answer here</answer>
+
+      Tinkludi biss it-tweġiba finali bejn it-tags tal-answer, mingħajr spjegazzjonijiet. Jekk ikun hemm
+      eżempju, għandek ssegwi b’mod strett il-format tal-output jew it-tweġiba kif huwa mniżżel fl-eżempju
+      stess.'
+    reason: The Maltese draft starts with 'Meta tgħaddi problema' which translates to 'When you experience
+      a problem', but the English source says 'Given a problem', meaning the solver is presented with
+      a problem. The phrase 'tgħaddi problema' implies undergoing or encountering a problem personally,
+      which changes the meaning and is unnatural in this context. The correct phrasing should be something
+      like 'Jekk tiġi mogħtija problema' or 'Meta tingħata problema'. Additionally, 'iddiskutejt ir-raġunament'
+      (discussed the reasoning) inaccurately renders 'once you have thought about the reasoning process';
+      'diskuti' implies external discussion, not internal thinking. A better phrasing would be 'wara li
+      tkun ifker fil-proċess tar-raġunament'. Furthermore, 'bl-użu tat-traġġiet tal-answer' is an unnatural
+      calque; 'traġġiet' is not standard Maltese for 'tags', and 'tal-answer' mixes English 'answer' into
+      Maltese. The instruction should refer to the tags in English as per the original but not translate
+      'answer' into Maltese within the tag explanation. Finally, 'it-tweġiba hawn' inside the tags should
+      remain 'answer here' as per instruction, but it was translated, violating the requirement to keep
+      the content inside <answer> tags as 'answer here'. This affects all placeholders in examples, making
+      them incorrect.
+  - event: repair
+    date: '2026-12-20'
+    round: 4
+    path: default
+    from: 'Tingħata problema, it-task tiegħek hija li twieġeb il-mistoqsija billi taħseb pass pass f’mod
+      ċar u speċifiku.
+
+      Wara li tkun ifker fil-proċess tar-raġunament, ipprovdi t-tweġiba biss fil-forma li ġejja, bejn
+      it-tags tal-answer:
+
+      <answer>answer here</answer>
+
+      Tinkludi biss it-tweġiba finali bejn it-tags tal-answer, mingħajr spjegazzjonijiet. Jekk ikun hemm
+      eżempju, għandek ssegwi b’mod strett il-format tal-output jew it-tweġiba kif huwa mniżżel fl-eżempju
+      stess.'
+    to: 'Tingħata problema, it-task tiegħek hija li twieġeb il-mistoqsija billi taħseb pass pass f’mod
+      ċar u speċifiku.
+
+      Wara li tkun ifker fil-proċess tar-raġunament, ipprovdi t-tweġiba fil-forma li ġejja, bejn il-marki
+      tal-answer:
+
+      <answer>answer here</answer>
+
+      Fis-sezzjoni bejn il-marki tal-answer, inkludi biss it-tweġiba finali, mingħajr spjegazzjonijiet.
+      Jekk ikun hemm eżempju, għandek ssegwi b’mod strett il-format tal-output jew it-tweġiba kif huwa
+      mniżżel fl-eżempju stess.'
+    reason: The phrase 'bejn it-tags tal-answer' is unnatural and technically incorrect Maltese; 'tags'
+      is used as an English loanword where Maltese would expect 'marki' or 'etiketti', but more importantly,
+      the instruction should not translate 'answer' in the phrase 'answer tags' — it should leave 'answer'
+      as part of the technical tag name. The original instruction specifies to keep '<answer>' and '</answer>'
+      unchanged in English. However, the Maltese draft incorrectly refers to 'it-tags tal-answer', implying
+      translation of 'answer', which violates the instruction. Furthermore, 'ipprovdi t-tweġiba biss fil-forma
+      li ġejja, bejn it-tags tal-answer' incorrectly places 'biss' (only) before the format description,
+      which may mislead the solver about what is being restricted. The correct emphasis should be on providing
+      only the final answer *inside* the tags, not only providing the response in the format. This affects
+      clarity and fidelity to the original.
+  - event: model_check
+    date: '2026-12-20'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+  - event: draft
+    date: '2026-12-20'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-20
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-20'
+    round: 1
+    path: default
+    from: 'Meta qed jagħtuk problema, it-tweġiba tiegħek għandha tkun li taħdemha pass pass, b’mod ċar
+      u speċifiku.
+
+      Wara li tkun ħejjejt ir-raġunament tiegħek, ipprovdi t-tweġiba fil-format li ġej:
+
+      <answer>tweġiba hawn</answer>
+
+      Tajjeb li ma tispjega xejn tar-raġunament tagħkom bejn l-istess it-tags tat-tweġiba, u tinkludi
+      biss ir-risposta finali. Jekk ikun hemm eżempju, għandek tikkopja b’mod strett il-format tal-output/tweġiba
+      f’dak l-eżempju.
+
+      '
+    to: 'Meta jingħata problema, it-tweġiba tista’ tagħtiha billi taħdem pass pass, b’mod ċar u preċiż.
+
+      Wara li tkun fassalt ir-raġunament tiegħek, ipprovdix ir-risposta fil-format li ġej:
+
+      <answer>tweġiba hawn</answer>
+
+      M’għandekx tispjega xejn tar-raġunament bejn l-istess tags tar-risposta; inkludi biss ir-risposta
+      finali. Jekk ikun hemm eżempju, għandek tikkopja b’mod strett il-format tal-output jew tar-risposta
+      f’dak l-eżempju.'
+    reason: The phrase 'Tajjeb li ma tispjega xejn' translates back as 'It is good that you do not explain
+      anything', which misrepresents the original imperative 'Do not explain' as a positive suggestion
+      rather than a clear instruction. The correct phrasing should be a direct prohibition like 'M'ispegja
+      xejn' or 'Jinħażek minn spjegazzjoni'. Additionally, 'ipprovdi t-tweġiba' is slightly unnatural;
+      'ipprovdi' is better as 'ipprovdik' (imperative form) or 'ipprovdix' for clarity. The register is
+      somewhat inconsistent due to this mix of formal and colloquial phrasing.
+  - event: repair
+    date: '2026-12-20'
+    round: 2
+    path: default
+    from: 'Meta jingħata problema, it-tweġiba tista’ tagħtiha billi taħdem pass pass, b’mod ċar u preċiż.
+
+      Wara li tkun fassalt ir-raġunament tiegħek, ipprovdix ir-risposta fil-format li ġej:
+
+      <answer>tweġiba hawn</answer>
+
+      M’għandekx tispjega xejn tar-raġunament bejn l-istess tags tar-risposta; inkludi biss ir-risposta
+      finali. Jekk ikun hemm eżempju, għandek tikkopja b’mod strett il-format tal-output jew tar-risposta
+      f’dak l-eżempju.'
+    to: 'Tikteb problema, it-task tiegħek hija li twieġeb il-mistoqsija billi taħseb pass pass, b’mod
+      ċar u speċifiku.
+
+      Wara li tkun analizzajt ir-raġunament tiegħek, ipprovdi r-risposta fil-forma li ġejja:
+
+      <answer>risposta hawn</answer>
+
+      Tibqa’ biss bejn dawn il-istess tags tar-risposta, mingħajr spjegazzjonijiet tar-raġunament. Jekk
+      ikun hemm eżempju, għandek tikkonforma b’mod strett mal-format tal-output jew tar-risposta f’dak
+      l-eżempju.'
+    reason: The Maltese draft uses 'tweġiba' (response) instead of 'task' in the first sentence, which
+      changes the meaning from 'your task is to answer' to 'the response should provide', making it less
+      direct and slightly altering the instruction. Also, 'tista’ tagħtiha' (you can give it) introduces
+      a permissive tone, whereas the original is imperative ('your task is to'). The phrase 'ipprovdix'
+      (provide) is imperative, but 'M’għandekx tispjega xejn' (you must not explain anything) is less
+      formal than the technical register expected. Furthermore, 'għandek tikkopja' (you have to copy)
+      is less precise than 'strictly follow the format'; 'jikkopja' implies duplication rather than adherence
+      to structure. The phrase 'bejn l-istess tags' is awkward and not standard phrasing; 'inside the
+      answer tags' should be clearer. Overall, the tone and precision do not fully match the original.
+  - event: repair
+    date: '2026-12-20'
+    round: 3
+    path: default
+    from: 'Tikteb problema, it-task tiegħek hija li twieġeb il-mistoqsija billi taħseb pass pass, b’mod
+      ċar u speċifiku.
+
+      Wara li tkun analizzajt ir-raġunament tiegħek, ipprovdi r-risposta fil-forma li ġejja:
+
+      <answer>risposta hawn</answer>
+
+      Tibqa’ biss bejn dawn il-istess tags tar-risposta, mingħajr spjegazzjonijiet tar-raġunament. Jekk
+      ikun hemm eżempju, għandek tikkonforma b’mod strett mal-format tal-output jew tar-risposta f’dak
+      l-eżempju.'
+    to: 'Inti tingħata problema, it-task tiegħek hija li twieġeb il-mistoqsija billi taħseb pass pass,
+      b’mod ċar u speċifiku.
+
+      Meta tkun għamilt ir-raġunament tiegħek, ipprovdi r-risposta fil-forma li ġejja, billi tuża t-tagħat
+      tar-risposta biss:
+
+      <answer>risposta hawn</answer>
+
+      Fejn trid iżżid biss ir-risposta finali bejn it-tagħat tar-risposta, mingħajr spjegazzjonijiet.
+      Jekk ikun hemm eżempju, għandek issegwi b’mod strett il-format tal-output jew tar-risposta f’dak
+      l-eżempju.'
+    reason: 'The phrase ''Tikteb problema'' incorrectly translates ''Given a problem'' as if the solver
+      is to write a problem, rather than being given one; it should be ''Inti tingħata problema'' or similar.
+      Also, ''analizzajt ir-raġunament tiegħek'' (you have analyzed your reasoning) does not match the
+      source ''once you have thought about the reasoning process'' and sounds unnatural in this context.
+      The instruction should be neutral and directive, not retrospective. Furthermore, ''Tibqa’ biss bejn
+      dawn il-istess tags tar-risposta'' misrepresents the original: it says to stay only between the
+      response tags, but the original instructs to put only the final answer inside the tags, not the
+      entire response. This could confuse the solver. The phrase ''mingħajr spjegazzjonijiet tar-raġunament''
+      is added content not in the original and alters the meaning. Finally, ''għandek tikkonforma b’mod
+      strett'' uses a slightly off register and ''konforma'' is less precise than ''segwi'' (follow) in
+      this context. The overall instruction is not fully accurate or natural.'
+  - event: repair
+    date: '2026-12-20'
+    round: 4
+    path: default
+    from: 'Inti tingħata problema, it-task tiegħek hija li twieġeb il-mistoqsija billi taħseb pass pass,
+      b’mod ċar u speċifiku.
+
+      Meta tkun għamilt ir-raġunament tiegħek, ipprovdi r-risposta fil-forma li ġejja, billi tuża t-tagħat
+      tar-risposta biss:
+
+      <answer>risposta hawn</answer>
+
+      Fejn trid iżżid biss ir-risposta finali bejn it-tagħat tar-risposta, mingħajr spjegazzjonijiet.
+      Jekk ikun hemm eżempju, għandek issegwi b’mod strett il-format tal-output jew tar-risposta f’dak
+      l-eżempju.'
+    to: 'Tikteb soluzzjoni għall-problema li tkun mogħtija billi taħseb pass pass, b’mod ċar u dettaljat.
+
+      Wara li tkun analizzajt ir-raġunament, ipprovdi r-risposta biss fil-forma li ġejja, uża biss il-karattri
+      tar-risposta:
+
+      <answer>risposta hawn</answer>
+
+      L-ebda spjegazzjoni ma tridx tinżamm bejn il-karattri tar-risposta, inkludi biss ir-risposta finali.
+      Meta jkun hemm eżempju, għandek issegwi b’mod strett il-forma tal-eżempju stess.'
+    reason: The phrase 'billi tuża t-tagħat tar-risposta biss' is unnatural and incorrect Maltese; 't-tagħat'
+      is a malformed word (should be 'it-tagħġiba' or more naturally 'il-karatteri') and 'tar-risposta'
+      does not correctly modify it. The correct and natural phrasing would be 'biss il-karattri <answer>...</answer>'.
+      Additionally, 'Fejn trid iżżid biss ir-risposta finali' uses 'Fejn trid' (Where you want) which
+      is both incorrect in register and meaning — it should be a command, not a suggestion. A correct
+      version would use 'Iżżid biss...' or 'Ikteb biss...'. The instruction also incorrectly uses 'il-format
+      tal-output/answer' where 'output' is left untranslated, which is inappropriate in formal Maltese
+      instruction. The phrase 'jekk ikun hemm eżempju' is acceptable but 'jekk' can sound conditional;
+      'meta' (when) would be more precise as in the English original. Overall, the draft is not natural
+      Maltese and distorts the original meaning in parts.
+  - event: model_check
+    date: '2026-12-20'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+default: 'Tikteb soluzzjoni għall-problema li tkun mogħtija billi taħseb pass pass, b’mod ċar u dettaljat.
+
+  Wara li tkun analizzajt ir-raġunament, ipprovdi r-risposta biss fil-forma li ġejja, uża biss il-karattri
+  tar-risposta:
+
+  <answer>risposta hawn</answer>
+
+  L-ebda spjegazzjoni ma tridx tinżamm bejn il-karattri tar-risposta, inkludi biss ir-risposta finali.
+  Meta jkun hemm eżempju, għandek issegwi b’mod strett il-forma tal-eżempju stess.'

@@ -16,3 +16,13 @@ RELEASE_LANGUAGES = frozenset(EU_OFFICIAL + CO_OFFICIAL + CANDIDATES + SCANDINAV
 BANNED = frozenset({"ru", "ka"})
 
 DEFAULT_LANGUAGE = "en"
+
+# Extra codes accepted on request, each standing for a code above. OpenEuroLLM's language list
+# has `no` (Norwegian); the wording here is per written form, `nb` (Bokmal) and `nn` (Nynorsk).
+# An alias is not a release language: `languages="all"` and `available_languages` never list it.
+ALIASES = {"no": "nb"}
+
+
+def resolve_language(language):
+    """The code whose wording is used for `language`: `ALIASES[language]`, else `language` unchanged."""
+    return ALIASES.get(language, language) if isinstance(language, str) else language

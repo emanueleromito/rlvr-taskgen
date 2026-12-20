@@ -177,6 +177,14 @@ def test_export_round_trip(tmp_path):
     assert set(m["templates"]["basic_arithmetic/it"]) >= {"level", "sha256", "drafted_by", "judge", "reviewed_by"}
 
 
+def test_export_alias_rows_verify(tmp_path):
+    rows, m = _export(tmp_path, langs=("no", "it"))
+    assert ex.read_export(tmp_path) == rows
+    assert m["languages"] == ["it", "no"]
+    assert m["templates"]["basic_arithmetic/no"]["wording_lang"] == "nb"
+    assert {r["info"]["wording_lang"] for r in rows if r["info"]["lang"] == "no"} == {"nb"}
+
+
 def test_export_is_byte_identical(tmp_path):
     _, a = _export(tmp_path / "a")
     _, b = _export(tmp_path / "b")

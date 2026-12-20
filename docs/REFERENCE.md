@@ -11,7 +11,6 @@ data policy admits only allow-listed licences for final training data, so the de
 tasks whose sources are all on the allow-list.
 
 <!-- reference:begin -->
-
 #### Licence scopes
 
 Allow-list (`ALLOWED_LICENCES`): `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `CC-BY-4.0`, `CC0-1.0`, `CDLA-Permissive-2.0`, `ISC`, `MIT`.
@@ -93,6 +92,8 @@ Allow-list (`ALLOWED_LICENCES`): `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `
 
 OpenEuroLLM list: 35 codes. In this repo only: `nb`, `nn`. In the OpenEuroLLM list only: `no`.
 
+Aliases (`ALIASES`; accepted when asked for by name, not part of `"all"`; rows keep the asked code in `info.lang` and the code whose wording they use in `info.wording_lang`): `no` -> `nb`.
+
 English answer-format instruction at `min_level=2` (no system-prompt file at level 2 or above): `eu`, `ga`, `is`, `lv`, `mt`, `sk`.
 
 Template files per wording level, over 100 converted tasks (`system_prompt` not counted). Levels: 1 flagged or not checked; 2 passed a model check by the drafting model; 3 passed a model check by another model family; 4 reviewed by a human, or upstream English. `Human-reviewed` counts non-English files whose `_meta.reviewed_by` starts with `human:`.
@@ -144,7 +145,7 @@ Non-English wording is unreviewed by native speakers unless `_meta.reviewed_by` 
 | Name | Default | Allowed values / type | Meaning |
 |---|---|---|---|
 | `tasks` | `None` | `Optional[list[str] \| str]` | task names, comma string, or None/"all" for the default set (converted, deterministic, licence-allowlisted; see `rows.default_tasks`). |
-| `languages` | `None` | `Optional[list[str] \| str]` | language codes, comma string, or None/"all" for all release languages. |
+| `languages` | `None` | `Optional[list[str] \| str]` | language codes, comma string, or None/"all" for all release languages. `no` is an alias of `nb` (same items; rows carry `info.lang="no"`, `info.wording_lang="nb"`); asking for both raises. "all" does not include `no`. |
 | `n` | `100` | `int` | items per (task, language). Item `idx` is the same problem in every language. |
 | `seed` | `42` | `int` | item `idx` is generated from `Random(seed + idx)`, as upstream. |
 | `min_level` | `2` | 1, 2, 3, 4 | wording level to include (1 flagged, 2/3 passed a model check, 4 human/upstream). |

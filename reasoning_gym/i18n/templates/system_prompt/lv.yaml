@@ -1,23 +1,21 @@
 _meta:
   drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
-    via openrouter/Mistral 2026-12-17
+    via openrouter/Mistral 2026-12-20
   reviewed_by: null
   model_checked: flagged
   model_flags:
-    default: 'The phrase ''Dotam uzdevumam jāatbild uz jautājumu'' inaccurately translates the source:
-      ''your task is to answer the question'' becomes ''the given task requires answering the question'',
-      which changes the focus and agency. The Latvian draft uses a passive construction (''Dotam uzdevumam
-      jāatbild'') instead of addressing the solver directly as in the English original. The instruction
-      should address the solver directly (e.g., ''tavi uzdevumi ir atbildēt''), but instead it sounds
-      like an impersonal description. Additionally, ''pamatojuma izstrādāšanas'' (developing the reasoning)
-      is less natural and more bureaucratic than ''thinking step-by-step''. A more natural and direct
-      equivalent would be ''izsver katru soli'' or ''apsver pamatojumu soli pa solim''. Also, ''Atbildes
-      iezīmēs'' is an unnatural rendering of ''inside the answer tags'' — ''atbildes iezīmēs'' is not
-      standard Latvian; ''iezīmēs'' refers to ''marks'', but in this technical context, ''tagos'' or ''iekavās''
-      would be clearer and more accurate. The phrase ''norādi tikai galīgo atbildi'' is acceptable, but
-      the overall register is slightly off due to the passive and impersonal phrasing.'
-  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 3 repair
-    rounds; temperature 0, seed 44; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+    default: The phrase 'pārdomājot katru soli pēc kārtas' implies 'thinking through each step in order',
+      which is close but not fully equivalent to 'thinking step-by-step in a clear and specific manner'
+      — the emphasis on clarity and specificity is lost. Additionally, 'sniedz atbildi šādā formātā' (provide
+      the answer in this format) is acceptable, but the instruction 'Atbildes tagos neiekļau neko citu
+      kā tikai galīgo atbildi' is awkward and slightly unnatural; a more natural phrasing would be 'Iekļauj
+      tikai galīgo atbildi atbildes tagos'. Furthermore, 'atbildes tagu norādes' (answer tag notation)
+      is not standard terminology and sounds unnatural in Latvian; 'formāts' or 'formāta norādījums' would
+      be better. The phrase 'Ja dots piemērs, stingri ievēro...' is imperative and acceptable, but 'dots
+      piemērs' is less natural than 'ja ir dots piemērs' or 'ja dots piemērs'. Overall, the meaning is
+      mostly preserved but the register and phrasing are not fully natural or precise.
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 4 repair
+    rounds; temperature 0, seed 4302; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
     via openrouter/DeepInfra; repaired: default.'
   history:
   - event: draft
@@ -182,11 +180,272 @@ _meta:
     by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
     result: flagged
     open_flags: 1
-default: 'Dotam uzdevumam jāatbild uz jautājumu, pakāpeniski un skaidri izdomājot katru soli.
+  - event: draft
+    date: '2026-12-20'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-20
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-20'
+    round: 1
+    path: default
+    from: 'Dotajam uzdevumam jāatbild uz jautājumu, pakāpeniski un skaidri izdomājot katru soli.
 
-  Pēc pamatojuma izstrādāšanas iesniedz atbildi šādā formātā:
+      Pēc pamatojuma izstrādāšanas atbildi jānorāda šādā formātā:
 
-  <answer>atbilde šeit</answer>
+      <answer>atbilde šeit</answer>
 
-  Atbildes iezīmēs neiekļauj pamatojumu, norādi tikai galīgo atbildi. Ja dots piemērs, stingri ievēro
-  tajā norādīto izvades vai atbildes formātu.'
+      Atbildes iezīmēs pamatojumu neiekļauj, norādi tikai galīgo atbildi. Ja dots piemērs, stingri ievēro
+      izvadformātu, kas parādīts piemērā.
+
+      '
+    to: 'Dotajam uzdevumam atbildi uz jautājumu, risinot to pakāpeniski un skaidri.
+
+      Pēc pamatojuma pārdomāšanas atbildi norādiet šādā formātā:
+
+      <answer>atbilde šeit</answer>
+
+      Starp atbildes tagiem neiekļaujiet pamatojumu, sniedziet tikai galīgo atbildi. Ja dots piemērs,
+      stingri ievērojiet izvadformātu, kas parādīts piemērā.'
+    reason: The phrase 'pakāpeniski un skaidri izdomājot katru soli' is less natural and slightly awkward;
+      a more standard phrasing would be 'pārdomājot katru soli pakāpeniski un skaidri' or 'risinājumu
+      izklāstot pakāpeniski'. Also, 'izstrādāšanas' in 'Pēc pamatojuma izstrādāšanas' is too formal and
+      technical for this context; 'pabeigšanas' or 'pārdomāšanas' would be more appropriate. The phrase
+      'Atbildes iezīmēs' is unnatural; 'atbildes tagos' or 'starp atbildes tagiem' would be more accurate
+      and natural. The instruction should use more standard Latvian educational register.
+  - event: repair
+    date: '2026-12-20'
+    round: 2
+    path: default
+    from: 'Dotajam uzdevumam atbildi uz jautājumu, risinot to pakāpeniski un skaidri.
+
+      Pēc pamatojuma pārdomāšanas atbildi norādiet šādā formātā:
+
+      <answer>atbilde šeit</answer>
+
+      Starp atbildes tagiem neiekļaujiet pamatojumu, sniedziet tikai galīgo atbildi. Ja dots piemērs,
+      stingri ievērojiet izvadformātu, kas parādīts piemērā.'
+    to: 'Dotajam uzdevumam atbildi uz jautājumu, izmantojot skaidru un precīzu pakāpenisku domāšanu.
+
+      Pēc domāšanas procesa izanalizēšanas sniedzi atbildi šādā formātā:
+
+      <answer>atbilde šeit</answer>
+
+      Atbildes tagos neiekļauj pamatojumu, norādi tikai galīgo atbildi. Ja dots piemērs, stingri ievēro
+      atbildes formātu, kas parādīts piemērā.'
+    reason: The phrase 'risinot to pakāpeniski un skaidri' is less precise than 'thinking step-by-step
+      in a clear and specific manner' — 'risinot' implies solving rather than reasoning, and 'skaidri'
+      (clearly) omits 'specific'. The instruction should emphasize reasoning, not just solving. Also,
+      'pēc pamatojuma pārdomāšanas' (after reasoning through the explanation) is an awkward rephrasing
+      of 'once you have thought about the reasoning process' and sounds unnatural in Latvian. The phrase
+      'atbildi norādiet šādā formātā' is acceptable but slightly more formal than the original tone. The
+      use of 'stingri ievērojiet izvadformātu, kas parādīts piemērā' is acceptable, but 'output/answer
+      format' is better rendered as 'atbildes formāts' for consistency. Overall, the meaning is close
+      but not fully equivalent, and the register is slightly off due to unnatural phrasing.
+  - event: repair
+    date: '2026-12-20'
+    round: 3
+    path: default
+    from: 'Dotajam uzdevumam atbildi uz jautājumu, izmantojot skaidru un precīzu pakāpenisku domāšanu.
+
+      Pēc domāšanas procesa izanalizēšanas sniedzi atbildi šādā formātā:
+
+      <answer>atbilde šeit</answer>
+
+      Atbildes tagos neiekļauj pamatojumu, norādi tikai galīgo atbildi. Ja dots piemērs, stingri ievēro
+      atbildes formātu, kas parādīts piemērā.'
+    to: 'Dotajam uzdevumam atrisini jautājumu, pakāpeniski un skaidri izdomājot katru soli.
+
+      Kad esi izdomājis atbildes pamatojumu, sniedz atbildi šādā formātā:
+
+      <answer>answer here</answer>
+
+      Atbildes tagos neiekļauj pamatojumu, norādi tikai galīgo atbildi. Ja dots piemērs, stingri ievēro
+      atbildes formātu, kas parādīts piemērā.'
+    reason: The phrase 'pēc domāšanas procesa izanalizēšanas' (after analyzing the reasoning process)
+      is not equivalent to 'once you have thought about the reasoning process' and sounds overly formal
+      and unnatural in this context. The original instructs the solver to think step by step and then
+      provide the answer; the Latvian draft incorrectly implies a post-analysis step, altering the meaning
+      and register. Additionally, 'sniedzi atbildi' is in the imperative but uses a less common second-person
+      singular form, which may sound awkward; standard instruction register in Latvian would use 'sniedz'
+      or rephrase more directly. The phrase 'atbilde šeit' inside the tags should not be translated—only
+      the surrounding text—because the instruction says to keep 'answer here' inside the tags unchanged.
+      Translating it to 'atbilde šeit' violates this requirement.
+  - event: repair
+    date: '2026-12-20'
+    round: 4
+    path: default
+    from: 'Dotajam uzdevumam atrisini jautājumu, pakāpeniski un skaidri izdomājot katru soli.
+
+      Kad esi izdomājis atbildes pamatojumu, sniedz atbildi šādā formātā:
+
+      <answer>answer here</answer>
+
+      Atbildes tagos neiekļauj pamatojumu, norādi tikai galīgo atbildi. Ja dots piemērs, stingri ievēro
+      atbildes formātu, kas parādīts piemērā.'
+    to: 'Dotam uzdevumam atrisini jautājumu, pakāpeniski un skaidri izdomājot katru soli.
+
+      Pēc tam sniedz tikai galīgo atbildi starp atbildes tagiem:
+
+      <answer>atbilde šeit</answer>
+
+      Neiekļauj pamatojumu atbildes tagos, norādi tikai atbildes vārdu vai skaitli. Ja dots piemērs, stingri
+      ievēro piemērā parādīto atbildes formātu.'
+    reason: The phrase 'atrakstīt atbildes pamatojumu' implies that the solver should first think through
+      or write down the reasoning, which is not in the original English. The original instructs to think
+      step by step but does not require articulating or preparing the reasoning before the answer. This
+      could mislead the solver into writing reasoning outside the tags. Also, 'sniedz atbildi šādā formātā'
+      (provide the answer in this format) refers to a format that includes the placeholder 'answer here',
+      but the instruction must not depend on interpreting the placeholder correctly. The key issue is
+      that the Latvian version risks encouraging extra output beyond the final answer inside the tags,
+      and the phrase 'kad esi izdomājis atbildes pamatojumu' (once you have figured out the answer's reasoning)
+      adds a step not present in the original.
+  - event: model_check
+    date: '2026-12-20'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+  - event: draft
+    date: '2026-12-20'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-20
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-20'
+    round: 1
+    path: default
+    from: 'Dotajam uzdevumam jāatbild uz jautājumu, secīgi un skaidri iztēlojoties katru soļu.
+
+      Pēc tam, kad esi izdomājis risinājuma loģiku, atbildi ieraksti šādā formātā:
+
+      <answer>atbilde šeit</answer>
+
+      Atbildes iezīmēs neiekļauj pamatojumu, norādi tikai galīgo atbildi. Ja dots piemērs, stingri ievēro
+      izkārtojumu un atbildes formātu, kas tajā parādīts.
+
+      '
+    to: 'Dotajam uzdevumam atbildi uz jautājumu, pārdomājot soli pa solim skaidri un konkrēti.
+
+      Kad esi izstrādājis risinājuma loģiku, atbildi ieraksti šādā formātā, izmantojot norādītās atbildes
+      iezīmes:
+
+      <answer>atbilde šeit</answer>
+
+      Atbildes iezīmēs neiekļauj pamatojumu, norādi tikai galīgo atbildi. Ja dots piemērs, stingri ievēro
+      izkārtojumu un atbildes formātu, kas tajā parādīts.
+
+      '
+    reason: The phrase 'iztēlojoties katru soļu' means 'imagining each step', which is not the same as
+      'thinking step-by-step'. 'Iztēlojoties' implies visualization or mental imagery, rather than logical
+      reasoning. The correct expression should be 'pārdomājot soli pa solim' or 'secīgi pārdomājot'. This
+      changes the meaning and thus fails to convey the original instruction accurately.
+  - event: repair
+    date: '2026-12-20'
+    round: 2
+    path: default
+    from: 'Dotajam uzdevumam atbildi uz jautājumu, pārdomājot soli pa solim skaidri un konkrēti.
+
+      Kad esi izstrādājis risinājuma loģiku, atbildi ieraksti šādā formātā, izmantojot norādītās atbildes
+      iezīmes:
+
+      <answer>atbilde šeit</answer>
+
+      Atbildes iezīmēs neiekļauj pamatojumu, norādi tikai galīgo atbildi. Ja dots piemērs, stingri ievēro
+      izkārtojumu un atbildes formātu, kas tajā parādīts.
+
+      '
+    to: 'Dotajam uzdevumam atbildi uz jautājumu, pārdomājot soli pa solim skaidri un konkrēti.
+
+      Kad esi izdomājis risinājuma loģiku, atbildi sniedz šādā formātā:
+
+      <answer>atbilde šeit</answer>
+
+      Atbildes tagos neiekļauj pamatojumu, sniedz tikai galīgo atbildi. Ja dots piemērs, stingri ievēro
+      izkārtojumu un atbildes formātu, kas tajā parādīts.
+
+      '
+    reason: The phrase 'izmantojot norādītās atbildes iezīmes' (using the specified answer markers) is
+      not in the original English and adds instruction not present in the source. The source does not
+      mention 'markers' or 'specified' elements; it simply instructs to provide the answer in the given
+      format with the exact tags. This addition could confuse the solver. Additionally, 'atbildes iezīmēs'
+      (in answer markers) is an unnatural translation of 'inside the answer tags'; 'iekļaut atbildes iezīmēs'
+      misrepresents the meaning of 'inside' and uses an awkward, non-standard term 'iezīmes' for 'tags'.
+      The correct and natural term would be 'iekavās' or 'tagos'. Furthermore, 'norādītās atbildes iezīmes'
+      implies that the answer markers are described elsewhere, which is not the case. The instruction
+      should refer to the format line directly, as in the source.
+  - event: repair
+    date: '2026-12-20'
+    round: 3
+    path: default
+    from: 'Dotajam uzdevumam atbildi uz jautājumu, pārdomājot soli pa solim skaidri un konkrēti.
+
+      Kad esi izdomājis risinājuma loģiku, atbildi sniedz šādā formātā:
+
+      <answer>atbilde šeit</answer>
+
+      Atbildes tagos neiekļauj pamatojumu, sniedz tikai galīgo atbildi. Ja dots piemērs, stingri ievēro
+      izkārtojumu un atbildes formātu, kas tajā parādīts.
+
+      '
+    to: 'Dotajam uzdevumam atbildi uz jautājumu, izmantojot skaidru un konkrētu soli pa solim domāšanu.
+
+      Kad esi izdomājis domāšanas procesu, sniedz atbildi šādā formātā:
+
+      <answer>atbilde šeit</answer>
+
+      Atbildes tagos neiekļauj pamatojumu, sniedz tikai galīgo atbildi. Ja dots piemērs, stingri ievēro
+      dotajā piemērā parādīto atbildes formātu un norādīto atbildes tagu lietojumu.'
+    reason: 'The phrase ''risinājuma loģiku'' (back-translation: ''the logic of the solution'') is not
+      equivalent to ''the reasoning process'' in the original. The original instructs the solver to think
+      step-by-step, not to produce or figure out a ''logic of the solution''. This changes the meaning
+      slightly, making it more about deducing a solution structure than about performing step-by-step
+      reasoning. Additionally, ''sniedz šādā formātā'' (''provide in the following format'') is less precise
+      than ''provide the answer in the following format'', as it omits explicit reference to ''the answer''.
+      The phrase ''ievēro izkārtojumu un atbildes formātu'' (''follow the layout and answer format'')
+      adds ''layout'', which is not in the original and may introduce confusion. The instruction should
+      match the original more closely in both meaning and register.'
+  - event: repair
+    date: '2026-12-20'
+    round: 4
+    path: default
+    from: 'Dotajam uzdevumam atbildi uz jautājumu, izmantojot skaidru un konkrētu soli pa solim domāšanu.
+
+      Kad esi izdomājis domāšanas procesu, sniedz atbildi šādā formātā:
+
+      <answer>atbilde šeit</answer>
+
+      Atbildes tagos neiekļauj pamatojumu, sniedz tikai galīgo atbildi. Ja dots piemērs, stingri ievēro
+      dotajā piemērā parādīto atbildes formātu un norādīto atbildes tagu lietojumu.'
+    to: 'Dotajam uzdevumam atbildi uz jautājumu, pārdomājot katru soli pēc kārtas skaidri un konkrēti.
+
+      Kad esi izanalizējis domāšanas procesu, sniedz atbildi šādā formātā:
+
+      <answer>answer here</answer>
+
+      Atbildes tagos neiekļau neko citu kā tikai galīgo atbildi. Ja dots piemērs, stingri ievēro piemērā
+      parādīto izvades formātu un atbildes tagu norādes.'
+    reason: The phrase 'izmantojot skaidru un konkrētu soli pa solim domāšanu' inaccurately translates
+      'thinking step-by-step in a clear and specific manner' — the Latvian version reads more like 'using
+      clear and concrete step-by-step thinking', which is awkward and less natural in Latvian. A more
+      natural phrasing would be 'pārdomājot katru soli pēc kārtas skaidri un konkrēti'. Additionally,
+      'sniedz atbildi šādā formātā' is acceptable, but the instruction about the answer tags is overly
+      wordy and slightly redundant with 'atbildes tagu lietojumu'. The phrase 'norādīto atbildes tagu
+      lietojumu' is unnatural — 'lietojumu' (usage) is vague and not standard in this context. Furthermore,
+      'atbilde šeit' inside the tags should remain in English as 'answer here' according to the instruction,
+      but it was translated, violating the requirement to keep the content inside <answer> tags as 'answer
+      here'. This affects all examples using the placeholder.
+  - event: model_check
+    date: '2026-12-20'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: flagged
+    open_flags: 1
+default: 'Dotajam uzdevumam atbildi uz jautājumu, pārdomājot katru soli pēc kārtas skaidri un konkrēti.
+
+  Kad esi izanalizējis domāšanas procesu, sniedz atbildi šādā formātā:
+
+  <answer>answer here</answer>
+
+  Atbildes tagos neiekļau neko citu kā tikai galīgo atbildi. Ja dots piemērs, stingri ievēro piemērā parādīto
+  izvades formātu un atbildes tagu norādes.'

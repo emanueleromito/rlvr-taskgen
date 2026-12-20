@@ -2,14 +2,6 @@
 
 Items marked (paid) need an API run; (compute) need GPUs.
 
-## Decide
-
-- [ ] `nb`/`nn` (Bokmål and Nynorsk, this repo) vs `no` (Norwegian, OpenEuroLLM's list). Which codes should rows carry?
-- [ ] Number answers: should the scorer accept the Unicode minus sign and no-break spaces, per language?
-- [ ] Stale upstream files: `CONTRIBUTING.md` (mentions `eval/r1/`, a path that no longer exists),
-      `GALLERY.md`, `scripts/` (`generate_gallery.py`, `debug_curricula.py`, `hf_dataset`), the `training/evaluations`
-      exclude in `.pre-commit-config.yaml`.
-
 ## Run
 
 - [ ] Run the environment once in a real prime-rl job (compute).
@@ -69,7 +61,10 @@ Items marked (paid) need an API run; (compute) need GPUs.
     - sentence_reordering: lv uk
     - simple_integration: sv
 - [ ] The six languages with an English answer-format instruction (eu, ga, is, lv, mt, sk) need a
-      translation that passes the check or a native one. `lt` passed but kept "answer here" in English.
+      translation that passes the check or a native one. Two more harness runs (seeds 4301 and 4302,
+      `--rounds 4`) left all six flagged. The judge has flagged a translated "answer here" (sk
+      before, ga and is with seed 4301), although the task notes ask for it to be translated. `lt` passed but kept
+      "answer here" in English; no harness check looks at that.
 - [ ] `language_reward` (`language_reward_weight` > 0) is untested here.
 
 ## Experiment (`experiments/multilingual-rl/`)

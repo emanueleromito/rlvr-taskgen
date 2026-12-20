@@ -18,8 +18,13 @@ Counts come from `python rlvr_tools/gen_reference.py` and `python rlvr_tools/wor
 ## Language codes
 
 - OpenEuroLLM's target-language list has `no` (Norwegian). This repo has `nb` (Norwegian Bokmål) and
-  `nn` (Norwegian Nynorsk), the two written forms of Norwegian, and no `no`. Which codes rows should
-  carry is open, see `TODO.md`. `languages="all"` gives 36 codes here; OpenEuroLLM's list has 35.
+  `nn` (Norwegian Nynorsk), the two written forms of Norwegian. `no` is an alias of `nb`
+  (`reasoning_gym.i18n.ALIASES`): same items, rows carry `info.lang="no"` and `info.wording_lang="nb"`.
+  `languages="all"` gives 36 codes here (`nb` and `nn`, no `no`); OpenEuroLLM's list has 35. Asking
+  for `no` and `nb` together raises.
+- `language_reward` compares fastText labels of question and answer and does not read `info.lang`,
+  so the alias does not change it. fastText labels Norwegian as `no` or `nn`; whether a Nynorsk
+  question and an answer labelled `no` count as a match was not measured.
 
 ## Tasks
 
@@ -39,8 +44,12 @@ Counts come from `python rlvr_tools/gen_reference.py` and `python rlvr_tools/wor
   positive reward path (a correct answer scores 1) is untested for them. `graph_color`,
   `propositional_logic` and `rubiks_cube` have an empty gold string, but a correct answer for them is
   tested.
-- **Number answers.** Whether the scorer should accept the Unicode minus sign and no-break spaces in
-  numbers is not decided.
+- **Number answers.** Gold numbers are written in ASCII (`-`, digits, `.`, no digit grouping) in every
+  language (checked on 5 items per task and language, `--seed 42`). The env layer retries a number answer once with a typographic
+  minus (U+2212, U+2012, U+2013, U+FE63, U+FF0D) made `-` and no-break/thin-space grouping (U+00A0,
+  U+202F, U+2009, groups of three) removed, and keeps the higher score. Decimal comma vs point is not
+  touched: `3,5` for `3.5` scores what the task's scorer gives. Plain spaces and other grouping
+  characters (`1.234`, `1'234`) are not normalised. `create_dataset` scoring is upstream's.
 
 ## Exports
 
