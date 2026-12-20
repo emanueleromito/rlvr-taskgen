@@ -2,6 +2,7 @@
 
 Notice of changes under Apache-2.0 section 4(b). Forked from upstream commit
 `1ac2f636792062624fcaa3a65dcf03772f79ca33` (0.1.26.dev0); `LICENSE` and `NOTICE.txt` are unchanged.
+The distribution is renamed `rlvr-taskgen` (0.2.0); the import package is still `reasoning_gym`.
 
 - **Task modules** (100 tasks): English strings moved unchanged into `templates/<task>/en.yaml`,
   a `language` config field added (default `"en"`), and non-English code paths added (word lists,
@@ -10,7 +11,13 @@ Notice of changes under Apache-2.0 section 4(b). Forked from upstream commit
 - **System prompt**: `SYSTEM_PROMPTS["default"]` from `reasoning_gym/utils.py` copied unchanged into
   `templates/system_prompt/en.yaml` so it can be translated; `utils.py` is unchanged.
 - **New**: `reasoning_gym/i18n/`, `rlvr_tools/`, `envs/rlvr_taskgen_env/` (prime-rl environment),
-  `tests/test_i18n*.py`, `tests/test_rlvr_env_rows.py`, `experiments/`, and data in
+  `docs/`, `reasoning_gym/licences.py` and `licences.yaml` (licence of every task source, allow-list),
+  `tests/test_i18n*.py`, `tests/test_rlvr_env*.py`, `tests/test_licences.py`, `experiments/`, and data in
   `reasoning_gym/data/words/` (CC BY-SA 4.0) and `reasoning_gym/data/sentences/` (CC BY 2.0 FR;
   licences differ from the repo's, see each folder's `SOURCES.md`).
-- **Also edited**: `pyproject.toml` (packages templates and data) and `README.md` (the part above the original README).
+- **Also edited**: `pyproject.toml` (distribution name and version, `pycosat` moved to the optional
+  extra `zebra`, packages templates and data), `reasoning_gym/__init__.py` (`__version__`), the
+  vendored `sat_utils.py` (lazy import of `pycosat`), `.github/workflows/tests.yml`.
+- **Removed**: the upstream `training/`, `eval/`, `examples/`, `notebooks/` and `assets/` folders, which
+  nothing here uses. `README.md` is rewritten: the upstream README body is dropped, upstream is credited
+  and linked.
