@@ -3,14 +3,22 @@
 A row is one item of one task in one language:
 
     {"prompt": [system?, user], "question": str, "answer": str,
-     "info": {task, lang, level, seed, size, idx, config, system_prompt_lang}}
+     "info": {task, lang, level, seed, size, idx, config, licence,
+              answer_instruction, instruction_lang, system_prompt_lang}}
 
 `info` is enough to rebuild the item, so scoring regenerates it instead of storing metadata.
 Item `idx` uses the same seed in every language: same problem, only the wording changes.
+
+The answer-format instruction (`<answer>...</answer>`) is Reasoning Gym's "default" system prompt,
+in the row's language from `templates/system_prompt/<lang>.yaml` (English when that file is below
+`min_level`). `answer_instruction` puts it at the end of the user message ("user", default), in the
+system message ("system") or nowhere ("none").
 """
 from __future__ import annotations
 
+import copy
 import json
+import os
 import random
 from functools import lru_cache
 from typing import Any, Iterable, Optional
@@ -18,15 +26,94 @@ from typing import Any, Iterable, Optional
 from reasoning_gym.factory import DATASETS, create_dataset
 from reasoning_gym.i18n import BANNED, RELEASE_LANGUAGES, TEMPLATES_DIR, load_templates
 from reasoning_gym.i18n.levels import file_level
+from reasoning_gym.licences import ALLOWED_LICENCES, is_allowlisted, licence_of, sources_of
 from reasoning_gym.utils import SYSTEM_PROMPTS
 
-__all__ = ["build_rows", "default_tasks", "entry_for", "prompt_for", "score", "select", "system_prompt_for"]
+__all__ = [
+    "ANSWER_INSTRUCTIONS",
+    "HASH_SEED_TASKS",
+    "LICENCE_SCOPES",
+    "NON_DETERMINISTIC_TASKS",
+    "answer_instruction_for",
+    "build_rows",
+    "check_tasks",
+    "default_tasks",
+    "entry_for",
+    "prompt_for",
+    "prompt_parts",
+    "resolve_prompt_args",
+    "score",
+    "score_entry",
+    "select",
+    "system_prompt_for",
+]
 
 SYSTEM_TASK = "system_prompt"  # templates/system_prompt/<lang>.yaml, key "default"
+ANSWER_INSTRUCTIONS = ("user", "system", "none")
+LICENCE_SCOPES = ("allowlisted", "all")
+# Same seed, different output across runs (upstream): cannot be exported or scored by regeneration.
+NON_DETERMINISTIC_TASKS = frozenset({"codeio"})
+# Same seed, different output across processes unless PYTHONHASHSEED is fixed (upstream iterates
+# over sets of strings). Measured with rlvr_tools/export_jsonl.py under PYTHONHASHSEED=1 vs 2
+# (all tasks, all languages, n=5, --seed 42); only these five differed.
+HASH_SEED_TASKS = frozenset(
+    {"isomorphic_strings", "knight_swap", "polynomial_multiplication", "ransom_note", "word_ladder"}
+)
 
-def default_tasks() -> list[str]:
-    """Converted tasks: registered and with an `en.yaml` template."""
-    return sorted(t for t in DATASETS if (TEMPLATES_DIR / t / "en.yaml").is_file())
+
+def python_hash_seed() -> Optional[str]:
+    """The fixed PYTHONHASHSEED of this process, or None when string hashing is randomised.
+
+    Read from the environment, which Python only honours at start-up: setting it from inside a
+    running process does not count, so it must be set by the launcher."""
+    value = os.environ.get("PYTHONHASHSEED")
+    return None if value in (None, "", "random") else value
+
+
+def _check_scope(licence_scope: str) -> None:
+    if licence_scope not in LICENCE_SCOPES:
+        raise ValueError(f"licence_scope must be one of {LICENCE_SCOPES}, got {licence_scope!r}")
+
+
+def default_tasks(licence_scope: str = "allowlisted") -> list[str]:
+    """Converted tasks (registered, with an `en.yaml` template) that are deterministic across processes
+    (not in `NON_DETERMINISTIC_TASKS` or `HASH_SEED_TASKS`) and, for `licence_scope="allowlisted"`,
+    whose every source licence is in `ALLOWED_LICENCES`."""
+    _check_scope(licence_scope)
+    return sorted(
+        t
+        for t in DATASETS
+        if (TEMPLATES_DIR / t / "en.yaml").is_file()
+        and t not in NON_DETERMINISTIC_TASKS
+        and t not in HASH_SEED_TASKS
+        and (licence_scope == "all" or is_allowlisted(t))
+    )
+
+
+def check_tasks(tasks: Iterable[str], licence_scope: str = "allowlisted") -> None:
+    """Raise ValueError for a task that is unknown, non-deterministic, hash-seed dependent while this
+    process has no fixed PYTHONHASHSEED, or outside `licence_scope`."""
+    _check_scope(licence_scope)
+    for task in tasks:
+        if task not in DATASETS:
+            raise ValueError(f"unknown task '{task}'")
+        if task in NON_DETERMINISTIC_TASKS:
+            raise ValueError(
+                f"task '{task}' is not deterministic (same seed, different output), so its rows cannot be "
+                "exported or scored by regeneration"
+            )
+        if task in HASH_SEED_TASKS and python_hash_seed() is None:
+            raise ValueError(
+                f"task '{task}' gives a different item for the same seed in each Python process unless "
+                "PYTHONHASHSEED is fixed; set the same PYTHONHASHSEED (e.g. 0) in every process that builds "
+                "or scores rows"
+            )
+        if licence_scope == "allowlisted" and not is_allowlisted(task):
+            bad = ", ".join(f"{name}: {lic}" for name, lic in sources_of(task) if lic not in ALLOWED_LICENCES)
+            raise ValueError(
+                f"task '{task}' has sources outside the licence allow-list ({bad}); "
+                "pass licence_scope='all' to use it anyway"
+            )
 
 
 def _languages(languages: Optional[Iterable[str]]) -> list[str]:
@@ -42,42 +129,95 @@ def _languages(languages: Optional[Iterable[str]]) -> list[str]:
     return out
 
 
+def _tasks(tasks: Optional[Iterable[str]], licence_scope: str) -> list[str]:
+    if tasks is None or tasks == "all":
+        return default_tasks(licence_scope)
+    if isinstance(tasks, str):
+        tasks = [x.strip() for x in tasks.split(",") if x.strip()]
+    tasks = list(tasks)
+    check_tasks(tasks, licence_scope)
+    return tasks
+
+
 def select(
     tasks: Optional[Iterable[str]] = None,
     languages: Optional[Iterable[str]] = None,
     min_level: int = 2,
+    licence_scope: str = "allowlisted",
 ) -> list[tuple[str, str, int]]:
     """(task, lang, level) pairs that have a template file at or above `min_level`. English is always level 4."""
-    if tasks is None or tasks == "all":
-        tasks = default_tasks()
-    elif isinstance(tasks, str):
-        tasks = [x.strip() for x in tasks.split(",") if x.strip()]
     out = []
-    for task in tasks:
-        if task not in DATASETS:
-            raise ValueError(f"unknown task '{task}'")
-        for lang in _languages(languages):
+    langs = _languages(languages)
+    for task in _tasks(tasks, licence_scope):
+        for lang in langs:
             lvl = file_level(task, lang)
             if lvl >= max(min_level, 1):
                 out.append((task, lang, lvl))
     return out
 
 
-def system_prompt_for(lang: str, system_prompt: Optional[str] = "auto", min_level: int = 2) -> tuple[Optional[str], Optional[str]]:
-    """(text, language of the text) of the system message for a row in `lang`.
+def answer_instruction_for(lang: str, min_level: int = 2, english: bool = False) -> tuple[str, str]:
+    """(text, language of the text) of the answer-format instruction for a row in `lang`.
 
-    "auto": the `lang` translation if its file is at `min_level` or above, else upstream English.
-    "en": upstream English. None: no system message. Any other string: used as is ("custom").
+    The `lang` translation of Reasoning Gym's "default" system prompt if its file is at `min_level`
+    or above, else upstream English. `english=True` always gives English.
     """
-    if system_prompt is None:
+    if english or lang == "en":
+        return SYSTEM_PROMPTS["default"], "en"
+    if file_level(SYSTEM_TASK, lang) >= max(min_level, 1):
+        return load_templates(SYSTEM_TASK, lang)["default"], lang
+    return SYSTEM_PROMPTS["default"], "en"
+
+
+def system_prompt_for(
+    lang: str, system_prompt: Optional[str] = "auto", min_level: int = 2
+) -> tuple[Optional[str], Optional[str]]:
+    """Legacy: (text, language of the text) of the system message for a row in `lang`.
+
+    "auto": the answer instruction in `lang` (see `answer_instruction_for`). "en": upstream English.
+    None, "" or "none": no system message. Any other string: used as is ("custom").
+    """
+    if not system_prompt or system_prompt == "none":
         return None, None
-    if system_prompt == "en" or (system_prompt == "auto" and lang == "en"):
-        return SYSTEM_PROMPTS["default"], "en"
-    if system_prompt == "auto":
-        if file_level(SYSTEM_TASK, lang) >= max(min_level, 1):
-            return load_templates(SYSTEM_TASK, lang)["default"], lang
-        return SYSTEM_PROMPTS["default"], "en"
+    if system_prompt in ("auto", "en"):
+        return answer_instruction_for(lang, min_level, english=system_prompt == "en")
     return system_prompt, "custom"
+
+
+def resolve_prompt_args(
+    system_prompt: Optional[str], answer_instruction: Optional[str]
+) -> tuple[Optional[str], str, bool]:
+    """Map (system_prompt, answer_instruction) to (custom system text or None, instruction mode, English only).
+
+    `system_prompt` None or "" = no system message; any other string = that text, verbatim.
+    `answer_instruction` "user" (default), "system" or "none".
+    Legacy keywords of `system_prompt` keep their old meaning:
+      - "auto": instruction as the system message, in the row language (= answer_instruction "system");
+      - "en":   the same, always in English;
+      - "none": no system message and no instruction (= answer_instruction "none").
+    Combinations: "auto"/"en" with answer_instruction "user" or "none" raise (contradiction);
+    "none" with an explicit answer_instruction uses that mode; a custom system text with
+    answer_instruction "system" raises (it would need two system messages).
+    """
+    if answer_instruction is not None and answer_instruction not in ANSWER_INSTRUCTIONS:
+        raise ValueError(f"answer_instruction must be one of {ANSWER_INSTRUCTIONS}, got {answer_instruction!r}")
+    if system_prompt is not None and not isinstance(system_prompt, str):
+        raise ValueError(f"system_prompt must be a string or None, got {type(system_prompt).__name__}")
+    if system_prompt in ("auto", "en"):
+        if answer_instruction not in (None, "system"):
+            raise ValueError(
+                f"system_prompt={system_prompt!r} (legacy) puts the answer instruction in the system message; "
+                f"it cannot be combined with answer_instruction={answer_instruction!r}. "
+                "Use system_prompt=None with answer_instruction instead."
+            )
+        return None, "system", system_prompt == "en"
+    if system_prompt == "none":
+        return None, answer_instruction or "none", False
+    if not system_prompt:
+        return None, answer_instruction or "user", False
+    if answer_instruction == "system":
+        raise ValueError("a custom system_prompt cannot be combined with answer_instruction='system'")
+    return system_prompt, answer_instruction or "user", False
 
 
 def prompt_for(question: str, system: Optional[str]) -> list[dict[str, str]]:
@@ -85,23 +225,72 @@ def prompt_for(question: str, system: Optional[str]) -> list[dict[str, str]]:
     return msgs + [{"role": "user", "content": question}]
 
 
-@lru_cache(maxsize=512)
+def prompt_parts(
+    question: str,
+    lang: str,
+    system_prompt: Optional[str] = None,
+    answer_instruction: Optional[str] = None,
+    min_level: int = 2,
+) -> tuple[list[dict[str, str]], dict[str, Optional[str]]]:
+    """(prompt messages, info fields) for one row. Arguments: see `resolve_prompt_args`.
+
+    "user" mode: the user message is the question, a blank line, then the instruction text.
+    """
+    custom, mode, english = resolve_prompt_args(system_prompt, answer_instruction)
+    text, text_lang = (None, None) if mode == "none" else answer_instruction_for(lang, min_level, english)
+    return _assemble(question, custom, mode, text, text_lang)
+
+
+def _assemble(question, custom, mode, text, text_lang):
+    system, system_lang = (custom, "custom") if custom is not None else (None, None)
+    user = question
+    if mode == "system":
+        system, system_lang = text, text_lang
+    elif mode == "user":
+        user = f"{question}\n\n{text.strip()}"
+    fields = {"answer_instruction": mode, "instruction_lang": text_lang, "system_prompt_lang": system_lang}
+    return prompt_for(user, system), fields
+
+
+# One dataset object per (task, lang, seed, size, config): the default set alone is 79 tasks x 36
+# languages = 2844 groups, so the cache must be larger than that or a mixed run evicts constantly.
+@lru_cache(maxsize=4096)
 def _dataset(task: str, lang: str, seed: int, size: int, config: str):
     return create_dataset(task, language=lang, seed=seed, size=size, **json.loads(config))
 
 
+def _key(info: dict) -> tuple[str, str, int, int, str]:
+    return info["task"], info["lang"], int(info["seed"]), int(info["size"]), info.get("config") or "{}"
+
+
+# Regenerated items, so that the many rollouts of one example regenerate it once (some tasks,
+# e.g. futoshiki, take about a second per item).
+@lru_cache(maxsize=8192)
+def _entry(task: str, lang: str, seed: int, size: int, config: str, idx: int) -> dict[str, Any]:
+    return _dataset(task, lang, seed, size, config)[idx]
+
+
 def entry_for(info: dict) -> dict[str, Any]:
-    ds = _dataset(info["task"], info["lang"], int(info["seed"]), int(info["size"]), info.get("config") or "{}")
-    return ds[int(info["idx"])]
+    """The regenerated item for a row's `info` (cached). Returns a copy: callers may change it.
+
+    No scorer was seen to change its entry (all-scope tasks, en, 3 items, gold and 3 wrong
+    answers), but the copy keeps a future one from corrupting the cache.
+    """
+    return copy.deepcopy(_entry(*_key(info), int(info["idx"])))
+
+
+def score_entry(answer: Optional[str], info: dict, entry: dict[str, Any]) -> float:
+    """Score an extracted answer against an item from `entry_for(info)` with the task's own
+    `score_answer`. Exceptions from the scorer propagate."""
+    return float(_dataset(*_key(info)).score_answer(answer, entry))
 
 
 def score(answer: Optional[str], info: dict) -> float:
-    """Score an extracted answer with the task's own `score_answer`, on the regenerated item."""
-    ds = _dataset(info["task"], info["lang"], int(info["seed"]), int(info["size"]), info.get("config") or "{}")
-    try:
-        return float(ds.score_answer(answer, ds[int(info["idx"])]))
-    except Exception:
-        return 0.0
+    """Score an extracted answer with the task's own `score_answer`, on the regenerated item.
+
+    Exceptions (from regeneration or from the scorer) propagate; the caller reports them.
+    """
+    return score_entry(answer, info, entry_for(info))
 
 
 def build_rows(
@@ -112,24 +301,30 @@ def build_rows(
     min_level: int = 2,
     task_configs: Optional[dict[str, dict]] = None,
     shuffle: bool = True,
-    system_prompt: Optional[str] = "auto",
+    system_prompt: Optional[str] = None,
+    answer_instruction: Optional[str] = None,
+    licence_scope: str = "allowlisted",
 ) -> list[dict[str, Any]]:
     """`n` items per (task, language). Item `idx` is the same problem in every language.
 
-    `system_prompt`: see `system_prompt_for`; the system message goes in each row's `prompt`.
+    `system_prompt`, `answer_instruction`: see `resolve_prompt_args`. `licence_scope`: "allowlisted"
+    (default) keeps only tasks whose sources all have a licence in `ALLOWED_LICENCES`; "all" allows any.
     """
+    custom, mode, english = resolve_prompt_args(system_prompt, answer_instruction)  # fail before generating
     task_configs = task_configs or {}
     rows = []
-    for task, lang, lvl in select(tasks, languages, min_level):
-        system, system_lang = system_prompt_for(lang, system_prompt, min_level)
+    for task, lang, lvl in select(tasks, languages, min_level, licence_scope):
         config = json.dumps(task_configs.get(task, {}), sort_keys=True)
         ds = _dataset(task, lang, seed, n, config)
+        licence = licence_of(task)
+        text, text_lang = (None, None) if mode == "none" else answer_instruction_for(lang, min_level, english)
         for idx in range(n):
             entry = ds[idx]
             gold = entry.get("answer")
+            prompt, fields = _assemble(entry["question"], custom, mode, text, text_lang)
             rows.append(
                 {
-                    "prompt": prompt_for(entry["question"], system),
+                    "prompt": prompt,
                     "question": entry["question"],
                     "answer": "" if gold is None else str(gold),
                     "info": {
@@ -140,7 +335,8 @@ def build_rows(
                         "size": n,
                         "idx": idx,
                         "config": config,
-                        "system_prompt_lang": system_lang,
+                        "licence": licence,
+                        **fields,
                     },
                 }
             )

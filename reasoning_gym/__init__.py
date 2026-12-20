@@ -20,7 +20,7 @@ from . import (
 from .factory import create_dataset, get_score_answer_fn, register_dataset
 from .scoring import cascade_score, float_match, math_match, string_match, strip_latex
 
-__version__ = "0.1.19"
+__version__ = "0.2.0"  # keep equal to pyproject.toml [project].version
 __all__ = [
     "arc",
     "algebra",

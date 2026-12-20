@@ -6,8 +6,6 @@ from functools import lru_cache
 from itertools import combinations
 from typing import FrozenSet, Iterable
 
-import pycosat
-
 Element = str  # literal; any string, but here it's <element house#> e.g., "tushar 5" or "chai 2"
 CNF = list[tuple[Element, ...]]
 
@@ -55,6 +53,10 @@ def translate(cnf: CNF, uniquify=False) -> tuple[list[tuple[int, ...]], dict[int
 
 
 def itersolve(symbolic_cnf: CNF, include_neg: bool = False):
+    try:
+        import pycosat  # optional: only zebra_puzzles needs it
+    except ImportError as e:
+        raise ImportError("zebra_puzzles needs pycosat: pip install 'rlvr-taskgen[zebra]'") from e
     numbered_cnf, num2var = translate(symbolic_cnf)
     for solution in pycosat.itersolve(numbered_cnf):
         yield [num2var[n] for n in solution if include_neg or n > 0]
