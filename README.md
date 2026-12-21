@@ -12,7 +12,7 @@ other European languages, and the same code checker scores the answer. The licen
 ## Licence scope
 
 Each task is labelled with the most restrictive licence among its sources (code and data); the
-labels are in `reasoning_gym/licences.yaml`. `unknown` means this repo records no licence for a
+labels are in `reasoning_gym/licences.yaml`. `unknown` means no clear licence was found for a
 source. The environment argument `licence_scope` is `"allowlisted"` (default) or `"all"`.
 
 OpenEuroLLM's data policy admits only data under an exact licence allow-list for final

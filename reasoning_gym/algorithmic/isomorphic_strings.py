@@ -13,6 +13,7 @@ from typing import Optional
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
 from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
+from ..pinned_hash import PinnedStr
 
 
 
@@ -46,7 +47,8 @@ class IsomorphicStringsDataset(ProceduralDataset):
     def __init__(self, config: IsomorphicStringsConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
         self.templates = load_templates(DATASET_NAME, config.language)
-        self.letters = {chr(i) for i in range(ord("a"), ord("z") + 1)}
+        # pinned hashes: set order must not depend on PYTHONHASHSEED (see pinned_hash.py)
+        self.letters = {PinnedStr(chr(i)) for i in range(ord("a"), ord("z") + 1)}
 
     def _check_isomorphic(self, s: str, t: str) -> bool:
         """Check if two strings are isomorphic"""

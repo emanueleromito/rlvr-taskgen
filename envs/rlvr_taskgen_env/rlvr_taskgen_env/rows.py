@@ -36,6 +36,7 @@ from reasoning_gym.utils import SYSTEM_PROMPTS
 
 __all__ = [
     "ANSWER_INSTRUCTIONS",
+    "BENCHMARK_EVAL_TASKS",
     "HASH_SEED_TASKS",
     "LICENCE_SCOPES",
     "NON_DETERMINISTIC_TASKS",
@@ -60,12 +61,15 @@ ANSWER_INSTRUCTIONS = ("user", "system", "none")
 LICENCE_SCOPES = ("allowlisted", "all")
 # Same seed, different output across runs (upstream): cannot be exported or scored by regeneration.
 NON_DETERMINISTIC_TASKS = frozenset({"codeio"})
-# Same seed, different output across processes unless PYTHONHASHSEED is fixed (upstream iterates
-# over sets of strings). Measured with rlvr_tools/export_jsonl.py under PYTHONHASHSEED=1 vs 2
-# (all tasks, all languages, n=5, --seed 42); only these five differed.
-HASH_SEED_TASKS = frozenset(
-    {"isomorphic_strings", "knight_swap", "polynomial_multiplication", "ransom_note", "word_ladder"}
-)
+# Same seed, different output across processes unless PYTHONHASHSEED is fixed: upstream builds a sympy
+# set of monomials and picks from its iteration order, which depends on the string hash seed. Four other
+# tasks had this problem (isomorphic_strings, knight_swap, ransom_note, word_ladder) and now pin the
+# hashes of their strings (reasoning_gym/pinned_hash.py); they match upstream under PYTHONHASHSEED=0.
+HASH_SEED_TASKS = frozenset({"polynomial_multiplication"})
+# By default these load the evaluation split of a public benchmark, so training on them would
+# contaminate it. Usable on request; `arc_agi` with task_configs {"arc_agi": {"use_eval": False}}
+# keeps to the public training tasks.
+BENCHMARK_EVAL_TASKS = frozenset({"arc_agi"})
 
 
 def python_hash_seed() -> Optional[str]:
@@ -84,7 +88,8 @@ def _check_scope(licence_scope: str) -> None:
 
 def default_tasks(licence_scope: str = "allowlisted") -> list[str]:
     """Converted tasks (registered, with an `en.yaml` template) that are deterministic across processes
-    (not in `NON_DETERMINISTIC_TASKS` or `HASH_SEED_TASKS`) and, for `licence_scope="allowlisted"`,
+    (not in `NON_DETERMINISTIC_TASKS` or `HASH_SEED_TASKS`), do not load a benchmark's evaluation split
+    (`BENCHMARK_EVAL_TASKS`) and, for `licence_scope="allowlisted"`,
     whose every source licence is in `ALLOWED_LICENCES`."""
     _check_scope(licence_scope)
     return sorted(
@@ -93,6 +98,7 @@ def default_tasks(licence_scope: str = "allowlisted") -> list[str]:
         if (TEMPLATES_DIR / t / "en.yaml").is_file()
         and t not in NON_DETERMINISTIC_TASKS
         and t not in HASH_SEED_TASKS
+        and t not in BENCHMARK_EVAL_TASKS
         and (licence_scope == "all" or is_allowlisted(t))
     )
 
@@ -278,8 +284,8 @@ def _assemble(question, custom, mode, text, text_lang):
     return prompt_for(user, system), fields
 
 
-# One dataset object per (task, lang, seed, size, config): the default set alone is 79 tasks x 36
-# languages = 2844 groups, so the cache must be larger than that or a mixed run evicts constantly.
+# One dataset object per (task, lang, seed, size, config): the default set alone is 84 tasks x 36
+# languages = 3024 groups, so the cache must be larger than that or a mixed run evicts constantly.
 @lru_cache(maxsize=4096)
 def _dataset(task: str, lang: str, seed: int, size: int, config: str):
     return create_dataset(task, language=lang, seed=seed, size=size, **json.loads(config))

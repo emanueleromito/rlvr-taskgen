@@ -12,6 +12,7 @@ from typing import Optional
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
 from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
+from ..pinned_hash import PinnedStr
 
 
 DATASET_NAME = "ransom_note"
@@ -53,7 +54,8 @@ class RansomNoteDataset(ProceduralDataset):
     def __init__(self, config: RansomNoteConfig):
         super().__init__(config=config, seed=config.seed, size=config.size)
         self.templates = load_templates(DATASET_NAME, config.language)
-        self.letters = {chr(i) for i in range(ord("a"), ord("z") + 1)}
+        # pinned hashes: set order must not depend on PYTHONHASHSEED (see pinned_hash.py)
+        self.letters = {PinnedStr(chr(i)) for i in range(ord("a"), ord("z") + 1)}
 
     def _get_inputs(self, rng: Random, note_length: int, magazine_length: int, solvable: bool) -> tuple[str, str]:
         """Generate random ransom note and magazine"""

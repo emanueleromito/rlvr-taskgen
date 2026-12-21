@@ -79,10 +79,10 @@ counts (also as `raw_score`). Decimal comma vs point is not changed. Details:
 - Five tasks have an empty gold answer in the rows (`boxnet`, `graph_color`, `propositional_logic`,
   `rush_hour`, `rubiks_cube`): the scorer checks the model's answer against the puzzle, not against a
   stored string. See [docs/LIMITS.md](../../docs/LIMITS.md) for which of them have a tested correct answer.
-- Five tasks (`isomorphic_strings`, `knight_swap`, `polynomial_multiplication`, `ransom_note`,
-  `word_ladder`) give different items in different Python processes unless `PYTHONHASHSEED` is fixed.
-  They are outside the default set; when they are requested, set the same `PYTHONHASHSEED` in the process
-  that exports and in the trainer.
+- `polynomial_multiplication` gives different items in different Python processes unless
+  `PYTHONHASHSEED` is fixed. It is outside the default set; when it is requested, set the same
+  `PYTHONHASHSEED` in the process that exports and in the trainer. Four other tasks that had this
+  problem now pin their string hashes and need nothing (see `docs/LIMITS.md`).
 - `codeio` is not deterministic and cannot be used.
 - `languages` accepts `no` as an alias of `nb`: the same items, with `info.lang="no"` and
   `info.wording_lang="nb"`. `"all"` does not include it; asking for `no` and `nb` together raises.

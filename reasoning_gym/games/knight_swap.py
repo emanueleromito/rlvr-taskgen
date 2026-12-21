@@ -7,6 +7,7 @@ from typing import FrozenSet, Optional
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
 from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
+from ..pinned_hash import PinnedStr
 
 DATASET_NAME = "knight_swap"
 
@@ -107,6 +108,11 @@ class KnightSwapLogic:
             black_set: FrozenSet[str]
             turn: str
 
+        # Pinned hashes: frozenset order (and so which shortest solution is found) must not depend on
+        # PYTHONHASHSEED. Positions are plain strings again in the returned moves.
+        board = {PinnedStr(pos): [PinnedStr(n) for n in nbrs] for pos, nbrs in board.items()}
+        pieces = {PinnedStr(pos): piece for pos, piece in pieces.items()}
+
         initial_white = frozenset(pos for pos, piece in pieces.items() if piece == "w")
         initial_black = frozenset(pos for pos, piece in pieces.items() if piece == "B")
         initial_state = GameState(initial_white, initial_black, start_turn)
@@ -122,7 +128,7 @@ class KnightSwapLogic:
                 cur_state = state
                 while predecessors[cur_state][0] is not None:
                     prev_state, move = predecessors[cur_state]
-                    moves.append(move)
+                    moves.append((move[0], str(move[1]), str(move[2])))
                     cur_state = prev_state
                 moves.reverse()
                 return moves

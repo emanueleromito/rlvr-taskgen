@@ -33,6 +33,7 @@ from reasoning_gym.licences import ALLOWED_LICENCES, _load, is_allowlisted, lice
 from rlvr_taskgen_env import load_environment  # noqa: E402
 from rlvr_taskgen_env.rows import (  # noqa: E402
     ANSWER_INSTRUCTIONS,
+    BENCHMARK_EVAL_TASKS,
     HASH_SEED_TASKS,
     LICENCE_SCOPES,
     NON_DETERMINISTIC_TASKS,
@@ -103,6 +104,8 @@ def licences_section() -> list[str]:
             why.append("not deterministic: same seed, different output")
         if t in HASH_SEED_TASKS:
             why.append("needs a fixed PYTHONHASHSEED")
+        if t in BENCHMARK_EVAL_TASKS:
+            why.append("loads a public benchmark's evaluation split by default")
         if not is_allowlisted(t):
             bad = ", ".join(f"{n}: {lic}" for n, lic in sources_of(t) if lic not in ALLOWED_LICENCES)
             why.append(f"not allow-listed ({bad})")

@@ -1,7 +1,5 @@
 # To do
 
-Items marked (paid) need an API run; (compute) need GPUs.
-
 ## Run
 
 - [ ] Run the environment once in a real prime-rl job (compute).
@@ -13,19 +11,21 @@ Items marked (paid) need an API run; (compute) need GPUs.
 
 ## Data and licences
 
-- [ ] Record source and licence for each source that is `unknown` in `reasoning_gym/licences.yaml`.
-      Start with the ARC data in the `arckit` package (`arc_agi`). Then: `words3to10.txt`, `words.csv`,
-      `anagrams.jsonl`, `in_the_year_2889.txt`, `wordle_words.py`, `codeio.jsonl.gz`, pyfiglet fonts,
-      the SynLogic-adapted code, the VictorTaelin A::B gist, the conwaylife oscillator patterns and
-      the hand-written `gsm_symbolic` generators.
+- [ ] Replace sources that have no usable licence (details in `reasoning_gym/licences.yaml`). Simplest:
+      `game_of_life_halting` (find oscillators with our own search), `bf` (any other word source), `ab`
+      (new prompt text, paid). The English word tasks need clean word lists, and their other languages
+      stay CC BY-SA.
+- [ ] `composite`: compute its licence from the tasks it mixes.
 - [ ] `acre` is GPL-3.0 (adapted from WellyZhang/ACRE): keep it out or replace it.
 - [ ] Draft a data-review record per (task group, language) in OpenEuroLLM's format, and an RL recipe
       folder.
 
 ## Tasks
 
-- [ ] Fix the upstream set iteration in the five hash-seed tasks, or keep them excluded.
-- [ ] Correct-answer tests for `boxnet` and `rush_hour`.
+- [ ] `polynomial_multiplication` stays hash-seed dependent (sympy set of monomials). Sorting the
+      monomials fixes it but changes every English item compared with upstream under `PYTHONHASHSEED=0`.
+      The maintainer decides.
+- [ ] `boxnet` scorer: a move to a square outside the grid raises `KeyError` instead of scoring.
 - [ ] Upstream bug: `polynomial_equations` rule 5 says "rounding down when ... 5 or greater". Most of
       that task's flags come from this line.
 - [ ] Not converted: `codeio` (not deterministic), `composite`, `figlet_font`, `gsm_symbolic`

@@ -106,9 +106,12 @@ def test_final_answer_cases():
 def test_default_tasks_are_allowlisted_and_deterministic():
     d = default_tasks()
     assert "basic_arithmetic" in d
-    for t in ("codeio", "word_ladder", "acre", "sentence_reordering", "ransom_note"):
+    for t in ("codeio", "word_ladder", "acre", "sentence_reordering", "polynomial_multiplication"):
         assert t not in d
-    assert not {"codeio", "ransom_note", "word_ladder"} & set(default_tasks("all"))
+    assert {"ransom_note", "kakurasu", "survo"} <= set(d)
+    assert "arc_agi" not in default_tasks("all")  # loads the public evaluation tasks by default
+    check_tasks(["arc_agi"])  # still usable on request
+    assert not {"codeio", "polynomial_multiplication"} & set(default_tasks("all"))
     assert set(d) < set(default_tasks("all"))
 
 
@@ -143,14 +146,14 @@ def test_hash_seed_tasks_need_fixed_hash_seed(monkeypatch, value):
     else:
         monkeypatch.setenv("PYTHONHASHSEED", value)
     with pytest.raises(ValueError, match="PYTHONHASHSEED"):
-        check_tasks(["ransom_note"])
+        check_tasks(["polynomial_multiplication"])
     monkeypatch.setenv("PYTHONHASHSEED", "0")
-    check_tasks(["ransom_note"])
+    check_tasks(["polynomial_multiplication"])
 
 
 def test_hash_seed_is_checked_on_read(tmp_path, monkeypatch):
     monkeypatch.setenv("PYTHONHASHSEED", "0")
-    _export(tmp_path, tasks=("ransom_note",), langs=("en",), n=1)
+    _export(tmp_path, tasks=("polynomial_multiplication",), langs=("en",), n=1)
     assert json.loads((tmp_path / ex.MANIFEST_NAME).read_text(encoding="utf-8"))["python_hash_seed"] == "0"
     monkeypatch.setenv("PYTHONHASHSEED", "1")
     with pytest.raises(ValueError, match="PYTHONHASHSEED"):

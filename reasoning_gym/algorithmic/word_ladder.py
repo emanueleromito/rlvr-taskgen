@@ -9,6 +9,7 @@ from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..data import get_data_file_path
 from ..factory import ProceduralDataset, register_dataset
 from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
+from ..pinned_hash import seed0_set_order
 from ..i18n.words import load_words, nfc
 
 ASCII_UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -159,7 +160,7 @@ class WordLadderDataset(ProceduralDataset):
         return word_sets
 
     @staticmethod
-    def _largest_component(graph: dict[str, set[str]]) -> set[str]:
+    def _largest_component(graph: dict[str, list[str]]) -> set[str]:
         best, seen = set(), set()
         for word in sorted(graph):
             if word in seen:
@@ -177,20 +178,24 @@ class WordLadderDataset(ProceduralDataset):
 
     def _get_neighbors(self, word: str, word_set: set[str]) -> set[str]:
         """Get neighbors from either precomputed graph or by computing on demand"""
+        return set(self._ordered_neighbors(word, word_set))
+
+    def _ordered_neighbors(self, word: str, word_set: set[str]) -> list[str]:
+        """Neighbours in a fixed order (see `seed0_set_order`); the BFS walks them in this order."""
         # Try precomputed graph first
         if len(word) in self.word_graphs and word in self.word_graphs[len(word)]:
-            return self.word_graphs[len(word)].get(word, set())
+            return self.word_graphs[len(word)][word]
 
         # Fall back to computing neighbors directly for custom word sets
-        neighbors = set()
+        found = []
         for i in range(len(word)):
             for c in self._alphabet:
                 neighbor = word[:i] + c + word[i + 1 :]
                 if neighbor != word and neighbor in word_set:
-                    neighbors.add(neighbor)
-        return neighbors
+                    found.append(neighbor)
+        return seed0_set_order(found)
 
-    def _build_word_graph(self, word_length: int) -> dict[str, set[str]]:
+    def _build_word_graph(self, word_length: int) -> dict[str, list[str]]:
         """Build graph of word connections for given length, using caching"""
         # Return cached graph if it exists
         if word_length in self.word_graphs:
@@ -202,13 +207,15 @@ class WordLadderDataset(ProceduralDataset):
 
         # Build connections
         for word in word_set:
-            neighbors = set()
+            found = []
             for i in range(word_length):
                 for c in self._alphabet:
                     neighbor = word[:i] + c + word[i + 1 :]
                     if neighbor != word and neighbor in word_set:
-                        neighbors.add(neighbor)
-            graph[word] = neighbors
+                        found.append(neighbor)
+            # Neighbours in the order a set gets under PYTHONHASHSEED=0 (what upstream's BFS sees there),
+            # so the path found does not depend on the process's hash seed.
+            graph[word] = seed0_set_order(found)
 
         # Cache and return
         self.word_graphs[word_length] = graph
@@ -217,7 +224,7 @@ class WordLadderDataset(ProceduralDataset):
     def _find_path(self, start: str, end: str, word_set: set[str]) -> Optional[list[str]]:
         """Simplified path finding using BFS for shortest paths"""
         # Early exit if words are direct neighbors
-        if end in self._get_neighbors(start, word_set):
+        if end in self._ordered_neighbors(start, word_set):
             return [start, end]
 
         # Use basic BFS for shortest path
@@ -231,7 +238,7 @@ class WordLadderDataset(ProceduralDataset):
                     return path
                 return None
 
-            for neighbor in self._get_neighbors(current, word_set):
+            for neighbor in self._ordered_neighbors(current, word_set):
                 if neighbor not in visited:
                     visited.add(neighbor)
                     new_path = path + [neighbor]

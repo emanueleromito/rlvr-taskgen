@@ -29,19 +29,33 @@ Counts come from `python rlvr_tools/gen_reference.py` and `python rlvr_tools/wor
 ## Tasks
 
 - **Difficulty is untested on Prelude.** Defaults are upstream's.
-- **Default set: 79 of 106 tasks.** The others are left out because a source licence is not on the
-  allow-list (this includes 20 tasks with an `unknown` source licence and `acre`, GPL-3.0), because
-  they are not converted, or for the two reasons below. Table in `REFERENCE.md`.
+- **Default set: 84 of 106 tasks.** The others are left out because a source licence is not on the
+  allow-list (this includes 9 tasks with an `unknown` source licence and `acre`, GPL-3.0), because
+  they are not converted, or for the three reasons below. Table in `REFERENCE.md`.
 - **`codeio` is excluded**: same seed gives different output across runs, so rows cannot be scored by
   regeneration.
-- **Five tasks need a fixed `PYTHONHASHSEED`** (`isomorphic_strings`, `knight_swap`,
-  `polynomial_multiplication`, `ransom_note`, `word_ladder`): upstream iterates over sets of strings,
-  so the same seed gives different items in different Python processes. They are outside the default
-  set; when they are requested, the exporting and the training process must use the same value.
+- **`polynomial_multiplication` needs a fixed `PYTHONHASHSEED`**: upstream picks monomials from the
+  iteration order of a sympy set, which depends on the string hash seed, so the same seed gives
+  different items in different Python processes. It is outside the default set; when it is requested,
+  the exporting and the training process must use the same value. Sorting the monomials would make it
+  deterministic but changes every English item compared with upstream under `PYTHONHASHSEED=0`, which is
+  what the identity check uses, so it is left as upstream.
+- **`arc_agi` is outside the default set**: its licence is allow-listed (Apache-2.0), but upstream's
+  defaults load the public ARC-AGI-1 evaluation tasks next to the training tasks, and training on them
+  would contaminate that benchmark. To use only the training tasks, request it with
+  `task_configs={"arc_agi": {"use_eval": False}}`.
+- **`polynomial_equations` has an odd rounding rule**: rule 5 of the prompt says "rounding down when ...
+  5 or greater". It is upstream's text, kept so that English stays identical; the gold answers use
+  Python's `round(x, 4)`.
+- **Pinned hashes.** `isomorphic_strings`, `knight_swap`, `ransom_note` and `word_ladder` also iterate
+  over sets of strings upstream. They now hash those strings as CPython does under `PYTHONHASHSEED=0`
+  (`reasoning_gym/pinned_hash.py`), so they give the same items under any hash seed, equal to upstream
+  under `PYTHONHASHSEED=0`. This holds for 64-bit CPython with SipHash 1-3 (tested on 3.12; 3.10 uses
+  SipHash 2-4, handled but not tested). On other builds upstream's order under seed 0 differs and so would the items.
 - **`zebra_puzzles` is not converted** and needs `pycosat` (extra `zebra`), which does not build on
   Windows.
-- **Gold answers.** `boxnet` and `rush_hour` carry no correct answer in their metadata, so the
-  positive reward path (a correct answer scores 1) is untested for them. `graph_color`,
+- **Gold answers.** `boxnet` and `rush_hour` carry no correct answer in their metadata. A correct
+  answer scoring 1 is tested for them with solvers in `tests/test_boxnet_rush_hour_solutions.py`. `graph_color`,
   `propositional_logic` and `rubiks_cube` have an empty gold string, but a correct answer for them is
   tested.
 - **Number answers.** Gold numbers are written in ASCII (`-`, digits, `.`, no digit grouping) in every

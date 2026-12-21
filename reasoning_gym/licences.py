@@ -1,7 +1,7 @@
 """Licence of each task's data and code sources, read from `licences.yaml` next to this file.
 
-Ids are SPDX-style (`Apache-2.0`, `CC-BY-SA-4.0`, ...) or `unknown` when this repo records no
-licence for a source. A task's licence is that of its most restrictive source.
+Ids are SPDX-style (`Apache-2.0`, `CC-BY-SA-4.0`, ...) `public-domain-US`, or `unknown` when
+no clear licence was found for a source. A task's licence is that of its most restrictive source.
 """
 from __future__ import annotations
 
@@ -20,7 +20,13 @@ ALLOWED_LICENCES = frozenset(
 )
 
 # Most restrictive last; any id not listed (and `unknown`) ranks above all of them.
-_RANK = {lic: 0 for lic in ALLOWED_LICENCES} | {"CC-BY-2.0-FR": 1, "CC-BY-SA-4.0": 2, "GPL-3.0": 3}
+_RANK = {lic: 0 for lic in ALLOWED_LICENCES} | {
+    "public-domain-US": 1,
+    "CC-BY-2.0-FR": 2,
+    "CC-BY-SA-4.0": 3,
+    "GFDL-1.2": 4,
+    "GPL-3.0": 5,
+}
 _IMPLIED = "repo"
 
 

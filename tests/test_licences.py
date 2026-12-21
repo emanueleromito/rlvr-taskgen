@@ -32,10 +32,12 @@ def test_repo_only_task_is_apache():
 def test_most_restrictive_source_wins():
     assert licence_of("word_ladder") == "unknown"  # words.csv has no recorded licence
     assert licence_of("acre") == "GPL-3.0"
-    assert licence_of("sentence_reordering") == "unknown"
+    assert licence_of("sentence_reordering") == "CC-BY-2.0-FR"  # over public-domain-US
+    assert licence_of("letter_counting") == "CC-BY-SA-4.0"
     assert dict(sources_of("sentence_reordering"))["tatoeba"] == "CC-BY-2.0-FR"
     assert licence_of("knights_knaves") == "MIT"
-    for t in ("word_ladder", "acre", "sentence_reordering"):
+    assert licence_of("survo") == "MIT"
+    for t in ("word_ladder", "acre", "sentence_reordering", "game_of_life_halting"):
         assert not is_allowlisted(t)
 
 
