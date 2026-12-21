@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "envs" / "rlvr_task
 from reasoning_gym.utils import SYSTEM_PROMPTS  # noqa: E402
 from rlvr_taskgen_env import final_answer  # noqa: E402
 from rlvr_taskgen_env import export as ex  # noqa: E402
+from rlvr_taskgen_env import rows as rows_module  # noqa: E402
 from rlvr_taskgen_env.rows import (  # noqa: E402
     answer_instruction_for,
     build_rows,
@@ -106,12 +107,12 @@ def test_final_answer_cases():
 def test_default_tasks_are_allowlisted_and_deterministic():
     d = default_tasks()
     assert "basic_arithmetic" in d
-    for t in ("codeio", "word_ladder", "acre", "sentence_reordering", "polynomial_multiplication"):
+    for t in ("codeio", "word_ladder", "acre", "sentence_reordering"):
         assert t not in d
-    assert {"ransom_note", "kakurasu", "survo"} <= set(d)
+    assert {"ransom_note", "kakurasu", "survo", "polynomial_multiplication"} <= set(d)
     assert "arc_agi" not in default_tasks("all")  # loads the public evaluation tasks by default
     check_tasks(["arc_agi"])  # still usable on request
-    assert not {"codeio", "polynomial_multiplication"} & set(default_tasks("all"))
+    assert "codeio" not in default_tasks("all")
     assert set(d) < set(default_tasks("all"))
 
 
@@ -133,7 +134,7 @@ def test_rows_carry_licence():
     assert {r["info"]["task"]: r["info"]["licence"] for r in rows} == {
         "basic_arithmetic": "Apache-2.0",
         "knights_knaves": "MIT",
-        "spell_backward": "unknown",
+        "spell_backward": "CC-BY-SA-4.0",
     }
     with pytest.raises(ValueError):
         build_rows(["spell_backward"], ["en"], n=1)
@@ -141,19 +142,23 @@ def test_rows_carry_licence():
 
 @pytest.mark.parametrize("value", [None, "", "random"])
 def test_hash_seed_tasks_need_fixed_hash_seed(monkeypatch, value):
+    monkeypatch.setattr(rows_module, "HASH_SEED_TASKS", frozenset({"basic_arithmetic"}))
+    assert "basic_arithmetic" not in default_tasks()
     if value is None:
         monkeypatch.delenv("PYTHONHASHSEED", raising=False)
     else:
         monkeypatch.setenv("PYTHONHASHSEED", value)
     with pytest.raises(ValueError, match="PYTHONHASHSEED"):
-        check_tasks(["polynomial_multiplication"])
+        check_tasks(["basic_arithmetic"])
     monkeypatch.setenv("PYTHONHASHSEED", "0")
-    check_tasks(["polynomial_multiplication"])
+    check_tasks(["basic_arithmetic"])
 
 
 def test_hash_seed_is_checked_on_read(tmp_path, monkeypatch):
+    for module in (rows_module, ex):
+        monkeypatch.setattr(module, "HASH_SEED_TASKS", frozenset({"basic_arithmetic"}))
     monkeypatch.setenv("PYTHONHASHSEED", "0")
-    _export(tmp_path, tasks=("polynomial_multiplication",), langs=("en",), n=1)
+    _export(tmp_path, langs=("en",), n=1)
     assert json.loads((tmp_path / ex.MANIFEST_NAME).read_text(encoding="utf-8"))["python_hash_seed"] == "0"
     monkeypatch.setenv("PYTHONHASHSEED", "1")
     with pytest.raises(ValueError, match="PYTHONHASHSEED"):

@@ -12,6 +12,22 @@ The distribution is renamed `rlvr-taskgen` (0.2.0); the import package is still 
   `knight_swap`, `ransom_note` and `word_ladder` use pinned string hashes (`reasoning_gym/pinned_hash.py`)
   where upstream iterates over sets of strings: same output as upstream under `PYTHONHASHSEED=0`, now
   also under any other hash seed.
+- **English output changed on purpose** (listed in `INTENDED` in `rlvr_tools/check_english_identity.py`):
+  - `polynomial_multiplication`: monomials and the `variables` metadata are sorted, so the same seed gives
+    the same item under any `PYTHONHASHSEED`. The items differ from upstream's.
+  - `polynomial_equations`: the clause "(rounding down when the 5th decimal place is 5 or greater)" is
+    removed from rule 5 of the prompt, because the gold answers round to the nearest value. Nothing else
+    changes.
+  - `spell_backward`, `word_ladder`, `group_anagrams`, `figlet_font`, `bf`: English words come from
+    `reasoning_gym/data/words_en/words_en.txt` (Wikidata lexemes, CC0-1.0, built by
+    `rlvr_tools/build_english_words.py`). Upstream's lists have no usable licence and are removed:
+    `words3to10.txt`, `words.csv`, `anagrams.jsonl`, `wordle_words.py`, and `holdout_words.txt`, which no
+    code read. The items differ from upstream's.
+  - `figlet_font` also uses only 13 fonts, those of the FIGlet distribution (BSD-3-Clause), because the
+    other fonts in pyfiglet have no clear licence.
+  - `game_of_life_halting`: the oscillators come from `reasoning_gym/data/oscillators.json`, found by
+    `rlvr_tools/search_oscillators.py`, instead of LifeWiki (GFDL). Patterns too big for the grid are no
+    longer picked (upstream crashed on the 6x6 line in a 7x7 grid). The items differ from upstream's.
 - **System prompt**: `SYSTEM_PROMPTS["default"]` from `reasoning_gym/utils.py` copied unchanged into
   `templates/system_prompt/en.yaml` so it can be translated; `utils.py` is unchanged.
 - **New**: `reasoning_gym/i18n/`, `rlvr_tools/`, `envs/rlvr_taskgen_env/` (prime-rl environment),

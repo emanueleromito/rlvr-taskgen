@@ -80,6 +80,15 @@ _meta:
     by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
     result: flagged
     open_flags: 1
+  - event: clause_removed
+    date: '2026-12-21'
+    path: answer_instruction
+    removed: 5. Arrondissez toutes les valeurs décimales à 4 décimales (en arrondissant à l'inférieur
+      lorsque le 5ᵉ chiffre après la virgule est 5 ou plus).
+    to: 5. Arrondissez toutes les valeurs décimales à 4 décimales.
+    reason: 'Rule 5''s rounding clause removed in every language (English said to round down on 5 or greater;
+      the gold answers round to the nearest value). Deletion only, no new wording. Not re-checked by the
+      judge: model_checked and model_flags are from before this change.'
 question_templates:
 - 'Déterminez la ou les valeur(s) réelle(s) de {variable} dans l''équation : {polynomial_expanded} = 0'
 - 'Résolvez en {variable} : {polynomial_expanded} = 0'
@@ -95,5 +104,4 @@ answer_instruction: "\nPour résoudre les équations, veuillez suivre ces instru
   \ votre réponse en fonction du nombre de solutions :\n   - Pour 1 solution : un seul nombre décimal\n\
   \   - Pour 2 solutions : deux nombres décimaux séparés par une virgule\n   - Pour 3 solutions ou plus\
   \ : toutes les valeurs sous forme de nombres décimaux séparés par des virgules\n5. Arrondissez toutes\
-  \ les valeurs décimales à 4 décimales (en arrondissant à l'inférieur lorsque le 5ᵉ chiffre après la\
-  \ virgule est 5 ou plus).\n"
+  \ les valeurs décimales à 4 décimales.\n"

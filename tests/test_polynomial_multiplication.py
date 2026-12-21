@@ -1,4 +1,7 @@
+import os
 import string
+import subprocess
+import sys
 
 import pytest
 import sympy as sp
@@ -336,3 +339,21 @@ def test_polynomial_multiplication_curriculum():
     assert lower_bound_cfg.max_degree == 2
     assert lower_bound_cfg.min_polynomials == 2
     assert lower_bound_cfg.max_polynomials == 4
+
+
+def test_same_items_under_any_hash_seed():
+    """Upstream picked monomials in set order, which changes with PYTHONHASHSEED."""
+    code = (
+        "import reasoning_gym as r; d = r.create_dataset('polynomial_multiplication', seed=42, size=30); "
+        "print([(x['question'], x['answer'], x['metadata']['variables']) for x in d])"
+    )
+    outs = {
+        subprocess.run(
+            [sys.executable, "-c", code],
+            env={**os.environ, "PYTHONHASHSEED": h, "PYTHONIOENCODING": "utf-8"},
+            capture_output=True,
+            check=True,
+        ).stdout
+        for h in ("0", "1", "2")
+    }
+    assert len(outs) == 1 and outs != {b""}

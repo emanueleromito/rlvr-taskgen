@@ -11,25 +11,23 @@
 
 ## Data and licences
 
-- [ ] Replace sources that have no usable licence (details in `reasoning_gym/licences.yaml`). Simplest:
-      `game_of_life_halting` (find oscillators with our own search), `bf` (any other word source), `ab`
-      (new prompt text, paid). The English word tasks need clean word lists, and their other languages
-      stay CC BY-SA.
-- [ ] `composite`: compute its licence from the tasks it mixes.
+- [ ] `ab`: the prompt text follows a gist without a licence. New prompt text in every language (paid).
+- [ ] `gsm_symbolic`: its generators match Apple's templates (custom licence). Needs new generators.
+- [ ] `codeio`: decide whether to drop the 2,508 rows from CodeI/O (ODC-By, mostly unlabelled
+      repositories, files selected by a classifier trained on Llama3 labels).
+- [ ] The English word tasks stay off the allow-list because their other languages use CC BY-SA lists.
+- [ ] `game_of_life_halting`: a longer oscillator search, for period 3-4 patterns that fit level 2 and
+      longer periods at level 3.
 - [ ] `acre` is GPL-3.0 (adapted from WellyZhang/ACRE): keep it out or replace it.
 - [ ] Draft a data-review record per (task group, language) in OpenEuroLLM's format, and an RL recipe
       folder.
 
 ## Tasks
 
-- [ ] `polynomial_multiplication` stays hash-seed dependent (sympy set of monomials). Sorting the
-      monomials fixes it but changes every English item compared with upstream under `PYTHONHASHSEED=0`.
-      The maintainer decides.
 - [ ] `boxnet` scorer: a move to a square outside the grid raises `KeyError` instead of scoring.
-- [ ] Upstream bug: `polynomial_equations` rule 5 says "rounding down when ... 5 or greater". Most of
-      that task's flags come from this line.
+- [ ] `polynomial_equations`: run the model check again now that the wrong rounding clause is gone (paid).
 - [ ] Not converted: `codeio` (not deterministic), `composite`, `figlet_font`, `gsm_symbolic`
-      (100 hand-written generators, unknown source licence), `number_sequence`, `zebra_puzzles`
+      (100 hand-written generators, custom Apple licence), `number_sequence`, `zebra_puzzles`
       (needs `pycosat`). No reason is recorded for `composite`, `figlet_font` and `number_sequence`.
 - [ ] Converted but not drafted (English only): `acre`, `syllogism`, `knights_knaves`, `needle_haystack`
       (paid).

@@ -115,28 +115,16 @@ class WordLadderDataset(ProceduralDataset):
         # Validate length range before processing
         assert 3 <= min_length <= max_length <= 5, "Word length must be between 3 and 5 inclusive"
 
-        import csv
-
         word_sets = {}
 
         try:
-            # Get CSV content as string
-            with get_data_file_path("words.csv").open("r", encoding="utf-8") as csv_file:
-                reader = csv.DictReader(csv_file)
-
-                for row in reader:
-                    # Process each word length column using config range
-                    for length in range(min_length, max_length + 1):
-                        col_name = f"{length}_letter"
-                        word = row.get(col_name, "")
-
-                        if not word:  # Skip empty entries
-                            continue
-
-                        word_sets.setdefault(length, set()).add(word.upper())
+            # shared English list (one lower-case word per line)
+            for word in get_data_file_path("words_en/words_en.txt").read_text(encoding="utf-8").splitlines():
+                if min_length <= len(word) <= max_length:
+                    word_sets.setdefault(len(word), set()).add(word.upper())
 
         except Exception as e:
-            raise RuntimeError(f"Error processing words.csv content: {e}") from e
+            raise RuntimeError(f"Error processing words_en.txt content: {e}") from e
 
         # Validate we have words for each length
         for length in range(min_length, max_length + 1):

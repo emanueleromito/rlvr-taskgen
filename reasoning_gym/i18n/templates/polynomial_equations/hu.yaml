@@ -59,6 +59,15 @@ _meta:
     by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
     result: flagged
     open_flags: 1
+  - event: clause_removed
+    date: '2026-12-21'
+    path: answer_instruction
+    removed: 5. Kerekítsd a tizedes törteket 4 tizedesjegyre (ha az 5. tizedesjegy 5 vagy nagyobb, akkor
+      lefelé kerekíts)!
+    to: 5. Kerekítsd a tizedes törteket 4 tizedesjegyre!
+    reason: 'Rule 5''s rounding clause removed in every language (English said to round down on 5 or greater;
+      the gold answers round to the nearest value). Deletion only, no new wording. Not re-checked by the
+      judge: model_checked and model_flags are from before this change.'
 question_templates:
 - Határozd meg a {polynomial_expanded} = 0 egyenlet valós {variable} megoldásait!
 - 'Oldd meg a következő egyenletet a valós {variable}-re: {polynomial_expanded} = 0'
@@ -72,5 +81,4 @@ answer_instruction: "\nEgyenletek megoldásakor kövesd az alábbi utasításoka
   \ át tizedes törté!\n3. Ha az egyenletnek nincs valós megoldása, akkor a válasz legyen üres szöveg:\
   \ \"\"\n4. A megoldások számától függően a következő formátumot használd:\n   - 1 megoldás esetén: egy\
   \ tizedes tört\n   - 2 megoldás esetén: két, vesszővel elválasztott tizedes tört\n   - 3 vagy több megoldás\
-  \ esetén: az összes érték vesszővel elválasztva\n5. Kerekítsd a tizedes törteket 4 tizedesjegyre (ha\
-  \ az 5. tizedesjegy 5 vagy nagyobb, akkor lefelé kerekíts)!"
+  \ esetén: az összes érték vesszővel elválasztva\n5. Kerekítsd a tizedes törteket 4 tizedesjegyre!"

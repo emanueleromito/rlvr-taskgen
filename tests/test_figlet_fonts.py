@@ -40,7 +40,7 @@ def test_figlet():
 
 def test_static_figlet():
     """Test basic properties and solution of generated items"""
-    config = FigletFontConfig(static_word="TESTY", static_font="caligraphy", space_letters=False, size=15)
+    config = FigletFontConfig(static_word="TESTY", static_font="standard", space_letters=False, size=15)
     dataset = FigletFontDataset(config)
 
     # Test partial scoring

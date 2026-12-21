@@ -1,3 +1,4 @@
+import json
 from dataclasses import dataclass
 from random import Random
 from typing import Dict, List, Optional
@@ -5,10 +6,51 @@ from typing import Dict, List, Optional
 import cellpylib as cpl
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
+from ..data import get_data_file_path
 from ..factory import ProceduralDataset, register_dataset
 from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
 DATASET_NAME = "game_of_life_halting"
+
+
+def _difficulty(period: int, size_y: int, size_x: int) -> Optional[int]:
+    """Difficulty level of an oscillator (1-3), or None when it fits no level.
+
+    Level 1 must fit the smallest grid (7x7 with a 1-cell border), level 2 the 13x13 grid and
+    level 3 the 25x25 grid, so the size limits are 5, 11 and 23 cells.
+    """
+    box = max(size_y, size_x)
+    if box > 23:
+        return None
+    if period == 2:
+        if box <= 5:
+            return 1
+        return 2 if box <= 11 else None
+    if period in (3, 4) and box <= 11:
+        return 2
+    return 3  # period 3-4 in a bigger box, or period >= 5
+
+
+def _load_oscillators() -> List[Dict]:
+    """Read data/oscillators.json (written by rlvr_tools/search_oscillators.py)."""
+    with get_data_file_path("oscillators.json").open(encoding="utf-8") as f:
+        data = json.load(f)
+    out = []
+    for e in data["patterns"]:
+        level = _difficulty(e["period"], e["size_y"], e["size_x"])
+        if level is None:
+            continue
+        out.append(
+            {
+                "name": e["id"],
+                "size_x": e["size_x"],
+                "size_y": e["size_y"],
+                "period": e["period"],
+                "difficulty": level,
+                "cells": e["cells"],
+            }
+        )
+    return out
 
 
 @dataclass
@@ -52,151 +94,10 @@ class GameOfLifeHaltingDataset(ProceduralDataset):
     should deduce which case the presented board is.
     """
 
-    # via this great wiki https://conwaylife.com/wiki/oscillator
-    OSCILLATORS = [
-        # Easy
-        {
-            "name": "blinker",
-            "size_x": 3,
-            "size_y": 3,
-            "period": 2,
-            "difficulty": 1,
-            "cells": [
-                [0, 0, 0],
-                [1, 1, 1],
-                [0, 0, 0],
-            ],
-        },
-        {
-            "name": "toad",
-            "size_x": 4,
-            "size_y": 4,
-            "period": 2,
-            "difficulty": 1,
-            "cells": [
-                [0, 1, 1, 0],
-                [1, 0, 0, 0],
-                [0, 0, 0, 1],
-                [0, 1, 1, 0],
-            ],
-        },
-        {
-            "name": "clock",
-            "size_x": 4,
-            "size_y": 4,
-            "period": 2,
-            "difficulty": 1,
-            "cells": [
-                [0, 0, 1, 0],
-                [1, 0, 1, 0],
-                [0, 1, 0, 1],
-                [0, 1, 0, 0],
-            ],
-        },
-        {
-            "name": "bipole",
-            "size_x": 5,
-            "size_y": 5,
-            "period": 2,
-            "difficulty": 1,
-            "cells": [
-                [0, 0, 0, 1, 1],
-                [0, 0, 1, 0, 1],
-                [0, 0, 0, 0, 0],
-                [1, 0, 1, 0, 0],
-                [1, 1, 0, 0, 0],
-            ],
-        },
-        {
-            "name": "tripole",
-            "size_x": 6,
-            "size_y": 6,
-            "period": 2,
-            "difficulty": 1,
-            "cells": [
-                [0, 0, 0, 0, 1, 1],
-                [0, 0, 0, 1, 0, 1],
-                [0, 0, 0, 0, 0, 0],
-                [0, 1, 0, 1, 0, 0],
-                [1, 0, 0, 0, 0, 0],
-                [1, 1, 0, 0, 0, 0],
-            ],
-        },
-        # Medium
-        {
-            "name": "caterer",
-            "size_x": 6,
-            "size_y": 9,
-            "period": 3,
-            "difficulty": 2,
-            "cells": [
-                [0, 1, 1, 1, 0, 0],
-                [0, 0, 0, 0, 0, 1],
-                [1, 0, 0, 0, 0, 1],
-                [0, 0, 0, 0, 1, 0],
-                [0, 1, 1, 0, 0, 0],
-                [0, 1, 0, 0, 0, 0],
-                [0, 1, 0, 0, 0, 0],
-                [0, 1, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0],
-            ],
-        },
-        {
-            "name": "mold",
-            "size_x": 6,
-            "size_y": 6,
-            "period": 4,
-            "difficulty": 2,
-            "cells": [
-                [0, 0, 0, 1, 1, 0],
-                [0, 0, 1, 0, 0, 1],
-                [1, 0, 0, 1, 0, 1],
-                [0, 0, 0, 0, 1, 0],
-                [1, 0, 1, 1, 0, 0],
-                [0, 1, 0, 0, 0, 0],
-            ],
-        },
-        {
-            "name": "pinwheel",
-            "size_x": 12,
-            "size_y": 12,
-            "period": 4,
-            "difficulty": 2,
-            "cells": [
-                [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0],
-                [1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0],
-                [1, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0],
-                [0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1],
-                [0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1],
-                [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0],
-            ],
-        },
-        # Hard
-        {
-            "name": "pentadecathlon",
-            "size_x": 16,
-            "size_y": 9,
-            "period": 15,
-            "difficulty": 3,
-            "cells": [
-                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                [0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0],
-                [1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1],
-                [0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0],
-                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-            ],
-        },
-    ]
+    # Found by our own search (rlvr_tools/search_oscillators.py): random soups evolved under the standard
+    # rules, isolated and checked by simulation. The data file holds every pattern with its period and the
+    # box that contains all its phases. The task difficulty is derived from period and size.
+    OSCILLATORS = _load_oscillators()
     NON_OSCILLATORS = [
         {
             "size_x": 3,
@@ -310,6 +211,9 @@ class GameOfLifeHaltingDataset(ProceduralDataset):
             valid_patterns = [osc for osc in self.OSCILLATORS if osc["difficulty"] == self.config.difficulty]
         else:
             valid_patterns = self.NON_OSCILLATORS
+
+        # Keep only patterns that fit with a 1-cell border (the smallest grids cannot hold the 6x6 line).
+        valid_patterns = [p for p in valid_patterns if p["size_y"] + 2 <= grid_x and p["size_x"] + 2 <= grid_y]
 
         placed_patterns: List[Dict] = []
 

@@ -81,6 +81,15 @@ _meta:
     by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
     result: flagged
     open_flags: 1
+  - event: clause_removed
+    date: '2026-12-21'
+    path: answer_instruction
+    removed: 5. Zaokrąglaj wszystkie liczby dziesiętne do 4 miejsc po przecinku, obcinając wartość, gdy
+      piąte miejsce po przecinku wynosi 5 lub więcej.
+    to: 5. Zaokrąglaj wszystkie liczby dziesiętne do 4 miejsc po przecinku.
+    reason: 'Rule 5''s rounding clause removed in every language (English said to round down on 5 or greater;
+      the gold answers round to the nearest value). Deletion only, no new wording. Not re-checked by the
+      judge: model_checked and model_flags are from before this change.'
 question_templates:
 - 'Znajdź rzeczywiste wartości {variable} spełniające równanie: {polynomial_expanded} = 0'
 - 'Rozwiąż równanie względem rzeczywistej zmiennej {variable}: {polynomial_expanded} = 0'
@@ -96,4 +105,4 @@ answer_instruction: "\nPodczas rozwiązywania równań przestrzegaj następując
   \ od liczby rozwiązań:\n   - Dla 1 rozwiązania: pojedyncza liczba dziesiętna\n   - Dla 2 rozwiązań:\
   \ dwie liczby dziesiętne oddzielone przecinkiem\n   - Dla 3 lub więcej rozwiązań: wszystkie wartości\
   \ jako liczby dziesiętne oddzielone przecinkami\n5. Zaokrąglaj wszystkie liczby dziesiętne do 4 miejsc\
-  \ po przecinku, obcinając wartość, gdy piąte miejsce po przecinku wynosi 5 lub więcej.\n"
+  \ po przecinku.\n"

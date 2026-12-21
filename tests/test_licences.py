@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 import reasoning_gym
+from reasoning_gym.composite import CompositeConfig, DatasetSpec
 from reasoning_gym.factory import DATASETS
 from reasoning_gym.licences import ALLOWED_LICENCES, is_allowlisted, licence_of, sources_of, task_licences
 
@@ -30,15 +31,47 @@ def test_repo_only_task_is_apache():
 
 
 def test_most_restrictive_source_wins():
-    assert licence_of("word_ladder") == "unknown"  # words.csv has no recorded licence
+    assert licence_of("word_ladder") == "CC-BY-SA-4.0"  # over CC0 (English list)
+    assert licence_of("codeio") == "unknown"
     assert licence_of("acre") == "GPL-3.0"
     assert licence_of("sentence_reordering") == "CC-BY-2.0-FR"  # over public-domain-US
     assert licence_of("letter_counting") == "CC-BY-SA-4.0"
     assert dict(sources_of("sentence_reordering"))["tatoeba"] == "CC-BY-2.0-FR"
     assert licence_of("knights_knaves") == "MIT"
     assert licence_of("survo") == "MIT"
-    for t in ("word_ladder", "acre", "sentence_reordering", "game_of_life_halting"):
+    for t in ("word_ladder", "acre", "sentence_reordering", "gsm_symbolic"):
         assert not is_allowlisted(t)
+    for t in ("bf", "game_of_life_halting", "polynomial_multiplication"):
+        assert is_allowlisted(t)
+
+
+def _mix(*names):
+    return {"datasets": [{"name": n, "weight": 1, "config": {}} for n in names]}
+
+
+@pytest.mark.parametrize(
+    "names, licence, allowed",
+    [
+        (("chain_sum", "leg_counting"), "Apache-2.0", True),
+        (("chain_sum", "knights_knaves"), "MIT", True),
+        (("chain_sum", "word_sorting"), "CC-BY-SA-4.0", False),
+        (("chain_sum", "gsm_symbolic"), "LicenseRef-Apple", False),
+    ],
+)
+def test_composite_takes_the_licence_of_what_it_mixes(names, licence, allowed):
+    nested = {"datasets": [{"name": "composite", "weight": 1, "config": _mix(*names)}]}
+    typed = CompositeConfig(datasets=[DatasetSpec(n, 1, {}) for n in names])
+    for config in (_mix(*names), nested, typed):
+        assert licence_of("composite", config) == licence
+        assert is_allowlisted("composite", config) is allowed
+
+
+def test_composite_without_usable_config_is_never_allowed():
+    assert not is_allowlisted("composite")
+    with pytest.raises(ValueError):
+        sources_of("composite", {"datasets": []})
+    with pytest.raises(KeyError):
+        sources_of("composite", _mix("no_such_task"))
 
 
 def test_allow_list_is_fixed():

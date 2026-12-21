@@ -60,8 +60,9 @@ All arguments: [REFERENCE.md](REFERENCE.md) and the [environment README](../envs
   `mistralai/Mistral-Large-3-675B-Instruct-2512`. Judge: `Qwen/Qwen3-235B-A22B-Instruct-2507`
   (a different model family from the drafters). How the wording is drafted and checked:
   [WORDING.md](../WORDING.md).
-- No Llama-derived source is known. The drafters' training data is not published, so that cannot be
-  proven.
+- One Llama-related source is known: most rows of `codeio` come from files selected by a classifier
+  trained on Llama3 labels. The environment refuses `codeio`, so it is never served. No other is known,
+  but the drafters' training data is not published, so that cannot be proven.
 - In every non-English template file, `drafted_by` names one of the two Mistral models above.
 
 ### Language codes

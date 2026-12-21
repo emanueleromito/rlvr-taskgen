@@ -106,7 +106,7 @@ def near_duplicates(items: list) -> dict[int, int]:
 # in article-less languages (mahjong_puzzle); the sentence then leaves the slot out
 MAY_BE_EMPTY = {"article_a", "article_an"}
 
-HISTORY_EVENTS = {"draft", "repair", "model_check", "human_review"}
+HISTORY_EVENTS = {"draft", "repair", "model_check", "human_review", "clause_removed"}
 
 
 def check_history(meta: dict, where: str, errs: list[str]) -> None:

@@ -45,7 +45,7 @@ This writes `rows.jsonl` and `manifest.json` and prints the SHA-256 of `rows.jso
 Always on load: every task in the file must be known, deterministic and inside `licence_scope`.
 With `verify_manifest=true` (the default) the loader also needs `manifest.json` next to the rows and
 checks: the SHA-256 and row count of `rows.jsonl`; the package version; the git commit (when both
-sides know it); `PYTHONHASHSEED` for the hash-seed tasks; and one regenerated item per
+sides know it); `PYTHONHASHSEED` for tasks that depend on it (none at present); and one regenerated item per
 (task, language, seed, size, config) group, compared with its row. Scoring regenerates each item
 from `info`, so a file is only valid with the code that wrote it. `verify_manifest=false` skips
 these checks; use it only for trusted files.
@@ -79,10 +79,6 @@ counts (also as `raw_score`). Decimal comma vs point is not changed. Details:
 - Five tasks have an empty gold answer in the rows (`boxnet`, `graph_color`, `propositional_logic`,
   `rush_hour`, `rubiks_cube`): the scorer checks the model's answer against the puzzle, not against a
   stored string. See [docs/LIMITS.md](../../docs/LIMITS.md) for which of them have a tested correct answer.
-- `polynomial_multiplication` gives different items in different Python processes unless
-  `PYTHONHASHSEED` is fixed. It is outside the default set; when it is requested, set the same
-  `PYTHONHASHSEED` in the process that exports and in the trainer. Four other tasks that had this
-  problem now pin their string hashes and need nothing (see `docs/LIMITS.md`).
 - `codeio` is not deterministic and cannot be used.
 - `languages` accepts `no` as an alias of `nb`: the same items, with `info.lang="no"` and
   `info.wording_lang="nb"`. `"all"` does not include it; asking for `no` and `nb` together raises.

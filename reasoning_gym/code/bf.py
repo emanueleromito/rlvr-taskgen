@@ -5,10 +5,13 @@ from typing import Any, Optional
 import bfi
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
-from ..data.wordle_words import wordle_words
+from ..data import read_data_file
 from ..factory import ProceduralDataset, register_dataset
 from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 from .contrib.bfit.Compiler import Compiler, Minify
+
+# five-letter words of the shared English list (sorted), printed by the difficulty-1 programs
+five_letter_words = [w for w in read_data_file("words_en/words_en.txt").splitlines() if len(w) == 5]
 
 DATASET_NAME = "bf"
 
@@ -66,7 +69,7 @@ class BFDataset(ProceduralDataset):
     def generate_bfit_code(self, difficulty, rng: Random) -> str:
 
         if difficulty == 1:
-            word = rng.choice(wordle_words)
+            word = rng.choice(five_letter_words)
             bfit_template = f"""
 int main() {{
     print("{word}");

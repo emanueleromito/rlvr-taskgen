@@ -38,7 +38,7 @@ NOT_SHOWN = {
 }
 LABEL = re.compile(r"\s*[A-Z]{2,4}\s*")
 IDENT = re.compile(r"[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+")  # also e.g. angle_ABC_degrees
-FILENAME = re.compile(r"[\w.-]+\.(?:txt|csv|jsonl?|ya?ml|py)")  # e.g. in_the_year_2889.txt
+FILENAME = re.compile(r"[\w./-]+\.(?:txt|csv|jsonl?|ya?ml|py)")  # e.g. in_the_year_2889.txt, words_en/words_en.txt
 TIME_FORMAT = re.compile(r"(?:D days)?(?:, )?(?:HH:MM(?::SS(?:\.mmm)?)?)?")  # time_intervals answer-format names
 IDENT_PART = re.compile(r"[a-z]+_?")  # 'box_' + colour: building a machine-read identifier, not a sentence
 SYMBOLS = re.compile(r"[a-z]{1,3}")  # e.g. "ca" in string_manipulation rules: letters as data, no spaces

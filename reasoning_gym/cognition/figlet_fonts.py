@@ -1,4 +1,3 @@
-import json
 from dataclasses import dataclass
 from random import Random
 from typing import Any, Optional
@@ -118,7 +117,15 @@ BAD_FONTS = [
     "charset_",
 ]
 ALL_FONTS = pyfiglet.FigletFont.getFonts()
-OK_FONTS = list(filter(lambda x: x not in BAD_FONTS, ALL_FONTS))
+# Only fonts from the FIGlet authors' own distribution (https://github.com/cmatsuoka/figlet @ 202a0a8,
+# BSD-3-Clause, copyright Chappell/Chai/Cowan). The glyph data of these 13 fonts is identical to the
+# copy shipped in pyfiglet 1.0.2 (checked line by line; only line endings and comment lines differ for some).
+# Every other pyfiglet font has no clear licence, so it is left out.
+LICENSED_FONTS = [
+    "big", "block", "bubble", "digital", "lean", "mini", "script",
+    "slant", "small", "smscript", "smshadow", "smslant", "standard",
+]
+OK_FONTS = [x for x in LICENSED_FONTS if x in ALL_FONTS and x not in BAD_FONTS]
 
 DATASET_NAME = "figlet_font"
 
@@ -149,14 +156,12 @@ class FigletFontDataset(ProceduralDataset):
     """Generates FigletFont tasks"""
 
     def __init__(self, config: FigletFontConfig):
-        with get_data_file_path("anagrams.jsonl").open() as f:
-            self.words = [
-                word
-                for line in f
-                for word in json.loads(line)["words"]
-                if config.min_word_len <= len(word) <= config.max_word_len
-            ]
-            assert len(self.words) > 0, "No words found in the dataset with the specified length range"
+        self.words = [
+            word
+            for word in get_data_file_path("words_en/words_en.txt").read_text(encoding="utf-8").splitlines()
+            if config.min_word_len <= len(word) <= config.max_word_len
+        ]
+        assert len(self.words) > 0, "No words found in the dataset with the specified length range"
 
         self._prompt_templates = [
             "What word does this say?\n\n{figlet_render}",

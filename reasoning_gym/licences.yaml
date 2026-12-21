@@ -4,6 +4,7 @@
 # that source is implied and not listed below. A task listed with [] uses nothing else.
 # A source with no licence found, or only a doubtful one, is `unknown`: nothing here is guessed.
 # `public-domain-US` is not an SPDX id: public domain in the USA, with no licence or CC0 waiver.
+# `LicenseRef-Apple` is a custom licence, `per-config` depends on the config; neither is on the allow-list.
 # Loader: reasoning_gym/licences.py. A test checks that every registered task has an entry.
 
 sources:
@@ -11,11 +12,8 @@ sources:
   word_lists: {licence: CC-BY-SA-4.0, what: "data/words/<lang>.txt (non-English word tasks)", record: data/words/SOURCES.md}
   tatoeba: {licence: CC-BY-2.0-FR, what: "data/sentences/<lang>.tsv (non-English sentence tasks)", record: data/sentences/SOURCES.md}
   in_the_year_2889: {licence: public-domain-US, what: "data/in_the_year_2889.txt, Project Gutenberg eBook 19362 ('Public domain in the USA'; not CC0)"}
-  anagrams_jsonl: {licence: unknown, what: "data/anagrams.jsonl, built from dwyl/english-words words_alpha.txt, whose README leaves the copyright with Infochimps"}
-  words3to10: {licence: unknown, what: "data/words3to10.txt; no source recorded (close to the web2 list, not identical)"}
-  words_csv: {licence: unknown, what: "data/words.csv; no source recorded, none found"}
-  wordle_words: {licence: unknown, what: "data/wordle_words.py, the original Wordle answer list; no licence found"}
-  codeio_data: {licence: unknown, what: "data/codeio.jsonl.gz; 2,508 of 3,002 rows match hkust-nlp/CodeIO-PyEdu-Reasoning-Raw (ODC-By-1.0), the rest have no source found"}
+  words_en: {licence: CC0-1.0, what: "data/words_en/words_en.txt, English words from the Wikidata lexemes dump of 2026-12-16, filtered", record: data/words_en/SOURCES.md}
+  codeio_data: {licence: unknown, what: "data/codeio.jsonl.gz; 2,508 of 3,002 rows come from hkust-nlp/CodeIO-PyEdu-Reasoning-Raw (ODC-By-1.0; code from many GitHub repos, most with no licence label; files selected by a classifier trained on Llama3 labels), 494 from TheAlgorithms/Python (MIT) cleaned by DeepSeek-V3", record: NOTICE.txt}
   acre: {licence: GPL-3.0, what: "code and data/acre_objects.json adapted from WellyZhang/ACRE", record: NOTICE.txt}
   arc_1d: {licence: MIT, what: "task generators ported from optozorax/arc_1d", record: NOTICE.txt}
   re_arc: {licence: MIT, what: "generators from michaelhodel/re-arc", record: NOTICE.txt}
@@ -28,10 +26,9 @@ sources:
   faith_and_fate: {licence: MIT, what: "nouhadziri/faith-and-fate (logic/contrib/logic_puzzle)", record: NOTICE.txt}
   synlogic: {licence: MIT, what: "generators adapted from MiniMax-AI/SynLogic", record: NOTICE.txt}
   victortaelin_ab: {licence: unknown, what: "A::B task; the prompt text follows a VictorTaelin gist that has no licence"}
-  lifewiki_oscillators: {licence: GFDL-1.2, what: "oscillator patterns taken from LifeWiki (conwaylife.com)"}
-  pyfiglet_fonts: {licence: unknown, what: "fonts shipped in pyfiglet; its MIT licence covers the code, most fonts have no clear licence"}
-  gsm_symbolic_generators: {licence: unknown, what: "no source recorded; 70 of 100 generators closely match apple/ml-gsm-symbolic templates (custom Apple licence)"}
-  composed_tasks: {licence: unknown, what: "composite mixes other tasks chosen at run time"}
+  figlet_fonts: {licence: BSD-3-Clause, what: "13 fonts of the FIGlet distribution (cmatsuoka/figlet @ 202a0a8), as shipped in pyfiglet; the licence is stated for the repository, not in each font", record: NOTICE.txt}
+  gsm_symbolic_generators: {licence: LicenseRef-Apple, what: "all 100 generators match apple/ml-gsm-symbolic templates one to one (custom Apple licence; that repo's generated data is CC-BY-NC-ND-4.0); upstream's conversion notebook used Claude 3.5 Sonnet", record: NOTICE.txt}
+  composed_tasks: {licence: per-config, what: "composite holds no data; its licence is that of the tasks named in its config, see licences.py"}
 
 tasks:
   ab: [victortaelin_ab]
@@ -42,7 +39,7 @@ tasks:
   arc_agi: [arckit_data]
   base_conversion: []
   basic_arithmetic: []
-  bf: [bf_it, wordle_words]
+  bf: [bf_it, words_en]
   binary_alternation: []
   binary_matrix: []
   bitwise_arithmetic: []
@@ -66,14 +63,14 @@ tasks:
   dice: []
   emoji_mystery: [in_the_year_2889, tatoeba]
   family_relationships: []
-  figlet_font: [anagrams_jsonl, pyfiglet_fonts]
+  figlet_font: [words_en, figlet_fonts]
   fraction_simplification: []
   futoshiki: []
   game_of_life: []
-  game_of_life_halting: [lifewiki_oscillators]
+  game_of_life_halting: []
   gcd: []
   graph_color: []
-  group_anagrams: [anagrams_jsonl, word_lists]
+  group_anagrams: [words_en, word_lists]
   gsm_symbolic: [gsm_symbolic_generators]
   intermediate_integration: []
   isomorphic_strings: []
@@ -124,7 +121,7 @@ tasks:
   simple_geometry: []
   simple_integration: []
   sokoban: [sokoban_generator]
-  spell_backward: [words3to10, word_lists]
+  spell_backward: [words_en, word_lists]
   spiral_matrix: []
   string_insertion: [codesteer]
   string_manipulation: [codesteer]
@@ -136,7 +133,7 @@ tasks:
   time_intervals: []
   tower_of_hanoi: []
   tsumego: []
-  word_ladder: [words_csv, word_lists]
+  word_ladder: [words_en, word_lists]
   word_sequence_reversal: [in_the_year_2889, word_lists]
   word_sorting: [in_the_year_2889, word_lists]
   zebra_puzzles: [faith_and_fate]

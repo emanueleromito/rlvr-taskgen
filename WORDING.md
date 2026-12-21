@@ -24,7 +24,8 @@ Each file records its history in `_meta`:
 - `model_checked`: `pass` or `flagged`;
 - `model_flags`: what the judge still objects to;
 - `reviewed_by`: `null` until a native speaker has read the file;
-- `history`: every event, appended and never rewritten.
+- `history`: every event, appended and never rewritten. `clause_removed` marks a wrong clause deleted
+  by hand in every language, with no new wording; the model check is not updated by it.
 
 The harness never overwrites a file a human has reviewed.
 

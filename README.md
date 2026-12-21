@@ -37,7 +37,8 @@ answer-format instruction because their translation was flagged. Details:
 
 Two invariants, both tested:
 
-1. English output is identical to upstream for the same seed.
+1. English output is identical to upstream for the same seed, except for the few tasks fixed on purpose
+   (listed in [CHANGES.md](CHANGES.md)).
 2. The same seed gives the same problem in every language; only the wording changes.
 
 ## Install

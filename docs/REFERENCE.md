@@ -17,13 +17,16 @@ Allow-list (`ALLOWED_LICENCES`): `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `
 
 | Licence of the task | Allow-listed | Tasks | Task names |
 |---|---|---|---|
-| `Apache-2.0` | yes | 80 | `advanced_geometry`, `aiw`, `arc_agi`, `base_conversion`, `basic_arithmetic`, `binary_alternation`, `binary_matrix`, `bitwise_arithmetic`, `boxnet`, `calendar_arithmetic`, `chain_sum`, `circuit_logic`, `coin_flip`, `color_cube_rotation`, `complex_arithmetic`, `count_bits`, `count_primes`, `countdown`, `course_schedule`, `cryptarithm`, `decimal_arithmetic`, `decimal_chain_sum`, `dice`, `family_relationships`, `fraction_simplification`, `futoshiki`, `game_of_life`, `gcd`, `graph_color`, `intermediate_integration`, `isomorphic_strings`, `jugs`, `knight_swap`, `largest_island`, `lcm`, `leg_counting`, `list_functions`, `mahjong_puzzle`, `manipulate_matrix`, `maze`, `mini_sudoku`, `modulo_grid`, `n_queens`, `needle_haystack`, `number_filtering`, `number_format`, `number_sequence`, `number_sorting`, `palindrome_generation`, `palindrome_partitioning`, `path_star`, `polynomial_equations`, `polynomial_multiplication`, `pool_matrix`, `power_function`, `prime_factorization`, `products`, `propositional_logic`, `puzzle24`, `quantum_lock`, `ransom_note`, `rectangle_count`, `rotate_matrix`, `rotten_oranges`, `rubiks_cube`, `self_reference`, `shortest_path`, `simple_equations`, `simple_geometry`, `simple_integration`, `spiral_matrix`, `string_insertion`, `string_manipulation`, `string_splitting`, `string_synthesis`, `sudoku`, `syllogism`, `time_intervals`, `tower_of_hanoi`, `tsumego` |
+| `Apache-2.0` | yes | 81 | `advanced_geometry`, `aiw`, `arc_agi`, `base_conversion`, `basic_arithmetic`, `binary_alternation`, `binary_matrix`, `bitwise_arithmetic`, `boxnet`, `calendar_arithmetic`, `chain_sum`, `circuit_logic`, `coin_flip`, `color_cube_rotation`, `complex_arithmetic`, `count_bits`, `count_primes`, `countdown`, `course_schedule`, `cryptarithm`, `decimal_arithmetic`, `decimal_chain_sum`, `dice`, `family_relationships`, `fraction_simplification`, `futoshiki`, `game_of_life`, `game_of_life_halting`, `gcd`, `graph_color`, `intermediate_integration`, `isomorphic_strings`, `jugs`, `knight_swap`, `largest_island`, `lcm`, `leg_counting`, `list_functions`, `mahjong_puzzle`, `manipulate_matrix`, `maze`, `mini_sudoku`, `modulo_grid`, `n_queens`, `needle_haystack`, `number_filtering`, `number_format`, `number_sequence`, `number_sorting`, `palindrome_generation`, `palindrome_partitioning`, `path_star`, `polynomial_equations`, `polynomial_multiplication`, `pool_matrix`, `power_function`, `prime_factorization`, `products`, `propositional_logic`, `puzzle24`, `quantum_lock`, `ransom_note`, `rectangle_count`, `rotate_matrix`, `rotten_oranges`, `rubiks_cube`, `self_reference`, `shortest_path`, `simple_equations`, `simple_geometry`, `simple_integration`, `spiral_matrix`, `string_insertion`, `string_manipulation`, `string_splitting`, `string_synthesis`, `sudoku`, `syllogism`, `time_intervals`, `tower_of_hanoi`, `tsumego` |
+| `BSD-3-Clause` | yes | 1 | `figlet_font` |
+| `CC0-1.0` | yes | 1 | `bf` |
 | `MIT` | yes | 8 | `arc_1d`, `kakurasu`, `knights_knaves`, `rearc`, `rush_hour`, `sokoban`, `survo`, `zebra_puzzles` |
 | `CC-BY-2.0-FR` | no | 2 | `emoji_mystery`, `sentence_reordering` |
-| `CC-BY-SA-4.0` | no | 5 | `caesar_cipher`, `letter_counting`, `letter_jumble`, `word_sequence_reversal`, `word_sorting` |
-| `GFDL-1.2` | no | 1 | `game_of_life_halting` |
+| `CC-BY-SA-4.0` | no | 8 | `caesar_cipher`, `group_anagrams`, `letter_counting`, `letter_jumble`, `spell_backward`, `word_ladder`, `word_sequence_reversal`, `word_sorting` |
 | `GPL-3.0` | no | 1 | `acre` |
-| `unknown` | no | 9 | `ab`, `bf`, `codeio`, `composite`, `figlet_font`, `group_anagrams`, `gsm_symbolic`, `spell_backward`, `word_ladder` |
+| `LicenseRef-Apple` | no | 1 | `gsm_symbolic` |
+| `per-config` | no | 1 | `composite` |
+| `unknown` | no | 2 | `ab`, `codeio` |
 
 106 tasks have an entry in `licences.yaml`.
 
@@ -33,11 +36,8 @@ Allow-list (`ALLOWED_LICENCES`): `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `
 | `word_lists` | `CC-BY-SA-4.0` | data/words/<lang>.txt (non-English word tasks) |
 | `tatoeba` | `CC-BY-2.0-FR` | data/sentences/<lang>.tsv (non-English sentence tasks) |
 | `in_the_year_2889` | `public-domain-US` | data/in_the_year_2889.txt, Project Gutenberg eBook 19362 ('Public domain in the USA'; not CC0) |
-| `anagrams_jsonl` | `unknown` | data/anagrams.jsonl, built from dwyl/english-words words_alpha.txt, whose README leaves the copyright with Infochimps |
-| `words3to10` | `unknown` | data/words3to10.txt; no source recorded (close to the web2 list, not identical) |
-| `words_csv` | `unknown` | data/words.csv; no source recorded, none found |
-| `wordle_words` | `unknown` | data/wordle_words.py, the original Wordle answer list; no licence found |
-| `codeio_data` | `unknown` | data/codeio.jsonl.gz; 2,508 of 3,002 rows match hkust-nlp/CodeIO-PyEdu-Reasoning-Raw (ODC-By-1.0), the rest have no source found |
+| `words_en` | `CC0-1.0` | data/words_en/words_en.txt, English words from the Wikidata lexemes dump of 2026-12-16, filtered |
+| `codeio_data` | `unknown` | data/codeio.jsonl.gz; 2,508 of 3,002 rows come from hkust-nlp/CodeIO-PyEdu-Reasoning-Raw (ODC-By-1.0; code from many GitHub repos, most with no licence label; files selected by a classifier trained on Llama3 labels), 494 from TheAlgorithms/Python (MIT) cleaned by DeepSeek-V3 |
 | `acre` | `GPL-3.0` | code and data/acre_objects.json adapted from WellyZhang/ACRE |
 | `arc_1d` | `MIT` | task generators ported from optozorax/arc_1d |
 | `re_arc` | `MIT` | generators from michaelhodel/re-arc |
@@ -50,36 +50,32 @@ Allow-list (`ALLOWED_LICENCES`): `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `
 | `faith_and_fate` | `MIT` | nouhadziri/faith-and-fate (logic/contrib/logic_puzzle) |
 | `synlogic` | `MIT` | generators adapted from MiniMax-AI/SynLogic |
 | `victortaelin_ab` | `unknown` | A::B task; the prompt text follows a VictorTaelin gist that has no licence |
-| `lifewiki_oscillators` | `GFDL-1.2` | oscillator patterns taken from LifeWiki (conwaylife.com) |
-| `pyfiglet_fonts` | `unknown` | fonts shipped in pyfiglet; its MIT licence covers the code, most fonts have no clear licence |
-| `gsm_symbolic_generators` | `unknown` | no source recorded; 70 of 100 generators closely match apple/ml-gsm-symbolic templates (custom Apple licence) |
-| `composed_tasks` | `unknown` | composite mixes other tasks chosen at run time |
+| `figlet_fonts` | `BSD-3-Clause` | 13 fonts of the FIGlet distribution (cmatsuoka/figlet @ 202a0a8), as shipped in pyfiglet; the licence is stated for the repository, not in each font |
+| `gsm_symbolic_generators` | `LicenseRef-Apple` | all 100 generators match apple/ml-gsm-symbolic templates one to one (custom Apple licence; that repo's generated data is CC-BY-NC-ND-4.0); upstream's conversion notebook used Claude 3.5 Sonnet |
+| `composed_tasks` | `per-config` | composite holds no data; its licence is that of the tasks named in its config, see licences.py |
 
 #### Default task set
 
-`tasks=None` gives 84 of 106 registered tasks: `advanced_geometry`, `aiw`, `arc_1d`, `base_conversion`, `basic_arithmetic`, `binary_alternation`, `binary_matrix`, `bitwise_arithmetic`, `boxnet`, `calendar_arithmetic`, `chain_sum`, `circuit_logic`, `coin_flip`, `color_cube_rotation`, `complex_arithmetic`, `count_bits`, `count_primes`, `countdown`, `course_schedule`, `cryptarithm`, `decimal_arithmetic`, `decimal_chain_sum`, `dice`, `family_relationships`, `fraction_simplification`, `futoshiki`, `game_of_life`, `gcd`, `graph_color`, `intermediate_integration`, `isomorphic_strings`, `jugs`, `kakurasu`, `knight_swap`, `knights_knaves`, `largest_island`, `lcm`, `leg_counting`, `list_functions`, `mahjong_puzzle`, `manipulate_matrix`, `maze`, `mini_sudoku`, `modulo_grid`, `n_queens`, `needle_haystack`, `number_filtering`, `number_format`, `number_sorting`, `palindrome_generation`, `palindrome_partitioning`, `path_star`, `polynomial_equations`, `pool_matrix`, `power_function`, `prime_factorization`, `products`, `propositional_logic`, `puzzle24`, `quantum_lock`, `ransom_note`, `rearc`, `rectangle_count`, `rotate_matrix`, `rotten_oranges`, `rubiks_cube`, `rush_hour`, `self_reference`, `shortest_path`, `simple_equations`, `simple_geometry`, `simple_integration`, `sokoban`, `spiral_matrix`, `string_insertion`, `string_manipulation`, `string_splitting`, `string_synthesis`, `sudoku`, `survo`, `syllogism`, `time_intervals`, `tower_of_hanoi`, `tsumego`.
+`tasks=None` gives 87 of 106 registered tasks: `advanced_geometry`, `aiw`, `arc_1d`, `base_conversion`, `basic_arithmetic`, `bf`, `binary_alternation`, `binary_matrix`, `bitwise_arithmetic`, `boxnet`, `calendar_arithmetic`, `chain_sum`, `circuit_logic`, `coin_flip`, `color_cube_rotation`, `complex_arithmetic`, `count_bits`, `count_primes`, `countdown`, `course_schedule`, `cryptarithm`, `decimal_arithmetic`, `decimal_chain_sum`, `dice`, `family_relationships`, `fraction_simplification`, `futoshiki`, `game_of_life`, `game_of_life_halting`, `gcd`, `graph_color`, `intermediate_integration`, `isomorphic_strings`, `jugs`, `kakurasu`, `knight_swap`, `knights_knaves`, `largest_island`, `lcm`, `leg_counting`, `list_functions`, `mahjong_puzzle`, `manipulate_matrix`, `maze`, `mini_sudoku`, `modulo_grid`, `n_queens`, `needle_haystack`, `number_filtering`, `number_format`, `number_sorting`, `palindrome_generation`, `palindrome_partitioning`, `path_star`, `polynomial_equations`, `polynomial_multiplication`, `pool_matrix`, `power_function`, `prime_factorization`, `products`, `propositional_logic`, `puzzle24`, `quantum_lock`, `ransom_note`, `rearc`, `rectangle_count`, `rotate_matrix`, `rotten_oranges`, `rubiks_cube`, `rush_hour`, `self_reference`, `shortest_path`, `simple_equations`, `simple_geometry`, `simple_integration`, `sokoban`, `spiral_matrix`, `string_insertion`, `string_manipulation`, `string_splitting`, `string_synthesis`, `sudoku`, `survo`, `syllogism`, `time_intervals`, `tower_of_hanoi`, `tsumego`.
 
 | Not in the default set | Why |
 |---|---|
 | `ab` | not allow-listed (victortaelin_ab: unknown) |
 | `acre` | not allow-listed (acre: GPL-3.0) |
 | `arc_agi` | loads a public benchmark's evaluation split by default |
-| `bf` | not allow-listed (wordle_words: unknown) |
 | `caesar_cipher` | not allow-listed (in_the_year_2889: public-domain-US, word_lists: CC-BY-SA-4.0) |
 | `codeio` | no English template (not converted); not deterministic: same seed, different output; not allow-listed (codeio_data: unknown) |
-| `composite` | no English template (not converted); not allow-listed (composed_tasks: unknown) |
+| `composite` | no English template (not converted); not allow-listed (composed_tasks: per-config) |
 | `emoji_mystery` | not allow-listed (in_the_year_2889: public-domain-US, tatoeba: CC-BY-2.0-FR) |
-| `figlet_font` | no English template (not converted); not allow-listed (anagrams_jsonl: unknown, pyfiglet_fonts: unknown) |
-| `game_of_life_halting` | not allow-listed (lifewiki_oscillators: GFDL-1.2) |
-| `group_anagrams` | not allow-listed (anagrams_jsonl: unknown, word_lists: CC-BY-SA-4.0) |
-| `gsm_symbolic` | no English template (not converted); not allow-listed (gsm_symbolic_generators: unknown) |
+| `figlet_font` | no English template (not converted) |
+| `group_anagrams` | not allow-listed (word_lists: CC-BY-SA-4.0) |
+| `gsm_symbolic` | no English template (not converted); not allow-listed (gsm_symbolic_generators: LicenseRef-Apple) |
 | `letter_counting` | not allow-listed (in_the_year_2889: public-domain-US, word_lists: CC-BY-SA-4.0) |
 | `letter_jumble` | not allow-listed (in_the_year_2889: public-domain-US, word_lists: CC-BY-SA-4.0) |
 | `number_sequence` | no English template (not converted) |
-| `polynomial_multiplication` | needs a fixed PYTHONHASHSEED |
 | `sentence_reordering` | not allow-listed (in_the_year_2889: public-domain-US, tatoeba: CC-BY-2.0-FR) |
-| `spell_backward` | not allow-listed (words3to10: unknown, word_lists: CC-BY-SA-4.0) |
-| `word_ladder` | not allow-listed (words_csv: unknown, word_lists: CC-BY-SA-4.0) |
+| `spell_backward` | not allow-listed (word_lists: CC-BY-SA-4.0) |
+| `word_ladder` | not allow-listed (word_lists: CC-BY-SA-4.0) |
 | `word_sequence_reversal` | not allow-listed (in_the_year_2889: public-domain-US, word_lists: CC-BY-SA-4.0) |
 | `word_sorting` | not allow-listed (in_the_year_2889: public-domain-US, word_lists: CC-BY-SA-4.0) |
 | `zebra_puzzles` | no English template (not converted) |

@@ -13,7 +13,7 @@ from random import Random
 from typing import Any, Optional
 
 from ..coaching import BaseCurriculum, RangeAttributeDefinition
-from ..data import get_data_file_path
+from ..data import read_data_file
 from ..factory import ProceduralDataset, register_dataset
 from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 from ..i18n.words import load_words, nfc
@@ -48,8 +48,11 @@ class GroupAnagramsDataset(ProceduralDataset):
         super().__init__(config=config, seed=config.seed, size=config.size)
         self.templates = load_templates(DATASET_NAME, config.language)
         if config.language == DEFAULT_LANGUAGE:
-            with get_data_file_path("anagrams.jsonl").open() as f:
-                self.anagrams = [json.loads(line)["words"] for line in f]
+            # anagram groups (2 or more words, same letters) of the shared English list; sorted keys, so deterministic
+            groups = defaultdict(list)
+            for word in read_data_file("words_en/words_en.txt").splitlines():
+                groups["".join(sorted(word))].append(word)
+            self.anagrams = [groups[key] for key in sorted(groups) if len(groups[key]) >= 2]
         else:  # T6: groups of the language's own words with the same letters, in frequency order
             groups = defaultdict(list)
             for word in load_words(config.language):

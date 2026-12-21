@@ -8,6 +8,10 @@ then compares them line by line. Errors on both sides with the same message coun
 output differs between two runs of the same seed (e.g. `codeio`) are reported as UNSTABLE
 and not counted as failures.
 
+INTENDED lists the tasks that differ from upstream on purpose, with the reason. An entry either
+rewrites the upstream line into the expected fork line, which must then match exactly, or is None:
+the items are different and are reported, not compared.
+
 With --explicit-en the fork side is generated with language="en" passed explicitly, which
 checks that converted tasks treat the explicit option like the default.
 
@@ -27,6 +31,23 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+ROUNDING_CLAUSE = " (rounding down when the 5th decimal place is 5 or greater)"
+NEW_WORDS = ("English words come from words_en.txt (CC0) instead of an upstream list without a licence", None)
+# task -> (why it differs from upstream, upstream line -> expected fork line or None)
+INTENDED = {
+    "bf": NEW_WORDS,
+    "figlet_font": ("words from words_en.txt (CC0), and only the 13 FIGlet fonts with a known licence", None),
+    "game_of_life_halting": ("oscillators come from our own search instead of LifeWiki (GFDL)", None),
+    "group_anagrams": NEW_WORDS,
+    "polynomial_equations": (
+        "wrong rounding clause removed from the prompt",
+        lambda line: line.replace(ROUNDING_CLAUSE, ""),
+    ),
+    "polynomial_multiplication": ("monomials sorted, so items no longer depend on PYTHONHASHSEED", None),
+    "spell_backward": NEW_WORDS,
+    "word_ladder": NEW_WORDS,
+}
 
 
 def dump(pkg_root: Path, stubs: Path, out: Path, a, language: str | None) -> None:
@@ -52,6 +73,19 @@ def load(path: Path) -> dict[tuple, str]:
     return recs
 
 
+def compare(up: dict, up2: dict, fk: dict) -> tuple[list, list, set, dict]:
+    """(differing keys, unstable tasks, INTENDED tasks that are not compared, expected fork lines)."""
+    unstable = sorted({k[0] for k in set(up) | set(up2) if up.get(k) != up2.get(k)})
+    not_compared = {t for t, (_, rewrite) in INTENDED.items() if rewrite is None}
+    want = {k: INTENDED[k[0]][1](v) if k[0] in INTENDED and k[0] not in not_compared else v for k, v in up.items()}
+    diffs = [
+        k
+        for k in sorted(set(want) | set(fk), key=lambda k: (k[0], k[1]))
+        if k[0] not in unstable and k[0] not in not_compared and want.get(k) != fk.get(k)
+    ]
+    return diffs, unstable, not_compared, want
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tasks", default="all")
@@ -73,15 +107,14 @@ def main() -> int:
     dump(ROOT, Path(a.stubs), fork_out, a, "en" if a.explicit_en else None)
 
     up, up2, fk = load(up_out), load(up2_out), load(fork_out)
-    unstable = sorted({k[0] for k in set(up) | set(up2) if up.get(k) != up2.get(k)})
-    diffs = []
-    for key in sorted(set(up) | set(fk), key=lambda k: (k[0], k[1])):
-        if key[0] not in unstable and up.get(key) != fk.get(key):
-            diffs.append(key)
+    diffs, unstable, not_compared, up = compare(up, up2, fk)
+    intended = sorted({k[0] for k in fk} & set(INTENDED))
     tasks_diff = sorted({k[0] for k in diffs})
     report = [f"compared={len(set(up) | set(fk))} differing={len(diffs)} tasks_differing={len(tasks_diff)} "
               f"unstable_upstream={len(unstable)}"]
     report += [f"UNSTABLE {t} (upstream output changes between runs; not checked)" for t in unstable]
+    report += [f"INTENDED {t}: {INTENDED[t][0]} ({'not compared' if t in not_compared else 'rest compared'})"
+               for t in intended]
     for t in tasks_diff:
         ks = [k for k in diffs if k[0] == t]
         k = ks[0]

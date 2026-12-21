@@ -61,11 +61,11 @@ ANSWER_INSTRUCTIONS = ("user", "system", "none")
 LICENCE_SCOPES = ("allowlisted", "all")
 # Same seed, different output across runs (upstream): cannot be exported or scored by regeneration.
 NON_DETERMINISTIC_TASKS = frozenset({"codeio"})
-# Same seed, different output across processes unless PYTHONHASHSEED is fixed: upstream builds a sympy
-# set of monomials and picks from its iteration order, which depends on the string hash seed. Four other
-# tasks had this problem (isomorphic_strings, knight_swap, ransom_note, word_ladder) and now pin the
-# hashes of their strings (reasoning_gym/pinned_hash.py); they match upstream under PYTHONHASHSEED=0.
-HASH_SEED_TASKS = frozenset({"polynomial_multiplication"})
+# Same seed, different output across processes unless PYTHONHASHSEED is fixed. Empty now: the five
+# upstream tasks with this problem are fixed (isomorphic_strings, knight_swap, ransom_note and word_ladder
+# pin their string hashes, reasoning_gym/pinned_hash.py; polynomial_multiplication sorts its monomials).
+# A task listed here is left out of the default set and refused without a fixed PYTHONHASHSEED.
+HASH_SEED_TASKS = frozenset(())
 # By default these load the evaluation split of a public benchmark, so training on them would
 # contaminate it. Usable on request; `arc_agi` with task_configs {"arc_agi": {"use_eval": False}}
 # keeps to the public training tasks.

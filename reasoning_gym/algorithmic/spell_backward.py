@@ -21,7 +21,7 @@ class SpellBackwardConfig:
     min_word_len: int = 3  # Minimum word length
     max_word_len: int = 10  # Maximum word length
     seed: Optional[int] = None
-    data_file: str = "words3to10.txt"
+    data_file: str = "words_en/words_en.txt"
     size: int = 500  # Virtual dataset size
     language: str = DEFAULT_LANGUAGE  # non-English: words from data/words/<language>.txt, data_file ignored
 

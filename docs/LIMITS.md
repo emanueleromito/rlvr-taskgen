@@ -13,7 +13,8 @@ Counts come from `python rlvr_tools/gen_reference.py` and `python rlvr_tools/wor
 - **Six languages get the English answer-format instruction** at the default `min_level=2`: eu, ga,
   is, lv, mt, sk (their translations were flagged). The question itself is still in the row language.
 - **Drafter training data is not published.** Drafts come from Mistral models, which publish no
-  training data. No Llama-derived source is known, but that cannot be proven.
+  training data. One Llama-related source is known (`codeio`, refused by the environment, see below); that there is no
+  other cannot be proven.
 
 ## Language codes
 
@@ -29,28 +30,30 @@ Counts come from `python rlvr_tools/gen_reference.py` and `python rlvr_tools/wor
 ## Tasks
 
 - **Difficulty is untested on Prelude.** Defaults are upstream's.
-- **Default set: 84 of 106 tasks.** The others are left out because a source licence is not on the
-  allow-list (this includes 9 tasks with an `unknown` source licence and `acre`, GPL-3.0), because
-  they are not converted, or for the three reasons below. Table in `REFERENCE.md`.
-- **`codeio` is excluded**: same seed gives different output across runs, so rows cannot be scored by
-  regeneration.
-- **`polynomial_multiplication` needs a fixed `PYTHONHASHSEED`**: upstream picks monomials from the
-  iteration order of a sympy set, which depends on the string hash seed, so the same seed gives
-  different items in different Python processes. It is outside the default set; when it is requested,
-  the exporting and the training process must use the same value. Sorting the monomials would make it
-  deterministic but changes every English item compared with upstream under `PYTHONHASHSEED=0`, which is
-  what the identity check uses, so it is left as upstream.
+- **Default set: 87 of 106 tasks.** The others are left out because a source licence is not on the
+  allow-list (this includes `ab` and `codeio` with an `unknown` source licence, `gsm_symbolic` under a
+  custom Apple licence, and `acre`, GPL-3.0), because they are not converted, or for the two reasons
+  below. Table in `REFERENCE.md`.
+- **`codeio` is excluded**: the same seed gives different output across runs, so rows cannot be scored
+  by regeneration. Most of its rows also come from files selected by a classifier trained on Llama3
+  labels.
 - **`arc_agi` is outside the default set**: its licence is allow-listed (Apache-2.0), but upstream's
   defaults load the public ARC-AGI-1 evaluation tasks next to the training tasks, and training on them
   would contaminate that benchmark. To use only the training tasks, request it with
   `task_configs={"arc_agi": {"use_eval": False}}`.
-- **`polynomial_equations` has an odd rounding rule**: rule 5 of the prompt says "rounding down when ...
-  5 or greater". It is upstream's text, kept so that English stays identical; the gold answers use
-  Python's `round(x, 4)`.
+- **Eight tasks differ from upstream in English on purpose**, for a fix or for a licence. List and reasons
+  in `CHANGES.md`. The model check of the `polynomial_equations` wording was run before a clause was
+  removed from it, so its flags may be out of date.
+- **English word list** (`words_en`): from Wikidata lexemes (CC0). It has no word frequencies, so rare words
+  are in. Many of its entries cite an American Heritage Dictionary; whether words were taken from it was
+  not established (`reasoning_gym/data/words_en/SOURCES.md`).
+- **`figlet_font` fonts**: the BSD-3-Clause licence is stated for the FIGlet repository, not in each font.
+- **`game_of_life_halting` oscillators**: only periods 2, 3, 4 and 6. Level 2 is mostly larger period-2
+  patterns, and level 3 has only periods 3 and 6 (upstream had period 15).
 - **Pinned hashes.** `isomorphic_strings`, `knight_swap`, `ransom_note` and `word_ladder` also iterate
   over sets of strings upstream. They now hash those strings as CPython does under `PYTHONHASHSEED=0`
   (`reasoning_gym/pinned_hash.py`), so they give the same items under any hash seed, equal to upstream
-  under `PYTHONHASHSEED=0`. This holds for 64-bit CPython with SipHash 1-3 (tested on 3.12; 3.10 uses
+  under `PYTHONHASHSEED=0` (except `word_ladder`, which has another word list). This holds for 64-bit CPython with SipHash 1-3 (tested on 3.12; 3.10 uses
   SipHash 2-4, handled but not tested). On other builds upstream's order under seed 0 differs and so would the items.
 - **`zebra_puzzles` is not converted** and needs `pycosat` (extra `zebra`), which does not build on
   Windows.

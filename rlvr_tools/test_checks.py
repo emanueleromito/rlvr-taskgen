@@ -112,3 +112,17 @@ def test_answer_tags_must_survive_translation():
     assert errs == []
     compare(en, {"default": "Pensa, poi rispondi:\n<risposta>risposta qui</risposta>\n"}, "", errs, [], "it")
     assert len(errs) == 1 and "tags" in errs[0]
+
+
+def test_identity_check_allows_only_the_listed_differences():
+    sys.path.insert(0, str(HERE))
+    from check_english_identity import ROUNDING_CLAUSE, compare
+
+    eq, mul, other = ("polynomial_equations", 0), ("polynomial_multiplication", 0), ("basic_arithmetic", 0)
+    up = {eq: f"round{ROUNDING_CLAUSE}. answer 1", mul: "a", other: "x"}
+    good = {eq: "round. answer 1", mul: "b", other: "x"}
+    assert compare(up, up, good)[0] == []
+    assert compare(up, up, {**good, eq: "round. answer 2"})[0] == [eq]  # only the clause may differ
+    assert compare(up, up, {**good, eq: up[eq]})[0] == [eq]  # the clause must be gone
+    assert compare(up, up, {**good, other: "y"})[0] == [other]
+    assert compare(up, {**up, other: "z"}, {**good, other: "y"})[:2] == ([], ["basic_arithmetic"])

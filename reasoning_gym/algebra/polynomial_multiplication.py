@@ -4,6 +4,7 @@ from typing import Any, Optional
 
 import sympy as sp
 from sympy.polys.monomials import itermonomials
+from sympy.polys.orderings import monomial_key
 
 from ..coaching import BaseCurriculum, ScalarAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
@@ -111,7 +112,7 @@ class PolynomialMultiplicationDataset(ProceduralDataset):
                 "source_dataset": DATASET_NAME,
                 "source_index": idx,
                 "polynomial_expr": str(polynomial_expr),
-                "variables": [str(x) for x in product.free_symbols],
+                "variables": sorted(str(x) for x in product.free_symbols),
                 "difficulty": {
                     "min_terms": self.config.min_terms,
                     "max_terms": self.config.max_terms,
@@ -131,8 +132,9 @@ class PolynomialMultiplicationDataset(ProceduralDataset):
             sym = sp.symbols(self.config.variables)
         else:
             sym = [sp.symbols(rng.choice(self.config.variables))]
-        monomials = list(itermonomials(sym, self.config.max_degree, self.config.min_degree))
-        return monomials
+        # itermonomials yields from a set, whose order depends on PYTHONHASHSEED: sort before rng.choice
+        monomials = itermonomials(sym, self.config.max_degree, self.config.min_degree)
+        return sorted(monomials, key=monomial_key("grlex", list(sym)))
 
     def _generate_polynomial(self, rng: random.Random, monomials: Optional[list]):
         """Generates a random polynomial, returns expression."""
