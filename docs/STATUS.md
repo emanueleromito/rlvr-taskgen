@@ -46,5 +46,5 @@ argument tables from `rlvr_tools/gen_reference.py` (see `docs/REFERENCE.md`).
 
 ## Open
 
-The single list of open work is [docs/TODO.md](docs/TODO.md). Limits: [docs/LIMITS.md](docs/LIMITS.md).
-Tables: [docs/REFERENCE.md](docs/REFERENCE.md).
+The single list of open work is [docs/TODO.md](TODO.md). Limits: [docs/LIMITS.md](LIMITS.md).
+Tables: [docs/REFERENCE.md](REFERENCE.md).

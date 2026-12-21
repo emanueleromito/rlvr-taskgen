@@ -1,4 +1,4 @@
-"""Print how far each task is in each language (the counts quoted in STATUS.md).
+"""Print how far each task is in each language (the counts quoted in docs/STATUS.md).
 
 Everything is read from the template files' _meta; nothing is written. Levels per
 (task, language):

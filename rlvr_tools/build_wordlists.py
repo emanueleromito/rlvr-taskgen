@@ -11,7 +11,7 @@ Filters, per language, in frequency order:
    (a heuristic against English loanwords, names and subtitle noise).
 3. Keep the first max_words words.
 Greek: wordfreq stores final sigma as medial sigma; a word-final σ is turned back into ς.
-No offensive-word filter and no name filter yet (decided: kept, STATUS.md). ga, mt, nn: no source.
+No offensive-word filter and no name filter yet (decided: kept, docs/STATUS.md). ga, mt, nn: no source.
 
 Usage: python rlvr_tools/build_wordlists.py [--wordfreq DIR] [--fw DIR] [--cldr DIR] [--out DIR]
        [--max-words N] [--min-len N] [--max-len N] [--seed 42]
