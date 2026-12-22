@@ -31,7 +31,7 @@ of `"all"`, and asking for `no` and `nb` together raises.
 
 Non-English wording is model-drafted and **unreviewed** by native speakers.
 Native speakers who want to review a language are welcome. The default `min_level=2` leaves out
-wording that the model check flagged, and six languages (eu, ga, is, lv, mt, sk) get the English
+wording that the model check flagged, and five languages (eu, ga, is, lv, mt) get the English
 answer-format instruction because their translation was flagged. Details:
 [docs/REFERENCE.md](docs/REFERENCE.md), [docs/LIMITS.md](docs/LIMITS.md).
 

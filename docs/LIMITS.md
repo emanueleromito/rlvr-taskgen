@@ -10,8 +10,8 @@ Counts come from `python rlvr_tools/gen_reference.py` and `python rlvr_tools/wor
   the flagged files out.
 - **201 non-English files are missing**, so some (task, language) pairs have no rows. Details in
   `TODO.md`.
-- **Six languages get the English answer-format instruction** at the default `min_level=2`: eu, ga,
-  is, lv, mt, sk (their translations were flagged). The question itself is still in the row language.
+- **Five languages get the English answer-format instruction** at the default `min_level=2`: eu, ga,
+  is, lv, mt (their translations were flagged). The question itself is still in the row language.
 - **Drafter training data is not published.** Drafts come from Mistral models, which publish no
   training data. One Llama-related source is known (`codeio`, refused by the environment, see below); that there is no
   other cannot be proven.

@@ -74,7 +74,7 @@ All arguments: [REFERENCE.md](REFERENCE.md) and the [environment README](../envs
 
 ## Limits
 
-Wording is unreviewed by native speakers, six languages get the English answer instruction, and
+Wording is unreviewed by native speakers, five languages get the English answer instruction, and
 more: [LIMITS.md](LIMITS.md).
 
 ## Open questions for OpenEuroLLM

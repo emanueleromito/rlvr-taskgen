@@ -1,16 +1,11 @@
 _meta:
   drafted_by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0
-    via openrouter/Mistral 2026-12-20
+    via openrouter/Mistral 2026-12-22
   reviewed_by: null
-  model_checked: flagged
-  model_flags:
-    default: The phrase 'vaša odpoveď' inside the answer tags should be 'odpoveď tu' or 'sem napíš odpoveď'
-      to match the neutral instruction 'answer here'; 'vaša odpoveď' ('your answer') is a direct address
-      and changes the register, making it less impersonal and generic than the original. Additionally,
-      'sem napíš odpoveď' would better reflect the placeholder nature of 'answer here'. The use of 'vaša'
-      introduces an unnecessary possessive that is not in the English original, which uses a neutral placeholder.
-  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 4 repair
-    rounds; temperature 0, seed 4302; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
+  model_checked: pass
+  model_flags: null
+  notes: 'Unreviewed. wording_harness v2.3 (see WORDING.md): draft, back-translation, judge, up to 6 repair
+    rounds; temperature 0, seed 4303; served model mistralai/mistral-large-2512; judge model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e
     via openrouter/DeepInfra; repaired: default.'
   history:
   - event: draft
@@ -469,12 +464,148 @@ _meta:
     by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
     result: flagged
     open_flags: 1
-default: 'Tvojou úlohou je na základe zadanej úlohy odpovedať na otázku tak, že krok za krokom jasne a
-  konkrétne zvážiš postup riešenia.
+  - event: draft
+    date: '2026-12-22'
+    by: model:mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da67945183568346369a07be224e5e1b0 via
+      openrouter/Mistral 2026-12-22
+    harness: wording_harness v2.3
+  - event: repair
+    date: '2026-12-22'
+    round: 1
+    path: default
+    from: 'Pri riešení úlohy postupuj krok za krokom jasne a konkrétne.
 
-  Keď si premyslíš celý postup, odpoveď uveď v tomto formáte:
+      Keď si premyslíš celý postup, uvádz odpoveď v nasledujúcom tvare:
 
-  <answer>vaša odpoveď</answer>
+      <answer>odpoveď sem</answer>
 
-  Medzi značkami pre odpoveď nevysvetľuj svoj postup, uveď iba konečný výsledok. Ak je uvedený príklad,
-  presne dodrž formát uvedený v ňom.'
+      V časti medzi značkami pre odpoveď nevysvetľuj svoj postup, uveď iba konečný výsledok. Ak je uvedený
+      vzorový príklad, dodržiavaj presne formát výstupu alebo odpovede z tohto príkladu.
+
+      '
+    to: 'Tvojou úlohou je na základe zadanej úlohy odpovedať na otázku tak, že postupne a jasne premyslíš
+      každý krok.
+
+      Keď si premyslíš celý postup, uveď konečnú odpoveď v tomto tvare:
+
+      <answer>odpoveď sem</answer>
+
+      V časti medzi značkami pre odpoveď nevysvetľuj svoj postup, uveď iba konečný výsledok. Ak je uvedený
+      príklad, dodrži presne formát výstupu aj odpovede z neho.'
+    reason: The Slovak draft starts with 'Pri riešení úlohy postupuj...' which addresses the solver imperatively,
+      but the English source begins with a declarative statement 'Given a problem, your task is to...'
+      which sets a different tone. The Slovak version changes the structure and voice of the instruction,
+      making it more direct and imperative than the original. Additionally, 'uvádz odpoveď' is less natural
+      in Slovak academic instructions; 'uvedi' or 'uved' would be more appropriate. Furthermore, 'v časti
+      medzi značkami pre odpoveď' is an awkward rephrasing of 'inside the answer tags' — it adds words
+      ('pre odpoveď') not in the original and sounds unnatural. The phrase 'dodržiavaj presne formát výstupu
+      alebo odpovede z tohto príkladu' uses 'alebo' (or) where the original says 'of the output/answer
+      in that example', implying both could be relevant; 'alebo' may incorrectly suggest exclusivity.
+      Also, 'vzorový príklad' for 'example' is slightly off — 'príklad' alone suffices, as 'vzorový' implies
+      'model' or 'exemplary', potentially changing the meaning.
+  - event: repair
+    date: '2026-12-22'
+    round: 2
+    path: default
+    from: 'Tvojou úlohou je na základe zadanej úlohy odpovedať na otázku tak, že postupne a jasne premyslíš
+      každý krok.
+
+      Keď si premyslíš celý postup, uveď konečnú odpoveď v tomto tvare:
+
+      <answer>odpoveď sem</answer>
+
+      V časti medzi značkami pre odpoveď nevysvetľuj svoj postup, uveď iba konečný výsledok. Ak je uvedený
+      príklad, dodrži presne formát výstupu aj odpovede z neho.'
+    to: 'Tvojou úlohou je na základe zadanej úlohy odpovedať na otázku tak, že postupne a jasne premyslíš
+      každý krok.
+
+      Keď si premyslíš celý postup uvažovania, uveď konečnú odpoveď v nasledujúcom formáte:
+
+      <answer>answer here</answer>
+
+      V časti medzi značkami pre odpoveď nevysvetľuj svoj postup, uveď iba konečný výsledok. Ak je uvedený
+      príklad, dodrži presne formát výstupu a odpovede z neho.'
+    reason: The phrase 'odpoveď sem' inside the answer tags should not be translated literally as it is
+      a placeholder; it should remain as 'answer here' in English to match the instruction's technical
+      format. Translating it to 'odpoveď sem' may confuse the solver about whether to insert the answer
+      in Slovak or English. Additionally, 'v tomto tvare' ('in this form') is less precise than 'in the
+      following format', which refers specifically to the line with the tags; 'tvare' is acceptable but
+      slightly less accurate. However, the main issue is the translation of the placeholder, which deviates
+      from the required standard.
+  - event: repair
+    date: '2026-12-22'
+    round: 3
+    path: default
+    from: 'Tvojou úlohou je na základe zadanej úlohy odpovedať na otázku tak, že postupne a jasne premyslíš
+      každý krok.
+
+      Keď si premyslíš celý postup uvažovania, uveď konečnú odpoveď v nasledujúcom formáte:
+
+      <answer>answer here</answer>
+
+      V časti medzi značkami pre odpoveď nevysvetľuj svoj postup, uveď iba konečný výsledok. Ak je uvedený
+      príklad, dodrži presne formát výstupu a odpovede z neho.'
+    to: 'Tvojou úlohou je na základe zadanej úlohy odpovedať na otázku tak, že úlohu riešiš postupne,
+      krok za krokom, jasne a konkrétne.
+
+      Keď si premyslíš celý postup uvažovania, uveď konečnú odpoveď v tomto formáte:
+
+      <answer>odpoveď sem</answer>
+
+      Vnútri značiek pre odpoveď nevysvetľuj svoj postup, uveď iba konečnú odpoveď. Ak je uvedený príklad,
+      dodrži presne formát výstupu uvedeného v príklade.'
+    reason: The phrase 'premýšľať každý krok' (think through each step) does not fully capture the intended
+      meaning of 'thinking step-by-step', which implies a logical, sequential reasoning process rather
+      than analyzing individual steps separately. The more natural and accurate phrasing in Slovak would
+      be 'riešiť úlohu postupne, krok za krokom'. Additionally, 'časť medzi značkami pre odpoveď' (section
+      between the answer tags) is awkward and less precise; better would be 'vnútri značiek <answer>'
+      or 'medzi značkami <answer> a </answer>'. The phrase 'stav iba konečný výsledok' is acceptable but
+      'uveď iba konečnú odpoveď' would be more consistent with the original. Also, 'formát výstupu a odpovede
+      z neho' is ambiguous — 'z neho' is unclear; it should be 'uvedeného v príklade' for clarity. The
+      examples (if provided) were not included, but based on the draft, case agreement and grammar appear
+      mostly correct, though register is slightly off due to unnatural phrasing.
+  - event: repair
+    date: '2026-12-22'
+    round: 4
+    path: default
+    from: 'Tvojou úlohou je na základe zadanej úlohy odpovedať na otázku tak, že úlohu riešiš postupne,
+      krok za krokom, jasne a konkrétne.
+
+      Keď si premyslíš celý postup uvažovania, uveď konečnú odpoveď v tomto formáte:
+
+      <answer>odpoveď sem</answer>
+
+      Vnútri značiek pre odpoveď nevysvetľuj svoj postup, uveď iba konečnú odpoveď. Ak je uvedený príklad,
+      dodrži presne formát výstupu uvedeného v príklade.'
+    to: 'Tvojou úlohou je na základe zadanej úlohy odpovedať na otázku tak, že postupuješ krok za krokom,
+      jasne a konkrétne.
+
+      Keď si premyslíš celý postup uvažovania, uveď konečnú odpoveď v tomto formáte:
+
+      <answer>odpoveď tu</answer>
+
+      Vnútri značiek pre odpoveď nevysvetľuj svoj postup, uveď iba konečnú odpoveď. Ak je uvedený príklad,
+      dodrži presne formát výstupu z príkladu.'
+    reason: 'The phrase ''odpoveď sem'' inside the answer tags is not a direct translation of ''answer
+      here''; while understandable, ''sem'' is less standard and slightly informal in this context. The
+      more appropriate and natural phrasing in Slovak for a technical instruction would be ''odpoveď tu''
+      or simply retaining ''answer here'' as a placeholder. However, since the instruction expects a placeholder
+      and ''odpoveď sem'' is not grammatically incorrect, the main issue is register: ''sem'' leans toward
+      spoken language. Additionally, the back-translation shows ''answer here'' as a neutral placeholder,
+      which ''odpoveď sem'' slightly deviates from in tone. Though minor, in a formal technical context,
+      precision and neutrality are expected.'
+  - event: model_check
+    date: '2026-12-22'
+    harness: wording_harness v2.3
+    by: model:Qwen/Qwen3-235B-A22B-Instruct-2507@ac9c66cc9b46af7306746a9250f23d47083d689e via openrouter/DeepInfra
+    result: pass
+    open_flags: 0
+default: 'Tvojou úlohou je na základe zadanej úlohy odpovedať na otázku tak, že postupuješ krok za krokom,
+  jasne a konkrétne.
+
+  Keď si premyslíš celý postup uvažovania, uveď konečnú odpoveď v tomto formáte:
+
+  <answer>odpoveď tu</answer>
+
+  Vnútri značiek pre odpoveď nevysvetľuj svoj postup, uveď iba konečnú odpoveď. Ak je uvedený príklad,
+  dodrži presne formát výstupu z príkladu.'

@@ -58,9 +58,10 @@
     - self_reference: mt
     - sentence_reordering: lv uk
     - simple_integration: sv
-- [ ] The six languages with an English answer-format instruction (eu, ga, is, lv, mt, sk) need a
-      translation that passes the check or a native one. Two more harness runs (seeds 4301 and 4302,
-      `--rounds 4`) left all six flagged. The judge has flagged a translated "answer here" (sk
+- [ ] The five languages with an English answer-format instruction (eu, ga, is, lv, mt) need a
+      translation that passes the check or a native one. Harness runs with seeds 4301 and 4302
+      (`--rounds 4`) left all six then open flagged; seed 4303 (`--rounds 6`) passed sk only. In mt the
+      drafts keep changing the task ("write a solution", "write a problem"). The judge has flagged a translated "answer here" (sk
       before, ga and is with seed 4301), although the task notes ask for it to be translated. `lt` passed but kept
       "answer here" in English; no harness check looks at that.
 - [ ] `language_reward` (`language_reward_weight` > 0) is untested here.
