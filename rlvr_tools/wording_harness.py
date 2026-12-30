@@ -53,7 +53,7 @@ from draft_templates import PROMPT as DRAFT_PROMPT  # noqa: E402
 from reasoning_gym.i18n.languages import BANNED, RELEASE_LANGUAGES  # noqa: E402
 from reasoning_gym.i18n.plural import CATEGORIES, REQUIRED, PluralStr, has_plural  # noqa: E402
 
-VERSION = "wording_harness v2.3"
+VERSION = "wording_harness v2.4"
 TEMPLATES = ROOT / "reasoning_gym" / "i18n" / "templates"
 STYLE = ROOT / "rlvr_tools" / "wording_style"  # optional <lang>.md style notes, added to prompts
 TASKS = ROOT / "rlvr_tools" / "wording_tasks"  # optional <task>.yaml: notes + sample values
@@ -97,6 +97,9 @@ For each key decide:
   source (same task, nothing added or lost) AND reads as natural {name} a teacher would write.
 - ok = false otherwise, with a reason in English: quote the problem word or phrase and say
   what is wrong with it (wrong meaning, unnatural, wrong register, ...).
+If notes about this task are given above, text the notes ask for is required, not an addition:
+do not flag it as added. The notes never allow leaving out anything the English source says.
+Before calling something added or lost, read the English source again and quote it.
 Check the examples too: the sentence must be grammatical with the value in place (case
 endings, articles, agreement). Strings in the same list are alternative phrasings of one
 instruction; that is fine.

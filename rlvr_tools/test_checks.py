@@ -102,6 +102,18 @@ def test_sample_refs_render_from_the_draft():
     assert render_examples(strings["q"], [{"src": {"ref": "missing"}}], strings) == []
 
 
+def test_judge_prompt_counts_task_notes_as_required():
+    sys.path.insert(0, str(HERE))
+    from wording_harness import JUDGE_PROMPT
+
+    notes = "About this task: the instruction must say the answer uses a decimal point.\n"
+    for context in (notes, ""):
+        p = JUDGE_PROMPT.format(name="German", context=context, items="{}")
+        assert "text the notes ask for is required, not an addition" in p
+        assert "never allow leaving out anything the English source says" in p
+    assert notes in JUDGE_PROMPT.format(name="German", context=notes, items="{}")
+
+
 def test_answer_tags_must_survive_translation():
     sys.path.insert(0, str(HERE))
     from check_templates import compare
