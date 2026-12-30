@@ -156,13 +156,35 @@ def test_cross_language_lang_filter_unit():
 
 
 def test_cross_language_lang_filter_cli():
-    # End-to-end on one fast task at --n 1 (issue #1: local language-specific validation).
+    # End-to-end on fast tasks at --n 1 (issue #1: local language-specific validation).
+    # boxnet is a converted task with no de.yaml; basic_arithmetic has one.
     n_langs = len(list((HERE.parent / "reasoning_gym" / "i18n" / "templates" / "basic_arithmetic").glob("*.yaml")))
+    # positive: unfiltered output is unchanged (no filter/coverage/MISSING lines)
     code, out = run(HERE / "check_cross_language.py", "--tasks", "basic_arithmetic", "--n", "1")
-    assert code == 0 and f"items_checked={n_langs}" in out and "filter_langs" not in out  # default unchanged
+    assert code == 0 and f"items_checked={n_langs}" in out
+    assert "filter_langs" not in out and "coverage" not in out and "MISSING" not in out
+    # positive: filtered run reports the filter and the actual coverage
     code, out = run(HERE / "check_cross_language.py", "--tasks", "basic_arithmetic", "--n", "1", "--langs", "de")
     assert code == 0 and "items_checked=1" in out and "filter_langs=de" in out
+    assert "coverage de: tasks=1 items=1" in out
     code, out = run(HERE / "check_cross_language.py", "--tasks", "basic_arithmetic", "--n", "1", "--langs", "de,fr")
     assert code == 0 and "items_checked=2" in out and "filter_langs=de,fr" in out
+    assert "coverage de: tasks=1 items=1" in out and "coverage fr: tasks=1 items=1" in out
+    # positive: a missing task/language combination is reported but does not fail the run
+    code, out = run(HERE / "check_cross_language.py", "--tasks", "basic_arithmetic,boxnet", "--n", "1", "--langs", "de")
+    assert code == 0 and "items_checked=1" in out and "MISSING boxnet/de: no template file" in out
+    # negative: empty selector is an argparse error, not an unfiltered run
+    code, _ = run(HERE / "check_cross_language.py", "--tasks", "basic_arithmetic", "--n", "1", "--langs", "")
+    assert code == 2
+    # negative: unknown code is an argparse error
     code, _ = run(HERE / "check_cross_language.py", "--tasks", "basic_arithmetic", "--n", "1", "--langs", "xx")
-    assert code == 2  # unknown code: argparse error, not a silent no-op
+    assert code == 2
+    # negative: a filtered run that checks 0 items fails instead of passing vacuously
+    code, out = run(HERE / "check_cross_language.py", "--tasks", "boxnet", "--n", "1", "--langs", "de")
+    assert code == 1 and "items_checked=0" in out and "checked 0 items" in out
+    assert "MISSING boxnet/de: no template file" in out and "coverage de: tasks=0 items=0" in out
+    code, out = run(HERE / "check_cross_language.py", "--tasks", "nope", "--n", "1", "--langs", "de")
+    assert code == 1 and "checked 0 items" in out
+    # negative: same for a --tasks-only filter (no --langs): no coverage lines, but no false PASS
+    code, out = run(HERE / "check_cross_language.py", "--tasks", "nope", "--n", "1")
+    assert code == 1 and "checked 0 items" in out and "coverage" not in out and "filter_langs" not in out

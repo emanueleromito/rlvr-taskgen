@@ -1,0 +1,31 @@
+source:
+  snapshot_date: '2026-12-30'
+  content_commit: e60e47a
+  snapshot_commit: 0424dac
+  files:
+  - reasoning_gym/i18n/templates/color_cube_rotation/de.yaml (_meta.model_flags)
+  - reasoning_gym/i18n/templates/game_of_life/de.yaml (_meta.model_flags)
+  note: Verbatim snapshot of recorded issue-#1 evidence; stable test fixture, never regenerated automatically.
+color_cube_rotation:
+  model_flags:
+    side_line: 'The German draft uses ''die {side}e Seite'', which forces an incorrect inflection: the
+      placeholder {side} is being treated as if it can be declined like a German adjective or noun stem,
+      but the instruction requires that the {side} placeholder remain in its base form without modification.
+      In the example ''- die vornee Seite in rot'', ''vornee'' is not a valid German word; ''vorne'' is
+      the correct form, but ''vornee'' results from incorrectly adding an -e suffix. The correct phrasing
+      should keep {side} uninflected. Additionally, ''in {color}'' is less natural than ''farbene'' or
+      ''in der Farbe'' but more importantly, the structure must not alter {color} or {side}. The back-translation
+      matches, but the German is ungrammatical when instantiated.'
+    rotations[4]: 'The German draft uses ''die {side}e Seite'', which again leads to an ungrammatical
+      form when the placeholder is replaced (e.g., ''vornee'', ''linkse''). The correct form should be
+      ''die {side}-Seite'' or ''die Seite {side}'' to avoid inflection. The phrase ''nach oben gedreht,
+      sodass sie zur Oberseite wird'' is redundant: ''wird nach oben gedreht'' already implies becoming
+      the top face. However, the main issue is the incorrect inflection of {side}, which breaks grammaticality
+      in the examples. The structure must allow {side} to remain in its base form without added endings.'
+game_of_life:
+  model_flags:
+    prompt_templates[0]: '''Simulationsschritten'' should be ''Simulationsschritt**en**'' (plural) when
+      {simulation_steps} is 1, but the example shows ''1 Simulationsschritten'' which is grammatically
+      incorrect. The correct form for singular would be ''einem Simulationsschritt'' or rephrasing to
+      avoid inflection issues. The current draft incorrectly uses plural inflection for singular number
+      in the example, making it ungrammatical in German.'

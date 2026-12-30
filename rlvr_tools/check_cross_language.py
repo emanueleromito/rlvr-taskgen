@@ -14,6 +14,10 @@ Usage: <python> rlvr_tools/check_cross_language.py [--tasks NAME,..] [--n 50] [-
 --config applies to every task checked; use it with --tasks.
 --langs restricts the check to the given language codes (comma-separated); the English
 baseline is still generated as the reference. Default: every language with a template file.
+With --langs the report also gives per-language coverage and lists requested task/language
+combinations that have no template file (MISSING lines, informational). An empty --langs
+selector is an error, and any filtered run (--tasks and/or --langs) that checks 0 items
+fails instead of passing vacuously. Without filters the report is unchanged.
 Prints a report and its SHA-256. Exit 1 on any error.
 """
 from __future__ import annotations
@@ -100,8 +104,10 @@ def main() -> int:
     from reasoning_gym.i18n.languages import RELEASE_LANGUAGES
 
     wanted = None
-    if a.langs:
+    if a.langs is not None:
         wanted = {code.strip() for code in a.langs.split(",") if code.strip()}
+        if not wanted:
+            ap.error("--langs: empty language selector (give comma-separated codes, or omit --langs)")
         unknown = sorted(wanted - set(RELEASE_LANGUAGES))
         if unknown:
             ap.error(f"--langs: unknown language code(s) {unknown}; allowed: {sorted(RELEASE_LANGUAGES)}")
@@ -111,8 +117,14 @@ def main() -> int:
         converted = [t for t in converted if t in a.tasks.split(",")]
     errs: list[str] = []
     checked = no_gold = 0
+    checked_by_lang: dict[str, int] = {}
+    tasks_by_lang: dict[str, int] = {}
+    missing: list[str] = []
     for t in converted:
         langs = sorted(p.stem for p in (TEMPLATES / t).glob("*.yaml")) if (TEMPLATES / t).exists() else []
+        if wanted is not None:
+            # requested task/language combinations without a template file: reported, not failures
+            missing += [f"{t}/{lang}" for lang in sorted(wanted) if lang not in langs]
         if "en" not in langs:
             errs.append(f"{t}: converted but no en.yaml")
             continue
@@ -143,13 +155,22 @@ def main() -> int:
                     if bad_score == 1:
                         errs.append(f"{t}/{lang} idx={i}: gold answer {it['answer']!r} scores {s} (T4/T5)")
                 checked += 1
+                checked_by_lang[lang] = checked_by_lang.get(lang, 0) + 1
+            tasks_by_lang[lang] = tasks_by_lang.get(lang, 0) + 1
             if bad_meta > 1 or bad_score > 1:
                 errs.append(f"{t}/{lang}: {bad_meta} metadata mismatches, {bad_score} gold-score failures of {a.n}")
             if same_q:
                 errs.append(f"{t}/{lang}: {same_q} of {a.n} questions identical to English (T9)")
+    # a filtered run that checked nothing must not pass vacuously (empty selector, typo,
+    # or no template in any requested language); the unfiltered default is unchanged
+    if (bool(a.tasks) or wanted is not None) and checked == 0:
+        errs.append(f"filtered run checked 0 items; check the selectors (tasks={a.tasks!r}, langs={a.langs!r})")
     lines = [f"converted_tasks={len(converted)} items_checked={checked} no_gold={no_gold} errors={len(errs)}"]
     if wanted is not None:
         lines.append(f"filter_langs={','.join(sorted(wanted))}")
+        for lang in sorted(wanted):
+            lines.append(f"coverage {lang}: tasks={tasks_by_lang.get(lang, 0)} items={checked_by_lang.get(lang, 0)}")
+        lines += [f"MISSING {m}: no template file" for m in missing]
     lines += [f"ERROR {e}" for e in errs]
     text = "\n".join(lines) + "\n"
     sys.stdout.write(text)
