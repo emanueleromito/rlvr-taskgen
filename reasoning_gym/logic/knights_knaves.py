@@ -81,6 +81,7 @@ KNIGHT_KNAVE_PAIRS = [
 
 VALID_ROLES = {pair[i].split()[1] for pair in KNIGHT_KNAVE_PAIRS for i in range(2)}
 
+
 @dataclass
 class KnightsKnavesConfig:
     """
@@ -238,10 +239,16 @@ class KKProblemFormatter:
             solution_stmts = []
             for name, indicator in zip(names, self.problem["solution"]):
                 if indicator:
-                    solution_stmts.append(self.templates["answer_person_is"].format(name=name, role=knight_knave["a_knight"]))
+                    solution_stmts.append(
+                        self.templates["answer_person_is"].format(name=name, role=knight_knave["a_knight"])
+                    )
                 else:
-                    solution_stmts.append(self.templates["answer_person_is"].format(name=name, role=knight_knave["a_knave"]))
-            solution_text = self.templates["answer_list"].format(head=", ".join(solution_stmts[:-1]), last=solution_stmts[-1])
+                    solution_stmts.append(
+                        self.templates["answer_person_is"].format(name=name, role=knight_knave["a_knave"])
+                    )
+            solution_text = self.templates["answer_list"].format(
+                head=", ".join(solution_stmts[:-1]), last=solution_stmts[-1]
+            )
         return {
             "quiz": text,
             "names": names,

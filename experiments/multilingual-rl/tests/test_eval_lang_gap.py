@@ -10,8 +10,15 @@ import eval_lang_gap as ev  # noqa: E402
 
 
 def rec(task, lang, score, lid=None, extracted="x"):
-    return {"task": task, "lang": lang, "score": score, "extracted": extracted, "level": 3,
-            "system_prompt_lang": lang, "lid": lid}
+    return {
+        "task": task,
+        "lang": lang,
+        "score": score,
+        "extracted": extracted,
+        "level": 3,
+        "system_prompt_lang": lang,
+        "lid": lid,
+    }
 
 
 def test_gap_uses_only_tasks_both_languages_have():
@@ -29,8 +36,9 @@ def test_language_groups():
 
 
 def test_gold_backend_scores_one(tmp_path):
-    rc = ev.main(["--backend", "gold", "--tasks", "chain_sum,gcd", "--languages", "en,it",
-                  "--n", "2", "--out", str(tmp_path)])
+    rc = ev.main(
+        ["--backend", "gold", "--tasks", "chain_sum,gcd", "--languages", "en,it", "--n", "2", "--out", str(tmp_path)]
+    )
     assert rc == 0
     s = json.loads((tmp_path / "summary.json").read_text(encoding="utf-8"))
     assert s["items"] == 8
@@ -57,8 +65,7 @@ def test_bare_answer_rate():
 
 
 def test_thinking_fields(tmp_path):
-    rc = ev.main(["--backend", "gold", "--tasks", "chain_sum", "--languages", "en", "--n", "2",
-                  "--out", str(tmp_path)])
+    rc = ev.main(["--backend", "gold", "--tasks", "chain_sum", "--languages", "en", "--n", "2", "--out", str(tmp_path)])
     assert rc == 0
     recs = [json.loads(x) for x in (tmp_path / "completions.jsonl").read_text(encoding="utf-8").splitlines()]
     assert all(r["truncated"] is False and r["think_lid"] is None for r in recs)
@@ -83,10 +90,12 @@ def test_generation_resumes_per_task(tmp_path, monkeypatch):
     fake = types.ModuleType("vllm")
     fake.LLM, fake.SamplingParams = FakeLLM, lambda **kw: kw
     monkeypatch.setitem(sys.modules, "vllm", fake)
-    a = types.SimpleNamespace(model="m@r", seed=42, thinking=True, temperature=0.6, top_p=0.95,
-                              top_k=20, max_tokens=64, max_model_len=128)
-    rows = [{"prompt": [{"role": "user", "content": str(i)}], "info": {"task": t}}
-            for i, t in enumerate(["a", "a", "b"])]
+    a = types.SimpleNamespace(
+        model="m@r", seed=42, thinking=True, temperature=0.6, top_p=0.95, top_k=20, max_tokens=64, max_model_len=128
+    )
+    rows = [
+        {"prompt": [{"role": "user", "content": str(i)}], "info": {"task": t}} for i, t in enumerate(["a", "a", "b"])
+    ]
     texts, toks = ev.generate_vllm(rows, a, tmp_path)
     assert calls == [2, 1] and toks == [2, 2, 2] and texts[2] == "<answer>1</answer>"
     (tmp_path / "generations" / "b.json").unlink()  # as if stopped before task b was saved
@@ -106,7 +115,11 @@ def test_placeholder_copy_and_compare(tmp_path, capsys):
     assert pc.is_copy({"extracted": ph["fi"]}, ph["fi"])
     assert pc.is_copy({"extracted": None, "completion": "<think>x</think>\n" + ph["fi"] + " 5"}, ph["fi"])
     assert not pc.is_copy({"extracted": "-5"}, ph["fi"])
-    assert ev.main(["--backend", "gold", "--tasks", "chain_sum", "--languages", "en,it", "--n", "2",
-                    "--out", str(tmp_path)]) == 0
+    assert (
+        ev.main(
+            ["--backend", "gold", "--tasks", "chain_sum", "--languages", "en,it", "--n", "2", "--out", str(tmp_path)]
+        )
+        == 0
+    )
     assert compare_lang_gap.main([f"m={tmp_path}"]) == 0
     assert "| it | 1.00 | +0.00 |" in capsys.readouterr().out

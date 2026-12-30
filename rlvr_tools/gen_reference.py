@@ -26,10 +26,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "envs" / "rlvr_taskgen_env"))
 
-from reasoning_gym.factory import DATASETS  # noqa: E402
-from reasoning_gym.i18n import ALIASES, BANNED, RELEASE_LANGUAGES, TEMPLATES_DIR  # noqa: E402
-from reasoning_gym.i18n.levels import file_level, level  # noqa: E402
-from reasoning_gym.licences import ALLOWED_LICENCES, _load, is_allowlisted, licence_of, sources_of  # noqa: E402
 from rlvr_taskgen_env import load_environment  # noqa: E402
 from rlvr_taskgen_env.rows import (  # noqa: E402
     ANSWER_INSTRUCTIONS,
@@ -41,6 +37,11 @@ from rlvr_taskgen_env.rows import (  # noqa: E402
     answer_instruction_for,
     default_tasks,
 )
+
+from reasoning_gym.factory import DATASETS  # noqa: E402
+from reasoning_gym.i18n import ALIASES, BANNED, RELEASE_LANGUAGES, TEMPLATES_DIR  # noqa: E402
+from reasoning_gym.i18n.levels import file_level, level  # noqa: E402
+from reasoning_gym.licences import ALLOWED_LICENCES, _load, is_allowlisted, licence_of, sources_of  # noqa: E402
 
 # OpenEuroLLM's target-language list as written in its notes (post-training-hub
 # `configs/target-languages.yaml` is the source); copied here only to show the difference.
@@ -127,7 +128,7 @@ def languages_section() -> list[str]:
     )
     out.append("")
     out.append(
-        "Aliases (`ALIASES`; accepted when asked for by name, not part of `\"all\"`; rows keep the asked code in "
+        'Aliases (`ALIASES`; accepted when asked for by name, not part of `"all"`; rows keep the asked code in '
         "`info.lang` and the code whose wording they use in `info.wording_lang`): "
         + ", ".join(f"`{a}` -> `{t}`" for a, t in sorted(ALIASES.items()))
         + "."
@@ -136,7 +137,9 @@ def languages_section() -> list[str]:
     en_only = [l for l in langs if l != "en" and file_level(SYSTEM_TASK, l) < 2]
     # Same function the environment uses, to be sure the list matches it.
     assert all(answer_instruction_for(l, 2)[1] == "en" for l in en_only)
-    out.append(f"English answer-format instruction at `min_level=2` (no system-prompt file at level 2 or above): {names(en_only)}.")
+    out.append(
+        f"English answer-format instruction at `min_level=2` (no system-prompt file at level 2 or above): {names(en_only)}."
+    )
     out.append("")
     task_dirs = sorted(
         p.name for p in TEMPLATES_DIR.iterdir() if p.is_dir() and p.name != SYSTEM_TASK and (p / "en.yaml").is_file()
@@ -160,10 +163,12 @@ def languages_section() -> list[str]:
     for l in langs:
         total.update(counts[l])
     rows.append(("all", total[1], total[2], total[3], total[4], sum(total.values()), sum(reviewed.values())))
-    out.append(f"Template files per wording level, over {len(task_dirs)} converted tasks (`{SYSTEM_TASK}` not counted). "
-               "Levels: 1 flagged or not checked; 2 passed a model check by the drafting model; "
-               "3 passed a model check by another model family; 4 reviewed by a human, or upstream English. "
-               "`Human-reviewed` counts non-English files whose `_meta.reviewed_by` starts with `human:`.")
+    out.append(
+        f"Template files per wording level, over {len(task_dirs)} converted tasks (`{SYSTEM_TASK}` not counted). "
+        "Levels: 1 flagged or not checked; 2 passed a model check by the drafting model; "
+        "3 passed a model check by another model family; 4 reviewed by a human, or upstream English. "
+        "`Human-reviewed` counts non-English files whose `_meta.reviewed_by` starts with `human:`."
+    )
     out.append("")
     out += table(["Language", "Level 1", "Level 2", "Level 3", "Level 4", "Files", "Human-reviewed"], rows)
     n_rev = sum(reviewed.values())

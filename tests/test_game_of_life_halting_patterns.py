@@ -7,10 +7,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from reasoning_gym.algorithmic.game_of_life_halting import (
-    GameOfLifeHaltingConfig,
-    GameOfLifeHaltingDataset,
-)
+from reasoning_gym.algorithmic.game_of_life_halting import GameOfLifeHaltingConfig, GameOfLifeHaltingDataset
 from reasoning_gym.data import get_data_file_path
 
 OSCS = GameOfLifeHaltingDataset.OSCILLATORS

@@ -6,6 +6,7 @@ no clear licence was found for a source. A task's licence is that of its most re
 `composite` holds no data: its licence is that of the tasks it mixes, so it is computed from its config
 (`licence_of("composite", config)`). Without a config it is `per-config`, which no allow-list accepts.
 """
+
 from __future__ import annotations
 
 from functools import lru_cache

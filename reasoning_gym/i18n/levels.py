@@ -6,6 +6,7 @@
     3  model check pass, judge from a different model family
     4  reviewed by a human (English: upstream wording)
 """
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -22,7 +23,7 @@ def model_of(by: Optional[str]) -> str:
     """'model:<repo>@<sha> via ...' -> '<repo>'"""
     if not by or not by.startswith("model:"):
         return ""
-    return by[len("model:"):].split("@")[0].split(" ")[0]
+    return by[len("model:") :].split("@")[0].split(" ")[0]
 
 
 def level(meta: dict) -> int:

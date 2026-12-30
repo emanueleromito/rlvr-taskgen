@@ -90,9 +90,18 @@ def selftest(use_lid: bool) -> str:
 
 
 @app.local_entrypoint()
-def main(models: str = ",".join(MODELS), n: int = 50, seed: int = 42, tasks: str = "",
-         languages: str = "all", lid: bool = True, thinking: bool = False, check: bool = False,
-         max_tokens: int = 0, tag: str = ""):
+def main(
+    models: str = ",".join(MODELS),
+    n: int = 50,
+    seed: int = 42,
+    tasks: str = "",
+    languages: str = "all",
+    lid: bool = True,
+    thinking: bool = False,
+    check: bool = False,
+    max_tokens: int = 0,
+    tag: str = "",
+):
     if check:
         print(selftest.remote(lid)[:2000])
         return

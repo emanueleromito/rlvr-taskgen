@@ -122,8 +122,19 @@ ALL_FONTS = pyfiglet.FigletFont.getFonts()
 # copy shipped in pyfiglet 1.0.2 (checked line by line; only line endings and comment lines differ for some).
 # Every other pyfiglet font has no clear licence, so it is left out.
 LICENSED_FONTS = [
-    "big", "block", "bubble", "digital", "lean", "mini", "script",
-    "slant", "small", "smscript", "smshadow", "smslant", "standard",
+    "big",
+    "block",
+    "bubble",
+    "digital",
+    "lean",
+    "mini",
+    "script",
+    "slant",
+    "small",
+    "smscript",
+    "smshadow",
+    "smslant",
+    "standard",
 ]
 OK_FONTS = [x for x in LICENSED_FONTS if x in ALL_FONTS and x not in BAD_FONTS]
 

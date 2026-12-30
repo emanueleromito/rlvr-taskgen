@@ -7,6 +7,7 @@ them: English keeps the upstream data files, so English output stays identical.
     words = load_words("it")          # tuple of str, frequency order
     has_words("ga")                   # False: no source for ga, mt, nn
 """
+
 from __future__ import annotations
 
 import unicodedata

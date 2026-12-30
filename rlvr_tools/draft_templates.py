@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "rlvr_tools"))
 from check_templates import BANNED_DRAFTERS, compare  # noqa: E402
+
 from reasoning_gym.i18n.languages import BANNED, RELEASE_LANGUAGES  # noqa: E402
 
 TEMPLATES = ROOT / "reasoning_gym" / "i18n" / "templates"
@@ -46,13 +47,40 @@ DEFAULT_HF = "mistralai/Mistral-Large-3-675B-Instruct-2512@51330c9da679451835683
 DEFAULT_PROVIDER = "Mistral"
 
 NAMES = {
-    "bg": "Bulgarian", "cs": "Czech", "da": "Danish", "de": "German", "el": "Greek",
-    "et": "Estonian", "fi": "Finnish", "fr": "French", "ga": "Irish", "hr": "Croatian",
-    "hu": "Hungarian", "it": "Italian", "lv": "Latvian", "lt": "Lithuanian", "mt": "Maltese",
-    "nl": "Dutch", "pl": "Polish", "pt": "Portuguese", "ro": "Romanian", "sk": "Slovak",
-    "sl": "Slovenian", "es": "Spanish", "sv": "Swedish", "ca": "Catalan", "eu": "Basque",
-    "gl": "Galician", "bs": "Bosnian", "mk": "Macedonian", "sq": "Albanian", "sr": "Serbian",
-    "tr": "Turkish", "uk": "Ukrainian", "is": "Icelandic", "nb": "Norwegian Bokmål",
+    "bg": "Bulgarian",
+    "cs": "Czech",
+    "da": "Danish",
+    "de": "German",
+    "el": "Greek",
+    "et": "Estonian",
+    "fi": "Finnish",
+    "fr": "French",
+    "ga": "Irish",
+    "hr": "Croatian",
+    "hu": "Hungarian",
+    "it": "Italian",
+    "lv": "Latvian",
+    "lt": "Lithuanian",
+    "mt": "Maltese",
+    "nl": "Dutch",
+    "pl": "Polish",
+    "pt": "Portuguese",
+    "ro": "Romanian",
+    "sk": "Slovak",
+    "sl": "Slovenian",
+    "es": "Spanish",
+    "sv": "Swedish",
+    "ca": "Catalan",
+    "eu": "Basque",
+    "gl": "Galician",
+    "bs": "Bosnian",
+    "mk": "Macedonian",
+    "sq": "Albanian",
+    "sr": "Serbian",
+    "tr": "Turkish",
+    "uk": "Ukrainian",
+    "is": "Icelandic",
+    "nb": "Norwegian Bokmål",
     "nn": "Norwegian Nynorsk",
 }
 
@@ -127,15 +155,22 @@ def main() -> int:
         print(prompt)
         return 0
 
-    req = urllib.request.Request(URL, data=json.dumps(request).encode(), headers={
-        "Authorization": "Bearer " + load_key(a), "Content-Type": "application/json",
-        "X-Title": "rlvr-taskgen"})
+    req = urllib.request.Request(
+        URL,
+        data=json.dumps(request).encode(),
+        headers={
+            "Authorization": "Bearer " + load_key(a),
+            "Content-Type": "application/json",
+            "X-Title": "rlvr-taskgen",
+        },
+    )
     resp = json.load(urllib.request.urlopen(req, timeout=180))
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     OUT.mkdir(parents=True, exist_ok=True)
     record = OUT / f"{a.task}.{a.lang}.{stamp}.json"
-    record.write_text(json.dumps({"request": request, "response": resp}, ensure_ascii=False, indent=2),
-                      encoding="utf-8")
+    record.write_text(
+        json.dumps({"request": request, "response": resp}, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
 
     text = resp["choices"][0]["message"]["content"].strip()
     if text.startswith("```"):
@@ -144,8 +179,10 @@ def main() -> int:
     errs: list[str] = []
     warns: list[str] = []
     compare(body_en, draft, a.lang, errs, warns, a.lang)
-    print(f"served: model={resp.get('model')} provider={resp.get('provider')} "
-          f"tokens={resp.get('usage', {}).get('total_tokens')} cost={resp.get('usage', {}).get('cost')}")
+    print(
+        f"served: model={resp.get('model')} provider={resp.get('provider')} "
+        f"tokens={resp.get('usage', {}).get('total_tokens')} cost={resp.get('usage', {}).get('cost')}"
+    )
     for w in warns:
         print("WARN ", w)
     if errs:
@@ -157,9 +194,11 @@ def main() -> int:
     meta = {
         "drafted_by": f"model:{a.hf} via openrouter/{resp.get('provider')} {dt.date.today().isoformat()}",
         "reviewed_by": None,
-        "notes": (f"Draft, unreviewed. Requested model {a.model}, temperature 0, seed {a.seed}; "
-                  f"served model {resp.get('model')}; response id {resp.get('id')}; "
-                  f"prompt in rlvr_tools/draft_templates.py."),
+        "notes": (
+            f"Draft, unreviewed. Requested model {a.model}, temperature 0, seed {a.seed}; "
+            f"served model {resp.get('model')}; response id {resp.get('id')}; "
+            f"prompt in rlvr_tools/draft_templates.py."
+        ),
     }
     out = yaml.safe_dump({"_meta": meta, **draft}, allow_unicode=True, sort_keys=False, width=100)
     target.write_text(out, encoding="utf-8", newline="\n")

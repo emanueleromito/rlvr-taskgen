@@ -123,7 +123,9 @@ class NQueensDataset(ProceduralDataset):
         valid_solutions_str = sorted({self._board_to_string(board) for board in valid_solutions})
 
         return {
-            "question": self.templates["question_template"].format(puzzle=puzzle_str, n=len(puzzle), num_removed=num_removed),
+            "question": self.templates["question_template"].format(
+                puzzle=puzzle_str, n=len(puzzle), num_removed=num_removed
+            ),
             "answer": rng.choice(valid_solutions_str),  # choose arbitary answer (e.g. for SFT)
             "metadata": {
                 "source_dataset": DATASET_NAME,

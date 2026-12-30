@@ -12,6 +12,7 @@ Writes `completions.jsonl` (one line per item) and `summary.json` (accuracy per 
 per language, and the gap to English) under `--out`, and prints the SHA-256 of both. Strict scores need the
 `<answer>` tag (what the RL reward sees); lenient scores fall back to the last `\\boxed{}`.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -26,21 +27,38 @@ from statistics import mean, median
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "envs" / "rlvr_taskgen_env"))
 
-from reasoning_gym.utils import extract_answer  # noqa: E402
 from rlvr_taskgen_env import final_answer  # noqa: E402
 from rlvr_taskgen_env.rows import build_rows, score  # noqa: E402
+
+from reasoning_gym.utils import extract_answer  # noqa: E402
 
 EVAL_OFFSET = 10_000_000  # same as the env's default eval_seed
 # Wording checked (level >= 2) in at least 34 of 36 languages; arithmetic, number theory,
 # algebra, time, grids, strings. Chosen before any model was run.
 DEFAULT_TASKS = [
-    "chain_sum", "products", "gcd", "prime_factorization", "fraction_simplification",
-    "simple_equations", "time_intervals", "maze", "spiral_matrix", "isomorphic_strings",
+    "chain_sum",
+    "products",
+    "gcd",
+    "prime_factorization",
+    "fraction_simplification",
+    "simple_equations",
+    "time_intervals",
+    "maze",
+    "spiral_matrix",
+    "isomorphic_strings",
 ]
 # Not used in training, same coverage rule, also chosen before any model was run on them.
 HELD_OUT_TASKS = [
-    "lcm", "count_primes", "number_filtering", "polynomial_multiplication", "advanced_geometry",
-    "binary_matrix", "rotate_matrix", "largest_island", "palindrome_generation", "string_insertion",
+    "lcm",
+    "count_primes",
+    "number_filtering",
+    "polynomial_multiplication",
+    "advanced_geometry",
+    "binary_matrix",
+    "rotate_matrix",
+    "largest_island",
+    "palindrome_generation",
+    "string_insertion",
 ]
 # fastText labels that count as the same language (it cannot tell these apart reliably)
 LID_GROUPS = [{"nb", "nn", "no"}, {"bs", "hr", "sr", "sh"}]
@@ -77,8 +95,9 @@ def generate_vllm(rows: list[dict], a, out: Path) -> tuple[list[str], list[int]]
     llm = sp = None
     for task, idxs in groups.items():
         prompts = [rows[i]["prompt"] for i in idxs]
-        key = hashlib.sha256(json.dumps([{k: getattr(a, k) for k in GEN_KEYS}, prompts],
-                                        ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+        key = hashlib.sha256(
+            json.dumps([{k: getattr(a, k) for k in GEN_KEYS}, prompts], ensure_ascii=False, sort_keys=True).encode()
+        ).hexdigest()
         f = gen_dir / f"{task}.json"
         saved = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
         if saved.get("key") != key:
@@ -87,11 +106,15 @@ def generate_vllm(rows: list[dict], a, out: Path) -> tuple[list[str], list[int]]
 
                 name, _, rev = a.model.partition("@")
                 llm = LLM(model=name, revision=rev or None, seed=a.seed, max_model_len=a.max_model_len)
-                sp = SamplingParams(temperature=a.temperature, top_p=a.top_p, top_k=a.top_k,
-                                    max_tokens=a.max_tokens, seed=a.seed)
+                sp = SamplingParams(
+                    temperature=a.temperature, top_p=a.top_p, top_k=a.top_k, max_tokens=a.max_tokens, seed=a.seed
+                )
             outs = llm.chat(prompts, sp, chat_template_kwargs={"enable_thinking": a.thinking})
-            saved = {"key": key, "texts": [o.outputs[0].text for o in outs],
-                     "tokens": [len(o.outputs[0].token_ids) for o in outs]}
+            saved = {
+                "key": key,
+                "texts": [o.outputs[0].text for o in outs],
+                "tokens": [len(o.outputs[0].token_ids) for o in outs],
+            }
             f.write_text(json.dumps(saved, ensure_ascii=False), encoding="utf-8")
             print(f"generated {task}: {len(idxs)} items", flush=True)
         else:
@@ -120,7 +143,7 @@ def lid(model, text: str) -> str | None:
     if model is None or not text:
         return None
     # model.f.predict: FastText.predict breaks under NumPy 2 (np.array(..., copy=False))
-    (_, label), = model.f.predict(text, 1, 0.0, "strict")
+    ((_, label),) = model.f.predict(text, 1, 0.0, "strict")
     return label.replace("__label__", "")
 
 
@@ -216,7 +239,9 @@ def summarize(records: list[dict]) -> dict:
         "think_language_match": {lang: round(mean(v), 4) for lang, v in sorted(think_ok.items())},
         "system_prompt_lang": dict(sorted(sys_lang.items())),
         "accuracy_per_cell": by_cell,
-        "accuracy_per_cell_lenient": {f"{t}/{lang}": round(mean(cell_len[(t, lang)]), 4) for t, lang in sorted(cell_len)},
+        "accuracy_per_cell_lenient": {
+            f"{t}/{lang}": round(mean(cell_len[(t, lang)]), 4) for t, lang in sorted(cell_len)
+        },
         "level_per_cell": {f"{t}/{lang}": lv for (t, lang), lv in sorted(level.items())},
     }
 
@@ -232,8 +257,12 @@ def main(argv=None) -> int:
     ap.add_argument("--min-level", type=int, default=2)
     ap.add_argument("--system-prompt", default="auto", help="auto, en or none")
     ap.add_argument("--thinking", action="store_true", help="Qwen3 thinking mode (much longer outputs)")
-    ap.add_argument("--temperature", type=float, default=0.0,
-                    help="0 = greedy; for --thinking Qwen recommends 0.6 with --top-p 0.95 --top-k 20")
+    ap.add_argument(
+        "--temperature",
+        type=float,
+        default=0.0,
+        help="0 = greedy; for --thinking Qwen recommends 0.6 with --top-p 0.95 --top-k 20",
+    )
     ap.add_argument("--top-p", type=float, default=1.0)
     ap.add_argument("--top-k", type=int, default=-1)
     ap.add_argument("--max-tokens", type=int, default=2048)
@@ -247,8 +276,9 @@ def main(argv=None) -> int:
     if a.tasks == "heldout":
         a.tasks = ",".join(HELD_OUT_TASKS)
     sp = None if a.system_prompt == "none" else a.system_prompt
-    rows = build_rows(a.tasks, a.languages, n=a.n, seed=a.seed + EVAL_OFFSET, min_level=a.min_level,
-                      shuffle=False, system_prompt=sp)
+    rows = build_rows(
+        a.tasks, a.languages, n=a.n, seed=a.seed + EVAL_OFFSET, min_level=a.min_level, shuffle=False, system_prompt=sp
+    )
     lm = lid_model(a.lid)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -265,19 +295,27 @@ def main(argv=None) -> int:
         outside = final.replace(extracted, " ") if final and extracted else (final or "")
         lenient = extracted if extracted is not None else last_boxed(final)
         strict = score(extracted, info) if extracted is not None else 0.0
-        records.append({
-            "task": info["task"], "lang": info["lang"], "idx": info["idx"], "level": info["level"],
-            "system_prompt_lang": info["system_prompt_lang"],
-            "completion": text, "extracted": extracted,
-            "score": strict, "extracted_lenient": lenient,
-            # counted on the whole completion, so <think> content counts as reasoning
-            "reasoning_chars": reasoning_chars(text, extracted),
-            "output_tokens": ntok, "truncated": final is None,
-            "score_lenient": strict if extracted is not None else (score(lenient, info) if lenient else 0.0),
-            # language of the visible text around the answer (task answers are often just numbers)
-            "lid": lid(lm, outside.replace("<answer>", " ").replace("</answer>", " ")),
-            "think_lid": lid(lm, " ".join(re.findall(r"<think>(.*?)(?:</think>|$)", text, flags=re.S))),
-        })
+        records.append(
+            {
+                "task": info["task"],
+                "lang": info["lang"],
+                "idx": info["idx"],
+                "level": info["level"],
+                "system_prompt_lang": info["system_prompt_lang"],
+                "completion": text,
+                "extracted": extracted,
+                "score": strict,
+                "extracted_lenient": lenient,
+                # counted on the whole completion, so <think> content counts as reasoning
+                "reasoning_chars": reasoning_chars(text, extracted),
+                "output_tokens": ntok,
+                "truncated": final is None,
+                "score_lenient": strict if extracted is not None else (score(lenient, info) if lenient else 0.0),
+                # language of the visible text around the answer (task answers are often just numbers)
+                "lid": lid(lm, outside.replace("<answer>", " ").replace("</answer>", " ")),
+                "think_lid": lid(lm, " ".join(re.findall(r"<think>(.*?)(?:</think>|$)", text, flags=re.S))),
+            }
+        )
 
     comp = out / "completions.jsonl"
     with open(comp, "w", encoding="utf-8", newline="\n") as f:
@@ -286,8 +324,10 @@ def main(argv=None) -> int:
     summary = {"args": {k: v for k, v in vars(a).items() if k != "out"}, **summarize(records)}
     summ = out / "summary.json"
     summ.write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"items={len(records)} mean_accuracy={mean(x['score'] for x in records):.4f} "
-          f"lenient={mean(x['score_lenient'] for x in records):.4f}")
+    print(
+        f"items={len(records)} mean_accuracy={mean(x['score'] for x in records):.4f} "
+        f"lenient={mean(x['score_lenient'] for x in records):.4f}"
+    )
     print(f"completions_sha256={sha256(comp)}")
     print(f"summary_sha256={sha256(summ)}")
     return 0

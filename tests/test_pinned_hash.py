@@ -1,10 +1,10 @@
 """Tasks whose upstream code iterates over sets of strings give the same items under any PYTHONHASHSEED,
 and the same as the plain upstream code gives under PYTHONHASHSEED=0 (see reasoning_gym/pinned_hash.py)."""
+
 import json
 import os
 import subprocess
 import sys
-
 
 from reasoning_gym.pinned_hash import PinnedStr, seed0_hash, seed0_set_order
 
@@ -25,7 +25,9 @@ print(json.dumps(out, sort_keys=True))
 def _run(code, hashseed):
     env = dict(os.environ, PYTHONHASHSEED=str(hashseed), PYTHONIOENCODING="utf-8")
     env["PYTHONPATH"] = os.pathsep.join([ROOT] + [p for p in env.get("PYTHONPATH", "").split(os.pathsep) if p])
-    r = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, encoding="utf-8", cwd=ROOT)
+    r = subprocess.run(
+        [sys.executable, "-c", code], env=env, capture_output=True, text=True, encoding="utf-8", cwd=ROOT
+    )
     assert r.returncode == 0, r.stderr
     return r.stdout.strip().splitlines()[-1]
 

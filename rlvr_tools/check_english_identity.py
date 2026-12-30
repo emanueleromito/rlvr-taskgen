@@ -51,10 +51,28 @@ INTENDED = {
 
 
 def dump(pkg_root: Path, stubs: Path, out: Path, a, language: str | None) -> None:
-    env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(pkg_root), str(stubs)]),
-               PYTHONHASHSEED="0", PYTHONIOENCODING="utf-8")
-    cmd = [sys.executable, str(ROOT / "rlvr_tools" / "dump_items.py"), "--out", str(out),
-           "--tasks", a.tasks, "--n", str(a.n), "--seed", str(a.seed), "--timeout", str(a.timeout), "--config", a.config]
+    env = dict(
+        os.environ,
+        PYTHONPATH=os.pathsep.join([str(pkg_root), str(stubs)]),
+        PYTHONHASHSEED="0",
+        PYTHONIOENCODING="utf-8",
+    )
+    cmd = [
+        sys.executable,
+        str(ROOT / "rlvr_tools" / "dump_items.py"),
+        "--out",
+        str(out),
+        "--tasks",
+        a.tasks,
+        "--n",
+        str(a.n),
+        "--seed",
+        str(a.seed),
+        "--timeout",
+        str(a.timeout),
+        "--config",
+        a.config,
+    ]
     if language:
         cmd += ["--language", language]
     # run from a neutral directory so the cwd can't shadow the package under test
@@ -110,11 +128,14 @@ def main() -> int:
     diffs, unstable, not_compared, up = compare(up, up2, fk)
     intended = sorted({k[0] for k in fk} & set(INTENDED))
     tasks_diff = sorted({k[0] for k in diffs})
-    report = [f"compared={len(set(up) | set(fk))} differing={len(diffs)} tasks_differing={len(tasks_diff)} "
-              f"unstable_upstream={len(unstable)}"]
+    report = [
+        f"compared={len(set(up) | set(fk))} differing={len(diffs)} tasks_differing={len(tasks_diff)} "
+        f"unstable_upstream={len(unstable)}"
+    ]
     report += [f"UNSTABLE {t} (upstream output changes between runs; not checked)" for t in unstable]
-    report += [f"INTENDED {t}: {INTENDED[t][0]} ({'not compared' if t in not_compared else 'rest compared'})"
-               for t in intended]
+    report += [
+        f"INTENDED {t}: {INTENDED[t][0]} ({'not compared' if t in not_compared else 'rest compared'})" for t in intended
+    ]
     for t in tasks_diff:
         ks = [k for k in diffs if k[0] == t]
         k = ks[0]

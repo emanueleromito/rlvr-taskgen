@@ -8,6 +8,7 @@ categories listed in `CATEGORIES`. Prints PASS/FAIL and a SHA-256 of the report.
 
     python rlvr_tools/check_plural_rules.py [--xml PATH] [--upto 10000]
 """
+
 from __future__ import annotations
 
 import argparse
@@ -80,8 +81,10 @@ def main() -> int:
         if seen != sorted(CATEGORIES[lang]):
             bad.append(f"categories on 0..{args.upto} {seen} != CATEGORIES {sorted(CATEGORIES[lang])}")
         errors += len(bad)
-        lines.append(f"{lang} ({loc}): samples={checked} categories={','.join(CATEGORIES[lang])} "
-                     f"{'OK' if not bad else 'ERRORS ' + '; '.join(bad[:5])}")
+        lines.append(
+            f"{lang} ({loc}): samples={checked} categories={','.join(CATEGORIES[lang])} "
+            f"{'OK' if not bad else 'ERRORS ' + '; '.join(bad[:5])}"
+        )
 
     report = "\n".join(lines)
     print(report)

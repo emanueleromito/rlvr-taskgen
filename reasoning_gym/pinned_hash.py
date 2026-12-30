@@ -9,6 +9,7 @@ iterate in the order upstream gets under PYTHONHASHSEED=0 on the same CPython bu
 A pinned string and a plain string with the same text are equal but hash differently, so they must
 not be mixed as keys of one set or dict. Convert with `str(x)` at the boundary.
 """
+
 from __future__ import annotations
 
 import sys

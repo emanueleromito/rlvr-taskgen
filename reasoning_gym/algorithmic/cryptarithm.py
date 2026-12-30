@@ -250,7 +250,9 @@ class CryptarithmDataset(ProceduralDataset):
 
         puzzle_text = "\n".join(puzzle_lines)
 
-        leading_rule = self.templates["leading_zero_allowed" if self.config.allow_leading_zero else "leading_zero_forbidden"]
+        leading_rule = self.templates[
+            "leading_zero_allowed" if self.config.allow_leading_zero else "leading_zero_forbidden"
+        ]
         question_str = self.templates["question_template"].format(puzzle=puzzle_text, leading_rule=leading_rule)
 
         # 8) Create a human-readable answer, e.g. "A=1,B=0,C=9,..."

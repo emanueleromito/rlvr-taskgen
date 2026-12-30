@@ -237,7 +237,9 @@ def main():
     ap.add_argument("--gap", type=int, default=3)
     ap.add_argument("--max-period", type=int, default=30)
     ap.add_argument("--max-box", type=int, default=22)
-    ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "reasoning_gym" / "data" / "oscillators.json"))
+    ap.add_argument(
+        "--out", default=str(Path(__file__).resolve().parent.parent / "reasoning_gym" / "data" / "oscillators.json")
+    )
     args = ap.parse_args()
 
     tasks = []
@@ -245,7 +247,9 @@ def main():
     i = 0
     while left > 0:
         nb = min(args.batch, left)
-        tasks.append((args.seed, i, nb, args.gap, args.max_period, args.max_box, args.board, args.min_side, args.max_side))
+        tasks.append(
+            (args.seed, i, nb, args.gap, args.max_period, args.max_box, args.board, args.min_side, args.max_side)
+        )
         left -= nb
         i += 1
     if args.workers > 1:
@@ -262,7 +266,7 @@ def main():
     done = args.soups
 
     entries = []
-    for (period, h, w, key) in sorted(found):
+    for period, h, w, key in sorted(found):
         entries.append({"period": period, "size_y": h, "size_x": w, "cells": grid_from(key, h, w)})
     # sort: period, area, cell count, then cells for a stable order
     entries.sort(key=lambda e: (e["period"], e["size_y"] * e["size_x"], sum(map(sum, e["cells"])), e["cells"]))

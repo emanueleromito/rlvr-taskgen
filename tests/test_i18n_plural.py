@@ -49,8 +49,16 @@ def test_italian_plural(root):
 def test_slovenian_dual_and_hundreds(root):
     tpl = load_templates("demo", "sl", root=root)
     got = [tpl["items"][0].format(n=k) for k in (1, 2, 3, 5, 101, 102, 103, 111)]
-    assert got == ["1 predmet", "2 predmeta", "3 predmeti", "5 predmetov",
-                   "101 predmet", "102 predmeta", "103 predmeti", "111 predmetov"]
+    assert got == [
+        "1 predmet",
+        "2 predmeta",
+        "3 predmeti",
+        "5 predmetov",
+        "101 predmet",
+        "102 predmeta",
+        "103 predmeti",
+        "111 predmetov",
+    ]
 
 
 def test_wrapped_survives_copy_and_pickle(root):
@@ -83,12 +91,15 @@ def test_block_parsing():
     assert not has_plural("plain {n} and {{n, plural, one {x} other {y}}}")  # escaped braces
 
 
-@pytest.mark.parametrize("bad", [
-    "{n, plural, one {x}}",                     # no other
-    "{n, plural, one {x} one {y} other {z}}",   # repeated key
-    "{n, plural, =0 {x} other {y}}",            # exact match not supported
-    "{n, plural, one {x} other {y}",            # unbalanced
-])
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "{n, plural, one {x}}",  # no other
+        "{n, plural, one {x} one {y} other {z}}",  # repeated key
+        "{n, plural, =0 {x} other {y}}",  # exact match not supported
+        "{n, plural, one {x} other {y}",  # unbalanced
+    ],
+)
 def test_bad_blocks_raise(bad):
     with pytest.raises(ValueError):
         find_blocks(bad)

@@ -44,8 +44,16 @@ def test_bootstrap_point_estimates_and_pairing(tmp_path, capsys):
 def test_language_gap_uses_only_tasks_the_language_has(tmp_path, capsys):
     d = tmp_path / "a"
     d.mkdir()
-    rows = [("en", "t1", 1.0), ("en", "t1", 1.0), ("en", "t2", 0.0), ("it", "t1", 1.0), ("it", "t1", 0.0),
-            ("it", "t2", 0.0), ("mt", "t1", 1.0), ("mt", "t3", 0.0)]
+    rows = [
+        ("en", "t1", 1.0),
+        ("en", "t1", 1.0),
+        ("en", "t2", 0.0),
+        ("it", "t1", 1.0),
+        ("it", "t1", 0.0),
+        ("it", "t2", 0.0),
+        ("mt", "t1", 1.0),
+        ("mt", "t3", 0.0),
+    ]
     with open(d / "completions.jsonl", "w", encoding="utf-8") as f:
         for lang, task, s in rows:
             f.write(json.dumps({"lang": lang, "task": task, "score": s}) + "\n")
@@ -61,10 +69,12 @@ def test_language_gap_uses_only_tasks_the_language_has(tmp_path, capsys):
 def test_reply_shape_shares(tmp_path, capsys):
     d = tmp_path / "a"
     d.mkdir()
-    rows = [{"lang": "en", "lid": "en", "extracted": "1", "reasoning_chars": 100},
-            {"lang": "it", "lid": "it", "extracted": "1", "reasoning_chars": 10},
-            {"lang": "it", "lid": "en", "extracted": None, "reasoning_chars": 60},
-            {"lang": "fi", "lid": "en", "extracted": "2", "reasoning_chars": 70}]
+    rows = [
+        {"lang": "en", "lid": "en", "extracted": "1", "reasoning_chars": 100},
+        {"lang": "it", "lid": "it", "extracted": "1", "reasoning_chars": 10},
+        {"lang": "it", "lid": "en", "extracted": None, "reasoning_chars": 60},
+        {"lang": "fi", "lid": "en", "extracted": "2", "reasoning_chars": 70},
+    ]
     with open(d / "completions.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")

@@ -183,7 +183,9 @@ class ColorCubeRotationDataset(ProceduralDataset):
         t = self.templates
         story_parts = [t["intro"]]
         for side in Side:
-            story_parts.append(t["side_line"].format(color=t["colors"][initial_state[side].value], side=t["sides"][side.value]))
+            story_parts.append(
+                t["side_line"].format(color=t["colors"][initial_state[side].value], side=t["sides"][side.value])
+            )
 
         # Describe rotations
         rotation_templates = t["rotations"]  # [0] first rotation, then rng.choice of the other 4

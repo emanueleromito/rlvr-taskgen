@@ -11,7 +11,6 @@ from ..factory import ProceduralDataset, register_dataset
 from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 from ..i18n.words import load_words
 
-
 DATASET_NAME = "word_sequence_reversal"
 
 

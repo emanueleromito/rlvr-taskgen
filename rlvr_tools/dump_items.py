@@ -37,8 +37,13 @@ def dump_task(name: str, n: int, seed: int, language: str | None, config: dict) 
     lines = []
     for i in range(n):
         item = ds[i]
-        rec = {"task": name, "idx": i, "question": item["question"], "answer": item["answer"],
-               "metadata": item.get("metadata")}
+        rec = {
+            "task": name,
+            "idx": i,
+            "question": item["question"],
+            "answer": item["answer"],
+            "metadata": item.get("metadata"),
+        }
         lines.append(to_json(rec))
     return lines
 

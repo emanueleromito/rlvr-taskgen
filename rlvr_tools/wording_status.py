@@ -47,10 +47,12 @@ def build(table: bool) -> str:
     converted = [t for t in status if status[t]]
     lv = [status[t][l] for t in converted for l in LANGS]
     n = {k: sum(1 for x in lv if x == k) for k in (0, 1, 2, 3, 4)}
-    L = [f"tasks {len(DATASETS)}, converted {len(converted)}",
-         f"files {len(lv) - n[0]}: flagged {n[1]}, passed same-model judge {n[2]}, "
-         f"passed second-family judge {n[3]}, human-reviewed {n[4]}; no file {n[0]}",
-         "not converted: " + ", ".join(t for t in status if not status[t])]
+    L = [
+        f"tasks {len(DATASETS)}, converted {len(converted)}",
+        f"files {len(lv) - n[0]}: flagged {n[1]}, passed same-model judge {n[2]}, "
+        f"passed second-family judge {n[3]}, human-reviewed {n[4]}; no file {n[0]}",
+        "not converted: " + ", ".join(t for t in status if not status[t]),
+    ]
     if table:
         L += ["", "levels: . no file, 1 flagged, 2/3 passed, 4 reviewed", "task " + " ".join(LANGS)]
         L += [f"{t} " + " ".join(SYMBOL[status[t][l]].replace("·", ".") for l in LANGS) for t in converted]

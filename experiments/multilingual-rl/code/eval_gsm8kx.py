@@ -12,6 +12,7 @@ Lenient scoring falls back to the last number in the reply.
     python experiments/multilingual-rl/code/eval_gsm8kx.py --backend gold --n 5 --data _local/gsm8kx
     python experiments/multilingual-rl/code/eval_gsm8kx.py --model /path/to/model --n 250 --data /vol/gsm8kx --out out/gsm8kx
 """
+
 from __future__ import annotations
 
 import argparse
@@ -28,17 +29,37 @@ sys.path.insert(0, str(ROOT / "envs" / "rlvr_taskgen_env"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from eval_lang_gap import generate_vllm, sha256  # noqa: E402
-from reasoning_gym.utils import extract_answer  # noqa: E402
 from rlvr_taskgen_env import final_answer  # noqa: E402
 from rlvr_taskgen_env.rows import prompt_for, system_prompt_for  # noqa: E402
+
+from reasoning_gym.utils import extract_answer  # noqa: E402
 
 X_REPO, X_REV = "Eurolingua/gsm8kx", "363d87617cd417b731dc860194a6935fd5ff49ae"
 EN_REPO, EN_REV = "openai/gsm8k", "740312add88f781978c0658806c59bc2815b9866"
 EN_FILE = "main/test-00000-of-00001.parquet"
 # file code -> release language
-LANGS = {"BG": "bg", "CS": "cs", "DA": "da", "DE": "de", "EL": "el", "ES": "es", "ET": "et", "FI": "fi",
-         "FR": "fr", "HU": "hu", "IT": "it", "LT": "lt", "LV": "lv", "NL": "nl", "PL": "pl", "PT-PT": "pt",
-         "RO": "ro", "SK": "sk", "SL": "sl", "SV": "sv"}
+LANGS = {
+    "BG": "bg",
+    "CS": "cs",
+    "DA": "da",
+    "DE": "de",
+    "EL": "el",
+    "ES": "es",
+    "ET": "et",
+    "FI": "fi",
+    "FR": "fr",
+    "HU": "hu",
+    "IT": "it",
+    "LT": "lt",
+    "LV": "lv",
+    "NL": "nl",
+    "PL": "pl",
+    "PT-PT": "pt",
+    "RO": "ro",
+    "SK": "sk",
+    "SL": "sl",
+    "SV": "sv",
+}
 NUMBER = re.compile(r"-?\d[\d.,   ']*\d|-?\d")
 
 
@@ -46,8 +67,9 @@ def fetch(repo: str, rev: str, name: str, data: Path) -> Path:
     dest = data / repo.replace("/", "__") / rev / name
     if not dest.exists():
         dest.parent.mkdir(parents=True, exist_ok=True)
-        req = urllib.request.Request(f"https://huggingface.co/datasets/{repo}/resolve/{rev}/{name}",
-                                     headers={"User-Agent": "rlvr-taskgen"})
+        req = urllib.request.Request(
+            f"https://huggingface.co/datasets/{repo}/resolve/{rev}/{name}", headers={"User-Agent": "rlvr-taskgen"}
+        )
         with urllib.request.urlopen(req) as r:
             dest.write_bytes(r.read())
     return dest
@@ -103,9 +125,14 @@ def load(data: Path, n: int, langs: list[str]) -> list[dict]:
     for lang, items in per_lang.items():
         system, system_lang = system_prompt_for(lang, "auto")
         for i, it in enumerate(items):
-            rows.append({"prompt": prompt_for(it["question"], system), "gold": gold_number(it["answer"]),
-                         # "task" groups the saved generations, one file per language
-                         "info": {"task": lang, "lang": lang, "idx": i, "system_prompt_lang": system_lang}})
+            rows.append(
+                {
+                    "prompt": prompt_for(it["question"], system),
+                    "gold": gold_number(it["answer"]),
+                    # "task" groups the saved generations, one file per language
+                    "info": {"task": lang, "lang": lang, "idx": i, "system_prompt_lang": system_lang},
+                }
+            )
     return rows
 
 
@@ -141,10 +168,20 @@ def main(argv=None) -> int:
         final = final_answer(text, reasoning_model=False)
         extracted = extract_answer(final) if final is not None else None
         strict = correct(extracted, r["gold"]) if extracted is not None else 0.0
-        records.append({"task": "gsm8kx", "lang": r["info"]["lang"], "idx": r["info"]["idx"], "gold": r["gold"],
-                        "completion": text, "extracted": extracted, "score": strict,
-                        "score_lenient": strict if extracted is not None else correct(final, r["gold"]),
-                        "output_tokens": ntok, "truncated": final is None})
+        records.append(
+            {
+                "task": "gsm8kx",
+                "lang": r["info"]["lang"],
+                "idx": r["info"]["idx"],
+                "gold": r["gold"],
+                "completion": text,
+                "extracted": extracted,
+                "score": strict,
+                "score_lenient": strict if extracted is not None else correct(final, r["gold"]),
+                "output_tokens": ntok,
+                "truncated": final is None,
+            }
+        )
     comp = out / "completions.jsonl"
     with open(comp, "w", encoding="utf-8", newline="\n") as f:
         for rec in records:
@@ -158,16 +195,21 @@ def main(argv=None) -> int:
         "data": {X_REPO: X_REV, EN_REPO: EN_REV},
         "items": len(records),
         "accuracy_per_language": acc,
-        "accuracy_per_language_lenient": {k: round(mean(x["score_lenient"] for x in v), 4) for k, v in sorted(by.items())},
+        "accuracy_per_language_lenient": {
+            k: round(mean(x["score_lenient"] for x in v), 4) for k, v in sorted(by.items())
+        },
         "gap_to_english": {k: round(v - acc["en"], 4) for k, v in acc.items() if k != "en"} if "en" in acc else {},
         "answer_tag_rate": {k: round(mean(x["extracted"] is not None for x in v), 4) for k, v in sorted(by.items())},
-        "median_output_tokens": {k: median(x["output_tokens"] for x in v) for k, v in sorted(by.items())
-                                 if v[0]["output_tokens"] is not None},
+        "median_output_tokens": {
+            k: median(x["output_tokens"] for x in v) for k, v in sorted(by.items()) if v[0]["output_tokens"] is not None
+        },
     }
     summ = out / "summary.json"
     summ.write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"items={len(records)} mean_accuracy={mean(x['score'] for x in records):.4f} "
-          f"lenient={mean(x['score_lenient'] for x in records):.4f}")
+    print(
+        f"items={len(records)} mean_accuracy={mean(x['score'] for x in records):.4f} "
+        f"lenient={mean(x['score_lenient'] for x in records):.4f}"
+    )
     print(f"completions_sha256={sha256(comp)}")
     print(f"summary_sha256={sha256(summ)}")
     return 0

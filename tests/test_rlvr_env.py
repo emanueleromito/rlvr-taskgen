@@ -9,9 +9,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "envs" / "rlvr_taskgen_env"))
 
-from reasoning_gym.utils import SYSTEM_PROMPTS  # noqa: E402
-from rlvr_taskgen_env import final_answer  # noqa: E402
 from rlvr_taskgen_env import export as ex  # noqa: E402
+from rlvr_taskgen_env import final_answer  # noqa: E402
 from rlvr_taskgen_env import rows as rows_module  # noqa: E402
 from rlvr_taskgen_env.rows import (  # noqa: E402
     answer_instruction_for,
@@ -21,6 +20,8 @@ from rlvr_taskgen_env.rows import (  # noqa: E402
     prompt_parts,
     resolve_prompt_args,
 )
+
+from reasoning_gym.utils import SYSTEM_PROMPTS  # noqa: E402
 
 INSTR_EN = SYSTEM_PROMPTS["default"].strip()
 
@@ -48,7 +49,9 @@ def test_resolve_prompt_args(sp, ai, want):
     assert resolve_prompt_args(sp, ai) == want
 
 
-@pytest.mark.parametrize("sp, ai", [("auto", "user"), ("en", "none"), ("Be brief.", "system"), (None, "both"), (3, None)])
+@pytest.mark.parametrize(
+    "sp, ai", [("auto", "user"), ("en", "none"), ("Be brief.", "system"), (None, "both"), (3, None)]
+)
 def test_resolve_prompt_args_rejects(sp, ai):
     with pytest.raises(ValueError):
         resolve_prompt_args(sp, ai)
@@ -255,8 +258,15 @@ def _score(env, row, content, reasoning_content=None, truncated=False):
 
     from verifiers.types import AssistantMessage, State
 
-    state = State({"input": dict(row), "completion": [AssistantMessage(content=content, reasoning_content=reasoning_content)],
-                   "is_truncated": truncated, "trajectory": [], "timing": {}})
+    state = State(
+        {
+            "input": dict(row),
+            "completion": [AssistantMessage(content=content, reasoning_content=reasoning_content)],
+            "is_truncated": truncated,
+            "trajectory": [],
+            "timing": {},
+        }
+    )
     state["prompt"], state["answer"], state["info"] = row["prompt"], row["answer"], row["info"]
     asyncio.run(env.rubric.score_rollout(state))
     return state["reward"], state["metrics"]

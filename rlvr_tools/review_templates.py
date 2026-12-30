@@ -55,8 +55,12 @@ def main() -> int:
 
     now, before = dict(flatten(data)), dict(flatten(old))
     changes = [{"path": k, "from": before.get(k), "to": v} for k, v in now.items() if before.get(k) != v]
-    event = {"event": "human_review", "date": dt.date.today().isoformat(), "by": a.by,
-             "result": "edited" if changes else "accepted"}
+    event = {
+        "event": "human_review",
+        "date": dt.date.today().isoformat(),
+        "by": a.by,
+        "result": "edited" if changes else "accepted",
+    }
     if changes:
         event["changes"] = changes
     if a.note:
@@ -65,7 +69,7 @@ def main() -> int:
     meta["reviewed_by"] = a.by
     notes = meta.get("notes") or ""
     if notes.startswith("Unreviewed. "):
-        meta["notes"] = notes[len("Unreviewed. "):]
+        meta["notes"] = notes[len("Unreviewed. ") :]
     out = yaml.safe_dump({"_meta": meta, **data}, allow_unicode=True, sort_keys=False, width=100)
     f.write_text(out, encoding="utf-8", newline="\n")
     print(json.dumps(event, ensure_ascii=False))

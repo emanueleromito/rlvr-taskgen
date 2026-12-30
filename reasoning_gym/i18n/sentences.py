@@ -7,6 +7,7 @@ English keeps the upstream text, so English output stays identical.
     load_sentences("it")      # tuple of str (text only)
     has_sentences("en")       # False
 """
+
 from __future__ import annotations
 
 from functools import lru_cache

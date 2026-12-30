@@ -50,6 +50,7 @@ sys.path.insert(0, str(ROOT / "rlvr_tools"))
 from check_templates import BANNED_DRAFTERS, compare, near_duplicates  # noqa: E402
 from draft_templates import DEFAULT_HF, DEFAULT_MODEL, DEFAULT_PROVIDER, NAMES  # noqa: E402
 from draft_templates import PROMPT as DRAFT_PROMPT  # noqa: E402
+
 from reasoning_gym.i18n.languages import BANNED, RELEASE_LANGUAGES  # noqa: E402
 from reasoning_gym.i18n.plural import CATEGORIES, REQUIRED, PluralStr, has_plural  # noqa: E402
 
@@ -67,6 +68,7 @@ RETRY_CODES = {429, 500, 502, 503, 504}
 def _urlopen_retry(req, tries=6, wait=10.0):
     """POST with backoff on rate limits and server errors (10, 20, 40, 80, 160 s; Retry-After wins)."""
     import time
+
     for attempt in range(tries):
         try:
             return json.load(urllib.request.urlopen(req, timeout=180))
@@ -74,7 +76,7 @@ def _urlopen_retry(req, tries=6, wait=10.0):
             if e.code not in RETRY_CODES or attempt == tries - 1:
                 raise
             ra = e.headers.get("Retry-After") if e.headers else None
-            time.sleep(float(ra) if ra and ra.isdigit() else wait * 2 ** attempt)
+            time.sleep(float(ra) if ra and ra.isdigit() else wait * 2**attempt)
 
 
 _ledger_lock = threading.Lock()
@@ -133,6 +135,7 @@ Return a JSON object mapping each key to the corrected string only:
 
 # --- template helpers -------------------------------------------------------------------------
 
+
 def flatten(obj, prefix=""):
     if isinstance(obj, dict):
         for k, v in obj.items():
@@ -171,8 +174,10 @@ def structure_issues(en: dict, draft: dict, lang: str | None = None) -> dict[str
             en_dups = near_duplicates(en.get(key) or [])
             for i, j in near_duplicates(val).items():
                 if i not in en_dups:
-                    issues[f"{key}[{i}]"] = (f"same as item [{j}] apart from case/punctuation/spacing "
-                                             "(alternatives must differ in wording)")
+                    issues[f"{key}[{i}]"] = (
+                        f"same as item [{j}] apart from case/punctuation/spacing "
+                        "(alternatives must differ in wording)"
+                    )
     return issues
 
 
@@ -199,8 +204,9 @@ def resolve_sample(sample: dict, strings: dict, lang: str | None = None) -> dict
     return out
 
 
-def render_examples(template: str, samples: list[dict], strings: dict | None = None,
-                    lang: str | None = None) -> list[str]:
+def render_examples(
+    template: str, samples: list[dict], strings: dict | None = None, lang: str | None = None
+) -> list[str]:
     out = []
     for s in samples:
         try:
@@ -211,6 +217,7 @@ def render_examples(template: str, samples: list[dict], strings: dict | None = N
 
 
 # --- model calls ------------------------------------------------------------------------------
+
 
 class Client:
     def __init__(self, key: str, model: str, provider: str):
@@ -232,30 +239,54 @@ class Client:
             resp = json.loads(cached.read_text(encoding="utf-8"))["response"]
             hit = True
         else:
-            req = urllib.request.Request(URL, data=json.dumps(request).encode(), headers={
-                "Authorization": "Bearer " + self.key, "Content-Type": "application/json",
-                "X-Title": "rlvr-taskgen"})
+            req = urllib.request.Request(
+                URL,
+                data=json.dumps(request).encode(),
+                headers={
+                    "Authorization": "Bearer " + self.key,
+                    "Content-Type": "application/json",
+                    "X-Title": "rlvr-taskgen",
+                },
+            )
             resp = _urlopen_retry(req)
             CACHE.mkdir(parents=True, exist_ok=True)
-            cached.write_text(json.dumps({"request": request, "response": resp}, ensure_ascii=False, indent=1),
-                              encoding="utf-8")
+            cached.write_text(
+                json.dumps({"request": request, "response": resp}, ensure_ascii=False, indent=1), encoding="utf-8"
+            )
             hit = False
         usage = resp.get("usage") or {}
         with _ledger_lock:
             with LEDGER.open("a", encoding="utf-8") as f:
-                f.write(json.dumps({"time": dt.datetime.now(dt.timezone.utc).isoformat(), "tag": tag,
-                                    "request_sha256": h, "cache_hit": hit, "model": resp.get("model"),
-                                    "provider": resp.get("provider"), "tokens": usage.get("total_tokens"),
-                                    "cost": 0 if hit else usage.get("cost")}) + "\n")
+                f.write(
+                    json.dumps(
+                        {
+                            "time": dt.datetime.now(dt.timezone.utc).isoformat(),
+                            "tag": tag,
+                            "request_sha256": h,
+                            "cache_hit": hit,
+                            "model": resp.get("model"),
+                            "provider": resp.get("provider"),
+                            "tokens": usage.get("total_tokens"),
+                            "cost": 0 if hit else usage.get("cost"),
+                        }
+                    )
+                    + "\n"
+                )
         text = resp["choices"][0]["message"]["content"].strip()
         if text.startswith("```"):
             text = text.strip("`").removeprefix("json").strip()
-        info = {"request_sha256": h, "cache_hit": hit, "served_model": resp.get("model"),
-                "provider": resp.get("provider"), "cost": 0 if hit else usage.get("cost") or 0}
+        info = {
+            "request_sha256": h,
+            "cache_hit": hit,
+            "served_model": resp.get("model"),
+            "provider": resp.get("provider"),
+            "cost": 0 if hit else usage.get("cost") or 0,
+        }
         return json.loads(text), info
 
 
 # --- the loop ---------------------------------------------------------------------------------
+
 
 def run_language(client: Client, a, task: str, lang: str, en_body: dict, judge: Client | None = None) -> dict:
     judge = judge or client
@@ -263,8 +294,11 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict, judge: 
     style_file = STYLE / f"{lang}.md"
     style = style_file.read_text(encoding="utf-8").strip() if style_file.exists() else ""
     style_block = f"\nStyle notes for {name}:\n{style}\n" if style else ""
-    plural_block = PLURAL_NOTE.format(name=name, cats=", ".join(CATEGORIES[lang]),
-                                      req=", ".join(REQUIRED[lang])) if lang in CATEGORIES else ""
+    plural_block = (
+        PLURAL_NOTE.format(name=name, cats=", ".join(CATEGORIES[lang]), req=", ".join(REQUIRED[lang]))
+        if lang in CATEGORIES
+        else ""
+    )
     task_cfg = load_task_cfg(task)
     context = f"About this task: {task_cfg['notes'].strip()}\n" if task_cfg.get("notes") else ""
     samples = task_cfg.get("samples") or []
@@ -274,10 +308,19 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict, judge: 
     history = list(old_meta.get("history") or [])  # only grows; see WORDING.md
     repairs: list[dict] = []
     en_flat = dict(flatten(en_body))
-    report = {"task": task, "lang": lang, "harness": VERSION, "model": a.model, "provider": a.provider,
-              "judge_model": judge.model, "judge_provider": judge.provider,
-              "style_notes": str(style_file.relative_to(ROOT)) if style else None,
-              "task_notes": bool(context), "samples": len(samples), "steps": []}
+    report = {
+        "task": task,
+        "lang": lang,
+        "harness": VERSION,
+        "model": a.model,
+        "provider": a.provider,
+        "judge_model": judge.model,
+        "judge_provider": judge.provider,
+        "style_notes": str(style_file.relative_to(ROOT)) if style else None,
+        "task_notes": bool(context),
+        "samples": len(samples),
+        "steps": [],
+    }
     cost = 0.0
 
     def call(prompt, step, seed=a.seed, who=None):
@@ -303,17 +346,24 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict, judge: 
         sem_paths = [p for p in to_check if p not in issues]
         if sem_paths:
             d_flat = dict(flatten(draft))
-            back = call(BACK_PROMPT.format(name=name, strings=json.dumps(
-                {p: d_flat[p] for p in sem_paths}, ensure_ascii=False, indent=2)), f"back{rnd}", who=judge)
+            back = call(
+                BACK_PROMPT.format(
+                    name=name, strings=json.dumps({p: d_flat[p] for p in sem_paths}, ensure_ascii=False, indent=2)
+                ),
+                f"back{rnd}",
+                who=judge,
+            )
             items = {}
             for p in sem_paths:
                 items[p] = {"english": en_flat[p], name: d_flat[p], "back_translation": back.get(p, "")}
                 ex = render_examples(d_flat[p], samples, d_flat, lang)
                 if ex:
                     items[p]["examples"] = ex
-            verdict = call(JUDGE_PROMPT.format(name=name, context=context,
-                                               items=json.dumps(items, ensure_ascii=False, indent=2)),
-                           f"judge{rnd}", who=judge)
+            verdict = call(
+                JUDGE_PROMPT.format(name=name, context=context, items=json.dumps(items, ensure_ascii=False, indent=2)),
+                f"judge{rnd}",
+                who=judge,
+            )
             for p in sem_paths:
                 v = verdict.get(p) or {}
                 if v.get("ok") is not True:
@@ -329,8 +379,16 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict, judge: 
             break
         d_flat = dict(flatten(draft))
         items = {p: {"english": en_flat[p], "draft": d_flat[p], "problem": r} for p, r in flags.items()}
-        fixed = call(REPAIR_PROMPT.format(name=name, context=context, style=style_block, plural=plural_block,
-                                          items=json.dumps(items, ensure_ascii=False, indent=2)), f"repair{rnd}")
+        fixed = call(
+            REPAIR_PROMPT.format(
+                name=name,
+                context=context,
+                style=style_block,
+                plural=plural_block,
+                items=json.dumps(items, ensure_ascii=False, indent=2),
+            ),
+            f"repair{rnd}",
+        )
         report["steps"][-1]["fixed"] = fixed
         report["steps"][-1]["before"] = {p: d_flat[p] for p in flags}
         for p in flags:
@@ -339,44 +397,72 @@ def run_language(client: Client, a, task: str, lang: str, en_body: dict, judge: 
                 new = new.get("corrected")
             if isinstance(new, str) and new != d_flat[p]:
                 set_path(draft, p, new)
-                repairs.append({"event": "repair", "date": today, "round": rnd + 1, "path": p,
-                                "from": d_flat[p], "to": new, "reason": flags[p]})
+                repairs.append(
+                    {
+                        "event": "repair",
+                        "date": today,
+                        "round": rnd + 1,
+                        "path": p,
+                        "from": d_flat[p],
+                        "to": new,
+                        "reason": flags[p],
+                    }
+                )
         to_check = list(flags)
         report["open_flags"] = {}
 
     status = "pass" if not flags else "flagged"
     d_flat, f_flat = dict(flatten(draft)), dict(flatten(first_draft))
-    report.update(status=status, flags=flags, cost=cost, draft=draft,
-                  changed_by_repair=sorted(p for p in d_flat if d_flat[p] != f_flat.get(p)))
+    report.update(
+        status=status,
+        flags=flags,
+        cost=cost,
+        draft=draft,
+        changed_by_repair=sorted(p for p in d_flat if d_flat[p] != f_flat.get(p)),
+    )
     report.pop("open_flags", None)
 
     writing = [s for s in report["steps"] if s["step"] == "draft" or s["step"].startswith("repair")]
     checking = [s for s in report["steps"] if s not in writing]
     served = {s["served_model"] for s in writing}
     providers = {s["provider"] for s in writing}
-    judged_by = (f"model:{a.judge_hf or a.hf} via openrouter/"
-                 f"{'/'.join(sorted(map(str, {s['provider'] for s in checking}))) or judge.provider}")
+    judged_by = (
+        f"model:{a.judge_hf or a.hf} via openrouter/"
+        f"{'/'.join(sorted(map(str, {s['provider'] for s in checking}))) or judge.provider}"
+    )
     drafted_by = f"model:{a.hf} via openrouter/{'/'.join(sorted(map(str, providers)))} {today}"
     history.append({"event": "draft", "date": today, "by": drafted_by, "harness": VERSION})
     history += repairs
-    history.append({"event": "model_check", "date": today, "harness": VERSION, "by": judged_by, "result": status,
-                    "open_flags": len(flags)})
+    history.append(
+        {
+            "event": "model_check",
+            "date": today,
+            "harness": VERSION,
+            "by": judged_by,
+            "result": status,
+            "open_flags": len(flags),
+        }
+    )
     meta = {
         "drafted_by": drafted_by,
         "reviewed_by": None,
         "model_checked": status,
         "model_flags": flags or None,
-        "notes": (f"Unreviewed. {VERSION} (see WORDING.md): draft, back-translation, judge, "
-                  f"up to {a.rounds} repair rounds; temperature 0, seed {a.seed}; served model "
-                  f"{', '.join(sorted(map(str, served)))}; judge {judged_by}; repaired: {', '.join(report['changed_by_repair']) or 'none'}."),
+        "notes": (
+            f"Unreviewed. {VERSION} (see WORDING.md): draft, back-translation, judge, "
+            f"up to {a.rounds} repair rounds; temperature 0, seed {a.seed}; served model "
+            f"{', '.join(sorted(map(str, served)))}; judge {judged_by}; repaired: {', '.join(report['changed_by_repair']) or 'none'}."
+        ),
         "history": history,
     }
     hard: list[str] = []
     compare(en_body, draft, "", hard, [], lang)
     if hard:  # wrong keys/placeholders crash the task or change it (T1, T2): never write such a file
-        report.update(status="flagged", written=False,
-                      flags={**flags, **{e.partition(": ")[0].lstrip("/").replace("/", "."): e.partition(": ")[2]
-                                         for e in hard}})
+        report.update(
+            status="flagged",
+            written=False,
+            flags={**flags, **{e.partition(": ")[0].lstrip("/").replace("/", "."): e.partition(": ")[2] for e in hard}},
+        )
         return report
     out = yaml.safe_dump({"_meta": meta, **draft}, allow_unicode=True, sort_keys=False, width=100)
     target.write_text(out, encoding="utf-8", newline="\n")
@@ -482,19 +568,25 @@ def main() -> int:
     with ThreadPoolExecutor(max_workers=a.workers) as ex:
         results = list(ex.map(one, todo))
 
-    lines = [f"task={a.task} harness={VERSION} model={a.model} provider={a.provider} "
-             f"judge={judge.model} judge_provider={judge.provider} rounds={a.rounds}",
-             f"{'lang':5} {'status':8} {'repaired':>8} {'flags':>5}  first flag"]
+    lines = [
+        f"task={a.task} harness={VERSION} model={a.model} provider={a.provider} "
+        f"judge={judge.model} judge_provider={judge.provider} rounds={a.rounds}",
+        f"{'lang':5} {'status':8} {'repaired':>8} {'flags':>5}  first flag",
+    ]
     for r in sorted(results, key=lambda r: r["lang"]):
         fl = r.get("flags") or {}
         first = next(iter(fl.items()), ("", ""))
-        lines.append(f"{r['lang']:5} {r['status']:8} {len(r.get('changed_by_repair', [])):>8} {len(fl):>5}  "
-                     + (f"{first[0]}: {first[1]}" if fl else (r.get("error", "") if r["status"] == "error" else "")))
+        lines.append(
+            f"{r['lang']:5} {r['status']:8} {len(r.get('changed_by_repair', [])):>8} {len(fl):>5}  "
+            + (f"{first[0]}: {first[1]}" if fl else (r.get("error", "") if r["status"] == "error" else ""))
+        )
     for lang in skipped:
         lines.append(f"{lang:5} {'skipped':8} {'':>8} {'':>5}  reviewed by a human; not touched")
     counts = {s: sum(r["status"] == s for r in results) for s in ("pass", "flagged", "error")}
-    lines.append(f"languages={len(results)} pass={counts['pass']} flagged={counts['flagged']} "
-                 f"error={counts['error']} skipped={len(skipped)} new_cost_usd={sum(r.get('cost') or 0 for r in results):.6f}")
+    lines.append(
+        f"languages={len(results)} pass={counts['pass']} flagged={counts['flagged']} "
+        f"error={counts['error']} skipped={len(skipped)} new_cost_usd={sum(r.get('cost') or 0 for r in results):.6f}"
+    )
     text = "\n".join(lines) + "\n"
     (rep_dir / "summary.txt").write_text(text, encoding="utf-8")
     sys.stdout.write(text)

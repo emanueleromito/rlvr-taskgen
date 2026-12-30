@@ -76,7 +76,14 @@ def test_composite_without_usable_config_is_never_allowed():
 
 def test_allow_list_is_fixed():
     assert ALLOWED_LICENCES == {
-        "Apache-2.0", "MIT", "BSD-2-Clause", "BSD-3-Clause", "ISC", "CC0-1.0", "CC-BY-4.0", "CDLA-Permissive-2.0"
+        "Apache-2.0",
+        "MIT",
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "ISC",
+        "CC0-1.0",
+        "CC-BY-4.0",
+        "CDLA-Permissive-2.0",
     }
 
 

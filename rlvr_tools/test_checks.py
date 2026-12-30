@@ -3,6 +3,7 @@
 Run: <python> -m pytest rlvr_tools/test_checks.py -q
 Fixtures in rlvr_tools/selftest/ are deliberately wrong.
 """
+
 import subprocess
 import sys
 from pathlib import Path
@@ -19,20 +20,20 @@ def run(*args):
 def test_lint_catches_prose_and_concatenation():
     code, out = run(HERE / "lint_i18n.py", FIX / "bad_task.py")
     assert code == 1
-    assert "bad_task.py:6 L2" in out          # "There are " + n
-    assert "bad_task.py:7 L1" in out          # f"How many {noun} are left over?"
-    assert "bad_task.py:5 L3" in out          # rng.choice(templates)
+    assert "bad_task.py:6 L2" in out  # "There are " + n
+    assert "bad_task.py:7 L1" in out  # f"How many {noun} are left over?"
+    assert "bad_task.py:5 L3" in out  # rng.choice(templates)
     assert ":1 " not in out and ":8 " not in out  # docstring and raise message are ignored
-    assert ":10 " not in out                       # description= label is ignored
-    assert ":11 " not in out                       # snake_case identifier is not prose
-    assert ":12 " not in out                       # ' OUT' diagram label is not a sentence
-    assert ":13 " not in out                       # field_name= label is ignored
-    assert ":14 " not in out                       # short letter tokens are data, not prose
-    assert ":16 " not in out                       # enum member value is a label (T5)
-    assert "bad_task.py:18 L1" in out              # same string in a plain class still fires
+    assert ":10 " not in out  # description= label is ignored
+    assert ":11 " not in out  # snake_case identifier is not prose
+    assert ":12 " not in out  # ' OUT' diagram label is not a sentence
+    assert ":13 " not in out  # field_name= label is ignored
+    assert ":14 " not in out  # short letter tokens are data, not prose
+    assert ":16 " not in out  # enum member value is a label (T5)
+    assert "bad_task.py:18 L1" in out  # same string in a plain class still fires
     assert ":19 " not in out and ":20 " not in out  # file name, mixed-case identifier
-    assert ":21 " not in out                       # 'box_' + colour builds an identifier, not a sentence
-    assert ":22 " not in out                       # answer-format name 'D days, HH:MM:SS'
+    assert ":21 " not in out  # 'box_' + colour builds an identifier, not a sentence
+    assert ":22 " not in out  # answer-format name 'D days, HH:MM:SS'
 
 
 def test_templates_catch_length_placeholder_llama_and_banned_language():
@@ -98,7 +99,10 @@ def test_sample_refs_render_from_the_draft():
     strings = {"q": "convert the {src} number", "src_bin": "binäre", "src_other": "Basis-{base}"}
     samples = [{"src": {"ref": "src_bin"}}, {"src": {"ref": "src_other", "args": {"base": 7}}}, {"src": "plain"}]
     assert render_examples(strings["q"], samples, strings) == [
-        "convert the binäre number", "convert the Basis-7 number", "convert the plain number"]
+        "convert the binäre number",
+        "convert the Basis-7 number",
+        "convert the plain number",
+    ]
     assert render_examples(strings["q"], [{"src": {"ref": "missing"}}], strings) == []
 
 
