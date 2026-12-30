@@ -34,8 +34,7 @@ def main(argv: list[str] | None = None) -> int:
     runs = [(n, *load(Path(d))) for n, d in (r.split("=", 1) for r in a.runs)]
     last = runs[-1][1]["gap_to_english_lenient"]
     langs = ["en"] + sorted(last, key=lambda l: last[l])
-    head = ["lang"] + [f"{n} acc" for n, *_ in runs] + [f"{n} gap" for n, *_ in runs] + \
-           [f"{n} copy" for n, *_ in runs]
+    head = ["lang"] + [f"{n} acc" for n, *_ in runs] + [f"{n} gap" for n, *_ in runs] + [f"{n} copy" for n, *_ in runs]
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for l in langs:
         acc = [f"{s['accuracy_per_language_lenient'].get(l, float('nan')):.2f}" for _, s, _ in runs]
@@ -45,10 +44,12 @@ def main(argv: list[str] | None = None) -> int:
     lines.append("")
     for n, s, _ in runs:
         g = list(s["gap_to_english_lenient"].values())
-        lines.append(f"{n}: items={s['items']} en={s['accuracy_per_language_lenient']['en']:.2f} "
-                     f"mean_gap={sum(g) / len(g):+.3f} langs_below_-0.10={sum(x < -0.10 for x in g)} "
-                     f"total_output_tokens={s['total_output_tokens']} "
-                     f"max_truncated_rate={max(s['truncated_rate'].values()):.2f}")
+        lines.append(
+            f"{n}: items={s['items']} en={s['accuracy_per_language_lenient']['en']:.2f} "
+            f"mean_gap={sum(g) / len(g):+.3f} langs_below_-0.10={sum(x < -0.10 for x in g)} "
+            f"total_output_tokens={s['total_output_tokens']} "
+            f"max_truncated_rate={max(s['truncated_rate'].values()):.2f}"
+        )
     table = "\n".join(lines)
     print(table)
     print("sha256=" + hashlib.sha256(table.encode("utf-8")).hexdigest())

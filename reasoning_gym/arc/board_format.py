@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 
+
 @dataclass
 class BoardFormattingOptions:
     alphabet: list[str] = field(default_factory=lambda: [str(i) for i in range(10)])

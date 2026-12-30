@@ -11,7 +11,6 @@ from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
 from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
-
 DATASET_NAME = "manipulate_matrix"
 
 
@@ -242,15 +241,18 @@ class ManipulateMatrixDataset(ProceduralDataset):
             # Counterdiagonal mirror
             if transform == "cmirror":
                 answer = self._cmirror(answer)
-                operations.append(
-                    {"transform": transform, "instruction": self.templates["op_cmirror"]}
-                )
+                operations.append({"transform": transform, "instruction": self.templates["op_cmirror"]})
             # Map a value to another
             if transform == "map":
                 a, b = rng.sample(range(10), 2)
                 answer = self._map(answer, a, b)
                 operations.append(
-                    {"transform": transform, "from": a, "to": b, "instruction": self.templates["op_map"].format(a=a, b=b)}
+                    {
+                        "transform": transform,
+                        "from": a,
+                        "to": b,
+                        "instruction": self.templates["op_map"].format(a=a, b=b),
+                    }
                 )
             # Set elements divisible by k to zero
             if transform == "zero_divisible":
@@ -284,7 +286,11 @@ class ManipulateMatrixDataset(ProceduralDataset):
                 answer = self._remove_every_nth_row(answer, n)
                 suffix = "n2" if n == 2 else "other"
                 operations.append(
-                    {"transform": transform, "n": n, "instruction": self.templates[f"op_remove_row_{suffix}"].format(n=n)}
+                    {
+                        "transform": transform,
+                        "n": n,
+                        "instruction": self.templates[f"op_remove_row_{suffix}"].format(n=n),
+                    }
                 )
             # Remove every nth column
             if transform == "remove_every_nth_col" and num_cols(answer) > 1:

@@ -18,6 +18,7 @@ in the row's language from `templates/system_prompt/<lang>.yaml` (English when t
 `min_level`). `answer_instruction` puts it at the end of the user message ("user", default), in the
 system message ("system") or nowhere ("none").
 """
+
 from __future__ import annotations
 
 import copy

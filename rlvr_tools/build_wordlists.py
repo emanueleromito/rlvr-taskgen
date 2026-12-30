@@ -130,9 +130,11 @@ def main():
         (out / f"{lang}.txt").write_text(body, encoding="utf-8", newline="\n")
         sha = hashlib.sha256(body.encode("utf-8")).hexdigest()
         lens = sorted(len(w) for w in kept)
-        line = (f"{lang} source={'wordfreq' if lang in WORDFREQ else 'frequencywords'} read={n_in} "
-                f"alphabet_ok={n_alpha} dropped_english={n_en} kept={len(kept)} "
-                f"median_len={lens[len(lens) // 2] if lens else 0} sha256={sha}")
+        line = (
+            f"{lang} source={'wordfreq' if lang in WORDFREQ else 'frequencywords'} read={n_in} "
+            f"alphabet_ok={n_alpha} dropped_english={n_en} kept={len(kept)} "
+            f"median_len={lens[len(lens) // 2] if lens else 0} sha256={sha}"
+        )
         print(line)
         lines.append(line)
     print("no_source=" + ",".join(NO_SOURCE))

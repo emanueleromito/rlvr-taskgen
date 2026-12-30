@@ -9,6 +9,7 @@ exact match of that label with the prompt's language code, so it undercounts lan
 labels differently (for example Norwegian Bokmal, `nb` here and `no` there). Language shares are
 taken over non-English prompts with a label. Prints a markdown table and its SHA-256.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -36,15 +37,20 @@ def main(argv=None) -> int:
     ap.add_argument("runs", nargs="+", help="name=dir[,dir...]")
     ap.add_argument("--min-chars", type=int, default=50, help="working shorter than this counts as short")
     a = ap.parse_args(argv)
-    lines = ["| run | replies | answer tag | median working (chars) | short working | non-English prompts: "
-             "reply in prompt language | reply in English |", "|---|---|---|---|---|---|---|"]
+    lines = [
+        "| run | replies | answer tag | median working (chars) | short working | non-English prompts: "
+        "reply in prompt language | reply in English |",
+        "|---|---|---|---|---|---|---|",
+    ]
     for name, dirs in (r.split("=", 1) for r in a.runs):
         rs = rows(dirs)
         chars = [r["reasoning_chars"] for r in rs if r.get("reasoning_chars") is not None]
         other = [r for r in rs if r["lang"] != "en" and r.get("lid")]
-        lines.append(f"| {name} | {len(rs)} | {share([r['extracted'] is not None for r in rs])} | "
-                     f"{statistics.median(chars) if chars else 'n/a'} | {share([c < a.min_chars for c in chars])} | "
-                     f"{share([r['lid'] == r['lang'] for r in other])} | {share([r['lid'] == 'en' for r in other])} |")
+        lines.append(
+            f"| {name} | {len(rs)} | {share([r['extracted'] is not None for r in rs])} | "
+            f"{statistics.median(chars) if chars else 'n/a'} | {share([c < a.min_chars for c in chars])} | "
+            f"{share([r['lid'] == r['lang'] for r in other])} | {share([r['lid'] == 'en' for r in other])} |"
+        )
     table = "\n".join(lines)
     print(table)
     print("sha256=" + hashlib.sha256(table.encode("utf-8")).hexdigest())

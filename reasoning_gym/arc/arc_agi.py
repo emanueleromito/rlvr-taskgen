@@ -4,12 +4,7 @@ from typing import Any, Callable, Optional
 
 import arckit
 
-from reasoning_gym.arc.board_format import (
-    BoardFormattingOptions,
-    format_board,
-    format_board_pair,
-    parse_board,
-)
+from reasoning_gym.arc.board_format import BoardFormattingOptions, format_board, format_board_pair, parse_board
 from reasoning_gym.dataset import ProceduralDataset
 from reasoning_gym.factory import register_dataset
 from reasoning_gym.i18n import DEFAULT_LANGUAGE, load_templates, validate_language

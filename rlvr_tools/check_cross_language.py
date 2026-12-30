@@ -27,12 +27,26 @@ TEMPLATES = ROOT / "reasoning_gym" / "i18n" / "templates"
 IGNORE_META = {"language"}
 # Metadata keys (at any depth) that upstream fills with prompt wording, so they are translated.
 # They must still be present in both; only their text is not compared.
-WORDING_META = {"manipulate_matrix": {"instruction"}, "string_manipulation": {"selected_rules"},
-                "syllogism": {"premise1", "premise2", "conclusion"}, "knights_knaves": {"knight_knave_terms"},
-                "needle_haystack": {"question"}}
+WORDING_META = {
+    "manipulate_matrix": {"instruction"},
+    "string_manipulation": {"selected_rules"},
+    "syllogism": {"premise1", "premise2", "conclusion"},
+    "knights_knaves": {"knight_knave_terms"},
+    "needle_haystack": {"question"},
+}
 # T6 tasks: non-English items draw words from reasoning_gym/data/words/<lang>.txt.
 WORD_TASKS = {
-    "sentence_reordering", "emoji_mystery", "caesar_cipher", "spell_backward", "letter_counting", "word_sequence_reversal", "word_sorting", "letter_jumble", "group_anagrams", "word_ladder"}
+    "sentence_reordering",
+    "emoji_mystery",
+    "caesar_cipher",
+    "spell_backward",
+    "letter_counting",
+    "word_sequence_reversal",
+    "word_sorting",
+    "letter_jumble",
+    "group_anagrams",
+    "word_ladder",
+}
 
 
 def _shape(v):
@@ -64,15 +78,14 @@ def main() -> int:
     ap.add_argument("--tasks", default=None)
     ap.add_argument("--n", type=int, default=50)
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--config", default="{}", help="JSON of extra config fields, e.g. '{\"format_style\":\"natural\"}'")
+    ap.add_argument("--config", default="{}", help='JSON of extra config fields, e.g. \'{"format_style":"natural"}\'')
     a = ap.parse_args()
     extra = json.loads(a.config)
 
     import reasoning_gym
     from reasoning_gym.factory import DATASETS
 
-    converted = sorted(t for t, (_, cfg) in DATASETS.items()
-                       if "language" in {f.name for f in dataclasses.fields(cfg)})
+    converted = sorted(t for t, (_, cfg) in DATASETS.items() if "language" in {f.name for f in dataclasses.fields(cfg)})
     if a.tasks:
         converted = [t for t in converted if t in a.tasks.split(",")]
     errs: list[str] = []
@@ -85,7 +98,9 @@ def main() -> int:
         base = reasoning_gym.create_dataset(t, seed=a.seed, size=a.n, language="en", **extra)
         en_items = [base[i] for i in range(a.n)]
         for lang in langs:
-            ds = base if lang == "en" else reasoning_gym.create_dataset(t, seed=a.seed, size=a.n, language=lang, **extra)
+            ds = (
+                base if lang == "en" else reasoning_gym.create_dataset(t, seed=a.seed, size=a.n, language=lang, **extra)
+            )
             bad_meta = bad_score = same_q = 0
             for i in range(a.n):
                 it = en_items[i] if lang == "en" else ds[i]

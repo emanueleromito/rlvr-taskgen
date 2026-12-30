@@ -24,8 +24,12 @@ def main() -> int:
     ap.add_argument("--n", type=int, default=5)
     ap.add_argument("--pytest", action="store_true")
     a = ap.parse_args()
-    env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(ROOT), str(ROOT / "_local" / "stubs")]),
-               PYTHONHASHSEED="0", PYTHONIOENCODING="utf-8")
+    env = dict(
+        os.environ,
+        PYTHONPATH=os.pathsep.join([str(ROOT), str(ROOT / "_local" / "stubs")]),
+        PYTHONHASHSEED="0",
+        PYTHONIOENCODING="utf-8",
+    )
     steps = [
         ("lint", [str(T / "lint_i18n.py")]),
         ("templates", [str(T / "check_templates.py")]),
@@ -36,8 +40,9 @@ def main() -> int:
         steps.append(("pytest", ["-m", "pytest", "tests", "-q", "-p", "no:cacheprovider"]))
     failed = []
     for name, args in steps:
-        r = subprocess.run([sys.executable, *args], env=env, cwd=str(ROOT),
-                           capture_output=True, text=True, encoding="utf-8")
+        r = subprocess.run(
+            [sys.executable, *args], env=env, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8"
+        )
         out = (r.stdout or "").strip().splitlines()
         print(f"{'PASS' if r.returncode == 0 else 'FAIL'}  {name}: {out[0] if out else ''}")
         if r.returncode != 0:

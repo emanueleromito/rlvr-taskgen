@@ -28,6 +28,7 @@ cut. Every arm gets the same reward; the eval scores the task only.
 Writes `train_rows.jsonl` (prompt order), `rewards.jsonl` (every reward with task and language),
 `log_history.json` and the trained model under `--out`, and prints SHA-256s.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -43,9 +44,10 @@ sys.path.insert(0, str(ROOT / "envs" / "rlvr_taskgen_env"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from eval_lang_gap import DEFAULT_TASKS, sha256  # noqa: E402
-from reasoning_gym.utils import extract_answer  # noqa: E402
 from rlvr_taskgen_env import final_answer  # noqa: E402
 from rlvr_taskgen_env.rows import build_rows, score  # noqa: E402
+
+from reasoning_gym.utils import extract_answer  # noqa: E402
 
 ARMS = ("en", "multi", "half")
 
@@ -84,9 +86,13 @@ def reward_for(text: str, info: dict) -> float:
 def format_ok(text: str, ids, max_len: int, min_reasoning_chars: int = 0) -> bool:
     """Exactly one <answer>...</answer>, generation stopped before the length limit, and at least
     `min_reasoning_chars` non-space characters before the tag."""
-    return text.count("<answer>") == 1 and text.count("</answer>") == 1 \
-        and text.index("<answer>") < text.index("</answer>") and (ids is None or len(ids) < max_len) \
-        and len("".join(text[:text.index("<answer>")].split())) >= min_reasoning_chars
+    return (
+        text.count("<answer>") == 1
+        and text.count("</answer>") == 1
+        and text.index("<answer>") < text.index("</answer>")
+        and (ids is None or len(ids) < max_len)
+        and len("".join(text[: text.index("<answer>")].split())) >= min_reasoning_chars
+    )
 
 
 def reasoning_stats(text: str) -> tuple[int, float]:
@@ -113,10 +119,23 @@ def make_reward_func(log_path: Path, format_reward: float = 0.0, max_len: int = 
             chars, distinct = reasoning_stats(text)
             paid = (r if chars >= min_reasoning_chars else 0.0) + (format_reward if fmt else 0.0)
             out.append(paid)
-            log.write(json.dumps({"call": calls["n"], "task": info["task"], "lang": info["lang"],
-                                  "idx": info["idx"], "reward": r, "paid": paid, "format": fmt,
-                                  "tokens": None if ids is None else len(ids),
-                                  "reasoning_chars": chars, "reasoning_distinct": round(distinct, 3)}) + "\n")
+            log.write(
+                json.dumps(
+                    {
+                        "call": calls["n"],
+                        "task": info["task"],
+                        "lang": info["lang"],
+                        "idx": info["idx"],
+                        "reward": r,
+                        "paid": paid,
+                        "format": fmt,
+                        "tokens": None if ids is None else len(ids),
+                        "reasoning_chars": chars,
+                        "reasoning_distinct": round(distinct, 3),
+                    }
+                )
+                + "\n"
+            )
         log.flush()
         return out
 
@@ -126,8 +145,14 @@ def make_reward_func(log_path: Path, format_reward: float = 0.0, max_len: int = 
 def write_rows(rows: list[dict], path: Path) -> str:
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         for r in rows:
-            f.write(json.dumps({"prompt": r["prompt"], "answer": r["answer"], "info": r["info"]},
-                               ensure_ascii=False, sort_keys=True) + "\n")
+            f.write(
+                json.dumps(
+                    {"prompt": r["prompt"], "answer": r["answer"], "info": r["info"]},
+                    ensure_ascii=False,
+                    sort_keys=True,
+                )
+                + "\n"
+            )
     return sha256(path)
 
 
@@ -137,7 +162,9 @@ def dry_run(a, tasks: list[str]) -> int:
         bad = [r["info"] for r in rows if reward_for(f"<answer>{r['answer']}</answer>", r["info"]) != 1.0]
         langs = Counter(r["info"]["lang"] for r in rows)
         keys = hashlib.sha256(json.dumps([(r["info"]["task"], r["info"]["idx"]) for r in rows]).encode()).hexdigest()
-        print(f"{arm}: rows={len(rows)} langs={len(langs)} en={langs['en']} gold_not_1={len(bad)} problem_order_sha256={keys}")
+        print(
+            f"{arm}: rows={len(rows)} langs={len(langs)} en={langs['en']} gold_not_1={len(bad)} problem_order_sha256={keys}"
+        )
         if bad:
             print("  e.g.", bad[:3])
             return 1
@@ -157,10 +184,15 @@ def main(argv=None) -> int:
     ap.add_argument("--num-generations", type=int, default=8)
     ap.add_argument("--prompts-per-step", type=int, default=8)
     ap.add_argument("--format-reward", type=float, default=0.1)
-    ap.add_argument("--min-reasoning-chars", type=int, default=0,
-                    help="pay score and bonus only with this many non-space characters before <answer>")
-    ap.add_argument("--mask-truncated", action="store_true",
-                    help="leave replies cut off at the length limit out of the loss")
+    ap.add_argument(
+        "--min-reasoning-chars",
+        type=int,
+        default=0,
+        help="pay score and bonus only with this many non-space characters before <answer>",
+    )
+    ap.add_argument(
+        "--mask-truncated", action="store_true", help="leave replies cut off at the length limit out of the loss"
+    )
     ap.add_argument("--micro-batch", type=int, default=8, help="completions per forward pass")
     ap.add_argument("--max-completion-length", type=int, default=512)
     ap.add_argument("--vllm-gpu-memory", type=float, default=0.3)
@@ -176,8 +208,11 @@ def main(argv=None) -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     rows = arm_rows(a.arm, tasks, a.n_items, a.seed)
-    print(f"train_rows_sha256={write_rows(rows, out / 'train_rows.jsonl')} rows={len(rows)} "
-          f"langs={len({r['info']['lang'] for r in rows})}", flush=True)
+    print(
+        f"train_rows_sha256={write_rows(rows, out / 'train_rows.jsonl')} rows={len(rows)} "
+        f"langs={len({r['info']['lang'] for r in rows})}",
+        flush=True,
+    )
 
     from datasets import Dataset
     from trl import GRPOConfig, GRPOTrainer
@@ -185,8 +220,7 @@ def main(argv=None) -> int:
     completions_per_step = a.prompts_per_step * a.num_generations
     if completions_per_step % a.micro_batch:
         ap.error("prompts-per-step * num-generations must be a multiple of micro-batch")
-    ds = Dataset.from_list([{"prompt": r["prompt"], "info_json": json.dumps(r["info"], sort_keys=True)}
-                            for r in rows])
+    ds = Dataset.from_list([{"prompt": r["prompt"], "info_json": json.dumps(r["info"], sort_keys=True)} for r in rows])
     (out / "rewards.jsonl").unlink(missing_ok=True)
     cfg = GRPOConfig(
         output_dir=str(out / "ckpt"),
@@ -215,9 +249,14 @@ def main(argv=None) -> int:
         save_strategy="no",
         report_to="none",
     )
-    trainer = GRPOTrainer(model=a.model, args=cfg, train_dataset=ds,
-                          reward_funcs=make_reward_func(out / "rewards.jsonl", a.format_reward, a.max_completion_length,
-                                                        a.min_reasoning_chars))
+    trainer = GRPOTrainer(
+        model=a.model,
+        args=cfg,
+        train_dataset=ds,
+        reward_funcs=make_reward_func(
+            out / "rewards.jsonl", a.format_reward, a.max_completion_length, a.min_reasoning_chars
+        ),
+    )
     trainer.train()
     model_dir = out / "model"
     trainer.save_model(str(model_dir))

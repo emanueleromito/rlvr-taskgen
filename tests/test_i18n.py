@@ -1,12 +1,6 @@
 import pytest
 
-from reasoning_gym.i18n import (
-    BANNED,
-    RELEASE_LANGUAGES,
-    available_languages,
-    load_templates,
-    validate_language,
-)
+from reasoning_gym.i18n import BANNED, RELEASE_LANGUAGES, available_languages, load_templates, validate_language
 
 EN = """\
 _meta: {drafted_by: upstream, reviewed_by: upstream, notes: ""}
@@ -56,7 +50,13 @@ def test_available_languages(root):
 
 @pytest.mark.parametrize(
     "lang, msg",
-    [("ru", "not allowed"), ("ka", "not allowed"), ("xx", "not a release"), ("de", "available: en, it"), (None, "string")],
+    [
+        ("ru", "not allowed"),
+        ("ka", "not allowed"),
+        ("xx", "not a release"),
+        ("de", "available: en, it"),
+        (None, "string"),
+    ],
 )
 def test_bad_language(root, lang, msg):
     with pytest.raises(ValueError, match=msg):

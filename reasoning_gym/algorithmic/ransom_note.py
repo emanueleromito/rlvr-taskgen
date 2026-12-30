@@ -14,7 +14,6 @@ from ..factory import ProceduralDataset, register_dataset
 from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 from ..pinned_hash import PinnedStr
 
-
 DATASET_NAME = "ransom_note"
 
 

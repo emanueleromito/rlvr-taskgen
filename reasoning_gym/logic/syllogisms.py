@@ -256,7 +256,7 @@ class SyllogismDataset(ProceduralDataset):
         }[quantifier]
         # Each term carries one subject and one predicate form per quantifier (the subject form
         # holds the quantifier word), so languages can make the quantifier agree with the noun.
-        q = key[len("statement_"):]
+        q = key[len("statement_") :]
         forms = self.templates["terms"][subject.name]
         pred_forms = self.templates["terms"][predicate.name]
         return self.templates[key].format(subject=forms[f"{q}_subject"], predicate=pred_forms[f"{q}_predicate"])

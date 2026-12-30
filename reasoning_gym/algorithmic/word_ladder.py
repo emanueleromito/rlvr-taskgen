@@ -9,8 +9,8 @@ from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..data import get_data_file_path
 from ..factory import ProceduralDataset, register_dataset
 from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
-from ..pinned_hash import seed0_set_order
 from ..i18n.words import load_words, nfc
+from ..pinned_hash import seed0_set_order
 
 ASCII_UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 

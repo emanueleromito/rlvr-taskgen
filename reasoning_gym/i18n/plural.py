@@ -19,6 +19,7 @@ commit 96e54b273d2da4ec6fbad350ba19ff23fa24a588; Unicode License v3), integers o
 (v = 0, so n = i). `pt` uses the `pt_PT` rule (European Portuguese: 0 is "other").
 Check against the CLDR samples: `rlvr_tools/check_plural_rules.py`.
 """
+
 from __future__ import annotations
 
 import re
@@ -143,16 +144,20 @@ def _ga(n: int) -> str:
 
 
 RULES: dict[str, Callable[[int], str]] = {
-    **{lang: _one_i1 for lang in ("de", "en", "et", "fi", "nl", "sv", "da",
-                                  "bg", "el", "eu", "hu", "nb", "nn", "sq", "tr")},
+    **{
+        lang: _one_i1
+        for lang in ("de", "en", "et", "fi", "nl", "sv", "da", "bg", "el", "eu", "hu", "nb", "nn", "sq", "tr")
+    },
     **{lang: _romance_many for lang in ("ca", "gl", "it", "pt", "es")},
     "fr": _fr,
-    "is": _is_mk, "mk": _is_mk,
+    "is": _is_mk,
+    "mk": _is_mk,
     "lv": _lv,
     "ro": _ro,
     **{lang: _bs_hr_sr for lang in ("bs", "hr", "sr")},
     "sl": _sl,
-    "cs": _cs_sk, "sk": _cs_sk,
+    "cs": _cs_sk,
+    "sk": _cs_sk,
     "pl": _pl,
     "lt": _lt,
     "uk": _uk,

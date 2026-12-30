@@ -14,7 +14,9 @@ How the non-English wording is drafted and checked. Script:
    - no strings left in English.
 3. **Back-translation and judge.** A second model translates the draft back to English. It then
    judges each string, seeing the English, the draft, the back-translation and the string
-   rendered with sample values.
+   rendered with sample values. The judge also sees the task notes: text they ask for (for
+   example an explanation of number notation) is not an addition, but nothing in the English
+   source may be dropped.
 4. **Repair.** Flagged strings are re-drafted with the judge's reason. There are at most 2 rounds.
 5. **Write and smoke test.** The file is written only if it passes the structure check. Then 20
    items are generated and every gold answer must score 1.0. If not, the file is deleted.

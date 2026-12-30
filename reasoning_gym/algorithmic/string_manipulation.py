@@ -11,7 +11,6 @@ from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
 from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
-
 DATASET_NAME = "string_manipulation"
 
 
@@ -165,7 +164,8 @@ class StringManipulationDataset(ProceduralDataset):
         num_rules = rng.randint(self.config.min_num_rules, self.config.max_num_rules)
         selected_rules = rng.sample(self.rules, num_rules)
         rules_str = "\n".join(
-            self.templates["rule_line_template"].format(number=i + 1, rule=rule) for i, (rule, _) in enumerate(selected_rules)
+            self.templates["rule_line_template"].format(number=i + 1, rule=rule)
+            for i, (rule, _) in enumerate(selected_rules)
         )
 
         states = self._get_all_transforms(string, selected_rules)

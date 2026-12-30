@@ -10,6 +10,7 @@ averaged over the directories of the run. Languages are sorted by the first run.
 the first two runs with a line per language. Needs matplotlib.
 Prints the table and its SHA-256; the figure is drawn from the table.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -60,19 +61,41 @@ def main(argv=None) -> int:
         return 0
 
     import matplotlib
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Times", "DejaVu Serif"],
-                         "font.size": 8, "pdf.fonttype": 42, "axes.linewidth": 0.5})
+    plt.rcParams.update(
+        {
+            "font.family": "serif",
+            "font.serif": ["Times New Roman", "Times", "DejaVu Serif"],
+            "font.size": 8,
+            "pdf.fonttype": 42,
+            "axes.linewidth": 0.5,
+        }
+    )
     fig, ax = plt.subplots(figsize=(a.width, a.height))
     xs = range(len(langs))
     if len(names) > 1:
-        ax.vlines(xs, [acc[names[0]][g] for g in langs], [acc[names[1]][g] for g in langs],
-                  color="#b0b0b0", linewidth=0.6, zorder=1)
+        ax.vlines(
+            xs,
+            [acc[names[0]][g] for g in langs],
+            [acc[names[1]][g] for g in langs],
+            color="#b0b0b0",
+            linewidth=0.6,
+            zorder=1,
+        )
     for n, colour, marker in zip(names, COLOURS, MARKERS):
-        ax.scatter(xs, [acc[n][g] for g in langs], s=9, color=colour, marker=marker, linewidths=0,
-                   label=n.replace("-", " ").capitalize().replace("english", "English"), zorder=2)
+        ax.scatter(
+            xs,
+            [acc[n][g] for g in langs],
+            s=9,
+            color=colour,
+            marker=marker,
+            linewidths=0,
+            label=n.replace("-", " ").capitalize().replace("english", "English"),
+            zorder=2,
+        )
     ax.set_xticks(list(xs))
     ax.set_xticklabels(langs, rotation=90, fontsize=5.5)
     ax.axhline(0, color="#666666", linewidth=0.6, zorder=1)

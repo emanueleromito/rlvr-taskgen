@@ -73,7 +73,9 @@ class SurvoDataset(ProceduralDataset):
         puzzle_str = "\n".join(" ".join(str(x) for x in row) for row in puzzle)
         solution_str = "\n".join(" ".join(str(x) for x in row) for row in filled_matrix)
 
-        question = rng.choice(self.templates["question_templates"]).format(n=board_size, matrix=puzzle_str, numbers=candidate_numbers)
+        question = rng.choice(self.templates["question_templates"]).format(
+            n=board_size, matrix=puzzle_str, numbers=candidate_numbers
+        )
 
         return {
             "question": question,

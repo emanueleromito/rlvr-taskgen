@@ -7,11 +7,15 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "envs" / "rlvr_taskgen_env"))
 
-from reasoning_gym.factory import create_dataset  # noqa: E402
 from rlvr_taskgen_env import final_answer  # noqa: E402
 from rlvr_taskgen_env.rows import build_rows, entry_for, score, select  # noqa: E402
 
-TASKS = ["basic_arithmetic", "spell_backward"]  # spell_backward: word lists outside the allow-list, needs licence_scope="all"
+from reasoning_gym.factory import create_dataset  # noqa: E402
+
+TASKS = [
+    "basic_arithmetic",
+    "spell_backward",
+]  # spell_backward: word lists outside the allow-list, needs licence_scope="all"
 ALL = {"licence_scope": "all"}
 LANGS = ["en", "it", "fi"]
 
@@ -77,9 +81,9 @@ def test_system_prompt_english_template_is_upstream():
 
 
 def test_system_prompt_auto_english_and_fallback(tmp_path, monkeypatch):
-    from reasoning_gym.utils import SYSTEM_PROMPTS
-
     from rlvr_taskgen_env import rows as R
+
+    from reasoning_gym.utils import SYSTEM_PROMPTS
 
     assert R.system_prompt_for("en") == (SYSTEM_PROMPTS["default"], "en")
     assert R.system_prompt_for("it", "en") == (SYSTEM_PROMPTS["default"], "en")

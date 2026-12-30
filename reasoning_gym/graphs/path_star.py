@@ -14,7 +14,6 @@ from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 DATASET_NAME = "path_star"
 
 
-
 @dataclass
 class PathStarConfig:
     """Configuration for Path Star dataset generation"""

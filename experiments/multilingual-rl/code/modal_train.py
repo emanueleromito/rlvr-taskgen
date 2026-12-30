@@ -69,7 +69,11 @@ def run(arm: str, train_args: list[str], evals: dict[str, list[str]], tag: str) 
     from huggingface_hub import snapshot_download
 
     os.environ["HF_HOME"] = "/vol/hf"
-    env = {**os.environ, "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True", "PYTHONPATH": f"{REMOTE}:{REMOTE}/envs/rlvr_taskgen_env"}
+    env = {
+        **os.environ,
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        "PYTHONPATH": f"{REMOTE}:{REMOTE}/envs/rlvr_taskgen_env",
+    }
     code = f"{REMOTE}/experiments/multilingual-rl/code"
     base = snapshot_download(BASE[0], revision=BASE[1])
     out = Path(f"/vol/train-{arm}{tag}")
@@ -100,13 +104,35 @@ def run(arm: str, train_args: list[str], evals: dict[str, list[str]], tag: str) 
 
 
 @app.local_entrypoint()
-def main(arm: str, steps: int = 200, n_items: int = 240, seed: int = 42, train_seed: int = 42,
-         min_reasoning_chars: int = 0, mask_truncated: bool = False, eval_n: int = 30, heldout_n: int = 30, gsm_n: int = 250,
-         max_tokens: int = 1024, tag: str = "", spawn: bool = False):
+def main(
+    arm: str,
+    steps: int = 200,
+    n_items: int = 240,
+    seed: int = 42,
+    train_seed: int = 42,
+    min_reasoning_chars: int = 0,
+    mask_truncated: bool = False,
+    eval_n: int = 30,
+    heldout_n: int = 30,
+    gsm_n: int = 250,
+    max_tokens: int = 1024,
+    tag: str = "",
+    spawn: bool = False,
+):
     if arm not in ("none", "en", "multi", "half"):
         raise SystemExit("--arm must be none, en, multi or half")
-    train_args = ["--max-steps", str(steps), "--n-items", str(n_items), "--seed", str(seed),
-                  "--train-seed", str(train_seed), "--min-reasoning-chars", str(min_reasoning_chars)]
+    train_args = [
+        "--max-steps",
+        str(steps),
+        "--n-items",
+        str(n_items),
+        "--seed",
+        str(seed),
+        "--train-seed",
+        str(train_seed),
+        "--min-reasoning-chars",
+        str(min_reasoning_chars),
+    ]
     if mask_truncated:
         train_args.append("--mask-truncated")
     common = ["--seed", str(seed), "--max-tokens", str(max_tokens)]

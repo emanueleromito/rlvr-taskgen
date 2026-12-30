@@ -3,6 +3,7 @@
 No non-English templates are drafted yet, so the tests copy en.yaml under another language
 code in a temp template root: the wording stays English, the words come from the list.
 """
+
 import re
 import shutil
 import unicodedata
@@ -14,8 +15,15 @@ import reasoning_gym.i18n as i18n
 from reasoning_gym.i18n.languages import RELEASE_LANGUAGES
 from reasoning_gym.i18n.words import has_words, load_words
 
-WORD_TASKS = ["spell_backward", "letter_counting", "word_sequence_reversal", "word_sorting", "letter_jumble",
-              "group_anagrams", "word_ladder"]
+WORD_TASKS = [
+    "spell_backward",
+    "letter_counting",
+    "word_sequence_reversal",
+    "word_sorting",
+    "letter_jumble",
+    "group_anagrams",
+    "word_ladder",
+]
 NO_LIST = {"ga", "mt", "nn"}
 
 
@@ -83,7 +91,9 @@ def test_turkish_upper():
 @pytest.mark.parametrize("lang", ["cs", "pl", "uk"])
 def test_word_ladder_long_words_do_not_run_out(fake_root, lang):
     shutil.copy(i18n.TEMPLATES_DIR / "word_ladder" / "en.yaml", fake_root / "word_ladder" / f"{lang}.yaml")
-    ds = reasoning_gym.create_dataset("word_ladder", size=50, seed=42, language=lang, min_word_length=5, max_word_length=5)
+    ds = reasoning_gym.create_dataset(
+        "word_ladder", size=50, seed=42, language=lang, min_word_length=5, max_word_length=5
+    )
     assert all(ds.score_answer(x["answer"], x) == 1.0 for x in ds)
 
 

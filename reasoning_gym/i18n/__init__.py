@@ -6,6 +6,7 @@ Templates live in `templates/<task>/<lang>.yaml`. Each file has a `_meta` sectio
     tpl = load_templates("basic_arithmetic", "it")
     tpl["question_templates"]  # same length and order as in en.yaml
 """
+
 from __future__ import annotations
 
 import copy

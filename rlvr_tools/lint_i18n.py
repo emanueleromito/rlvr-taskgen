@@ -42,7 +42,7 @@ FILENAME = re.compile(r"[\w./-]+\.(?:txt|csv|jsonl?|ya?ml|py)")  # e.g. in_the_y
 TIME_FORMAT = re.compile(r"(?:D days)?(?:, )?(?:HH:MM(?::SS(?:\.mmm)?)?)?")  # time_intervals answer-format names
 IDENT_PART = re.compile(r"[a-z]+_?")  # 'box_' + colour: building a machine-read identifier, not a sentence
 SYMBOLS = re.compile(r"[a-z]{1,3}")  # e.g. "ca" in string_manipulation rules: letters as data, no spaces
-RNG_METHODS ={"choice", "choices", "sample", "shuffle"}
+RNG_METHODS = {"choice", "choices", "sample", "shuffle"}
 RISKY = re.compile(r"templ|word|name|noun|phrase", re.I)
 
 
@@ -60,8 +60,9 @@ def prose_words(node) -> int:
             return 0
         return len(WORD.findall(node.value))
     if isinstance(node, ast.JoinedStr):
-        return sum(len(WORD.findall(v.value)) for v in node.values
-                   if isinstance(v, ast.Constant) and isinstance(v.value, str))
+        return sum(
+            len(WORD.findall(v.value)) for v in node.values if isinstance(v, ast.Constant) and isinstance(v.value, str)
+        )
     return 0
 
 
@@ -94,12 +95,13 @@ def lint(path: Path, src: str) -> tuple[list[str], list[str]]:
             if isinstance(fn, ast.Attribute) and name in RNG_METHODS and node.args:
                 arg_src = ast.get_source_segment(src, node.args[0]) or ""
                 if RISKY.search(arg_src):
-                    warns.append(f"{path.name}:{node.lineno} L3 rng.{name}({arg_src[:60]}): length must not depend on language (T1)")
+                    warns.append(
+                        f"{path.name}:{node.lineno} L3 rng.{name}({arg_src[:60]}): length must not depend on language (T1)"
+                    )
         # enum member values (e.g. Relationship.SON_IN_LAW = "son-in-law"): machine-read labels or
         # answer words kept English by design (T5); wording for the prompt lives in the templates
         if isinstance(node, ast.ClassDef) and any(
-            (b.attr if isinstance(b, ast.Attribute) else getattr(b, "id", "")).endswith("Enum")
-            for b in node.bases
+            (b.attr if isinstance(b, ast.Attribute) else getattr(b, "id", "")).endswith("Enum") for b in node.bases
         ):
             for stmt in node.body:
                 if isinstance(stmt, ast.Assign) and isinstance(stmt.value, ast.Constant):
@@ -110,9 +112,12 @@ def lint(path: Path, src: str) -> tuple[list[str], list[str]]:
     for node in ast.walk(tree):
         if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Mod)):
             sides = [node.left, node.right]
-            if any(prose_words(s) >= 1 and id(s) not in skip
-                   and not (isinstance(s, ast.Constant) and IDENT_PART.fullmatch(s.value)) for s in sides) and \
-               any(not isinstance(s, (ast.Constant, ast.JoinedStr, ast.BinOp)) for s in sides):
+            if any(
+                prose_words(s) >= 1
+                and id(s) not in skip
+                and not (isinstance(s, ast.Constant) and IDENT_PART.fullmatch(s.value))
+                for s in sides
+            ) and any(not isinstance(s, (ast.Constant, ast.JoinedStr, ast.BinOp)) for s in sides):
                 errs.append(f"{path.name}:{node.lineno} L2 sentence built by concatenation (T2)")
                 for s in sides:
                     skip.add(id(s))

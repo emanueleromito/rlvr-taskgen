@@ -10,6 +10,7 @@ valid with the code that wrote it. `read_export(verify=True)` therefore checks t
 package version, the git commit (when both sides know it) and regenerates one row per
 (task, language, seed, size, config) group to compare question and answer.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -75,7 +76,9 @@ def _provenance(task: str, lang: str) -> dict[str, Any]:
     }
 
 
-def write_export(rows: list[dict], out_dir: str | Path, args: dict[str, Any], task_configs: Optional[dict] = None) -> dict:
+def write_export(
+    rows: list[dict], out_dir: str | Path, args: dict[str, Any], task_configs: Optional[dict] = None
+) -> dict:
     """Write `rows.jsonl` and `manifest.json` under `out_dir`; return the manifest."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)

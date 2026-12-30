@@ -38,9 +38,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BANNED_DRAFTERS = ("llama", "claude", "anthropic")  # T11
 
 sys.path.insert(0, str(ROOT))
-from reasoning_gym.i18n.languages import BANNED, RELEASE_LANGUAGES as ALLOWED  # noqa: E402  single source
+from reasoning_gym.i18n.languages import BANNED
+from reasoning_gym.i18n.languages import RELEASE_LANGUAGES as ALLOWED  # noqa: E402  single source
 from reasoning_gym.i18n.plural import CATEGORIES, REQUIRED, find_blocks  # noqa: E402
-
 
 TAG = re.compile(r"</?[A-Za-z_]+>")
 
@@ -163,8 +163,10 @@ def compare(en, other, path: str, errs: list[str], warns: list[str], lang: str |
             errs.append(f"{path}: bad format string: {e}")
             return
         if sorted(TAG.findall(en)) != sorted(TAG.findall(other)):
-            errs.append(f"{path}: tags {sorted(TAG.findall(other))} != English {sorted(TAG.findall(en))} "
-                        "(keep them unchanged)")
+            errs.append(
+                f"{path}: tags {sorted(TAG.findall(other))} != English {sorted(TAG.findall(en))} "
+                "(keep them unchanged)"
+            )
         for po in {frozenset(p) for p in pos}:
             if pe != po:
                 errs.append(f"{path}: placeholders {sorted(po)} != English {sorted(pe)} (T2)")
@@ -212,8 +214,14 @@ def check_task(task_dir: Path, errs: list[str], warns: list[str]) -> int:
             for p in plural_paths(data):
                 errs.append(f"{where}{p}: plural block in English (English must equal upstream)")
             continue
-        compare({k: v for k, v in en.items() if k != "_meta"},
-                {k: v for k, v in data.items() if k != "_meta"}, where, errs, warns, lang)
+        compare(
+            {k: v for k, v in en.items() if k != "_meta"},
+            {k: v for k, v in data.items() if k != "_meta"},
+            where,
+            errs,
+            warns,
+            lang,
+        )
     return len(files)
 
 

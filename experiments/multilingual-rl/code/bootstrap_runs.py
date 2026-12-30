@@ -16,6 +16,7 @@ its languages are drawn together). The same problems are drawn for every run, wh
 differences between runs paired. With one seed per run the interval covers the problems only.
 Prints a markdown table and its SHA-256.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -104,12 +105,21 @@ def main(argv=None) -> int:
         lo, hi = interval([d[m] - e[m] for d, e in zip(draws[n], draws[ref])])
         return f"{point[n][m] - point[ref][m]:+.3f} [{lo:+.3f}, {hi:+.3f}]"
 
-    lines = [f"problems={len(problems)} draws={len(draws[names[0]])} field={a.field} seed={a.seed}", "",
-             "| run | seeds | English | non-English mean | mean gap to English |", "|---|---|---|---|---|"]
+    lines = [
+        f"problems={len(problems)} draws={len(draws[names[0]])} field={a.field} seed={a.seed}",
+        "",
+        "| run | seeds | English | non-English mean | mean gap to English |",
+        "|---|---|---|---|---|",
+    ]
     for n in names:
         lines.append(f"| {n} | {len(runs[n])} | " + " | ".join(cell(n, m) for m in METRICS) + " |")
-    lines += ["", "Differences (row minus column run), same problems drawn for both:", "",
-              "| run | minus | English | non-English mean | mean gap to English |", "|---|---|---|---|---|"]
+    lines += [
+        "",
+        "Differences (row minus column run), same problems drawn for both:",
+        "",
+        "| run | minus | English | non-English mean | mean gap to English |",
+        "|---|---|---|---|---|",
+    ]
     for i, n in enumerate(names):
         for ref in names[:i]:
             lines.append(f"| {n} | {ref} | " + " | ".join(cell(n, m, ref) for m in METRICS) + " |")

@@ -19,6 +19,7 @@ of the final answer (after `</think>`). By default it is binary: 1.0 only for a 
 Zero-weight metrics: `raw_score` (scorer value), `score_error` (scorer raised on the model's
 answer), `item_error` (the item could not be regenerated: an infrastructure fault).
 """
+
 from __future__ import annotations
 
 import json
@@ -189,8 +190,16 @@ def load_environment(
     resolve_prompt_args(system_prompt, answer_instruction)
     lang_reward, language_reward_scope = _language_reward(language_reward_weight, language_reward_scope)
 
-    gen = dict(tasks=tasks, languages=languages, seed=seed, min_level=min_level, task_configs=task_configs,
-               system_prompt=system_prompt, answer_instruction=answer_instruction, licence_scope=licence_scope)
+    gen = dict(
+        tasks=tasks,
+        languages=languages,
+        seed=seed,
+        min_level=min_level,
+        task_configs=task_configs,
+        system_prompt=system_prompt,
+        answer_instruction=answer_instruction,
+        licence_scope=licence_scope,
+    )
     if dataset_path:
         rows = read_export(dataset_path, verify=verify_manifest, licence_scope=licence_scope)
         if not rows:
@@ -233,8 +242,7 @@ def load_environment(
             # Our fault, not the model's (bad row, other package version, missing data file):
             # it must show up as an infrastructure error, not as a low quality score.
             item_err, entry = 1.0, None
-            logger.error("item regeneration failed (reward 0): task=%s lang=%s seed=%s idx=%s", *where,
-                         exc_info=True)
+            logger.error("item regeneration failed (reward 0): task=%s lang=%s seed=%s idx=%s", *where, exc_info=True)
         if text is not None and entry is not None:
             try:
                 raw = score_entry(extract_answer(text), info, entry)

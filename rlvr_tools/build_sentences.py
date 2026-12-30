@@ -36,11 +36,41 @@ sys.path.insert(0, str(ROOT / "rlvr_tools"))
 from build_wordlists import exemplar  # noqa: E402  same CLDR sets as the word lists
 
 ISO3 = {
-    "bg": "bul", "bs": "bos", "ca": "cat", "cs": "ces", "da": "dan", "de": "deu", "el": "ell",
-    "es": "spa", "et": "est", "eu": "eus", "fi": "fin", "fr": "fra", "ga": "gle", "gl": "glg",
-    "hr": "hrv", "hu": "hun", "is": "isl", "it": "ita", "lt": "lit", "lv": "lvs", "mk": "mkd",
-    "mt": "mlt", "nb": "nob", "nl": "nld", "nn": "nno", "pl": "pol", "pt": "por", "ro": "ron",
-    "sk": "slk", "sl": "slv", "sq": "sqi", "sr": "srp", "sv": "swe", "tr": "tur", "uk": "ukr",
+    "bg": "bul",
+    "bs": "bos",
+    "ca": "cat",
+    "cs": "ces",
+    "da": "dan",
+    "de": "deu",
+    "el": "ell",
+    "es": "spa",
+    "et": "est",
+    "eu": "eus",
+    "fi": "fin",
+    "fr": "fra",
+    "ga": "gle",
+    "gl": "glg",
+    "hr": "hrv",
+    "hu": "hun",
+    "is": "isl",
+    "it": "ita",
+    "lt": "lit",
+    "lv": "lvs",
+    "mk": "mkd",
+    "mt": "mlt",
+    "nb": "nob",
+    "nl": "nld",
+    "nn": "nno",
+    "pl": "pol",
+    "pt": "por",
+    "ro": "ron",
+    "sk": "slk",
+    "sl": "slv",
+    "sq": "sqi",
+    "sr": "srp",
+    "sv": "swe",
+    "tr": "tur",
+    "uk": "ukr",
 }
 URL = "https://downloads.tatoeba.org/exports/per_language/{c}/{c}_sentences_detailed.tsv.bz2"
 END = (".", "!", "?", ";")
@@ -117,8 +147,10 @@ def main() -> None:
         with open(dest, "w", encoding="utf-8", newline="\n") as f:
             for sid, user, text in rows:
                 f.write(f"{sid}\t{user}\t{text}\n")
-        line = (f"{lang} src={src.name} src_sha256={sha256(src)} rows={total} passed={kept} "
-                f"written={len(rows)} out_sha256={sha256(dest)}")
+        line = (
+            f"{lang} src={src.name} src_sha256={sha256(src)} rows={total} passed={kept} "
+            f"written={len(rows)} out_sha256={sha256(dest)}"
+        )
         print(line)
         summary.append(line)
     print("sha256=" + hashlib.sha256("\n".join(summary).encode()).hexdigest())

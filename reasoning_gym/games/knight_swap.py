@@ -267,7 +267,9 @@ class KnightSwapDataset(ProceduralDataset):
                                     board_states.append(dict(current_pieces))
 
                             return {
-                                "question": self.templates["question_template"].format(board=board_str, start_turn=start_turn),
+                                "question": self.templates["question_template"].format(
+                                    board=board_str, start_turn=start_turn
+                                ),
                                 "answer": solution_str,
                                 "metadata": {
                                     "source_dataset": DATASET_NAME,

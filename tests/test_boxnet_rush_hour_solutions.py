@@ -3,6 +3,7 @@
 Each test builds a solution with a small solver written here (not the task's code) from what the
 model sees: the board in the question for Rush Hour, the grid in the metadata for Boxnet.
 """
+
 import json
 import re
 from collections import deque
@@ -36,7 +37,10 @@ def _rush_hour_solve(rows: list[str]):
     horizontal = {ch: cells[ch][0][0] == cells[ch][1][0] for ch in letters}
     # a piece is (fixed row or column, first cell index along its axis, length)
     start = tuple(
-        (cells[ch][0][0] if horizontal[ch] else cells[ch][0][1], min(p[1] if horizontal[ch] else p[0] for p in cells[ch]))
+        (
+            cells[ch][0][0] if horizontal[ch] else cells[ch][0][1],
+            min(p[1] if horizontal[ch] else p[0] for p in cells[ch]),
+        )
         for ch in letters
     )
     length = {ch: len(cells[ch]) for ch in letters}

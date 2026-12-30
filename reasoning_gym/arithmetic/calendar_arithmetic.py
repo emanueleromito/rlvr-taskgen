@@ -180,9 +180,7 @@ class CalendarArithmeticDataset(ProceduralDataset):
             date_numeric=target_date.strftime("%m/%d/%Y"),
         )
 
-        question = (
-            f"{rng.choice(templates).format(**date_kw)} {rng.choice(self.templates['day_question_templates'])}"
-        )
+        question = f"{rng.choice(templates).format(**date_kw)} {rng.choice(self.templates['day_question_templates'])}"
         metadata = {
             "task": CalendarTask.WEEKDAY_OF_DATE.value,
             "target_date": target_date.isoformat(),

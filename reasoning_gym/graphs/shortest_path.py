@@ -9,7 +9,6 @@ from ..coaching import BaseCurriculum, RangeAttributeDefinition
 from ..factory import ProceduralDataset, register_dataset
 from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 
-
 DATASET_NAME = "shortest_path"
 
 

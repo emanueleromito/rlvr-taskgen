@@ -12,7 +12,6 @@ from ..factory import ProceduralDataset, register_dataset
 from ..i18n import DEFAULT_LANGUAGE, load_templates, validate_language
 from ..i18n.words import load_words
 
-
 DATASET_NAME = "letter_jumble"
 
 
@@ -60,7 +59,9 @@ class LetterJumbleDataset(ProceduralDataset):
             source = load_words(config.language)
         # Extract words and filter by length
         self.words = [
-            word for word in source if self.config.min_word_len <= len(word) <= self.config.max_word_len and word.isalpha()
+            word
+            for word in source
+            if self.config.min_word_len <= len(word) <= self.config.max_word_len and word.isalpha()
         ]
 
     def _scramble_word(self, word: str, corruption_level: float, rng: Random) -> str:
