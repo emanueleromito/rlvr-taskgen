@@ -1,7 +1,9 @@
 """Self-test: the multilingual checks catch the traps they claim to catch.
 
 Run: <python> -m pytest rlvr_tools/test_checks.py -q
-Fixtures in rlvr_tools/selftest/ are deliberately wrong.
+Fixtures in rlvr_tools/selftest/ are deliberately wrong (trap tests) or verbatim copies
+used as controlled inputs (selftest/xlang for the language-filter tests, selftest/issue1
+for the issue-#1 evidence snapshots).
 """
 
 import subprocess
@@ -156,35 +158,109 @@ def test_cross_language_lang_filter_unit():
 
 
 def test_cross_language_lang_filter_cli():
-    # End-to-end on fast tasks at --n 1 (issue #1: local language-specific validation).
-    # boxnet is a converted task with no de.yaml; basic_arithmetic has one.
+    # Subprocess cases that do not depend on the live translation inventory (review:
+    # adding e.g. boxnet/de.yaml must not break CI). Missing-template behaviour is
+    # covered by the controlled-fixture test below.
     n_langs = len(list((HERE.parent / "reasoning_gym" / "i18n" / "templates" / "basic_arithmetic").glob("*.yaml")))
     # positive: unfiltered output is unchanged (no filter/coverage/MISSING lines)
     code, out = run(HERE / "check_cross_language.py", "--tasks", "basic_arithmetic", "--n", "1")
     assert code == 0 and f"items_checked={n_langs}" in out
     assert "filter_langs" not in out and "coverage" not in out and "MISSING" not in out
-    # positive: filtered run reports the filter and the actual coverage
-    code, out = run(HERE / "check_cross_language.py", "--tasks", "basic_arithmetic", "--n", "1", "--langs", "de")
-    assert code == 0 and "items_checked=1" in out and "filter_langs=de" in out
-    assert "coverage de: tasks=1 items=1" in out
-    code, out = run(HERE / "check_cross_language.py", "--tasks", "basic_arithmetic", "--n", "1", "--langs", "de,fr")
-    assert code == 0 and "items_checked=2" in out and "filter_langs=de,fr" in out
-    assert "coverage de: tasks=1 items=1" in out and "coverage fr: tasks=1 items=1" in out
-    # positive: a missing task/language combination is reported but does not fail the run
-    code, out = run(HERE / "check_cross_language.py", "--tasks", "basic_arithmetic,boxnet", "--n", "1", "--langs", "de")
-    assert code == 0 and "items_checked=1" in out and "MISSING boxnet/de: no template file" in out
     # negative: empty selector is an argparse error, not an unfiltered run
     code, _ = run(HERE / "check_cross_language.py", "--tasks", "basic_arithmetic", "--n", "1", "--langs", "")
     assert code == 2
     # negative: unknown code is an argparse error
     code, _ = run(HERE / "check_cross_language.py", "--tasks", "basic_arithmetic", "--n", "1", "--langs", "xx")
     assert code == 2
-    # negative: a filtered run that checks 0 items fails instead of passing vacuously
-    code, out = run(HERE / "check_cross_language.py", "--tasks", "boxnet", "--n", "1", "--langs", "de")
+
+
+def test_cross_language_lang_filter_controlled_fixture(monkeypatch, capsys):
+    """Filter behaviour driven by a controlled fixture root (selftest/xlang contains only
+    basic_arithmetic/en.yaml and de.yaml), so the missing-template and coverage assertions
+    are independent of the current translation inventory."""
+    sys.path.insert(0, str(HERE))
+    import check_cross_language as xlang
+
+    import reasoning_gym.i18n as i18n
+
+    fixture_root = HERE / "selftest" / "xlang"
+    monkeypatch.setattr(xlang, "TEMPLATES", fixture_root)
+    monkeypatch.setattr(i18n, "TEMPLATES_DIR", fixture_root)  # dataset creation reads the fixture too
+
+    def run_main(*argv):
+        monkeypatch.setattr(sys, "argv", ["check_cross_language.py", *argv])
+        try:
+            code = xlang.main()
+        except SystemExit as e:  # argparse errors (empty/unknown selector)
+            code = e.code
+        return code, capsys.readouterr().out
+
+    # positive: the requested language exists in the fixture root
+    code, out = run_main("--tasks", "basic_arithmetic", "--n", "1", "--langs", "de")
+    assert code == 0 and "items_checked=1" in out and "filter_langs=de" in out
+    assert "coverage de: tasks=1 items=1" in out and "MISSING" not in out
+    # positive: partial coverage — de present, fr absent from the fixture root; reported, not failing
+    code, out = run_main("--tasks", "basic_arithmetic", "--n", "1", "--langs", "de,fr")
+    assert code == 0 and "items_checked=1" in out
+    assert "MISSING basic_arithmetic/fr: no template file" in out
+    assert "coverage de: tasks=1 items=1" in out and "coverage fr: tasks=0 items=0" in out
+    # negative: only a missing language requested -> 0 items -> fail, not a vacuous pass
+    code, out = run_main("--tasks", "basic_arithmetic", "--n", "1", "--langs", "fr")
     assert code == 1 and "items_checked=0" in out and "checked 0 items" in out
-    assert "MISSING boxnet/de: no template file" in out and "coverage de: tasks=0 items=0" in out
-    code, out = run(HERE / "check_cross_language.py", "--tasks", "nope", "--n", "1", "--langs", "de")
+    assert "MISSING basic_arithmetic/fr: no template file" in out and "coverage fr: tasks=0 items=0" in out
+    # negative: unknown task -> no converted tasks -> 0 items -> fail
+    code, out = run_main("--tasks", "nope", "--n", "1", "--langs", "de")
     assert code == 1 and "checked 0 items" in out
-    # negative: same for a --tasks-only filter (no --langs): no coverage lines, but no false PASS
-    code, out = run(HERE / "check_cross_language.py", "--tasks", "nope", "--n", "1")
+    # negative: --tasks-only filter with 0 items fails too, without coverage lines (no --langs)
+    code, out = run_main("--tasks", "nope", "--n", "1")
     assert code == 1 and "checked 0 items" in out and "coverage" not in out and "filter_langs" not in out
+    # negative: empty and unknown selectors are argparse errors (exit 2)
+    code, _ = run_main("--tasks", "basic_arithmetic", "--n", "1", "--langs", "")
+    assert code == 2
+    code, _ = run_main("--tasks", "basic_arithmetic", "--n", "1", "--langs", "xx")
+    assert code == 2
+
+
+def test_run_checks_langs_forwarding_and_display(monkeypatch, capsys):
+    """run_checks.py must forward an explicitly empty --langs (so the child rejects it
+    instead of silently running unfiltered) and must display coverage/MISSING lines on a
+    successful filtered run, while successful unfiltered runs keep the one-line summary."""
+    sys.path.insert(0, str(HERE))
+    import run_checks
+
+    calls = []
+
+    class Result:
+        returncode = 0
+        stderr = ""
+
+        def __init__(self, stdout):
+            self.stdout = stdout
+
+    def fake_run(cmd, **kwargs):
+        cmd = [str(c) for c in cmd]
+        calls.append(cmd)
+        stdout = "converted_tasks=1 items_checked=1 no_gold=0 errors=0\n"
+        if cmd[-2:] == ["--langs", "de"]:  # emulate a filtered cross-language report
+            stdout += "filter_langs=de\ncoverage de: tasks=1 items=1\nMISSING demo/de: no template file\n"
+        return Result(stdout + "sha256=abc\nPASS\n")
+
+    monkeypatch.setattr(run_checks.subprocess, "run", fake_run)
+
+    def run_main(*argv):
+        calls.clear()
+        monkeypatch.setattr(sys, "argv", ["run_checks.py", *argv])
+        code = run_checks.main()
+        return code, capsys.readouterr().out, [c for c in calls if any("check_cross_language" in a for a in c)][0]
+
+    # explicitly empty --langs is forwarded, not dropped
+    code, out, cmd = run_main("--langs", "")
+    assert cmd[-2:] == ["--langs", ""]
+    # absent --langs: nothing forwarded, and only one-line summaries are printed (default unchanged)
+    code, out, cmd = run_main()
+    assert code == 0 and "--langs" not in cmd
+    assert "coverage" not in out and "filter_langs" not in out and "MISSING" not in out
+    # filtered success: the coverage/MISSING lines are displayed
+    code, out, cmd = run_main("--langs", "de")
+    assert code == 0 and cmd[-2:] == ["--langs", "de"]
+    assert "filter_langs=de" in out and "coverage de: tasks=1 items=1" in out and "MISSING demo/de" in out
