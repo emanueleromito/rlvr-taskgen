@@ -34,5 +34,7 @@ from the XML. Without `pycosat`, three tests fail: the two `zebra_puzzles` tests
 - Native review is recorded with `rlvr_tools/review_templates.py` (WORDING.md). Native speakers
   who want to review a language are welcome.
 - List new kinds of change from upstream in [CHANGES.md](CHANGES.md).
+- Released versions are frozen. A change to the generated rows (wording, task code, data) goes
+  into the next version, see [docs/VERSIONS.md](docs/VERSIONS.md).
 
 Open work: [docs/TODO.md](docs/TODO.md).
