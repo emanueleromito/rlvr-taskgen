@@ -142,3 +142,27 @@ def test_identity_check_allows_only_the_listed_differences():
     assert compare(up, up, {**good, eq: up[eq]})[0] == [eq]  # the clause must be gone
     assert compare(up, up, {**good, other: "y"})[0] == [other]
     assert compare(up, {**up, other: "z"}, {**good, other: "y"})[:2] == ([], ["basic_arithmetic"])
+
+
+def test_cross_language_lang_filter_unit():
+    sys.path.insert(0, str(HERE))
+    from check_cross_language import select_languages
+
+    assert select_languages(["en", "de", "fr"], None) == ["en", "de", "fr"]  # default: unchanged
+    assert select_languages(["en", "de", "fr"], {"de"}) == ["de"]
+    assert select_languages(["en", "de", "fr"], {"de", "fr"}) == ["de", "fr"]
+    assert select_languages(["en", "de"], {"fr"}) == []  # no template in the requested language
+    assert select_languages(["en"], {"en"}) == ["en"]
+
+
+def test_cross_language_lang_filter_cli():
+    # End-to-end on one fast task at --n 1 (issue #1: local language-specific validation).
+    n_langs = len(list((HERE.parent / "reasoning_gym" / "i18n" / "templates" / "basic_arithmetic").glob("*.yaml")))
+    code, out = run(HERE / "check_cross_language.py", "--tasks", "basic_arithmetic", "--n", "1")
+    assert code == 0 and f"items_checked={n_langs}" in out and "filter_langs" not in out  # default unchanged
+    code, out = run(HERE / "check_cross_language.py", "--tasks", "basic_arithmetic", "--n", "1", "--langs", "de")
+    assert code == 0 and "items_checked=1" in out and "filter_langs=de" in out
+    code, out = run(HERE / "check_cross_language.py", "--tasks", "basic_arithmetic", "--n", "1", "--langs", "de,fr")
+    assert code == 0 and "items_checked=2" in out and "filter_langs=de,fr" in out
+    code, _ = run(HERE / "check_cross_language.py", "--tasks", "basic_arithmetic", "--n", "1", "--langs", "xx")
+    assert code == 2  # unknown code: argparse error, not a silent no-op

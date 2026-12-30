@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Run all multilingual checks in order and print one summary line each.
 
-Usage: <python> rlvr_tools/run_checks.py [--tasks all|a,b] [--n 5] [--pytest]
+Usage: <python> rlvr_tools/run_checks.py [--tasks all|a,b] [--n 5] [--langs de,fr] [--pytest]
   --tasks / --n are passed to the English identity check (default: all tasks, 5 items each).
+  --langs restricts the cross-language check to the given language codes (default: all).
   --pytest also runs the upstream test suite.
 Exit 1 if any check fails.
 """
@@ -22,6 +23,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tasks", default="all")
     ap.add_argument("--n", type=int, default=5)
+    ap.add_argument("--langs", default=None, help="comma-separated language codes for the cross-language check")
     ap.add_argument("--pytest", action="store_true")
     a = ap.parse_args()
     env = dict(
@@ -33,7 +35,7 @@ def main() -> int:
     steps = [
         ("lint", [str(T / "lint_i18n.py")]),
         ("templates", [str(T / "check_templates.py")]),
-        ("cross-language", [str(T / "check_cross_language.py")]),
+        ("cross-language", [str(T / "check_cross_language.py")] + (["--langs", a.langs] if a.langs else [])),
         ("english-identity", [str(T / "check_english_identity.py"), "--tasks", a.tasks, "--n", str(a.n)]),
     ]
     if a.pytest:

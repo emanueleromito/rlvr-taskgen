@@ -35,6 +35,18 @@
 ## Wording
 
 - [ ] Native review per language. Only 1 of 3,299 non-English files is reviewed.
+- [ ] Issue #1 known defects, tracked by `rlvr_tools/test_issue1_regressions.py` (xfail until fixed;
+      no template changed yet, fixes need native review or a new harness run, paid):
+  - `string_splitting/de`: a repair removed the repeated-state stopping condition after the judge
+    wrongly called it absent from the English source; the task notes omit it too.
+  - `number_sorting/de`: output example ## 2 differs from English although the notes require the
+    examples unchanged; `number_format/de` keeps a recorded flag against the notes-required
+    decimal-point explanation (judge prompt fixed in PR #4, not re-run).
+  - `color_cube_rotation/de`: `{side}e` renders non-words (vornee, linkse, ...).
+  - `game_of_life/de`: "1 Simulationsschritten" at the default `simulation_steps=1` (needs an ICU
+    plural block).
+  - `shortest_path/de`: recorded judge flag appears to be a false positive (singular verb agrees
+    with the head noun "Folge"); needs native review.
 - [ ] 881 flagged files. The judge's flags are noisy: each needs a person or a new draft (paid).
 - [ ] 201 non-English files do not exist (100 converted tasks x 35 languages = 3,500 possible).
   - 140: the four undrafted tasks above.

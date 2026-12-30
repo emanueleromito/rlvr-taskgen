@@ -10,7 +10,10 @@ For each converted task and each language that has a template file:
   - the question differs from the English one                                       (T9)
 
 Usage: <python> rlvr_tools/check_cross_language.py [--tasks NAME,..] [--n 50] [--seed 42] [--config JSON]
+       [--langs CODE,..]
 --config applies to every task checked; use it with --tasks.
+--langs restricts the check to the given language codes (comma-separated); the English
+baseline is still generated as the reference. Default: every language with a template file.
 Prints a report and its SHA-256. Exit 1 on any error.
 """
 from __future__ import annotations
@@ -73,17 +76,35 @@ def norm(meta, task: str = "") -> str:
     return json.dumps(meta, sort_keys=True, ensure_ascii=False, default=repr)
 
 
+def select_languages(available: list[str], wanted: set[str] | None) -> list[str]:
+    """The per-task template languages to check. `wanted=None` keeps all (default, unchanged
+    behaviour); otherwise only the requested codes, in the original order. The English
+    baseline is generated separately and is not part of this list."""
+    if wanted is None:
+        return available
+    return [lang for lang in available if lang in wanted]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tasks", default=None)
     ap.add_argument("--n", type=int, default=50)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--config", default="{}", help='JSON of extra config fields, e.g. \'{"format_style":"natural"}\'')
+    ap.add_argument("--langs", default=None, help="comma-separated language codes to check (default: all)")
     a = ap.parse_args()
     extra = json.loads(a.config)
 
     import reasoning_gym
     from reasoning_gym.factory import DATASETS
+    from reasoning_gym.i18n.languages import RELEASE_LANGUAGES
+
+    wanted = None
+    if a.langs:
+        wanted = {code.strip() for code in a.langs.split(",") if code.strip()}
+        unknown = sorted(wanted - set(RELEASE_LANGUAGES))
+        if unknown:
+            ap.error(f"--langs: unknown language code(s) {unknown}; allowed: {sorted(RELEASE_LANGUAGES)}")
 
     converted = sorted(t for t, (_, cfg) in DATASETS.items() if "language" in {f.name for f in dataclasses.fields(cfg)})
     if a.tasks:
@@ -95,6 +116,7 @@ def main() -> int:
         if "en" not in langs:
             errs.append(f"{t}: converted but no en.yaml")
             continue
+        langs = select_languages(langs, wanted)
         base = reasoning_gym.create_dataset(t, seed=a.seed, size=a.n, language="en", **extra)
         en_items = [base[i] for i in range(a.n)]
         for lang in langs:
@@ -126,6 +148,8 @@ def main() -> int:
             if same_q:
                 errs.append(f"{t}/{lang}: {same_q} of {a.n} questions identical to English (T9)")
     lines = [f"converted_tasks={len(converted)} items_checked={checked} no_gold={no_gold} errors={len(errs)}"]
+    if wanted is not None:
+        lines.append(f"filter_langs={','.join(sorted(wanted))}")
     lines += [f"ERROR {e}" for e in errs]
     text = "\n".join(lines) + "\n"
     sys.stdout.write(text)
